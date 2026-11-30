@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Οδηγίες χρήσης: Ψηφιακός Γεωπίνακας</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2a2a; --muted:#5d6666; --line:#dfe4e4; --accent:#2a8a7a; --accent-soft:#dcefeb; --gold:#e0a93a; --gold-soft:#fbeed3; --bg:#f3f5f5; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans',system-ui,Arial,sans-serif; font-size:17px; line-height:1.6; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); max-width:1240px; margin:0 auto; gap:28px; padding:28px 24px 60px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } nav.toc { position:static !important; } }
+  nav.toc { position:sticky; top:20px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; font-size:15px; }
+  nav.toc b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.1em; color:var(--accent); }
+  nav.toc ol { margin:0; padding-left:20px; } nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--ink); text-decoration:none; } nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+  nav.toc .print { margin-top:14px; width:100%; padding:8px; border-radius:10px; border:1.5px solid #cfd5d5; background:#fff; cursor:pointer; font:500 14px 'Noto Sans',sans-serif; }
+  main { background:#fff; border:1px solid var(--line); border-radius:18px; padding:36px 44px 48px; }
+  @media (max-width:600px) { main { padding:24px 18px; } }
+  header.title { display:flex; gap:18px; align-items:center; margin-bottom:8px; }
+  h1 { font-family:'Noto Serif',Georgia,serif; font-size:clamp(26px,3.4vw,38px); line-height:1.2; margin:0; }
+  .byline { color:var(--muted); font-size:14.5px; margin:6px 0 22px; }
+  .lead p { font-size:18.5px; }
+  h2 { font-size:25px; margin:44px 0 12px; padding-top:8px; border-top:2px solid var(--accent-soft); display:flex; gap:12px; align-items:baseline; }
+  h2 .n { flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-size:17px; display:inline-flex; align-items:center; justify-content:center; transform:translateY(-2px); }
+  p { margin:10px 0; } ul,ol { padding-left:24px; } li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:15.5px; display:block; overflow-x:auto; }
+  th,td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--accent-soft); color:#1e5c52; }
+  tr:nth-child(even) td { background:#fafbfb; }
+  td:first-child { font-weight:600; }
+  code { background:#f1f4f4; border-radius:5px; padding:0 5px; }
+  .back { display:inline-block; margin-top:30px; font-size:14px; color:var(--accent); }
+  @media print { body { background:#fff; font-size:11.5pt; } .layout { display:block; padding:0; } nav.toc,.back { display:none; } main { border:none; padding:0; } h2 { break-after:avoid; } table { break-inside:avoid; display:table; } }
+  h3 { font-size:19px; margin:26px 0 6px; color:#1e5c52; }
+  .lead2 { background:#dcefea; border:1px solid #b6dcd4; border-radius:12px; padding:10px 14px; margin:12px 0 18px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Περιεχόμενα">
+    <b>ΠΕΡΙΕΧΟΜΕΝΑ</b>
+    <ol>
+<li><a href="#s1">Γρήγορο ξεκίνημα σε 5 λεπτά</a></li>
+<li><a href="#s2">Τα εργαλεία ένα προς ένα</a></li>
+    </ol>
+    <button class="print" onclick="window.print()">🖨 Εκτύπωση / PDF</button>
+  </nav>
+  <main id="top">
+    <header class="title">
+      <span style="font-size:44px" aria-hidden="true">📐</span>
+      <h1>Οδηγίες χρήσης: Ψηφιακός Γεωπίνακας</h1>
+    </header>
+    <p class="lead">Τα βασικά για να ξεκινήσετε και όλα τα εργαλεία του γεωπίνακα, ένα προς ένα.</p>
+    <p class="lead2">📘 Για ιδέες αξιοποίησης στη διδασκαλία και στη μάθηση, δείτε τον <a href="odigos.html"><b>Οδηγό αξιοποίησης</b></a>.</p>
+<h2 id="s1"><span class="n">1</span>Γρήγορο ξεκίνημα σε 5 λεπτά</h2>
+
+      <ol>
+        <li>Ανοίξτε το geopinakas.html με Chrome, Edge, Firefox ή Safari. Στον πίνακα υπάρχουν ήδη ένα τρίγωνο και ένα ορθογώνιο για δοκιμή.</li>
+        <li>Από το <b>Πλέγμα</b> διαλέξτε τετραγωνικό ή τριγωνικό πλέγμα και το μέγεθος που χωράει στην οθόνη σας.</li>
+        <li>Με το <b>Νέο σχήμα</b> πατήστε διαδοχικά καρφάκια και ξανά το πρώτο, για να κλείσει το λαστιχάκι. Δεξιά εμφανίζονται το όνομα, το εμβαδόν και η περίμετρος.</li>
+        <li>Με το <b>Ψαλίδι</b> πατήστε δύο σημεία πάνω στο σχήμα και το σχήμα κόβεται στα δύο. Με το <b>Επιλογή &amp; μεταφορά</b> απομακρύνετε τα κομμάτια.</li>
+        <li>Με την <b>Κόλλα</b> πατήστε μια πλευρά του πρώτου κομματιού και μια πλευρά του δεύτερου: ενώνονται σε νέο σχήμα.</li>
+        <li>Ανοίξτε τις <b>Δραστηριότητες</b> και ξεκινήστε μία από τις 9 έτοιμες.</li>
+      </ol>
+      <p>Η κίτρινη μπάρα κάτω από τον πίνακα λέει σε κάθε βήμα τι να κάνει ο χρήστης. Κάθε ενέργεια αναιρείται με ↶ ή <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+    
+<h2 id="s2"><span class="n">2</span>Τα εργαλεία ένα προς ένα</h2>
+
+      <p>Τα εργαλεία είναι στην αριστερή στήλη, οι ρυθμίσεις στην κεφαλίδα και οι επιλογές του εργαλείου που δουλεύει κάθε φορά στη λωρίδα πάνω από τον πίνακα.</p>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Εργαλείο</th><th>Τι κάνει</th><th>Πώς χρησιμοποιείται</th></tr></thead>
+        <tbody>
+          <tr><td>Επιλογή &amp; μεταφορά</td><td>Επιλέγει και μετακινεί σχήματα και κείμενα</td><td>Σύρσιμο ή βελάκια. Δεξιά: περιστροφή 90°/60°, αναστροφή, αντίγραφο, διαγραφή</td></tr>
+          <tr><td>Νέο σχήμα</td><td>Τεντώνει λαστιχάκι από καρφάκι σε καρφάκι</td><td>Κλικ στα καρφάκια, ξανά στο πρώτο για κλειστό σχήμα, Enter για ανοιχτή γραμμή</td></tr>
+          <tr><td>Λαστιχάκι</td><td>Τεντώνει μια πλευρά από οποιοδήποτε σημείο της</td><td>Πιάνετε κορυφή ή σημείο πλευράς και σέρνετε. Η πλευρά γίνεται δύο πλευρές</td></tr>
+          <tr><td>Ψαλίδι</td><td>Κόβει ένα σχήμα σε δύο κομμάτια</td><td>Δύο κλικ ή σύρσιμο. Η γραμμή προεκτείνεται ως τις άκρες του σχήματος</td></tr>
+          <tr><td>Κόλλα</td><td>Ενώνει δύο σχήματα πάνω σε μια πλευρά</td><td>Κλικ κοντά στην άκρη μιας πλευράς του 1ου, μετά του 2ου. Η γραμμή ένωσης μένει διακεκομμένη</td></tr>
+          <tr><td>Περιστροφή</td><td>Γυρίζει σχήμα αριστερά ή δεξιά με δεδομένη γωνία</td><td>Γωνία, κέντρο (του σχήματος ή σημείο που διαλέγετε), ↺ ή ↻</td></tr>
+          <tr><td>Συμμετρία</td><td>Δημιουργεί το συμμετρικό σχήματος ως προς άξονα</td><td>Άξονας με δύο σημεία, ή κατακόρυφος/οριζόντιος με ένα κλικ. Μετά κλικ σε σχήμα: αντίγραφο ή μετακίνηση στη συμμετρική θέση. Τα ονόματα κορυφών γίνονται Α′, Β′, Γ′</td></tr>
+          <tr><td>Κείμενο</td><td>Γράφει ετικέτες και σχόλια πάνω στον πίνακα</td><td>Κλικ στο σημείο, γράψιμο, κλικ έξω. Μέγεθος, έντονα, χρώμα. Κείμενο γραμμένο δίπλα σε σχήμα «δένεται» μαζί του και το ακολουθεί σε μετακίνηση, περιστροφή, αναστροφή, κόψιμο και κόλλημα</td></tr>
+          <tr><td>Χρώμα</td><td>Χρωματίζει σχήμα, μία πλευρά ή κελιά του πλέγματος</td><td>Κλικ μέσα, πάνω σε πλευρά ή σε κελί. Το διαγραμμισμένο χρώμα σβήνει</td></tr>
+          <tr><td>Κάλυμμα</td><td>Κρύβει μέρος του πίνακα</td><td>Σύρσιμο για νέο. Κλικ για άνοιγμα/κλείσιμο, × για διαγραφή</td></tr>
+          <tr><td>Γόμα</td><td>Σβήνει σχήμα, κείμενο ή χρώμα κελιού</td><td>Κλικ πάνω τους</td></tr>
+          <tr><td>Πλέγμα (κεφαλίδα)</td><td>Είδος και μέγεθος πλέγματος</td><td>Τετραγωνικό/τριγωνικό, στήλες, γραμμές, μέγεθος, γραμμές και καρφάκια, χρώμα καρφιών και γραμμών, πάχος γραμμών</td></tr>
+          <tr><td>Όργανα (κεφαλίδα)</td><td>Χάρακας, μοιρογνωμόνιο, διαβήτης</td><td>Εμφάνιση/απόκρυψη χωριστά. Ο διαβήτης σχεδιάζει τόξο ή κύκλο γυρίζοντας το κουμπί στην κορυφή</td></tr>
+          <tr><td>Πρότυπα (κεφαλίδα)</td><td>Έτοιμα σχήματα</td><td>Τρίγωνο, τετράγωνο, ορθογώνιο, ρόμβος, παραλληλόγραμμο, τραπέζιο, κανονικό εξάγωνο</td></tr>
+          <tr><td>Εμβαδόν / Περίμετρος (κεφαλίδα)</td><td>Τιμές πάνω σε κάθε σχήμα και μήκη πλευρών</td><td>Εμβαδόν σε τετραγωνάκια ▢ ή τριγωνάκια △. Το ≈ σημαίνει «περίπου»</td></tr>
+          <tr><td>Δραστηριότητες (κεφαλίδα)</td><td>Έτοιμες και δικές σας δραστηριότητες</td><td>Ξεκίνημα, σύνταξη νέας από τον πίνακα, παραλλαγή έτοιμης, σύνδεσμος, εξαγωγή/εισαγωγή</td></tr>
+          <tr><td>Σημειώσεις (κεφαλίδα)</td><td>Συντάκτης κειμένου δίπλα στον πίνακα</td><td>Μορφοποίηση, λίστες, σύμβολα, εισαγωγή στοιχείων σχήματος και εικόνας του πίνακα, λήψη σε Word</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="note"><b>Ονόματα κορυφών:</b> επιλέξτε ένα πολύγωνο και πατήστε δεξιά «🔤 Ονόματα κορυφών (Α, Β, Γ…)». Τα γράμματα μπαίνουν έξω από κάθε κορυφή και ακολουθούν το σχήμα. Όταν επιλέγετε ένα κείμενο, μια διακεκομμένη γραμμή δείχνει με ποιο σχήμα είναι δεμένο. Από το δεξί πάνελ μπορείτε να το λύσετε ή να το δέσετε ξανά.</div>
+      <div class="note">Ο <b>Μαγνήτης</b> (πάνω δεξιά) κουμπώνει τις κορυφές στα καρφάκια. Κλειστός, επιτρέπει οποιοδήποτε σημείο. Στα μικρά παιδιά αφήστε τον ανοιχτό.</div>
+    
+  </main>
+</div>
+</body>
+</html>

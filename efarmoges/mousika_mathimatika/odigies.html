@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Μουσικά Μαθηματικά: Οδηγίες χρήσης</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2a2a; --muted:#5d6666; --line:#dfe4e4; --accent:#2a8a7a; --accent-soft:#dcefeb; --gold:#e0a93a; --gold-soft:#fbeed3; --bg:#f3f5f5; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans',system-ui,Arial,sans-serif; font-size:17px; line-height:1.6; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); max-width:1240px; margin:0 auto; gap:28px; padding:28px 24px 60px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } nav.toc { position:static !important; } }
+  nav.toc { position:sticky; top:20px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; font-size:15px; }
+  nav.toc b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.1em; color:var(--accent); }
+  nav.toc ol { margin:0; padding-left:20px; } nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--ink); text-decoration:none; } nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+  nav.toc .print { margin-top:14px; width:100%; padding:8px; border-radius:10px; border:1.5px solid #cfd5d5; background:#fff; cursor:pointer; font:500 14px 'Noto Sans',sans-serif; }
+  main { background:#fff; border:1px solid var(--line); border-radius:18px; padding:36px 44px 48px; }
+  @media (max-width:600px) { main { padding:24px 18px; } }
+  header.title { display:flex; gap:18px; align-items:center; margin-bottom:8px; }
+  h1 { font-family:'Noto Serif',Georgia,serif; font-size:clamp(26px,3.4vw,38px); line-height:1.2; margin:0; }
+  .byline { color:var(--muted); font-size:14.5px; margin:6px 0 22px; }
+  .lead p { font-size:18.5px; }
+  h2 { font-size:25px; margin:44px 0 12px; padding-top:8px; border-top:2px solid var(--accent-soft); display:flex; gap:12px; align-items:baseline; }
+  h2 .n { flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-size:17px; display:inline-flex; align-items:center; justify-content:center; transform:translateY(-2px); }
+  p { margin:10px 0; } ul,ol { padding-left:24px; } li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:15.5px; display:block; overflow-x:auto; }
+  th,td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--accent-soft); color:#1e5c52; }
+  tr:nth-child(even) td { background:#fafbfb; }
+  td:first-child { font-weight:600; }
+  code { background:#f1f4f4; border-radius:5px; padding:0 5px; }
+  .back { display:inline-block; margin-top:30px; font-size:14px; color:var(--accent); }
+  @media print { body { background:#fff; font-size:11.5pt; } .layout { display:block; padding:0; } nav.toc,.back { display:none; } main { border:none; padding:0; } h2 { break-after:avoid; } table { break-inside:avoid; display:table; } }
+  h3 { font-size:19px; margin:26px 0 6px; color:#1e5c52; }
+  .lead2 { background:#dcefea; border:1px solid #b6dcd4; border-radius:12px; padding:10px 14px; margin:12px 0 18px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Περιεχόμενα">
+    <b>ΠΕΡΙΕΧΟΜΕΝΑ</b>
+    <ol>
+<li><a href="#s1">Γρήγορο ξεκίνημα</a></li>
+<li><a href="#s2">🥁 Ρυθμός και κλάσματα</a></li>
+<li><a href="#s3">🔁 Πολυρυθμοί και ΕΚΠ</a></li>
+<li><a href="#s4">🎻 Η χορδή του Πυθαγόρα</a></li>
+<li><a href="#s5">〰️ Ηχητικά κύματα</a></li>
+<li><a href="#s6">🎼 Σύνθεση</a></li>
+<li><a href="#s7">🎤 Μικρόφωνο</a></li>
+<li><a href="#s8">Δραστηριότητες</a></li>
+<li><a href="#s9">✏️ Δικές μου δραστηριότητες</a></li>
+<li><a href="#s10">Τεχνικά</a></li>
+    </ol>
+    <button class="print" onclick="window.print()">🖨 Εκτύπωση / PDF</button>
+  </nav>
+  <main id="top">
+    <header class="title">
+      <span style="font-size:44px" aria-hidden="true">🎵</span>
+      <h1>Μουσικά Μαθηματικά: Οδηγίες χρήσης</h1>
+    </header>
+    <p class="lead">Τα <strong>Μουσικά Μαθηματικά</strong> κάνουν τα Μαθηματικά <strong>ήχο</strong>: κλάσματα γίνονται ρυθμοί, πολλαπλάσια γίνονται πολυρυθμοί, λόγοι γίνονται μουσικά διαστήματα, συναρτήσεις γίνονται κύματα, και η φωνή του μαθητή γίνεται αριθμός. Ο ήχος παράγεται από τον φυλλομετρητή, χωρίς αρχεία ήχου και χωρίς σύνδεση στο διαδίκτυο. Ιδέες για τη διδασκαλία θα βρείτε στον <strong>Οδηγό αξιοποίησης</strong>.</p>
+    
+
+<h2 id="s1"><span class="n">1</span>Γρήγορο ξεκίνημα</h2>
+<ol>
+<li>Ανοίξτε το <strong>mousika_mathimatika.html</strong> και βεβαιωθείτε ότι ακούγεται ο ήχος (ηχεία ή ακουστικά).</li>
+<li>Επιλέξτε <strong>εργαστήριο</strong> στην κεφαλίδα: 🥁 Ρυθμός &amp; κλάσματα · 🔁 Πολυρυθμοί &amp; ΕΚΠ · 🎻 Χορδή του Πυθαγόρα · 〰️ Ηχητικά κύματα · 🎼 Σύνθεση · 🎤 Μικρόφωνο.</li>
+<li>Στη λίστα αριστερά διαλέξτε μια <strong>δραστηριότητα</strong>. Μπορείτε να φιλτράρετε ανά βαθμίδα: Όλες, Δημοτικό, Γυμνάσιο, Λύκειο. Μπορείτε και να διαλέξετε την <strong>🧪 Ελεύθερη εξερεύνηση</strong>.</li>
+<li>Διαβάστε την εκφώνηση. Αν υπάρχει <strong>🔮 Πρόβλεψη</strong>, απαντήστε πρώτα σε αυτήν και μετά πειραματιστείτε. Ο έλεγχος γίνεται <strong>αυτόματα</strong> με κάθε αλλαγή.</li>
+</ol>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s2"><span class="n">2</span>🥁 Ρυθμός και κλάσματα</h2>
+<ul>
+<li>Το <strong>μέτρο</strong> εμφανίζεται ως μια ράβδος. Κάθε νότα πιάνει χώρο ανάλογο με τη διάρκειά της, δηλαδή με το κλάσμα του «ολόκληρου».</li>
+<li>Πατήστε μια <strong>διάρκεια</strong> (ολόκληρο 1, μισό 1/2, τέταρτο 1/4, όγδοο 1/8, δέκατο έκτο 1/16, μισό με τελεία 3/4, τέταρτο με τελεία 3/8). Η νότα προστίθεται στο μέτρο.</li>
+<li>Με το κουτάκι <strong>«παύση»</strong> προσθέτετε σιωπή της ίδιας διάρκειας.</li>
+<li>Αν μια νότα δεν χωράει, εμφανίζεται μήνυμα με το κλάσμα που λείπει.</li>
+<li><strong>Κλικ σε νότα</strong> του μέτρου: αφαιρείται. Οι νότες με 🔒 δίνονται από τη δραστηριότητα.</li>
+<li>Κάτω από το μέτρο γράφεται το <strong>άθροισμα των κλασμάτων</strong>. Όπου χρειάζεται, γράφεται και με κοινό παρονομαστή. Εμφανίζεται επίσης πόσο λείπει.</li>
+<li><strong>▶ Παίξε το μέτρο</strong> (με ή χωρίς μετρονόμο, με ρυθμιζόμενη ταχύτητα). Η νότα που παίζει φωτίζεται.</li>
+<li><strong>🔊 Άκου τον στόχο</strong>: στις ρυθμικές υπαγορεύσεις.</li>
+<li>Στην ελεύθερη εξερεύνηση διαλέγετε μέτρο: 4/4, 3/4, 2/4, 6/8.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s3"><span class="n">3</span>🔁 Πολυρυθμοί και ΕΚΠ</h2>
+<ul>
+<li>Τρία όργανα: μπάσο τύμπανο, ταμπούρο, πιατίνι. Για το καθένα ορίζετε:<ul>
+<li>αν παίζει·</li>
+<li><strong>κάθε πόσους παλμούς</strong> χτυπά·</li>
+<li><strong>από ποιον παλμό ξεκινά</strong> (μετατόπιση).</li>
+</ul>
+</li>
+<li>Ο <strong>ρυθμικός κύκλος</strong> δείχνει τους παλμούς σε κύκλο. Τα χτυπήματα κάθε οργάνου σχηματίζουν <strong>κανονικό πολύγωνο</strong>. Με <strong>μαύρο</strong> σημειώνονται οι παλμοί όπου χτυπούν όλα μαζί.</li>
+<li>Το <strong>μήκος του κύκλου</strong> είναι αυτόματα το <strong>ΕΚΠ</strong>, ή όσο ορίσετε εσείς.</li>
+<li>Γράφονται το ΕΚΠ, ο ΜΚΔ και οι κοινοί παλμοί.</li>
+<li><strong>▶ Παίξε</strong>: ο κύκλος ακούγεται 4 φορές και ο δείκτης γυρίζει. Η ταχύτητα ρυθμίζεται.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s4"><span class="n">4</span>🎻 Η χορδή του Πυθαγόρα</h2>
+<ul>
+<li>Ένα <strong>μονόχορδο</strong> με χορδή 120 cm. <strong>Σύρετε τη γέφυρα ▲</strong> για να ορίσετε το κομμάτι ℓ που πάλλεται.</li>
+<li>Η γέφυρα «κουμπώνει» σε απλά κλάσματα. Με τις <strong>υποδιαιρέσεις</strong> (σε 2, 3, 4, … 12) εμφανίζονται χαραγές.</li>
+<li>Μπορείτε και να <strong>γράψετε το κλάσμα</strong> (π.χ. 2/3) και να πατήσετε «Βάλε».</li>
+<li><strong>▶ Το κομμάτι ℓ</strong>, <strong>▶ Ολόκληρη χορδή</strong>, <strong>▶ Και τα δύο μαζί</strong> για να ακούσετε το διάστημα.</li>
+<li>Εμφανίζονται:<ul>
+<li>ο <strong>λόγος μηκών</strong>·</li>
+<li>οι <strong>συχνότητες</strong> (f = f₀ · L/ℓ)·</li>
+<li>ο <strong>λόγος συχνοτήτων</strong>·</li>
+<li>το <strong>μουσικό διάστημα</strong> (οκτάβα, πέμπτη, τετάρτη, τρίτες, έκτες, τόνος).</li>
+</ul>
+</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s5"><span class="n">5</span>〰️ Ηχητικά κύματα</h2>
+<ul>
+<li>Ο <strong>παλμογράφος</strong> δείχνει το κύμα y = α·ημ(2π·f·t + φ). Το <strong>παράθυρο</strong> χρόνου ρυθμίζεται από 2 ms έως 1 s.</li>
+<li>Τρεις τρόποι:<ul>
+<li><strong>Ένα κύμα</strong>·</li>
+<li><strong>Δύο κύματα και άθροισμα</strong>: το άθροισμα σχεδιάζεται με μαύρο·</li>
+<li><strong>Αρμονικές</strong>: 6 αρμονικές με ρυθμιζόμενο πλάτος, και έτοιμα κύματα ημιτονοειδές, τετραγωνικό, πριονωτό, τριγωνικό.</li>
+</ul>
+</li>
+<li>Για κάθε κύμα ρυθμίζετε πλάτος, συχνότητα και φάση, με ολισθητή ή γράφοντας τιμή.</li>
+<li>Φαίνονται η <strong>περίοδος</strong>, η <strong>νότα</strong> και η απόκλισή της σε cents. Στα δύο κύματα φαίνονται και η <strong>διαφορά</strong> και ο <strong>λόγος</strong> των συχνοτήτων.</li>
+<li><strong>▶ Άκου</strong>: ο ήχος παίζει συνεχώς και αλλάζει ζωντανά με τους ολισθητές.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s6"><span class="n">6</span>🎼 Σύνθεση</h2>
+<p>Το εργαστήριο της Σύνθεσης είναι ένας μικρός «επεξεργαστής παρτιτούρας» με <strong>25 νότες</strong> (Ντο4 έως Ντο6, μαζί με τα ημιτόνια) και έως <strong>8 μέτρα</strong>.</p>
+<ul>
+<li><strong>Γράψιμο νοτών:</strong><ul>
+<li>διαλέξτε <strong>διάρκεια</strong> (ολόκληρο έως δέκατο έκτο, και με τελεία) και πατήστε <strong>πλήκτρα του πιάνου</strong>·</li>
+<li><strong>+ παύση</strong> προσθέτει σιωπή της επιλεγμένης διάρκειας·</li>
+<li>από το πληκτρολόγιο: <strong>Z S X D C V G B H N J M</strong> = Ντο4…Σι4 και <strong>Q 2 W 3 E R 5 T 6 Y 7 U I</strong> = Ντο5…Ντο6.</li>
+</ul>
+</li>
+<li><strong>Διόρθωση:</strong><ul>
+<li>κλικ σε μια νότα του πενταγράμμου την <strong>επιλέγει</strong> (μωβ)· ένα πλήκτρο ή ένα κουμπί διάρκειας την αλλάζει·</li>
+<li>με επιλεγμένη νότα, οι νέες νότες μπαίνουν <strong>μετά</strong> από αυτήν (διακεκομμένη γραμμή)·</li>
+<li><strong>↑ ↓</strong> αλλάζουν τη νότα κατά ένα ημιτόνιο, <strong>← →</strong> μετακινούν την επιλογή, <strong>Delete</strong> τη διαγράφει, <strong>Esc</strong> αποεπιλέγει, <strong>Space</strong> παίζει·</li>
+<li><strong>↶ Αναίρεση</strong>, <strong>⌫ Διαγραφή</strong>, <strong>🗑 Καθάρισμα</strong>.</li>
+</ul>
+</li>
+<li>Μια νότα δεν μπορεί να «περάσει» τη διαστολή του μέτρου: η εφαρμογή λέει πόσο λείπει, όπως στο εργαστήριο του ρυθμού.</li>
+<li><strong>🔁 Επανάληψη:</strong> διαλέξτε πόσες φορές θα παίξει το θέμα (<strong>× 2</strong> έως <strong>× 8</strong>, ή <strong>× ∞ συνεχώς</strong> μέχρι να πατήσετε ⏹). Με <strong>μέτρα από … έως …</strong> επαναλαμβάνεται μόνο ένα κομμάτι της σύνθεσης: τα προηγούμενα μέτρα παίζουν μία φορά πριν και τα επόμενα μία φορά μετά, όπως με τα <strong>σημεία επανάληψης</strong> της παρτιτούρας 𝄆 𝄇, που εμφανίζονται στο πεντάγραμμο με την ένδειξη ×n. Το κουμπί <strong>όλη η σύνθεση</strong> επαναφέρει όλα τα μέτρα. Στο γράφημα το κομμάτι που επαναλαμβάνεται είναι χρωματισμένο, και κατά την αναπαραγωγή φαίνεται ποια επανάληψη παίζει (π.χ. 🔁 2/4). Η ρύθμιση αποθηκεύεται μαζί με τη σύνθεση.</li>
+<li><strong>▶ Παίξε</strong> με τέσσερα <strong>όργανα</strong> (μαρίμπα, πιάνο, φλάουτο, ηλεκτρονικό) και ρυθμιζόμενο <strong>τέμπο</strong>. Μέτρα 4/4, 3/4 ή 2/4· τα ονόματα των νοτών εμφανίζονται κάτω από το πεντάγραμμο.</li>
+<li><strong>Μετασχηματισμοί:</strong><ul>
+<li><strong>Μεταφορά</strong> n → n + κ: όλη η μελωδία ψηλότερα ή χαμηλότερα·</li>
+<li><strong>Ανάκλαση</strong> n → 2α − n ως προς μια νότα-άξονα·</li>
+<li><strong>Αναδρομή</strong> (καρκινική κίνηση): η μελωδία από το τέλος προς την αρχή·</li>
+<li><strong>Ακολουθία</strong>: αντιγραφή του τελευταίου μέτρου μετατοπισμένου κατά κ ημιτόνια·</li>
+<li><strong>Δεύτερη φωνή</strong>: η ίδια μελωδία κ ημιτόνια ψηλότερα ή χαμηλότερα, με προαιρετική <strong>καθυστέρηση</strong> (κανόνας).</li>
+</ul>
+</li>
+<li><strong>Γράφημα</strong> χρόνου–ύψους: κάθε νότα είναι ένα ορθογώνιο. Οι μετασχηματισμοί φαίνονται ως <strong>μεταφορά</strong> (κατακόρυφη μετατόπιση), <strong>συμμετρία ως προς οριζόντιο άξονα</strong> (ανάκλαση) και <strong>συμμετρία ως προς κατακόρυφο άξονα</strong> (αναδρομή).</li>
+<li>Κάτω από το γράφημα: η <strong>συχνότητα</strong> της επιλεγμένης νότας με τον τύπο f = 261,63 · 2^(n/12) και τα <strong>διαστήματα σε ημιτόνια</strong> ανάμεσα στις διαδοχικές νότες.</li>
+<li>Στην <strong>Ελεύθερη εξερεύνηση</strong> υπάρχουν έτοιμα <strong>παραδείγματα</strong> (Ωδή στη χαρά, Λαμπερό αστεράκι, Frère Jacques ως κανόνας, κλίμακα, βαλς). Η σύνθεση αποθηκεύεται αυτόματα στη συσκευή.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s7"><span class="n">7</span>🎤 Μικρόφωνο</h2>
+<ul>
+<li><strong>🎤 Άνοιξε το μικρόφωνο</strong>: ο φυλλομετρητής ζητά άδεια.</li>
+<li>Όταν τραγουδάτε ή σφυρίζετε, εμφανίζονται:<ul>
+<li>η <strong>συχνότητα</strong> σε Hz·</li>
+<li>η <strong>πλησιέστερη νότα</strong> (Ντο, Ρε, Μι, … με τον αριθμό της οκτάβας)·</li>
+<li>η <strong>απόκλιση σε cents</strong> (100 cents = ένα ημιτόνιο)·</li>
+<li>η κυματομορφή·</li>
+<li>το <strong>γράφημα της συχνότητας</strong> των τελευταίων 10 δευτερολέπτων.</li>
+</ul>
+</li>
+<li>Όταν η νότα μείνει σταθερή για 1 δευτερόλεπτο, η ένδειξη γίνεται πράσινη. Με <strong>📌 Κράτα</strong> αποθηκεύεται ως Νότα 1 ή Νότα 2, και εμφανίζεται ο <strong>λόγος</strong> τους με το διάστημα.</li>
+<li>Τα κουμπιά <strong>🔊</strong> παίζουν νότες αναφοράς (Λα 220, Ντο 262, Λα 440 Hz).</li>
+<li><strong>Αν το μικρόφωνο δεν λειτουργεί:</strong><ul>
+<li>ελέγξτε ότι δόθηκε άδεια (εικονίδιο στη γραμμή διευθύνσεων)·</li>
+<li>ελέγξτε ότι υπάρχει μικρόφωνο·</li>
+<li>αν η εφαρμογή ανοίγει από αρχείο του υπολογιστή, δοκιμάστε να την ανοίξετε από ιστοσελίδα (https), π.χ. από τις «Μαθηματικές εφαρμογές» ανεβασμένες online.</li>
+</ul>
+</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s8"><span class="n">8</span>Δραστηριότητες</h2>
+<table>
+<thead>
+<tr>
+<th>Εργαστήριο</th>
+<th>Πλήθος</th>
+<th>Βαθμίδες</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥁 Ρυθμός &amp; κλάσματα</td>
+<td>12</td>
+<td>Δημοτικό, Γυμνάσιο, Λύκειο</td>
+</tr>
+<tr>
+<td>🔁 Πολυρυθμοί &amp; ΕΚΠ</td>
+<td>10</td>
+<td>Δημοτικό, Γυμνάσιο, Λύκειο</td>
+</tr>
+<tr>
+<td>🎻 Χορδή του Πυθαγόρα</td>
+<td>10</td>
+<td>Δημοτικό, Γυμνάσιο, Λύκειο</td>
+</tr>
+<tr>
+<td>〰️ Ηχητικά κύματα</td>
+<td>9</td>
+<td>Γυμνάσιο, Λύκειο</td>
+</tr>
+<tr>
+<td>🎼 Σύνθεση</td>
+<td>15</td>
+<td>Δημοτικό, Γυμνάσιο, Λύκειο</td>
+</tr>
+<tr>
+<td>🎤 Μικρόφωνο</td>
+<td>5</td>
+<td>Δημοτικό, Γυμνάσιο, Λύκειο</td>
+</tr>
+<tr>
+<td><strong>Σύνολο</strong></td>
+<td><strong>61</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Σε αυτές προστίθενται όσες <strong>δικές σας δραστηριότητες</strong> δημιουργήσετε (ενότητα 9).</p>
+<ul>
+<li><strong>🔮 Πρόβλεψη:</strong> γράφετε αριθμό ή κλάσμα (π.χ. 3/4). Μετά τη λύση φαίνεται αν ήταν σωστή.</li>
+<li><strong>💡 Βοήθεια:</strong> τρία βήματα. <strong>👁 Λύση:</strong> εφαρμόζει μια λύση, αλλά η δραστηριότητα δεν μετρά ως λυμένη. <strong>↺ Από την αρχή:</strong> η δραστηριότητα ξεκινά ξανά.</li>
+<li>Η πρόοδος (✓) αποθηκεύεται στον φυλλομετρητή της συσκευής.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s9"><span class="n">9</span>✏️ Δικές μου δραστηριότητες</h2>
+<p>Σε κάθε εργαστήριο μπορείτε να φτιάξετε <strong>δικές σας δραστηριότητες</strong> με αυτόματο έλεγχο, όπως οι έτοιμες.</p>
+<ol>
+<li>Στη λίστα αριστερά πατήστε <strong>➕ Νέα δραστηριότητα</strong>. Η δραστηριότητα θα ανήκει στο εργαστήριο που είναι ανοιχτό.</li>
+<li>Γράψτε <strong>τίτλο</strong>, <strong>βαθμίδα</strong> και <strong>εκφώνηση</strong> για τον μαθητή.</li>
+<li><strong>① Αρχική κατάσταση:</strong> ρυθμίστε το εργαστήριο (κάτω μέρος της οθόνης) όπως θα το βρει ο μαθητής, για παράδειγμα ένα μέτρο με μία νότα ή μια μελωδία προς μετασχηματισμό. Πατήστε <strong>📌 Κράτα ως αρχική</strong>.</li>
+<li><strong>② Λύση:</strong> φτιάξτε στο εργαστήριο τη σωστή λύση και πατήστε <strong>🎯 Κράτα ως λύση</strong>.</li>
+<li><strong>③ Έλεγχος:</strong> διαλέξτε πώς θα ελέγχεται η απάντηση:<ul>
+<li><strong>Ρυθμός:</strong> ακριβώς ίδιος ρυθμός ή απλώς γεμάτο μέτρο·</li>
+<li><strong>Πολυρυθμοί:</strong> ίδιες ρυθμίσεις, ίδιο ΕΚΠ ή ίδιοι κοινοί παλμοί·</li>
+<li><strong>Χορδή:</strong> η γέφυρα στη θέση της λύσης·</li>
+<li><strong>Κύματα:</strong> οι τιμές που άλλαξαν (συχνότητα, πλάτος, φάση ή αρμονικές)·</li>
+<li><strong>Σύνθεση:</strong> ακριβώς ίδια μελωδία, ίδια μελωδία σε οποιαδήποτε μεταφορά, ή αρκετά γεμάτα μέτρα· αν η λύση έχει 2η φωνή, ελέγχεται κι αυτή·</li>
+<li><strong>Μικρόφωνο:</strong> δεν χρειάζονται ① και ②· ορίζετε τον <strong>λόγο συχνοτήτων</strong> δύο νοτών (π.χ. πέμπτη 3/2) και την ανοχή.</li>
+</ul>
+</li>
+<li>Επιλογές:<ul>
+<li>ο μαθητής πρέπει να <strong>πατήσει ▶ και να ακούσει</strong>·</li>
+<li>κουμπί <strong>🔊 Άκου τον στόχο</strong> για ακουστική υπαγόρευση (Ρυθμός, Χορδή, Σύνθεση)·</li>
+<li><strong>κλείδωμα</strong> των αρχικών νοτών (Ρυθμός) ή των ρυθμίσεων που δεν αλλάζουν (Πολυρυθμοί, Κύματα).</li>
+</ul>
+</li>
+<li>Προαιρετικά: <strong>🔮 πρόβλεψη</strong> (ερώτηση, σωστή απάντηση ως αριθμός ή κλάσμα, ανοχή) και έως <strong>3 βοήθειες</strong>.</li>
+<li><strong>💾 Αποθήκευση.</strong> Η εφαρμογή ελέγχει ότι η λύση περνά τον έλεγχο και ότι η αρχική κατάσταση δεν τον περνά. Η δραστηριότητα ανοίγει αμέσως για δοκιμή και εμφανίζεται στη λίστα με την ένδειξη <strong>✏️ δική μου</strong>.</li>
+</ol>
+<p><strong>Διαχείριση (📁 Οι δικές μου):</strong></p>
+<ul>
+<li><strong>▶ Άνοιγμα</strong>, <strong>✏️ Επεξεργασία</strong> και <strong>🗑 Διαγραφή</strong> κάθε δραστηριότητας. Η επεξεργασία γίνεται και με το κουμπί <strong>✏️ Επεξεργασία</strong> μέσα στη δραστηριότητα.</li>
+<li>Οι δραστηριότητες <strong>αποθηκεύονται στον φυλλομετρητή της συσκευής</strong>.</li>
+<li><strong>⬇ Εξαγωγή</strong> όλων ή μίας σε αρχείο <strong>.json</strong>, και <strong>⬆ Εισαγωγή</strong> από αρχείο. Έτσι τις μεταφέρετε σε άλλη συσκευή ή τις μοιράζεστε με μαθητές και συναδέλφους, για παράδειγμα μέσω eClass ή email.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s10"><span class="n">10</span>Τεχνικά</h2>
+<ul>
+<li>Ένα αυτόνομο αρχείο HTML για υπολογιστή, διαδραστικό πίνακα ή tablet.</li>
+<li>Ο ήχος ξεκινά μετά από το πρώτο κλικ, γιατί έτσι ορίζουν οι φυλλομετρητές.</li>
+<li>Συνιστάται μέτρια ένταση, ιδίως με ακουστικά, και ειδικά στα εργαστήρια των κυμάτων.</li>
+</ul>
+  </main>
+</div>
+</body>
+</html>

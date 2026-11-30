@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Το εργαστήριο του λύτη: Οδηγίες χρήσης</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2a2a; --muted:#5d6666; --line:#dfe4e4; --accent:#2a8a7a; --accent-soft:#dcefeb; --gold:#e0a93a; --gold-soft:#fbeed3; --bg:#f3f5f5; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans',system-ui,Arial,sans-serif; font-size:17px; line-height:1.6; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); max-width:1240px; margin:0 auto; gap:28px; padding:28px 24px 60px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } nav.toc { position:static !important; } }
+  nav.toc { position:sticky; top:20px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; font-size:15px; }
+  nav.toc b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.1em; color:var(--accent); }
+  nav.toc ol { margin:0; padding-left:20px; } nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--ink); text-decoration:none; } nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+  nav.toc .print { margin-top:14px; width:100%; padding:8px; border-radius:10px; border:1.5px solid #cfd5d5; background:#fff; cursor:pointer; font:500 14px 'Noto Sans',sans-serif; }
+  main { background:#fff; border:1px solid var(--line); border-radius:18px; padding:36px 44px 48px; }
+  @media (max-width:600px) { main { padding:24px 18px; } }
+  header.title { display:flex; gap:18px; align-items:center; margin-bottom:8px; }
+  h1 { font-family:'Noto Serif',Georgia,serif; font-size:clamp(26px,3.4vw,38px); line-height:1.2; margin:0; }
+  .byline { color:var(--muted); font-size:14.5px; margin:6px 0 22px; }
+  .lead p { font-size:18.5px; }
+  h2 { font-size:25px; margin:44px 0 12px; padding-top:8px; border-top:2px solid var(--accent-soft); display:flex; gap:12px; align-items:baseline; }
+  h2 .n { flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-size:17px; display:inline-flex; align-items:center; justify-content:center; transform:translateY(-2px); }
+  p { margin:10px 0; } ul,ol { padding-left:24px; } li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:15.5px; display:block; overflow-x:auto; }
+  th,td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--accent-soft); color:#1e5c52; }
+  tr:nth-child(even) td { background:#fafbfb; }
+  td:first-child { font-weight:600; }
+  code { background:#f1f4f4; border-radius:5px; padding:0 5px; }
+  .back { display:inline-block; margin-top:30px; font-size:14px; color:var(--accent); }
+  @media print { body { background:#fff; font-size:11.5pt; } .layout { display:block; padding:0; } nav.toc,.back { display:none; } main { border:none; padding:0; } h2 { break-after:avoid; } table { break-inside:avoid; display:table; } }
+  h3 { font-size:19px; margin:26px 0 6px; color:#1e5c52; }
+  .lead2 { background:#dcefea; border:1px solid #b6dcd4; border-radius:12px; padding:10px 14px; margin:12px 0 18px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Περιεχόμενα">
+    <b>ΠΕΡΙΕΧΟΜΕΝΑ</b>
+    <ol>
+<li><a href="#s1">Η οθόνη</a></li>
+<li><a href="#s2">Οι τέσσερις φάσεις</a></li>
+<li><a href="#s3">🛤️ Πολλοί δρόμοι και αστέρια</a></li>
+<li><a href="#s4">🗺️ Αποστολές</a></li>
+<li><a href="#s5">📓 Ημερολόγιο λύτη</a></li>
+<li><a href="#s6">✏️ Δικά μου προβλήματα και αποστολές</a></li>
+<li><a href="#s7">Γράφοντας εκφράσεις</a></li>
+<li><a href="#s8">Τεχνικά</a></li>
+    </ol>
+    <button class="print" onclick="window.print()">🖨 Εκτύπωση / PDF</button>
+  </nav>
+  <main id="top">
+    <header class="title">
+      <span style="font-size:44px" aria-hidden="true">🧩</span>
+      <h1>Το εργαστήριο του λύτη: Οδηγίες χρήσης</h1>
+    </header>
+    <p class="lead">Το <strong>Εργαστήριο του λύτη</strong> είναι μια διαδραστική εφαρμογή <strong>επίλυσης προβλημάτων</strong> (problem solving) για μαθητές Δημοτικού, Γυμνασίου και Λυκείου. Ασκεί την ικανότητα να <strong>κατανοείς</strong> ένα άγνωστο πρόβλημα, να <strong>επιλέγεις στρατηγική</strong>, να την <strong>εκτελείς</strong> και να <strong>ελέγχεις</strong> τη λύση.</p>
+    
+
+<p>Είναι ένα αρχείο html που ανοίγει σε κάθε σύγχρονο φυλλομετρητή (Chrome, Edge, Firefox, Safari), σε υπολογιστή ή tablet, και λειτουργεί <strong>χωρίς σύνδεση στο διαδίκτυο</strong>. Η πρόοδος αποθηκεύεται στον φυλλομετρητή.</p>
+<h2 id="s1"><span class="n">1</span>Η οθόνη</h2>
+<p>Στην κεφαλίδα υπάρχουν τρεις ενότητες:</p>
+<table>
+<thead>
+<tr>
+<th>Ενότητα</th>
+<th>Τι περιέχει</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🧩 <strong>Εργαστήριο</strong></td>
+<td>19 προβλήματα (7 Δημοτικού, 6 Γυμνασίου, 6 Λυκείου), το καθένα με τις 4 φάσεις του Polya</td>
+</tr>
+<tr>
+<td>🛤️ <strong>Πολλοί δρόμοι</strong></td>
+<td>Ο χάρτης στρατηγικών: κάθε πρόβλημα με κάθε στρατηγική, σύγκριση δρόμων και δίδυμα προβλήματα</td>
+</tr>
+<tr>
+<td>🗺️ <strong>Αποστολές</strong></td>
+<td>3 ιστορίες με 6 σταθμούς η καθεμία· η λύση κάθε σταθμού ανοίγει τον επόμενο</td>
+</tr>
+</tbody>
+</table>
+<p>Αριστερά είναι η λίστα, με φίλτρο βαθμίδας και τα αστέρια κάθε προβλήματος. Στο κινητό η λίστα ανοίγει με το κουμπί <strong>📚 Λίστα</strong>.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s2"><span class="n">2</span>Οι τέσσερις φάσεις</h2>
+<h3>① Κατανοώ</h3>
+<ul>
+<li><strong>Σήμανση της εκφώνησης.</strong> Οι υπογραμμισμένες φράσεις της εκφώνησης αλλάζουν χαρακτηρισμό σε κάθε πάτημα: <strong>Δεδομένο → Ζητούμενο → Συνθήκη → Περιττό</strong>.</li>
+<li>Δεδομένο: αριθμός ή γεγονός που μας δίνεται.</li>
+<li>Ζητούμενο: αυτό που ψάχνουμε.</li>
+<li>Συνθήκη: κανόνας ή περιορισμός που πρέπει να ισχύει.</li>
+<li>Περιττό: πληροφορία που δεν χρειάζεται για τη λύση. Κάθε πρόβλημα έχει μία τέτοια σκόπιμα!</li>
+<li><strong>Παράφραση.</strong> Ο μαθητής διαλέγει ποια πρόταση λέει το πρόβλημα με άλλα λόγια. Οι λάθος επιλογές εξηγούν γιατί είναι λάθος.</li>
+<li><strong>Εκτίμηση.</strong> Γράφει μια πρώτη εκτίμηση (έναν αριθμό). Στη φάση 4 τη συγκρίνει με την απάντηση.</li>
+</ul>
+<p>Με το <strong>✔ Έλεγχος κατανόησης</strong> η εφαρμογή λέει πόσες φράσεις λείπουν ή είναι λάθος. Από τη δεύτερη προσπάθεια σημειώνει με κόκκινο περίγραμμα τις λάθος φράσεις.</p>
+<h3>② Σχεδιάζω</h3>
+<p>Ο μαθητής διαλέγει μία από τις <strong>8 στρατηγικές</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Στρατηγική</th>
+<th>Το εργαλείο της εφαρμογής</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✏️ Σχήμα / προσομοίωση</td>
+<td>Κινούμενη σκηνή με ολισθητές (σαλιγκάρι, τρένα, δεξαμενή, σκάλα…), σχεδίαση γραμμών, κατασκευή διαδρομών, ρίψεις ζαριού</td>
+</tr>
+<tr>
+<td>📋 Πίνακας</td>
+<td>Πίνακας τιμών που συμπληρώνεται γραμμή γραμμή· οι γραμμές που ικανοποιούν τη συνθήκη φωτίζονται</td>
+</tr>
+<tr>
+<td>🎯 Δοκιμή και έλεγχος</td>
+<td>Ο μαθητής γράφει μια δοκιμή και βλέπει τις συνέπειες: «λιγότερα ↑», «περισσότερα ↓» ή ✓</td>
+</tr>
+<tr>
+<td>▭ Μοντέλο με ράβδους</td>
+<td>Ράβδοι χωρισμένες σε ίσα κομμάτια, με καθοδηγούμενα βήματα</td>
+</tr>
+<tr>
+<td>🌳 Συστηματική καταγραφή</td>
+<td>Λίστα ανά περίπτωση, πλέγμα διασταυρώσεων (τρίγωνο του Pascal), δέντρο πιθανοτήτων</td>
+</tr>
+<tr>
+<td>⏪ Εργασία προς τα πίσω</td>
+<td>Αλυσίδα ενεργειών· ο μαθητής διαλέγει την αντίστροφη πράξη και γράφει την προηγούμενη τιμή</td>
+</tr>
+<tr>
+<td>🔍 Απλούστερο πρόβλημα &amp; μοτίβο</td>
+<td>Μικρότερες περιπτώσεις με σχήμα, διαφορές και έλεγχος κανόνα (τύπου)</td>
+</tr>
+<tr>
+<td>𝑥 Εξίσωση / τύπος</td>
+<td>Επιλογή του αγνώστου, γραφή εξίσωσης ή τύπου με αυτόματο έλεγχο, λύση ή γράφημα</td>
+</tr>
+</tbody>
+</table>
+<p>Κάθε επιλογή παίρνει σχόλιο: 👍 <strong>καλή επιλογή</strong>, 🤔 <strong>μπορεί να δουλέψει, αλλά…</strong>, ή ✋ <strong>δεν ταιριάζει εδώ</strong>. Με τις στρατηγικές που δεν ταιριάζουν ο μαθητής δεν μπορεί να προχωρήσει. Διαβάζει όμως γιατί.</p>
+<h3>③ Εκτελώ</h3>
+<p>Ο μαθητής δουλεύει με το εργαλείο της στρατηγικής και γράφει την απάντηση στο πλαίσιο <strong>🏁 Η απάντησή μου</strong>.</p>
+<ul>
+<li>Αν η απάντηση είναι λάθος, η εφαρμογή δείχνει ποιες συνθήκες δεν ικανοποιούνται (π.χ. «Πόδια: 30, χρειάζονται 32»), <strong>χωρίς να αποκαλύπτει τη λύση</strong>.</li>
+<li>Σε γνωστά λάθη δίνει στοχευμένο σχόλιο, π.χ. «σε κλειστό φράχτη ο τελευταίος πάσσαλος συμπίπτει με τον πρώτο».</li>
+<li>Ο σύνδεσμος <strong>αλλαγή στρατηγικής</strong> επιτρέπει να γυρίσει στη φάση 2 χωρίς να χαθεί η δουλειά του.</li>
+<li>Οι <strong>💡 Βοήθειες</strong> (3 ανά πρόβλημα) ανοίγουν σταδιακά.</li>
+</ul>
+<h3>④ Ελέγχω</h3>
+<ul>
+<li><strong>α. Έλεγχος στην αρχική κατάσταση:</strong> όλες οι συνθήκες του προβλήματος, με την απάντηση του μαθητή, και η αντίστοιχη εικόνα.</li>
+<li><strong>β. Λογική απάντηση;</strong> Σύγκριση με την εκτίμηση της φάσης 1.</li>
+<li><strong>γ. Γενίκευση:</strong> μια νέα ερώτηση με την ίδια ιδέα, π.χ. «κι αν ήταν 100 κεφάλια;». Σε κάποια προβλήματα ζητείται κανόνας με μεταβλητή (π.χ. <code>n*(n-1)/2</code>). Μετά από δύο λάθος προσπάθειες εμφανίζεται «Δείξε μου την απάντηση».</li>
+<li><strong>δ. Αναστοχασμός:</strong> τι βοήθησε, αν θα ξαναχρησιμοποιούσε τη στρατηγική, και ελεύθερο κείμενο.</li>
+</ul>
+<p>Με την <strong>🏁 Ολοκλήρωση</strong> το πρόβλημα παίρνει το πρώτο ★.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s3"><span class="n">3</span>🛤️ Πολλοί δρόμοι και αστέρια</h2>
+<table>
+<thead>
+<tr>
+<th>Αστέρια</th>
+<th>Πώς κερδίζονται</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★</td>
+<td>Το πρόβλημα λύθηκε με τις 4 φάσεις</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Λύθηκε <strong>και με δεύτερη στρατηγική</strong> και έγινε η <strong>σύγκριση των δρόμων</strong> (χρόνος, προσπάθειες, βοήθειες· ποιος δρόμος είναι πιο κατανοητός, ποιος δουλεύει για μεγάλους αριθμούς)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Λύθηκε το <strong>δίδυμο πρόβλημα</strong>: η ίδια κατάσταση με νέους, τυχαίους αριθμούς</td>
+</tr>
+</tbody>
+</table>
+<p>Ο <strong>χάρτης στρατηγικών</strong> δείχνει, για κάθε πρόβλημα και στρατηγική: ✓ λύθηκε, ◯ ταιριάζει, △ μπορεί να δουλέψει, · δεν ταιριάζει. Με ένα πάτημα σε κελί ανοίγει το πρόβλημα με αυτόν τον δρόμο.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s4"><span class="n">4</span>🗺️ Αποστολές</h2>
+<table>
+<thead>
+<tr>
+<th>Αποστολή</th>
+<th>Βαθμίδα</th>
+<th>Σταθμοί</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🏝️ Το νησί του θησαυρού</td>
+<td>Δημοτικό</td>
+<td>σχεδία, σχοινί, εφόδια, χάρτης, κλειδαριά, μοιρασιά</td>
+</tr>
+<tr>
+<td>🚌 Η σχολική εκδρομή</td>
+<td>Γυμνάσιο</td>
+<td>λεωφορεία, κόστος, ώρα άφιξης, δωμάτια, πεζοπορία, αναμνηστικά</td>
+</tr>
+<tr>
+<td>🚀 Αποστολή στον Άρη</td>
+<td>Λύκειο</td>
+<td>οξυγόνο, παράθυρο εκτόξευσης, μπαταρία, επικοινωνία, θερμοκήπιο, προσεδάφιση</td>
+</tr>
+</tbody>
+</table>
+<p>Σε κάθε σταθμό ο μαθητής περνά από τέσσερα βήματα:</p>
+<ol>
+<li>① Απαντά στο «Τι ζητάμε;».</li>
+<li>② Διαλέγει στρατηγική.</li>
+<li>③ Υπολογίζει με το <strong>🧮 Πρόχειρο</strong> (π.χ. <code>0.84*4*210*1.1</code>) και, όπου υπάρχει, με το <strong>🧰 Εργαλείο</strong>.</li>
+<li>④ Βλέπει τον έλεγχο της λύσης του με όλες τις συνθήκες της ιστορίας.</li>
+</ol>
+<p>Οι απαντήσεις «περνούν» στους επόμενους σταθμούς. Για παράδειγμα, ο αριθμός των λεωφορείων χρησιμοποιείται στο κόστος. Τα <strong>ανοιχτά προβλήματα</strong> έχουν πολλές σωστές λύσεις: ελέγχεται αν η λύση τηρεί τους περιορισμούς. Στο τέλος δίνεται <strong>🏆 Δίπλωμα</strong> για εκτύπωση.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s5"><span class="n">5</span>📓 Ημερολόγιο λύτη</h2>
+<p>Συγκεντρώνει για κάθε πρόβλημα τις στρατηγικές που χρησιμοποιήθηκαν και τον αναστοχασμό του μαθητή, και μπορεί να εκτυπωθεί για τον φάκελο εργασιών.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s6"><span class="n">6</span>✏️ Δικά μου προβλήματα και αποστολές</h2>
+<h3>Νέο πρόβλημα (➕ Νέο πρόβλημα)</h3>
+<ol>
+<li><strong>Εκφώνηση με σήμανση.</strong> Επιλέξτε μια φράση και πατήστε <strong>Δεδομένο / Ζητούμενο / Συνθήκη / Περιττό</strong>. Στο κείμενο εμφανίζεται ως <code>[d:…]</code>, <code>[z:…]</code>, <code>[s:…]</code>, <code>[p:…]</code>.</li>
+<li><strong>Παραφράσεις:</strong> μία σωστή και δύο λάθος, με σχόλιο «γιατί είναι λάθος».</li>
+<li><strong>Απάντηση και άγνωστος:</strong> ο άγνωστος <code>x</code> είναι πάντα το ζητούμενο. Γράψτε τη σωστή ερμηνεία του και δύο λάθος.</li>
+<li><strong>Υπολογισμοί με το x:</strong> εκφράσεις που τροφοδοτούν τη «δοκιμή και έλεγχο», τον «πίνακα» και τον τελικό έλεγχο. Για παράδειγμα, <code>2*x + 4*(20 - x)</code> με στόχο 56.</li>
+<li><strong>Στρατηγικές:</strong> για καθεμία από τις 5 διαθέσιμες (δοκιμή και έλεγχος, πίνακας, εξίσωση, μοτίβο, προς τα πίσω), δηλώστε 👍 / 🤔 / ✋ και γράψτε σχόλιο. Το μοτίβο θέλει έκφραση με <code>n</code>. Το «προς τα πίσω» θέλει την αλυσίδα ενεργειών, π.χ. <code>÷ 2</code>, <code>x/2</code>, αντίστροφη <code>× 2</code>, και την τελική τιμή.</li>
+<li><strong>Γενίκευση και βοήθειες</strong> (προαιρετικά).</li>
+</ol>
+<p>Η <strong>προεπισκόπηση</strong> δείχνει την εκφώνηση με τη σήμανση και ελέγχει αυτόματα ότι η απάντηση ικανοποιεί όλους τους στόχους, ότι η αλυσίδα «προς τα πίσω» καταλήγει στην τελική τιμή κ.λπ. Η εξίσωση του μαθητή ελέγχεται αυτόματα: γίνεται δεκτή κάθε εξίσωση που έχει λύση τη σωστή απάντηση.</p>
+<h3>Νέα αποστολή (🗺️ Αποστολές → ➕ Νέα αποστολή)</h3>
+<p>Δίνετε τίτλο, εισαγωγή και όσους σταθμούς θέλετε. Κάθε σταθμός έχει:</p>
+<ul>
+<li>ιστορία και ερώτηση·</li>
+<li>το «Τι ζητάμε;», με μία σωστή και δύο λάθος απαντήσεις·</li>
+<li>την απάντηση (αριθμό) με μονάδα και ανοχή·</li>
+<li>τις κατάλληλες στρατηγικές·</li>
+<li>δύο βοήθειες.</li>
+</ul>
+<h3>Εξαγωγή και εισαγωγή</h3>
+<p>Από το <strong>📁 Τα δικά μου</strong> τα προβλήματα και οι αποστολές εξάγονται σε αρχείο <code>.json</code> και εισάγονται σε άλλον υπολογιστή, π.χ. για να τα μοιραστείτε με συναδέλφους ή να τα δώσετε στους μαθητές.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s7"><span class="n">7</span>Γράφοντας εκφράσεις</h2>
+<table>
+<thead>
+<tr>
+<th>Θέλω</th>
+<th>Γράφω</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>επί</td>
+<td><code>*</code> ή απλώς <code>2x</code>, <code>2(x+1)</code>, <code>n(n-3)</code></td>
+</tr>
+<tr>
+<td>διά</td>
+<td><code>/</code> ή <code>:</code></td>
+</tr>
+<tr>
+<td>δύναμη</td>
+<td><code>^</code>, π.χ. <code>x^2</code>, <code>1.05^n</code></td>
+</tr>
+<tr>
+<td>ρίζα</td>
+<td><code>sqrt(...)</code></td>
+</tr>
+<tr>
+<td>δεκαδικός</td>
+<td><code>0.84</code> ή <code>0,84</code></td>
+</tr>
+<tr>
+<td>λογάριθμος</td>
+<td><code>ln(...)</code>, <code>log(...)</code></td>
+</tr>
+</tbody>
+</table>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s8"><span class="n">8</span>Τεχνικά</h2>
+<ul>
+<li>Ένα αρχείο, χωρίς εγκατάσταση και χωρίς σύνδεση στο διαδίκτυο.</li>
+<li>Η πρόοδος, τα αστέρια, το ημερολόγιο και τα δικά σας προβλήματα αποθηκεύονται στον φυλλομετρητή της συσκευής. Μηδενισμός: «μηδενισμός προόδου» κάτω από τη λίστα.</li>
+<li>Εκτύπωση: το ημερολόγιο και το δίπλωμα τυπώνονται με το κουμπί 🖨.</li>
+</ul>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Μιλώ Μαθηματικά: Οδηγίες χρήσης</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2a2a; --muted:#5d6666; --line:#dfe4e4; --accent:#2a8a7a; --accent-soft:#dcefeb; --gold:#e0a93a; --gold-soft:#fbeed3; --bg:#f3f5f5; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans',system-ui,Arial,sans-serif; font-size:17px; line-height:1.6; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); max-width:1240px; margin:0 auto; gap:28px; padding:28px 24px 60px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } nav.toc { position:static !important; } }
+  nav.toc { position:sticky; top:20px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; font-size:15px; }
+  nav.toc b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.1em; color:var(--accent); }
+  nav.toc ol { margin:0; padding-left:20px; } nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--ink); text-decoration:none; } nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+  nav.toc .print { margin-top:14px; width:100%; padding:8px; border-radius:10px; border:1.5px solid #cfd5d5; background:#fff; cursor:pointer; font:500 14px 'Noto Sans',sans-serif; }
+  main { background:#fff; border:1px solid var(--line); border-radius:18px; padding:36px 44px 48px; }
+  @media (max-width:600px) { main { padding:24px 18px; } }
+  header.title { display:flex; gap:18px; align-items:center; margin-bottom:8px; }
+  h1 { font-family:'Noto Serif',Georgia,serif; font-size:clamp(26px,3.4vw,38px); line-height:1.2; margin:0; }
+  .byline { color:var(--muted); font-size:14.5px; margin:6px 0 22px; }
+  .lead p { font-size:18.5px; }
+  h2 { font-size:25px; margin:44px 0 12px; padding-top:8px; border-top:2px solid var(--accent-soft); display:flex; gap:12px; align-items:baseline; }
+  h2 .n { flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-size:17px; display:inline-flex; align-items:center; justify-content:center; transform:translateY(-2px); }
+  p { margin:10px 0; } ul,ol { padding-left:24px; } li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:15.5px; display:block; overflow-x:auto; }
+  th,td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--accent-soft); color:#1e5c52; }
+  tr:nth-child(even) td { background:#fafbfb; }
+  td:first-child { font-weight:600; }
+  code { background:#f1f4f4; border-radius:5px; padding:0 5px; }
+  .back { display:inline-block; margin-top:30px; font-size:14px; color:var(--accent); }
+  @media print { body { background:#fff; font-size:11.5pt; } .layout { display:block; padding:0; } nav.toc,.back { display:none; } main { border:none; padding:0; } h2 { break-after:avoid; } table { break-inside:avoid; display:table; } }
+  h3 { font-size:19px; margin:26px 0 6px; color:#1e5c52; }
+  .lead2 { background:#dcefea; border:1px solid #b6dcd4; border-radius:12px; padding:10px 14px; margin:12px 0 18px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Περιεχόμενα">
+    <b>ΠΕΡΙΕΧΟΜΕΝΑ</b>
+    <ol>
+<li><a href="#s1">Οι τρεις ενότητες</a></li>
+<li><a href="#s2">Τα είδη των στοιχείων</a></li>
+<li><a href="#s3">📖 Το λεξικό</a></li>
+<li><a href="#s4">📓 Ημερολόγιο επικοινωνίας</a></li>
+<li><a href="#s5">✏️ Δικές μου δραστηριότητες και όροι</a></li>
+<li><a href="#s6">Γράφοντας σύμβολα</a></li>
+<li><a href="#s7">Τεχνικά</a></li>
+    </ol>
+    <button class="print" onclick="window.print()">🖨 Εκτύπωση / PDF</button>
+  </nav>
+  <main id="top">
+    <header class="title">
+      <span style="font-size:44px" aria-hidden="true">💬</span>
+      <h1>Μιλώ Μαθηματικά: Οδηγίες χρήσης</h1>
+    </header>
+    <p class="lead">Το <strong>Μιλώ Μαθηματικά</strong> είναι μια διαδραστική εφαρμογή για μαθητές Δημοτικού, Γυμνασίου και Λυκείου. Ενισχύει τη <strong>μαθηματική επικοινωνία</strong>: την ικανότητα να εκφράζει κανείς μαθηματικές ιδέες με σαφήνεια, γραπτά και προφορικά, χρησιμοποιώντας σωστή ορολογία και σωστά σύμβολα.</p>
+    
+
+<p>Είναι ένα αρχείο html που ανοίγει σε κάθε σύγχρονο φυλλομετρητή, σε υπολογιστή ή tablet, και λειτουργεί <strong>χωρίς σύνδεση στο διαδίκτυο</strong>.</p>
+<h2 id="s1"><span class="n">1</span>Οι τρεις ενότητες</h2>
+<table>
+<thead>
+<tr>
+<th>Ενότητα</th>
+<th>Τι περιέχει</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔤 <strong>Μεταφραστής</strong></td>
+<td>15 δραστηριότητες: λόγια → σύμβολα, σύμβολα → λόγια, σχήμα → σύμβολα, σύμβολα → σχήμα, γράφημα ↔ τύπος</td>
+</tr>
+<tr>
+<td>💬 <strong>Εξήγησέ το</strong></td>
+<td>15 δραστηριότητες: ο λάθος δάσκαλος, λύση βήμα βήμα με συνδετικές λέξεις, το τηλέφωνο, ο καθρέφτης ορολογίας, η προφορική εξήγηση</td>
+</tr>
+<tr>
+<td>📖 <strong>Λεξικό</strong></td>
+<td>Το προσωπικό λεξικό του μαθητή (81 όροι σε 6 κατηγορίες), που μεγαλώνει από τις δραστηριότητες</td>
+</tr>
+</tbody>
+</table>
+<p>Κάθε ενότητα έχει 5 δραστηριότητες ανά βαθμίδα. Κάθε δραστηριότητα έχει 4 στοιχεία, που λύνονται με τη σειρά.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s2"><span class="n">2</span>Τα είδη των στοιχείων</h2>
+<table>
+<thead>
+<tr>
+<th>Είδος</th>
+<th>Τι κάνει ο μαθητής</th>
+<th>Πώς ελέγχεται</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✍️ <strong>Λόγια → σύμβολα</strong></td>
+<td>Γράφει μια παράσταση, εξίσωση ή ανίσωση, π.χ. «το τριπλάσιο ενός αριθμού ελαττωμένο κατά 5» → <code>3x − 5</code>. Έχει πληκτρολόγιο συμβόλων (·, :, ², √, ≤, ≥…) και ζωντανή προεπισκόπηση.</td>
+<td>Γίνεται δεκτή <strong>κάθε ισοδύναμη γραφή</strong> (π.χ. <code>2(x+3)</code> και <code>2x+6</code>, <code>12&gt;7</code> και <code>7&lt;12</code>). Στις αριθμητικές παραστάσεις πρέπει να φαίνονται οι αριθμοί του προβλήματος, όχι μόνο το αποτέλεσμα. Ξεχωρίζει το <code>&lt;</code> από το <code>≤</code>.</td>
+</tr>
+<tr>
+<td>🧩 <strong>Σύμβολα → λόγια</strong></td>
+<td>Φτιάχνει την πρόταση με πλακίδια-λέξεις, π.χ. <code>2(x + 3)</code> → «Το διπλάσιο του αθροίσματος του x και του 3». Υπάρχουν και λέξεις-παγίδες.</td>
+<td>Ακριβής πρόταση</td>
+</tr>
+<tr>
+<td>☑️ <strong>Επιλογή / πολλαπλή επιλογή</strong></td>
+<td>Διαλέγει διατύπωση, σχήμα ή όλες τις σωστές σχέσεις ενός σχήματος (π.χ. <code>ΑΒ = ΑΓ</code>, <code>ΑΜ ⊥ ΒΓ</code>).</td>
+<td>Κάθε λάθος επιλογή εξηγείται</td>
+</tr>
+<tr>
+<td>🧑‍🏫 <strong>Ο λάθος δάσκαλος</strong></td>
+<td>Διαβάζει μια εξήγηση με λάθη και ανακρίβειες («κοιτάζω τον πάνω αριθμό», «το 7 πάει απέναντι», «3x + 2x = 5x²»), πατά τις λάθος φράσεις και διαλέγει τη σωστή διατύπωση.</td>
+<td>Πρέπει να βρει όλα τα λάθη</td>
+</tr>
+<tr>
+<td>🪜 <strong>Βήμα βήμα</strong></td>
+<td>Βάζει σε σειρά τις κάρτες μιας λύσης ή απόδειξης και διαλέγει τη συνδετική λέξη ανάμεσά τους (επειδή / άρα / τότε / δηλαδή / —).</td>
+<td>Πρώτα η σειρά, μετά οι συνδετικές λέξεις, κατά λογική κατηγορία (αιτία, συμπέρασμα, επόμενο βήμα…)</td>
+</tr>
+<tr>
+<td>📞 <strong>Το τηλέφωνο</strong></td>
+<td>Περιγράφει γραπτά ένα σχήμα ή γράφημα που μόνο αυτός βλέπει. Ο «φίλος» το σχεδιάζει με όσα κατάλαβε.</td>
+<td>Η εφαρμογή αναγνωρίζει όρους και αριθμούς. Δείχνει τι σχεδίασε ο φίλος και τι του έλειψε («6 τι; μέτρα; εκατοστά;»).</td>
+</tr>
+<tr>
+<td>🪞 <strong>Καθρέφτης ορολογίας</strong></td>
+<td>Γράφει ελεύθερα μια εξήγηση.</td>
+<td>Υπογραμμίζει με πράσινο τους μαθηματικούς όρους και με κίτρινο τις ανεπίσημες εκφράσεις, με πρόταση ακριβέστερης διατύπωσης («πάνω αριθμός» → αριθμητής, «μοιράζω» → διαιρώ, «βγαίνει» → η λύση είναι). Ελέγχει ότι η εξήγηση περιέχει τα απαραίτητα και έχει αρκετή έκταση.</td>
+</tr>
+<tr>
+<td>🎙️ <strong>Πες το δυνατά</strong></td>
+<td>Εξηγεί προφορικά σε συμμαθητή ή ηχογραφεί τον εαυτό του (όπου το επιτρέπει ο φυλλομετρητής) και ακούει.</td>
+<td>Αυτοαξιολόγηση με λίστα ελέγχου</td>
+</tr>
+</tbody>
+</table>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s3"><span class="n">3</span>📖 Το λεξικό</h2>
+<ul>
+<li>Κάθε στοιχείο έχει δικούς του <strong>όρους</strong>. Όταν λυθεί σωστά, οι όροι <strong>μπαίνουν στο λεξικό</strong> του μαθητή.</li>
+<li>Στον καθρέφτη και στο τηλέφωνο μπαίνουν επιπλέον όσοι όροι <strong>χρησιμοποίησε ο μαθητής</strong> στο κείμενό του.</li>
+<li>Μερικοί όροι (αντιστρόφως ανάλογα, άξονας συμμετρίας, μεσοκάθετος, όμοια σχήματα) είναι <strong>όροι-μπόνους</strong>: ξεκλειδώνονται μόνο όταν ο μαθητής τους χρησιμοποιήσει στα γραπτά του.</li>
+<li>Οι κλειδωμένοι όροι φαίνονται ως «🔒 ?», μαζί με την κατηγορία και τη βαθμίδα τους.</li>
+<li>Κάθε όρος έχει: <strong>σύμβολο</strong>, <strong>ορισμό</strong>, <strong>παράδειγμα</strong>, <strong>αντιπαράδειγμα ή «προσοχή»</strong>, και πότε ξεκλειδώθηκε.</li>
+<li><strong>✍️ Ο δικός μου ορισμός:</strong> ο μαθητής γράφει τον ορισμό με δικά του λόγια.</li>
+<li><strong>🚫 Ταμπού:</strong> ο μαθητής εξηγεί τον όρο χωρίς τις απαγορευμένες λέξεις (και χωρίς τον ίδιο τον όρο). Πετυχημένο ταμπού = ⭐.</li>
+<li><strong>🎯 Κουίζ όρων:</strong> 8 ερωτήσεις από τους όρους του μαθητή (ορισμός → όρος, σύμβολο → όρος).</li>
+<li><strong>🖨 Εκτύπωση λεξικού:</strong> με τον επίσημο και τον δικό του ορισμό.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s4"><span class="n">4</span>📓 Ημερολόγιο επικοινωνίας</h2>
+<p>Η εφαρμογή δεν «καταλαβαίνει» το νόημα ενός ελεύθερου κειμένου (ελέγχει όρους, λέξεις-κλειδιά, σύμβολα και σειρά). Γι' αυτό όλα τα γραπτά του μαθητή μαζεύονται στο ημερολόγιο επικοινωνίας, που εκτυπώνεται για τον φάκελο εργασιών ή για συζήτηση στην τάξη:</p>
+<ul>
+<li>οι εξηγήσεις του καθρέφτη·</li>
+<li>οι περιγραφές του τηλεφώνου·</li>
+<li>οι σημειώσεις των προφορικών εξηγήσεων·</li>
+<li>τα ταμπού.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s5"><span class="n">5</span>✏️ Δικές μου δραστηριότητες και όροι</h2>
+<ul>
+<li><strong>➕ Νέα δραστηριότητα:</strong> τίτλος, βαθμίδα, ενότητα, εισαγωγή, και όσα στοιχεία θέλετε από 8 είδη (όλα εκτός από το «τηλέφωνο»). Σε κάθε στοιχείο διαλέγετε ποιοι όροι μπαίνουν στο λεξικό.</li>
+<li><strong>Λόγια → σύμβολα:</strong> γράφετε τη σωστή απάντηση (π.χ. <code>3x-5</code> ή <code>x+(x+3)=27</code>), τις μεταβλητές, τους αριθμούς που πρέπει να εμφανίζονται και μια βοήθεια. Η εφαρμογή ελέγχει ότι η απάντηση περνά τον δικό της έλεγχο.</li>
+<li><strong>Λάθος δάσκαλος:</strong> φράσεις με τη σειρά. Στις λάθος φράσεις δίνετε τη διόρθωση, δύο λάθος εναλλακτικές και την εξήγηση.</li>
+<li><strong>Βήμα βήμα:</strong> κάρτες στη σωστή σειρά και η κατηγορία συνδετικής λέξης ανάμεσά τους.</li>
+<li><strong>Καθρέφτης:</strong> απαιτήσεις, μία ανά γραμμή, στη μορφή «ετικέτα | ρίζα/ρίζα» (χωρίς τόνους), π.χ. <code>κοινός παρονομαστής | κοιν/ισοδυναμ</code>.</li>
+<li><strong>➕ Νέος όρος</strong> (στο 📖 Λεξικό): όρος, σύμβολο, κατηγορία, βαθμίδα, ορισμός, παράδειγμα, αντιπαράδειγμα, ρίζες για αναγνώριση στο κείμενο, λέξεις-ταμπού.</li>
+<li><strong>📁 Οι δικές μου:</strong> εξαγωγή και εισαγωγή δραστηριοτήτων και όρων σε αρχείο <code>.json</code>.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s6"><span class="n">6</span>Γράφοντας σύμβολα</h2>
+<table>
+<thead>
+<tr>
+<th>Θέλω</th>
+<th>Γράφω (ή πατάω στο πληκτρολόγιο)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>επί</td>
+<td><code>·</code> ή <code>*</code> ή απλώς <code>2x</code>, <code>2(x+3)</code></td>
+</tr>
+<tr>
+<td>διά</td>
+<td><code>:</code> ή <code>/</code></td>
+</tr>
+<tr>
+<td>δύναμη</td>
+<td><code>^</code> ή <code>²</code>, π.χ. <code>x^2</code>, <code>x²</code></td>
+</tr>
+<tr>
+<td>ρίζα</td>
+<td><code>√(...)</code></td>
+</tr>
+<tr>
+<td>δεκαδικός</td>
+<td><code>2,5</code> ή <code>2.5</code></td>
+</tr>
+<tr>
+<td>σχέσεις</td>
+<td><code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>≤</code>, <code>≥</code></td>
+</tr>
+</tbody>
+</table>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s7"><span class="n">7</span>Τεχνικά</h2>
+<ul>
+<li>Ένα αρχείο, χωρίς εγκατάσταση και χωρίς σύνδεση στο διαδίκτυο.</li>
+<li>Η ηχογράφηση χρειάζεται άδεια για το μικρόφωνο και κρατιέται μόνο όσο είναι ανοιχτή η σελίδα: δεν αποθηκεύεται και δεν στέλνεται πουθενά.</li>
+<li>Η πρόοδος, το λεξικό, το ημερολόγιο και τα δικά σας στοιχεία αποθηκεύονται στον φυλλομετρητή της συσκευής. Μηδενισμός: «μηδενισμός προόδου» κάτω από τη λίστα.</li>
+</ul>
+  </main>
+</div>
+</body>
+</html>
