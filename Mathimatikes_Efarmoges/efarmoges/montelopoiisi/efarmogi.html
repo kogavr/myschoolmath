@@ -111,7 +111,7 @@ table.dt td.df{color:#8a5a00}table.dt td.rt{color:#7a3db8}
 .errbar{height:10px;background:#eceef4;border-radius:6px;overflow:hidden}.errbar div{height:10px;border-radius:6px}
 .formula{font:700 18px var(--mono);color:var(--nav);background:#f4f8fa;border-radius:10px;padding:6px 12px;display:inline-block}
 .calc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#f7f7fb;border-radius:10px;padding:6px 10px;margin-top:8px}.calc input{width:90px;padding:4px 6px;border:1px solid #cfd4e2;border-radius:7px;font:600 14px var(--mono)}
-.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ans input{width:130px;padding:8px;font:700 18px var(--mono);border:1px solid #cfd4e2;border-radius:10px}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ans input::placeholder{font:500 15px 'Segoe UI',system-ui,sans-serif}.ans input{width:130px;padding:8px;font:700 18px var(--mono);border:1px solid #cfd4e2;border-radius:10px}
 @keyframes swing{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--nav);color:#fff;padding:9px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw}
 #toast.show{opacity:1}
@@ -262,7 +262,7 @@ const ACTS = [
   xl: 'οριζόντια απόσταση', xu: 'm', yl: 'ύψος', yu: 'm', tf: 'quad', tp: [-0.15, 1.5, 2], x0: 0, x1: 6, step: 1, nz: 0.02, dec: 2, minPts: 5, qt: 'x', qy: 0, qr: [6, 25], tolP: 4, fitTol: 3, acc: ['quad'], wrong: 'Η μπάλα ανεβαίνει και θα κατέβει: χρειάζεσαι παραβολή με τρεις παραμέτρους. Ξεκινά από ύψος 2 m (γ) και η καμπύλη ανοίγει προς τα κάτω (α < 0).',
   choice: { q: 'Τι αγνοεί αυτό το μοντέλο;', opts: [{ t: 'Την αντίσταση του αέρα και τον αέρα που φυσάει. Με αυτά η τροχιά δεν είναι ακριβώς παραβολή, και η μπάλα πέφτει λίγο πιο κοντά.', ok: true }, { t: 'Τη βαρύτητα.', why: 'Η βαρύτητα είναι ακριβώς αυτό που κάνει την τροχιά παραβολή (α < 0).' }, { t: 'Τίποτα: η μπάλα κινείται ακριβώς σε παραβολή.', why: 'Είναι μια πολύ καλή προσέγγιση, αλλά κάθε μοντέλο απλοποιεί την πραγματικότητα.' }] },
   hints: ['Οι 2ες διαφορές είναι σταθερές και αρνητικές: δευτεροβάθμια με α < 0.', 'Ρύθμισε γ = 2 (ύψος εκτόξευσης). Η κορυφή είναι κοντά στο x = 5.', 'Λύσε −0,15x² + 1,5x + 2 = 0: x ≈ 11,2 m.'] },
-{ id: 'l2', lv: 'L', title: 'Ο καφές που κρυώνει', sc: 'coffee', story: 'Ένας καφής 90 °C αφήνεται σε δωμάτιο 22 °C. Μετράς τη θερμοκρασία του κάθε 2 λεπτά, για 14 λεπτά.', q: 'Μετά από πόσα λεπτά θα έχει κρυώσει στους 30 °C;',
+{ id: 'l2', lv: 'L', title: 'Ο καφές που κρυώνει', sc: 'coffee', story: 'Ένας καφές 90 °C αφήνεται σε δωμάτιο 22 °C. Μετράς τη θερμοκρασία του κάθε 2 λεπτά, για 14 λεπτά.', q: 'Μετά από πόσα λεπτά θα έχει κρυώσει στους 30 °C;',
   xl: 'χρόνος', xu: 'min', yl: 'θερμοκρασία', yu: '°C', tf: 'lim', tp: [22, 68, 0.92], x0: 0, x1: 14, step: 2, nz: 0.15, dec: 1, minPts: 5, qt: 'x', qy: 30, qr: [14, 80], tolP: 6, fitTol: 3, acc: ['lim'], wrong: 'Ένα απλό εκθετικό μοντέλο ταιριάζει καλά στις μετρήσεις, αλλά «λέει» ότι ο καφές θα κρυώσει μέχρι τους 0 °C! Ο καφές πλησιάζει τη θερμοκρασία του δωματίου. Ποιο μοντέλο έχει όριο;',
   choice: { q: 'Γιατί χρειάζεται «εκθετική με όριο»;', opts: [{ t: 'Η διαφορά θερμοκρασίας από το δωμάτιο μικραίνει κάθε λεπτό κατά τον ίδιο λόγο (νόμος ψύξης του Newton). Έτσι η θερμοκρασία πλησιάζει τους 22 °C (το όριο γ) χωρίς να πέσει πιο κάτω.', ok: true }, { t: 'Γιατί ο καφές κρυώνει με σταθερό ρυθμό.', why: 'Οι διαφορές μικραίνουν: στην αρχή κρυώνει γρήγορα και μετά όλο και πιο αργά.' }, { t: 'Η απλή εκθετική είναι εξίσου καλή, αφού ταιριάζει στα σημεία.', why: 'Στα πρώτα 14 λεπτά ναι, αλλά προβλέπει 30 °C στα 20 λεπτά αντί για περίπου 26. Και κάποια στιγμή θα έλεγε ότι ο καφές έγινε πιο κρύος από το δωμάτιο!' }] },
   hints: ['Στο μοντέλο y = γ + α·βˣ, το γ είναι η θερμοκρασία στην οποία καταλήγει ο καφές.', 'γ = 22 (δωμάτιο), α = 90 − 22 = 68. Ρύθμισε μόνο το β.', 'Λύσε 22 + 68·0,92ˣ = 30 ⇒ x = ln(8/68)/ln(0,92) ≈ 25,7 λεπτά.'] },
@@ -291,11 +291,20 @@ const ACTS = [
   choice: { q: 'Πώς συνδέεται το πείραμα με τη ραδιενέργεια;', opts: [{ t: 'Κάθε πυρήνας (ζάρι) διασπάται τυχαία με σταθερή πιθανότητα σε κάθε χρονικό διάστημα. Έτσι μένει πάντα ο ίδιος λόγος (5/6), και ο «χρόνος υποδιπλασιασμού» είναι σταθερός (εδώ περίπου 3,8 ρίψεις).', ok: true }, { t: 'Τα ζάρια διασπώνται όλα μαζί μετά από 6 ρίψεις.', why: 'Η διάσπαση είναι τυχαία και σταδιακή: κάθε φορά φεύγει περίπου το 1/6 όσων έμειναν.' }, { t: 'Κάθε ρίψη φεύγει ο ίδιος αριθμός ζαριών (100).', why: 'Φεύγει το ίδιο ποσοστό, όχι ο ίδιος αριθμός: 100, μετά περίπου 83, μετά περίπου 69…' }] },
   hints: ['Λόγοι: κάθε φορά μένει περίπου το 0,83 (5/6).', 'Μοντέλο y = 600·(5/6)ˣ.', '(5/6)ˣ = 0,1 ⇒ x = ln 0,1 / ln(5/6) ≈ 12,6 ρίψεις.'] }
 ];
+/* Λίγα πρώτα δεδομένα για την εκτίμηση (τιμές x μέσα στην περιοχή μετρήσεων) */
+const CLUES = { d1: [6, 14], d2: [0, 3], d3: [1, 2, 3], d4: [0, 4], d5: [1, 2], g1: [100, 200], g2: [1, 2, 4], g3: [20, 30], g4: [0.4, 0.8, 1.2], g5: [0, 1000],
+  l1: [0, 2, 4], l2: [0, 6, 12], l3: [0, 1, 2], l4: [0, 4, 8], l5: [0, 2, 4], l6: [30, 60], l7: [0.2, 0.8], l8: [0, 1, 2] };
+ACTS.forEach(a => { if (CLUES[a.id]) a.clues = CLUES[a.id]; });
+
 
 /* ======================= ΜΗΧΑΝΗ ======================= */
 const S = { lvf: store.get('mm2.lvf', 'all'), done: store.get('mm2.done', {}), act: null, st: null, author: null, hint: 0 };
 const truthF = a => x => FAM[a.tf].fn(x, a.tp);
 function solveX(f, y, lo, hi) { const g = x => f(x) - y; let a = lo, b = hi, ga = g(a), gb = g(b); if (!Number.isFinite(ga) || !Number.isFinite(gb)) return null; if (ga * gb > 0) { const N = 400; for (let i = 1; i <= N; i++) { const x = lo + (hi - lo) * i / N, gx = g(x); if (Number.isFinite(gx) && ga * gx <= 0) { b = x; gb = gx; break; } a = x; ga = gx; if (i === N) return null; } } for (let k = 0; k < 80; k++) { const m = (a + b) / 2, gm = g(m); if (ga * gm <= 0) { b = m; gb = gm; } else { a = m; ga = gm; } } return (a + b) / 2; }
+const snapX = (a, x) => +Math.min(a.x1, Math.max(a.x0, a.x0 + Math.round((x - a.x0) / a.step) * a.step)).toFixed(6);
+function cluesOf(a) { let L = Array.isArray(a.clues) ? a.clues.filter(x => typeof x === 'number' && Number.isFinite(x) && x >= a.x0 - 1e-9 && x <= a.x1 + 1e-9) : [];
+  if (!L.length) { const n = ['prop', 'lin', 'inv'].includes(a.tf) ? 2 : 3, fr = n === 2 ? (a.tf === 'prop' ? [.4, 1] : [0, .6]) : [0, .5, 1]; L = fr.map(f => snapX(a, a.x0 + (a.x1 - a.x0) * f)); }
+  return [...new Set(L.map(x => +(+x).toFixed(6)))].sort((p, q) => p - q).map(x => ({ x, y: measure(a, x) })); }
 const answerOf = a => a.qt === 'y' ? truthF(a)(a.qx) : solveX(truthF(a), a.qy, a.qr[0], a.qr[1]);
 function measure(a, x) { const t = truthF(a)(x) + (a.nz || 0) * gauss(hashS(a.id + ':' + x.toFixed(6))); const p = 10 ** (a.dec || 0); let v = Math.round(t * p) / p; if (a.sc === 'dice' || a.sc === 'lake' || a.sc === 'dish') v = Math.max(0, v); return v; }
 function ctx(a) { const T = truthF(a), ans = answerOf(a), xEnd = Math.max(a.x1, a.qt === 'y' ? a.qx : (ans || a.x1)); let ymax = -Infinity, ymin = Infinity; for (let i = 0; i <= 200; i++) { const x = a.x0 + (xEnd - a.x0) * i / 200, v = T(x); if (Number.isFinite(v)) { ymax = Math.max(ymax, v); ymin = Math.min(ymin, v); } }
@@ -332,11 +341,12 @@ function renderTask() {
   if ($('bEdit')) $('bEdit').onclick = () => startAuthor(a.def);
 }
 const unit = u => u ? ' ' + u : '';
+function clueTable(a) { const C = cluesOf(a); return `<table class="dt" style="width:auto;min-width:260px"><tr><th>${esc(a.xl)}${unit(a.xu)}</th><th>${esc(a.yl)}${unit(a.yu)}</th></tr>${C.map(c => `<tr><td>${fmt(c.x, 4)}</td><td><b>${fmt(c.y, a.dec)}</b></td></tr>`).join('')}</table>`; }
 function renderWork() {
   const a = S.act, W = $('work'); if (!a) { W.innerHTML = ''; return; } const st = S.st, lock = st.g1 === null, LK = lock ? ' style="opacity:.45;pointer-events:none"' : '';
   const fams = famsFor(a), qtxt = a.qt === 'y' ? `${a.yl} για ${a.xl} = ${fmt(a.qx, 4)}${unit(a.xu)}` : `${a.xl} για ${a.yl} = ${fmt(a.qy, 4)}${unit(a.yu)}`;
   W.innerHTML = `
-  <div class="panel${lock ? '' : ' ok'}"><h4><span class="st">1</span>Η πρώτη σου εκτίμηση</h4>${lock ? `<p class="muted" style="margin-top:0">Πριν από κάθε μέτρηση: τι πιστεύεις; (${qtxt})</p><div class="ans"><input id="g1" inputmode="decimal" placeholder="εκτίμηση"> <b>${esc(a.qt === 'y' ? a.yu : a.xu)}</b><button class="btn pri" id="g1ok">Κράτα την εκτίμηση</button></div>` : `<p style="margin:0">Εκτίμησες: <b>${fmt(st.g1, 4)}${unit(a.qt === 'y' ? a.yu : a.xu)}</b>. Τώρα ας το μελετήσουμε!</p>`}</div>
+  <div class="panel${lock ? '' : ' ok'}"><h4><span class="st">1</span>Η πρώτη σου εκτίμηση</h4>${lock ? `<p style="margin-top:0">Πριν από το πείραμα, να τι ξέρουμε ήδη:</p>${clueTable(a)}<p style="margin:8px 0 4px"><b>Με αυτά μόνο, τι λες;</b> <span class="muted">(${qtxt})</span></p><p class="muted" style="margin:0 0 8px;font-size:13.5px">Δεν χρειάζονται ακριβείς πράξεις. Δες πώς αλλάζει το «${esc(a.yl)}» και μάντεψε με λογική.</p><div class="ans"><input id="g1" inputmode="decimal" placeholder="εκτίμηση"> <b>${esc(a.qt === 'y' ? a.yu : a.xu)}</b><button class="btn pri" id="g1ok">Κράτα την εκτίμηση</button></div>` : `<p style="margin:0">Εκτίμησες: <b>${fmt(st.g1, 4)}${unit(a.qt === 'y' ? a.yu : a.xu)}</b>, με βάση ${cluesOf(a).length} πρώτες μετρήσεις. Τώρα ας το μελετήσουμε πιο προσεκτικά.</p>`}</div>
   <div${LK}>
   <div class="panel"><h4><span class="st">2</span>Πείραμα και μετρήσεις</h4><div class="lab2">
     <div><div class="scene" id="scene"></div><div class="xsl"><b>${esc(a.xl)}:</b><input type="range" id="xs" min="${a.x0}" max="${a.x1}" step="${a.step}" value="${st.x}"><span class="reading" id="xr"></span></div>
@@ -464,7 +474,7 @@ function renderAuthorHelp() {
 function drawPreview() { const A = S.author, P = $('pv'); if (!P) return; const E = authorErrors(A, true); if (E.length) { P.innerHTML = `<div class="res">${E.map(e => `<div class="n">✗ ${esc(e)}</div>`).join('')}</div>`; return; }
   const a = Object.assign({}, A, { id: 'preview' }), ans = answerOf(a), xs = []; for (let x = +A.x0; x <= +A.x1 + 1e-9; x += +A.step) xs.push(+x.toFixed(6));
   P.innerHTML = `<p class="muted" style="margin-top:0">Έτσι θα «συμπεριφέρεται» το φαινόμενο. Ο μαθητής βλέπει μόνο τις μετρήσεις στην περιοχή ${fmt(+A.x0, 3)}–${fmt(+A.x1, 3)}.</p><div class="lab2"><div class="scene"><svg viewBox="0 0 ${W} ${H}" style="width:100%">${SC[A.sc].draw(+A.x1, truthF(a)(+A.x1), ctx(a))}</svg></div><div><table class="dt"><tr><th>${esc(A.xl)}</th><th>${esc(A.yl)} (μέτρηση)</th></tr>${xs.slice(0, 14).map(x => `<tr><td>${fmt(x, 4)}</td><td>${fmt(measure(a, x), A.dec)}</td></tr>`).join('')}</table>
-   <p><b>Σωστή απάντηση:</b> ${ans === null ? '<span style="color:var(--bad)">δεν βρέθηκε στο εύρος αναζήτησης</span>' : fmt(ans, 4) + unit(A.qt === 'y' ? A.yu : A.xu)}</p></div></div>`; }
+   <p><b>Δεδομένα για την εκτίμηση:</b> ${cluesOf(a).map(c => `${fmt(c.x, 4)} → ${fmt(c.y, A.dec)}`).join(' · ')}</p><p><b>Σωστή απάντηση:</b> ${ans === null ? '<span style="color:var(--bad)">δεν βρέθηκε στο εύρος αναζήτησης</span>' : fmt(ans, 4) + unit(A.qt === 'y' ? A.yu : A.xu)}</p></div></div>`; }
 function renderAuthor() {
   const A = S.author, T = $('task'); T.classList.add('authoring');
   const inp = (k, v, ph = '', st = '') => `<input data-f="${k}" value="${esc(v == null ? '' : v)}" placeholder="${esc(ph)}" ${st ? `style="${st}"` : ''}>`, F = FAM[A.tf];
@@ -478,6 +488,7 @@ function renderAuthor() {
    <fieldset><legend>Η ερώτηση</legend><label>Η ερώτηση για τον μαθητή${inp('q', A.q, 'π.χ. Πότε θα αδειάσει η μπαταρία;')}</label>
      <div class="af"><label>Είδος<select data-f="qt"><option value="y" ${A.qt === 'y' ? 'selected' : ''}>Βρες το y για δοσμένο x</option><option value="x" ${A.qt === 'x' ? 'selected' : ''}>Βρες το x για δοσμένο y</option></select></label>
      ${A.qt === 'y' ? `<label>x της ερώτησης${inp('qx', A.qx)}</label>` : `<label>y-στόχος${inp('qy', A.qy)}</label><label>αναζήτηση x από${inp('qr0', A.qr[0])}</label><label>έως${inp('qr1', A.qr[1])}</label>`}
+     <label>Δεδομένα για την πρώτη εκτίμηση: τιμές x με «;» (κενό = αυτόματα)${inp('clues', (A.clues || []).map(x => fmt(x, 4)).join('; '), 'π.χ. 2; 6')}</label>
      <label>ανοχή απάντησης (%)${inp('tolP', A.tolP)}</label><label>ή απόλυτη ανοχή${inp('tolA', A.tolA, 'κενό = %')}</label><label>μέγ. σφάλμα προσαρμογής (%)${inp('fitTol', A.fitTol)}</label></div></fieldset>
    <fieldset><legend>Αποδεκτά μοντέλα</legend><div class="row">${Object.entries(FAM).map(([k, v]) => `<label class="ck"><input type="checkbox" data-acc="${k}" ${A.acc.includes(k) ? 'checked' : ''}> ${v.n}</label>`).join('')}</div>
      <label>Μήνυμα για λάθος είδος μοντέλου (προαιρετικό)${inp('wrong', A.wrong, 'π.χ. Τα ποσά δεν είναι ανάλογα: στην αρχή…')}</label></fieldset>
@@ -488,7 +499,7 @@ function renderAuthor() {
    <div class="row sv"><button class="btn ok big" id="aSave">💾 Αποθήκευση</button><button class="btn" id="aCancel">✕ Άκυρο</button>${A.id ? '<button class="btn" id="aDel" style="margin-left:auto">🗑 Διαγραφή</button>' : ''}</div></div>`;
   const num = ['x0', 'x1', 'step', 'nz', 'dec', 'minPts', 'qx', 'qy', 'tolP', 'fitTol'];
   T.querySelectorAll('[data-f]').forEach(e => e.oninput = e.onchange = () => { const k = e.dataset.f, v = e.value;
-    if (num.includes(k)) A[k] = parseNum(v) ?? v; else if (k === 'tolA') A.tolA = v.trim() === '' ? null : parseNum(v); else if (k === 'qr0') A.qr[0] = parseNum(v); else if (k === 'qr1') A.qr[1] = parseNum(v); else if (k === 'ch.q') A.choice.q = v;
+    if (num.includes(k)) A[k] = parseNum(v) ?? v; else if (k === 'tolA') A.tolA = v.trim() === '' ? null : parseNum(v); else if (k === 'qr0') A.qr[0] = parseNum(v); else if (k === 'qr1') A.qr[1] = parseNum(v); else if (k === 'ch.q') A.choice.q = v; else if (k === 'clues') A.clues = v.split(';').map(t => t.trim()).filter(Boolean).map(t => parseNum(t));
     else if (k === 'sc') { const o = SCDEF[v]; if (o && (!A.xl || A.xl === 'x' || confirm('Να αλλάξουν και τα ονόματα/μονάδες των μεταβλητών σύμφωνα με τη σκηνή;'))) [A.xl, A.xu, A.yl, A.yu] = o; A.sc = v; renderAuthor(); }
     else if (k === 'tf') { A.tf = v; A.tp = FAM[v].p.map(() => 1); if (!A.acc.includes(v)) A.acc = [v]; renderAuthor(); }
     else if (k === 'qt') { A.qt = v; renderAuthor(); } else A[k] = v;
@@ -512,6 +523,7 @@ function authorErrors(A, quick) {
   if (A.x1 <= A.x0) E.push('Το «έως» πρέπει να είναι μεγαλύτερο από το «από».'); if (A.step <= 0) E.push('Το βήμα πρέπει να είναι θετικό.');
   else { const k = (A.x1 - A.x0) / A.step + 1; if (k > 60) E.push('Πάρα πολλές θέσεις μέτρησης (πάνω από 60). Μεγάλωσε το βήμα.'); if (k < A.minPts) E.push(`Στην περιοχή χωράνε μόνο ${Math.floor(k)} μετρήσεις, λιγότερες από τις ελάχιστες (${A.minPts}).`); }
   if (A.minPts < 2) E.push('Χρειάζονται τουλάχιστον 2 μετρήσεις.');
+  if (Array.isArray(A.clues) && A.clues.length) { if (A.clues.some(x => x === null || !Number.isFinite(x))) E.push('Τα δεδομένα για την εκτίμηση πρέπει να είναι αριθμοί χωρισμένοι με «;».'); else if (A.clues.some(x => x < A.x0 || x > A.x1)) E.push('Τα δεδομένα για την εκτίμηση πρέπει να είναι μέσα στην περιοχή μετρήσεων.'); else if (A.clues.length > 5) E.push('Για την εκτίμηση αρκούν ως 5 τιμές.'); }
   const a = Object.assign({}, A, { id: 'chk' }), f = truthF(a); for (let x = A.x0; x <= A.x1 + 1e-9; x += A.step) if (!Number.isFinite(f(x))) { E.push(`Το αληθινό μοντέλο δεν ορίζεται για x = ${fmt(x, 4)}.`); break; }
   if (A.qt === 'y' && !n('qx')) E.push('Γράψε το x της ερώτησης.'); if (A.qt === 'x' && (!n('qy') || typeof A.qr[0] !== 'number' || typeof A.qr[1] !== 'number')) E.push('Γράψε τον στόχο y και το εύρος αναζήτησης.');
   if (!E.length && answerOf(a) === null) E.push('Η σωστή απάντηση δεν βρίσκεται: για «βρες το x», το αληθινό μοντέλο πρέπει να φτάνει τον στόχο μέσα στο εύρος αναζήτησης.');
@@ -552,7 +564,7 @@ function importDefs(txt) { let J; try { J = JSON.parse(txt); } catch (e) { retur
 function helpModal() {
   $('modBody').innerHTML = `<h2>❓ Πώς δουλεύει το εργαστήριο</h2>
   <p>Σε κάθε φαινόμενο κάνεις ό,τι κάνει ένας επιστήμονας που φτιάχνει <b>μαθηματικό μοντέλο</b>:</p>
-  <ol><li><b>Εκτίμηση:</b> πριν από τις μετρήσεις, τι πιστεύεις για την ερώτηση;</li>
+  <ol><li><b>Εκτίμηση:</b> με λίγες πρώτες μετρήσεις που σου δίνονται, τι πιστεύεις για την ερώτηση;</li>
   <li><b>Πείραμα:</b> μετακίνησε τον ολισθητή και πάτα «📏 Μέτρησε». Οι τιμές μπαίνουν στον πίνακα. Άναψε <b>διαφορές</b>, <b>2ες διαφορές</b> και <b>λόγους</b> για να αναγνωρίσεις το είδος της σχέσης:
    <ul><li>σταθερές διαφορές → <b>γραμμική</b>·</li><li>σταθερές 2ες διαφορές → <b>δευτεροβάθμια</b>·</li><li>σταθεροί λόγοι → <b>εκθετική</b>.</li></ul></li>
   <li><b>Μοντέλο:</b> διάλεξε είδος και ρύθμισε τις παραμέτρους μέχρι η καμπύλη να περνά από τα σημεία (το σφάλμα να γίνει πράσινο).</li>
