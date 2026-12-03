@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ΑλγοΚίνηση — Μαθηματικά με κώδικα: Χελώνα και Κίνηση</title>
+<style>
+:root{--bg:#f3f1ec;--ink:#1f2a36;--mut:#66727e;--line:#dcd6cb;--pan:#fffdf9;--acc:#1e63d6;--ok:#1f8a4c;--bad:#c0392b;--hl:#fff1a8;--mono:ui-monospace,"Cascadia Code",Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+header{height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#17324d;color:#fff}
+header h1{margin:0;font:700 20px/1 Georgia,serif;display:flex;align-items:center;gap:8px;white-space:nowrap}
+header h1 small{font:400 13px "Segoe UI",sans-serif;opacity:.75}
+.seg{display:flex;background:#0f2337;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;color:#cfe0f2;padding:7px 11px;border-radius:8px;font-weight:600;cursor:pointer;white-space:nowrap;font-size:13.5px}
+.seg button.on{background:#fff;color:#17324d}
+.sp{flex:1}
+.hb{border:0;border-radius:9px;padding:8px 12px;background:#2a4d70;color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
+.hb:hover{background:#346089}
+#app{display:grid;grid-template-columns:250px minmax(380px,1fr) minmax(420px,1.15fr);height:calc(100% - 56px)}
+#app.nolist{grid-template-columns:0 minmax(380px,1fr) minmax(420px,1.15fr)}
+/* λίστα */
+#list{background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:10px}
+#list h3{margin:6px 0 8px;font:700 14px Georgia,serif;color:#17324d}
+.li{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:#fbfaf7;border-radius:10px;padding:7px 8px;margin-bottom:6px;cursor:pointer}
+.li:hover{border-color:#a7b5c3;background:#fff}.li.cur{border-color:var(--acc);box-shadow:0 0 0 2px rgba(30,99,214,.2);background:#fff}
+.li .n{flex:0 0 24px;height:24px;border-radius:50%;background:#e8eef5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#17324d}
+.li.done .n{background:var(--ok);color:#fff}
+.li b{display:block;font-size:13px;line-height:1.25}
+.li small{color:var(--mut);font-size:11.5px}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:4px;background:#eef2f7;color:#35506b}
+.b-make{background:#e3f1ff;color:#1e63d6}.b-fix{background:#ffe9e6;color:#b03a2e}.b-order{background:#f1e8ff;color:#7a3fb0}.b-fill{background:#fff4d6;color:#a06a00}.b-predict{background:#e4f6ea;color:#1f8a4c}
+/* κώδικας */
+#code{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid var(--line);background:var(--pan)}
+#task{padding:10px 12px;border-bottom:1px solid var(--line);max-height:46%;overflow-y:auto;background:#fff}
+#task h2{margin:0 0 4px;font:700 18px Georgia,serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#task p{margin:4px 0 6px;font-size:14px;line-height:1.45}
+.pred{background:#f2fbf5;border:1px solid #bfe3cc;border-radius:10px;padding:7px 9px;margin:6px 0;font-size:13.5px}
+.pred input{width:90px;border:1px solid #9fc9ae;border-radius:7px;padding:4px 6px;margin:0 6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#9aa8b6}.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{background:#fff8e1;border-left:4px solid #f2b705;border-radius:6px;padding:6px 9px;margin:5px 0;font-size:13.5px}
+#res{list-style:none;padding:0;margin:6px 0 0;font-size:13.5px}
+#res li{padding:2px 0}#res li.ok{color:var(--ok)}#res li.no{color:var(--bad)}
+.win{background:#e7f7ed;border:2px solid var(--ok);border-radius:10px;padding:8px 10px;margin-top:6px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:7px 10px;border-bottom:1px solid var(--line);background:#f7f5f0}
+#bar .run{background:var(--ok);color:#fff;border-color:var(--ok);font-size:14px;padding:7px 14px}
+#bar .btn{padding:6px 8px}
+#bar select{border:1px solid var(--line);border-radius:8px;padding:5px;background:#fff;font-size:13px}
+#edwrap{flex:1;min-height:0;display:flex;position:relative}
+/* επεξεργαστής κειμένου */
+#txt{flex:1;display:flex;min-width:0;position:relative;background:#fff}
+#gut{width:42px;padding:10px 6px 10px 0;text-align:right;color:#a1a9b2;font:14px/22px var(--mono);background:#f6f6f3;border-right:1px solid #ece8e0;overflow:hidden;user-select:none;white-space:pre}
+#ta{flex:1;border:0;outline:0;resize:none;padding:10px 12px;font:15px/22px var(--mono);tab-size:4;white-space:pre;overflow:auto;background:transparent;position:relative;z-index:2;color:#1b2733}
+#hlLine{position:absolute;left:42px;right:0;height:22px;background:var(--hl);z-index:1;display:none;pointer-events:none}
+#hlLine.err{background:#ffd9d4}
+#chips{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;border-top:1px solid var(--line);background:#faf8f4;max-height:92px;overflow-y:auto}
+.chip{border:1px solid #d6dde5;background:#fff;border-radius:7px;padding:3px 7px;font:12.5px var(--mono);cursor:pointer}
+.chip:hover{background:#eef4fb}
+/* πλακίδια */
+#blk{flex:1;display:flex;min-width:0;min-height:0}
+#bpal{width:190px;border-right:1px solid var(--line);overflow-y:auto;padding:8px;background:#f8f6f1}
+#bpal h4{margin:6px 0 4px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+#bprog{flex:1;overflow:auto;padding:10px 12px 40px;background:#fff;min-width:0}
+.bk{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:#fff;font-weight:600;font-size:13.5px;border-radius:9px;padding:6px 9px;margin:3px 0;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);user-select:none;position:relative}
+#bpal .bk{font-size:12.5px;padding:5px 8px}
+.bk input,.bk select{width:52px;border:0;border-radius:6px;padding:2px 5px;font:600 13px var(--mono);color:#1b2733;background:#fff;text-align:center}
+.bk input.nm{width:72px}
+.bk.sel{outline:3px solid #ffcd2e;outline-offset:1px}
+.bk.run{outline:3px solid #2bd46e;outline-offset:1px}
+.bk.err{outline:3px solid #ff3b30}
+.c-move{background:#2f78d6}.c-turn{background:#7d4fd6}.c-pen{background:#1f9b6b}.c-ctrl{background:#e3891a}.c-var{background:#d6455d}.c-mot{background:#0f8fa8}
+.rep{border-radius:10px;padding:0 0 6px;margin:4px 0}
+.rep>.hd{display:flex;align-items:center;gap:5px;padding:6px 9px}
+.rep>.body{margin-left:16px;background:#fff;border-radius:6px 0 0 6px;min-height:30px;padding:2px 6px}
+.empty{color:#b3b9c0;font-size:12.5px;padding:6px 2px;font-style:italic}
+.tools{display:none;gap:2px;margin-left:auto}
+.bk.sel>.tools,.rep.sel>.hd>.tools{display:flex}
+.rep>.hd{position:relative}
+.tools button{border:0;background:rgba(255,255,255,.92);color:#1b2733;border-radius:5px;width:24px;height:22px;font-size:12px;cursor:pointer;padding:0}
+#bhint{font-size:12px;color:var(--mut);padding:4px 2px 8px}
+/* σειροθέτηση */
+#ord{flex:1;overflow:auto;padding:10px;background:#fff}
+.ol{display:flex;align-items:center;gap:6px;border:1px solid #d9dfe6;border-radius:8px;background:#fbfcfe;margin:4px 0;padding:4px 6px;font:14px var(--mono);white-space:pre}
+.ol.run{background:var(--hl)}
+.ol button{border:1px solid #ccd5df;background:#fff;border-radius:5px;width:26px;height:24px;cursor:pointer}
+.ol span{flex:1}
+/* σκηνή */
+#stage{display:flex;flex-direction:column;min-width:0;min-height:0;background:#fff}
+#canv{position:relative;flex:1.4;min-height:160px;border-bottom:1px solid var(--line);background:#fcfcfa}
+#graphBox{position:relative;flex:1;min-height:130px;border-bottom:1px solid var(--line);display:none}
+#stage.motion #graphBox{display:block}
+canvas{display:block;width:100%;height:100%}
+.ov{position:absolute;right:8px;top:8px;display:flex;gap:4px}
+.ov button{border:1px solid var(--line);background:rgba(255,255,255,.95);border-radius:7px;min-width:30px;height:28px;cursor:pointer;font-weight:700}
+#coord{position:absolute;left:8px;bottom:6px;font:12px var(--mono);color:var(--mut);background:rgba(255,255,255,.85);padding:2px 6px;border-radius:5px}
+#clock{position:absolute;left:8px;top:8px;font:600 13px var(--mono);background:rgba(255,255,255,.9);border:1px solid var(--line);padding:3px 8px;border-radius:7px;display:none}
+#stage.motion #clock{display:block}
+#ptabs{display:flex;background:#f7f5f0;border-bottom:1px solid var(--line)}
+#ptabs button{border:0;background:none;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer;border-bottom:3px solid transparent;color:var(--mut)}
+#ptabs button.on{color:var(--ink);border-bottom-color:#e3891a}
+#pbody{flex:0.9;min-height:120px;overflow:auto;padding:8px 10px;font-size:13.5px}
+table.vt{border-collapse:collapse;width:100%;font:13.5px var(--mono)}
+table.vt th{text-align:left;font:600 12px "Segoe UI",sans-serif;color:var(--mut);border-bottom:1px solid var(--line);padding:4px 6px;position:sticky;top:0;background:#fff}
+table.vt td{border-bottom:1px solid #f0ece4;padding:3px 6px}
+table.vt tr.ch td{background:#fff6c7}
+#out{font:14px/1.45 var(--mono);white-space:pre-wrap}
+#out .e{color:var(--bad);font-family:"Segoe UI",sans-serif}
+.modal{position:fixed;inset:0;background:rgba(15,25,35,.45);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.show{display:flex}
+.card{background:#fff;border-radius:14px;max-width:820px;width:94%;max-height:88vh;overflow:auto;padding:18px 22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.card h2{margin:0 0 10px;font:700 21px Georgia,serif}
+.card pre{background:#f6f8fa;border:1px solid #e3e8ee;border-radius:8px;padding:10px 12px;font:14px/1.5 var(--mono);overflow:auto}
+.card table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0 12px}
+.card td,.card th{border:1px solid #e3e8ee;padding:5px 7px;text-align:left;vertical-align:top}
+.card th{background:#f3f6f9}
+.card code{font-family:var(--mono);background:#f2f4f7;padding:0 4px;border-radius:4px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17324d;color:#fff;padding:9px 16px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40;max-width:80%;text-align:center}
+#toast.show{opacity:.96}
+@media (max-width:1100px){#app{grid-template-columns:0 1fr 1fr}#list{display:none}#app.showlist #list{display:block;position:fixed;left:0;top:56px;bottom:0;width:280px;z-index:20;box-shadow:4px 0 20px rgba(0,0,0,.2)}header h1 small{display:none}}
+@media (max-width:760px){html,body{overflow:auto}#app{display:block;height:auto}#code,#stage{height:auto;min-height:70vh}#edwrap{min-height:360px}#canv{height:50vh}#graphBox{height:30vh}.seg button{padding:6px 7px;font-size:12px}header{height:auto;flex-wrap:wrap;padding:6px}}
+#flowOv{position:absolute;inset:0;background:#fff;display:none;z-index:3;padding:8px 10px;overflow:hidden;flex-direction:column}
+#flowOv.show{display:flex}
+#canv .ov{z-index:4}
+.flhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;color:#17324d;margin-bottom:4px;gap:8px}
+.flz{display:flex;gap:3px}.flz button{border:1px solid var(--line);background:#fff;border-radius:6px;min-width:26px;height:24px;cursor:pointer;font-weight:700}
+#flowOv .flhead{margin-right:200px}
+.flsc{overflow:auto;flex:1;max-height:100%}
+#pbody .flsc{max-height:calc(100% - 30px)}
+.flsc svg{transform:scale(var(--z));transform-origin:0 0;display:block}
+.flmsg{color:var(--mut);font-size:13.5px;padding:8px}
+/* διάγραμμα ροής */
+.flow text{font:13px "Segoe UI",Arial,sans-serif;fill:#1f2a36}
+.flow .fn rect,.flow .fn polygon{stroke:#4a5a6a;stroke-width:1.6}
+.flow .bx rect{fill:#e8f1fd}
+.flow .ov rect{fill:#d9f2e3}
+.flow .di polygon{fill:#fff1d6}
+.flow .io polygon{fill:#f3e8ff}
+.flow .sb rect{fill:#e6f7f9}
+.flow .sb line{stroke:#4a5a6a;stroke-width:1.4}
+.flow .ar,.flow .ln0{fill:none;stroke:#4a5a6a;stroke-width:1.6}
+.flow .ar{marker-end:url(#ah)}
+.flow .lb{font-size:11.5px;font-weight:700;fill:#b4560b}
+.flow .fn.cur rect,.flow .fn.cur polygon{fill:#ffe45c;stroke:#d48a00;stroke-width:3}
+.flow .fn{cursor:pointer}
+#bFlow.on{background:#17324d;color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>🐢 ΑλγοΚίνηση <small>Μαθηματικά με κώδικα</small></h1>
+  <div class="seg" id="lvSeg"><button data-lv="D">🧩 Δημοτικό</button><button data-lv="G">✏️ Γυμνάσιο</button><button data-lv="L">🐍 Λύκειο</button></div>
+  <div class="seg" id="wSeg"><button data-w="turtle">🐢 Χελώνα</button><button data-w="motion">🚗 Κίνηση</button></div>
+  <div class="sp"></div>
+  <button class="hb" id="hList">📚 Δραστηριότητες</button>
+  <button class="hb" id="hHelp">❓ Οδηγίες</button>
+</header>
+<div id="app">
+  <aside id="list"></aside>
+  <section id="code">
+    <div id="task"></div>
+    <div id="bar">
+      <button class="btn run" id="bRun" title="Εκτέλεση (F5 ή Ctrl+Enter)">▶ Εκτέλεση</button>
+      <button class="btn" id="bStep" title="Εκτέλεση μιας εντολής τη φορά (F10)">⏯ Βήμα</button>
+      <button class="btn" id="bStop" title="Διακοπή" disabled>⏹</button>
+      <select id="speed" title="Ταχύτητα εκτέλεσης"><option value="slow">🐌 Αργά</option><option value="med">🚶 Μέτρια</option><option value="fast" selected>🏃 Γρήγορα</option><option value="inst">⚡ Αμέσως</option></select>
+      <span style="flex:1"></span>
+      <button class="btn" id="bView" title="Δες τον κώδικα των πλακιδίων">📝</button>
+      <button class="btn" id="bPy" title="Δες το πρόγραμμα σε Python">🐍 Python</button>
+      <button class="btn" id="bReset" title="Επαναφορά του αρχικού κώδικα">↺</button>
+      <button class="btn" id="bSave" title="Αποθήκευση κώδικα σε αρχείο">💾</button>
+      <button class="btn" id="bOpen" title="Άνοιγμα κώδικα από αρχείο">📂</button>
+    </div>
+    <div id="edwrap">
+      <div id="txt"><div id="gut">1</div><div id="hlLine"></div><textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+      <div id="blk"><div id="bpal"></div><div id="bprog"></div></div>
+      <div id="ord"></div>
+    </div>
+    <div id="chips"></div>
+  </section>
+  <section id="stage">
+    <div id="canv"><canvas id="cv"></canvas><div class="ov"><button id="zIn" title="Μεγέθυνση">+</button><button id="zOut" title="Σμίκρυνση">−</button><button id="zFit" title="Προσαρμογή">⤢</button><button id="bPng" title="Εικόνα PNG">🖼</button><button id="bReplay" title="Ξαναδές την κίνηση">⟲</button><button id="bFlow" title="Διάγραμμα ροής σε μεγάλο μέγεθος">🔀</button></div><div id="flowOv"></div><div id="clock">t = 0,0 s</div><div id="coord"></div></div>
+    <div id="graphBox"><canvas id="cg"></canvas></div>
+    <div id="ptabs"><button data-p="vars" class="on">📦 Μεταβλητές</button><button data-p="trace">🧾 Ίχνος</button><button data-p="out">💬 Έξοδος</button><button data-p="flow">🔀 Διάγραμμα ροής</button></div>
+    <div id="pbody"></div>
+  </section>
+</div>
+<div class="modal" id="mod"><div class="card" id="modBody"></div></div>
+<input type="file" id="fOpen" accept=".txt,.py" hidden>
+<div id="toast"></div>
+<script>
+/* =====================================================================
+   ΑλγοΚίνηση — διερμηνέας
+   Μία γλώσσα με ελληνικές και αγγλικές (Python) λέξεις-κλειδιά,
+   εσοχές για τα μπλοκ, εκτέλεση βήμα-βήμα (generators).
+   ===================================================================== */
+const NORM = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ');
+const VNORM = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ'); // ονόματα μεταβλητών: διάκριση πεζών-κεφαλαίων όπως στην Python
+class LangError extends Error { constructor(msg, line) { super(msg); this.line = line; } }
+class BreakSig { } class ContSig { } class RetSig { constructor(v) { this.v = v; } }
+
+/* ---------- εντολές κόσμων (κανονικοποιημένα ονόματα) ---------- */
+const CMD = {};
+const defCmd = (id, names, world) => names.forEach(n => CMD[NORM(n)] = { id, world });
+defCmd('fd', ['προχώρα', 'μπροστά', 'forward', 'fd'], 'turtle');
+defCmd('bk', ['πίσω', 'back', 'backward', 'bk'], 'turtle');
+defCmd('rt', ['στρίψε_δεξιά', 'δεξιά', 'right', 'rt'], 'turtle');
+defCmd('lt', ['στρίψε_αριστερά', 'αριστερά', 'left', 'lt'], 'turtle');
+defCmd('pu', ['στυλό_πάνω', 'σήκωσε_στυλό', 'penup', 'pu', 'up'], 'turtle');
+defCmd('pd', ['στυλό_κάτω', 'κατέβασε_στυλό', 'pendown', 'pd', 'down'], 'turtle');
+defCmd('color', ['χρώμα', 'color', 'pencolor', 'fillcolor'], 'turtle');
+defCmd('width', ['πάχος', 'width', 'pensize'], 'turtle');
+defCmd('goto', ['πήγαινε', 'πήγαινε_στο', 'goto', 'setpos', 'setposition'], 'turtle');
+defCmd('seth', ['κατεύθυνση', 'setheading', 'seth'], 'turtle');
+defCmd('circle', ['κύκλος', 'circle'], 'turtle');
+defCmd('dot', ['τελεία', 'dot'], 'turtle');
+defCmd('home', ['αρχή', 'home'], 'turtle');
+defCmd('clear', ['καθάρισε', 'clear', 'reset'], 'turtle');
+defCmd('bfill', ['ξεκίνα_γέμισμα', 'begin_fill'], 'turtle');
+defCmd('efill', ['τέλος_γεμίσματος', 'τελείωσε_γέμισμα', 'end_fill'], 'turtle');
+defCmd('ht', ['κρύψε_χελώνα', 'hideturtle', 'ht'], 'turtle');
+defCmd('st', ['δείξε_χελώνα', 'showturtle', 'st'], 'turtle');
+defCmd('noop', ['speed', 'ταχύτητα_χελώνας', 'shape', 'done', 'mainloop', 'tracer', 'update', 'exitonclick', 'bgcolor', 'title'], 'any');
+defCmd('move', ['κινήσου', 'move'], 'motion');
+defCmd('wait', ['περίμενε', 'wait', 'sleep'], 'motion');
+defCmd('point', ['σημείο', 'point', 'θέση'], 'motion');
+defCmd('plot', ['γράφημα', 'plot'], 'motion');
+defCmd('axes', ['άξονες', 'axes'], 'motion');
+const PHRASE2 = new Set(['στριψε_δεξια', 'στριψε_αριστερα', 'στυλο_πανω', 'στυλο_κατω', 'σηκωσε_στυλο', 'κατεβασε_στυλο', 'ξεκινα_γεμισμα', 'τελοσ_γεμισματοσ', 'τελειωσε_γεμισμα', 'κρυψε_χελωνα', 'δειξε_χελωνα', 'πηγαινε_στο']);
+
+const COLORS = { κοκκινο: '#e53935', μπλε: '#1e63d6', πρασινο: '#2e9e4f', κιτρινο: '#f2b705', πορτοκαλι: '#f07c12', μωβ: '#8e44ad', μαυρο: '#222222', ροζ: '#e84393', καφε: '#8d5524', γκρι: '#808b96', ασπρο: '#ffffff', λευκο: '#ffffff', γαλαζιο: '#4fb3f6', τιρκουαζ: '#17a2a2', χρυσο: '#d4a017' };
+function colorOf(v) { if (typeof v !== 'string') return '#222222'; const n = NORM(v).trim(); return COLORS[n] || v; }
+
+/* ---------- ενσωματωμένες συναρτήσεις ---------- */
+const D2R = Math.PI / 180;
+const BUILTIN = {};
+const defFn = (names, f) => names.forEach(n => BUILTIN[NORM(n)] = f);
+const num = (v, nm) => { if (typeof v === 'boolean') return +v; if (typeof v !== 'number' || isNaN(v)) throw new Error(`Η τιμή «${show(v)}» δεν είναι αριθμός${nm ? ' (' + nm + ')' : ''}.`); return v; };
+defFn(['sqrt', 'ρίζα', 'τετραγωνική_ρίζα', 'math.sqrt'], x => { x = num(x); if (x < 0) throw new Error('Δεν υπάρχει τετραγωνική ρίζα αρνητικού αριθμού.'); return Math.sqrt(x); });
+defFn(['abs', 'απόλυτο', 'απόλυτη_τιμή'], x => Math.abs(num(x)));
+defFn(['round', 'στρογγυλοποίηση', 'στρογγ'], (x, d = 0) => { const k = 10 ** num(d); return Math.round(num(x) * k) / k; });
+defFn(['int', 'ακέραιο', 'ακέραιο_μέρος', 'math.floor', 'floor'], x => typeof x === 'string' ? parseInt(x, 10) : Math.floor(num(x)));
+defFn(['ceil', 'math.ceil'], x => Math.ceil(num(x)));
+defFn(['float', 'πραγματικό'], x => typeof x === 'string' ? parseFloat(x) : num(x));
+defFn(['min', 'ελάχιστο'], (...a) => Math.min(...(a.length === 1 && Array.isArray(a[0]) ? a[0] : a).map(x => num(x))));
+defFn(['max', 'μέγιστο'], (...a) => Math.max(...(a.length === 1 && Array.isArray(a[0]) ? a[0] : a).map(x => num(x))));
+defFn(['sin', 'math.sin'], x => Math.sin(num(x))); defFn(['cos', 'math.cos'], x => Math.cos(num(x))); defFn(['tan', 'math.tan'], x => Math.tan(num(x)));
+defFn(['atan', 'math.atan'], x => Math.atan(num(x))); defFn(['atan2', 'math.atan2'], (y, x) => Math.atan2(num(y), num(x)));
+defFn(['ημ', 'ημίτονο'], x => Math.sin(num(x) * D2R)); defFn(['συν', 'συνημίτονο'], x => Math.cos(num(x) * D2R)); defFn(['εφ', 'εφαπτομένη'], x => Math.tan(num(x) * D2R));
+defFn(['radians', 'math.radians', 'ακτίνια'], x => num(x) * D2R); defFn(['degrees', 'math.degrees', 'μοίρες'], x => num(x) / D2R);
+defFn(['exp', 'math.exp'], x => Math.exp(num(x))); defFn(['log', 'math.log', 'ln'], (x, b) => b === undefined ? Math.log(num(x)) : Math.log(num(x)) / Math.log(num(b)));
+defFn(['log10', 'math.log10'], x => Math.log10(num(x))); defFn(['hypot', 'math.hypot'], (x, y) => Math.hypot(num(x), num(y)));
+defFn(['pow', 'math.pow', 'δύναμη'], (a, b) => Math.pow(num(a), num(b)));
+defFn(['τυχαίος', 'τυχαίο', 'randint', 'random.randint'], (a, b) => { a = Math.ceil(num(a)); b = Math.floor(num(b)); return a + Math.floor(RNG() * (b - a + 1)); });
+defFn(['random', 'random.random'], () => RNG());
+defFn(['uniform', 'random.uniform'], (a, b) => num(a) + RNG() * (num(b) - num(a)));
+defFn(['choice', 'random.choice', 'τυχαία_επιλογή'], L => { if (!Array.isArray(L) || !L.length) throw new Error('Η choice θέλει μη κενή λίστα.'); return L[Math.floor(RNG() * L.length)]; });
+defFn(['range'], (a, b, s) => { if (b === undefined) { b = a; a = 0; } s = s === undefined ? 1 : num(s); a = num(a); b = num(b); if (!s) throw new Error('Το βήμα της range δεν μπορεί να είναι 0.'); const L = []; for (let i = a; s > 0 ? i < b : i > b; i += s) { L.push(i); if (L.length > 1e6) throw new Error('Πολύ μεγάλη range.'); } return L; });
+defFn(['len', 'πλήθος'], L => { if (Array.isArray(L) || typeof L === 'string') return L.length; throw new Error('Η len θέλει λίστα ή κείμενο.'); });
+defFn(['str', 'κείμενο'], x => show(x));
+defFn(['sum', 'άθροισμα'], L => { if (!Array.isArray(L)) throw new Error('Η sum θέλει λίστα.'); return L.reduce((s, x) => s + num(x), 0); });
+defFn(['xcor', 'θέση_x'], function () { return this.T.x; }); defFn(['ycor', 'θέση_y'], function () { return this.T.y; });
+defFn(['heading', 'γωνία_χελώνας'], function () { return ((this.T.h % 360) + 360) % 360; });
+defFn(['distance', 'απόσταση'], function (x, y) { return Math.hypot(num(x) - this.T.x, num(y) - this.T.y); });
+const CONST = { 'π': Math.PI, 'pi': Math.PI, 'math.pi': Math.PI, 'αληθησ': true, 'true': true, 'ψευδησ': false, 'false': false, 'none': null, 'g_βαρυτητα': 9.81, 'math.e': Math.E };
+let RNG = Math.random;
+function seedRNG(seed) { let s = seed >>> 0; RNG = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+function show(v) {
+  if (typeof v === 'number') { if (Number.isInteger(v)) return String(v); const r = Math.round(v * 1e6) / 1e6; return String(r); }
+  if (typeof v === 'boolean') return v ? 'Αληθής' : 'Ψευδής';
+  if (v === null || v === undefined) return '—';
+  if (Array.isArray(v)) return '[' + v.map(x => typeof x === 'string' ? `'${x}'` : show(x)).join(', ') + ']';
+  return String(v);
+}
+
+/* ---------- λεκτική ανάλυση ---------- */
+const OPS = ['**', '//', '<=', '>=', '==', '!=', '<>', '+=', '-=', '*=', '/=', '←', '(', ')', '[', ']', ',', ':', '+', '-', '*', '/', '%', '^', '<', '>', '=', '≤', '≥', '≠', '·', '×', '÷'];
+const IDRE = /^[A-Za-z_Ͱ-Ͽἀ-῿][A-Za-z0-9_Ͱ-Ͽἀ-῿]*(\.[A-Za-z_][A-Za-z0-9_]*)*/;
+function tokenize(line, ln) {
+  const T = []; let i = 0;
+  while (i < line.length) {
+    const c = line[i];
+    if (c === ' ' || c === '\t') { i++; continue; }
+    if (c === '#') break;
+    if (c === '"' || c === "'" || c === '«' || c === '“') { const close = c === '«' ? '»' : c === '“' ? '”' : c; let j = i + 1; while (j < line.length && line[j] !== close) j++; if (j >= line.length) throw new LangError('Λείπουν τα εισαγωγικά στο τέλος του κειμένου.', ln); T.push({ t: 'str', v: line.slice(i + 1, j) }); i = j + 1; continue; }
+    const m = /^\d+(\.\d+)?([eE][+-]?\d+)?/.exec(line.slice(i)); if (m) { T.push({ t: 'num', v: parseFloat(m[0]) }); i += m[0].length; continue; }
+    const id = IDRE.exec(line.slice(i)); if (id) {
+      let w = id[0]; const pre = w.split('.')[0];
+      if (w.includes('.') && !['math', 'random', 'turtle', 't', 'screen', 'wn'].includes(pre)) w = pre;
+      T.push({ t: 'id', v: w, n: NORM(w), vn: VNORM(w) }); i += w.length; continue; }
+    const op = OPS.find(o => line.startsWith(o, i)); if (op) { T.push({ t: 'op', v: { '≤': '<=', '≥': '>=', '≠': '!=', '<>': '!=', '·': '*', '×': '*', '÷': '/' }[op] || op }); i += op.length; continue; }
+    if (c === '.') { T.push({ t: 'op', v: '.' }); i++; continue; }
+    throw new LangError(`Δεν καταλαβαίνω τον χαρακτήρα «${c}».`, ln);
+  }
+  return T;
+}
+
+/* ---------- συντακτική ανάλυση ---------- */
+const KW = { // κανονικοποιημένα
+  repeat: ['επαναλαβε', 'repeat'], for: ['για', 'for'], while: ['οσο', 'while'], if: ['αν', 'if'], elif: ['elif'], else: ['αλλιωσ', 'else'], def: ['συναρτηση', 'def', 'διαδικασια'],
+  ret: ['επιστρεψε', 'return'], print: ['γραψε', 'print', 'εμφανισε', 'τυπωσε'], brk: ['σπασε', 'break', 'διακοπη'], cont: ['συνεχισε', 'continue'], pass: ['pass', 'τιποτα']
+};
+const isKw = (tk, k) => tk && tk.t === 'id' && KW[k].includes(tk.n);
+function parse(src) {
+  if (/___/.test(src)) { const ln = src.split('\n').findIndex(l => l.includes('___')) + 1; throw new LangError('Συμπλήρωσε πρώτα τα κενά ___ .', ln); }
+  const raw = src.replace(/\r/g, '').split('\n'), lines = [];
+  raw.forEach((l, i) => {
+    const ln = i + 1; let ind = 0, k = 0; for (; k < l.length; k++) { if (l[k] === ' ') ind++; else if (l[k] === '\t') ind += 4; else break; }
+    const body = l.slice(k); if (!body.trim() || body.trim()[0] === '#') return;
+    const t = tokenize(body, ln); if (!t.length) return;
+    const n0 = t[0].t === 'id' ? t[0].n : '';
+    if (['import', 'from'].includes(n0)) return;
+    if (/^τελοσ/.test(n0) && !(t[1] && t[1].t === 'id' && PHRASE2.has(n0 + '_' + t[1].n)) && !CMD[n0]) return; // «τέλος_επανάληψης» κ.λπ.
+    if (/^(turtle|t|screen|wn)$/.test(n0) && t[1] && t[1].v === '=' && t.some(x => x.t === 'id' && /^turtle\./.test(x.n))) return; // t = turtle.Turtle()
+    if (/^(turtle|t|screen|wn)\./.test(n0)) t[0] = { t: 'id', v: t[0].v.split('.').pop(), n: NORM(t[0].v.split('.').pop()) }; // turtle.forward(…) → forward(…)
+    lines.push({ ln, ind, t });
+  });
+  let p = 0;
+  function block(ind) {
+    const out = [];
+    while (p < lines.length) {
+      const L = lines[p];
+      if (L.ind < ind) break;
+      if (L.ind > ind) throw new LangError('Λάθος εσοχή: η γραμμή έχει περισσότερα κενά απ’ ό,τι πρέπει.', L.ln);
+      out.push(stmt(L));
+    }
+    return out;
+  }
+  function body(L) {
+    p++;
+    if (p >= lines.length || lines[p].ind <= L.ind) throw new LangError('Μετά από αυτή τη γραμμή χρειάζονται εντολές με εσοχή (μερικά κενά στην αρχή).', L.ln);
+    return block(lines[p].ind);
+  }
+  function stmt(L) {
+    const P = new TP(L.t, L.ln), t0 = P.peek();
+    if (isKw(t0, 'repeat')) { P.next(); const e = P.expr(); P.eatId(['φορεσ', 'φορα', 'times']); P.eatOp(':'); P.end(); return { k: 'repeat', n: e, b: body(L), ln: L.ln }; }
+    if (isKw(t0, 'for')) {
+      P.next(); const v = P.ident('μετά το «για» χρειάζεται όνομα μεταβλητής');
+      if (P.eatId(['απο'])) { const a = P.expr(); if (!P.eatId(['μεχρι', 'εωσ', 'ωσ', 'μεχρι_και'])) P.fail('Λείπει το «μέχρι» (π.χ. για i από 1 μέχρι 10:).'); const b = P.expr(); let s = null; if (P.eatId(['με'])) { P.eatId(['βημα']); s = P.expr(); } else if (P.eatId(['βημα'])) s = P.expr(); P.eatOp(':'); P.end(); return { k: 'forr', v, a, b, s, body: body(L), ln: L.ln }; }
+      if (P.eatId(['in', 'μεσα', 'στη', 'στο', 'σε', 'στην'])) { P.eatId(['σε', 'στη', 'στο', 'στην']); const e = P.expr(); P.eatOp(':'); P.end(); return { k: 'foreach', v, e, body: body(L), ln: L.ln }; }
+      P.fail('Γράψε «για i από 1 μέχρι 10:» ή «for i in range(10):».');
+    }
+    if (isKw(t0, 'while')) { P.next(); const c = P.expr(true); P.eatOp(':'); P.end(); return { k: 'while', c, b: body(L), ln: L.ln }; }
+    if (isKw(t0, 'if')) {
+      P.next(); const c = P.expr(true); P.eatId(['τοτε']); P.eatOp(':'); P.end(); const node = { k: 'if', br: [{ c, b: body(L) }], els: null, ln: L.ln };
+      while (p < lines.length && lines[p].ind === L.ind) {
+        const M = lines[p], Q = new TP(M.t, M.ln), q0 = Q.peek();
+        if (isKw(q0, 'elif') || (isKw(q0, 'else') && Q.t[1] && Q.t[1].t === 'id' && KW.if.includes(Q.t[1].n))) { Q.next(); if (!isKw(q0, 'elif')) Q.next(); const c2 = Q.expr(true); Q.eatId(['τοτε']); Q.eatOp(':'); Q.end(); node.br.push({ c: c2, b: body(M) }); continue; }
+        if (isKw(q0, 'else')) { Q.next(); Q.eatOp(':'); Q.end(); node.els = body(M); }
+        break;
+      }
+      return node;
+    }
+    if (isKw(t0, 'def')) { P.next(); const name = P.ident('μετά το «συνάρτηση» χρειάζεται όνομα'); const params = []; if (P.eatOp('(')) { if (!P.eatOp(')')) { do { params.push(P.ident('παράμετρος')); } while (P.eatOp(',')); if (!P.eatOp(')')) P.fail('Λείπει η παρένθεση «)».'); } } P.eatOp(':'); P.end(); return { k: 'def', name, params, b: body(L), ln: L.ln }; }
+    if (isKw(t0, 'ret')) { P.next(); const e = P.atEnd() ? null : P.expr(); P.end(); p++; return { k: 'ret', e, ln: L.ln }; }
+    if (isKw(t0, 'brk')) { P.next(); P.end(); p++; return { k: 'brk', ln: L.ln }; }
+    if (isKw(t0, 'cont')) { P.next(); P.end(); p++; return { k: 'cont', ln: L.ln }; }
+    if (isKw(t0, 'pass')) { P.next(); p++; return { k: 'pass', ln: L.ln }; }
+    if (isKw(t0, 'print')) { P.next(); const args = P.args(); P.end(); p++; return { k: 'print', args, ln: L.ln }; }
+    // εντολή κόσμου (με ή χωρίς παρενθέσεις), και φράσεις δύο λέξεων
+    if (t0.t === 'id') {
+      let nm = t0.n, used = 1;
+      if (P.t[1] && P.t[1].t === 'id' && PHRASE2.has(nm + '_' + P.t[1].n)) { nm = nm + '_' + P.t[1].n; used = 2; }
+      if (nm === 'στριψε' && P.t[1] && P.t[1].t === 'id') { const n2 = P.t[1].n; if (n2 === 'δεξια' || n2 === 'αριστερα') { nm = 'στριψε_' + n2; used = 2; } }
+      const nextTok = P.t[used];
+      const isAssign = nextTok && nextTok.t === 'op' && ['=', '←', '+=', '-=', '*=', '/='].includes(nextTok.v);
+      if (CMD[nm] && !isAssign) { P.i = used; const args = P.args(); P.end(); p++; return { k: 'cmd', id: CMD[nm].id, world: CMD[nm].world, args, name: t0.v, ln: L.ln }; }
+    }
+    // άγνωστη λέξη στην αρχή της γραμμής
+    if (t0.t === 'id' && !(t0.n in CONST)) { const nx = P.t[1]; if (nx && !(nx.t === 'op' && ['=', '←', '+=', '-=', '*=', '/=', '(', '[', '.'].includes(nx.v))) { const sug = suggest(t0.n); throw new LangError(`Δεν καταλαβαίνω την εντολή «${t0.v}».${sug ? ' Μήπως εννοείς «' + sug + '»;' : ''}`, L.ln); } }
+    // ανάθεση
+    const save = P.i; const target = P.postfix();
+    const op = P.peek();
+    if (op && op.t === 'op' && ['=', '←', '+=', '-=', '*=', '/='].includes(op.v)) {
+      if (!(target.k === 'var' || target.k === 'idx')) P.fail('Αριστερά από το «=» πρέπει να υπάρχει όνομα μεταβλητής.');
+      P.next(); const e = P.expr(); P.end(); p++;
+      const o = op.v === '←' ? '=' : op.v;
+      return { k: 'assign', tg: target, op: o, e, ln: L.ln };
+    }
+    P.i = save; const e = P.expr(); P.end(); p++;
+    if (e.k === 'var') {
+      const sug = suggest(e.n); throw new LangError(`Δεν καταλαβαίνω την εντολή «${e.name}».${sug ? ' Μήπως εννοείς «' + sug + '»;' : ''}`, L.ln);
+    }
+    return { k: 'expr', e, ln: L.ln };
+  }
+  return block(lines.length ? lines[0].ind : 0);
+}
+const ALLNAMES = () => [...Object.keys(CMD), ...Object.keys(BUILTIN), ...Object.values(KW).flat()];
+const NICE = { 'προχωρα': 'προχώρα', 'στριψε_δεξια': 'στρίψε δεξιά', 'στριψε_αριστερα': 'στρίψε αριστερά', 'επαναλαβε': 'επανάλαβε', 'γραψε': 'γράψε', 'κινησου': 'κινήσου', 'περιμενε': 'περίμενε', 'σημειο': 'σημείο', 'γραφημα': 'γράφημα', 'πισω': 'πίσω', 'πηγαινε': 'πήγαινε', 'κυκλοσ': 'κύκλος', 'χρωμα': 'χρώμα', 'στυλο_πανω': 'στυλό πάνω', 'στυλο_κατω': 'στυλό κάτω', 'δεξια': 'δεξιά', 'αριστερα': 'αριστερά', 'αν': 'αν', 'οσο': 'όσο', 'για': 'για' };
+function suggest(n) {
+  let best = null, bd = 3;
+  ALLNAMES().forEach(c => { let d = lev(n, c); if (n.length >= 4 && c.startsWith(n)) d = Math.min(d, 1); if (d < bd) { bd = d; best = c; } });
+  return best ? (NICE[best] || best.replace(/_/g, ' ')) : null;
+}
+function lev(a, b) { if (Math.abs(a.length - b.length) > 3) return 9; const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
+
+class TP {
+  constructor(t, ln) { this.t = t; this.i = 0; this.ln = ln; }
+  peek() { return this.t[this.i]; } next() { return this.t[this.i++]; } atEnd() { return this.i >= this.t.length; }
+  fail(m) { throw new LangError(m, this.ln); }
+  end() { if (!this.atEnd()) { const x = this.peek(); this.fail(`Περισσεύει «${x.v}» στο τέλος της γραμμής.`); } }
+  eatOp(o) { const x = this.peek(); if (x && x.t === 'op' && x.v === o) { this.i++; return true; } return false; }
+  eatId(L) { const x = this.peek(); if (x && x.t === 'id' && L.includes(x.n)) { this.i++; return true; } return false; }
+  ident(m) { const x = this.next(); if (!x || x.t !== 'id') this.fail(m || 'Χρειάζεται όνομα.'); return x.vn || x.n; }
+  args() {
+    if (this.atEnd()) return [];
+    if (this.peek().v === '(' && this.t[this.t.length - 1].v === ')') { // ολόκληρη η λίστα σε παρενθέσεις;
+      let d = 0, k = this.i; for (; k < this.t.length; k++) { if (this.t[k].v === '(') d++; if (this.t[k].v === ')') { d--; if (d === 0) break; } }
+      if (k === this.t.length - 1) { this.i++; const A = []; if (!this.eatOp(')')) { do { A.push(this.expr()); } while (this.eatOp(',')); if (!this.eatOp(')')) this.fail('Λείπει η παρένθεση «)».'); } return A; }
+    }
+    const A = []; do { A.push(this.expr()); } while (this.eatOp(','));
+    return A;
+  }
+  expr(cond) { this.cond = cond; return this.or(); }
+  or() { let a = this.and(); while (this.peek() && this.peek().t === 'id' && ['η', 'or', 'ή'].includes(this.peek().n)) { this.i++; a = { k: 'bin', o: 'or', a, b: this.and() }; } return a; }
+  and() { let a = this.not(); while (this.peek() && this.peek().t === 'id' && ['και', 'and'].includes(this.peek().n)) { this.i++; a = { k: 'bin', o: 'and', a, b: this.not() }; } return a; }
+  not() { if (this.peek() && this.peek().t === 'id' && ['οχι', 'not'].includes(this.peek().n)) { this.i++; return { k: 'not', a: this.not() }; } return this.cmp(); }
+  cmp() {
+    let a = this.add();
+    for (;;) { const x = this.peek(); if (x && x.t === 'op' && ['<', '>', '<=', '>=', '==', '!='].concat(this.cond ? ['='] : []).includes(x.v)) { this.i++; a = { k: 'bin', o: x.v === '=' ? '==' : x.v, a, b: this.add() }; } else break; }
+    return a;
+  }
+  add() { let a = this.mul(); for (;;) { const x = this.peek(); if (x && x.t === 'op' && (x.v === '+' || x.v === '-')) { this.i++; a = { k: 'bin', o: x.v, a, b: this.mul() }; } else break; } return a; }
+  mul() {
+    let a = this.unary();
+    for (;;) { const x = this.peek();
+      if (x && x.t === 'op' && ['*', '/', '//', '%'].includes(x.v)) { this.i++; a = { k: 'bin', o: x.v, a, b: this.unary() }; }
+      else if (x && x.t === 'id' && ['mod', 'div'].includes(x.n)) { this.i++; a = { k: 'bin', o: x.n === 'mod' ? '%' : '//', a, b: this.unary() }; }
+      else break; }
+    return a;
+  }
+  unary() { const x = this.peek(); if (x && x.t === 'op' && (x.v === '-' || x.v === '+')) { this.i++; const a = this.unary(); return x.v === '-' ? { k: 'neg', a } : a; } return this.pow(); }
+  pow() { const a = this.postfix(); const x = this.peek(); if (x && x.t === 'op' && (x.v === '**' || x.v === '^')) { this.i++; return { k: 'bin', o: '**', a, b: this.unary() }; } return a; }
+  postfix() {
+    let a = this.atom();
+    for (;;) {
+      if (this.peek() && this.peek().v === '[') { this.i++; const ix = this.expr(); if (!this.eatOp(']')) this.fail('Λείπει η αγκύλη «]».'); a = { k: 'idx', a, ix }; continue; }
+      if (this.peek() && this.peek().v === '.' && this.t[this.i + 1] && this.t[this.i + 1].t === 'id') { this.i++; const m = this.next(); if (!this.eatOp('(')) this.fail('Μετά τη μέθοδο χρειάζονται παρενθέσεις.'); const A = []; if (!this.eatOp(')')) { do { A.push(this.expr()); } while (this.eatOp(',')); if (!this.eatOp(')')) this.fail('Λείπει η παρένθεση «)».'); } a = { k: 'meth', a, m: m.n, args: A }; continue; }
+      break;
+    }
+    return a;
+  }
+  atom() {
+    const x = this.next(); if (!x) this.fail('Η γραμμή τελειώνει απότομα: λείπει κάποια τιμή.');
+    if (x.t === 'num') return { k: 'num', v: x.v };
+    if (x.t === 'str') return { k: 'str', v: x.v };
+    if (x.t === 'op' && x.v === '(') { const e = this.expr(this.cond); if (!this.eatOp(')')) this.fail('Λείπει η παρένθεση «)».'); return e; }
+    if (x.t === 'op' && x.v === '[') { const L = []; if (!this.eatOp(']')) { do { L.push(this.expr()); } while (this.eatOp(',')); if (!this.eatOp(']')) this.fail('Λείπει η αγκύλη «]».'); } return { k: 'list', L }; }
+    if (x.t === 'id') {
+      if (this.peek() && this.peek().v === '(') { this.i++; const A = []; if (!this.eatOp(')')) { do { A.push(this.expr()); } while (this.eatOp(',')); if (!this.eatOp(')')) this.fail('Λείπει η παρένθεση «)».'); } return { k: 'call', n: x.n, vn: x.vn, name: x.v, args: A }; }
+      if (x.n in CONST) return { k: 'const', v: CONST[x.n] };
+      return { k: 'var', n: x.vn, name: x.v };
+    }
+    this.fail(`Δεν περίμενα «${x.v}» εδώ.`);
+  }
+}
+
+/* ---------- εκτέλεση ---------- */
+function newWorld() {
+  return { T: { x: 0, y: 0, h: 90, pen: true, color: '#222222', width: 2, visible: true, fill: null }, segs: [], dots: [], fills: [], out: [],
+    M: { frames: { 1: [], 2: [] }, plot: { 1: [], 2: [] }, clock: { 1: 0, 2: 0 }, pos: { 1: 0, 2: 0 }, axes: null, moved: false },
+    trace: [], steps: 0, totalTurn: 0, dist: 0 };
+}
+function* run(prog, W, opts = {}) {
+  const G = { vars: {}, names: {}, funcs: {} }, MAX = opts.maxSteps || 200000;
+  let depth = 0;
+  const lookup = (env, n, name) => {
+    if (n in env.vars) return env.vars[n];
+    if (env.parent && n in env.parent.vars) return env.parent.vars[n];
+    if (n in G.funcs || n in BUILTIN) throw new Error(`Το «${name}» είναι συνάρτηση· χρειάζονται παρενθέσεις, π.χ. ${name}(…).`);
+    const sug = suggest(n);
+    throw new Error(`Η μεταβλητή «${name}» δεν έχει πάρει τιμή.${sug && sug !== n ? '' : ''}`);
+  };
+  const setv = (env, n, name, v, ln) => { env.vars[n] = v; env.names[n] = name; if (W.trace.length < 2000) W.trace.push({ ln, name, v: Array.isArray(v) ? v.slice() : v, step: W.steps }); };
+  function* ev(e, env) {
+    switch (e.k) {
+      case 'num': case 'str': case 'const': return e.v;
+      case 'var': return lookup(env, e.n, e.name);
+      case 'list': { const L = []; for (const x of e.L) L.push(yield* ev(x, env)); return L; }
+      case 'neg': return -num(yield* ev(e.a, env));
+      case 'not': return !truthy(yield* ev(e.a, env));
+      case 'idx': { const a = yield* ev(e.a, env), i = yield* ev(e.ix, env); if (!Array.isArray(a) && typeof a !== 'string') throw new Error('Δείκτης [ ] μόνο σε λίστα ή κείμενο.'); let k = num(i); if (k < 0) k += a.length; if (k < 0 || k >= a.length || !Number.isInteger(k)) throw new Error(`Ο δείκτης ${show(i)} είναι εκτός ορίων (η λίστα έχει ${a.length} στοιχεία).`); return a[k]; }
+      case 'meth': { const a = yield* ev(e.a, env), A = []; for (const x of e.args) A.push(yield* ev(x, env)); if (Array.isArray(a) && (e.m === 'append' || e.m === 'προσθεσε')) { a.push(A[0]); return null; } if (Array.isArray(a) && e.m === 'pop') return a.pop(); throw new Error(`Άγνωστη μέθοδος «${e.m}».`); }
+      case 'bin': {
+        if (e.o === 'and') { const a = yield* ev(e.a, env); return truthy(a) ? yield* ev(e.b, env) : a; }
+        if (e.o === 'or') { const a = yield* ev(e.a, env); return truthy(a) ? a : yield* ev(e.b, env); }
+        const a = yield* ev(e.a, env), b = yield* ev(e.b, env);
+        switch (e.o) {
+          case '+': if (typeof a === 'string' || typeof b === 'string') return show(a) + show(b); if (Array.isArray(a) && Array.isArray(b)) return a.concat(b); return num(a) + num(b);
+          case '-': return num(a) - num(b);
+          case '*': if (Array.isArray(a)) { const L = []; for (let i = 0; i < num(b); i++) L.push(...a); return L; } return num(a) * num(b);
+          case '/': if (num(b) === 0) throw new Error('Διαίρεση με το μηδέν!'); return a / b;
+          case '//': if (num(b) === 0) throw new Error('Διαίρεση με το μηδέν!'); return Math.floor(num(a) / b);
+          case '%': if (num(b) === 0) throw new Error('Διαίρεση με το μηδέν!'); return ((num(a) % b) + b) % b;
+          case '**': return Math.pow(num(a), num(b));
+          case '<': return a < b; case '>': return a > b; case '<=': return a <= b; case '>=': return a >= b;
+          case '==': return typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 1e-9 : a === b;
+          case '!=': return typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) >= 1e-9 : a !== b;
+        }
+        break;
+      }
+      case 'call': {
+        const A = []; for (const x of e.args) A.push(yield* ev(x, env));
+        if (G.funcs[e.vn]) return yield* callUser(G.funcs[e.vn], A, e.name);
+        if (BUILTIN[e.n]) { try { return BUILTIN[e.n].apply(W, A); } catch (err) { throw new Error(err.message); } }
+        if (CMD[e.n]) { yield* doCmd({ id: CMD[e.n].id, name: e.name }, A); return null; }
+        const sug = suggest(e.n); throw new Error(`Άγνωστη συνάρτηση «${e.name}».${sug ? ' Μήπως εννοείς «' + sug + '»;' : ''}`);
+      }
+    }
+    throw new Error('Εσωτερικό σφάλμα έκφρασης.');
+  }
+  function* callUser(f, A, name) {
+    if (A.length !== f.params.length) throw new Error(`Η «${name}» θέλει ${f.params.length} τιμές, δόθηκαν ${A.length}.`);
+    if (++depth > 400) throw new Error('Πάρα πολλές κλήσεις μέσα σε κλήσεις (μήπως λείπει η συνθήκη τερματισμού της αναδρομής;).');
+    const env = { vars: {}, names: {}, parent: GE };
+    f.params.forEach((p, i) => { env.vars[p] = A[i]; env.names[p] = p; });
+    let rv = null;
+    try { yield* exec(f.b, env); } catch (s) { if (s instanceof RetSig) rv = s.v; else { depth--; throw s; } }
+    depth--; return rv;
+  }
+  const truthy = v => Array.isArray(v) ? v.length > 0 : !!v;
+  function* doCmd(c, A) {
+    const T = W.T, n = (i, nm) => num(A[i], nm), need = k => { if (A.length < k) throw new Error(`Η εντολή «${c.name.replace(/_/g, ' ')}» θέλει ${k === 1 ? 'μία τιμή' : k + ' τιμές'}.`); };
+    const line = (x1, y1, x2, y2) => { if (T.pen) W.segs.push([x1, y1, x2, y2, T.color, T.width]); if (T.fill) T.fill.push([x2, y2]); };
+    switch (c.id) {
+      case 'fd': case 'bk': { need(1); const d = n(0) * (c.id === 'bk' ? -1 : 1), x2 = T.x + d * Math.cos(T.h * D2R), y2 = T.y + d * Math.sin(T.h * D2R); line(T.x, T.y, x2, y2); T.x = x2; T.y = y2; W.dist += Math.abs(d); break; }
+      case 'rt': need(1); T.h -= n(0); W.totalTurn -= n(0); break;
+      case 'lt': need(1); T.h += n(0); W.totalTurn += n(0); break;
+      case 'pu': T.pen = false; break; case 'pd': T.pen = true; break;
+      case 'color': need(1); T.color = colorOf(A[A.length > 1 ? 0 : 0]); break;
+      case 'width': need(1); T.width = Math.max(0.5, n(0)); break;
+      case 'goto': { need(2); const x2 = n(0), y2 = n(1); line(T.x, T.y, x2, y2); T.x = x2; T.y = y2; break; }
+      case 'seth': need(1); T.h = n(0); break;
+      case 'home': line(T.x, T.y, 0, 0); T.x = 0; T.y = 0; T.h = 90; break;
+      case 'clear': W.segs = []; W.dots = []; W.fills = []; break;
+      case 'circle': { need(1); const r = n(0), ext = A.length > 1 ? n(1) : 360, steps = Math.max(12, Math.ceil(Math.abs(ext) / 5)), da = ext / steps, L = 2 * Math.abs(r) * Math.sin(Math.abs(da) * D2R / 2);
+        const sgn = r >= 0 ? 1 : -1;
+        for (let i = 0; i < steps; i++) { T.h += sgn * da / 2; const x2 = T.x + L * Math.cos(T.h * D2R), y2 = T.y + L * Math.sin(T.h * D2R); line(T.x, T.y, x2, y2); T.x = x2; T.y = y2; T.h += sgn * da / 2; }
+        W.totalTurn += sgn * ext; W.dist += Math.abs(r * ext * D2R); break; }
+      case 'dot': W.dots.push([T.x, T.y, A.length ? n(0) : 6, A.length > 1 ? colorOf(A[1]) : T.color]); break;
+      case 'bfill': T.fill = [[T.x, T.y]]; break;
+      case 'efill': if (T.fill && T.fill.length > 2) W.fills.push({ pts: T.fill, color: T.color }); T.fill = null; break;
+      case 'ht': T.visible = false; break; case 'st': T.visible = true; break;
+      case 'noop': break;
+      /* ---- κίνηση ---- */
+      case 'move': { need(2); const v = n(0, 'ταχύτητα'), t = n(1, 'χρόνος'), k = A.length > 2 ? n(2) : 1; if (t < 0) throw new Error('Ο χρόνος δεν μπορεί να είναι αρνητικός.'); motionSeg(k, v, t); break; }
+      case 'wait': { need(1); const t = n(0), k = A.length > 1 ? n(1) : 1; motionSeg(k, 0, t); break; }
+      case 'point': { need(1); const x = n(0), y = A.length > 1 ? n(1) : 0, k = A.length > 3 ? n(3) : 1, F = W.M.frames[k] || (W.M.frames[k] = []); const t = A.length > 2 && A[2] !== null ? n(2) : (F.length ? F[F.length - 1].t + 1 / 30 : 0); F.push({ x, y, t }); W.M.moved = true; if (F.length > 100000) throw new Error('Πάρα πολλά σημεία κίνησης (πάνω από 100.000).'); break; }
+      case 'plot': { need(2); const k = A.length > 2 ? n(2) : 1, L = W.M.plot[k] || (W.M.plot[k] = []); L.push([n(0), n(1)]); if (L.length > 20000) throw new Error('Πάρα πολλά σημεία γραφήματος.'); break; }
+      case 'axes': W.M.axes = [show(A[0] === undefined ? 't' : A[0]), show(A[1] === undefined ? 'x' : A[1])]; break;
+    }
+  }
+  function motionSeg(k, v, t) {
+    const F = W.M.frames[k] || (W.M.frames[k] = []), P = W.M.plot[k] || (W.M.plot[k] = []);
+    let x = W.M.pos[k] || 0, T0 = W.M.clock[k] || 0;
+    if (!F.length) { F.push({ x, y: 0, t: T0 }); P.push([T0, x]); }
+    const N = Math.max(1, Math.round(t * 10));
+    for (let i = 1; i <= N; i++) { const tt = T0 + t * i / N, xx = x + v * t * i / N; F.push({ x: xx, y: 0, t: tt }); }
+    P.push([T0 + t, x + v * t]);
+    W.M.pos[k] = x + v * t; W.M.clock[k] = T0 + t; W.M.moved = true; W.M.auto = true;
+  }
+  function* exec(stmts, env) {
+    for (const s of stmts) {
+      if (++W.steps > MAX) throw new LangError(`Το πρόγραμμα έκανε πάνω από ${MAX.toLocaleString('el')} βήματα και σταμάτησε. Μήπως έχεις ατέρμονη επανάληψη (μια συνθήκη «όσο» που δεν γίνεται ποτέ ψευδής);`, s.ln);
+      yield { ln: s.ln, env };
+      try {
+        switch (s.k) {
+          case 'repeat': { const n = num(yield* ev(s.n, env), 'πλήθος επαναλήψεων'); if (n > 1e6) throw new Error('Πάρα πολλές επαναλήψεις.'); for (let i = 0; i < Math.floor(n); i++) { try { yield* exec(s.b, env); } catch (x) { if (x instanceof BreakSig) break; if (x instanceof ContSig) continue; throw x; } } break; }
+          case 'forr': { const a = num(yield* ev(s.a, env)), b = num(yield* ev(s.b, env)), st = s.s ? num(yield* ev(s.s, env)) : (b >= a ? 1 : -1); if (!st) throw new Error('Το βήμα δεν μπορεί να είναι 0.');
+            for (let i = a; st > 0 ? i <= b + 1e-9 : i >= b - 1e-9; i = Math.round((i + st) * 1e9) / 1e9) { setv(env, s.v, s.v, i, s.ln); try { yield* exec(s.body, env); } catch (x) { if (x instanceof BreakSig) break; if (x instanceof ContSig) continue; throw x; } } break; }
+          case 'foreach': { const L = yield* ev(s.e, env); if (!Array.isArray(L) && typeof L !== 'string') throw new Error('Η επανάληψη «για … σε» θέλει λίστα ή range(…).'); for (const v of Array.from(L)) { setv(env, s.v, s.v, v, s.ln); try { yield* exec(s.body, env); } catch (x) { if (x instanceof BreakSig) break; if (x instanceof ContSig) continue; throw x; } } break; }
+          case 'while': { let g = 0; while (truthy(yield* ev(s.c, env))) { if (++g > 1e6) throw new Error('Πάρα πολλές επαναλήψεις.'); try { yield* exec(s.b, env); } catch (x) { if (x instanceof BreakSig) break; if (x instanceof ContSig) continue; throw x; } } break; }
+          case 'if': { let done = false; for (const br of s.br) { if (truthy(yield* ev(br.c, env))) { yield* exec(br.b, env); done = true; break; } } if (!done && s.els) yield* exec(s.els, env); break; }
+          case 'def': G.funcs[s.name] = s; break;
+          case 'ret': throw new RetSig(s.e ? yield* ev(s.e, env) : null);
+          case 'brk': throw new BreakSig(); case 'cont': throw new ContSig(); case 'pass': break;
+          case 'print': { const A = []; for (const a of s.args) A.push(show(yield* ev(a, env))); W.out.push(A.join(' ')); if (W.out.length > 5000) throw new Error('Πάρα πολλές γραμμές εξόδου.'); break; }
+          case 'cmd': { const A = []; for (const a of s.args) { if (s.id === 'color' && a.k === 'var' && !(a.n in env.vars) && !(env.parent && a.n in env.parent.vars)) A.push(a.name); else A.push(yield* ev(a, env)); } yield* doCmd(s, A); break; }
+          case 'assign': {
+            let v = yield* ev(s.e, env);
+            if (s.tg.k === 'var') {
+              const n = s.tg.n; const scope = (n in env.vars || !env.parent) ? env : (n in env.parent.vars && s.op !== '=' ? env.parent : env);
+              if (s.op !== '=') { const old = lookup(env, n, s.tg.name); v = s.op === '+=' ? (typeof old === 'string' || typeof v === 'string' ? show(old) + show(v) : Array.isArray(old) ? old.concat(v) : num(old) + num(v)) : s.op === '-=' ? num(old) - num(v) : s.op === '*=' ? num(old) * num(v) : (num(v) === 0 ? (() => { throw new Error('Διαίρεση με το μηδέν!'); })() : num(old) / v); }
+              setv(scope, n, s.tg.name, v, s.ln);
+            } else { const a = yield* ev(s.tg.a, env), i = num(yield* ev(s.tg.ix, env)); if (!Array.isArray(a)) throw new Error('Ανάθεση με [ ] μόνο σε λίστα.'); if (i < 0 || i >= a.length) throw new Error('Δείκτης εκτός ορίων.'); a[i] = v; }
+            break;
+          }
+          case 'expr': yield* ev(s.e, env); break;
+        }
+      } catch (x) {
+        if (x instanceof BreakSig || x instanceof ContSig || x instanceof RetSig) throw x;
+        if (x instanceof LangError) throw x;
+        throw new LangError(x.message, s.ln);
+      }
+    }
+  }
+  const GE = { vars: G.vars, names: G.names, parent: null };
+  W.globals = GE;
+  try { yield* exec(prog, GE); }
+  catch (x) { if (x instanceof BreakSig || x instanceof ContSig) throw new LangError('Το «σπάσε/συνέχισε» χρησιμοποιείται μόνο μέσα σε επανάληψη.', 0); if (x instanceof RetSig) throw new LangError('Το «επίστρεψε» χρησιμοποιείται μόνο μέσα σε συνάρτηση.', 0); throw x; }
+}
+/* εκτέλεση μέχρι το τέλος (για ελέγχους και «αμέσως») */
+function runAll(src, opts = {}) {
+  const W = newWorld();
+  if (opts.seed !== undefined) seedRNG(opts.seed); else RNG = Math.random;
+  try { const prog = parse(src); W.prog = prog; const g = run(prog, W, opts); while (!g.next().done); }
+  catch (e) { W.error = { msg: e.message, line: e.line || 0 }; }
+  return W;
+}
+/* στατικά στοιχεία προγράμματος */
+function stats(prog) {
+  let n = 0, loop = false, fn = false, rec = false, cond = false; const names = new Set();
+  const walk = (L, fname) => L.forEach(s => {
+    n++;
+    if (['repeat', 'forr', 'foreach', 'while'].includes(s.k)) loop = true;
+    if (s.k === 'if') cond = true;
+    if (s.k === 'def') { fn = true; walkE(s, s.name); }
+    if (s.b) walk(s.b, fname); if (s.body) walk(s.body, fname); if (s.br) s.br.forEach(b => walk(b.b, fname)); if (s.els) walk(s.els, fname);
+    if (fname) 0;
+  });
+  const walkE = () => { };
+  walk(prog, null);
+  // αναδρομή: κλήση της ίδιας συνάρτησης μέσα στο σώμα της
+  prog.forEach(function f(s) { if (s.k === 'def') JSON.stringify(s.b, (k, v) => { if (v && ((v.k === 'call' && v.vn === s.name) || (v.k === 'cmd' && VNORM(v.name) === s.name))) rec = true; return v; }); });
+  return { n, loop, fn, rec, cond };
+}
+
+/* ---------- μετατροπή σε Python (για «δες τον κώδικα σε Python») ---------- */
+const PYCMD = { fd: 'forward', bk: 'back', rt: 'right', lt: 'left', pu: 'penup', pd: 'pendown', color: 'color', width: 'width', goto: 'goto', seth: 'setheading', circle: 'circle', dot: 'dot', home: 'home', clear: 'clear', bfill: 'begin_fill', efill: 'end_fill', ht: 'hideturtle', st: 'showturtle', noop: 'pass', move: 'move', wait: 'wait', point: 'point', plot: 'plot', axes: 'axes' };
+const PYFN = { 'ριζα': 'sqrt', 'τετραγωνικη_ριζα': 'sqrt', 'απολυτο': 'abs', 'στρογγυλοποιηση': 'round', 'ακεραιο': 'int', 'τυχαιοσ': 'randint', 'τυχαιο': 'randint', 'πληθοσ': 'len', 'ημ': 'sin_deg', 'συν': 'cos_deg', 'εφ': 'tan_deg', 'ελαχιστο': 'min', 'μεγιστο': 'max', 'αθροισμα': 'sum' };
+function toPython(prog) {
+  const out = []; let tmp = 0;
+  const E = (e, P = 0) => {
+    const pr = { or: 1, and: 2, '==': 4, '!=': 4, '<': 4, '>': 4, '<=': 4, '>=': 4, '+': 5, '-': 5, '*': 6, '/': 6, '//': 6, '%': 6, '**': 8 };
+    switch (e.k) {
+      case 'num': return String(e.v); case 'str': return JSON.stringify(e.v); case 'const': return e.v === Math.PI ? 'pi' : e.v === true ? 'True' : e.v === false ? 'False' : String(e.v);
+      case 'var': return e.name; case 'list': return '[' + e.L.map(x => E(x)).join(', ') + ']';
+      case 'neg': return '-' + E(e.a, 7); case 'not': return 'not ' + E(e.a, 3);
+      case 'idx': return E(e.a, 9) + '[' + E(e.ix) + ']'; case 'meth': return E(e.a, 9) + '.' + e.m + '(' + e.args.map(x => E(x)).join(', ') + ')';
+      case 'call': return (PYFN[e.n] || e.name) + '(' + e.args.map(x => E(x)).join(', ') + ')';
+      case 'bin': { const p = pr[e.o], s = E(e.a, p) + ' ' + e.o + ' ' + E(e.b, p + (e.o === '**' ? 0 : 1)); return p < P ? '(' + s + ')' : s; }
+    }
+    return '?';
+  };
+  const B = (L, ind) => L.forEach(s => {
+    const I = ' '.repeat(ind);
+    switch (s.k) {
+      case 'repeat': out.push(`${I}for _ in range(${E(s.n)}):`); B(s.b, ind + 4); break;
+      case 'forr': { const st = s.s ? E(s.s) : null; const end = s.b.k === 'num' ? String(s.b.v + (st && st.startsWith('-') ? -1 : 1)) : E(s.b, 5) + (st && st.startsWith('-') ? ' - 1' : ' + 1'); out.push(`${I}for ${s.v} in range(${E(s.a)}, ${end}${st ? ', ' + st : ''}):`); B(s.body, ind + 4); break; }
+      case 'foreach': out.push(`${I}for ${s.v} in ${E(s.e)}:`); B(s.body, ind + 4); break;
+      case 'while': out.push(`${I}while ${E(s.c)}:`); B(s.b, ind + 4); break;
+      case 'if': s.br.forEach((br, i) => { out.push(`${I}${i ? 'elif' : 'if'} ${E(br.c)}:`); B(br.b, ind + 4); }); if (s.els) { out.push(`${I}else:`); B(s.els, ind + 4); } break;
+      case 'def': out.push(`${I}def ${s.name}(${s.params.join(', ')}):`); B(s.b, ind + 4); break;
+      case 'ret': out.push(`${I}return${s.e ? ' ' + E(s.e) : ''}`); break;
+      case 'brk': out.push(I + 'break'); break; case 'cont': out.push(I + 'continue'); break; case 'pass': out.push(I + 'pass'); break;
+      case 'print': out.push(`${I}print(${s.args.map(x => E(x)).join(', ')})`); break;
+      case 'cmd': out.push(`${I}${PYCMD[s.id]}(${s.args.map(x => s.id === 'color' && x.k === 'var' ? JSON.stringify(x.name) : E(x)).join(', ')})`); break;
+      case 'assign': out.push(`${I}${E(s.tg)} ${s.op} ${E(s.e)}`); break;
+      case 'expr': out.push(I + E(s.e)); break;
+    }
+  });
+  B(prog, 0); return out.join('\n');
+}
+
+/* =====================================================================
+   ΑλγοΚίνηση — έλεγχος λύσεων
+   ===================================================================== */
+(function (root) {
+  const L = typeof module !== 'undefined' ? require('./lang.js') : root;
+  /* σύγκριση σχεδίων: δειγματοληψία πάνω στα ευθύγραμμα τμήματα */
+  function samples(segs, step = 3) {
+    const P = [];
+    segs.forEach(([x1, y1, x2, y2]) => { const d = Math.hypot(x2 - x1, y2 - y1), n = Math.max(1, Math.ceil(d / step)); for (let i = 0; i <= n; i++) P.push([x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n]); });
+    return P;
+  }
+  function grid(segs, cell = 8) {
+    const G = new Map();
+    segs.forEach((s, i) => { const x0 = Math.floor(Math.min(s[0], s[2]) / cell) - 1, x1 = Math.floor(Math.max(s[0], s[2]) / cell) + 1, y0 = Math.floor(Math.min(s[1], s[3]) / cell) - 1, y1 = Math.floor(Math.max(s[1], s[3]) / cell) + 1;
+      if ((x1 - x0) * (y1 - y0) > 4000) { (G.get('big') || G.set('big', []).get('big')).push(i); return; }
+      for (let a = x0; a <= x1; a++) for (let b = y0; b <= y1; b++) { const k = a + ',' + b; (G.get(k) || G.set(k, []).get(k)).push(i); } });
+    return { G, cell };
+  }
+  function sd(p, s) { const [x1, y1, x2, y2] = s, dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy; let t = L2 ? ((p[0] - x1) * dx + (p[1] - y1) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - x1 - t * dx, p[1] - y1 - t * dy); }
+  function covered(P, segs, tol) {
+    if (!segs.length) return P.length ? 0 : 1;
+    const { G, cell } = grid(segs); let ok = 0;
+    P.forEach(p => { const k = Math.floor(p[0] / cell) + ',' + Math.floor(p[1] / cell), C = (G.get(k) || []).concat(G.get('big') || []); if (C.some(i => sd(p, segs[i]) <= tol)) ok++; });
+    return P.length ? ok / P.length : 1;
+  }
+  const realSegs = W => W.segs.filter(s => Math.hypot(s[2] - s[0], s[3] - s[1]) > 1e-6);
+  function sameDrawing(Wu, Ws, tol = 2) {
+    const a = realSegs(Wu), b = realSegs(Ws);
+    if (!b.length) return !a.length;
+    return covered(samples(b), a, tol) > 0.985 && covered(samples(a), b, tol) > 0.985;
+  }
+  const mirror = W => ({ segs: W.segs.map(s => [-s[0], s[1], -s[2], s[3]]) });
+  /* σύγκριση εξόδου */
+  function sameOut(a, b, tol = 1e-6) {
+    if (a.length !== b.length) return false;
+    return a.every((ln, i) => {
+      const A = ln.split(/\s+/), B = b[i].split(/\s+/); if (A.length !== B.length) return false;
+      return A.every((w, j) => { const x = parseFloat(w), y = parseFloat(B[j]); if (!isNaN(x) && !isNaN(y) && /^[-+\d.]/.test(w)) return Math.abs(x - y) <= tol * Math.max(1, Math.abs(y)); return w === B[j]; });
+    });
+  }
+  function lastNum(out) { for (let i = out.length - 1; i >= 0; i--) { const m = out[i].match(/-?\d+(\.\d+)?/g); if (m) return parseFloat(m[m.length - 1]); } return NaN; }
+  /* σύγκριση γραφήματος/κίνησης: τιμή στη χρονική στιγμή t με γραμμική παρεμβολή */
+  function valAt(P, t) { if (!P.length) return NaN; if (t <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (P[i][0] >= t - 1e-9) { const [t0, v0] = P[i - 1], [t1, v1] = P[i]; return t1 === t0 ? v1 : v0 + (v1 - v0) * (t - t0) / (t1 - t0); } return P[P.length - 1][1]; }
+  function samePlot(Pu, Ps, tol = 0.6) {
+    if (!Ps.length) return true; if (!Pu.length) return false;
+    const T1 = Ps[Ps.length - 1][0], U1 = Pu[Pu.length - 1][0]; if (Math.abs(T1 - U1) > 0.06) return false;
+    for (let i = 0; i <= 60; i++) { const t = Ps[0][0] + (T1 - Ps[0][0]) * i / 60; if (Math.abs(valAt(Pu, t) - valAt(Ps, t)) > tol) return false; }
+    return true;
+  }
+  const finalX = W => { const F = W.M.frames[1]; return F && F.length ? F[F.length - 1].x : (W.M.pos[1] || 0); };
+  const finalT = W => { const F = W.M.frames[1]; return F && F.length ? F[F.length - 1].t : 0; };
+
+  /* κύριος έλεγχος */
+  function check(act, src, Wu) {
+    const C = act.check || {}, list = [], seed = 7;
+    Wu = Wu || L.runAll(src, { seed });
+    if (Wu.error) return { ok: false, list: [{ ok: false, t: `Το πρόγραμμα έχει λάθος στη γραμμή ${Wu.error.line}: ${Wu.error.msg}` }], W: Wu };
+    const sols = [act.sol].concat(act.alts || []).map(s => L.runAll(s, { seed }));
+    let st = null; try { st = L.stats(L.parse(src)); } catch (e) { }
+    if (C.draw) { const ok = sols.some(Ws => sameDrawing(Wu, Ws) || (C.mirror && sameDrawing(Wu, mirror(Ws)))); list.push({ ok, t: ok ? 'Το σχέδιο είναι σωστό' : 'Το σχέδιο δεν είναι ακόμη αυτό που ζητείται' }); }
+    if (C.out) { const ok = sols.some(Ws => sameOut(Wu.out, Ws.out, C.tol || 1e-6)); list.push({ ok, t: ok ? 'Τα αποτελέσματα που γράφει είναι σωστά' : (Wu.out.length ? 'Τα αποτελέσματα που γράφει δεν είναι τα αναμενόμενα' : 'Το πρόγραμμα δεν γράφει αποτέλεσμα (λείπει το «γράψε»;)') }); }
+    if (C.plot) { const ok = sols.some(Ws => samePlot(Wu.M.plot[1] || [], Ws.M.plot[1] || [], C.ptol || 0.6)); list.push({ ok, t: ok ? 'Η κίνηση (γράφημα θέσης–χρόνου) είναι σωστή' : 'Η κίνηση δεν ταιριάζει με αυτή που ζητείται' }); }
+    if (C.finalX !== undefined) { const x = finalX(Wu), ok = Math.abs(x - C.finalX) <= (C.xtol || 0.5); list.push({ ok, t: ok ? `Το όχημα σταμάτησε στη θέση ${L.show(C.finalX)} m` : `Το όχημα σταμάτησε στη θέση ${L.show(Math.round(x * 10) / 10)} m αντί για ${L.show(C.finalX)} m` }); }
+    if (C.custom) C.custom(Wu, { lastNum, finalX, finalT, sols, st }).forEach(x => list.push(x));
+    if (st) {
+      if (C.needLoop && !st.loop) list.push({ ok: false, t: 'Χρησιμοποίησε επανάληψη' });
+      if (C.needFunc && !st.fn) list.push({ ok: false, t: 'Χρησιμοποίησε συνάρτηση (διαδικασία)' });
+      if (C.needRec && !st.rec) list.push({ ok: false, t: 'Η συνάρτηση πρέπει να καλεί τον εαυτό της (αναδρομή)' });
+      if (C.maxStmt && st.n > C.maxStmt) list.push({ ok: false, t: `Χρησιμοποίησε το πολύ ${C.maxStmt} εντολές (τώρα ${st.n})` });
+      else if (C.maxStmt) list.push({ ok: true, t: `Το πρόγραμμα είναι σύντομο (${st.n} εντολές)` });
+    }
+    return { ok: list.length > 0 && list.every(x => x.ok), list, W: Wu, sols };
+  }
+  const API = { check, sameDrawing, samePlot, valAt, lastNum };
+  if (typeof module !== 'undefined') module.exports = API; else Object.assign(root, API);
+})(typeof window !== 'undefined' ? window : globalThis);
+/* =====================================================================
+   ΑλγοΚίνηση — διάγραμμα ροής (χτίζεται από το πρόγραμμα του μαθητή)
+   ===================================================================== */
+const FL = { gap: 20, fs: 13 };
+function flText(e) {
+  const pr = { or: 1, and: 2, '==': 4, '!=': 4, '<': 4, '>': 4, '<=': 4, '>=': 4, '+': 5, '-': 5, '*': 6, '/': 6, '//': 6, '%': 6, '**': 8 };
+  const gr = S.lv !== 'L', OP = { '==': gr ? '=' : '==', '!=': gr ? '≠' : '!=', '<=': gr ? '≤' : '<=', '>=': gr ? '≥' : '>=', and: gr ? 'και' : 'and', or: gr ? 'ή' : 'or', '**': gr ? '^' : '**' };
+  const T = (e, P = 0) => {
+    switch (e.k) {
+      case 'num': return show(e.v); case 'str': return '"' + e.v + '"'; case 'const': return e.v === Math.PI ? (gr ? 'π' : 'pi') : show(e.v);
+      case 'var': return e.name; case 'neg': return '−' + T(e.a, 7); case 'not': return (gr ? 'όχι ' : 'not ') + T(e.a, 3);
+      case 'list': return '[' + e.L.map(x => T(x)).join(', ') + ']'; case 'idx': return T(e.a, 9) + '[' + T(e.ix) + ']';
+      case 'meth': return T(e.a, 9) + '.' + e.m + '(' + e.args.map(x => T(x)).join(', ') + ')';
+      case 'call': return e.name + '(' + e.args.map(x => T(x)).join(', ') + ')';
+      case 'bin': { const p = pr[e.o] || 3, s = T(e.a, p) + ' ' + (OP[e.o] || e.o) + ' ' + T(e.b, p + 1); return p < P ? '(' + s + ')' : s; }
+    }
+    return '…';
+  };
+  return T(e);
+}
+const Q = () => S.lv === 'L' ? '?' : ';';
+function flLabel(s) {
+  const gr = S.lv !== 'L';
+  switch (s.k) {
+    case 'cmd': { const nm = gr ? ({ fd: 'προχώρα', bk: 'πίσω', rt: 'δεξιά', lt: 'αριστερά', pu: 'στυλό πάνω', pd: 'στυλό κάτω', color: 'χρώμα', width: 'πάχος', goto: 'πήγαινε', seth: 'κατεύθυνση', circle: 'κύκλος', dot: 'τελεία', home: 'αρχή', clear: 'καθάρισε', bfill: 'ξεκίνα γέμισμα', efill: 'τέλος γεμίσματος', move: 'κινήσου', wait: 'περίμενε', point: 'σημείο', plot: 'γράφημα', axes: 'άξονες' }[s.id] || s.name) : PYCMD[s.id] || s.name;
+      const A = s.args.map(a => s.id === 'color' && a.k === 'var' ? a.name : flText(a));
+      return gr ? nm + (A.length ? ' ' + A.join(', ') : '') : nm + '(' + A.join(', ') + ')'; }
+    case 'assign': return flText(s.tg) + (gr ? (s.op === '=' ? ' ← ' : ' ← ' + flText(s.tg) + ' ' + s.op[0] + ' ') : ' ' + s.op + ' ') + flText(s.e);
+    case 'print': return (gr ? 'γράψε ' : 'print(') + s.args.map(a => flText(a)).join(', ') + (gr ? '' : ')');
+    case 'expr': return flText(s.e);
+    case 'brk': return gr ? 'σπάσε (έξοδος από την επανάληψη)' : 'break';
+    case 'cont': return gr ? 'συνέχισε' : 'continue';
+    case 'pass': return gr ? '(τίποτα)' : 'pass';
+  }
+  return '';
+}
+const tw = t => Math.max(30, [...String(t)].length * 7.3);
+/* ---- κόμβοι ---- */
+function nodeBox(kind, text, ln) {
+  const w = kind === 'dia' ? Math.max(120, tw(text) + 64) : kind === 'io' ? tw(text) + 44 : Math.max(96, tw(text) + 26), h = kind === 'dia' ? 58 : kind === 'oval' ? 34 : 36;
+  return { w, h, cx: w / 2, draw(o, x, y) { o.push(shape(kind, x, y, w, h, text, ln)); } };
+}
+function shape(kind, x, y, w, h, text, ln) {
+  const cls = `fn${ln ? ' ln' + ln : ''}`, cx = x + w / 2, cy = y + h / 2, t = `<text x="${cx}" y="${cy + 4.5}" text-anchor="middle">${esc(text)}</text>`;
+  if (kind === 'oval') return `<g class="${cls} ov"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}"/>${t}</g>`;
+  if (kind === 'dia') return `<g class="${cls} di"><polygon points="${cx},${y} ${x + w},${cy} ${cx},${y + h} ${x},${cy}"/>${t}</g>`;
+  if (kind === 'io') return `<g class="${cls} io"><polygon points="${x + 12},${y} ${x + w},${y} ${x + w - 12},${y + h} ${x},${y + h}"/>${t}</g>`;
+  if (kind === 'sub') return `<g class="${cls} sb"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><line x1="${x + 8}" y1="${y}" x2="${x + 8}" y2="${y + h}"/><line x1="${x + w - 8}" y1="${y}" x2="${x + w - 8}" y2="${y + h}"/>${t}</g>`;
+  return `<g class="${cls} bx"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${t}</g>`;
+}
+const arrow = (pts, lab, lx, ly) => `<polyline class="ar" points="${pts.map(p => p.join(',')).join(' ')}"/>` + (lab ? `<text class="lb" x="${lx}" y="${ly}">${lab}</text>` : '');
+/* ---- σύνθεση ---- */
+function seq(items) {
+  items = items.filter(Boolean); if (!items.length) return { w: 40, h: 0, cx: 20, draw() { }, empty: true };
+  const CX = Math.max(...items.map(i => i.cx)), W = Math.max(...items.map(i => CX - i.cx + i.w)), H = items.reduce((s, i) => s + i.h, 0) + FL.gap * (items.length - 1);
+  return { w: W, h: H, cx: CX, term: items[items.length - 1].term, draw(o, x, y) { let yy = y; items.forEach((it, k) => { if (k) { if (!items[k - 1].term) o.push(arrow([[x + CX, yy - FL.gap], [x + CX, yy]])); } it.draw(o, x + CX - it.cx, yy); yy += it.h + FL.gap; }); } };
+}
+function ifNode(br, els) {
+  const [first, ...rest] = br, D = nodeBox('dia', flText(first.c) + Q(), first.ln);
+  const A = layoutList(first.b), B = rest.length ? ifNode(rest, els) : els ? layoutList(els) : seq([]);
+  const g = 34, cxA = A.cx, offB = Math.max(cxA + (A.w - A.cx) + g, cxA + D.w + 24 - B.cx), cxB = offB + B.cx;
+  const CX = (cxA + cxB) / 2, W = Math.max(offB + B.w, CX + D.w / 2), top = D.h + 22, H = top + Math.max(A.h, B.h) + 26;
+  return { w: W, h: H, cx: CX, draw(o, x, y) {
+    D.draw(o, x + CX - D.w / 2, y); const my = y + D.h / 2;
+    o.push(arrow([[x + CX - D.w / 2, my], [x + cxA, my], [x + cxA, y + top]], S.lv === 'L' ? 'True' : 'Ναι', x + CX - D.w / 2 - (S.lv === 'L' ? 34 : 28), my - 6));
+    o.push(arrow([[x + CX + D.w / 2, my], [x + cxB, my], [x + cxB, y + top]], S.lv === 'L' ? 'False' : 'Όχι', x + CX + D.w / 2 + 6, my - 6));
+    A.draw(o, x + cxA - A.cx, y + top); if (!B.empty) B.draw(o, x + cxB - B.cx, y + top);
+    const yb = y + H - 10;
+    if (!A.term) o.push(`<polyline class="ln0" points="${x + cxA},${y + top + A.h} ${x + cxA},${yb} ${x + CX},${yb}"/>`);
+    o.push(`<polyline class="ln0" points="${x + cxB},${y + top + B.h} ${x + cxB},${yb} ${x + CX},${yb}"/>`);
+    o.push(`<line class="ln0" x1="${x + CX}" y1="${yb}" x2="${x + CX}" y2="${y + H}"/>`);
+  } };
+}
+function loopNode(pre, diaText, ln, body, post, yesBody = true) {
+  const P = pre ? nodeBox('box', pre, ln) : null, D = nodeBox('dia', diaText, ln), I = layoutList(body, post ? [nodeBox('box', post, ln)] : []);
+  const M = Math.max(D.w / 2, I.cx, P ? P.cx : 0), L0 = 30, CX = L0 + M, W = CX + Math.max(D.w / 2, I.w - I.cx, P ? P.w - P.cx : 0) + 34;
+  const pH = P ? P.h + FL.gap : 0, yD = pH + 12, yI = yD + D.h + 22, H = yI + I.h + 44;
+  const yes = S.lv === 'L' ? 'True' : 'Ναι', no = S.lv === 'L' ? 'False' : 'Όχι';
+  return { w: W, h: H, cx: CX, draw(o, x, y) {
+    if (P) { P.draw(o, x + CX - P.cx, y); o.push(arrow([[x + CX, y + P.h], [x + CX, y + yD]])); }
+    else o.push(`<line class="ln0" x1="${x + CX}" y1="${y}" x2="${x + CX}" y2="${y + yD}"/>`);
+    D.draw(o, x + CX - D.w / 2, y + yD);
+    o.push(arrow([[x + CX, y + yD + D.h], [x + CX, y + yI]], yesBody ? yes : no, x + CX + 5, y + yD + D.h + 14));
+    I.draw(o, x + CX - I.cx, y + yI);
+    const yb = y + yI + I.h + 14;
+    if (!I.term) o.push(arrow([[x + CX, y + yI + I.h], [x + CX, yb], [x + 10, yb], [x + 10, y + yD - 8], [x + CX, y + yD - 8]]));
+    const xr = x + W - 14, my = y + yD + D.h / 2;
+    o.push(`<polyline class="ln0" points="${x + CX + D.w / 2},${my} ${xr},${my} ${xr},${y + H - 8} ${x + CX},${y + H - 8} ${x + CX},${y + H}"/>`);
+    o.push(`<text class="lb" x="${x + CX + D.w / 2 + 4}" y="${my - 5}">${yesBody ? no : yes}</text>`);
+  } };
+}
+function layoutStmt(s) {
+  const gr = S.lv !== 'L';
+  switch (s.k) {
+    case 'repeat': return loopNode(null, gr ? `έγιναν ${flText(s.n)} φορές;` : `έγιναν ${flText(s.n)} επαναλήψεις?`, s.ln, s.b, null, false);
+    case 'forr': { const st = s.s ? flText(s.s) : '1', neg = st.startsWith('−') || st.startsWith('-');
+      return loopNode(`${s.v} ← ${flText(s.a)}`, `${s.v} ${neg ? '≥' : '≤'} ${flText(s.b)};`, s.ln, s.body, `${s.v} ← ${s.v} ${neg ? '−' : '+'} ${neg ? st.replace(/^[−-]/, '') : st}`); }
+    case 'foreach': return loopNode(null, gr ? `υπάρχει επόμενο ${s.v} στο ${flText(s.e)};` : `επόμενο ${s.v} in ${flText(s.e)}?`, s.ln, s.body, null);
+    case 'while': return loopNode(null, flText(s.c) + Q(), s.ln, s.b, null);
+    case 'if': return ifNode(s.br.map((b, i) => Object.assign({ ln: s.ln }, b)), s.els);
+    case 'def': return null;
+    case 'ret': { const n = nodeBox('oval', (gr ? 'επίστρεψε' : 'return') + (s.e ? ' ' + flText(s.e) : ''), s.ln); n.term = true; return n; }
+    case 'print': return nodeBox('io', flLabel(s), s.ln);
+    case 'expr': if (s.e.k === 'call' && FLF.has(s.e.vn)) return nodeBox('sub', flLabel(s), s.ln); return nodeBox('box', flLabel(s), s.ln);
+    default: return nodeBox('box', flLabel(s), s.ln);
+  }
+}
+let FLF = new Set();
+function layoutList(L, extra = []) { return seq(L.map(layoutStmt).concat(extra)); }
+function buildFlow(prog) {
+  FLF = new Set(prog.filter(s => s.k === 'def').map(s => s.name));
+  const parts = [];
+  const mk = (title, body, end, ln) => seq([nodeBox('oval', title, ln), layoutList(body), Object.assign(nodeBox('oval', end, ln), {})]);
+  parts.push(mk(S.lv === 'L' ? 'Αρχή' : 'Αρχή', prog.filter(s => s.k !== 'def'), 'Τέλος'));
+  const defs = []; const walk = L => L.forEach(s => { if (s.k === 'def') defs.push(s); });
+  walk(prog);
+  defs.forEach(d => parts.push(mk((S.lv === 'L' ? 'def ' : 'συνάρτηση ') + d.name + '(' + d.params.join(', ') + ')', d.b, (S.lv === 'L' ? 'τέλος ' : 'τέλος ') + d.name, d.ln)));
+  const o = []; let x = 16; const H = Math.max(...parts.map(p => p.h));
+  parts.forEach((p, i) => { if (i) o.push(`<line x1="${x - 18}" y1="10" x2="${x - 18}" y2="${H + 20}" stroke="#e2e6ea" stroke-dasharray="4 4"/>`); p.draw(o, x, 14); x += p.w + 40; });
+  return { svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${x}" height="${H + 30}" viewBox="0 0 ${x} ${H + 30}" class="flow"><defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#4a5a6a"/></marker></defs>${o.join('')}</svg>`, w: x, h: H + 30, n: defs.length };
+}
+/* ---- ενσωμάτωση στη διεπαφή ---- */
+let flowT = 0, flowKey = '', flowCache = null;
+function scheduleFlow() { clearTimeout(flowT); flowT = setTimeout(updateFlow, 350); }
+function updateFlow() {
+  const src = getCode(); const key = S.lv + '|' + src; if (key === flowKey && flowCache) { paintFlow(); return; }
+  flowKey = key;
+  try { const prog = parse(src); flowCache = prog.length ? buildFlow(prog) : { empty: true }; }
+  catch (e) { flowCache = { err: `Το διάγραμμα θα εμφανιστεί όταν διορθωθεί το λάθος στη γραμμή ${e.line || '?'}: ${e.message}` }; }
+  paintFlow();
+}
+function flowHTML() {
+  if (!flowCache) return '';
+  if (flowCache.err) return `<div class="flmsg">⚠ ${esc(flowCache.err)}</div>`;
+  if (flowCache.empty) return `<div class="flmsg">Το διάγραμμα ροής χτίζεται αυτόματα καθώς γράφεις το πρόγραμμα ή προσθέτεις πλακίδια.</div>`;
+  return `<div class="flhead"><span>🔀 Διάγραμμα ροής${flowCache.n ? ` · κύριο πρόγραμμα και ${flowCache.n} συνάρτηση${flowCache.n > 1 ? 'εις' : ''}` : ''}</span><span class="flz"><button data-fz="-1">−</button><button data-fz="0">⤢</button><button data-fz="1">+</button><button data-fz="png" title="Αποθήκευση εικόνας SVG">💾</button></span></div><div class="flsc" style="--z:${S.flowZoom || 1}">${flowCache.svg}</div>`;
+}
+function paintFlow() {
+  ['pbody', 'flowOv'].forEach(id => { const C = $(id); if (!C) return; if (id === 'pbody' && S.ptab !== 'flow') return; if (id === 'flowOv' && !S.flowBig) return;
+    C.innerHTML = flowHTML(); C.dataset.flow = flowKey; bindFlow(C); });
+  flowMark(hlLn);
+}
+function bindFlow(C) {
+  C.querySelectorAll('[data-fz]').forEach(b => b.onclick = () => {
+    const v = b.dataset.fz;
+    if (v === 'png') { const a = document.createElement('a'); a.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(flowCache.svg.replace('<svg ', '<svg style="font:13px Segoe UI,Arial,sans-serif" ').replace('<defs>', '<style>' + FLOW_CSS + '</style><defs>')); a.download = 'diagramma_rois.svg'; a.click(); return; }
+    S.flowZoom = v === '0' ? fitZoom(C) : Math.max(0.3, Math.min(2.5, (S.flowZoom || 1) * (v === '1' ? 1.2 : 1 / 1.2))); paintFlow(); });
+  C.querySelectorAll('.fn').forEach(g => g.onclick = () => { const m = /ln(\d+)/.exec(g.getAttribute('class')); if (m) { highlight(+m[1]); } });
+}
+function fitZoom(C) { const W = C.clientWidth - 20, H = C.clientHeight - 40; return Math.max(0.3, Math.min(1.5, W / flowCache.w, H / flowCache.h)); }
+function flowMark(ln) {
+  document.querySelectorAll('.flow .fn.cur').forEach(g => g.classList.remove('cur'));
+  if (!ln) return;
+  document.querySelectorAll('.flow .fn.ln' + ln).forEach(g => { g.classList.add('cur'); const sc = g.closest('.flsc'); if (sc) { const r = g.getBoundingClientRect(), R = sc.getBoundingClientRect(); if (r.top < R.top || r.bottom > R.bottom) sc.scrollTop += r.top - R.top - R.height / 3; if (r.left < R.left || r.right > R.right) sc.scrollLeft += r.left - R.left - R.width / 3; } });
+}
+const FLOW_CSS = `.flow text{font:13px "Segoe UI",Arial,sans-serif;fill:#1f2a36}.flow .fn rect,.flow .fn polygon{stroke:#4a5a6a;stroke-width:1.6}.flow .bx rect{fill:#e8f1fd}.flow .ov rect{fill:#d9f2e3}.flow .di polygon{fill:#fff1d6}.flow .io polygon{fill:#f3e8ff}.flow .sb rect{fill:#e6f7f9}.flow .sb line{stroke:#4a5a6a;stroke-width:1.4}.flow .ar,.flow .ln0{fill:none;stroke:#4a5a6a;stroke-width:1.6}.flow .ar{marker-end:url(#ah)}.flow .lb{font-size:11.5px;font-weight:700;fill:#b4560b}.flow .fn.cur rect,.flow .fn.cur polygon{fill:#ffe45c;stroke:#d48a00;stroke-width:3}.flow .fn{cursor:pointer}`;
+/* =====================================================================
+   ΑλγοΚίνηση — δραστηριότητες
+   lv: D (Δημοτικό, πλακίδια), G (Γυμνάσιο, ελληνικός ψευδοκώδικας), L (Λύκειο, Python)
+   world: turtle | motion · type: make | fix | order | fill | predict
+   ===================================================================== */
+const ACTS = [
+/* ======================= ΧΕΛΩΝΑ — ΔΗΜΟΤΙΚΟ ======================= */
+{ id: 'td1', lv: 'D', world: 'turtle', type: 'make', title: 'Το τετράγωνο', stars: 1,
+  text: 'Φτιάξε ένα τετράγωνο με πλευρά 100 βήματα. Χρησιμοποίησε το πλακίδιο «επανάλαβε».',
+  start: '', sol: 'επανάλαβε 4 φορές:\n    προχώρα 100\n    στρίψε δεξιά 90',
+  hints: ['Το τετράγωνο έχει 4 ίσες πλευρές και 4 ορθές γωνίες.', 'Η χελώνα κάνει 4 φορές το ίδιο: προχωράει και στρίβει.', 'Βάλε μέσα στο «επανάλαβε 4 φορές» το «προχώρα 100» και το «στρίψε δεξιά 90».'],
+  check: { draw: true, mirror: true, needLoop: true } },
+{ id: 'td2', lv: 'D', world: 'turtle', type: 'order', title: 'Η σκάλα (βάλε σε σειρά)', stars: 1,
+  text: 'Τα πλακίδια είναι ανακατεμένα! Βάλε τα στη σωστή σειρά (με ▲ ▼) ώστε η χελώνα να φτιάξει μια σκάλα με 3 σκαλοπάτια που ανεβαίνει προς τα δεξιά.',
+  start: 'επανάλαβε 3 φορές:\n    στρίψε αριστερά 90\n    προχώρα 40\n    στρίψε δεξιά 90\n    προχώρα 40',
+  sol: 'επανάλαβε 3 φορές:\n    προχώρα 40\n    στρίψε δεξιά 90\n    προχώρα 40\n    στρίψε αριστερά 90',
+  hints: ['Η χελώνα ξεκινά κοιτάζοντας προς τα πάνω.', 'Πρώτα ανεβαίνει (προχώρα), μετά γυρίζει δεξιά και πηγαίνει δεξιά.', 'Σειρά: προχώρα 40, στρίψε δεξιά 90, προχώρα 40, στρίψε αριστερά 90.'],
+  check: { draw: true } },
+{ id: 'td3', lv: 'D', world: 'turtle', type: 'fix', title: 'Το τρίγωνο που δεν κλείνει', stars: 2,
+  text: 'Η χελώνα θέλει να φτιάξει ένα ισόπλευρο τρίγωνο, αλλά κάτι πάει στραβά. Τρέξε το πρόγραμμα, δες τι γίνεται και διόρθωσέ το.',
+  predict: { q: 'Πόσες μοίρες πρέπει να στρίβει η χελώνα σε κάθε κορυφή του ισόπλευρου τριγώνου;', a: 120 },
+  start: 'επανάλαβε 3 φορές:\n    προχώρα 100\n    στρίψε δεξιά 60', sol: 'επανάλαβε 3 φορές:\n    προχώρα 100\n    στρίψε δεξιά 120',
+  hints: ['Οι γωνίες του ισόπλευρου τριγώνου είναι 60°, αλλά η χελώνα στρίβει από έξω!', 'Σε 3 στροφές η χελώνα κάνει έναν ολόκληρο γύρο: 360°.', '360 : 3 = 120. Άλλαξε το 60 σε 120.'],
+  check: { draw: true, mirror: true } },
+{ id: 'td4', lv: 'D', world: 'turtle', type: 'make', title: 'Το εξάγωνο με 3 πλακίδια', stars: 2,
+  text: 'Φτιάξε ένα κανονικό εξάγωνο με πλευρά 70, χρησιμοποιώντας μόνο 3 πλακίδια.',
+  start: '', sol: 'επανάλαβε 6 φορές:\n    προχώρα 70\n    στρίψε δεξιά 60',
+  hints: ['Το εξάγωνο έχει 6 ίσες πλευρές.', 'Σε 6 στροφές η χελώνα κάνει έναν γύρο (360°). Πόσο είναι 360 : 6;', 'επανάλαβε 6 φορές: προχώρα 70, στρίψε δεξιά 60.'],
+  check: { draw: true, mirror: true, needLoop: true, maxStmt: 3 } },
+{ id: 'td5', lv: 'D', world: 'turtle', type: 'make', title: 'Το σπιτάκι', stars: 2,
+  text: 'Φτιάξε ένα σπίτι: ένα τετράγωνο με πλευρά 80 και από πάνω μια σκεπή, ένα ισόπλευρο τρίγωνο με πλευρά 80.',
+  start: 'επανάλαβε 4 φορές:\n    προχώρα 80\n    στρίψε δεξιά 90',
+  sol: 'επανάλαβε 4 φορές:\n    προχώρα 80\n    στρίψε δεξιά 90\nπροχώρα 80\nστρίψε δεξιά 30\nπροχώρα 80\nστρίψε δεξιά 120\nπροχώρα 80',
+  hints: ['Το τετράγωνο είναι έτοιμο. Μετά η χελώνα είναι πάλι κάτω αριστερά και κοιτάζει πάνω.', 'Ανέβα στην πάνω αριστερή γωνία (προχώρα 80) και στρίψε δεξιά 30 για την πρώτη πλευρά της σκεπής.', 'Μετά: προχώρα 80, στρίψε δεξιά 120, προχώρα 80.'],
+  check: { draw: true, mirror: true } },
+{ id: 'td6', lv: 'D', world: 'turtle', type: 'predict', title: 'Το αστέρι', stars: 3,
+  text: 'Φτιάξε ένα αστέρι με 5 μύτες και πλευρά 120. Η χελώνα στρίβει πολύ σε κάθε μύτη!',
+  predict: { q: 'Σε κάθε μύτη η χελώνα στρίβει 144°. Πόσες μοίρες στρίβει συνολικά σε 5 μύτες;', a: 720 },
+  start: '', sol: 'επανάλαβε 5 φορές:\n    προχώρα 120\n    στρίψε δεξιά 144',
+  hints: ['Όπως στα πολύγωνα: επανάλαβε 5 φορές.', 'Μέσα: προχώρα 120 και στρίψε δεξιά 144.', '5 × 144 = 720: η χελώνα κάνει 2 ολόκληρους γύρους!'],
+  check: { draw: true, mirror: true, needLoop: true } },
+{ id: 'td7', lv: 'D', world: 'turtle', type: 'make', title: 'Το ορθογώνιο', stars: 2,
+  text: 'Φτιάξε ένα ορθογώνιο με πλευρές 120 και 60. Χρησιμοποίησε «επανάλαβε 2 φορές».',
+  start: '', sol: 'επανάλαβε 2 φορές:\n    προχώρα 120\n    στρίψε δεξιά 90\n    προχώρα 60\n    στρίψε δεξιά 90',
+  alts: ['επανάλαβε 2 φορές:\n    προχώρα 60\n    στρίψε δεξιά 90\n    προχώρα 120\n    στρίψε δεξιά 90'],
+  hints: ['Το ορθογώνιο έχει τις απέναντι πλευρές ίσες.', 'Ένας «μισός γύρος»: μια μεγάλη πλευρά, στροφή, μια μικρή πλευρά, στροφή.', 'Μέσα στο «επανάλαβε 2 φορές» βάλε: προχώρα 120, στρίψε δεξιά 90, προχώρα 60, στρίψε δεξιά 90.'],
+  check: { draw: true, mirror: true, needLoop: true } },
+{ id: 'td8', lv: 'D', world: 'turtle', type: 'make', title: 'Η σπείρα (με μεταβλητή)', stars: 3,
+  text: 'Μια μεταβλητή είναι ένα «κουτί» με αριθμό. Φτιάξε μια τετράγωνη σπείρα: η πρώτη γραμμή έχει μήκος 10 και κάθε επόμενη είναι 10 βήματα μεγαλύτερη. Συνολικά 20 γραμμές.',
+  start: 'μήκος = 10\nεπανάλαβε 20 φορές:\n    προχώρα μήκος\n    στρίψε δεξιά 90',
+  sol: 'μήκος = 10\nεπανάλαβε 20 φορές:\n    προχώρα μήκος\n    στρίψε δεξιά 90\n    μήκος = μήκος + 10',
+  hints: ['Τρέξε το πρόγραμμα: τώρα όλες οι γραμμές έχουν το ίδιο μήκος.', 'Μετά από κάθε στροφή το «μήκος» πρέπει να μεγαλώνει.', 'Πρόσθεσε μέσα στην επανάληψη το πλακίδιο «άλλαξε μήκος κατά 10».'],
+  check: { draw: true, mirror: true } },
+
+/* ======================= ΧΕΛΩΝΑ — ΓΥΜΝΑΣΙΟ ======================= */
+{ id: 'tg1', lv: 'G', world: 'turtle', type: 'fill', title: 'Κανονικό πολύγωνο με ν πλευρές', stars: 1,
+  text: 'Συμπλήρωσε το κενό ώστε το πρόγραμμα να σχεδιάζει κανονικό ν-γωνο για οποιοδήποτε ν. Για τον έλεγχο, ν = 8 και πλευρά 60.',
+  start: 'ν = 8\nεπανάλαβε ν φορές:\n    προχώρα 60\n    δεξιά ___', sol: 'ν = 8\nεπανάλαβε ν φορές:\n    προχώρα 60\n    δεξιά 360 / ν',
+  hints: ['Σε ένα κλειστό πολύγωνο η χελώνα κάνει συνολικά μία πλήρη στροφή.', 'Η πλήρης στροφή είναι 360° και μοιράζεται σε ν ίσες στροφές.', 'δεξιά 360 / ν'],
+  check: { draw: true, mirror: true } },
+{ id: 'tg2', lv: 'G', world: 'turtle', type: 'predict', title: 'Το άθροισμα των στροφών', stars: 2,
+  text: 'Σχεδίασε κανονικό πεντάγωνο με πλευρά 80. Η μεταβλητή «στροφή» να μετρά πόσες μοίρες στρίβει συνολικά η χελώνα και στο τέλος να γράφεται.',
+  predict: { q: 'Πόσες μοίρες θα στρίψει συνολικά η χελώνα;', a: 360 },
+  start: 'στροφή = 0\nεπανάλαβε 5 φορές:\n    προχώρα 80\n    δεξιά 72\nγράψε στροφή',
+  sol: 'στροφή = 0\nεπανάλαβε 5 φορές:\n    προχώρα 80\n    δεξιά 72\n    στροφή = στροφή + 72\nγράψε στροφή',
+  hints: ['Η «στροφή» πρέπει να αυξάνεται κάθε φορά που η χελώνα στρίβει.', 'Μέσα στην επανάληψη: στροφή = στροφή + 72', 'Οι εξωτερικές γωνίες κάθε κυρτού πολυγώνου έχουν άθροισμα 360°.'],
+  check: { draw: true, mirror: true, out: true } },
+{ id: 'tg3', lv: 'G', world: 'turtle', type: 'fix', title: 'Το πεντάγωνο που δεν κλείνει', stars: 1,
+  text: 'Το πρόγραμμα θα έπρεπε να σχεδιάζει κανονικό πεντάγωνο, αλλά το σχήμα δεν κλείνει. Βρες και διόρθωσε το λάθος.',
+  start: 'επανάλαβε 5 φορές:\n    προχώρα 80\n    δεξιά 360 / 6', sol: 'επανάλαβε 5 φορές:\n    προχώρα 80\n    δεξιά 360 / 5',
+  hints: ['Τρέξε βήμα-βήμα και μέτρα τις στροφές.', 'Κάθε στροφή πρέπει να είναι 360 διά τον αριθμό των πλευρών.', 'Το πεντάγωνο έχει 5 πλευρές: δεξιά 360 / 5 = 72.'],
+  check: { draw: true, mirror: true } },
+{ id: 'tg4', lv: 'G', world: 'turtle', type: 'make', title: 'Πολύγωνα μέσα σε πολύγωνα', stars: 2,
+  text: 'Με δύο επαναλήψεις τη μία μέσα στην άλλη, σχεδίασε όλα τα κανονικά πολύγωνα από τρίγωνο έως οκτάγωνο, με πλευρά 50, να ξεκινούν από το ίδιο σημείο.',
+  start: 'για ν από 3 μέχρι 8:\n    # σχεδίασε εδώ ένα κανονικό ν-γωνο\n', sol: 'για ν από 3 μέχρι 8:\n    επανάλαβε ν φορές:\n        προχώρα 50\n        δεξιά 360 / ν',
+  hints: ['Η εξωτερική επανάληψη αλλάζει το ν: 3, 4, 5, 6, 7, 8.', 'Μέσα της βάλε το πρόγραμμα του ν-γώνου (με μεγαλύτερη εσοχή).', 'επανάλαβε ν φορές: προχώρα 50 και δεξιά 360 / ν.'],
+  check: { draw: true, mirror: true } },
+{ id: 'tg5', lv: 'G', world: 'turtle', type: 'predict', title: 'Ορθογώνιο ισοσκελές τρίγωνο', stars: 2,
+  text: 'Σχεδίασε ορθογώνιο ισοσκελές τρίγωνο με κάθετες πλευρές 100. Πόσο πρέπει να στρίψει η χελώνα και πόσο μήκος έχει η υποτείνουσα; (Η ρίζα γράφεται ρίζα(2).)',
+  predict: { q: 'Πόσο μήκος έχει η υποτείνουσα; (με 1 δεκαδικό)', a: 141.4, tol: 0.15 },
+  start: 'προχώρα 100\nδεξιά 90\nπροχώρα 100\n', sol: 'προχώρα 100\nδεξιά 90\nπροχώρα 100\nδεξιά 135\nπροχώρα 100 * ρίζα(2)',
+  hints: ['Οι οξείες γωνίες είναι 45°. Η χελώνα στρίβει την εξωτερική γωνία: 180 − 45.', 'Από το Πυθαγόρειο θεώρημα: υποτείνουσα² = 100² + 100².', 'δεξιά 135 και προχώρα 100 * ρίζα(2).'],
+  check: { draw: true, mirror: true } },
+{ id: 'tg6', lv: 'G', world: 'turtle', type: 'make', title: 'Τετράγωνα με συνάρτηση', stars: 2,
+  text: 'Όρισε μια συνάρτηση τετράγωνο(α) που σχεδιάζει τετράγωνο πλευράς α. Μετά σχεδίασε 5 τετράγωνα με κοινή κορυφή και πλευρές 20, 40, 60, 80 και 100.',
+  start: 'συνάρτηση τετράγωνο(α):\n    # εντολές για τετράγωνο πλευράς α\n    \nγια κ από 1 μέχρι 5:\n    τετράγωνο(___)',
+  sol: 'συνάρτηση τετράγωνο(α):\n    επανάλαβε 4 φορές:\n        προχώρα α\n        δεξιά 90\nγια κ από 1 μέχρι 5:\n    τετράγωνο(20 * κ)',
+  hints: ['Μέσα στη συνάρτηση: επανάλαβε 4 φορές προχώρα α, δεξιά 90.', 'Για κ = 1, 2, 3, 4, 5 η πλευρά είναι 20, 40, …, 100.', 'τετράγωνο(20 * κ)'],
+  check: { draw: true, mirror: true, needFunc: true } },
+{ id: 'tg7', lv: 'G', world: 'turtle', type: 'fill', title: 'Περίμετρος 200, εμβαδόν 2400', stars: 3,
+  text: 'Βρες τις διαστάσεις ενός ορθογωνίου με περίμετρο 200 και εμβαδόν 2400. Συμπλήρωσέ τις στο πρόγραμμα, που ελέγχει και σχεδιάζει.',
+  start: 'μήκος = ___\nπλάτος = ___\nγράψε "Περίμετρος:", 2 * (μήκος + πλάτος)\nγράψε "Εμβαδόν:", μήκος * πλάτος\nεπανάλαβε 2 φορές:\n    προχώρα μήκος\n    δεξιά 90\n    προχώρα πλάτος\n    δεξιά 90',
+  sol: 'μήκος = 60\nπλάτος = 40\nγράψε "Περίμετρος:", 2 * (μήκος + πλάτος)\nγράψε "Εμβαδόν:", μήκος * πλάτος\nεπανάλαβε 2 φορές:\n    προχώρα μήκος\n    δεξιά 90\n    προχώρα πλάτος\n    δεξιά 90',
+  alts: ['μήκος = 40\nπλάτος = 60\nγράψε "Περίμετρος:", 2 * (μήκος + πλάτος)\nγράψε "Εμβαδόν:", μήκος * πλάτος\nεπανάλαβε 2 φορές:\n    προχώρα μήκος\n    δεξιά 90\n    προχώρα πλάτος\n    δεξιά 90'],
+  hints: ['Μήκος + πλάτος = 100 (η μισή περίμετρος).', 'Ποιοι δύο αριθμοί με άθροισμα 100 έχουν γινόμενο 2400;', 'Δοκίμασε 60 και 40.'],
+  check: { draw: true, mirror: true, out: true } },
+{ id: 'tg8', lv: 'G', world: 'turtle', type: 'order', title: 'Τέσσερα τετράγωνα στη σειρά (βάλε σε σειρά)', stars: 2,
+  text: 'Οι γραμμές είναι ανακατεμένες. Βάλε τις στη σωστή σειρά ώστε να σχεδιαστούν 4 τετράγωνα πλευράς 40 στη σειρά, που απέχουν 50 μεταξύ τους. Οι εσοχές είναι ήδη σωστές!',
+  start: '    στυλό κάτω\n        δεξιά 90\nγια i από 0 μέχρι 3:\n    επανάλαβε 4 φορές:\n    πήγαινε i * 50, 0\n        προχώρα 40\n    στυλό πάνω',
+  sol: 'για i από 0 μέχρι 3:\n    στυλό πάνω\n    πήγαινε i * 50, 0\n    στυλό κάτω\n    επανάλαβε 4 φορές:\n        προχώρα 40\n        δεξιά 90',
+  hints: ['Η πρώτη γραμμή είναι αυτή χωρίς εσοχή.', 'Για κάθε τετράγωνο: σήκωσε το στυλό, πήγαινε στη θέση, κατέβασε το στυλό, σχεδίασε.', 'Στο τέλος η επανάληψη με τις δύο γραμμές με τη μεγαλύτερη εσοχή.'],
+  check: { draw: true } },
+
+/* ======================= ΧΕΛΩΝΑ — ΛΥΚΕΙΟ ======================= */
+{ id: 'tl1', lv: 'L', world: 'turtle', type: 'fill', title: 'Αναδρομικό δέντρο', stars: 2,
+  text: 'Συμπλήρωσε τα κενά ώστε η αναδρομική συνάρτηση tree να σχεδιάζει ένα δέντρο: κάθε κλαδί έχει δύο μικρότερα κλαδιά (70% του μήκους), ένα 30° αριστερά και ένα 30° δεξιά.',
+  start: 'def tree(n, length):\n    if n == 0:\n        return\n    forward(length)\n    left(30)\n    tree(___, length * 0.7)\n    right(60)\n    tree(n - 1, ___)\n    left(30)\n    back(length)\n\ntree(5, 80)',
+  sol: 'def tree(n, length):\n    if n == 0:\n        return\n    forward(length)\n    left(30)\n    tree(n - 1, length * 0.7)\n    right(60)\n    tree(n - 1, length * 0.7)\n    left(30)\n    back(length)\n\ntree(5, 80)',
+  hints: ['Κάθε αναδρομική κλήση πρέπει να «μικραίνει» το πρόβλημα για να τελειώσει κάποτε.', 'Το βάθος μειώνεται κατά 1: n - 1.', 'Το μήκος του μικρού κλαδιού: length * 0.7.'],
+  check: { draw: true, needRec: true } },
+{ id: 'tl2', lv: 'L', world: 'turtle', type: 'fill', title: 'Χιονονιφάδα του Koch', stars: 3,
+  text: 'Η καμπύλη Koch: κάθε ευθύγραμμο τμήμα αντικαθίσταται από 4 τμήματα με μήκος το 1/3 του αρχικού, σχηματίζοντας μια «μύτη». Συμπλήρωσε τις γωνίες για να σχεδιαστεί η χιονονιφάδα.',
+  start: 'def koch(length, n):\n    if n == 0:\n        forward(length)\n    else:\n        koch(length / 3, n - 1)\n        left(___)\n        koch(length / 3, n - 1)\n        right(___)\n        koch(length / 3, n - 1)\n        left(___)\n        koch(length / 3, n - 1)\n\nfor i in range(3):\n    koch(240, 3)\n    right(120)',
+  sol: 'def koch(length, n):\n    if n == 0:\n        forward(length)\n    else:\n        koch(length / 3, n - 1)\n        left(60)\n        koch(length / 3, n - 1)\n        right(120)\n        koch(length / 3, n - 1)\n        left(60)\n        koch(length / 3, n - 1)\n\nfor i in range(3):\n    koch(240, 3)\n    right(120)',
+  hints: ['Η «μύτη» είναι ισόπλευρο τρίγωνο χωρίς τη βάση του.', 'Πρώτα στρίβει αριστερά όσο η εξωτερική γωνία για να ανέβει, μετά δεξιά διπλάσια για να κατέβει.', 'left(60), right(120), left(60).'],
+  check: { draw: true, needRec: true } },
+{ id: 'tl3', lv: 'L', world: 'turtle', type: 'fill', title: 'Πολύγωνο που γίνεται κύκλος: προσέγγιση του π', stars: 3,
+  text: 'Ένα κανονικό ν-γωνο εγγεγραμμένο σε κύκλο ακτίνας r έχει πλευρά s = 2·r·sin(π/ν). Συμπλήρωσε τον τύπο, σχεδίασε το 36-γωνο και τύπωσε τον λόγο περίμετρος/διάμετρος.',
+  start: 'n = 36\nr = 100\ns = ___\npenup()\ngoto(0, -r)\nsetheading(0)\npendown()\nfor i in range(n):\n    left(180 / n)\n    forward(s)\n    left(180 / n)\nprint(n * s / (2 * r))',
+  sol: 'n = 36\nr = 100\ns = 2 * r * sin(pi / n)\npenup()\ngoto(0, -r)\nsetheading(0)\npendown()\nfor i in range(n):\n    left(180 / n)\n    forward(s)\n    left(180 / n)\nprint(n * s / (2 * r))',
+  hints: ['Η sin παίρνει γωνία σε ακτίνια· το π γράφεται pi.', 's = 2 * r * sin(pi / n)', 'Δοκίμασε και n = 360: πόσο πλησιάζει τον π;'],
+  check: { draw: true, out: true, tol: 1e-4 } },
+{ id: 'tl4', lv: 'L', world: 'turtle', type: 'make', title: 'Ροζέτα από κύκλους', stars: 1,
+  text: 'Με μια επανάληψη for σχεδίασε 12 κύκλους ακτίνας 60. Μετά από κάθε κύκλο η χελώνα να στρίβει δεξιά 30°. Η εντολή κύκλου είναι circle(60).',
+  start: '', sol: 'for i in range(12):\n    circle(60)\n    right(30)',
+  hints: ['12 × 30° = 360°: η ροζέτα κλείνει.', 'for i in range(12):', 'Στο σώμα: circle(60) και right(30).'],
+  check: { draw: true, mirror: true, needLoop: true } },
+{ id: 'tl5', lv: 'L', world: 'turtle', type: 'fill', title: 'Γράφημα συνάρτησης με τη χελώνα', stars: 2,
+  text: 'Η χελώνα μπορεί να σχεδιάσει τη γραφική παράσταση μιας συνάρτησης με goto(x, y). Συμπλήρωσε τον τύπο για να σχεδιαστεί η παραβολή y = x²/100 − 100 για x από −150 έως 150.',
+  start: 'penup()\nfor x in range(-150, 151, 5):\n    y = ___\n    goto(x, y)\n    pendown()',
+  sol: 'penup()\nfor x in range(-150, 151, 5):\n    y = x ** 2 / 100 - 100\n    goto(x, y)\n    pendown()',
+  hints: ['Η δύναμη στην Python γράφεται **.', 'y = x ** 2 / 100 - 100', 'Γιατί το pendown() είναι μέσα στην επανάληψη και όχι πριν από αυτή;'],
+  check: { draw: true } },
+{ id: 'tl6', lv: 'L', world: 'turtle', type: 'fix', title: 'Η συνάρτηση polygon έχει λάθος', stars: 1,
+  text: 'Η συνάρτηση polygon(n, side) θα έπρεπε να σχεδιάζει κανονικό n-γωνο. Τρέξε, εντόπισε το λάθος και διόρθωσέ το.',
+  start: 'def polygon(n, side):\n    for i in range(n):\n        forward(side)\n        right(360 * n)\n\npolygon(5, 80)\npolygon(7, 60)',
+  sol: 'def polygon(n, side):\n    for i in range(n):\n        forward(side)\n        right(360 / n)\n\npolygon(5, 80)\npolygon(7, 60)',
+  hints: ['Με «Βήμα» δες πόσο στρίβει η χελώνα.', 'Στροφή 360 · 5 = 1800° είναι 5 ολόκληροι γύροι: δηλαδή καθόλου στροφή!', 'right(360 / n)'],
+  check: { draw: true, mirror: true } },
+{ id: 'tl7', lv: 'L', world: 'turtle', type: 'make', title: 'Τυχαίος περίπατος', stars: 2,
+  text: 'Η χελώνα κάνει 200 βήματα μήκους 10, κάθε φορά προς τυχαία κατεύθυνση: 0°, 90°, 180° ή 270°. Χρησιμοποίησε random.choice και setheading. Στο τέλος τύπωσε την απόσταση από την αρχή με distance(0, 0).',
+  start: 'import random\n\nfor i in range(200):\n    # διάλεξε τυχαία κατεύθυνση και προχώρα 10\n    pass\n\nprint(distance(0, 0))',
+  sol: 'import random\nfor i in range(200):\n    angle = random.choice([0, 90, 180, 270])\n    setheading(angle)\n    forward(10)\nprint(distance(0, 0))',
+  hints: ['angle = random.choice([0, 90, 180, 270])', 'setheading(angle) και μετά forward(10).', 'Τρέξε πολλές φορές: πόσο μακριά φτάνει κατά μέσο όρο; (περίπου √200 · 10 ≈ 141)'],
+  check: { custom: (W) => { const L = W.segs.filter(s => Math.hypot(s[2] - s[0], s[3] - s[1]) > 1e-6), tot = L.reduce((a, s) => a + Math.hypot(s[2] - s[0], s[3] - s[1]), 0), ax = L.every(s => Math.abs(s[0] - s[2]) < 1e-6 || Math.abs(s[1] - s[3]) < 1e-6), d = Math.hypot(W.T.x, W.T.y), pr = parseFloat(W.out[W.out.length - 1]);
+    return [{ ok: Math.abs(tot - 2000) < 1e-3 && L.length === 200, t: `200 βήματα των 10 (τώρα ${L.length} βήματα, συνολικό μήκος ${Math.round(tot)})` }, { ok: ax, t: 'Μόνο οριζόντιες και κατακόρυφες κινήσεις' }, { ok: Math.abs(pr - d) < 1e-6, t: 'Τυπώνεται η σωστή απόσταση από την αρχή' }]; } } },
+
+/* ======================= ΚΙΝΗΣΗ — ΔΗΜΟΤΙΚΟ ======================= */
+{ id: 'md1', lv: 'D', world: 'motion', type: 'predict', title: 'Φτάσε στη σημαία', stars: 1, scene: { kind: 'road', min: 0, max: 100, flags: [{ x: 60, label: '🏁 60 m' }] },
+  text: 'Το αυτοκίνητο ξεκινά από το 0. Βάλε το πλακίδιο «κινήσου» ώστε να σταματήσει ακριβώς στη σημαία, στα 60 μέτρα.',
+  predict: { q: 'Αν η ταχύτητα είναι 10 μέτρα το δευτερόλεπτο, πόσα δευτερόλεπτα χρειάζεται για τα 60 μέτρα;', a: 6 },
+  start: '', sol: 'κινήσου 10, 6',
+  hints: ['Απόσταση = ταχύτητα × χρόνος.', 'Με 10 μ/δ, σε 1 δευτερόλεπτο κάνει 10 μέτρα. Σε πόσα κάνει 60;', 'κινήσου με ταχύτητα 10 για 6 δευτερόλεπτα (ή 20 για 3, ή 5 για 12…).'],
+  check: { finalX: 60 } },
+{ id: 'md2', lv: 'D', world: 'motion', type: 'predict', title: 'Στάση στο φανάρι', stars: 2, scene: { kind: 'road', min: 0, max: 110, flags: [{ x: 40, label: '🚦 40 m' }] },
+  text: 'Το αυτοκίνητο κινείται 4 δευτερόλεπτα με 10 μ/δ, περιμένει 3 δευτερόλεπτα στο φανάρι και μετά συνεχίζει 3 δευτερόλεπτα με 20 μ/δ. Φτιάξε το πρόγραμμα.',
+  predict: { q: 'Σε ποια θέση (σε μέτρα) θα βρεθεί στο τέλος;', a: 100 },
+  start: '', sol: 'κινήσου 10, 4\nπερίμενε 3\nκινήσου 20, 3',
+  hints: ['Χρειάζονται 3 πλακίδια: κινήσου, περίμενε, κινήσου.', 'Πρώτα: κινήσου με ταχύτητα 10 για 4 δευτ. Πού βρίσκεται τότε;', 'Μετά περίμενε 3 και κινήσου με ταχύτητα 20 για 3 δευτ.: 40 + 60 = 100.'],
+  check: { plot: true } },
+{ id: 'md3', lv: 'D', world: 'motion', type: 'make', title: 'Φτιάξε την ίδια κίνηση', stars: 2, scene: { kind: 'road', min: 0, max: 70 }, showTarget: true,
+  text: 'Δες το διακεκομμένο γράφημα θέσης–χρόνου. Φτιάξε μια κίνηση που δίνει ακριβώς το ίδιο γράφημα. Τι σημαίνει η οριζόντια γραμμή;',
+  start: '', sol: 'κινήσου 5, 4\nπερίμενε 2\nκινήσου 10, 4',
+  hints: ['Στα πρώτα 4 δευτερόλεπτα πάει από το 0 στο 20: πόσα μέτρα κάθε δευτερόλεπτο;', 'Η οριζόντια γραμμή σημαίνει ότι το αυτοκίνητο στέκεται (περίμενε).', 'κινήσου 5, 4 · περίμενε 2 · κινήσου 10, 4.'],
+  check: { plot: true } },
+{ id: 'md4', lv: 'D', world: 'motion', type: 'make', title: 'Πήγαινε και γύρνα', stars: 3, scene: { kind: 'road', min: -10, max: 70, flags: [{ x: 50, label: '🏠 50 m' }] },
+  text: 'Το αυτοκίνητο πηγαίνει στο σπίτι (50 m) και επιστρέφει αμέσως στην αφετηρία με την ίδια ταχύτητα. Όλη η διαδρομή κρατά 10 δευτερόλεπτα. Για να πάει προς τα πίσω, η ταχύτητα είναι αρνητική!',
+  start: '', sol: 'κινήσου 10, 5\nκινήσου -10, 5',
+  hints: ['Πήγαινε: 5 δευτερόλεπτα, επιστροφή: 5 δευτερόλεπτα.', 'Για 50 μέτρα σε 5 δευτερόλεπτα: ταχύτητα 10.', 'Επιστροφή: κινήσου με ταχύτητα −10 για 5 δευτ.'],
+  check: { plot: true } },
+
+/* ======================= ΚΙΝΗΣΗ — ΓΥΜΝΑΣΙΟ ======================= */
+{ id: 'mg1', lv: 'G', world: 'motion', type: 'fill', title: 'Ομαλή κίνηση με επανάληψη', stars: 1, scene: { kind: 'road', min: 0, max: 60 },
+  text: 'Ένα ποδήλατο κινείται με σταθερή ταχύτητα 5 m/s. Συμπλήρωσε τα κενά ώστε για t = 0, 1, …, 10 να σημειώνεται η θέση του και να σχεδιάζεται το γράφημα θέσης–χρόνου. Στο τέλος γράφεται η θέση του.',
+  start: 'x = 0\nv = 5\nγια t από 0 μέχρι 10:\n    σημείο x, 0, t\n    γράφημα t, x\n    x = ___',
+  sol: 'x = 0\nv = 5\nγια t από 0 μέχρι 10:\n    σημείο x, 0, t\n    γράφημα t, x\n    x = x + v',
+  hints: ['Κάθε δευτερόλεπτο η θέση αυξάνεται κατά v.', 'x = x + v', 'Παρατήρησε το γράφημα: τι σχήμα έχει; Ποια σχέση έχουν x και t;'],
+  check: { plot: true } },
+{ id: 'mg2', lv: 'G', world: 'motion', type: 'fill', title: 'Ποιος φτάνει ποιον;', stars: 2, scene: { kind: 'road', min: 0, max: 60 },
+  text: 'Ο Α ξεκινά από το 0 με 4 m/s. Ο Β ξεκινά από το 20 με 2 m/s, προς την ίδια κατεύθυνση. Συμπλήρωσε το κενό: πότε και πού θα τον φτάσει;',
+  predict: { q: 'Μετά από πόσα δευτερόλεπτα ο Α φτάνει τον Β;', a: 10 },
+  start: 'xA = 0\nxB = 20\nt = 0\nσημείο xA, 0, t, 1\nσημείο xB, 0, t, 2\nόσο xA < xB:\n    t = t + 1\n    xA = xA + 4\n    xB = xB + ___\n    σημείο xA, 0, t, 1\n    σημείο xB, 0, t, 2\n    γράφημα t, xA, 1\n    γράφημα t, xB, 2\nγράψε "Συνάντηση τη στιγμή", t, "στη θέση", xA',
+  sol: 'xA = 0\nxB = 20\nt = 0\nσημείο xA, 0, t, 1\nσημείο xB, 0, t, 2\nόσο xA < xB:\n    t = t + 1\n    xA = xA + 4\n    xB = xB + 2\n    σημείο xA, 0, t, 1\n    σημείο xB, 0, t, 2\n    γράφημα t, xA, 1\n    γράφημα t, xB, 2\nγράψε "Συνάντηση τη στιγμή", t, "στη θέση", xA',
+  hints: ['Κάθε δευτερόλεπτο ο Β προχωρά όσο η ταχύτητά του.', 'xB = xB + 2', 'Ο Α «κερδίζει» 2 μέτρα κάθε δευτερόλεπτο. Πόσος χρόνος χρειάζεται για τα 20 μέτρα της απόστασης;'],
+  check: { out: true } },
+{ id: 'mg3', lv: 'G', world: 'motion', type: 'predict', title: 'Επιταχύνω!', stars: 2, scene: { kind: 'road', min: 0, max: 80 },
+  text: 'Το αυτοκίνητο ξεκινά από στάση και κάθε δευτερόλεπτο η ταχύτητά του αυξάνεται κατά 2 m/s. Το πρόγραμμα το προσομοιώνει για 5 δευτερόλεπτα. Άλλαξέ το ώστε να το προσομοιώνει για 8 δευτερόλεπτα.',
+  predict: { q: 'Πόσα μέτρα θα έχει διανύσει στα 8 δευτερόλεπτα; (2 + 4 + 6 + …)', a: 72 },
+  start: 'x = 0\nv = 0\nσημείο x, 0, 0\nγράφημα 0, x\nγια t από 1 μέχρι 5:\n    v = v + 2\n    x = x + v\n    σημείο x, 0, t\n    γράφημα t, x\nγράψε x',
+  sol: 'x = 0\nv = 0\nσημείο x, 0, 0\nγράφημα 0, x\nγια t από 1 μέχρι 8:\n    v = v + 2\n    x = x + v\n    σημείο x, 0, t\n    γράφημα t, x\nγράψε x',
+  hints: ['Άλλαξε το «μέχρι 5» σε «μέχρι 8».', 'Δες τον πίνακα μεταβλητών: πώς αλλάζουν τα v και x;', '2 + 4 + 6 + 8 + 10 + 12 + 14 + 16 = 72. Το γράφημα δεν είναι πια ευθεία!'],
+  check: { out: true } },
+{ id: 'mg4', lv: 'G', world: 'motion', type: 'fix', title: 'Το αυτοκίνητο που δεν σταματά', stars: 2, scene: { kind: 'road', min: 0, max: 110, flags: [{ x: 100, label: '🏁 100 m' }] },
+  text: 'Το πρόγραμμα θα έπρεπε να σταματά όταν το αυτοκίνητο φτάσει ή περάσει τα 100 m. Τρέξε το: γιατί δεν τελειώνει ποτέ; Διόρθωσε τη συνθήκη.',
+  start: 'x = 0\nv = 3\nt = 0\nσημείο x, 0, t\nόσο x != 100:\n    x = x + v\n    t = t + 1\n    σημείο x, 0, t\nγράψε "Έφτασε σε", t, "δευτερόλεπτα"',
+  sol: 'x = 0\nv = 3\nt = 0\nσημείο x, 0, t\nόσο x < 100:\n    x = x + v\n    t = t + 1\n    σημείο x, 0, t\nγράψε "Έφτασε σε", t, "δευτερόλεπτα"',
+  hints: ['Γράψε στο χαρτί τις τιμές του x: 0, 3, 6, …, 99, 102 … Γίνεται ποτέ ακριβώς 100;', 'Η συνθήκη «x ≠ 100» είναι πάντα αληθής: ατέρμονη επανάληψη!', 'Γράψε: όσο x < 100:'],
+  check: { out: true } },
+{ id: 'mg5', lv: 'G', world: 'motion', type: 'fix', title: 'Ελεύθερη πτώση από τα 80 m', stars: 3, scene: { kind: 'drop', ymax: 85 },
+  text: 'Μια μπίλια πέφτει από ύψος 80 m (g = 10 m/s²). Το πρόγραμμα υπολογίζει κάθε dt δευτερόλεπτα το ύψος της. Με τύπο, πέφτει σε 4 s. Με dt = 0,5 το πρόγραμμα βγάζει λάθος αποτέλεσμα. Κάνε το dt μικρότερο ώστε ο χρόνος να απέχει λιγότερο από 0,1 s από τα 4 s.',
+  start: 'y = 80\nv = 0\ng = 10\nt = 0\ndt = 0.5\nσημείο 0, y, t\nόσο y > 0:\n    t = t + dt\n    y = y - v * dt\n    v = v + g * dt\n    σημείο 0, y, t\n    γράφημα t, y\nγράψε "Έφτασε στο έδαφος σε", t, "δ."',
+  sol: 'y = 80\nv = 0\ng = 10\nt = 0\ndt = 0.01\nσημείο 0, y, t\nόσο y > 0:\n    t = t + dt\n    y = y - v * dt\n    v = v + g * dt\n    σημείο 0, y, t\n    γράφημα t, y\nγράψε "Έφτασε στο έδαφος σε", t, "δ."',
+  hints: ['Ο υπολογιστής «πηδά» κάθε φορά dt δευτερόλεπτα· στο διάστημα αυτό υποθέτει σταθερή ταχύτητα.', 'Δοκίμασε dt = 0.1 και μετά dt = 0.01 (με τελεία για δεκαδικά!).', 'Όσο μικρότερο το dt, τόσο πιο κοντά στη θεωρία: y = 80 − 5t² ⇒ t = 4.'],
+  check: { custom: (W, h) => { const t = h.lastNum(W.out); return [{ ok: !isNaN(t) && Math.abs(t - 4) < 0.1, t: isNaN(t) ? 'Δεν γράφεται ο χρόνος' : `Χρόνος πτώσης ${t.toFixed(2)} s ${Math.abs(t - 4) < 0.1 ? '(κοντά στα 4 s)' : '(απέχει πολύ από τα 4 s)'}` }]; } } },
+
+/* ======================= ΚΙΝΗΣΗ — ΛΥΚΕΙΟ ======================= */
+{ id: 'ml1', lv: 'L', world: 'motion', type: 'make', title: 'Πλάγια βολή: πέτυχε τον στόχο', stars: 2, scene: { kind: 'field', xmax: 50, ymax: 22, target: { x: 40, w: 3 } },
+  text: 'Μια μπάλα εκτοξεύεται με 20 m/s. Άλλαξε τη γωνία angle ώστε να πέσει στον στόχο, στα 40 m (± 1,5 m). Υπάρχουν δύο σωστές γωνίες: βρες και τις δύο!',
+  start: 'from math import *\nv0 = 20\nangle = 30        # άλλαξε τη γωνία (σε μοίρες)\ng = 9.81\ndt = 0.01\nx = 0\ny = 0\nvx = v0 * cos(radians(angle))\nvy = v0 * sin(radians(angle))\nt = 0\npoint(x, y, t)\nwhile y >= 0:\n    x = x + vx * dt\n    vy = vy - g * dt\n    y = y + vy * dt\n    t = t + dt\n    point(x, y, t)\n    plot(x, y)\naxes("x (m)", "y (m)")\nprint("Πέφτει στο x =", round(x, 1), "m")',
+  sol: 'from math import *\nv0 = 20\nangle = 40\ng = 9.81\ndt = 0.01\nx = 0\ny = 0\nvx = v0 * cos(radians(angle))\nvy = v0 * sin(radians(angle))\nt = 0\npoint(x, y, t)\nwhile y >= 0:\n    x = x + vx * dt\n    vy = vy - g * dt\n    y = y + vy * dt\n    t = t + dt\n    point(x, y, t)\n    plot(x, y)\naxes("x (m)", "y (m)")\nprint("Πέφτει στο x =", round(x, 1), "m")',
+  hints: ['Το βεληνεκές είναι R = v0²·sin(2θ)/g. Για 30° βγαίνει περίπου 35 m.', 'Θέλουμε sin(2θ) = 40·9,81/400 ≈ 0,98.', 'θ ≈ 39–40° ή θ ≈ 50–51° (συμπληρωματικές γωνίες δίνουν ίδιο βεληνεκές).'],
+  check: { custom: (W, h) => { const x = h.lastNum(W.out); return [{ ok: Math.abs(x - 40) <= 1.5, t: isNaN(x) ? 'Δεν τυπώνεται το σημείο πτώσης' : `Σημείο πτώσης ${x} m ${Math.abs(x - 40) <= 1.5 ? '🎯 στον στόχο!' : '(ο στόχος είναι στα 40 m)'}` }]; } } },
+{ id: 'ml2', lv: 'L', world: 'motion', type: 'fill', title: 'Πόσο ακριβής είναι η μέθοδος Euler;', stars: 3, scene: { kind: 'none' },
+  text: 'Για ελεύθερη πτώση στα 2 s η ακριβής απόσταση είναι ½·g·t². Συμπλήρωσε το σώμα της while ώστε για dt = 0.5, 0.1 και 0.01 να υπολογίζεται η απόσταση y με βήματα dt. Τυπώνεται το σφάλμα. Πώς σχετίζεται το σφάλμα με το dt;',
+  start: 'g = 9.81\nfor dt in [0.5, 0.1, 0.01]:\n    t = 0\n    y = 0\n    v = 0\n    while t < 2 - 1e-9:\n        ___\n    exact = 0.5 * g * 2 ** 2\n    print(dt, round(abs(exact - y), 4))',
+  sol: 'g = 9.81\nfor dt in [0.5, 0.1, 0.01]:\n    t = 0\n    y = 0\n    v = 0\n    while t < 2 - 1e-9:\n        v = v + g * dt\n        y = y + v * dt\n        t = t + dt\n    exact = 0.5 * g * 2 ** 2\n    print(dt, round(abs(exact - y), 4))',
+  hints: ['Σε κάθε βήμα: νέα ταχύτητα, νέα θέση, νέος χρόνος (3 γραμμές με την ίδια εσοχή).', 'v = v + g * dt · y = y + v * dt · t = t + dt', 'Το σφάλμα γίνεται περίπου 10 φορές μικρότερο όταν το dt γίνεται 10 φορές μικρότερο: είναι ανάλογο του dt.'],
+  check: { custom: (W) => { const e = W.out.map(l => parseFloat(l.split(' ')[1])); const ok = e.length === 3 && e[0] > e[1] && e[1] > e[2] && e[2] < 0.2 && Math.abs(e[0] / e[1] - 5) < 1 && Math.abs(e[1] / e[2] - 10) < 1.5;
+    return [{ ok: e.length === 3, t: 'Τυπώνονται 3 γραμμές (μία για κάθε dt)' }, { ok, t: ok ? 'Τα σφάλματα μικραίνουν ανάλογα με το dt' : 'Τα σφάλματα δεν είναι τα αναμενόμενα' }]; } } },
+{ id: 'ml3', lv: 'L', world: 'motion', type: 'fix', title: 'Το ελατήριο που «ξεφεύγει»', stars: 3, scene: { kind: 'road', min: -160, max: 160 },
+  text: 'Μια μάζα σε ελατήριο ταλαντώνεται (a = −k·x). Με τη «σκέτη» μέθοδο Euler το πλάτος μεγαλώνει, ενώ δεν θα έπρεπε! Άλλαξε τη σειρά των εντολών: πρώτα η νέα ταχύτητα και μετά η νέα θέση με τη νέα ταχύτητα (μέθοδος Euler–Cromer). Το πλάτος πρέπει να μείνει περίπου 1.',
+  start: 'k = 1\nx = 1\nv = 0\nt = 0\ndt = 0.05\nwhile t < 30:\n    a = -k * x\n    x = x + v * dt\n    v = v + a * dt\n    t = t + dt\n    point(100 * x, 0, t)\n    plot(t, x)\naxes("t (s)", "x (m)")',
+  sol: 'k = 1\nx = 1\nv = 0\nt = 0\ndt = 0.05\nwhile t < 30:\n    a = -k * x\n    v = v + a * dt\n    x = x + v * dt\n    t = t + dt\n    point(100 * x, 0, t)\n    plot(t, x)\naxes("t (s)", "x (m)")',
+  hints: ['Τρέξε και δες το γράφημα: το πλάτος μεγαλώνει με τον χρόνο.', 'Άλλαξε τη σειρά των γραμμών «x = …» και «v = …».', 'Πρώτα v = v + a * dt και μετά x = x + v * dt. Η περίοδος είναι 2π ≈ 6,28 s.'],
+  check: { custom: (W) => { const P = W.M.plot[1] || [], last = P.filter(p => p[0] > 20), m = Math.max(...last.map(p => Math.abs(p[1]))); return [{ ok: P.length > 400, t: 'Η προσομοίωση φτάνει τα 30 s' }, { ok: last.length > 0 && m < 1.06 && m > 0.9, t: last.length ? `Πλάτος στο τέλος ≈ ${m.toFixed(2)} ${m < 1.06 ? '(σταθερό)' : '(μεγαλώνει!)'}` : 'Δεν υπάρχει γράφημα' }]; } } },
+{ id: 'ml4', lv: 'L', world: 'motion', type: 'fill', title: 'Πότε κρυώνει ο καφές;', stars: 2, scene: { kind: 'none' },
+  text: 'Νόμος ψύξης του Newton: ο ρυθμός μεταβολής της θερμοκρασίας είναι −k·(T − Tenv). Ο καφές είναι 90 °C και το δωμάτιο 20 °C. Συμπλήρωσε τη συνθήκη της while ώστε η προσομοίωση να σταματήσει όταν ο καφές πέσει στους 40 °C.',
+  start: 'T = 90\nTenv = 20\nk = 0.1\nt = 0\ndt = 0.1\nplot(t, T)\nwhile ___:\n    T = T - k * (T - Tenv) * dt\n    t = t + dt\n    plot(t, T)\naxes("t (min)", "T (°C)")\nprint("Ο καφές έφτασε τους 40° σε", round(t, 1), "λεπτά")',
+  sol: 'T = 90\nTenv = 20\nk = 0.1\nt = 0\ndt = 0.1\nplot(t, T)\nwhile T > 40:\n    T = T - k * (T - Tenv) * dt\n    t = t + dt\n    plot(t, T)\naxes("t (min)", "T (°C)")\nprint("Ο καφές έφτασε τους 40° σε", round(t, 1), "λεπτά")',
+  hints: ['Η επανάληψη συνεχίζει όσο ο καφές είναι ακόμη ζεστός.', 'while T > 40:', 'Η ακριβής λύση: t = ln(70/20)/0,1 ≈ 12,5 λεπτά. Συμφωνεί η προσομοίωση;'],
+  check: { out: true, tol: 0.02 } },
+{ id: 'ml5', lv: 'L', world: 'motion', type: 'fill', title: 'Δύο αυτοκίνητα συναντιούνται', stars: 1, scene: { kind: 'road', min: 0, max: 320 },
+  text: 'Το Α ξεκινά από το 0 με 20 m/s και το Β από τα 300 m με −10 m/s (έρχεται αντίθετα). Συμπλήρωσε τη συνθήκη της while ώστε η προσομοίωση να σταματά τη στιγμή της συνάντησης.',
+  predict: { q: 'Σε πόσα δευτερόλεπτα θα συναντηθούν;', a: 10 },
+  start: 'xA = 0\nvA = 20\nxB = 300\nvB = -10\nt = 0\ndt = 0.1\npoint(xA, 0, t, 1)\npoint(xB, 0, t, 2)\nwhile ___:\n    xA = xA + vA * dt\n    xB = xB + vB * dt\n    t = t + dt\n    point(xA, 0, t, 1)\n    point(xB, 0, t, 2)\n    plot(t, xA, 1)\n    plot(t, xB, 2)\nprint("Συνάντηση: t =", round(t, 1), "s, x =", round(xA), "m")',
+  sol: 'xA = 0\nvA = 20\nxB = 300\nvB = -10\nt = 0\ndt = 0.1\npoint(xA, 0, t, 1)\npoint(xB, 0, t, 2)\nwhile xA < xB:\n    xA = xA + vA * dt\n    xB = xB + vB * dt\n    t = t + dt\n    point(xA, 0, t, 1)\n    point(xB, 0, t, 2)\n    plot(t, xA, 1)\n    plot(t, xB, 2)\nprint("Συνάντηση: t =", round(t, 1), "s, x =", round(xA), "m")',
+  hints: ['Συνεχίζουν όσο το Α είναι πίσω από το Β.', 'while xA < xB:', 'Αλγεβρικά: 20t = 300 − 10t ⇒ t = 10 s, x = 200 m. Στο γράφημα: το σημείο τομής των δύο ευθειών.'],
+  check: { out: true } },
+{ id: 'ml6', lv: 'L', world: 'motion', type: 'fill', title: 'Αλεξίπτωτο: οριακή ταχύτητα', stars: 2, scene: { kind: 'none' },
+  text: 'Με αντίσταση του αέρα, η επιτάχυνση ενός σώματος που πέφτει είναι a = g − c·v². Συμπλήρωσε τον τύπο της επιτάχυνσης και δες στο γράφημα την ταχύτητα να σταθεροποιείται. Συγκρίνεται με τη θεωρητική τιμή √(g/c).',
+  start: 'g = 9.81\nc = 0.004\nv = 0\nt = 0\ndt = 0.01\nwhile t < 40:\n    a = ___\n    v = v + a * dt\n    t = t + dt\n    plot(t, v)\naxes("t (s)", "v (m/s)")\nprint("Οριακή ταχύτητα ≈", round(v, 1), "m/s")\nprint("Θεωρητικά:", round(sqrt(g / c), 1), "m/s")',
+  sol: 'g = 9.81\nc = 0.004\nv = 0\nt = 0\ndt = 0.01\nwhile t < 40:\n    a = g - c * v ** 2\n    v = v + a * dt\n    t = t + dt\n    plot(t, v)\naxes("t (s)", "v (m/s)")\nprint("Οριακή ταχύτητα ≈", round(v, 1), "m/s")\nprint("Θεωρητικά:", round(sqrt(g / c), 1), "m/s")',
+  hints: ['Η δύναμη αντίστασης μεγαλώνει με το τετράγωνο της ταχύτητας.', 'a = g - c * v ** 2', 'Όταν a = 0, τότε g = c·v², δηλαδή v = √(g/c).'],
+  check: { out: true, tol: 0.01 } }
+];
+const LEVELS = { D: { name: 'Δημοτικό', mode: 'blocks', icon: '🧩', lang: 'Πλακίδια' }, G: { name: 'Γυμνάσιο', mode: 'greek', icon: '✏️', lang: 'Ψευδοκώδικας' }, L: { name: 'Λύκειο', mode: 'python', icon: '🐍', lang: 'Python' } };
+const WORLDS = { turtle: { name: 'Χελώνα', icon: '🐢' }, motion: { name: 'Κίνηση', icon: '🚗' } };
+/* =====================================================================
+   ΑλγοΚίνηση — διεπαφή
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+function toast(m, ms = 2600) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), ms); }
+
+const S = {
+  lv: store.get('algo.lv', 'D'), world: store.get('algo.world', 'turtle'), act: null, mode: 'blocks',
+  blocks: [], sel: null, nid: 1, ord: [], run: null, W: null, env: null, lineMap: {}, ptab: 'vars',
+  done: store.get('algo.done', {}), helped: {}, hintN: {}, pred: {}, view: { s: 1, cx: 0, cy: 0 }, play: null, lastRes: null
+};
+
+/* ======================= ΠΛΑΚΙΔΙΑ ======================= */
+const COLOR_OPTS = ['μαύρο', 'κόκκινο', 'μπλε', 'πράσινο', 'πορτοκαλί', 'μωβ', 'ροζ', 'καφέ', 'κίτρινο', 'γαλάζιο'];
+const BDEF = {
+  fd: { cat: 'c-move', w: 'turtle', parts: ['προχώρα', { k: 'n', d: '100' }, 'βήματα'], code: a => `προχώρα ${a.n}` },
+  bk: { cat: 'c-move', w: 'turtle', parts: ['πήγαινε πίσω', { k: 'n', d: '50' }], code: a => `πίσω ${a.n}` },
+  rt: { cat: 'c-turn', w: 'turtle', parts: ['στρίψε δεξιά', { k: 'n', d: '90' }, '°'], code: a => `στρίψε δεξιά ${a.n}` },
+  lt: { cat: 'c-turn', w: 'turtle', parts: ['στρίψε αριστερά', { k: 'n', d: '90' }, '°'], code: a => `στρίψε αριστερά ${a.n}` },
+  circle: { cat: 'c-move', w: 'turtle', parts: ['κύκλος ακτίνας', { k: 'n', d: '50' }], code: a => `κύκλος ${a.n}` },
+  goto: { cat: 'c-move', w: 'turtle', parts: ['πήγαινε στο x', { k: 'x', d: '0' }, 'y', { k: 'y', d: '0' }], code: a => `πήγαινε ${a.x}, ${a.y}` },
+  pu: { cat: 'c-pen', w: 'turtle', parts: ['σήκωσε το στυλό'], code: () => 'στυλό πάνω' },
+  pd: { cat: 'c-pen', w: 'turtle', parts: ['κατέβασε το στυλό'], code: () => 'στυλό κάτω' },
+  color: { cat: 'c-pen', w: 'turtle', parts: ['χρώμα', { k: 'c', d: 'κόκκινο', sel: COLOR_OPTS }], code: a => `χρώμα "${a.c}"` },
+  width: { cat: 'c-pen', w: 'turtle', parts: ['πάχος γραμμής', { k: 'n', d: '3' }], code: a => `πάχος ${a.n}` },
+  move: { cat: 'c-mot', w: 'motion', parts: ['κινήσου με ταχύτητα', { k: 'sp', d: '10' }, 'μ/δ για', { k: 't', d: '5' }, 'δευτ.'], code: a => `κινήσου ${a.sp}, ${a.t}` },
+  wait: { cat: 'c-mot', w: 'motion', parts: ['περίμενε', { k: 't', d: '3' }, 'δευτ.'], code: a => `περίμενε ${a.t}` },
+  repeat: { cat: 'c-ctrl', w: 'any', cont: true, parts: ['επανάλαβε', { k: 'n', d: '4' }, 'φορές'], code: a => `επανάλαβε ${a.n} φορές:` },
+  setv: { cat: 'c-var', w: 'any', parts: ['όρισε', { k: 'v', d: 'μήκος', nm: 1 }, '=', { k: 'n', d: '10' }], code: a => `${a.v} = ${a.n}` },
+  chg: { cat: 'c-var', w: 'any', parts: ['άλλαξε', { k: 'v', d: 'μήκος', nm: 1 }, 'κατά', { k: 'n', d: '10' }], code: a => `${a.v} = ${a.v} + ${a.n}` }
+};
+const PAL = { turtle: [['Κίνηση', ['fd', 'bk', 'circle', 'goto']], ['Στροφή', ['rt', 'lt']], ['Στυλό', ['pu', 'pd', 'color', 'width']], ['Έλεγχος', ['repeat']], ['Μεταβλητές', ['setv', 'chg']]],
+  motion: [['Κίνηση', ['move', 'wait']], ['Έλεγχος', ['repeat']], ['Μεταβλητές', ['setv', 'chg']]] };
+function newBlock(t) { const a = {}; BDEF[t].parts.forEach(p => { if (typeof p === 'object') a[p.k] = p.d; }); return { id: S.nid++, t, a, body: BDEF[t].cont ? [] : undefined }; }
+function serialize(list = S.blocks) {
+  const lines = [], map = {};
+  const go = (L, ind) => L.forEach(b => { lines.push(' '.repeat(ind) + BDEF[b.t].code(b.a)); map[lines.length] = b.id; if (BDEF[b.t].cont) { if (b.body.length) go(b.body, ind + 4); else { lines.push(' '.repeat(ind + 4) + 'τίποτα'); map[lines.length] = b.id; } } });
+  go(list, 0); return { code: lines.join('\n'), map };
+}
+function exprText(e, P = 0) {
+  const pr = { or: 1, and: 2, '==': 4, '!=': 4, '<': 4, '>': 4, '<=': 4, '>=': 4, '+': 5, '-': 5, '*': 6, '/': 6, '//': 6, '%': 6, '**': 8 };
+  switch (e.k) {
+    case 'num': return show(e.v); case 'str': return '"' + e.v + '"'; case 'const': return e.v === Math.PI ? 'π' : show(e.v);
+    case 'var': return e.name; case 'neg': return '-' + exprText(e.a, 7);
+    case 'call': return e.name + '(' + e.args.map(x => exprText(x)).join(', ') + ')';
+    case 'bin': { const p = pr[e.o] || 3, s = exprText(e.a, p) + ' ' + e.o + ' ' + exprText(e.b, p + 1); return p < P ? '(' + s + ')' : s; }
+  }
+  throw new Error('nb');
+}
+function toBlocks(src) {
+  const prog = parse(src);
+  const conv = L => L.filter(s => s.k !== 'pass').map(s => {
+    if (s.k === 'repeat') { const b = newBlock('repeat'); b.a.n = exprText(s.n); b.body = conv(s.b); return b; }
+    if (s.k === 'cmd') {
+      const A = s.args.map(x => exprText(x)), map = { fd: 'n', bk: 'n', rt: 'n', lt: 'n', circle: 'n', width: 'n' };
+      if (map[s.id]) { const b = newBlock(s.id); b.a.n = A[0] || b.a.n; return b; }
+      if (s.id === 'pu' || s.id === 'pd') return newBlock(s.id);
+      if (s.id === 'color') { const b = newBlock('color'); b.a.c = (s.args[0] && (s.args[0].v || s.args[0].name)) || 'μαύρο'; return b; }
+      if (s.id === 'goto') { const b = newBlock('goto'); b.a.x = A[0]; b.a.y = A[1]; return b; }
+      if (s.id === 'move') { const b = newBlock('move'); b.a.sp = A[0]; b.a.t = A[1]; return b; }
+      if (s.id === 'wait') { const b = newBlock('wait'); b.a.t = A[0]; return b; }
+    }
+    if (s.k === 'assign' && s.tg.k === 'var') {
+      if (s.op === '+=' || (s.op === '=' && s.e.k === 'bin' && s.e.o === '+' && s.e.a.k === 'var' && s.e.a.n === s.tg.n)) { const b = newBlock('chg'); b.a.v = s.tg.name; b.a.n = exprText(s.op === '+=' ? s.e : s.e.b); return b; }
+      if (s.op === '=') { const b = newBlock('setv'); b.a.v = s.tg.name; b.a.n = exprText(s.e); return b; }
+    }
+    throw new Error('nb');
+  });
+  return conv(prog);
+}
+function findB(id, L = S.blocks, parent = null) { for (let i = 0; i < L.length; i++) { const b = L[i]; if (b.id === id) return { L, i, b, parent }; if (b.body) { const r = findB(id, b.body, b); if (r) return r; } } return null; }
+function renderPalette() {
+  const P = $('bpal'); let h = '';
+  (PAL[S.world] || []).forEach(([t, L]) => { h += `<h4>${t}</h4>`; L.forEach(k => { h += `<div class="bk ${BDEF[k].cat}" data-add="${k}" title="Κλικ για προσθήκη">${blockInner(newBlockShow(k), true)}</div>`; }); });
+  P.innerHTML = h;
+  P.querySelectorAll('[data-add]').forEach(d => d.onclick = () => addBlock(d.dataset.add));
+}
+function newBlockShow(k) { const a = {}; BDEF[k].parts.forEach(p => { if (typeof p === 'object') a[p.k] = p.d; }); return { t: k, a }; }
+function blockInner(b, pal) {
+  return BDEF[b.t].parts.map(p => {
+    if (typeof p === 'string') return `<span>${p}</span>`;
+    if (pal) return `<span style="background:#fff;color:#1b2733;border-radius:6px;padding:0 6px;font-family:var(--mono)">${esc(b.a[p.k])}</span>`;
+    if (p.sel) return `<select data-k="${p.k}">${p.sel.map(o => `<option ${o === b.a[p.k] ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+    return `<input data-k="${p.k}" class="${p.nm ? 'nm' : ''}" value="${esc(b.a[p.k])}" size="${Math.max(3, String(b.a[p.k]).length)}">`;
+  }).join(' ');
+}
+const TOOLS = '<span class="tools"><button data-op="up" title="Πάνω">▲</button><button data-op="down" title="Κάτω">▼</button><button data-op="in" title="Μέσα στο προηγούμενο «επανάλαβε»">⇥</button><button data-op="out" title="Έξω από το «επανάλαβε»">⇤</button><button data-op="dup" title="Διπλασιασμός">⧉</button><button data-op="del" title="Διαγραφή">✕</button></span>';
+function renderBlocks() {
+  const html = L => L.length ? L.map(b => BDEF[b.t].cont
+    ? `<div class="rep ${BDEF[b.t].cat}${S.sel === b.id ? ' sel' : ''}" data-id="${b.id}"><div class="hd bk ${BDEF[b.t].cat}" data-id="${b.id}" style="margin:0;box-shadow:none">${blockInner(b)}${TOOLS}</div><div class="body">${html(b.body) || '<div class="empty">βάλε εδώ πλακίδια</div>'}</div></div>`
+    : `<div class="bk ${BDEF[b.t].cat}${S.sel === b.id ? ' sel' : ''}" data-id="${b.id}">${blockInner(b)}${TOOLS}</div>`).join('') : '';
+  $('bprog').innerHTML = `<div id="bhint">Κάνε κλικ σε ένα πλακίδιο αριστερά για να το προσθέσεις ${S.sel ? (findB(S.sel) && BDEF[findB(S.sel).b.t].cont ? '<b>μέσα στο επιλεγμένο «επανάλαβε»</b>' : '<b>μετά το επιλεγμένο</b>') : '<b>στο τέλος</b>'}. Κλικ σε πλακίδιο: επιλογή (▲ ▼ ⇥ ⇤ ⧉ ✕).</div>` + (html(S.blocks) || '<div class="empty">Το πρόγραμμα είναι άδειο. Πρόσθεσε πλακίδια από αριστερά.</div>');
+  $('bprog').querySelectorAll('[data-id]').forEach(el => el.addEventListener('click', e => {
+    if (e.target.closest('input,select')) return; e.stopPropagation();
+    const op = e.target.closest('[data-op]'); const id = +el.dataset.id;
+    if (op) { blockOp(id, op.dataset.op); return; }
+    S.sel = S.sel === id ? null : id; renderBlocks();
+  }));
+  $('bprog').onclick = e => { if (e.target === $('bprog') || e.target.id === 'bhint' || e.target.classList.contains('empty')) { S.sel = null; renderBlocks(); } };
+  $('bprog').querySelectorAll('input,select').forEach(inp => {
+    inp.oninput = inp.onchange = () => { const id = +inp.closest('[data-id]').dataset.id, f = findB(id); if (f) { f.b.a[inp.dataset.k] = inp.value.trim() || (inp.dataset.k === 'v' ? 'x' : '0'); inp.size = Math.max(3, inp.value.length); saveCode(); } };
+  });
+}
+function addBlock(t) {
+  const b = newBlock(t), f = S.sel && findB(S.sel);
+  if (f && BDEF[f.b.t].cont) f.b.body.push(b); else if (f) f.L.splice(f.i + 1, 0, b); else S.blocks.push(b);
+  S.sel = b.id; renderBlocks(); saveCode();
+}
+function blockOp(id, op) {
+  const f = findB(id); if (!f) return; const { L, i, b, parent } = f;
+  if (op === 'up' && i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]];
+  if (op === 'down' && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]];
+  if (op === 'in') { const prev = L[i - 1]; if (prev && BDEF[prev.t].cont) { L.splice(i, 1); prev.body.push(b); } else toast('Για να μπει μέσα, πρέπει ακριβώς από πάνω να υπάρχει ένα «επανάλαβε».'); }
+  if (op === 'out') { if (!parent) toast('Το πλακίδιο δεν είναι μέσα σε «επανάλαβε».'); else { L.splice(i, 1); const g = findB(parent.id); g.L.splice(g.i + 1, 0, b); } }
+  if (op === 'dup') { const c = JSON.parse(JSON.stringify(b)); const re = x => { x.id = S.nid++; (x.body || []).forEach(re); }; re(c); L.splice(i + 1, 0, c); S.sel = c.id; }
+  if (op === 'del') { L.splice(i, 1); S.sel = null; }
+  renderBlocks(); saveCode();
+}
+
+/* ======================= ΕΠΕΞΕΡΓΑΣΤΗΣ ΚΕΙΜΕΝΟΥ ======================= */
+const ta = $('ta');
+function gutter() { const n = ta.value.split('\n').length; let s = ''; for (let i = 1; i <= n; i++) s += i + '\n'; $('gut').textContent = s; $('gut').scrollTop = ta.scrollTop; posHL(); }
+ta.addEventListener('input', () => { gutter(); saveCode(); });
+ta.addEventListener('scroll', () => { $('gut').scrollTop = ta.scrollTop; posHL(); });
+ta.addEventListener('keydown', e => {
+  if (e.key === 'Tab') { e.preventDefault(); const s = ta.selectionStart, en = ta.selectionEnd, v = ta.value;
+    if (e.shiftKey) { const ls = v.lastIndexOf('\n', s - 1) + 1; if (v.slice(ls, ls + 4) === '    ') { ta.value = v.slice(0, ls) + v.slice(ls + 4); ta.selectionStart = ta.selectionEnd = Math.max(ls, s - 4); } }
+    else { ta.value = v.slice(0, s) + '    ' + v.slice(en); ta.selectionStart = ta.selectionEnd = s + 4; }
+    gutter(); saveCode(); }
+  if (e.key === 'Enter' && !e.ctrlKey) { e.preventDefault(); const s = ta.selectionStart, v = ta.value, ls = v.lastIndexOf('\n', s - 1) + 1, line = v.slice(ls, s), ind = /^ */.exec(line)[0].length + (/:\s*$/.test(line) ? 4 : 0);
+    const ins = '\n' + ' '.repeat(ind); ta.value = v.slice(0, s) + ins + v.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = s + ins.length; gutter(); saveCode(); }
+});
+let hlLn = 0, hlErr = false;
+function posHL() { const H = $('hlLine'); if (!hlLn || S.mode !== 'text') { H.style.display = 'none'; return; } H.style.display = 'block'; H.className = hlErr ? 'err' : ''; H.style.top = (10 + (hlLn - 1) * 22 - ta.scrollTop) + 'px'; }
+function highlight(ln, err) {
+  hlLn = ln; hlErr = !!err; flowMark(ln);
+  if (S.mode === 'text') { posHL(); if (ln) { const top = 10 + (ln - 1) * 22; if (top < ta.scrollTop || top > ta.scrollTop + ta.clientHeight - 30) ta.scrollTop = top - 60; } }
+  if (S.mode === 'blocks') { document.querySelectorAll('#bprog .run,#bprog .err').forEach(x => x.classList.remove('run', 'err')); const id = S.lineMap[ln]; if (id) { const el = document.querySelector(`#bprog [data-id="${id}"]`); if (el) { (el.classList.contains('rep') ? el.querySelector('.hd') : el).classList.add(err ? 'err' : 'run'); } } }
+  if (S.mode === 'order') document.querySelectorAll('#ord .ol').forEach((d, i) => d.classList.toggle('run', i + 1 === ln));
+}
+function insertSnippet(s) {
+  if (S.mode !== 'text') return;
+  const p = ta.selectionStart, v = ta.value, ls = v.lastIndexOf('\n', p - 1) + 1, cur = v.slice(ls, p), ind = /^ */.exec(cur)[0];
+  let ins = s.replace(/\n/g, '\n' + ind);
+  if (cur.trim()) ins = '\n' + ind + ins;
+  ta.value = v.slice(0, p) + ins + v.slice(p); ta.focus(); ta.selectionStart = ta.selectionEnd = p + ins.length; gutter(); saveCode();
+}
+const CHIPS = {
+  'G-turtle': ['προχώρα 50', 'πίσω 50', 'δεξιά 90', 'αριστερά 90', 'επανάλαβε 4 φορές:\n    ', 'για i από 1 μέχρι 10:\n    ', 'αν x > 0:\n    ', 'αλλιώς:\n    ', 'όσο x < 100:\n    ', 'γράψε x', 'συνάρτηση σχήμα(α):\n    ', 'στυλό πάνω', 'στυλό κάτω', 'πήγαινε 0, 0', 'χρώμα "κόκκινο"', 'πάχος 3', 'κύκλος 50', 'ρίζα(2)', 'κατεύθυνση 0'],
+  'G-motion': ['σημείο x, 0, t', 'γράφημα t, x', 'κινήσου 10, 5', 'περίμενε 2', 'για t από 0 μέχρι 10:\n    ', 'όσο x < 100:\n    ', 'αν x > 50:\n    ', 'x = x + v', 'γράψε "x =", x', 'άξονες "t (s)", "x (m)"', 'ρίζα(2)'],
+  'L-turtle': ['forward(50)', 'back(50)', 'right(90)', 'left(90)', 'for i in range(4):\n    ', 'while x < 100:\n    ', 'if x > 0:\n    ', 'else:\n    ', 'def shape(n):\n    ', 'return', 'print(x)', 'penup()', 'pendown()', 'goto(0, 0)', 'setheading(0)', 'color("red")', 'circle(50)', 'sqrt(2)', 'random.randint(1, 6)'],
+  'L-motion': ['point(x, y, t)', 'plot(t, x)', 'axes("t (s)", "x (m)")', 'while t < 10:\n    ', 'for i in range(100):\n    ', 'if y < 0:\n    ', 'dt = 0.01', 'x = x + v * dt', 'print("t =", round(t, 2))', 'sqrt(2)', 'sin(radians(30))']
+};
+function renderChips() { const L = CHIPS[S.lv + '-' + S.world]; const C = $('chips'); if (!L || S.mode !== 'text') { C.style.display = 'none'; return; } C.style.display = 'flex'; C.innerHTML = '<span class="muted" style="font-size:12px;color:var(--mut);padding:3px 2px">Εισαγωγή:</span>' + L.map((s, i) => `<button class="chip" data-i="${i}">${esc(s.split('\n')[0])}</button>`).join(''); C.querySelectorAll('[data-i]').forEach(b => b.onclick = () => insertSnippet(L[+b.dataset.i])); }
+
+/* ======================= ΣΕΙΡΟΘΕΤΗΣΗ (Parsons) ======================= */
+function renderOrd() {
+  $('ord').innerHTML = '<div style="font-size:12.5px;color:var(--mut);margin-bottom:6px">Βάλε τις γραμμές στη σωστή σειρά με ▲ ▼. Οι εσοχές είναι ήδη σωστές.</div>' + S.ord.map((l, i) => `<div class="ol" data-i="${i}"><button data-m="-1">▲</button><button data-m="1">▼</button><span>${esc(l)}</span></div>`).join('');
+  $('ord').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const i = +b.closest('.ol').dataset.i, j = i + +b.dataset.m; if (j < 0 || j >= S.ord.length) return; [S.ord[i], S.ord[j]] = [S.ord[j], S.ord[i]]; renderOrd(); saveCode(); });
+}
+
+/* ======================= ΚΩΔΙΚΑΣ / ΑΠΟΘΗΚΕΥΣΗ ======================= */
+function getCode() { if (S.mode === 'blocks') { const r = serialize(); S.lineMap = r.map; return r.code; } if (S.mode === 'order') return S.ord.join('\n'); return ta.value; }
+const codeKey = () => 'algo.code.' + (S.act ? S.act.id : 'free-' + S.lv + '-' + S.world);
+let saveT = 0; function saveCode() { scheduleFlow(); clearTimeout(saveT); saveT = setTimeout(() => store.put(codeKey(), S.mode === 'order' ? { ord: S.ord } : getCode()), 300); }
+function setCode(src, mode) {
+  S.mode = mode || (S.act && S.act.type === 'order' && S.lv !== 'D' ? 'order' : LEVELS[S.lv].mode === 'blocks' ? 'blocks' : 'text');
+  $('txt').style.display = S.mode === 'text' ? 'flex' : 'none'; $('blk').style.display = S.mode === 'blocks' ? 'flex' : 'none'; $('ord').style.display = S.mode === 'order' ? 'block' : 'none';
+  if (S.mode === 'blocks') { try { S.blocks = src.trim() ? toBlocks(src) : []; } catch (e) { S.blocks = []; toast('Ο κώδικας δεν μπορεί να εμφανιστεί με πλακίδια.'); } S.sel = null; renderPalette(); renderBlocks(); }
+  else if (S.mode === 'order') { S.ord = Array.isArray(src) ? src : src.split('\n'); renderOrd(); }
+  else { ta.value = src; gutter(); }
+  $('bView').style.display = S.mode === 'blocks' ? '' : 'none'; $('bPy').style.display = S.lv === 'L' ? 'none' : '';
+  renderChips(); highlight(0); scheduleFlow();
+}
+$('bSave').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([getCode()], { type: 'text/plain' })); a.download = (S.act ? S.act.id : 'programma') + (S.lv === 'L' ? '.py' : '.txt'); a.click(); };
+$('bOpen').onclick = () => $('fOpen').click();
+$('fOpen').onchange = async () => { const f = $('fOpen').files[0]; if (!f) return; const t = await f.text(); setCode(t, S.mode === 'order' ? 'text' : undefined); saveCode(); $('fOpen').value = ''; toast('📂 Ο κώδικας φορτώθηκε.'); };
+$('bReset').onclick = () => { if (!confirm('Να επανέλθει ο αρχικός κώδικας; Οι αλλαγές σου θα χαθούν.')) return; setCode(S.act ? S.act.start : ''); saveCode(); clearRun(); };
+
+/* ======================= ΕΚΤΕΛΕΣΗ ======================= */
+const SPEED = { slow: 650, med: 140 };
+function clearRun() { stopRun(); S.W = newWorld(); S.env = null; S.play = null; highlight(0); drawAll(); renderPanel(); $('res').innerHTML = ''; const w = $('win'); if (w) w.remove(); }
+function stopRun() { if (S.run) { clearTimeout(S.run.timer); cancelAnimationFrame(S.run.raf); } S.run = null; $('bStop').disabled = true; $('bRun').disabled = false; cancelAnimationFrame(S.playRaf); }
+function startRun(stepMode) {
+  stopRun(); S.play = null;
+  const src = getCode(); let prog;
+  S.W = newWorld(); S.env = null;
+  try { prog = parse(src); } catch (e) { S.W.error = { msg: e.message, line: e.line || 0 }; finishRun(); return null; }
+  S.W.prog = prog; S.src = src;
+  S.run = { gen: run(prog, S.W), step: !!stepMode, timer: 0, raf: 0 };
+  $('bStop').disabled = false;
+  if (!stepMode) tick();
+  return S.run;
+}
+function stepOnce() {
+  const R = S.run; if (!R) return false;
+  try { const r = R.gen.next(); if (r.done) { finishRun(); return false; } S.env = r.value.env; highlight(r.value.ln); return true; }
+  catch (e) { S.W.error = { msg: e.message, line: e.line || 0 }; finishRun(); return false; }
+}
+function tick() {
+  const R = S.run; if (!R) return; const sp = $('speed').value;
+  if (sp === 'inst' || sp === 'fast') {
+    const t0 = performance.now(), budget = sp === 'inst' ? 1e9 : 14; let n = 0;
+    while (S.run && performance.now() - t0 < budget && (sp === 'inst' || n < 60)) { if (!stepOnce()) return; n++; if (sp === 'inst' && n % 5000 === 0 && performance.now() - t0 > 4000) break; }
+    drawAll(); renderPanel(); if (S.run) R.raf = requestAnimationFrame(tick); return;
+  }
+  if (!stepOnce()) return; drawAll(); renderPanel();
+  if (S.run) R.timer = setTimeout(tick, SPEED[sp]);
+}
+function finishRun() {
+  const W = S.W; stopRun();
+  if (W.error) { highlight(W.error.line, true); } else highlight(0);
+  drawAll(); renderPanel();
+  if (W.error) { S.ptab = 'out'; syncPtabs(); renderPanel(); }
+  else if (W.out.length && S.ptab === 'vars' && S.world === 'turtle' && !Object.keys(W.globals ? W.globals.vars : {}).length) { S.ptab = 'out'; syncPtabs(); renderPanel(); }
+  if (S.world === 'motion' && !W.error && hasFrames(W)) startPlay();
+  checkAct();
+}
+let predNag = false;
+$('bRun').onclick = () => {
+  const a = S.act;
+  if (a && a.predict && S.pred[a.id] === undefined && !predNag) { predNag = true; toast('🔮 Κάνε πρώτα την πρόβλεψή σου και μετά τρέξε το πρόγραμμα! (ή πάτα ξανά ▶ για να τρέξει χωρίς πρόβλεψη)', 4000); const i = $('predIn'); if (i) i.focus(); return; }
+  predNag = false; startRun(false);
+};
+$('bStep').onclick = () => { if (!S.run || !S.run.step) { if (!startRun(true)) return; } if (stepOnce()) { drawAll(); renderPanel(); } };
+$('bStop').onclick = () => { stopRun(); highlight(0); toast('⏹ Η εκτέλεση σταμάτησε.'); };
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey && e.key === 'Enter') || e.key === 'F5') { e.preventDefault(); startRun(false); }
+  if (e.key === 'F10') { e.preventDefault(); $('bStep').click(); }
+  if (e.key === 'Escape') { $('mod').classList.remove('show'); }
+});
+
+/* ======================= ΠΑΝΕΛ ΜΕΤΑΒΛΗΤΩΝ / ΙΧΝΟΥΣ / ΕΞΟΔΟΥ ======================= */
+function syncPtabs() { document.querySelectorAll('#ptabs button').forEach(b => b.classList.toggle('on', b.dataset.p === S.ptab)); }
+document.querySelectorAll('#ptabs button').forEach(b => b.onclick = () => { S.ptab = b.dataset.p; syncPtabs(); if (S.ptab === 'flow') updateFlow(); renderPanel(); });
+$('bFlow').onclick = () => { S.flowBig = !S.flowBig; $('flowOv').classList.toggle('show', S.flowBig); $('bFlow').classList.toggle('on', S.flowBig); if (S.flowBig) { flowKey = ''; updateFlow(); } };
+let lastVals = {};
+function renderPanel() {
+  const P = $('pbody'), W = S.W;
+  if (!W) { P.innerHTML = ''; return; }
+  if (S.ptab === 'flow') { if (P.dataset.flow !== flowKey || !P.querySelector('.flow,.flmsg')) { P.innerHTML = flowHTML(); P.dataset.flow = flowKey; bindFlow(P); flowMark(hlLn); } return; }
+  P.dataset.flow = '';
+  if (S.ptab === 'vars') {
+    const rows = [], env = S.env || W.globals;
+    const add = (e, scope) => Object.keys(e.vars).forEach(k => rows.push({ n: e.names[k] || k, v: e.vars[k], scope, key: scope + k }));
+    if (env) { add(env, env.parent ? 'τοπική' : ''); if (env.parent) add(env.parent, 'γενική'); }
+    P.innerHTML = rows.length ? `<table class="vt"><tr><th>Μεταβλητή</th><th>Τιμή</th>${rows.some(r => r.scope) ? '<th></th>' : ''}</tr>${rows.map(r => { const v = show(r.v), ch = lastVals[r.key] !== undefined && lastVals[r.key] !== v; lastVals[r.key] = v; return `<tr class="${ch ? 'ch' : ''}"><td>${esc(r.n)}</td><td>${esc(v)}</td>${r.scope !== undefined && rows.some(x => x.scope) ? `<td style="color:var(--mut);font-size:11px">${r.scope}</td>` : ''}</tr>`; }).join('')}</table>` : '<div style="color:var(--mut)">Δεν υπάρχουν ακόμη μεταβλητές. Οι μεταβλητές εμφανίζονται εδώ όταν πάρουν τιμή, π.χ. <code>x = 5</code>.</div>';
+    const T = S.world === 'turtle' ? `<div style="margin-top:8px;color:var(--mut);font-size:12.5px">🐢 Χελώνα: x = ${show(Math.round(W.T.x * 100) / 100)}, y = ${show(Math.round(W.T.y * 100) / 100)}, κατεύθυνση = ${show(Math.round((((W.T.h % 360) + 360) % 360) * 100) / 100)}°, στυλό ${W.T.pen ? 'κάτω ✏️' : 'πάνω'} · βήματα προγράμματος: ${W.steps}</div>` : `<div style="margin-top:8px;color:var(--mut);font-size:12.5px">Βήματα προγράμματος: ${W.steps}</div>`;
+    P.insertAdjacentHTML('beforeend', T);
+  } else if (S.ptab === 'trace') {
+    const L = W.trace.slice(-400);
+    P.innerHTML = L.length ? `<div style="color:var(--mut);font-size:12px;margin-bottom:4px">Κάθε φορά που μια μεταβλητή αλλάζει τιμή (πίνακας ιχνών)${W.trace.length > 400 ? ' · τελευταίες 400' : ''}:</div><table class="vt"><tr><th>Βήμα</th><th>Γραμμή</th><th>Μεταβλητή</th><th>Νέα τιμή</th></tr>${L.map(r => `<tr><td>${r.step}</td><td>${r.ln}</td><td>${esc(r.name)}</td><td>${esc(show(r.v))}</td></tr>`).join('')}</table>` : '<div style="color:var(--mut)">Ο πίνακας ιχνών γεμίζει όταν οι μεταβλητές παίρνουν τιμές.</div>';
+    P.scrollTop = P.scrollHeight;
+  } else {
+    P.innerHTML = `<div id="out">${W.out.map(esc).join('\n')}${W.error ? `${W.out.length ? '\n' : ''}<span class="e">⚠ Γραμμή ${W.error.line}: ${esc(W.error.msg)}</span>` : ''}${!W.out.length && !W.error ? '<span style="color:var(--mut);font-family:Segoe UI,sans-serif">Εδώ εμφανίζονται όσα γράφει το πρόγραμμα με «γράψε» / print.</span>' : ''}</div>`;
+    P.scrollTop = P.scrollHeight;
+  }
+}
+
+/* ======================= ΣΧΕΔΙΑΣΗ ======================= */
+const cv = $('cv'), cg = $('cg');
+function fitCanvas(c) { const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; if (c.width !== Math.round(r.width * d) || c.height !== Math.round(r.height * d)) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, w: r.width, h: r.height }; }
+function drawAll() { if (S.world === 'turtle') drawTurtle(); else { drawScene(S.play ? S.play.tau : null); drawGraph(S.play ? S.play.tau : null); } }
+function niceStep(range, px) { const raw = range / Math.max(2, px / 70), p = 10 ** Math.floor(Math.log10(raw)), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+/* ---- χελώνα ---- */
+function drawTurtle(W = S.W, target) {
+  const { g, w, h } = fitCanvas(cv), V = S.view, X = x => w / 2 + (x - V.cx) * V.s, Y = y => h / 2 - (y - V.cy) * V.s;
+  g.clearRect(0, 0, w, h); g.fillStyle = '#fcfcfa'; g.fillRect(0, 0, w, h);
+  const st = niceStep(w / V.s, w), x0 = V.cx - w / 2 / V.s, x1 = V.cx + w / 2 / V.s, y0 = V.cy - h / 2 / V.s, y1 = V.cy + h / 2 / V.s;
+  g.lineWidth = 1; g.font = '11px Segoe UI, sans-serif';
+  for (let x = Math.ceil(x0 / st) * st; x <= x1; x += st) { g.strokeStyle = Math.abs(x) < 1e-9 ? '#9fb0c2' : '#eceae4'; g.beginPath(); g.moveTo(X(x), 0); g.lineTo(X(x), h); g.stroke(); if (Math.abs(x) > 1e-9) { g.fillStyle = '#a3adb8'; g.fillText(show(Math.round(x * 1e6) / 1e6), X(x) + 2, Y(0) + 12); } }
+  for (let y = Math.ceil(y0 / st) * st; y <= y1; y += st) { g.strokeStyle = Math.abs(y) < 1e-9 ? '#9fb0c2' : '#eceae4'; g.beginPath(); g.moveTo(0, Y(y)); g.lineTo(w, Y(y)); g.stroke(); if (Math.abs(y) > 1e-9) { g.fillStyle = '#a3adb8'; g.fillText(show(Math.round(y * 1e6) / 1e6), X(0) + 3, Y(y) - 2); } }
+  if (S.act && S.showGhost && S.ghost) { g.setLineDash([6, 5]); g.strokeStyle = 'rgba(30,99,214,.35)'; g.lineWidth = 3; S.ghost.segs.forEach(s => { g.beginPath(); g.moveTo(X(s[0]), Y(s[1])); g.lineTo(X(s[2]), Y(s[3])); g.stroke(); }); g.setLineDash([]); }
+  if (!W) return;
+  W.fills.forEach(f => { g.fillStyle = f.color; g.globalAlpha = .55; g.beginPath(); f.pts.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.closePath(); g.fill(); g.globalAlpha = 1; });
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  W.segs.forEach(s => { g.strokeStyle = s[4]; g.lineWidth = Math.max(1, s[5] * Math.min(1.6, Math.max(.6, V.s))); g.beginPath(); g.moveTo(X(s[0]), Y(s[1])); g.lineTo(X(s[2]), Y(s[3])); g.stroke(); });
+  W.dots.forEach(d => { g.fillStyle = d[3]; g.beginPath(); g.arc(X(d[0]), Y(d[1]), d[2] / 2 * Math.max(.6, V.s), 0, 7); g.fill(); });
+  if (W.T.visible) drawTurtleIcon(g, X(W.T.x), Y(W.T.y), W.T.h, W.T.pen ? W.T.color : '#999');
+}
+function drawTurtleIcon(g, x, y, h, col) {
+  g.save(); g.translate(x, y); g.rotate(-h * Math.PI / 180);
+  g.fillStyle = '#3aa35c'; g.strokeStyle = '#1f6b37'; g.lineWidth = 1.5;
+  [[5, 7], [5, -7], [-6, 7], [-6, -7]].forEach(([a, b]) => { g.beginPath(); g.ellipse(a, b, 3.5, 2.5, 0, 0, 7); g.fill(); g.stroke(); });
+  g.beginPath(); g.ellipse(12, 0, 4, 3.2, 0, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = '#5cc47c'; g.beginPath(); g.ellipse(0, 0, 9.5, 7.5, 0, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = col; g.beginPath(); g.arc(0, 0, 2.6, 0, 7); g.fill();
+  g.restore();
+}
+function fitView(W = S.W) {
+  const r = cv.getBoundingClientRect(); const P = [];
+  if (W) { W.segs.forEach(s => P.push([s[0], s[1]], [s[2], s[3]])); P.push([W.T.x, W.T.y]); }
+  if (S.ghost && S.showGhost) S.ghost.segs.forEach(s => P.push([s[0], s[1]], [s[2], s[3]]));
+  if (P.length < 2) { S.view = { s: Math.min(1, Math.min(r.width, r.height) / 520), cx: 0, cy: 0 }; drawAll(); return; }
+  let x0 = Math.min(...P.map(p => p[0])), x1 = Math.max(...P.map(p => p[0])), y0 = Math.min(...P.map(p => p[1])), y1 = Math.max(...P.map(p => p[1]));
+  x0 = Math.min(x0, -40); x1 = Math.max(x1, 40); y0 = Math.min(y0, -40); y1 = Math.max(y1, 40);
+  S.view = { s: Math.min((r.width - 50) / (x1 - x0), (r.height - 50) / (y1 - y0), 3), cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 }; drawAll();
+}
+$('zIn').onclick = () => { S.view.s *= 1.25; drawAll(); }; $('zOut').onclick = () => { S.view.s /= 1.25; drawAll(); }; $('zFit').onclick = () => fitView();
+let pan = null;
+cv.addEventListener('pointerdown', e => { if (S.world !== 'turtle') return; pan = { x: e.clientX, y: e.clientY, cx: S.view.cx, cy: S.view.cy }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  const r = cv.getBoundingClientRect(), wx = S.view.cx + (e.clientX - r.left - r.width / 2) / S.view.s, wy = S.view.cy - (e.clientY - r.top - r.height / 2) / S.view.s;
+  if (S.world === 'turtle') $('coord').textContent = `x = ${Math.round(wx)}, y = ${Math.round(wy)}`;
+  if (pan) { S.view.cx = pan.cx - (e.clientX - pan.x) / S.view.s; S.view.cy = pan.cy + (e.clientY - pan.y) / S.view.s; drawAll(); }
+});
+cv.addEventListener('pointerup', () => pan = null);
+cv.addEventListener('wheel', e => { if (S.world !== 'turtle') return; e.preventDefault(); S.view.s *= e.deltaY < 0 ? 1.12 : 1 / 1.12; drawAll(); }, { passive: false });
+$('bPng').onclick = () => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = (S.act ? S.act.id : 'algokinisi') + '.png'; a.click(); };
+
+/* ---- κίνηση: σκηνή ---- */
+const OBJCOL = { 1: '#e53935', 2: '#1e63d6' };
+function hasFrames(W) { return W && Object.values(W.M.frames).some(F => F.length); }
+function sceneOf() {
+  const sc = S.act && S.act.scene; if (sc && sc.kind) return sc;
+  const W = S.W; const F = W ? Object.values(W.M.frames).flat() : [];
+  if (!F.length) return { kind: 'road', min: 0, max: 100, auto: true };
+  const xs = F.map(f => f.x), ys = F.map(f => f.y), x0 = Math.min(0, ...xs), x1 = Math.max(...xs), y1 = Math.max(...ys), y0 = Math.min(0, ...ys);
+  if (ys.some(y => Math.abs(y) > 1e-9)) { if (x1 - x0 < 1e-6) return { kind: 'drop', ymax: y1 * 1.08 || 10, ymin: y0 }; return { kind: 'field', xmin: x0, xmax: x1 + (x1 - x0) * .08 || 10, ymax: y1 * 1.12 || 10, ymin: y0 }; }
+  const pad = (x1 - x0) * .06 || 10; return { kind: 'road', min: x0 - (x0 < 0 ? pad : 0), max: x1 + pad };
+}
+function posAt(F, tau) {
+  if (!F || !F.length) return null; if (tau === null || tau === undefined || tau >= F[F.length - 1].t) return F[F.length - 1];
+  if (tau <= F[0].t) return F[0];
+  let lo = 0, hi = F.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (F[m].t <= tau) lo = m; else hi = m; }
+  const a = F[lo], b = F[hi], k = b.t === a.t ? 1 : (tau - a.t) / (b.t - a.t); return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, t: tau };
+}
+function drawScene(tau) {
+  const { g, w, h } = fitCanvas(cv), sc = sceneOf(), W = S.W;
+  g.clearRect(0, 0, w, h); g.fillStyle = '#f4f9ff'; g.fillRect(0, 0, w, h);
+  const frames = W ? W.M.frames : {}, T1 = W ? Math.max(0, ...Object.values(frames).map(F => F.length ? F[F.length - 1].t : 0)) : 0;
+  const tShow = tau === null || tau === undefined ? T1 : tau;
+  $('clock').textContent = `t = ${tShow.toFixed(2).replace('.', ',')} s`;
+  g.font = '12px Segoe UI, sans-serif';
+  if (sc.kind === 'none') { g.fillStyle = '#7a8794'; g.textAlign = 'center'; g.fillText('Σε αυτή τη δραστηριότητα παρακολουθούμε το γράφημα και τα αποτελέσματα (κάτω).', w / 2, h / 2); g.textAlign = 'left'; return; }
+  if (sc.kind === 'road') {
+    const mn = sc.min, mx = sc.max, X = x => 40 + (x - mn) / (mx - mn) * (w - 80), ry = h * 0.62;
+    g.fillStyle = '#cfe8c4'; g.fillRect(0, ry + 26, w, h); g.fillStyle = '#55606b'; g.fillRect(0, ry - 4, w, 30);
+    g.strokeStyle = '#fff'; g.setLineDash([14, 12]); g.lineWidth = 2; g.beginPath(); g.moveTo(0, ry + 11); g.lineTo(w, ry + 11); g.stroke(); g.setLineDash([]);
+    const st = niceStep(mx - mn, w - 80); g.fillStyle = '#33414e'; g.strokeStyle = '#33414e'; g.lineWidth = 1; g.textAlign = 'center';
+    for (let x = Math.ceil(mn / st) * st; x <= mx + 1e-9; x += st) { g.beginPath(); g.moveTo(X(x), ry + 26); g.lineTo(X(x), ry + 34); g.stroke(); g.fillText(show(Math.round(x * 1e6) / 1e6) + ' m', X(x), ry + 47); }
+    (sc.flags || []).forEach(f => { g.strokeStyle = '#333'; g.lineWidth = 2; g.beginPath(); g.moveTo(X(f.x), ry - 4); g.lineTo(X(f.x), ry - 52); g.stroke(); g.fillStyle = '#f2b705'; g.beginPath(); g.moveTo(X(f.x), ry - 52); g.lineTo(X(f.x) + 22, ry - 45); g.lineTo(X(f.x), ry - 38); g.fill(); g.fillStyle = '#33414e'; g.fillText(f.label, X(f.x), ry - 58); });
+    g.textAlign = 'left';
+    Object.keys(frames).forEach(k => { const p = posAt(frames[k], tau); if (!p) return; drawCar(g, X(p.x), ry + (k == 2 ? -16 : 4), OBJCOL[k] || '#555', k == 2); });
+    if (!hasFrames(W)) drawCar(g, X(Math.max(mn, Math.min(mx, 0))), ry + 4, OBJCOL[1], false);
+  } else if (sc.kind === 'field' || sc.kind === 'drop') {
+    const xmin = sc.kind === 'drop' ? -1 : (sc.xmin || 0), xmax = sc.kind === 'drop' ? 1 : sc.xmax, ymin = Math.min(0, sc.ymin || 0), ymax = sc.ymax;
+    const L = 46, B = 34, sx = sc.kind === 'drop' ? 1 : (w - L - 20) / (xmax - xmin), sy = (h - B - 18) / (ymax - ymin), s2 = sc.kind === 'drop' ? sy : Math.min(sx, sy * 3);
+    const X = x => sc.kind === 'drop' ? w / 2 + x * 30 : L + (x - xmin) * sx, Y = y => h - B - (y - ymin) * sy;
+    g.fillStyle = '#cfe8c4'; g.fillRect(0, Y(0), w, h - Y(0));
+    g.strokeStyle = '#33414e'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(w - 10, Y(0)); g.moveTo(L, Y(ymin)); g.lineTo(L, 10); g.stroke();
+    g.fillStyle = '#33414e'; const sty = niceStep(ymax - ymin, h - B); for (let y = Math.ceil(ymin / sty) * sty; y <= ymax + 1e-9; y += sty) { g.fillText(show(Math.round(y * 1e6) / 1e6), 6, Y(y) + 4); g.beginPath(); g.moveTo(L - 4, Y(y)); g.lineTo(L, Y(y)); g.stroke(); }
+    if (sc.kind === 'field') { const stx = niceStep(xmax - xmin, w - L); g.textAlign = 'center'; for (let x = Math.ceil(xmin / stx) * stx; x <= xmax + 1e-9; x += stx) { g.fillText(show(Math.round(x * 1e6) / 1e6), X(x), Y(0) + 16); } g.textAlign = 'left'; g.fillText('x (m)', w - 44, Y(0) + 30); }
+    g.fillText('y (m)', 6, 14);
+    if (sc.target) { g.fillStyle = 'rgba(229,57,53,.25)'; g.fillRect(X(sc.target.x - sc.target.w / 2), Y(0) - 6, (sc.target.w) * sx, 12); g.fillStyle = '#e53935'; g.textAlign = 'center'; g.fillText('🎯 ' + sc.target.x + ' m', X(sc.target.x), Y(0) - 12); g.textAlign = 'left'; }
+    if (sc.kind === 'drop') { g.fillStyle = '#b9a48a'; g.fillRect(w / 2 - 60, Y(ymax * 0.94), 28, Y(0) - Y(ymax * 0.94)); }
+    Object.keys(frames).forEach(k => { const F = frames[k]; if (!F.length) return; g.strokeStyle = (OBJCOL[k] || '#555') + '88'; g.lineWidth = 2; g.beginPath(); let first = true; for (const f of F) { if (tau !== null && tau !== undefined && f.t > tau) break; const px = X(f.x), py = Y(Math.max(ymin, f.y)); if (first) { g.moveTo(px, py); first = false; } else g.lineTo(px, py); } g.stroke();
+      const p = posAt(F, tau); g.fillStyle = OBJCOL[k] || '#555'; g.beginPath(); g.arc(X(p.x), Y(Math.max(ymin, p.y)), 8, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); });
+  }
+}
+function drawCar(g, x, y, col, flip) {
+  g.save(); g.translate(x, y); g.fillStyle = col; g.strokeStyle = '#222'; g.lineWidth = 1;
+  g.beginPath(); g.roundRect ? g.roundRect(-20, -14, 40, 12, 4) : g.rect(-20, -14, 40, 12); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(-11, -14); g.lineTo(-6, -23); g.lineTo(8, -23); g.lineTo(13, -14); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#cfe9ff'; g.fillRect(-5, -21, 6, 6); g.fillRect(3, -21, 6, 6);
+  g.fillStyle = '#222'; [-12, 12].forEach(a => { g.beginPath(); g.arc(a, -2, 5, 0, 7); g.fill(); });
+  g.fillStyle = '#ffe066'; g.fillRect(17, -12, 3, 4); g.restore();
+}
+/* ---- γράφημα ---- */
+function drawGraph(tau) {
+  if (S.world !== 'motion') return;
+  const { g, w, h } = fitCanvas(cg), W = S.W; g.clearRect(0, 0, w, h); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+  const ser = W ? Object.entries(W.M.plot).filter(([k, P]) => P.length) : [];
+  const tgt = S.act && S.act.showTarget && S.ghost ? (S.ghost.M.plot[1] || []) : [];
+  const all = ser.flatMap(([k, P]) => P).concat(tgt);
+  const lab = (W && W.M.axes) || ['t (s)', 'x (m)'];
+  const L = 52, B = 30, R = 14, Tp = 14;
+  if (!all.length) { g.fillStyle = '#9aa5b1'; g.font = '13px Segoe UI'; g.textAlign = 'center'; g.fillText('Το γράφημα εμφανίζεται εδώ (γράφημα / plot ή πλακίδια κίνησης).', w / 2, h / 2); g.textAlign = 'left'; return; }
+  let x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0])), y0 = Math.min(...all.map(p => p[1])), y1 = Math.max(...all.map(p => p[1]));
+  if (x0 > 0 && x0 < (x1 - x0) * 0.3) x0 = 0; if (y0 > 0 && y0 < (y1 - y0) * 0.5) y0 = 0; if (x1 - x0 < 1e-9) { x1 += 1; x0 -= 1; } if (y1 - y0 < 1e-9) { y1 += 1; y0 -= 1; }
+  const py = (y1 - y0) * 0.06; y0 -= y0 === 0 ? 0 : py; y1 += py;
+  const X = x => L + (x - x0) / (x1 - x0) * (w - L - R), Y = y => h - B - (y - y0) / (y1 - y0) * (h - B - Tp);
+  g.font = '11px Segoe UI, sans-serif'; g.strokeStyle = '#eef0f2'; g.fillStyle = '#6b7783'; g.lineWidth = 1;
+  const sx = niceStep(x1 - x0, w - L), sy = niceStep(y1 - y0, h - B);
+  g.textAlign = 'center'; for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) { g.beginPath(); g.moveTo(X(x), Tp); g.lineTo(X(x), h - B); g.stroke(); g.fillText(show(Math.round(x * 1e6) / 1e6), X(x), h - B + 13); }
+  g.textAlign = 'right'; for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + 1e-9; y += sy) { g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(w - R, Y(y)); g.stroke(); g.fillText(show(Math.round(y * 1e6) / 1e6), L - 5, Y(y) + 4); }
+  g.textAlign = 'left'; g.strokeStyle = '#7d8a97'; g.beginPath(); g.moveTo(L, Tp); g.lineTo(L, h - B); g.lineTo(w - R, h - B); g.stroke();
+  g.fillStyle = '#33414e'; g.font = '600 12px Segoe UI'; g.fillText(lab[1], L + 4, Tp + 10); g.textAlign = 'right'; g.fillText(lab[0], w - R, h - B - 5); g.textAlign = 'left';
+  if (tgt.length) { g.setLineDash([7, 5]); g.strokeStyle = '#8a96a3'; g.lineWidth = 2.5; g.beginPath(); tgt.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke(); g.setLineDash([]); }
+  const timeLike = P => P.every((p, i) => !i || p[0] >= P[i - 1][0] - 1e-9) && /^t/.test(lab[0]);
+  ser.forEach(([k, P]) => {
+    const tl = tau !== null && tau !== undefined && timeLike(P);
+    g.strokeStyle = OBJCOL[k] || '#555'; g.lineWidth = 2.2; g.beginPath(); let n = 0;
+    for (const p of P) { if (tl && p[0] > tau + 1e-9) break; n++ ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])); } g.stroke();
+    if (P.length <= 40) { g.fillStyle = OBJCOL[k] || '#555'; P.forEach(p => { if (tl && p[0] > tau + 1e-9) return; g.beginPath(); g.arc(X(p[0]), Y(p[1]), 3, 0, 7); g.fill(); }); }
+    if (tl) { const v = valAtP(P, tau); g.fillStyle = OBJCOL[k]; g.beginPath(); g.arc(X(Math.min(tau, P[P.length - 1][0])), Y(v), 5, 0, 7); g.fill(); }
+  });
+}
+function valAtP(P, t) { if (t <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (P[i][0] >= t) { const [a, b] = [P[i - 1], P[i]]; return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); } return P[P.length - 1][1]; }
+/* ---- αναπαραγωγή κίνησης ---- */
+function startPlay() {
+  cancelAnimationFrame(S.playRaf);
+  const W = S.W, F = Object.values(W.M.frames).filter(f => f.length); if (!F.length) return;
+  const t0 = Math.min(...F.map(f => f[0].t)), t1 = Math.max(...F.map(f => f[f.length - 1].t));
+  const dur = t1 - t0, factor = dur > 12 ? dur / 12 : 1, start = performance.now();
+  S.play = { tau: t0 };
+  const step = now => { const tau = t0 + (now - start) / 1000 * factor; S.play.tau = Math.min(tau, t1); drawScene(S.play.tau); drawGraph(S.play.tau); if (tau < t1) S.playRaf = requestAnimationFrame(step); else { S.play = null; drawAll(); showWin(); } };
+  S.playRaf = requestAnimationFrame(step);
+}
+$('bReplay').onclick = () => { if (S.world === 'motion' && hasFrames(S.W)) startPlay(); else if (S.world === 'turtle') replayTurtle(); };
+function replayTurtle() { if (!S.W || !S.W.segs.length) return; const full = S.W, segs = full.segs.slice(); let i = 0; const W2 = Object.assign({}, full, { segs: [] }); const k = Math.max(1, Math.ceil(segs.length / 120));
+  const st = () => { for (let j = 0; j < k && i < segs.length; j++) W2.segs.push(segs[i++]); const last = W2.segs[W2.segs.length - 1]; drawTurtle(Object.assign({}, W2, { T: Object.assign({}, full.T, last ? { x: last[2], y: last[3], h: Math.atan2(last[3] - last[1], last[2] - last[0]) * 180 / Math.PI } : {}) })); if (i < segs.length) requestAnimationFrame(st); else drawAll(); }; st(); }
+
+/* ======================= ΔΡΑΣΤΗΡΙΟΤΗΤΕΣ ======================= */
+const TYPE = { make: ['Φτιάξε', 'b-make'], fix: ['Διόρθωσε', 'b-fix'], order: ['Βάλε σε σειρά', 'b-order'], fill: ['Συμπλήρωσε', 'b-fill'], predict: ['Πρόβλεψε', 'b-predict'] };
+function actsHere() { return ACTS.filter(a => a.lv === S.lv && a.world === S.world); }
+function renderList() {
+  const L = actsHere();
+  $('list').innerHTML = `<h3>${LEVELS[S.lv].icon} ${LEVELS[S.lv].name} · ${WORLDS[S.world].icon} ${WORLDS[S.world].name}</h3>
+    <button class="li${!S.act ? ' cur' : ''}" data-free="1"><span class="n">🧪</span><span><b>Ελεύθερος πειραματισμός</b><small>Γράψε ό,τι θέλεις</small></span></button>
+    ${L.map((a, i) => `<button class="li${S.done[a.id] ? ' done' : ''}${S.act && S.act.id === a.id ? ' cur' : ''}" data-id="${a.id}"><span class="n">${S.done[a.id] ? '✓' : i + 1}</span><span><b>${esc(a.title)}</b><small><span class="badge ${TYPE[a.type][1]}">${TYPE[a.type][0]}</span>${'★'.repeat(a.stars || 1)}</small></span></button>`).join('')}
+    <p style="font-size:12px;color:var(--mut)">Λυμένες: <b>${L.filter(a => S.done[a.id]).length}/${L.length}</b> · Σύνολο: ${ACTS.filter(a => S.done[a.id]).length}/${ACTS.length}</p>`;
+  $('list').querySelectorAll('[data-id]').forEach(b => b.onclick = () => { loadAct(ACTS.find(a => a.id === b.dataset.id)); if (innerWidth < 1100) $('app').classList.remove('showlist'); });
+  $('list').querySelector('[data-free]').onclick = () => { loadAct(null); if (innerWidth < 1100) $('app').classList.remove('showlist'); };
+}
+const EXAMPLES = {
+  'D-turtle': [['Λουλούδι', 'χρώμα "ροζ"\nεπανάλαβε 12 φορές:\n    κύκλος 40\n    στρίψε δεξιά 30'], ['Σκάλα', 'επανάλαβε 5 φορές:\n    προχώρα 30\n    στρίψε δεξιά 90\n    προχώρα 30\n    στρίψε αριστερά 90']],
+  'G-turtle': [['Χρωματιστή σπείρα', 'α = 5\nγια i από 1 μέχρι 60:\n    αν i % 3 = 0:\n        χρώμα "κόκκινο"\n    αλλιώς αν i % 3 = 1:\n        χρώμα "μπλε"\n    αλλιώς:\n        χρώμα "πράσινο"\n    προχώρα α\n    δεξιά 91\n    α = α + 4'], ['Αστέρια', 'συνάρτηση αστέρι(μ):\n    επανάλαβε 5 φορές:\n        προχώρα μ\n        δεξιά 144\nγια κ από 1 μέχρι 5:\n    αστέρι(30 * κ)']],
+  'L-turtle': [['Fibonacci', 'a = 1\nb = 1\nfor i in range(10):\n    circle(a * 4, 90)\n    a, = [b]\n'], ['Κύκλοι σε κύκλο', 'for i in range(36):\n    circle(80)\n    right(10)']],
+  'D-motion': [['Ταξίδι', 'κινήσου 10, 3\nπερίμενε 2\nκινήσου 20, 2\nπερίμενε 1\nκινήσου -15, 4']],
+  'G-motion': [['Δύο δρομείς', 'xA = 0\nxB = 30\nγια t από 0 μέχρι 12:\n    σημείο xA, 0, t, 1\n    σημείο xB, 0, t, 2\n    γράφημα t, xA, 1\n    γράφημα t, xB, 2\n    xA = xA + 6\n    xB = xB + 3']],
+  'L-motion': [['Αναπήδηση μπάλας', 'y = 20\nv = 0\ng = 9.81\nt = 0\ndt = 0.01\nwhile t < 10:\n    v = v - g * dt\n    y = y + v * dt\n    if y < 0:\n        y = 0\n        v = -0.8 * v\n    t = t + dt\n    point(0, y, t)\n    plot(t, y)\naxes("t (s)", "y (m)")']]
+};
+EXAMPLES['L-turtle'][0][1] = 'a = 1\nb = 1\nfor i in range(10):\n    circle(-a * 4, 90)\n    c = a + b\n    a = b\n    b = c';
+function loadAct(a) {
+  stopRun(); S.act = a; store.put('algo.act.' + S.lv + S.world, a ? a.id : null);
+  S.ghost = a ? runAll(a.sol, { seed: 7 }) : null; S.showGhost = false;
+  const saved = store.get(codeKey(), null);
+  let src = saved !== null ? (saved && saved.ord ? saved.ord : saved) : (a ? (a.type === 'order' && S.lv !== 'D' ? a.start : a.start) : '');
+  if (a && a.type === 'order' && S.lv !== 'D' && !(saved && saved.ord)) src = a.start.split('\n');
+  setCode(src);
+  renderTask(); renderList(); S.W = newWorld(); S.env = null; S.play = null; lastVals = {};
+  $('stage').classList.toggle('motion', S.world === 'motion');
+  S.view = { s: 1, cx: 0, cy: 0 };
+  setTimeout(() => { fitView(newWorld()); drawAll(); renderPanel(); }, 20);
+}
+function renderTask() {
+  const a = S.act, T = $('task');
+  if (!a) {
+    const ex = EXAMPLES[S.lv + '-' + S.world] || [];
+    T.innerHTML = `<h2>🧪 Ελεύθερος πειραματισμός · ${WORLDS[S.world].icon} ${WORLDS[S.world].name}</h2>
+      <p>${S.world === 'turtle' ? 'Η χελώνα ξεκινά στο (0, 0) κοιτάζοντας προς τα πάνω. Δώσε της εντολές και φτιάξε ό,τι σχέδιο θέλεις!' : 'Προσομοίωσε κινήσεις: ' + (S.lv === 'D' ? 'με τα πλακίδια «κινήσου» και «περίμενε».' : S.lv === 'G' ? 'με «σημείο x, y, t» για τη θέση του οχήματος και «γράφημα t, x» για το γράφημα.' : 'με point(x, y, t) για τη θέση και plot(a, b) για το γράφημα.')}</p>
+      ${ex.length ? `<div class="row"><span style="font-size:13px;color:var(--mut)">Παραδείγματα:</span>${ex.map((e, i) => `<button class="btn" data-ex="${i}">${esc(e[0])}</button>`).join('')}</div>` : ''}<ul id="res"></ul>`;
+    T.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { setCode(ex[+b.dataset.ex][1]); saveCode(); startRun(false); });
+    return;
+  }
+  const n = S.hintN[a.id] || 0, pr = S.pred[a.id];
+  T.innerHTML = `<h2>${esc(a.title)} <span class="badge ${TYPE[a.type][1]}">${TYPE[a.type][0]}</span><span style="color:#c99a00;font-size:14px">${'★'.repeat(a.stars || 1)}</span>${S.done[a.id] ? '<span class="badge" style="background:#e4f6ea;color:#1f8a4c">✓ λυμένη</span>' : ''}</h2>
+    <p>${esc(a.text)}</p>
+    ${a.predict ? `<div class="pred">🔮 <b>Πρόβλεψε πριν τρέξεις:</b> ${esc(a.predict.q)}<br>${pr !== undefined ? `Η πρόβλεψή σου: <b>${esc(String(pr))}</b> <span id="predRes"></span>` : `<input id="predIn" placeholder="απάντηση"><button class="btn" id="predOk">Καταχώριση</button>`}</div>` : ''}
+    <div class="row" style="margin-top:6px"><button class="btn" id="bHint">💡 Βοήθεια ${n}/3</button><button class="btn" id="bSol">👁 Λύση</button>${a.world === 'turtle' ? `<label style="font-size:13px;display:flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" id="ghostChk" ${S.showGhost ? 'checked' : ''}> δείξε τον στόχο</label>` : ''}</div>
+    ${(a.hints || []).slice(0, n).map((h, i) => `<div class="hint">💡 ${i + 1}. ${esc(h)}</div>`).join('')}
+    <ul id="res"></ul>`;
+  if ($('predOk')) { const go = () => { const v = $('predIn').value.trim().replace(',', '.'); if (!v) return toast('Γράψε πρώτα την πρόβλεψή σου.'); S.pred[a.id] = v; renderTask(); }; $('predOk').onclick = go; $('predIn').onkeydown = e => { if (e.key === 'Enter') go(); }; }
+  $('bHint').onclick = () => { if (n >= 3) return toast('Έχεις δει όλες τις βοήθειες.'); S.hintN[a.id] = n + 1; renderTask(); };
+  $('bSol').onclick = () => { if (!confirm('Να φορτωθεί η λύση; Η δραστηριότητα δεν θα μετρήσει ως λυμένη από εσένα.')) return; S.helped[a.id] = 1; setCode(a.type === 'order' && S.lv !== 'D' ? a.sol.split('\n') : a.sol); saveCode(); startRun(false); };
+  if ($('ghostChk')) $('ghostChk').onchange = () => { S.showGhost = $('ghostChk').checked; fitView(S.W); };
+}
+function checkAct() {
+  const a = S.act; if (!a) { const r = $('res'); if (r && S.W.error) r.innerHTML = `<li class="no">⚠ Γραμμή ${S.W.error.line}: ${esc(S.W.error.msg)}</li>`; else if (r) r.innerHTML = ''; return; }
+  const res = check(a, S.src || getCode(), S.W); S.lastRes = res;
+  const R = $('res'); if (!R) return;
+  R.innerHTML = res.list.map(x => `<li class="${x.ok ? 'ok' : 'no'}">${x.ok ? '✓' : '✗'} ${esc(x.t)}</li>`).join('');
+  if (a.predict && S.pred[a.id] !== undefined && $('predRes')) { const v = parseFloat(S.pred[a.id]), ok = Math.abs(v - a.predict.a) <= (a.predict.tol || 1e-6); $('predRes').innerHTML = ok ? '<b style="color:var(--ok)">✓ σωστή πρόβλεψη!</b>' : (res.ok ? `<b style="color:var(--bad)">✗ η σωστή απάντηση είναι ${show(a.predict.a)}</b>` : ''); }
+  if (res.ok) { if (!S.helped[a.id] && !S.done[a.id]) { S.done[a.id] = 1; store.put('algo.done', S.done); renderList(); } if (!(S.world === 'motion' && hasFrames(S.W))) showWin(); }
+}
+function showWin() {
+  const a = S.act; if (!a || !S.lastRes || !S.lastRes.ok || $('win')) return;
+  const L = actsHere(), i = L.indexOf(a), nx = L[i + 1];
+  $('task').insertAdjacentHTML('beforeend', `<div class="win" id="win">🎉 Μπράβο! ${S.helped[a.id] ? '(με τη βοήθεια της λύσης)' : 'Η δραστηριότητα λύθηκε.'} ${nx ? '<button class="btn ok" id="bNext">Επόμενη ▶</button>' : '<span>Ολοκλήρωσες όλες τις δραστηριότητες εδώ!</span>'}</div>`);
+  if (nx) $('bNext').onclick = () => loadAct(nx);
+  $('task').scrollTop = 1e6;
+}
+
+/* ======================= ΕΠΙΛΟΓΕΣ ΕΠΙΠΕΔΟΥ / ΚΟΣΜΟΥ ======================= */
+function syncSeg() { document.querySelectorAll('#lvSeg button').forEach(b => b.classList.toggle('on', b.dataset.lv === S.lv)); document.querySelectorAll('#wSeg button').forEach(b => b.classList.toggle('on', b.dataset.w === S.world)); }
+function enterContext() {
+  store.put('algo.lv', S.lv); store.put('algo.world', S.world); syncSeg();
+  const id = store.get('algo.act.' + S.lv + S.world, undefined), L = actsHere();
+  const a = id === null ? null : id ? L.find(x => x.id === id) : (L.find(x => !S.done[x.id]) || L[0]);
+  loadAct(a || null);
+}
+document.querySelectorAll('#lvSeg button').forEach(b => b.onclick = () => { S.lv = b.dataset.lv; enterContext(); });
+document.querySelectorAll('#wSeg button').forEach(b => b.onclick = () => { S.world = b.dataset.w; enterContext(); });
+$('hList').onclick = () => { if (innerWidth < 1100) $('app').classList.toggle('showlist'); else $('app').classList.toggle('nolist'); setTimeout(drawAll, 30); };
+
+/* ======================= ΠΑΡΑΘΥΡΑ ======================= */
+function modal(html) { $('modBody').innerHTML = html + '<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn pri" onclick="document.getElementById(\'mod\').classList.remove(\'show\')">Κλείσιμο</button></div>'; $('mod').classList.add('show'); }
+$('mod').addEventListener('click', e => { if (e.target === $('mod')) $('mod').classList.remove('show'); });
+$('bView').onclick = () => { const c = getCode(); modal(`<h2>📝 Ο κώδικας των πλακιδίων</h2><p>Έτσι γράφεται το πρόγραμμά σου με λέξεις, όπως στο Γυμνάσιο:</p><pre>${esc(c || '(άδειο)')}</pre><div class="row"><button class="btn" id="cpG">📋 Αντιγραφή</button><button class="btn" id="toG">✏️ Συνέχισε ως κείμενο (Γυμνάσιο, ελεύθερο)</button></div>`);
+  $('cpG').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(c); toast('Αντιγράφηκε.'); };
+  $('toG').onclick = () => { $('mod').classList.remove('show'); S.lv = 'G'; store.put('algo.act.G' + S.world, null); store.put('algo.code.free-G-' + S.world, c); enterContext(); }; };
+$('bPy').onclick = () => { let py; try { py = toPython(parse(getCode())); } catch (e) { return toast('Διόρθωσε πρώτα το λάθος στη γραμμή ' + (e.line || '?') + '.'); }
+  const head = S.world === 'turtle' ? 'from turtle import *\nfrom math import *\n\n' : 'from math import *\n# point(x, y, t) και plot(a, b): εντολές της ΑλγοΚίνησης\n\n';
+  modal(`<h2>🐍 Το πρόγραμμα σε Python</h2><p>Το ίδιο πρόγραμμα, γραμμένο στη γλώσσα Python (όπως στο Λύκειο). Οι εντολές της χελώνας είναι ίδιες με τη βιβλιοθήκη <code>turtle</code> της Python.</p><pre>${esc(head + py)}</pre><button class="btn" id="cpP">📋 Αντιγραφή</button>`);
+  $('cpP').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(head + py); toast('Αντιγράφηκε.'); }; };
+$('hHelp').onclick = () => modal(`<h2>❓ Οδηγίες · ΑλγοΚίνηση</h2>
+<p>Η ΑλγοΚίνηση είναι ένα εργαστήριο όπου τα Μαθηματικά συναντούν τον κώδικα. Σε δύο «κόσμους» βλέπεις αμέσως τι κάνει το πρόγραμμά σου:</p>
+<ul><li>🐢 <b>Χελώνα:</b> σχέδια, πολύγωνα, γωνίες, μοτίβα, αναδρομή.</li><li>🚗 <b>Κίνηση:</b> θέση, ταχύτητα, χρόνος, γραφήματα, προσομοιώσεις.</li></ul>
+<p><b>Τρία επίπεδα:</b> 🧩 <b>Δημοτικό</b> με πλακίδια · ✏️ <b>Γυμνάσιο</b> με ελληνικό ψευδοκώδικα · 🐍 <b>Λύκειο</b> με Python. Και τα τρία εκτελούνται από την ίδια «μηχανή». Από τα πλακίδια βλέπεις τον κώδικα (📝) και από τον ψευδοκώδικα την Python (🐍).</p>
+<h3>Εκτέλεση</h3><table><tr><td>▶ Εκτέλεση</td><td>Τρέχει όλο το πρόγραμμα (Ctrl+Enter ή F5). Η ταχύτητα αλλάζει από τη λίστα: 🐌 Αργά, 🚶 Μέτρια, 🏃 Γρήγορα, ⚡ Αμέσως.</td></tr><tr><td>⏯ Βήμα</td><td>Μία εντολή τη φορά (F10). Η γραμμή που εκτελείται φωτίζεται και ο πίνακας μεταβλητών ενημερώνεται.</td></tr><tr><td>🔀 Διάγραμμα ροής</td><td>Χτίζεται αυτόματα από το πρόγραμμα και φωτίζει το βήμα που εκτελείται. Το κουμπί 🔀 στη σκηνή το δείχνει σε μεγάλο μέγεθος. Κλικ σε σχήμα του διαγράμματος: φωτίζεται η γραμμή του κώδικα.</td></tr><tr><td>📦 Μεταβλητές · 🧾 Ίχνος · 💬 Έξοδος</td><td>Οι τρέχουσες τιμές, ο πίνακας ιχνών (κάθε αλλαγή τιμής με τη γραμμή της) και όσα γράφει το πρόγραμμα.</td></tr></table>
+<h3>Οι εντολές</h3><table><tr><th>Ψευδοκώδικας (Γυμνάσιο)</th><th>Python (Λύκειο)</th><th>Τι κάνει</th></tr>
+<tr><td><code>προχώρα 100</code> / <code>πίσω 50</code></td><td><code>forward(100)</code> / <code>back(50)</code></td><td>Η χελώνα κινείται</td></tr>
+<tr><td><code>δεξιά 90</code> / <code>αριστερά 90</code></td><td><code>right(90)</code> / <code>left(90)</code></td><td>Στροφή σε μοίρες</td></tr>
+<tr><td><code>στυλό πάνω</code> / <code>στυλό κάτω</code></td><td><code>penup()</code> / <code>pendown()</code></td><td>Σχεδιάζει ή όχι</td></tr>
+<tr><td><code>πήγαινε x, y</code> · <code>κατεύθυνση 0</code></td><td><code>goto(x, y)</code> · <code>setheading(0)</code></td><td>Θέση· κατεύθυνση (0 = δεξιά, 90 = πάνω)</td></tr>
+<tr><td><code>κύκλος 50</code> · <code>χρώμα "κόκκινο"</code> · <code>πάχος 3</code></td><td><code>circle(50)</code> · <code>color("red")</code> · <code>width(3)</code></td><td>Κύκλος, χρώμα, πάχος</td></tr>
+<tr><td><code>επανάλαβε 4 φορές:</code></td><td><code>for i in range(4):</code></td><td>Επανάληψη (οι εντολές μέσα της γράφονται με εσοχή 4 κενών)</td></tr>
+<tr><td><code>για i από 1 μέχρι 10:</code></td><td><code>for i in range(1, 11):</code></td><td>Επανάληψη με μετρητή</td></tr>
+<tr><td><code>όσο x &lt; 100:</code></td><td><code>while x &lt; 100:</code></td><td>Επανάληψη με συνθήκη</td></tr>
+<tr><td><code>αν … :</code> / <code>αλλιώς αν … :</code> / <code>αλλιώς:</code></td><td><code>if</code> / <code>elif</code> / <code>else</code></td><td>Απόφαση</td></tr>
+<tr><td><code>συνάρτηση f(α):</code> · <code>επίστρεψε</code></td><td><code>def f(a):</code> · <code>return</code></td><td>Συνάρτηση (διαδικασία)</td></tr>
+<tr><td><code>γράψε "x =", x</code></td><td><code>print("x =", x)</code></td><td>Εμφάνιση στην Έξοδο</td></tr>
+<tr><td><code>κινήσου 10, 5</code> · <code>περίμενε 2</code></td><td><code>move(10, 5)</code> · <code>wait(2)</code></td><td>Κίνηση με ταχύτητα 10 για 5 s · στάση</td></tr>
+<tr><td><code>σημείο x, y, t</code></td><td><code>point(x, y, t)</code></td><td>Θέση του οχήματος τη στιγμή t (4ο όρισμα: όχημα 1 ή 2)</td></tr>
+<tr><td><code>γράφημα t, x</code> · <code>άξονες "t", "x"</code></td><td><code>plot(t, x)</code> · <code>axes("t", "x")</code></td><td>Σημείο στο γράφημα · ετικέτες αξόνων</td></tr>
+<tr><td><code>ρίζα(2)</code>, <code>ημ(30)</code>, <code>συν(60)</code>, <code>τυχαίος(1, 6)</code>, <code>π</code></td><td><code>sqrt(2)</code>, <code>sin(x)</code> (ακτίνια), <code>radians()</code>, <code>random.randint(1, 6)</code>, <code>pi</code></td><td>Μαθηματικές συναρτήσεις</td></tr></table>
+<p>Οι δεκαδικοί γράφονται με <b>τελεία</b> (0.5). Οι τόνοι δεν πειράζουν: <code>προχωρα</code> = <code>προχώρα</code>. Η γλώσσα δέχεται ελληνικές και αγγλικές λέξεις σε όλα τα επίπεδα.</p>
+<h3>Δραστηριότητες</h3><p>Τύποι: <span class="badge b-make">Φτιάξε</span> <span class="badge b-fix">Διόρθωσε</span> <span class="badge b-order">Βάλε σε σειρά</span> <span class="badge b-fill">Συμπλήρωσε</span> (τα κενά ___) <span class="badge b-predict">Πρόβλεψε</span> (πριν τρέξεις). Ο έλεγχος γίνεται αυτόματα μετά την εκτέλεση. Υπάρχουν 3 βοήθειες και η λύση. Στη Χελώνα, το «δείξε τον στόχο» εμφανίζει διακεκομμένο το σχέδιο που ζητείται. Η πρόοδος και ο κώδικας κάθε δραστηριότητας αποθηκεύονται αυτόματα στον φυλλομετρητή.</p>
+<p><a class="btn pri" href="odigos.html" target="_blank" style="text-decoration:none;display:inline-block">📘 Οδηγός αξιοποίησης στο σχολείο</a></p><h3>Πλακίδια (Δημοτικό)</h3><p>Κλικ σε πλακίδιο της παλέτας: προστίθεται μετά το επιλεγμένο πλακίδιο (ή μέσα στο επιλεγμένο «επανάλαβε»). Στο επιλεγμένο πλακίδιο: ▲ ▼ μετακίνηση, ⇥ μέσα στο «επανάλαβε» από πάνω, ⇤ έξω, ⧉ διπλασιασμός, ✕ διαγραφή. Στα κουτάκια γράφεις αριθμούς ή ονόματα μεταβλητών (π.χ. μήκος).</p>`);
+
+/* ======================= ΕΚΚΙΝΗΣΗ ======================= */
+window.addEventListener('resize', () => drawAll());
+enterContext();
+</script>
+<!-- ψηφιακός βοηθός --><script src="../../voithos/voithos.js" data-root="../../" data-app="algokinisi" defer></script>
+</body></html>

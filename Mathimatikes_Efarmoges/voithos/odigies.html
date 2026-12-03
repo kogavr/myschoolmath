@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ψηφιακός βοηθός: Οδηγίες</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2a2a; --muted:#5d6666; --line:#dfe4e4; --accent:#2a8a7a; --accent-soft:#dcefeb; --gold:#e0a93a; --gold-soft:#fbeed3; --bg:#f3f5f5; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans',system-ui,Arial,sans-serif; font-size:17px; line-height:1.6; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); max-width:1240px; margin:0 auto; gap:28px; padding:28px 24px 60px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } nav.toc { position:static !important; } }
+  nav.toc { position:sticky; top:20px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; font-size:15px; }
+  nav.toc b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.1em; color:var(--accent); }
+  nav.toc ol { margin:0; padding-left:20px; } nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--ink); text-decoration:none; } nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+  nav.toc .print { margin-top:14px; width:100%; padding:8px; border-radius:10px; border:1.5px solid #cfd5d5; background:#fff; cursor:pointer; font:500 14px 'Noto Sans',sans-serif; }
+  main { background:#fff; border:1px solid var(--line); border-radius:18px; padding:36px 44px 48px; }
+  @media (max-width:600px) { main { padding:24px 18px; } }
+  header.title { display:flex; gap:18px; align-items:center; margin-bottom:8px; }
+  h1 { font-family:'Noto Serif',Georgia,serif; font-size:clamp(26px,3.4vw,38px); line-height:1.2; margin:0; }
+  .byline { color:var(--muted); font-size:14.5px; margin:6px 0 22px; }
+  .lead p { font-size:18.5px; }
+  h2 { font-size:25px; margin:44px 0 12px; padding-top:8px; border-top:2px solid var(--accent-soft); display:flex; gap:12px; align-items:baseline; }
+  h2 .n { flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-size:17px; display:inline-flex; align-items:center; justify-content:center; transform:translateY(-2px); }
+  p { margin:10px 0; } ul,ol { padding-left:24px; } li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:15.5px; display:block; overflow-x:auto; }
+  th,td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--accent-soft); color:#1e5c52; }
+  tr:nth-child(even) td { background:#fafbfb; }
+  td:first-child { font-weight:600; }
+  code { background:#f1f4f4; border-radius:5px; padding:0 5px; }
+  .back { display:inline-block; margin-top:30px; font-size:14px; color:var(--accent); }
+  @media print { body { background:#fff; font-size:11.5pt; } .layout { display:block; padding:0; } nav.toc,.back { display:none; } main { border:none; padding:0; } h2 { break-after:avoid; } table { break-inside:avoid; display:table; } }
+  h3 { font-size:19px; margin:26px 0 6px; color:#1e5c52; }
+  .lead2 { background:#dcefea; border:1px solid #b6dcd4; border-radius:12px; padding:10px 14px; margin:12px 0 18px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Περιεχόμενα">
+    <b>ΠΕΡΙΕΧΟΜΕΝΑ</b>
+    <ol>
+<li><a href="#s1">Τι κάνει για τους μαθητές</a></li>
+<li><a href="#s2">Πώς «καταλαβαίνει»</a></li>
+<li><a href="#s3">Λειτουργία εκπαιδευτικού</a></li>
+<li><a href="#s4">Ο βοηθός ΤΝ (προαιρετικός)</a></li>
+<li><a href="#s5">Συχνές ερωτήσεις</a></li>
+    </ol>
+    <button class="print" onclick="window.print()">🖨 Εκτύπωση / PDF</button>
+  </nav>
+  <main id="top">
+    <header class="title">
+      <span style="font-size:44px" aria-hidden="true">🦉</span>
+      <h1>Ψηφιακός βοηθός: Οδηγίες</h1>
+    </header>
+<p class="lead2">🏠 <a href="../index.html"><b>Μαθηματικές εφαρμογές</b></a> · ο ψηφιακός βοηθός του site.</p>
+    <p class="lead">Ο ψηφιακός βοηθός 🦉 βρίσκεται κάτω δεξιά, στην αρχική σελίδα του site και μέσα σε κάθε εφαρμογή. Ο μαθητής του γράφει ελεύθερα, π.χ. «κάτι για κλάσματα στη Β΄ Γυμνασίου», «τι είναι η διάμεσος;», «πώς φτιάχνω δική μου δραστηριότητα;», και παίρνει εφαρμογές, ορισμούς και κομμάτια από τις οδηγίες. Δουλεύει χωρίς σύνδεση και δεν στέλνει πουθενά ό,τι γράφεται. Για τους εκπαιδευτικούς υπάρχει λειτουργία με κωδικό και, προαιρετικά, ένας βοηθός τεχνητής νοημοσύνης.</p>
+    
+
+<h2 id="s1"><span class="n">1</span>Τι κάνει για τους μαθητές</h2>
+<table>
+<thead>
+<tr>
+<th>Ερώτηση</th>
+<th>Τι απαντά</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Είμαι μαθητής Δημοτικού», «ψάχνω κάτι για πιθανότητες στο Λύκειο»</td>
+<td>Προτείνει εφαρμογές για τη βαθμίδα και το θέμα, με κουμπί «▶ Άνοιξε».</td>
+</tr>
+<tr>
+<td>«Τι είναι η διάμεσος;», «τι σημαίνει ανατοκισμός;»</td>
+<td>Δίνει τον ορισμό από το λεξικό του site (74 όροι) και τις εφαρμογές όπου θα βρει τον όρο.</td>
+</tr>
+<tr>
+<td>«Πώς κάνω εξαγωγή;», «δουλεύει στο tablet;»</td>
+<td>Απαντά από τις συχνές ερωτήσεις και από τις οδηγίες των εφαρμογών, με σύνδεσμο στην ενότητα.</td>
+</tr>
+<tr>
+<td>«Πού είμαι;», «κόλλησα» (μέσα σε εφαρμογή)</td>
+<td>Δείχνει τη δραστηριότητα και την ερώτηση όπου βρίσκεται ο μαθητής, εξηγεί τους όρους της ερώτησης και δίνει γενικές ιδέες πριν από τη 💡 Βοήθεια της εφαρμογής. Δεν δίνει τη λύση.</td>
+</tr>
+<tr>
+<td>«Πώς δουλεύει αυτή η εφαρμογή;»</td>
+<td>Τα πρώτα βήματα από τις οδηγίες της εφαρμογής όπου βρίσκεται.</td>
+</tr>
+</tbody>
+</table>
+<p>Η δραστηριότητα και η ερώτηση όπου βρίσκεται ο μαθητής φαίνονται στις εφαρμογές «Μιλώ Μαθηματικά», «Μυστικοί κώδικες», «Τα δεδομένα μιλούν», «Ο βοηθός μου», «Δικτυούπολη» και «Αγοράπολη». Στις υπόλοιπες ο βοηθός ξέρει σε ποια εφαρμογή είναι και ψάχνει πρώτα στις οδηγίες της.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s2"><span class="n">2</span>Πώς «καταλαβαίνει»</h2>
+<p>Ο βοηθός δεν είναι τεχνητή νοημοσύνη. Ψάχνει τις λέξεις της ερώτησης στις εφαρμογές, στις οδηγίες, στους οδηγούς, στο λεξικό και στις συχνές ερωτήσεις, και δείχνει ό,τι ταιριάζει καλύτερα. Καταλαβαίνει λέξεις χωρίς τόνους, με διαφορετικές καταλήξεις («κλάσμα», «κλάσματα») και με ένα ορθογραφικό λάθος. Όταν δεν βρίσκει κάτι, το λέει και προτείνει άλλες λέξεις.</p>
+<p>Η γνώση του βγαίνει αυτόματα από τα αρχεία του site κάθε φορά που ενημερώνεται το site. Μια νέα εφαρμογή που μπαίνει με τον κανονικό τρόπο «μπαίνει» και στον βοηθό. Αν προσθέσετε εφαρμογή μόνο με τη φόρμα της αρχικής σελίδας, ο βοηθός θα την προτείνει, αλλά δεν θα ξέρει τις οδηγίες της και δεν θα εμφανίζεται μέσα της.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s3"><span class="n">3</span>Λειτουργία εκπαιδευτικού</h2>
+<p>Πατήστε 👩‍🏫 στην κορυφή του βοηθού. Την πρώτη φορά σε κάθε υπολογιστή ορίζετε έναν κωδικό τουλάχιστον 4 ψηφίων· μετά τον πληκτρολογείτε για να μπείτε. Η λειτουργία κλείνει με το ίδιο κουμπί ή όταν κλείσει η καρτέλα.</p>
+<p>Στη λειτουργία εκπαιδευτικού ο βοηθός:</p>
+<ul>
+<li>δείχνει και τις <strong>λύσεις</strong> από τους οδηγούς των εφαρμογών·</li>
+<li>μέσα σε εφαρμογή, με το «Λύση αυτής της δραστηριότητας», βρίσκει τη λύση της δραστηριότητας που είναι ανοιχτή·</li>
+<li>ανοίγει τις καρτέλες <strong>✨ Βοηθός ΤΝ</strong> και <strong>⚙ Ρυθμίσεις</strong>.</li>
+</ul>
+<p>Ο κωδικός κρατά τις λύσεις μακριά από τη συζήτηση των μαθητών. Δεν είναι κλειδαριά ασφαλείας: οι λύσεις υπάρχουν έτσι κι αλλιώς στον 📘 Οδηγό κάθε εφαρμογής. Αν ξεχάσετε τον κωδικό, το «Ξέχασα τον κωδικό» τον σβήνει, μαζί με το κλειδί του βοηθού ΤΝ, και ορίζετε νέο.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s4"><span class="n">4</span>Ο βοηθός ΤΝ (προαιρετικός)</h2>
+<p>Μόνο για εκπαιδευτικούς. Συνομιλείτε ελεύθερα με ένα μοντέλο τεχνητής νοημοσύνης (Claude της Anthropic). Το μοντέλο ξέρει τον κατάλογο των εφαρμογών, την εφαρμογή και τη δραστηριότητα όπου βρίσκεστε, και παίρνει σχετικά αποσπάσματα από τις οδηγίες και τους οδηγούς. Μπορείτε να ζητήσετε, για παράδειγμα:</p>
+<ul>
+<li>«Φτιάξε 3 παρόμοιες ασκήσεις για αυτό το στοιχείο»</li>
+<li>«Εξήγησε τη λύση με απλά λόγια για μαθητή Β΄ Γυμνασίου»</li>
+<li>«Πρότεινε σενάριο 2 ωρών με εφαρμογές του site για τις πιθανότητες»</li>
+<li>«Γράψε φύλλο εργασίας με 5 ερωτήσεις»</li>
+</ul>
+<p><strong>Τι χρειάζεται:</strong></p>
+<ol>
+<li>Σύνδεση στο διαδίκτυο.</li>
+<li>Ένα κλειδί API της Anthropic, από λογαριασμό στην Claude Console. Η χρήση χρεώνεται ανά αίτημα στον λογαριασμό σας· ορίστε όριο δαπάνης στον λογαριασμό. Εναλλακτικά, ο διακομιστής-μεσάζοντας του σχολείου, αν υπάρχει.</li>
+<li>Στον βοηθό: 👩‍🏫 → <strong>⚙ Ρυθμίσεις</strong> → επικολλήστε το κλειδί, διαλέξτε μοντέλο, <strong>💾 Αποθήκευση</strong>.</li>
+</ol>
+<p><strong>Πού δουλεύει:</strong> όταν το site ανοίγει από το διαδίκτυο (π.χ. GitHub Pages). Αν ανοίγει από φάκελο ή USB, ο φυλλομετρητής μπορεί να μπλοκάρει το αίτημα· ο βοηθός θα σας το πει.</p>
+<p><strong>Ασφάλεια και ιδιωτικότητα:</strong></p>
+<ul>
+<li>Το κλειδί αποθηκεύεται μόνο στον φυλλομετρητή του υπολογιστή όπου το γράψατε και στέλνεται μόνο στην Anthropic. Μη ρυθμίζετε κλειδί σε υπολογιστή που χρησιμοποιούν μαθητές.</li>
+<li>Στην υπηρεσία στέλνονται η ερώτησή σας, η προηγούμενη συζήτηση της ίδιας καρτέλας και υλικό του site. Η πρόοδος και τα στοιχεία των μαθητών δεν στέλνονται.</li>
+<li>Μη γράφετε ονόματα ή προσωπικά στοιχεία μαθητών.</li>
+<li>Το μοντέλο μπορεί να κάνει λάθη, και στα Μαθηματικά. Ελέγχετε την απάντηση πριν τη χρησιμοποιήσετε στην τάξη.</li>
+</ul>
+<p>Για σχολεία που θέλουν να δώσουν τη δυνατότητα σε πολλούς εκπαιδευτικούς χωρίς να μοιράσουν κλειδί: ένας μικρός διακομιστής-μεσάζοντας (proxy) δέχεται τα αιτήματα, προσθέτει το κλειδί του σχολείου και τα προωθεί στην Anthropic. Τη διεύθυνσή του τη γράφετε στις ρυθμίσεις. Το στήσιμό του θέλει τεχνική βοήθεια.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s5"><span class="n">5</span>Συχνές ερωτήσεις</h2>
+<p><strong>Μπορούν οι μαθητές να χρησιμοποιήσουν τον βοηθό ΤΝ;</strong> Όχι, σε αυτή την έκδοση είναι μόνο για εκπαιδευτικούς, πίσω από τον κωδικό. Ο κανονικός βοηθός, χωρίς ΤΝ, είναι ανοιχτός σε όλους.</p>
+<p><strong>Ο βοηθός θυμάται τις συζητήσεις;</strong> Η συζήτηση χάνεται όταν κλείσει η καρτέλα. Ο κανονικός βοηθός δεν αποθηκεύει τίποτα· αποθηκεύονται μόνο ένα αποτύπωμα του κωδικού εκπαιδευτικού (όχι ο ίδιος ο κωδικός) και οι ρυθμίσεις του βοηθού ΤΝ.</p>
+<p><strong>Μπορώ να κρύψω τον βοηθό;</strong> Ο βοηθός είναι ένα μικρό κουμπί που δεν ανοίγει μόνο του. Αν χρειάζεται να μη φαίνεται σε μια εφαρμογή, σβήστε από το αρχείο της τη γραμμή που ξεκινά με <code>&lt;!-- ψηφιακός βοηθός --&gt;</code>.</p>
+<p><strong>Δουλεύει όταν ανοίγω μια εφαρμογή μόνη της, έξω από το site;</strong> Όχι: ο βοηθός παίρνει τη γνώση του από τον φάκελο <code>voithos</code> του site.</p>
+  </main>
+</div>
+</body>
+</html>

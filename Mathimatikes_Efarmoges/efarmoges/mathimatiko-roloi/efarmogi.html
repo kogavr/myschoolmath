@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Το μαθηματικό ρολόι: γρίφοι για κάθε ώρα</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2a2a;
+    --muted: #5d6666;
+    --line: #dfe4e4;
+    --accent: #2a8a7a;
+    --accent-soft: #dcefeb;
+    --gold: #e0a93a;
+    --gold-soft: #fbeed3;
+    --red: #d4485a;
+    --red-soft: #f8dde1;
+    --blue: #1d6fd1;
+    --bg: #eef2f3;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: 'Noto Sans', system-ui, Arial, sans-serif; color: var(--ink);
+    background: radial-gradient(circle at 50% 0%, #f8fbfb, var(--bg) 60%);
+  }
+  button { font-family: inherit; }
+
+  /* ---------- Κεφαλίδα ---------- */
+  header {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line);
+  }
+  header h1 { font-size: 20px; margin: 0; display: flex; align-items: center; gap: 10px; }
+  .now { color: var(--muted); font-size: 14.5px; }
+  .now b { color: var(--ink); }
+  .spacer { flex: 1; }
+  .tb {
+    border: 1.5px solid #d3dada; background: #fff; color: var(--ink);
+    border-radius: 10px; padding: 6px 12px; font-size: 14.5px; font-weight: 500; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .tb:hover { background: #f3f6f6; }
+  .tb.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .score { font-size: 14.5px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+  .score b { color: var(--accent); font-size: 16px; }
+
+  /* ---------- Κύρια διάταξη ---------- */
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; padding: 16px; max-width: 1400px; margin: 0 auto; align-items: start; }
+  @media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr); } .panel { min-width: 0; } }
+
+  .clockWrap {
+    width: min(100%, 86vh, 900px); aspect-ratio: 1 / 1; margin: 0 auto; position: relative;
+    container-type: inline-size;
+  }
+  .clockWrap svg.face { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* ---------- Πλακίδια γρίφων ---------- */
+  .badge {
+    position: absolute; transform: translate(-50%, -50%);
+    width: 16.5cqw; min-height: 6.5cqw; max-height: 15cqw;
+    background: #fff; border: 0.3cqw solid #cfd8d8; border-radius: 1.6cqw;
+    box-shadow: 0 0.5cqw 1.6cqw rgba(0,0,0,.10);
+    padding: 0.7cqw 0.9cqw 1.5cqw; cursor: pointer; text-align: center;
+    font-size: 1.75cqw; line-height: 1.25; color: var(--ink);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3cqw;
+    transition: transform .15s, box-shadow .15s, border-color .15s; overflow: hidden;
+  }
+  .badge:hover { transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 0.8cqw 2.4cqw rgba(0,0,0,.16); z-index: 3; }
+  .badge.sel { border-color: var(--blue); box-shadow: 0 0 0 0.45cqw rgba(29,111,209,.25); z-index: 4; }
+  .badge.cur { border-color: var(--gold); background: #fffaf0; }
+  .badge.cur::before {
+    content: 'γρίφος της ώρας'; position: absolute; top: 0; left: 0; right: 0;
+    background: var(--gold); color: #3b2a05; font-size: 1.15cqw; font-weight: 700; padding: 0.1cqw 0;
+  }
+  .badge.cur { padding-top: 2.1cqw; }
+  .badge.solved { border-color: var(--accent); background: #f2fbf8; }
+  .badge.solved::after {
+    content: '✓'; position: absolute; right: 0.6cqw; bottom: 0.3cqw; color: var(--accent); font-weight: 700; font-size: 2cqw;
+  }
+  .badge.helped { border-color: #b8c2c2; background: #f6f8f8; }
+  .badge.helped::after { content: '📖'; position: absolute; right: 0.6cqw; bottom: 0.3cqw; font-size: 1.5cqw; }
+  .badge.pending { border-color: var(--blue); border-style: dashed; }
+  .badge.pending::after { content: '✍️'; position: absolute; right: 0.6cqw; bottom: 0.3cqw; font-size: 1.5cqw; }
+  .just { margin-top: 12px; border: 2px solid var(--blue); background: #f3f8fe; border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.5; }
+  .just p { margin: 6px 0 8px; color: #2c3a39; }
+  .just .seg button { font-size: 14px; padding: 7px 10px; }
+  .just textarea, .just input { width: 100%; margin-top: 8px; font: 16px 'Noto Sans', sans-serif; border: 1.5px solid #cfd8d8; border-radius: 10px; padding: 8px 10px; }
+  .just textarea { min-height: 84px; resize: vertical; }
+  .just textarea:focus, .just input:focus { outline: none; border-color: var(--blue); }
+  .badge .fig svg { width: 12cqw; height: 6.4cqw; display: block; }
+  .badge .q { font-size: 1.6cqw; color: var(--muted); }
+  .badge .m.sh { white-space: normal; font-size: 1.45cqw; line-height: 1.2; font-family: 'Noto Sans', sans-serif; }
+  .badge .m.sh .fr, .badge .m.sh .sq { white-space: nowrap; }
+  .badge.pulse { animation: pulse 1.4s ease-in-out 3; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(224,169,58,.6); } 50% { box-shadow: 0 0 0 2.2cqw rgba(224,169,58,0); } }
+  .badge .help {
+    position: absolute; left: 0.5cqw; bottom: 0.2cqw; font-size: 1.15cqw; opacity: .45;
+  }
+  .badge.hideNum .hourTag { display: none; }
+  /* ---------- Παιχνίδι τοποθέτησης (ρολόι χωρίς αριθμούς) ---------- */
+  .badge .lk { position: absolute; right: 0.5cqw; top: 0.2cqw; font-size: 1.5cqw; line-height: 1; }
+  .badge.locked { background: #f7f7f4; border-color: #c9cfcf; }
+  .badge.locked .lk { opacity: .8; }
+  .badge.movable { border-color: var(--accent); border-style: solid; box-shadow: 0 0 0 0.4cqw rgba(18,140,110,.22), 0 0.5cqw 1.6cqw rgba(0,0,0,.12); cursor: grab; touch-action: none; animation: wiggle 2.4s ease-in-out infinite; }
+  .badge.movable::after { content: '' !important; }
+  .badge.placed::after { content: '✓'; position: absolute; right: 0.6cqw; bottom: 0.3cqw; color: var(--accent); font-weight: 700; font-size: 2cqw; }
+  .badge.dragging { cursor: grabbing; z-index: 20 !important; transition: none !important; animation: none; box-shadow: 0 1.5cqw 3.5cqw rgba(0,0,0,.25); }
+  .badge.slide { transition: left .45s ease, top .45s ease, transform .15s, box-shadow .15s, border-color .15s; }
+  .badge.shake { animation: shake .45s; }
+  @keyframes wiggle { 0%, 88%, 100% { rotate: 0deg; } 92% { rotate: -2.5deg; } 96% { rotate: 2.5deg; } }
+  @keyframes shake { 0%,100% { translate: 0; } 20% { translate: -1.2cqw 0; } 40% { translate: 1.2cqw 0; } 60% { translate: -0.8cqw 0; } 80% { translate: 0.8cqw 0; } }
+  .dropRing { position: absolute; width: 17.5cqw; height: 12cqw; transform: translate(-50%,-50%); border: 0.35cqw dashed var(--accent); border-radius: 1.8cqw; background: rgba(18,140,110,.07); pointer-events: none; display: none; z-index: 1; }
+  .dropRing.bad { border-color: #c0392b; background: rgba(192,57,43,.06); }
+  svg.face text.numPop { animation: numPop .9s ease-out; transform-box: fill-box; transform-origin: center; }
+  @keyframes numPop { 0% { opacity: 0; transform: scale(.2); } 60% { opacity: 1; transform: scale(1.35); } 100% { transform: scale(1); } }
+
+  /* ---------- Μαθηματική γραφή ---------- */
+  .m { font-family: 'Noto Serif', Georgia, serif; white-space: nowrap; }
+  .m i { font-style: italic; }
+  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .86em; margin: 0 .08em; line-height: 1.1; }
+  .fr > span:first-child { border-bottom: .09em solid currentColor; padding: 0 .12em; }
+  .fr > span:last-child { padding: 0 .12em; }
+  .sq { white-space: nowrap; }
+  .sq > .rad { border-top: .08em solid currentColor; padding: 0 .1em 0 .05em; margin-left: -.05em; }
+  .box { display: inline-block; width: 1.05em; height: 1.05em; border: .09em solid currentColor; border-radius: .15em; vertical-align: -.15em; }
+  .qm { display: inline-block; min-width: 1.2em; border-bottom: .1em dashed var(--blue); color: var(--blue); font-weight: 700; }
+  sup, sub { font-size: .68em; }
+  .cat.lvL { background: #e6e9f5; color: #3d4a80; }
+  .lim { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin-right: .2em; }
+  .lim > span:last-child { font-size: .55em; margin-top: .1em; }
+  .int { display: inline-flex; align-items: center; font-size: 1.25em; }
+  .int .il { display: inline-flex; flex-direction: column; justify-content: space-between; font-size: .55em; line-height: 1.15; margin-left: -.05em; height: 2.1em; }
+  .det { display: inline-grid; grid-template-columns: auto auto; gap: 0 .6em; border-left: .09em solid currentColor; border-right: .09em solid currentColor; padding: 0 .35em; vertical-align: middle; font-size: .9em; line-height: 1.25; text-align: center; }
+
+  /* ---------- Πάνελ γρίφου ---------- */
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px 18px; position: sticky; top: 12px; }
+  @media (max-width: 980px) { .panel { position: static; } }
+  .panel h2 { margin: 0 0 4px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+  .hourChip { background: var(--gold); color: #3b2a05; border-radius: 99px; padding: 2px 12px; font-size: 15px; }
+  .cats { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; }
+  .cat { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #eef1f5; color: #3d4a80; }
+  .cat.lvD { background: #dcefeb; color: #1e6b5e; }
+  .cat.lvG { background: #f8dde1; color: #9b2b3a; }
+  .riddle { background: #fbfcfc; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; text-align: center; }
+  .riddle .txt { font-size: 16px; line-height: 1.5; margin-bottom: 8px; color: #2c3a39; }
+  .riddle .expr { font-size: 30px; line-height: 1.5; }
+  .riddle .fig svg { width: 100%; max-width: 300px; height: auto; }
+  .answer { display: flex; gap: 8px; margin-top: 14px; }
+  .answer input {
+    flex: 1; font-size: 22px; padding: 8px 12px; border: 2px solid #cfd8d8; border-radius: 12px; text-align: center; min-width: 0;
+    font-family: 'Noto Sans', sans-serif;
+  }
+  .answer input:focus { outline: none; border-color: var(--blue); }
+  .btnP { background: var(--accent); color: #fff; border: none; border-radius: 12px; padding: 8px 18px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .btnP:hover { background: #237568; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .sbtn { border: 1.5px solid #d3dada; background: #fff; border-radius: 10px; padding: 6px 11px; font-size: 14px; cursor: pointer; }
+  .sbtn:hover { background: #f3f6f6; }
+  .sbtn:disabled { opacity: .45; cursor: default; }
+  .fb { margin-top: 12px; border-radius: 12px; padding: 10px 12px; font-size: 15.5px; line-height: 1.5; display: none; }
+  .fb.show { display: block; }
+  .fb.ok { background: var(--accent-soft); color: #164f46; }
+  .fb.no { background: var(--red-soft); color: #7d2330; }
+  .fb.hint { background: var(--gold-soft); color: #5b4106; }
+  .fb ol { margin: 6px 0 0; padding-left: 22px; }
+  .fb li { margin: 3px 0; }
+  .muted { color: var(--muted); }
+  .empty { color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+  /* ---------- Αναδυόμενα / παράθυρα ---------- */
+  .pop {
+    position: fixed; z-index: 30; background: #fff; border: 1px solid #d3dada; border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.18); padding: 14px 16px; width: min(360px, 94vw); display: none; font-size: 14.5px;
+  }
+  .pop.show { display: block; }
+  .pop h4 { margin: 0 0 8px; font-size: 16px; }
+  .pop .grp { border-top: 1px solid #eef1f1; padding: 8px 0; }
+  .pop label { display: flex; gap: 8px; align-items: center; margin: 5px 0; cursor: pointer; }
+  .seg { display: inline-flex; border: 1.5px solid #d3dada; border-radius: 9px; overflow: hidden; }
+  .seg button { border: none; background: #fff; padding: 6px 10px; cursor: pointer; font-size: 13.5px; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .modalBg { position: fixed; inset: 0; background: rgba(20,30,30,.45); z-index: 40; display: none; align-items: center; justify-content: center; padding: 14px; }
+  .modalBg.show { display: flex; }
+  .modal { background: #fff; border-radius: 16px; width: min(720px, 100%); max-height: 92vh; overflow-y: auto; padding: 18px 20px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  .modal h3 { margin: 0 0 4px; }
+  .modal label.f { display: block; font-weight: 600; margin: 10px 0 4px; font-size: 14.5px; }
+  .modal input[type=text], .modal textarea, .modal select {
+    width: 100%; font: 15px 'Noto Sans', sans-serif; border: 1.5px solid #d3dada; border-radius: 10px; padding: 8px 10px;
+  }
+  .modal textarea { min-height: 70px; resize: vertical; }
+  .modal .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prev { margin-top: 8px; padding: 10px; border-radius: 12px; background: #fbfcfc; border: 1.5px dashed #cfd8d8; min-height: 48px; font-size: 22px; text-align: center; }
+  .prevMsg { font-size: 14px; margin-top: 6px; }
+  .prevMsg.ok { color: #1e6b5e; } .prevMsg.no { color: #9b2b3a; }
+  .myList { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .myItem { display: flex; gap: 10px; align-items: center; border: 1px solid #e3e8e8; border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
+  .myItem .h { background: var(--gold); color: #3b2a05; border-radius: 99px; min-width: 32px; text-align: center; font-weight: 700; padding: 2px 6px; }
+  .myItem .b { flex: 1; font-size: 16px; overflow-x: auto; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px);
+    background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 15px;
+    opacity: 0; transition: all .22s; pointer-events: none; z-index: 60; max-width: 92vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* =====================================================================
+     ΚΙΝΗΤΑ ΤΗΛΕΦΩΝΑ (body.compact: στενή οθόνη ή κινητό σε οριζόντια θέση)
+     ===================================================================== */
+  .hdrMenu { display: contents; }
+  .mOnly, .ml, .badge .chip { display: none; }
+  .menuShade { display: none; position: fixed; inset: 0; background: rgba(15,30,28,.28); z-index: 25; }
+  .menuShade.show { display: block; }
+  body.compact header { padding: 6px 10px; gap: 2px 8px; position: relative; z-index: 28; }
+  body.compact header h1 { order: 1; } body.compact header .spacer { order: 2; } body.compact #btnMenu { order: 3; }
+  body.compact .score { order: 4; flex-basis: 100%; }
+  body.compact header h1 { font-size: 17px; gap: 7px; }
+  body.compact header h1 svg { width: 26px; height: 26px; }
+  body.compact .mOnly { display: inline-flex; }
+  body.compact .lbl { display: none; }
+  body.compact .ml { display: inline; }
+  body.compact .now { order: 5; flex-basis: 100%; font-size: 13px; line-height: 1.3; }
+  body.compact .score { font-size: 13.5px; gap: 4px; }
+  body.compact .score b { font-size: 14.5px; }
+  body.compact .tb { padding: 7px 10px; font-size: 15px; }
+  body.compact .hdrMenu { display: none; position: fixed; right: 8px; top: 48px; z-index: 30; flex-direction: column; gap: 4px; padding: 8px;
+    background: #fff; border: 1px solid #d3dada; border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.22); width: min(280px, calc(100vw - 16px)); }
+  body.compact .hdrMenu.open { display: flex; }
+  body.compact .hdrMenu .tb { justify-content: flex-start; padding: 12px; font-size: 16px; border-color: transparent; }
+  body.compact .main { padding: 8px; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  body.compact .panel, body.compact .riddle { min-width: 0; max-width: 100%; }
+  body.compact .riddle .txt { overflow-wrap: anywhere; }
+  body.compact .clockWrap { width: min(100%, calc(100vh - 120px)); }
+
+  /* Οι γρίφοι γύρω από το ρολόι γίνονται στρογγυλά «κουμπιά»· ο γρίφος διαβάζεται στο πάνελ */
+  body.compact .badge { width: 12cqw; height: 12cqw; min-height: 0; max-height: none; border-radius: 50%; padding: 0; border-width: 0.6cqw; overflow: visible; }
+  body.compact .badge > :not(.chip) { display: none !important; }
+  body.compact .badge .chip { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 5.2cqw; font-weight: 800; color: var(--blue); line-height: 1; }
+  body.compact .badge.cur, body.compact .badge.cur.sel { padding: 0; background: #fff6df; border-color: var(--gold); border-width: 0.9cqw; }
+  body.compact .badge.cur::before { content: '⏰'; background: none; top: -2.6cqw; left: auto; right: -2.2cqw; font-size: 3.6cqw; padding: 0; }
+  body.compact .badge::after { content: none !important; }
+  body.compact .badge.solved .chip, body.compact .badge.placed .chip { color: var(--accent); }
+  body.compact .badge.sel { box-shadow: 0 0 0 1.4cqw rgba(29,111,209,.30); border-color: var(--blue); }
+  body.compact .badge:hover { transform: translate(-50%, -50%); }
+  body.compact .badge.locked .chip { font-size: 4.4cqw; }
+  body.compact .dropRing { width: 14cqw; height: 14cqw; border-radius: 50%; }
+
+  /* Πάνελ, αναδυόμενα, παράθυρα */
+  body.compact .panel { padding: 12px 12px 14px; border-radius: 14px; scroll-margin-top: 8px; }
+  body.compact .riddle .expr { font-size: 26px; overflow-x: auto; }
+  body.compact .answer input { font-size: 20px; }
+  body.compact .row .sbtn, body.compact .sbtn { padding: 9px 11px; font-size: 14.5px; }
+  body.compact .pop { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-height: 75vh; overflow-y: auto; z-index: 32; }
+  body.compact .modalBg { padding: 6px; align-items: flex-end; }
+  body.compact .modal { padding: 14px; max-height: 94vh; }
+  body.compact .modal .two { grid-template-columns: 1fr; }
+  body.compact .seg button { padding: 8px 10px; }
+  /* Κινητό σε οριζόντια θέση: ρολόι αριστερά, πάνελ δεξιά */
+  @media (orientation: landscape) and (max-height: 520px) {
+    body.compact header { flex-wrap: nowrap; padding: 4px 10px; }
+    body.compact .now { display: none; }
+    body.compact .score { order: 2; flex-basis: auto; }
+    body.compact header .spacer { order: 3; }
+    body.compact #btnMenu { order: 4; }
+    body.compact .main { grid-template-columns: auto minmax(0, 1fr); align-items: start; padding: 6px 8px; }
+    body.compact .clockWrap { width: calc(100vh - 58px); }
+    body.compact .panel { position: sticky; top: 6px; max-height: calc(100vh - 58px); overflow-y: auto; }
+    body.compact .hdrMenu { top: 44px; }
+    body.compact .toClock { display: none !important; }
+  }
+  .toClock { display: none; }
+  body.compact .toClock { display: inline-flex; position: fixed; right: 10px; bottom: 12px; z-index: 27; width: 48px; height: 48px; border-radius: 50%;
+    border: 1.5px solid var(--accent); background: #fff; font-size: 22px; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.2); cursor: pointer; }
+  body.compact .toClock[hidden] { display: none; }
+
+  /* ---- Το ρολόι στο Λύκειο ---- */
+  .tb.lyk { border-color: #c9b6f2; background: #f6f1ff; }
+  .lykIntro { color: var(--muted); margin: 2px 0 12px; font-size: 15px; }
+  .lykGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lykCard { border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+  .lykCard img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-bottom: 1px solid var(--line); background: #f3f5f5; }
+  .lykCard .b { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .lykCard h4 { margin: 0; font-size: 17px; display: flex; gap: 8px; align-items: center; }
+  .lykCard p { margin: 0; font-size: 14px; line-height: 1.45; }
+  .lykTags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .lykTags span { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #f1f3f3; color: var(--muted); }
+  .lykBtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .lykBtns a { text-decoration: none; display: inline-flex; align-items: center; }
+  .lykGo { color: #fff !important; border: none; border-radius: 10px; padding: 8px 14px; font-weight: 700; font-size: 14.5px; }
+  .lykNote { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+  @media (max-width: 640px) { .lykGrid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#1f2a2a" stroke-width="2.5"/><line x1="16" y1="16" x2="16" y2="7" stroke="#1f2a2a" stroke-width="2.5" stroke-linecap="round"/><line x1="16" y1="16" x2="22" y2="19" stroke="#d4485a" stroke-width="2.5" stroke-linecap="round"/><text x="5" y="31" font-size="9" font-weight="700" fill="#2a8a7a">√x</text></svg>
+    Το μαθηματικό ρολόι
+  </h1>
+  <span class="now" id="nowTxt"></span>
+  <div class="spacer"></div>
+  <div class="score"><span class="lbl">Λυμένοι:</span><span class="ml">✔</span> <b id="scSolved">0/12</b> · <span class="lbl">Σωστές απαντήσεις:</span><span class="ml">Σωστές</span> <b id="scRight">0</b><span id="scPlacedBox" style="display:none"> · <span class="lbl">Στη θέση τους:</span><span class="ml">📍</span> <b id="scPlaced">0/12</b></span></div>
+  <button class="tb mOnly" id="btnMenu" aria-expanded="false" aria-controls="hdrMenu">☰ Μενού</button>
+  <div class="hdrMenu" id="hdrMenu">
+    <button class="tb" id="btnNewAll" title="Νέοι γρίφοι σε όλες τις ώρες">🔄 Νέοι γρίφοι</button>
+    <button class="tb" id="btnMine">✏️ Οι γρίφοι μου</button>
+    <button class="tb lyk" id="btnLyk" title="Δύο αυτόνομα ρολόγια για το Λύκειο">🎓 Το ρολόι στο Λύκειο</button>
+    <button class="tb" data-pop="popSet">⚙️ Ρυθμίσεις</button>
+  </div>
+</header>
+
+<div class="main">
+  <div>
+    <div class="clockWrap" id="clockWrap">
+      <svg class="face" id="face" viewBox="0 0 1000 1000" aria-label="Αναλογικό ρολόι"></svg>
+    </div>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+
+<!-- Ρυθμίσεις -->
+<div class="pop" id="popSet">
+  <h4>Ρυθμίσεις</h4>
+  <div class="grp">
+    <b>Επίπεδο γρίφων</b>
+    <div style="margin-top:6px" class="seg" id="segLevel">
+      <button data-v="D">Δημοτικό</button><button data-v="G">Γυμνάσιο</button><button data-v="L">Λύκειο</button><button data-v="DG">Όλα</button>
+    </div>
+    <div style="margin-top:6px;font-size:13px;color:var(--muted)">Ανάλυση ή ακολουθίες σε δικό τους ρολόι; <a href="#" id="lnkLyk">🎓 Το ρολόι στο Λύκειο</a></div>
+  </div>
+  <div class="grp" id="catBoxes">
+    <b>Είδη γρίφων</b>
+    <label><input type="checkbox" data-cat="arith"> Πράξεις με ακεραίους, παρενθέσεις</label>
+    <label><input type="checkbox" data-cat="frac"> Κλάσματα και δεκαδικοί</label>
+    <label><input type="checkbox" data-cat="pow"> Δυνάμεις, ρίζες, άρρητοι, λογάριθμοι</label>
+    <label><input type="checkbox" data-cat="alg"> Άλγεβρα (εξισώσεις, ανισώσεις, συστήματα, πρόοδοι)</label>
+    <label><input type="checkbox" data-cat="geo"> Γεωμετρία, τριγωνομετρία, διανύσματα</label>
+    <label><input type="checkbox" data-cat="prob"> Πιθανότητες και στατιστική</label>
+    <label><input type="checkbox" data-cat="calc"> Ανάλυση (όρια, παράγωγοι, ολοκληρώματα) <small style="color:#9b2b3a">Λύκειο</small></label>
+  </div>
+  <div class="grp">
+    <b>Οι γρίφοι μου</b>
+    <label><input type="radio" name="mineMode" value="mix"> Μαζί με τους έτοιμους</label>
+    <label><input type="radio" name="mineMode" value="only"> Μόνο οι δικοί μου (όπου υπάρχουν)</label>
+    <label><input type="radio" name="mineMode" value="off"> Μόνο οι έτοιμοι</label>
+  </div>
+  <div class="grp">
+    <b>Ρολόι</b>
+    <label><input type="checkbox" id="optNums"> Αριθμοί πάνω στο ρολόι</label>
+    <label><input type="checkbox" id="optSec"> Δευτερολεπτοδείκτης</label>
+    <label><input type="checkbox" id="optDigital"> Ψηφιακή ώρα στο καντράν</label>
+  </div>
+  <div class="grp">
+    <b>Εξήγηση πριν από τη λύση</b>
+    <label><input type="checkbox" id="optJust"> Ζήτα εξήγηση ή δεύτερη λύση πριν φανεί η λύση</label>
+    <label style="display:block">Όνομα μαθητή (για το αρχείο εξηγήσεων)
+      <input type="text" id="optName" style="width:100%;margin-top:4px;padding:6px 8px;border:1.5px solid #d3dada;border-radius:8px;font-size:14px" placeholder="π.χ. Μαρία Κ."></label>
+    <div class="row" style="margin-top:4px">
+      <button class="sbtn" id="btnLog">⬇ Εξηγήσεις (<span id="logCount">0</span>)</button>
+      <button class="sbtn" id="btnLogClear">Καθαρισμός</button>
+    </div>
+    <div class="note">Ο εκπαιδευτικός κατεβάζει όλες τις εξηγήσεις και τις δεύτερες λύσεις σε αρχείο κειμένου.</div>
+  </div>
+  <div class="grp">
+    <b>Δοκιμή αλλαγής ώρας</b>
+    <div class="row" style="margin-top:4px">
+      <button class="sbtn" id="btnPlusHour">⏩ +1 ώρα</button>
+      <button class="sbtn" id="btnRealTime">↺ Πραγματική ώρα</button>
+    </div>
+    <div class="note">Για να δείτε στην τάξη πώς αλλάζει ο γρίφος της ώρας χωρίς να περιμένετε.</div>
+  </div>
+</div>
+
+<!-- Οι γρίφοι μου -->
+<div class="modalBg" id="mineModal">
+  <div class="modal" role="dialog" aria-labelledby="mineTitle">
+    <h3 id="mineTitle">✏️ Οι γρίφοι μου</h3>
+    <div class="note" style="margin-top:0">Φτιάξε δικούς σου γρίφους για κάθε ώρα. Μια <b>παράσταση</b> ελέγχεται αυτόματα: πρέπει να δίνει αποτέλεσμα ακριβώς την ώρα. Ένας <b>γρίφος με κείμενο</b> (π.χ. γεωμετρικό πρόβλημα) έχει πάντα απάντηση την ώρα που διαλέγεις.</div>
+    <div class="two">
+      <div><label class="f" for="myHour">Ώρα</label><select id="myHour"></select></div>
+      <div><label class="f" for="myType">Είδος</label>
+        <select id="myType"><option value="expr">Παράσταση (αυτόματος έλεγχος)</option><option value="text">Γρίφος με κείμενο</option></select></div>
+    </div>
+    <div id="myExprBox">
+      <label class="f" for="myExpr">Παράσταση</label>
+      <input type="text" id="myExpr" placeholder="π.χ.  (2+3)^2 - 13   ή   3/4*16   ή   sqrt(81) - 2" autocomplete="off">
+      <div class="note">Γράψε: + − * (ή ×) / (κλάσμα) : (διαίρεση) ^ (δύναμη) sqrt( ) ή √ (ρίζα) παρενθέσεις. Δεκαδικοί με κόμμα ή τελεία.</div>
+      <div class="prev" id="myPrev"></div>
+      <div class="prevMsg" id="myPrevMsg"></div>
+    </div>
+    <div id="myTextBox" style="display:none">
+      <label class="f" for="myText">Κείμενο γρίφου</label>
+      <textarea id="myText" placeholder="π.χ. Ένα ορθογώνιο έχει εμβαδόν 24 τ.μ. και μήκος 3 μ. Πόσο είναι το πλάτος του σε μέτρα;"></textarea>
+    </div>
+    <label class="f" for="myHint">Βοήθεια (προαιρετικό)</label>
+    <input type="text" id="myHint" placeholder="π.χ. Κάνε πρώτα την πράξη στην παρένθεση.">
+    <label class="f" for="mySol">Λύση βήμα βήμα (προαιρετικό, μία γραμμή ανά βήμα)</label>
+    <textarea id="mySol" style="min-height:56px" placeholder="(2+3) = 5&#10;5² = 25&#10;25 − 13 = 12"></textarea>
+    <div class="row" style="justify-content:flex-end">
+      <button class="sbtn" id="myClose">Κλείσιμο</button>
+      <button class="btnP" id="mySave">＋ Προσθήκη γρίφου</button>
+    </div>
+    <div class="myList">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:0">
+        <b id="myCount">Αποθηκευμένοι γρίφοι</b>
+        <span class="row" style="margin-top:0">
+          <button class="sbtn" id="myExport">⬇ Εξαγωγή</button>
+          <button class="sbtn" id="myImport">⬆ Εισαγωγή</button>
+          <input type="file" id="myImportIn" accept=".json,application/json" style="display:none">
+        </span>
+      </div>
+      <div id="myItems"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modalBg" id="lykBg">
+  <div class="modal" role="dialog" aria-labelledby="lykH" style="width:min(820px,100%)">
+    <h3 id="lykH">🎓 Το ρολόι στο Λύκειο</h3>
+    <p class="lykIntro">Δύο ρολόγια για τις μεγάλες τάξεις. Η ιδέα μένει ίδια: πίσω από κάθε ώρα κρύβεται ένας γρίφος. Αλλάζουν το σχήμα του ρολογιού και τα Μαθηματικά.</p>
+    <div class="lykGrid">
+      <div class="lykCard">
+        <img src="lykeio/apeirou.jpg" alt="Το ρολόι του απείρου">
+        <div class="b">
+          <h4><span>♾️</span>Το ρολόι του απείρου</h4>
+          <p>Στη θέση του κύκλου, ένας λημνίσκος του Bernoulli: το σύμβολο ∞. Οι γρίφοι είναι Ανάλυση: ιδιότητες συναρτήσεων, όρια, παράγωγοι, ολοκληρώματα, συναρτήσεις διπλού τύπου.</p>
+          <div class="lykTags"><span>Συναρτήσεις</span><span>Όρια</span><span>Παράγωγοι</span><span>Ολοκληρώματα</span></div>
+          <div class="lykBtns">
+            <a class="lykGo" style="background:#7c3aed" href="lykeio/roloi-apeirou.html">▶ Άνοιξε το ρολόι</a>
+            <a class="sbtn" href="lykeio/odigies-apeirou.html" target="_blank" rel="noopener">📄 Οδηγίες</a>
+            <a class="sbtn" href="lykeio/odigos-apeirou.html" target="_blank" rel="noopener">📘 Οδηγός</a>
+          </div>
+        </div>
+      </div>
+      <div class="lykCard">
+        <img src="lykeio/fibonacci.jpg" alt="Το ρολόι Fibonacci">
+        <div class="b">
+          <h4><span>🌀</span>Το ρολόι Fibonacci</h4>
+          <p>Οι ώρες κάθονται πάνω σε μια σπείρα Fibonacci. Οι γρίφοι είναι ακολουθίες: πρόοδοι, σχηματικά μοτίβα, αναδρομικές ακολουθίες, χρυσή τομή, όρια, σειρές.</p>
+          <div class="lykTags"><span>Πρόοδοι</span><span>Αναδρομικές ακολουθίες</span><span>Χρυσή τομή</span><span>Σειρές</span></div>
+          <div class="lykBtns">
+            <a class="lykGo" style="background:#b7791f" href="lykeio/roloi-fibonacci.html">▶ Άνοιξε το ρολόι</a>
+            <a class="sbtn" href="lykeio/odigies-fibonacci.html" target="_blank" rel="noopener">📄 Οδηγίες</a>
+            <a class="sbtn" href="lykeio/odigos-fibonacci.html" target="_blank" rel="noopener">📘 Οδηγός</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="lykNote">Κάθε ρολόι είναι αυτόνομο, με δικούς του γρίφους, ρυθμίσεις και «Οι γρίφοι μου». Για να γυρίσεις εδώ, πάτα «← Μαθηματικό ρολόι» πάνω αριστερά.</p>
+    <div class="row" style="justify-content:flex-end"><button class="sbtn" id="lykClose">Κλείσιμο</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="menuShade" id="menuShade"></div>
+<button class="toClock" id="btnToClock" hidden title="Πίσω στο ρολόι" aria-label="Πίσω στο ρολόι">🕒</button>
+
+<script>
+/* =====================================================================
+   ΒΟΗΘΗΤΙΚΑ
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+// Αριθμός με ελληνικό κόμμα και σωστό σύμβολο μείον
+function num(v) {
+  const r = Math.round(v * 1e6) / 1e6;
+  const s = String(Math.abs(r)).replace('.', ',');
+  return (r < 0 ? '−' : '') + s;
+}
+const par = v => v < 0 ? `(${num(v)})` : num(v);               // αρνητικός σε παρένθεση
+const sg = v => v < 0 ? `− ${num(-v)}` : `+ ${num(v)}`;         // « + 3 » ή « − 3 »
+const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const sq = x => `<span class="sq">√<span class="rad">${x}</span></span>`;
+const pw = (b, e) => `${b}<sup>${e}</sup>`;
+const X = (n = 'x') => `<i>${n}</i>`;
+const BOX = '<span class="box"></span>';
+const Q = '<span class="qm">?</span>';
+function frR(n, d) { const g = gcd(n, d); n /= g; d /= g; if (d < 0) { n = -n; d = -d; } return d === 1 ? num(n) : fr(num(n), num(d)); }
+function factorPairs(n, min = 1) { const out = []; for (let a = min; a * a <= n; a++) if (n % a === 0 && n / a >= min) out.push([a, n / a]); return out; }
+
+/* =====================================================================
+   ΣΧΗΜΑΤΑ (μικρά SVG για τους γεωμετρικούς γρίφους)
+   ===================================================================== */
+const SV = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Arial, sans-serif">${body}</svg>`;
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 15}" font-weight="${o.w || 700}" fill="${o.f || '#1f2a2a'}" ${o.it ? 'font-style="italic"' : ''}>${t}</text>`;
+const STROKE = 'stroke="#1d6fd1" stroke-width="3" fill="rgba(29,111,209,.10)" stroke-linejoin="round"';
+function figRect(la, lb, ratio = 1.6) {
+  const w = 120, h = Math.max(36, Math.min(80, w / ratio)), x = (200 - w) / 2, y = (110 - h) / 2 - 4;
+  return SV(200, 110, `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${STROKE}/>` + T(100, y + h + 18, la) + T(x + w + 8, y + h / 2 + 5, lb, { a: 'start' }));
+}
+function figSquare(l) { return SV(200, 110, `<rect x="62" y="8" width="76" height="76" ${STROKE}/>` + T(100, 104, l) + T(146, 52, l, { a: 'start' })); }
+function figTriH(lb, lh) {
+  return SV(200, 110, `<polygon points="30,88 170,88 70,14" ${STROKE}/><line x1="70" y1="14" x2="70" y2="88" stroke="#d4485a" stroke-width="2" stroke-dasharray="5 4"/><rect x="70" y="78" width="10" height="10" fill="none" stroke="#d4485a" stroke-width="1.5"/>`
+    + T(100, 106, lb) + T(62, 58, lh, { a: 'end', f: '#b02a3c' }));
+}
+function figTriSides(a, b, c) {
+  return SV(200, 110, `<polygon points="28,90 172,90 96,12" ${STROKE}/>` + T(100, 108, a) + T(48, 48, b, { a: 'end' }) + T(146, 48, c, { a: 'start' }));
+}
+function figRight(lLeg1, lLeg2, lHyp) {
+  return SV(200, 110, `<polygon points="40,90 160,90 40,14" ${STROKE}/><rect x="40" y="78" width="12" height="12" fill="none" stroke="#1d6fd1" stroke-width="1.5"/>`
+    + T(100, 108, lLeg1) + T(32, 56, lLeg2, { a: 'end' }) + T(108, 46, lHyp, { a: 'start' }));
+}
+function figAngle(deg, label) {
+  const r = 70, cx = 70, cy = 92, a = Math.min(deg, 359) * Math.PI / 180;
+  const ex = cx + r * Math.cos(-a), ey = cy + r * Math.sin(-a);
+  const ar = 26, ax = cx + ar * Math.cos(-a), ay = cy + ar * Math.sin(-a);
+  const large = deg > 180 ? 1 : 0;
+  const mid = -a / 2, lx = cx + 44 * Math.cos(mid), ly = cy + 44 * Math.sin(mid);
+  return SV(200, 110, `<line x1="${cx}" y1="${cy}" x2="${cx + r + 40}" y2="${cy}" stroke="#1f2a2a" stroke-width="3" stroke-linecap="round"/>`
+    + `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="#1f2a2a" stroke-width="3" stroke-linecap="round"/>`
+    + `<path d="M${cx + ar},${cy} A${ar},${ar} 0 ${large} 0 ${ax},${ay}" fill="rgba(212,72,90,.15)" stroke="#d4485a" stroke-width="2.5"/>`
+    + T(Math.max(18, Math.min(182, lx + 14)), Math.max(16, Math.min(104, ly)), label, { f: '#b02a3c', s: 14 }));
+}
+function figStraight(l1, l2) {
+  return SV(200, 110, `<line x1="10" y1="86" x2="190" y2="86" stroke="#1f2a2a" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="86" x2="150" y2="14" stroke="#1f2a2a" stroke-width="3" stroke-linecap="round"/>`
+    + `<path d="M124,86 A24,24 0 0 0 113.7,66.3" fill="none" stroke="#d4485a" stroke-width="2.5"/><path d="M80,86 A20,20 0 0 1 111.4,69.6" fill="none" stroke="#1d6fd1" stroke-width="2.5"/>`
+    + T(150, 76, l1, { f: '#b02a3c', s: 13, a: 'start' }) + T(60, 64, l2, { f: '#1d6fd1', s: 13, a: 'end' }));
+}
+function figTriAngles(l1, l2, l3) {
+  return SV(200, 110, `<polygon points="26,92 174,92 82,12" ${STROKE}/>` + T(44, 86, l1, { a: 'start', s: 12 }) + T(160, 86, l2, { a: 'end', s: 12 }) + T(82, 38, l3, { s: 12 }));
+}
+function figCircle(l) {
+  return SV(200, 110, `<circle cx="100" cy="55" r="46" ${STROKE}/><line x1="100" y1="55" x2="146" y2="55" stroke="#d4485a" stroke-width="2.5"/><circle cx="100" cy="55" r="3" fill="#1f2a2a"/>` + T(123, 48, l, { f: '#b02a3c', s: 15, it: true }));
+}
+function figPoly(n) {
+  const pts = [...Array(n).keys()].map(k => { const a = -Math.PI / 2 + 2 * Math.PI * k / n; return `${(100 + 46 * Math.cos(a)).toFixed(1)},${(56 + 46 * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  return SV(200, 110, `<polygon points="${pts}" ${STROKE}/>` + T(100, 61, '?', { s: 18, f: '#b02a3c' }));
+}
+function figCells(cells) {
+  const xs = cells.map(c => c[0]), ys = cells.map(c => c[1]);
+  const W = Math.max(...xs) + 1, H = Math.max(...ys) + 1, s = Math.min(150 / W, 90 / H, 26);
+  const ox = (200 - W * s) / 2, oy = (110 - H * s) / 2;
+  let b = '';
+  for (let i = 0; i <= W; i++) b += `<line x1="${ox + i * s}" y1="${oy}" x2="${ox + i * s}" y2="${oy + H * s}" stroke="#dfe4e4" stroke-width="1"/>`;
+  for (let j = 0; j <= H; j++) b += `<line x1="${ox}" y1="${oy + j * s}" x2="${ox + W * s}" y2="${oy + j * s}" stroke="#dfe4e4" stroke-width="1"/>`;
+  b += cells.map(([x, y]) => `<rect x="${ox + x * s}" y="${oy + y * s}" width="${s}" height="${s}" fill="rgba(42,138,122,.35)" stroke="#2a8a7a" stroke-width="1.5"/>`).join('');
+  return SV(200, 110, b);
+}
+function polyomino(n) {
+  for (let tries = 0; tries < 200; tries++) {
+    const set = new Set(['0,0']), cells = [[0, 0]];
+    while (cells.length < n) {
+      const [x, y] = pick(cells), [dx, dy] = pick([[1, 0], [-1, 0], [0, 1], [0, -1]]);
+      const nx = x + dx, ny = y + dy, k = nx + ',' + ny;
+      if (!set.has(k)) { set.add(k); cells.push([nx, ny]); }
+    }
+    const mx = Math.min(...cells.map(c => c[0])), my = Math.min(...cells.map(c => c[1]));
+    const c2 = cells.map(([x, y]) => [x - mx, y - my]);
+    const W = Math.max(...c2.map(c => c[0])) + 1, H = Math.max(...c2.map(c => c[1])) + 1;
+    if (W <= 6 && H <= 4) return c2;
+  }
+  return [...Array(n).keys()].map(i => [i % 4, Math.floor(i / 4)]);
+}
+
+/* =====================================================================
+   ΓΕΝΝΗΤΟΡΕΣ ΓΡΙΦΩΝ
+   Κάθε γεννήτορας παίρνει την ώρα h (1–12) και επιστρέφει γρίφο με αποτέλεσμα h:
+   { html, short?, txt?, fig?, ask?, hints[], steps[], mistakes[{v,msg}], calc? }
+   ===================================================================== */
+const CAT_NAME = { arith: 'Πράξεις', frac: 'Κλάσματα & δεκαδικοί', pow: 'Δυνάμεις, ρίζες, λογάριθμοι', alg: 'Άλγεβρα', geo: 'Γεωμετρία & τριγωνομετρία', prob: 'Πιθανότητες & στατιστική', calc: 'Ανάλυση', mine: 'Δικός μου γρίφος' };
+const GEN = [
+  /* ---------- Πράξεις ---------- */
+  { id: 'A1', cat: 'arith', lv: 'D', f: h => {
+    const b = ri(2, 15), c = ri(1, 12), a = h - b + c; if (a < 1) return null;
+    return { html: `${a} + ${b} − ${c}`, calc: `${a}+${b}-${c}`,
+      hints: ['Κάνε τις πράξεις με τη σειρά, από αριστερά προς τα δεξιά.', `Πρώτα: ${a} + ${b} = ${a + b}`],
+      steps: [`${a} + ${b} = ${a + b}`, `${a + b} − ${c} = ${h}`] };
+  } },
+  { id: 'A2', cat: 'arith', lv: 'D', f: h => {
+    const a = ri(2, 9), b = ri(2, 9), c = a * b - h; if (c < 1 || c > 40) return null;
+    return { html: `${a} × ${b} − ${c}`, calc: `${a}*${b}-${c}`,
+      hints: ['Πρώτα κάνουμε τον πολλαπλασιασμό και μετά την αφαίρεση.', `${a} × ${b} = ${a * b}`],
+      steps: [`${a} × ${b} = ${a * b}`, `${a * b} − ${c} = ${h}`],
+      mistakes: [{ v: a * (b - c), msg: 'Έκανες πρώτα την αφαίρεση. Ο πολλαπλασιασμός γίνεται πρώτος.' }] };
+  } },
+  { id: 'A3', cat: 'arith', lv: 'D', f: h => {
+    const c = ri(2, 5), s = Math.ceil((h + 1) / c) + ri(0, 3), d = s * c - h; if (d < 1 || s < 2) return null;
+    const a = ri(1, s - 1), b = s - a;
+    return { html: `(${a} + ${b}) × ${c} − ${d}`, calc: `(${a}+${b})*${c}-${d}`,
+      hints: ['Ξεκίνα από την παρένθεση.', `(${a} + ${b}) = ${s}. Τώρα κάνε τον πολλαπλασιασμό.`],
+      steps: [`(${a} + ${b}) = ${s}`, `${s} × ${c} = ${s * c}`, `${s * c} − ${d} = ${h}`],
+      mistakes: [{ v: a + b * c - d, msg: 'Ξέχασες την παρένθεση: ό,τι είναι μέσα της γίνεται πρώτο.' }] };
+  } },
+  { id: 'A4', cat: 'arith', lv: 'D', f: h => {
+    const b = ri(2, 6), c = ri(2, 6), a = ri(1, 12), d = a + b * c - h; if (d < 1) return null;
+    return { html: `${a} + ${b} × ${c} − ${d}`, calc: `${a}+${b}*${c}-${d}`,
+      hints: ['Προσοχή στη σειρά των πράξεων: πρώτα ο πολλαπλασιασμός.', `${b} × ${c} = ${b * c}`],
+      steps: [`${b} × ${c} = ${b * c}`, `${a} + ${b * c} = ${a + b * c}`, `${a + b * c} − ${d} = ${h}`],
+      mistakes: [{ v: (a + b) * c - d, msg: 'Έκανες πρώτα την πρόσθεση. Ο πολλαπλασιασμός προηγείται της πρόσθεσης.' }] };
+  } },
+  { id: 'A5', cat: 'arith', lv: 'D', f: h => {
+    const c = ri(2, 6), P = h * c, pairs = factorPairs(P, 2).filter(([x, y]) => !(x === c || y === c));
+    if (!pairs.length) return null;
+    let [a, b] = pick(pairs); if (Math.random() < .5) [a, b] = [b, a];
+    return { html: `${a} × ${b} : ${c}`, calc: `${a}*${b}/${c}`,
+      hints: ['Πολλαπλασιασμός και διαίρεση έχουν την ίδια σειρά: από αριστερά προς τα δεξιά.', `${a} × ${b} = ${a * b}`],
+      steps: [`${a} × ${b} = ${P}`, `${P} : ${c} = ${h}`] };
+  } },
+  { id: 'A6', cat: 'arith', lv: 'D', f: h => {
+    const t = ri(0, 3);
+    if (t === 0) { const b = ri(2, 20); return { html: `${BOX} + ${b} = ${h + b}`, ask: `${BOX} = ${Q}`, hints: ['Ποιος αριθμός, αν του προσθέσω ' + b + ', δίνει ' + (h + b) + ';', `Κάνε την αντίστροφη πράξη: ${h + b} − ${b}`], steps: [`${BOX} = ${h + b} − ${b}`, `${BOX} = ${h}`], mistakes: [{ v: 2 * b + h, msg: 'Πρόσθεσες αντί να αφαιρέσεις.' }] }; }
+    if (t === 1) { const r = ri(1, 15), a = h + r; return { html: `${a} − ${BOX} = ${r}`, ask: `${BOX} = ${Q}`, hints: [`Από το ${a} αφαιρούμε κάτι και μένει ${r}.`, `${a} − ${r} = ;`], steps: [`${BOX} = ${a} − ${r}`, `${BOX} = ${h}`] }; }
+    if (t === 2) { const b = ri(2, 9); return { html: `${BOX} × ${b} = ${h * b}`, ask: `${BOX} = ${Q}`, hints: [`Ποιος αριθμός επί ${b} κάνει ${h * b};`, `Κάνε τη διαίρεση ${h * b} : ${b}`], steps: [`${BOX} = ${h * b} : ${b}`, `${BOX} = ${h}`] }; }
+    const q = ri(2, 9); return { html: `${h * q} : ${BOX} = ${q}`, ask: `${BOX} = ${Q}`, hints: [`Με ποιον αριθμό διαιρώ το ${h * q} για να πάρω ${q};`, `${h * q} : ${q} = ;`], steps: [`${BOX} = ${h * q} : ${q}`, `${BOX} = ${h}`] };
+  } },
+  { id: 'A7', cat: 'arith', lv: 'G', f: h => {
+    const a = ri(2, 6), b = ri(2, 6), c = a * b - h; if (c < 1) return null;
+    return { html: `(−${a}) · (−${b}) − ${c}`, calc: `(-${a})*(-${b})-${c}`,
+      hints: ['Μείον επί μείον κάνει συν.', `(−${a}) · (−${b}) = +${a * b}`],
+      steps: [`(−${a}) · (−${b}) = ${a * b}`, `${a * b} − ${c} = ${h}`],
+      mistakes: [{ v: -a * b - c, msg: 'Το γινόμενο δύο αρνητικών είναι θετικό.' }] };
+  } },
+  { id: 'A8', cat: 'arith', lv: 'G', f: h => {
+    const d = ri(2, 4), t = ri(1, 5), c = ri(1, 9), b = t + c, a = h + t * d;
+    return { html: `${a} − (${b} − ${c}) · ${d}`, calc: `${a}-(${b}-${c})*${d}`,
+      hints: ['Σειρά: παρένθεση, πολλαπλασιασμός, αφαίρεση.', `(${b} − ${c}) = ${t}, άρα ${t} · ${d} = ${t * d}`],
+      steps: [`(${b} − ${c}) = ${t}`, `${t} · ${d} = ${t * d}`, `${a} − ${t * d} = ${h}`],
+      mistakes: [{ v: (a - t) * d, msg: 'Έκανες την αφαίρεση πριν από τον πολλαπλασιασμό.' }] };
+  } },
+  { id: 'A9', cat: 'arith', lv: 'G', f: h => {
+    const a = ri(2, 15), c = ri(1, 9), b = h + a - c; if (b < 1) return null;
+    return { html: `−${a} + ${b} − (−${c})`, calc: `-${a}+${b}-(-${c})`,
+      hints: ['Το −(−' + c + ') γίνεται +' + c + '.', `−${a} + ${b} = ${num(b - a)}`],
+      steps: [`−(−${c}) = +${c}`, `−${a} + ${b} = ${num(b - a)}`, `${num(b - a)} + ${c} = ${h}`],
+      mistakes: [{ v: -a + b - c, msg: 'Πρόσεξε: αφαίρεση αρνητικού είναι πρόσθεση: −(−' + c + ') = +' + c + '.' }] };
+  } },
+  { id: 'A10', cat: 'arith', lv: 'G', f: h => {
+    const b = ri(2, 6), q = ri(1, 6), a = b * q, c = h - q;
+    return { html: `(−${a}) : (−${b}) ${sg(c)}`, calc: `(-${a})/(-${b})+(${c})`,
+      hints: ['Πηλίκο δύο αρνητικών αριθμών είναι θετικό.', `(−${a}) : (−${b}) = ${q}`],
+      steps: [`(−${a}) : (−${b}) = ${q}`, `${q} ${sg(c)} = ${h}`],
+      mistakes: [{ v: -q + c, msg: 'Το πηλίκο δύο αρνητικών είναι θετικό.' }] };
+  } },
+
+  /* ---------- Κλάσματα & δεκαδικοί ---------- */
+  { id: 'F1', cat: 'frac', lv: 'D', f: h => {
+    const q = pick([2, 3, 4, 5, 6, 8, 10]), opts = [];
+    for (let p = 1; p < q; p++) if (gcd(p, q) === 1 && (h * q) % p === 0) opts.push(p);
+    if (!opts.length) return null;
+    const p = pick(opts), N = h * q / p, one = N / q;
+    return { html: `${fr(p, q)} του ${N}`, calc: `${p}/${q}*${N}`,
+      hints: [`Βρες πρώτα το ${fr(1, q)} του ${N}: ${N} : ${q}.`, `Το ${fr(1, q)} είναι ${num(one)}. Πόσο κάνουν ${p} τέτοια κομμάτια;`],
+      steps: [`${N} : ${q} = ${num(one)}`, `${num(one)} × ${p} = ${h}`],
+      mistakes: p > 1 ? [{ v: one, msg: `Βρήκες μόνο το ${fr(1, q)}. Πάρε ${p} τέτοια κομμάτια.` }] : [] };
+  } },
+  { id: 'F2', cat: 'frac', lv: 'D', f: h => {
+    const q = pick([2, 3, 4, 5, 6]), tot = h * q, a = ri(1, tot - 1), b = tot - a; if (b < 1) return null;
+    return { html: `${fr(a, q)} + ${fr(b, q)}`, calc: `${a}/${q}+${b}/${q}`,
+      hints: ['Τα κλάσματα έχουν τον ίδιο παρονομαστή: προσθέτουμε μόνο τους αριθμητές.', `${fr(a + ' + ' + b, q)} = ${fr(tot, q)}`],
+      steps: [`${fr(a, q)} + ${fr(b, q)} = ${fr(tot, q)}`, `${tot} : ${q} = ${h}`],
+      mistakes: [{ v: tot / (2 * q), msg: 'Δεν προσθέτουμε τους παρονομαστές, μόνο τους αριθμητές.' }] };
+  } },
+  { id: 'F3', cat: 'frac', lv: 'D', f: h => {
+    const t = ri(0, 2);
+    if (t === 0) { const a = 2 * ri(1, 10), b = h - a / 2; if (b < 0) return null;
+      return { html: `0,5 × ${a}${b ? ' + ' + b : ''}`, calc: `0.5*${a}+${b}`, hints: ['Το 0,5 είναι το μισό.', `0,5 × ${a} = ${a / 2}`], steps: [`0,5 × ${a} = ${a / 2}`, ...(b ? [`${a / 2} + ${b} = ${h}`] : [])] }; }
+    if (t === 1) { const a = ri(0, h - 1), b = h - 1 - a;
+      return { html: `${a},5 + ${b},5`, calc: `${a}.5+${b}.5`, hints: ['Πρόσθεσε χωριστά τα ακέραια και τα δέκατα.', '0,5 + 0,5 = 1'], steps: [`${a} + ${b} = ${a + b}`, `0,5 + 0,5 = 1`, `${a + b} + 1 = ${h}`] }; }
+    const d = h / 2;
+    return { html: `${num(d)} : 0,5`, calc: `${d}/0.5`, hints: ['Πόσα μισά χωράνε στο ' + num(d) + ';', 'Διαίρεση με 0,5 είναι το ίδιο με πολλαπλασιασμό επί 2.'], steps: [`${num(d)} : 0,5 = ${num(d)} × 2`, `= ${h}`], mistakes: [{ v: d / 2, msg: 'Διαίρεση με 0,5 δεν είναι το ίδιο με «το μισό». Πόσα μισά χωράνε;' }] };
+  } },
+  { id: 'F4', cat: 'frac', lv: 'G', f: h => {
+    const d = ri(2, 6), c = ri(1, d - 1); if (gcd(c, d) !== 1) return null;
+    const n = h * c, g = gcd(n, d), A = n / g, B = d / g;
+    const left = B === 1 ? num(A) : fr(A, B);
+    return { html: `${left} : ${fr(c, d)}`, calc: `(${A}/${B})/(${c}/${d})`,
+      hints: ['Η διαίρεση με κλάσμα γίνεται πολλαπλασιασμός με το αντίστροφό του.', `${left} : ${fr(c, d)} = ${left} · ${fr(d, c)}`],
+      steps: [`${left} · ${fr(d, c)} = ${frR(A * d, B * c)}`, `= ${h}`] };
+  } },
+  { id: 'F5', cat: 'frac', lv: 'G', f: h => {
+    if (h < 2) return null;
+    const k = pick([4, 6, 8, 10]), x = ri(1, h - 1), y = h - x;
+    return { html: `(${frR(x, k)} + ${frR(y, k)}) · ${k}`, calc: `(${x}/${k}+${y}/${k})*${k}`,
+      hints: ['Κάνε τα κλάσματα ομώνυμα με παρονομαστή ' + k + '.', `${fr(x, k)} + ${fr(y, k)} = ${fr(h, k)}`],
+      steps: [`${frR(x, k)} + ${frR(y, k)} = ${fr(x, k)} + ${fr(y, k)} = ${fr(h, k)}`, `${fr(h, k)} · ${k} = ${h}`] };
+  } },
+  { id: 'F6', cat: 'frac', lv: 'DG', f: h => {
+    const c = ri(1, 9), t = h + c;
+    return { html: `${num(t / 10)} × 10 − ${c}`, calc: `${t / 10}*10-${c}`,
+      hints: ['Πολλαπλασιασμός επί 10: η υποδιαστολή πάει μία θέση δεξιά.', `${num(t / 10)} × 10 = ${t}`],
+      steps: [`${num(t / 10)} × 10 = ${t}`, `${t} − ${c} = ${h}`] };
+  } },
+
+  /* ---------- Δυνάμεις & ρίζες ---------- */
+  { id: 'P1', cat: 'pow', lv: 'DG', f: h => {
+    const a = ri(2, 6), b = a * a - h; if (b < 1) return null;
+    return { html: `${pw(a, 2)} − ${b}`, calc: `${a}^2-${b}`,
+      hints: [`Το ${pw(a, 2)} σημαίνει ${a} · ${a}.`, `${pw(a, 2)} = ${a * a}`],
+      steps: [`${pw(a, 2)} = ${a * a}`, `${a * a} − ${b} = ${h}`],
+      mistakes: [{ v: 2 * a - b, msg: `Το ${pw(a, 2)} είναι ${a} · ${a}, όχι 2 · ${a}.` }] };
+  } },
+  { id: 'P2', cat: 'pow', lv: 'G', f: h => {
+    const [b, n] = pick([[2, 2], [2, 3], [2, 4], [3, 2], [10, 1], [5, 2]]), v = b ** n, c = h - v;
+    if (c === 0 || Math.abs(c) > 20) return null;
+    return { html: `${pw(b, n)} ${sg(c)}`, calc: `${b}^${n}+(${c})`,
+      hints: [`${pw(b, n)} = ${Array(n).fill(b).join(' · ')}`, `${pw(b, n)} = ${v}`],
+      steps: [`${pw(b, n)} = ${v}`, `${v} ${sg(c)} = ${h}`],
+      mistakes: [{ v: b * n + c, msg: `Η δύναμη δεν είναι γινόμενο βάσης επί εκθέτη: ${pw(b, n)} ≠ ${b} · ${n}.` }] };
+  } },
+  { id: 'P3', cat: 'pow', lv: 'G', f: h => {
+    if (h === 1) { const r = ri(2, 7); return { html: `${sq(r * r)} − ${sq((r - 1) * (r - 1))}`, calc: `sqrt(${r * r})-sqrt(${(r - 1) ** 2})`, hints: ['Ποιος αριθμός στο τετράγωνο δίνει ' + r * r + ';'], steps: [`${sq(r * r)} = ${r}`, `${sq((r - 1) ** 2)} = ${r - 1}`, `${r} − ${r - 1} = 1`] }; }
+    const r1 = ri(1, h - 1), r2 = h - r1;
+    return { html: `${sq(r1 * r1)} + ${sq(r2 * r2)}`, calc: `sqrt(${r1 * r1})+sqrt(${r2 * r2})`,
+      hints: ['Η τετραγωνική ρίζα του Ν είναι ο αριθμός που, όταν υψωθεί στο τετράγωνο, δίνει Ν.', `${sq(r1 * r1)} = ${r1}, γιατί ${pw(r1, 2)} = ${r1 * r1}`],
+      steps: [`${sq(r1 * r1)} = ${r1}`, `${sq(r2 * r2)} = ${r2}`, `${r1} + ${r2} = ${h}`],
+      mistakes: [{ v: Math.sqrt(r1 * r1 + r2 * r2), msg: 'Η ρίζα αθροίσματος δεν είναι ίδια με το άθροισμα ριζών. Βρες κάθε ρίζα χωριστά.' }] };
+  } },
+  { id: 'P4', cat: 'pow', lv: 'G', f: h => {
+    const T3 = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [11, 60, 61], [9, 40, 41], [10, 24, 26], [12, 35, 37], [4, 3, 5], [8, 6, 10], [12, 5, 13], [12, 9, 15]];
+    const opts = [];
+    for (const [a, b, c] of T3) { if (c === h) opts.push({ t: 'hyp', a, b, c }); if (a === h) opts.push({ t: 'leg', a, b, c }); }
+    if (!opts.length) return null;
+    const o = pick(opts);
+    if (o.t === 'hyp') return { html: sq(`${pw(o.a, 2)} + ${pw(o.b, 2)}`), calc: `sqrt(${o.a}^2+${o.b}^2)`, hints: ['Κάνε πρώτα τις δυνάμεις μέσα στη ρίζα.', `${pw(o.a, 2)} + ${pw(o.b, 2)} = ${o.a ** 2} + ${o.b ** 2} = ${o.c ** 2}`], steps: [`${pw(o.a, 2)} + ${pw(o.b, 2)} = ${o.c ** 2}`, `${sq(o.c ** 2)} = ${h}`], mistakes: [{ v: o.a + o.b, msg: 'Η ρίζα του αθροίσματος δεν είναι το άθροισμα των αριθμών.' }] };
+    return { html: sq(`${pw(o.c, 2)} − ${pw(o.b, 2)}`), calc: `sqrt(${o.c}^2-${o.b}^2)`, hints: ['Κάνε πρώτα τις δυνάμεις μέσα στη ρίζα.', `${pw(o.c, 2)} − ${pw(o.b, 2)} = ${o.c ** 2} − ${o.b ** 2} = ${o.a ** 2}`], steps: [`${pw(o.c, 2)} − ${pw(o.b, 2)} = ${o.a ** 2}`, `${sq(o.a ** 2)} = ${h}`], mistakes: [{ v: o.c - o.b, msg: 'Η ρίζα της διαφοράς δεν είναι η διαφορά των αριθμών.' }] };
+  } },
+  { id: 'P5', cat: 'pow', lv: 'GL', f: h => {
+    const bases = [2, 3, 10].filter(b => b ** h <= 1e6);
+    const b = pick(bases), N = b ** h;
+    return { html: `${pw(b, X())} = ${N.toLocaleString('el-GR')}`, ask: `${X()} = ${Q}`,
+      hints: [`Πόσες φορές πρέπει να πολλαπλασιάσεις το ${b} με τον εαυτό του για να πάρεις ${N.toLocaleString('el-GR')};`, `${pw(b, 2)} = ${b ** 2}, ${pw(b, 3)} = ${b ** 3}, …`],
+      steps: [`${N.toLocaleString('el-GR')} = ${pw(b, h)}`, `άρα ${X()} = ${h}`] };
+  } },
+  { id: 'P6', cat: 'pow', lv: 'GL', f: h => {
+    const pairs = factorPairs(h * h, 2).filter(([a, b]) => a !== b && !Number.isInteger(Math.sqrt(a)));
+    if (!pairs.length) return null;
+    const [a, b] = pick(pairs);
+    return { html: `${sq(a)} · ${sq(b)}`, calc: `sqrt(${a})*sqrt(${b})`,
+      hints: ['Ισχύει √α · √β = √(α · β).', `${sq(a)} · ${sq(b)} = ${sq(a * b)}`],
+      steps: [`${sq(a)} · ${sq(b)} = ${sq(a * b)}`, `${sq(a * b)} = ${h}`] };
+  } },
+  { id: 'P7', cat: 'pow', lv: 'G', f: h => {
+    const k = ri(3, 7), s1 = (-1) ** k, base = 4 + s1, c = h - base; if (c === 0) return null;
+    return { html: `${pw('(−2)', 2)} + ${pw('(−1)', k)} ${sg(c)}`, calc: `(-2)^2+(-1)^${k}+(${c})`,
+      hints: ['Αρνητικός αριθμός σε άρτιο εκθέτη δίνει θετικό, σε περιττό εκθέτη δίνει αρνητικό.', `${pw('(−2)', 2)} = 4 και ${pw('(−1)', k)} = ${num(s1)}`],
+      steps: [`${pw('(−2)', 2)} = 4`, `${pw('(−1)', k)} = ${num(s1)}`, `4 ${sg(s1)} ${sg(c)} = ${h}`],
+      mistakes: [{ v: -4 + s1 + c, msg: `(−2)² = (−2)·(−2) = +4.` }] };
+  } },
+
+  /* ---------- Άλγεβρα ---------- */
+  { id: 'L1', cat: 'alg', lv: 'GL', f: h => {
+    const a = ri(2, 9), b = ri(-20, 20); if (b === 0) return null;
+    const c = a * h + b;
+    return { html: `${a}${X()} ${sg(b)} = ${num(c)}`, ask: `${X()} = ${Q}`,
+      hints: [`Μετάφερε το ${num(b)} στο δεύτερο μέλος με αλλαγμένο πρόσημο.`, `${a}${X()} = ${num(c)} ${sg(-b)} = ${num(c - b)}`],
+      steps: [`${a}${X()} = ${num(c)} ${sg(-b)}`, `${a}${X()} = ${num(a * h)}`, `${X()} = ${num(a * h)} : ${a} = ${h}`],
+      mistakes: [{ v: (c + b) / a, msg: 'Όταν ένας όρος αλλάζει μέλος, αλλάζει και πρόσημο.' }] };
+  } },
+  { id: 'L2', cat: 'alg', lv: 'G', f: h => {
+    const a = ri(2, 6), b = ri(1, 9), c = a * (h - b);
+    return { html: `${a}(${X()} − ${b}) = ${num(c)}`, ask: `${X()} = ${Q}`,
+      hints: [`Διαίρεσε και τα δύο μέλη με ${a}.`, `${X()} − ${b} = ${num(c / a)}`],
+      steps: [`${X()} − ${b} = ${num(c)} : ${a} = ${num(c / a)}`, `${X()} = ${num(c / a)} + ${b} = ${h}`],
+      mistakes: [{ v: c / a - b, msg: `Μετά τη διαίρεση έχεις ${X()} − ${b} = …· πρόσθεσε το ${b}.` }] };
+  } },
+  { id: 'L3', cat: 'alg', lv: 'GL', f: h => {
+    const c = ri(1, 4), a = c + ri(1, 4), b = ri(-10, 10), d = (a - c) * h + b;
+    return { html: `${a}${X()} ${sg(b)} = ${c === 1 ? '' : c}${X()} ${sg(d)}`, ask: `${X()} = ${Q}`,
+      hints: ['Μάζεψε τους όρους με x στο πρώτο μέλος και τους αριθμούς στο δεύτερο.', `${a}${X()} − ${c === 1 ? '' : c}${X()} = ${num(d)} ${sg(-b)}`],
+      steps: a - c === 1 ? [`${a}${X()} − ${c === 1 ? '' : c}${X()} = ${num(d)} ${sg(-b)}`, `${X()} = ${h}`] : [`${a - c}${X()} = ${num(d - b)}`, `${X()} = ${num(d - b)} : ${a - c} = ${h}`] };
+  } },
+  { id: 'L4', cat: 'alg', lv: 'GL', f: h => {
+    const t = pick([-2, -1, 2, 3]), base = 2 * t * t - 3 * t, k = h - base; if (k === 0) return null;
+    return { html: `2${X()}<sup>2</sup> − 3${X()} ${sg(k)}`, txt: `Βρες την τιμή της παράστασης για ${X()} = ${num(t)}.`, ask: `= ${Q}`, short: `2${X()}<sup>2</sup> − 3${X()} ${sg(k)}<br><small>για ${X()} = ${num(t)}</small>`,
+      calc: `2*(${t})^2-3*(${t})+(${k})`,
+      hints: [`Βάλε όπου ${X()} το ${par(t)}.`, `2 · ${pw(par(t), 2)} − 3 · ${par(t)} ${sg(k)}`],
+      steps: [`2 · ${pw(par(t), 2)} = ${2 * t * t}`, `− 3 · ${par(t)} = ${num(-3 * t)}`, `${2 * t * t} ${sg(-3 * t)} ${sg(k)} = ${h}`] };
+  } },
+  { id: 'L5', cat: 'alg', lv: 'G', f: h => {
+    const b = ri(2, 6), opts = [];
+    for (let a = 1; a <= 12; a++) if ((h + a) % b === 0) opts.push(a);
+    if (!opts.length) return null;
+    const a = pick(opts), c = (h + a) / b;
+    return { html: `${fr(X() + ' + ' + a, b)} = ${c}`, ask: `${X()} = ${Q}`,
+      hints: [`Πολλαπλασίασε και τα δύο μέλη με ${b}.`, `${X()} + ${a} = ${c * b}`],
+      steps: [`${X()} + ${a} = ${c} · ${b} = ${c * b}`, `${X()} = ${c * b} − ${a} = ${h}`] };
+  } },
+  { id: 'L6', cat: 'alg', lv: 'DG', f: h => {
+    const a = ri(2, 9), k = ri(2, 5);
+    return { html: `${fr(X(), a)} = ${fr(h * k, a * k)}`, ask: `${X()} = ${Q}`,
+      hints: ['Σε μια αναλογία, τα χιαστί γινόμενα είναι ίσα.', `${X()} · ${a * k} = ${a} · ${h * k}`],
+      steps: [`${X()} · ${a * k} = ${a * h * k}`, `${X()} = ${a * h * k} : ${a * k} = ${h}`] };
+  } },
+
+  /* ---------- Γεωμετρία ---------- */
+  { id: 'G1', cat: 'geo', lv: 'D', f: h => {
+    const pairs = factorPairs(h).filter(([a, b]) => a !== b || h === 1 || h === 4 || h === 9);
+    const [a, b] = pick(pairs.length ? pairs : [[1, h]]);
+    return { txt: 'Πόσο είναι το εμβαδόν του ορθογωνίου (σε τετραγωνικά εκατοστά);', fig: figRect(`${b} εκ.`, `${a} εκ.`, b / a || 1), ask: `Ε = ${Q}`,
+      hints: ['Εμβαδόν ορθογωνίου = μήκος × πλάτος.', `${b} × ${a} = ;`], steps: [`Ε = ${b} × ${a}`, `Ε = ${h} τ.εκ.`],
+      mistakes: [{ v: 2 * (a + b), msg: 'Αυτή είναι η περίμετρος. Το εμβαδόν είναι μήκος × πλάτος.' }] };
+  } },
+  { id: 'G2', cat: 'geo', lv: 'D', f: h => {
+    if (h % 2 === 0 && h >= 4) {
+      const s = h / 2, a = ri(1, s - 1), b = s - a;
+      return { txt: 'Πόση είναι η περίμετρος του ορθογωνίου (σε εκατοστά);', fig: figRect(`${Math.max(a, b)} εκ.`, `${Math.min(a, b)} εκ.`, Math.max(a, b) / Math.min(a, b)), ask: `Π = ${Q}`,
+        hints: ['Περίμετρος = το άθροισμα όλων των πλευρών.', `${Math.max(a, b)} + ${Math.min(a, b)} + ${Math.max(a, b)} + ${Math.min(a, b)} = ;`],
+        steps: [`Π = 2 · ${Math.max(a, b)} + 2 · ${Math.min(a, b)}`, `Π = ${2 * Math.max(a, b)} + ${2 * Math.min(a, b)} = ${h} εκ.`],
+        mistakes: [{ v: a + b, msg: 'Μέτρησες μόνο δύο πλευρές. Το ορθογώνιο έχει τέσσερις.' }, { v: a * b, msg: 'Αυτό είναι το εμβαδόν. Η περίμετρος είναι το άθροισμα των πλευρών.' }] };
+    }
+    if (h < 3) return null;
+    for (let k = 0; k < 40; k++) {
+      const a = ri(1, h - 2), b = ri(1, h - a - 1), c = h - a - b;
+      if (c >= 1 && a + b > c && a + c > b && b + c > a) return { txt: 'Πόση είναι η περίμετρος του τριγώνου (σε εκατοστά);', fig: figTriSides(a, b, c), ask: `Π = ${Q}`, hints: ['Περίμετρος = το άθροισμα των πλευρών.'], steps: [`Π = ${a} + ${b} + ${c} = ${h} εκ.`] };
+    }
+    return null;
+  } },
+  { id: 'G3', cat: 'geo', lv: 'D', f: h => {
+    const cells = polyomino(h);
+    return { txt: 'Το σχήμα είναι φτιαγμένο από μικρά τετράγωνα. Πόσο είναι το εμβαδόν του σε τετραγωνάκια;', fig: figCells(cells), ask: `Ε = ${Q} ▢`,
+      hints: ['Μέτρησε τα χρωματιστά τετραγωνάκια ένα ένα.', 'Μέτρησε γραμμή γραμμή και πρόσθεσε.'],
+      steps: [`Το σχήμα έχει ${h} ${h === 1 ? 'τετραγωνάκι' : 'τετραγωνάκια'}, άρα Ε = ${h}.`] };
+  } },
+  { id: 'G4', cat: 'geo', lv: 'D', f: h => {
+    const pairs = factorPairs(2 * h).filter(([a, b]) => a >= 2);
+    if (!pairs.length) return null;
+    let [b, u] = pick(pairs); if (Math.random() < .5) [b, u] = [u, b];
+    return { txt: 'Πόσο είναι το εμβαδόν του τριγώνου (σε τετραγωνικά εκατοστά);', fig: figTriH(`β = ${b}`, `υ = ${u}`), ask: `Ε = ${Q}`,
+      hints: ['Εμβαδόν τριγώνου = (βάση × ύψος) : 2.', `${b} × ${u} = ${b * u}`],
+      steps: [`Ε = (${b} × ${u}) : 2`, `Ε = ${b * u} : 2 = ${h} τ.εκ.`],
+      mistakes: [{ v: b * u, msg: 'Μην ξεχάσεις να διαιρέσεις με 2: το τρίγωνο είναι το μισό του ορθογωνίου.' }] };
+  } },
+  { id: 'G5', cat: 'geo', lv: 'DG', f: h => {
+    const unit = pick([15, 30].filter(u => u * h <= 360)), deg = unit * h;
+    return { txt: `Πόσες γωνίες των ${unit}° χωράνε στη γωνία των ${deg}°;`, fig: figAngle(deg, deg + '°'), short: `Πόσες γωνίες ${unit}° χωράνε σε ${deg}°;`, ask: `${Q}`,
+      hints: [`Διαίρεσε τις μοίρες: ${deg} : ${unit}.`, unit === 30 ? 'Θυμήσου: στο ρολόι, από ώρα σε ώρα ο ωροδείκτης γυρίζει 30°.' : '15° είναι το μισό των 30°.'],
+      steps: [`${deg} : ${unit} = ${h}`] };
+  } },
+  { id: 'G6', cat: 'geo', lv: 'GL', f: h => {
+    if (h < 3) return null;
+    const S = (h - 2) * 180;
+    return { txt: `Ένα κυρτό πολύγωνο έχει άθροισμα γωνιών ${S.toLocaleString('el-GR')}°. Πόσες πλευρές έχει;`, fig: figPoly(Math.min(h, 12)), short: `Πολύγωνο με άθροισμα γωνιών ${S.toLocaleString('el-GR')}°`, ask: `πλευρές = ${Q}`,
+      hints: ['Άθροισμα γωνιών ν-γώνου = (ν − 2) · 180°.', `(ν − 2) · 180 = ${S} ⇒ ν − 2 = ${S} : 180`],
+      steps: [`ν − 2 = ${S} : 180 = ${h - 2}`, `ν = ${h}`] };
+  } },
+  { id: 'G7', cat: 'geo', lv: 'G', f: h => {
+    if (h < 3 || 360 % h) return null;
+    return { txt: `Ένα κανονικό πολύγωνο έχει εξωτερική γωνία ${360 / h}°. Πόσες πλευρές έχει;`, fig: figPoly(h), short: `Κανονικό πολύγωνο με εξωτερική γωνία ${360 / h}°`, ask: `πλευρές = ${Q}`,
+      hints: ['Οι εξωτερικές γωνίες κάθε κυρτού πολυγώνου έχουν άθροισμα 360°.', `ν = 360 : ${360 / h}`],
+      steps: [`ν = 360° : ${360 / h}° = ${h}`] };
+  } },
+  { id: 'G8', cat: 'geo', lv: 'G', f: h => {
+    const a = ri(2, 6), b = ri(-10, 30), c = 180 - a * h - b; if (c < 15 || a * h + b < 15) return null;
+    const lab = `(${a}x ${sg(b)})°`;
+    return { txt: `Οι δύο γωνίες είναι εφεξής και σχηματίζουν ευθεία γωνία. Βρες το x.`, fig: figStraight(lab, c + '°'), short: `${lab} και ${c}°<br><small>παραπληρωματικές</small>`, ask: `${X()} = ${Q}`,
+      hints: ['Δύο γωνίες που σχηματίζουν ευθεία έχουν άθροισμα 180°.', `${a}${X()} ${sg(b)} + ${c} = 180`],
+      steps: [`${a}${X()} ${sg(b)} + ${c} = 180`, `${a}${X()} = 180 − ${c} ${sg(-b)} = ${a * h}`, `${X()} = ${h}`] };
+  } },
+  { id: 'G9', cat: 'geo', lv: 'G', f: h => {
+    const k = ri(0, 20), m = 180 - 5 * h - k; if (m < 20) return null;
+    return { txt: 'Οι γωνίες ενός τριγώνου είναι 3x°, (2x + ' + k + ')° και ' + m + '°. Βρες το x.', fig: figTriAngles('3x°', `(2x+${k})°`, m + '°'), short: `Τρίγωνο: 3x°, (2x+${k})°, ${m}°`, ask: `${X()} = ${Q}`,
+      hints: ['Το άθροισμα των γωνιών τριγώνου είναι 180°.', `3${X()} + 2${X()} + ${k} + ${m} = 180`],
+      steps: [`5${X()} + ${k + m} = 180`, `5${X()} = ${180 - k - m}`, `${X()} = ${h}`] };
+  } },
+  { id: 'G10', cat: 'geo', lv: 'GL', f: h => {
+    if (Math.random() < .5) return { txt: `Ένας κύκλος έχει μήκος ${2 * h}π εκ. Πόση είναι η ακτίνα του;`, fig: figCircle('ρ'), short: `Κύκλος με μήκος ${2 * h}π`, ask: `ρ = ${Q}`,
+      hints: ['Μήκος κύκλου = 2πρ.', `2πρ = ${2 * h}π ⇒ ρ = ${2 * h} : 2`], steps: [`2πρ = ${2 * h}π`, `ρ = ${h} εκ.`], mistakes: [{ v: 2 * h, msg: 'Αυτό είναι η διάμετρος. Η ακτίνα είναι η μισή.' }] };
+    return { txt: `Ένας κύκλος έχει εμβαδόν ${h * h}π τ.εκ. Πόση είναι η ακτίνα του;`, fig: figCircle('ρ'), short: `Κύκλος με εμβαδόν ${h * h}π`, ask: `ρ = ${Q}`,
+      hints: ['Εμβαδόν κύκλου = πρ².', `πρ² = ${h * h}π ⇒ ρ² = ${h * h}`], steps: [`ρ² = ${h * h}`, `ρ = ${sq(h * h)} = ${h} εκ.`] };
+  } },
+  { id: 'G11', cat: 'geo', lv: 'DG', f: h => {
+    if (Math.random() < .5) return { txt: `Ένα τετράγωνο έχει εμβαδόν ${h * h} τ.εκ. Πόση είναι η πλευρά του;`, fig: figSquare('α'), short: `Τετράγωνο με Ε = ${h * h}`, ask: `α = ${Q}`,
+      hints: ['Εμβαδόν τετραγώνου = πλευρά × πλευρά.', `Ποιος αριθμός επί τον εαυτό του κάνει ${h * h};`], steps: [`α · α = ${h * h}`, `α = ${h} εκ.`], mistakes: [{ v: h * h / 2, msg: 'Δεν διαιρούμε με 2. Ψάχνουμε αριθμό που πολλαπλασιαζόμενος με τον εαυτό του δίνει ' + h * h + '.' }, { v: h * h / 4, msg: 'Το Ε : 4 δίνει την πλευρά από την περίμετρο, όχι από το εμβαδόν.' }] };
+    return { txt: `Ένα τετράγωνο έχει περίμετρο ${4 * h} εκ. Πόση είναι η πλευρά του;`, fig: figSquare('α'), short: `Τετράγωνο με Π = ${4 * h}`, ask: `α = ${Q}`,
+      hints: ['Το τετράγωνο έχει 4 ίσες πλευρές.', `${4 * h} : 4 = ;`], steps: [`α = ${4 * h} : 4 = ${h} εκ.`], mistakes: [{ v: 2 * h, msg: 'Διαίρεσε με 4, όχι με 2: το τετράγωνο έχει 4 πλευρές.' }] };
+  } },
+  { id: 'G12', cat: 'geo', lv: 'GL', f: h => {
+    const T3 = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [7, 24, 25], [12, 16, 20], [11, 60, 61], [9, 40, 41], [4, 3, 5], [8, 6, 10], [12, 5, 13], [12, 9, 15], [10, 24, 26], [12, 35, 37]];
+    const opts = [];
+    for (const [a, b, c] of T3) { if (c === h) opts.push({ t: 'hyp', a, b, c }); if (a === h) opts.push({ t: 'leg', a, b, c }); }
+    if (!opts.length) return null;
+    const o = pick(opts);
+    if (o.t === 'hyp') return { txt: 'Βρες την υποτείνουσα x του ορθογωνίου τριγώνου.', fig: figRight(o.a, o.b, 'x = ?'), short: `Ορθογώνιο τρίγωνο: κάθετες ${o.a} και ${o.b}`, ask: `${X()} = ${Q}`,
+      hints: ['Πυθαγόρειο θεώρημα: x² = α² + β².', `x² = ${pw(o.a, 2)} + ${pw(o.b, 2)} = ${o.c * o.c}`], steps: [`x² = ${o.a ** 2} + ${o.b ** 2} = ${o.c ** 2}`, `x = ${sq(o.c ** 2)} = ${h}`], mistakes: [{ v: o.a + o.b, msg: 'Δεν προσθέτουμε απλώς τις πλευρές. Χρησιμοποίησε το Πυθαγόρειο θεώρημα.' }] };
+    return { txt: 'Βρες την κάθετη πλευρά x του ορθογωνίου τριγώνου.', fig: figRight('x = ?', o.b, o.c), short: `Ορθογώνιο τρίγωνο: υποτείνουσα ${o.c}, κάθετη ${o.b}`, ask: `${X()} = ${Q}`,
+      hints: ['Πυθαγόρειο θεώρημα: x² + β² = γ².', `x² = ${pw(o.c, 2)} − ${pw(o.b, 2)} = ${o.a * o.a}`], steps: [`x² = ${o.c ** 2} − ${o.b ** 2} = ${o.a ** 2}`, `x = ${sq(o.a ** 2)} = ${h}`], mistakes: [{ v: o.c - o.b, msg: 'Δεν αφαιρούμε απλώς τις πλευρές. Χρησιμοποίησε τα τετράγωνά τους.' }] };
+  } },
+  { id: 'G13', cat: 'geo', lv: 'G', f: h => {
+    const k = ri(1, 6), P = 2 * (2 * h + k);
+    return { txt: `Ένα ορθογώνιο έχει πλευρές x και x + ${k} εκ. και περίμετρο ${P} εκ. Βρες το x.`, fig: figRect(`x + ${k}`, 'x', 1.6), short: `Ορθογώνιο x, x+${k} με Π = ${P}`, ask: `${X()} = ${Q}`,
+      hints: ['Π = 2 · (μήκος + πλάτος).', `2 · (x + x + ${k}) = ${P}`],
+      steps: [`2 · (2${X()} + ${k}) = ${P}`, `2${X()} + ${k} = ${P / 2}`, `2${X()} = ${2 * h}`, `${X()} = ${h}`] };
+  } },
+  { id: 'G14', cat: 'geo', lv: 'DG', f: h => {
+    const b = ri(1, 2 * h - 1); if (b >= 2 * h) return null;
+    const P = 2 * h + b;
+    return { txt: `Ένα ισοσκελές τρίγωνο έχει βάση ${b} εκ. και περίμετρο ${P} εκ. Πόσο είναι κάθε μία από τις ίσες πλευρές;`, fig: figTriSides(b, 'x', 'x'), short: `Ισοσκελές: βάση ${b}, Π = ${P}`, ask: `${X()} = ${Q}`,
+      hints: ['Οι δύο ίσες πλευρές μαζί είναι: περίμετρος − βάση.', `${P} − ${b} = ${2 * h}`],
+      steps: [`2${X()} = ${P} − ${b} = ${2 * h}`, `${X()} = ${2 * h} : 2 = ${h} εκ.`],
+      mistakes: [{ v: 2 * h, msg: 'Αυτό είναι το άθροισμα και των δύο ίσων πλευρών. Διαίρεσε με 2.' }] };
+  } },
+  { id: 'G15', cat: 'geo', lv: 'DG', f: h => {
+    const deg = 30 * h;
+    return { txt: `Ο ωροδείκτης ενός ρολογιού γύρισε ${deg}°, ξεκινώντας από το 12. Σε ποιον αριθμό δείχνει τώρα;`, fig: figAngle(deg, deg + '°'), short: `Ο ωροδείκτης γύρισε ${deg}° από το 12`, ask: `${Q}`,
+      hints: ['Ο κύκλος έχει 360° και το ρολόι 12 ώρες.', '360° : 12 = 30° για κάθε ώρα.'],
+      steps: ['Κάθε ώρα αντιστοιχεί σε 30°.', `${deg}° : 30° = ${h}`] };
+  } }
+];
+
+/* =====================================================================
+   ΓΕΝΝΗΤΟΡΕΣ ΛΥΚΕΙΟΥ
+   ===================================================================== */
+const LOG = b => b === 10 ? 'log' : `log<sub>${b}</sub>`;
+const LIM = to => `<span class="lim"><span>lim</span><span>${X()}→${to}</span></span>`;
+const INT = (a, b) => `<span class="int">∫<span class="il"><span>${b}</span><span>${a}</span></span></span>`;
+const DET = (a, b, c, d) => `<span class="det"><span>${num(a)}</span><span>${num(b)}</span><span>${num(c)}</span><span>${num(d)}</span></span>`;
+const VEC = n => `<i>${n}</i>⃗`;
+// όρος με πρόσημο: term(3,'x') → « + 3x », term(-1,'x') → « − x »
+function term(c, v = 'x') { if (!c) return ''; const a = Math.abs(c); return ` ${c < 0 ? '−' : '+'} ${a === 1 ? '' : num(a)}${X(v)}`; }
+const cst = c => c ? ` ${sg(c)}` : '';
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+GEN.push(
+  /* ---------- Άλγεβρα Λυκείου ---------- */
+  { id: 'Q1', cat: 'alg', lv: 'L', f: h => {
+    const k = -ri(1, 9), S = h + k, P = h * k, D = S * S - 4 * P, sD = Math.sqrt(D);
+    return { txt: 'Βρες τη θετική ρίζα της εξίσωσης.', html: `${X()}<sup>2</sup>${term(-S)}${cst(P)} = 0`, ask: `${X()} = ${Q}`,
+      val: (S + sD) / 2,
+      hints: ['Δ = β² − 4αγ και x = (−β ± √Δ) / 2α.', `Τύποι Vieta: x₁ + x₂ = ${num(S)} και x₁ · x₂ = ${num(P)}.`],
+      steps: [`Δ = ${par(-S)}² − 4 · 1 · ${par(P)} = ${D}`, `${sq(D)} = ${sD}`, `${X()} = (${num(S)} ± ${sD}) / 2 ⇒ ${X()}₁ = ${h}, ${X()}₂ = ${num(k)}`, `Η θετική ρίζα είναι ${h}.`],
+      mistakes: [{ v: k, msg: 'Αυτή είναι η αρνητική ρίζα. Ζητείται η θετική.' }, { v: -k, msg: 'Πρόσεξε τα πρόσημα στον τύπο της λύσης.' }] };
+  } },
+  { id: 'Q3', cat: 'alg', lv: 'L', f: h => {
+    const a = ri(2, 6), b = ri(-10, 10), r = ri(1, a), c = a * h + b + r, lim = (c - b) / a;
+    return { txt: 'Ποιος είναι ο μεγαλύτερος ακέραιος που ικανοποιεί την ανίσωση;', html: `${a}${X()}${cst(b)} < ${num(c)}`, ask: `${X()}<sub>max</sub> = ${Q}`,
+      val: Math.ceil(lim) - 1,
+      hints: ['Λύσε την ανίσωση όπως μια εξίσωση· επειδή διαιρείς με θετικό αριθμό, η φορά δεν αλλάζει.', `${a}${X()} < ${num(c - b)} ⇒ ${X()} < ${frR(c - b, a)}`],
+      steps: [`${a}${X()} < ${num(c)}${cst(-b)} = ${num(c - b)}`, `${X()} < ${frR(c - b, a)} = ${num(Math.round(lim * 100) / 100)}`, `Ο μεγαλύτερος ακέραιος είναι ο ${h}.`],
+      mistakes: [{ v: h + 1, msg: `Η ανίσωση είναι γνήσια (<): το ${h + 1} δεν την ικανοποιεί.` }] };
+  } },
+  { id: 'Q4', cat: 'alg', lv: 'L', f: h => {
+    const b = ri(1, 6), a = h - b;
+    return { txt: 'Βρες τη μεγαλύτερη λύση της εξίσωσης.', html: `|${X()}${cst(-a)}| = ${b}`, ask: `${X()} = ${Q}`, val: Math.max(a + b, a - b),
+      hints: ['|A| = β ⇔ A = β ή A = −β.', `${X()}${cst(-a)} = ${b} ή ${X()}${cst(-a)} = −${b}`],
+      steps: [`${X()} = ${num(a)} + ${b} = ${h}`, `ή ${X()} = ${num(a)} − ${b} = ${num(a - b)}`, `Η μεγαλύτερη λύση είναι ${h}.`],
+      mistakes: [{ v: a - b, msg: 'Αυτή είναι η μικρότερη λύση.' }] };
+  } },
+  { id: 'Q5', cat: 'alg', lv: 'L', f: h => {
+    const b = ri(2, 5), a = b * b - h;
+    return { txt: 'Λύσε την άρρητη εξίσωση.', html: `${sq(`${X()}${cst(a)}`)} = ${b}`, ask: `${X()} = ${Q}`, val: b * b - a,
+      hints: ['Ύψωσε και τα δύο μέλη στο τετράγωνο.', `${X()}${cst(a)} = ${b * b}`],
+      steps: [`${X()}${cst(a)} = ${pw(b, 2)} = ${b * b}`, `${X()} = ${h}`, `Επαλήθευση: ${sq(h + a)} = ${b} ✔`],
+      mistakes: [{ v: b - a, msg: 'Πρέπει να υψώσεις στο τετράγωνο: √A = β ⇒ A = β².' }] };
+  } },
+  { id: 'Q6', cat: 'alg', lv: 'L', f: h => {
+    const base = pick([2, 3, 5]), maxK = { 2: 6, 3: 4, 5: 3 }[base], k = ri(1, maxK), a = h - k;
+    const ex = `${X()}${cst(-a)}`;
+    return { txt: 'Λύσε την εκθετική εξίσωση.', html: `${pw(base, ex)} = ${base ** k}`, ask: `${X()} = ${Q}`, val: k + a,
+      hints: [`Γράψε το ${base ** k} ως δύναμη του ${base}.`, `${base ** k} = ${pw(base, k)}, άρα ${ex} = ${k}`],
+      steps: [`${pw(base, ex)} = ${pw(base, k)}`, `${ex} = ${k}`, `${X()} = ${h}`] };
+  } },
+  { id: 'Q8', cat: 'alg', lv: 'L', f: h => {
+    const y = ri(-5, 9) || 3, s = h + y, d = h - y;
+    return { txt: 'Λύσε το σύστημα και βρες το x.', html: `<span style="display:inline-block;text-align:left;border-left:.08em solid;padding-left:.35em">${X()} + ${X('y')} = ${num(s)}<br>${X()} − ${X('y')} = ${num(d)}</span>`, short: `${X()} + ${X('y')} = ${num(s)}<br>${X()} − ${X('y')} = ${num(d)}`, ask: `${X()} = ${Q}`,
+      val: (s + d) / 2,
+      hints: ['Πρόσθεσε κατά μέλη τις δύο εξισώσεις.', `2${X()} = ${num(s)} + ${par(d)} = ${s + d}`],
+      steps: [`2${X()} = ${s + d}`, `${X()} = ${h}`, `${X('y')} = ${num(s)} − ${h} = ${num(y)}`],
+      mistakes: [{ v: y, msg: 'Αυτό είναι το y. Ζητείται το x.' }] };
+  } },
+  { id: 'Q9', cat: 'alg', lv: 'L', f: h => {
+    if (h < 2) return null;
+    const a = ri(1, 9), d = ri(2, 6), V = a + (h - 1) * d;
+    return { txt: `Ποιος όρος της αριθμητικής προόδου ${a}, ${a + d}, ${a + 2 * d}, … είναι ο ${V};`, short: `ΑΠ ${a}, ${a + d}, ${a + 2 * d}, …<br>ποιος όρος είναι ο ${V};`, ask: `ν = ${Q}`,
+      val: (V - a) / d + 1,
+      hints: ['αν = α₁ + (ν − 1)ω.', `α₁ = ${a}, ω = ${d}: ${V} = ${a} + (ν − 1) · ${d}`],
+      steps: [`${V} − ${a} = (ν − 1) · ${d}`, `ν − 1 = ${V - a} : ${d} = ${h - 1}`, `ν = ${h}`],
+      mistakes: [{ v: h - 1, msg: 'Μην ξεχάσεις το +1: βρήκες το ν − 1.' }] };
+  } },
+  { id: 'Q10', cat: 'alg', lv: 'L', f: h => {
+    if (h < 2) return null;
+    const r = h <= 8 ? pick([2, 3]) : 2, a = ri(1, 3), N = a * r ** (h - 1);
+    return { txt: `Ποιος όρος της γεωμετρικής προόδου ${a}, ${a * r}, ${a * r * r}, … είναι ο ${N.toLocaleString('el-GR')};`, short: `ΓΠ ${a}, ${a * r}, ${a * r * r}, …<br>ποιος όρος είναι ο ${N.toLocaleString('el-GR')};`, ask: `ν = ${Q}`,
+      val: Math.round(Math.log(N / a) / Math.log(r)) + 1,
+      hints: ['αν = α₁ · λ^(ν − 1).', `α₁ = ${a}, λ = ${r}: ${pw(r, 'ν − 1')} = ${(N / a).toLocaleString('el-GR')}`],
+      steps: [`${pw(r, 'ν − 1')} = ${(N / a).toLocaleString('el-GR')} = ${pw(r, h - 1)}`, `ν − 1 = ${h - 1}`, `ν = ${h}`],
+      mistakes: [{ v: h - 1, msg: 'Μην ξεχάσεις το +1: βρήκες το ν − 1.' }] };
+  } },
+  { id: 'Q11', cat: 'alg', lv: 'L', f: h => {
+    if (h < 3) return null;
+    const S = h * (h + 1) / 2;
+    return { html: `1 + 2 + 3 + … + ν = ${S}`, ask: `ν = ${Q}`, val: (-1 + Math.sqrt(1 + 8 * S)) / 2,
+      hints: ['Άθροισμα 1 + 2 + … + ν = ν(ν + 1) / 2.', `ν(ν + 1) = ${2 * S}`],
+      steps: [`ν(ν + 1) / 2 = ${S} ⇒ ν(ν + 1) = ${2 * S}`, `${h} · ${h + 1} = ${2 * S}, άρα ν = ${h}`] };
+  } },
+  { id: 'Q12', cat: 'alg', lv: 'L', f: h => {
+    const a = ri(-5, 5), c = pick([-3, -2, -1, 1, 2, 3]), b = h - c * c - a * c;
+    return { txt: `Βρες το υπόλοιπο της διαίρεσης του P(x) με το (x${cst(-c)}).`, html: `P(${X()}) = ${X()}<sup>2</sup>${term(a)}${cst(b)}`, short: `P(x) = x² ${term(a).trim().replace(/<[^>]+>/g, '')}${cst(b)}<br>υπόλοιπο με (x${cst(-c)});`.replace('x² ', 'x² '), ask: `υ = ${Q}`,
+      val: c * c + a * c + b,
+      hints: ['Θεώρημα υπολοίπου: το υπόλοιπο της διαίρεσης P(x) : (x − ρ) είναι P(ρ).', `Υπολόγισε το P(${num(c)}).`],
+      steps: [`υ = P(${num(c)}) = ${par(c)}² ${a ? `${sg(a)} · ${par(c)}` : ''}${cst(b)}`, `= ${c * c}${cst(a * c)}${cst(b)} = ${h}`],
+      mistakes: [{ v: c * c - a * c + b, msg: `Το υπόλοιπο είναι P(ρ) με x − ρ = x${cst(-c)}, άρα ρ = ${num(c)}.` }] };
+  } },
+  { id: 'Q13', cat: 'alg', lv: 'L', f: h => {
+    const T3 = [[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10]].filter(t => t[2] === h);
+    if (!T3.length) return null;
+    const [a, b] = pick(T3), s1 = pick([1, -1]), s2 = pick([1, -1]);
+    return { txt: 'Βρες το μέτρο του μιγαδικού αριθμού.', html: `|${num(s1 * a)} ${s2 > 0 ? '+' : '−'} ${b}i|`, ask: `= ${Q}`, val: Math.hypot(a, b),
+      hints: ['|α + βi| = √(α² + β²).'], steps: [`|z| = ${sq(`${pw(par(s1 * a), 2)} + ${pw(b, 2)}`)} = ${sq(a * a + b * b)} = ${h}`] };
+  } },
+
+  /* ---------- Άρρητοι αριθμοί & λογάριθμοι ---------- */
+  { id: 'R1', cat: 'pow', lv: 'L', f: h => {
+    const ns = [2, 3, 5, 6, 7, 10, 11, 13], b = pick(ns), a = h + b;
+    if (Number.isInteger(Math.sqrt(a))) return null;
+    return { html: `(${sq(a)} + ${sq(b)})(${sq(a)} − ${sq(b)})`, calc: `(sqrt(${a})+sqrt(${b}))*(sqrt(${a})-sqrt(${b}))`,
+      hints: ['Ταυτότητα: (α + β)(α − β) = α² − β².', `(${sq(a)})² = ${a} και (${sq(b)})² = ${b}`],
+      steps: [`= (${sq(a)})² − (${sq(b)})²`, `= ${a} − ${b} = ${h}`] };
+  } },
+  { id: 'R2', cat: 'pow', lv: 'GL', f: h => {
+    const m = pick([2, 3, 5, 6, 7]);
+    return { html: `${sq(h * h * m)} : ${sq(m)}`, calc: `sqrt(${h * h * m})/sqrt(${m})`,
+      hints: ['√α : √β = √(α : β).', `${h * h * m} : ${m} = ${h * h}`],
+      steps: [`= ${sq(`${h * h * m} : ${m}`)} = ${sq(h * h)}`, `= ${h}`] };
+  } },
+  { id: 'R3', cat: 'pow', lv: 'L', f: h => {
+    if (h < 2) return null;
+    const p = ri(1, h - 1), q = h - p, x = p * p, y = q * q;
+    return { html: sq(`${x + y} + 2${sq(x * y)}`), calc: `sqrt(${x + y}+2*sqrt(${x * y}))`,
+      hints: [`Υπολόγισε πρώτα την εσωτερική ρίζα: ${sq(x * y)} = ${p * q}.`, 'Παρατήρησε: (α + β)² = α² + β² + 2αβ.'],
+      steps: [`${sq(x * y)} = ${p * q}`, `${x + y} + 2 · ${p * q} = ${h * h}`, `${sq(h * h)} = ${h}`] };
+  } },
+  { id: 'R4', cat: 'pow', lv: 'L', f: h => {
+    const maxK = { 2: 10, 3: 6, 10: 4 };
+    if (h === 1) return { html: `${LOG(10)} 10`, ask: `= ${Q}`, val: 1, hints: ['log 10 = ;  Σε ποια δύναμη υψώνουμε το 10 για να πάρουμε 10;'], steps: ['log 10 = 1, γιατί 10¹ = 10.'] };
+    for (let t = 0; t < 30; t++) {
+      const b1 = pick([2, 3, 10]), b2 = pick([2, 3, 10]), k1 = ri(1, Math.min(h - 1, maxK[b1])), k2 = h - k1;
+      if (k2 < 1 || k2 > maxK[b2]) continue;
+      return { html: `${LOG(b1)} ${(b1 ** k1).toLocaleString('el-GR')} + ${LOG(b2)} ${(b2 ** k2).toLocaleString('el-GR')}`, ask: `= ${Q}`,
+        val: Math.log(b1 ** k1) / Math.log(b1) + Math.log(b2 ** k2) / Math.log(b2),
+        hints: [`log<sub>α</sub>θ = x σημαίνει α<sup>x</sup> = θ.`, `${(b1 ** k1).toLocaleString('el-GR')} = ${pw(b1, k1)}`],
+        steps: [`${LOG(b1)} ${(b1 ** k1).toLocaleString('el-GR')} = ${k1}, γιατί ${pw(b1, k1)} = ${(b1 ** k1).toLocaleString('el-GR')}`, `${LOG(b2)} ${(b2 ** k2).toLocaleString('el-GR')} = ${k2}`, `${k1} + ${k2} = ${h}`] };
+    }
+    return null;
+  } },
+  { id: 'R5', cat: 'pow', lv: 'L', f: h => {
+    const b = pick([3, 5, 6, 7]), a = b * 2 ** h;
+    return { html: `${LOG(2)} ${a.toLocaleString('el-GR')} − ${LOG(2)} ${b}`, ask: `= ${Q}`, val: Math.log2(a / b),
+      hints: ['log α − log β = log(α / β).', `${a.toLocaleString('el-GR')} : ${b} = ${(2 ** h).toLocaleString('el-GR')}`],
+      steps: [`= ${LOG(2)} (${a.toLocaleString('el-GR')} : ${b}) = ${LOG(2)} ${(2 ** h).toLocaleString('el-GR')}`, `= ${h}, γιατί ${pw(2, h)} = ${(2 ** h).toLocaleString('el-GR')}`],
+      mistakes: [{ v: Math.log2(a) - b, msg: 'Η διαφορά λογαρίθμων είναι λογάριθμος πηλίκου.' }] };
+  } },
+  { id: 'R6', cat: 'pow', lv: 'L', f: h => {
+    const base = pick([2, 3]), k = ri(1, base === 2 ? 4 : 3), a = base ** k - h;
+    return { txt: 'Λύσε τη λογαριθμική εξίσωση.', html: `${LOG(base)}(${X()}${cst(a)}) = ${k}`, ask: `${X()} = ${Q}`, val: base ** k - a,
+      hints: [`log<sub>α</sub>A = κ ⇔ A = α<sup>κ</sup> (με A > 0).`, `${X()}${cst(a)} = ${pw(base, k)} = ${base ** k}`],
+      steps: [`${X()}${cst(a)} = ${base ** k}`, `${X()} = ${h}`, `Επαλήθευση: ${h}${cst(a)} = ${base ** k} > 0 ✔`] };
+  } },
+
+  /* ---------- Πιθανότητες & στατιστική ---------- */
+  { id: 'S1', cat: 'prob', lv: 'DGL', f: h => {
+    for (let t = 0; t < 40; t++) {
+      const n = ri(3, 5), xs = Array.from({ length: n - 1 }, () => ri(Math.max(0, h - 6), h + 6)), last = n * h - xs.reduce((s, v) => s + v, 0);
+      if (last < 0 || last > h + 12) continue;
+      const all = [...xs, last];
+      return { txt: 'Βρες τη μέση τιμή (μέσο όρο) των αριθμών.', html: all.join(', '), short: `Μέση τιμή: ${all.join(', ')}`, ask: `x̄ = ${Q}`, calc: `(${all.join('+')})/${n}`,
+        hints: ['Μέση τιμή = άθροισμα : πλήθος.', `Άθροισμα = ${all.reduce((s, v) => s + v, 0)}, πλήθος = ${n}`],
+        steps: [`${all.join(' + ')} = ${n * h}`, `${n * h} : ${n} = ${h}`],
+        mistakes: [{ v: n * h, msg: `Αυτό είναι το άθροισμα. Διαίρεσε με το πλήθος (${n}).` }] };
+    }
+    return null;
+  } },
+  { id: 'S2', cat: 'prob', lv: 'GL', f: h => {
+    const n = pick([5, 7]), m = (n - 1) / 2;
+    const lo = Array.from({ length: m }, () => ri(0, h - 1 < 0 ? 0 : Math.max(0, h - 1))), hi = Array.from({ length: m }, () => ri(h + 1, h + 15));
+    const all = [...lo, h, ...hi].sort(() => Math.random() - .5), sorted = [...all].sort((a, b) => a - b);
+    return { txt: 'Βρες τη διάμεσο των παρατηρήσεων.', html: all.join(', '), short: `Διάμεσος: ${all.join(', ')}`, ask: `δ = ${Q}`, val: sorted[m],
+      hints: ['Βάλε πρώτα τις παρατηρήσεις σε αύξουσα σειρά.', `Το πλήθος είναι ${n} (περιττό): η διάμεσος είναι η ${m + 1}η τιμή.`],
+      steps: [`Σε σειρά: ${sorted.join(', ')}`, `Η μεσαία (${m + 1}η) τιμή είναι ${h}.`],
+      mistakes: [{ v: all[m], msg: 'Πρώτα βάζουμε τις τιμές σε σειρά και μετά παίρνουμε τη μεσαία.' }] };
+  } },
+  { id: 'S3', cat: 'prob', lv: 'GL', f: h => {
+    const mn = ri(1, 20), mx = mn + h, mid = Array.from({ length: ri(2, 4) }, () => ri(mn, mx));
+    const all = [mn, mx, ...mid].sort(() => Math.random() - .5);
+    return { txt: 'Βρες το εύρος των παρατηρήσεων.', html: all.join(', '), short: `Εύρος: ${all.join(', ')}`, ask: `R = ${Q}`, val: Math.max(...all) - Math.min(...all),
+      hints: ['Εύρος = μεγαλύτερη τιμή − μικρότερη τιμή.'], steps: [`Μέγιστη ${mx}, ελάχιστη ${mn}`, `R = ${mx} − ${mn} = ${h}`] };
+  } },
+  { id: 'S4', cat: 'prob', lv: 'L', f: h => {
+    for (let t = 0; t < 50; t++) {
+      const a = ri(1, 20), b = ri(1, 20), c = ri(1, 20), tot = a + b + c + h;
+      if (tot % 4) continue;
+      return { txt: `Η μέση τιμή των αριθμών ${a}, ${b}, ${c} και x είναι ${tot / 4}. Βρες το x.`, short: `${a}, ${b}, ${c}, x με x̄ = ${tot / 4}`, ask: `${X()} = ${Q}`, val: 4 * (tot / 4) - a - b - c,
+        hints: ['Άθροισμα = μέση τιμή × πλήθος.', `Άθροισμα = ${tot / 4} · 4 = ${tot}`],
+        steps: [`${a} + ${b} + ${c} + ${X()} = ${tot}`, `${X()} = ${tot} − ${a + b + c} = ${h}`] };
+    }
+    return null;
+  } },
+  { id: 'S5', cat: 'prob', lv: 'L', f: h => {
+    const M = ri(h + 1, h + 15), all = [M - h, M + h, M - h, M + h].sort(() => Math.random() - .5);
+    const mean = all.reduce((s, v) => s + v, 0) / 4, sd = Math.sqrt(all.reduce((s, v) => s + (v - mean) ** 2, 0) / 4);
+    return { txt: 'Βρες την τυπική απόκλιση s των παρατηρήσεων.', html: all.join(', '), short: `Τυπική απόκλιση: ${all.join(', ')}`, ask: `s = ${Q}`, val: sd,
+      hints: [`Βρες πρώτα τη μέση τιμή: x̄ = ${M}.`, `Κάθε τιμή απέχει ${h} από τη μέση τιμή.`],
+      steps: [`x̄ = ${M}`, `s² = (${pw(h, 2)} + ${pw(h, 2)} + ${pw(h, 2)} + ${pw(h, 2)}) / 4 = ${h * h}`, `s = ${sq(h * h)} = ${h}`],
+      mistakes: [{ v: h * h, msg: 'Αυτή είναι η διακύμανση s². Η τυπική απόκλιση είναι η ρίζα της.' }] };
+  } },
+  { id: 'P8', cat: 'prob', lv: 'GL', f: h => {
+    const N = h + ri(2, 14), g = gcd(h, N);
+    return { txt: `Ένα κουτί έχει ${N} μπάλες. Αν πάρουμε μία στην τύχη, η πιθανότητα να είναι κόκκινη είναι ${frR(h, N)}. Πόσες κόκκινες μπάλες έχει το κουτί;`, short: `${N} μπάλες, P(κόκκινη) = ${frR(h, N)}<br>πόσες κόκκινες;`, ask: `${Q}`, val: (h / g) / (N / g) * N,
+      hints: ['P(A) = ευνοϊκές περιπτώσεις : όλες οι περιπτώσεις.', `κόκκινες = ${frR(h, N)} · ${N}`],
+      steps: [`κόκκινες = P · ${N} = ${frR(h, N)} · ${N}`, `= ${h}`] };
+  } },
+  { id: 'P9', cat: 'prob', lv: 'L', f: h => {
+    if (h < 2) return null;
+    const C = h * (h - 1) / 2;
+    return { txt: `Σε μια συνάντηση κάθε άτομο έδωσε το χέρι σε όλα τα άλλα μία φορά. Έγιναν ${C} χειραψίες. Πόσα άτομα ήταν;`, short: `${C} χειραψίες: πόσα άτομα;`, ask: `ν = ${Q}`, val: (1 + Math.sqrt(1 + 8 * C)) / 2,
+      hints: ['Οι χειραψίες είναι οι συνδυασμοί των ν ανά 2: ν(ν − 1)/2.', `ν(ν − 1) = ${2 * C}`],
+      steps: [`ν(ν − 1) / 2 = ${C} ⇒ ν(ν − 1) = ${2 * C}`, `${h} · ${h - 1} = ${2 * C}, άρα ν = ${h}`],
+      mistakes: [{ v: h - 1, msg: 'Αν ν(ν − 1) = …, το ν είναι ο μεγαλύτερος από τους δύο διαδοχικούς αριθμούς.' }] };
+  } },
+  { id: 'P10', cat: 'prob', lv: 'L', f: h => {
+    if (h < 2 || h > 10) return null;
+    return { html: `ν! = ${fact(h).toLocaleString('el-GR')}`, ask: `ν = ${Q}`, val: h,
+      hints: ['ν! = 1 · 2 · 3 · … · ν.', 'Πολλαπλασίαζε 1 · 2 · 3 · … μέχρι να φτάσεις τον αριθμό.'],
+      steps: [`${[...Array(h).keys()].map(i => i + 1).join(' · ')} = ${fact(h).toLocaleString('el-GR')}`, `ν = ${h}`] };
+  } },
+  { id: 'P11', cat: 'prob', lv: 'L', f: h => {
+    if (h > 6) return null;
+    const s = h === 6 ? 7 : 7 + (6 - h) * pick([1, -1]);
+    let cnt = 0; for (let i = 1; i <= 6; i++) for (let j = 1; j <= 6; j++) if (i + j === s) cnt++;
+    return { txt: `Ρίχνουμε δύο ζάρια (ένα κόκκινο, ένα μπλε). Σε πόσα από τα 36 αποτελέσματα το άθροισμα είναι ${s};`, short: `Δύο ζάρια: πόσα αποτελέσματα με άθροισμα ${s};`, ask: `${Q}`, val: cnt,
+      hints: ['Γράψε τα ζεύγη (κόκκινο, μπλε) με το ζητούμενο άθροισμα.', 'Το (1, 2) και το (2, 1) είναι διαφορετικά αποτελέσματα.'],
+      steps: [`Ζεύγη: ${[...Array(6).keys()].map(i => i + 1).filter(i => s - i >= 1 && s - i <= 6).map(i => `(${i}, ${s - i})`).join(', ')}`, `Είναι ${h}.`] };
+  } },
+
+  /* ---------- Ανάλυση ---------- */
+  { id: 'C1', cat: 'calc', lv: 'L', f: h => {
+    const a = ri(1, 3), t = ri(-2, 3), b = h - 2 * a * t, c = ri(-9, 9);
+    return { txt: `Δίνεται η συνάρτηση f. Βρες την τιμή της παραγώγου στο ${num(t)}.`, html: `f(${X()}) = ${a === 1 ? '' : a}${X()}<sup>2</sup>${term(b)}${cst(c)}`, ask: `f′(${num(t)}) = ${Q}`, short: `f(x) = ${a === 1 ? '' : a}${X()}<sup>2</sup>${term(b)}${cst(c)}<br>f′(${num(t)}) = ;`,
+      val: 2 * a * t + b,
+      hints: ['(x²)′ = 2x, (κx)′ = κ, (σταθερά)′ = 0.', `f′(${X()}) = ${2 * a}${X()}${cst(b)}`],
+      steps: [`f′(${X()}) = ${2 * a}${X()}${cst(b)}`, `f′(${num(t)}) = ${2 * a} · ${par(t)}${cst(b)} = ${h}`],
+      mistakes: [{ v: a * t * t + b * t + c, msg: 'Αυτό είναι το f(' + num(t) + '), όχι η παράγωγος.' }] };
+  } },
+  { id: 'C2', cat: 'calc', lv: 'L', f: h => {
+    const t = ri(-2, 3), b = ri(-5, 5), c = h - t * t - b * t;
+    return { html: `${LIM(num(t))} (${X()}<sup>2</sup>${term(b)}${cst(c)})`, val: t * t + b * t + c,
+      hints: ['Το όριο πολυωνύμου βρίσκεται με αντικατάσταση.', `Βάλε όπου x το ${num(t)}.`],
+      steps: [`= ${par(t)}² ${b ? `${sg(b)} · ${par(t)}` : ''}${cst(c)}`, `= ${t * t}${cst(b * t)}${cst(c)} = ${h}`] };
+  } },
+  { id: 'C3', cat: 'calc', lv: 'L', f: h => {
+    const a = ri(1, 5), k = h - a, B = k - a, C = -a * k;
+    return { html: `${LIM(a)} ${fr(`${X()}<sup>2</sup>${term(B)}${cst(C)}`, `${X()} − ${a}`)}`, val: a + k,
+      hints: ['Με αντικατάσταση βγαίνει 0/0: παραγοντοποίησε τον αριθμητή.', `${X()}<sup>2</sup>${term(B)}${cst(C)} = (${X()} − ${a})(${X()}${cst(k)})`],
+      steps: [`= ${LIM(a)} ${fr(`(${X()} − ${a})(${X()}${cst(k)})`, `${X()} − ${a}`)}`, `= ${LIM(a)} (${X()}${cst(k)}) = ${a}${cst(k)} = ${h}`],
+      mistakes: [{ v: 0, msg: 'Το 0/0 είναι απροσδιόριστη μορφή, όχι 0. Παραγοντοποίησε.' }] };
+  } },
+  { id: 'C4', cat: 'calc', lv: 'L', f: h => {
+    const opts = [1, 2, 3].filter(t => (h - t * t) % t === 0);
+    const t = pick(opts), p = (h - t * t) / t;
+    return { html: `${INT(0, t)} (2${X()}${cst(p)}) d${X()}`, val: t * t + p * t,
+      hints: ['Μια αρχική της 2x + κ είναι η x² + κx.', `[${X()}<sup>2</sup>${term(p)}] από 0 έως ${t}`],
+      steps: [`= [${X()}<sup>2</sup>${term(p)}]<sub>0</sub><sup>${t}</sup>`, `= ${t * t}${cst(p * t)} − 0 = ${h}`] };
+  } },
+  { id: 'C5', cat: 'calc', lv: 'L', f: h => {
+    const c = ri(-9, 20), mx = Math.random() < .5;
+    const html = mx ? `f(${X()}) = −${X()}<sup>2</sup> + ${2 * h}${X()}${cst(c)}` : `f(${X()}) = ${X()}<sup>2</sup> − ${2 * h}${X()}${cst(c)}`;
+    return { txt: `Σε ποιο x παρουσιάζει η f ${mx ? 'μέγιστο' : 'ελάχιστο'};`, html, short: `${html}<br>${mx ? 'μέγιστο' : 'ελάχιστο'} στο x = ;`, ask: `${X()} = ${Q}`, val: h,
+      hints: ['Στο ακρότατο ισχύει f′(x) = 0.', `f′(${X()}) = ${mx ? '−' : ''}2${X()} ${mx ? '+' : '−'} ${2 * h}`],
+      steps: [`f′(${X()}) = ${mx ? '−' : ''}2${X()} ${mx ? '+' : '−'} ${2 * h} = 0`, `${X()} = ${h}`, `${mx ? 'Η f′ αλλάζει από + σε −: μέγιστο.' : 'Η f′ αλλάζει από − σε +: ελάχιστο.'}`],
+      mistakes: [{ v: 2 * h, msg: 'Λύσε την f′(x) = 0: διαίρεσε με 2.' }] };
+  } },
+  { id: 'C6', cat: 'calc', lv: 'L', f: h => {
+    const a = ri(-9, 9), b = ri(1, 9);
+    return { html: `${LIM('+∞')} ${fr(`${h}${X()}<sup>2</sup>${term(a)} + 1`, `${X()}<sup>2</sup> + ${b}`)}`, val: h,
+      hints: ['Στο +∞ το όριο ρητής συνάρτησης ισούται με το όριο του πηλίκου των μεγιστοβάθμιων όρων.', `${fr(`${h}${X()}<sup>2</sup>`, `${X()}<sup>2</sup>`)} = ${h}`],
+      steps: [`= ${LIM('+∞')} ${fr(`${h}${X()}<sup>2</sup>`, `${X()}<sup>2</sup>`)}`, `= ${h}`] };
+  } },
+
+  /* ---------- Γεωμετρία, τριγωνομετρία, διανύσματα ---------- */
+  { id: 'GL1', cat: 'geo', lv: 'L', f: h => {
+    for (let t = 0; t < 60; t++) {
+      const a = ri(-4, 5), b = ri(1, 5) * pick([1, -1]), c = ri(-4, 5), rem = h - a * c;
+      if (rem % b) continue;
+      const d = rem / b; if (Math.abs(d) > 9) continue;
+      return { txt: 'Βρες το εσωτερικό γινόμενο των διανυσμάτων.', html: `${VEC('α')} = (${num(a)}, ${num(b)}), ${VEC('β')} = (${num(c)}, ${num(d)})`, ask: `${VEC('α')} · ${VEC('β')} = ${Q}`, val: a * c + b * d,
+        hints: ['(x₁, y₁) · (x₂, y₂) = x₁x₂ + y₁y₂.'], steps: [`= ${par(a)} · ${par(c)} + ${par(b)} · ${par(d)}`, `= ${num(a * c)}${cst(b * d)} = ${h}`] };
+    }
+    return null;
+  } },
+  { id: 'GL2', cat: 'alg', lv: 'L', f: h => {
+    for (let t = 0; t < 60; t++) {
+      const a = ri(2, 9), b = ri(-6, 6), c = ri(-6, 6), r = h + b * c; if (!b || !c || r % a) continue;
+      const d = r / a; if (!d || Math.abs(d) > 12) continue;
+      return { txt: 'Υπολόγισε την ορίζουσα.', html: DET(a, b, c, d), ask: `D = ${Q}`, val: a * d - b * c,
+        hints: ['D = αδ − βγ (κύρια διαγώνιος μείον δευτερεύουσα).'], steps: [`D = ${a} · ${par(d)} − ${par(b)} · ${par(c)}`, `= ${num(a * d)}${cst(-b * c)} = ${h}`],
+        mistakes: [{ v: a * d + b * c, msg: 'Αφαιρούμε το γινόμενο της δευτερεύουσας διαγωνίου.' }] };
+    }
+    return null;
+  } },
+  { id: 'GL3', cat: 'geo', lv: 'L', f: h => {
+    const x1 = ri(-4, 4), y1 = ri(-6, 6), dx = pick([1, 1, 2]), x2 = x1 + dx, y2 = y1 + h * dx;
+    return { txt: `Βρες τον συντελεστή διεύθυνσης της ευθείας που περνά από τα σημεία Α(${num(x1)}, ${num(y1)}) και Β(${num(x2)}, ${num(y2)}).`, short: `Κλίση ευθείας ΑΒ:<br>Α(${num(x1)}, ${num(y1)}), Β(${num(x2)}, ${num(y2)})`, ask: `λ = ${Q}`, val: (y2 - y1) / (x2 - x1),
+      hints: ['λ = (y₂ − y₁) / (x₂ − x₁).'], steps: [`λ = ${fr(`${num(y2)} − ${par(y1)}`, `${num(x2)} − ${par(x1)}`)} = ${fr(y2 - y1, dx)} = ${h}`],
+      mistakes: [{ v: dx / (y2 - y1), msg: 'Ο λόγος είναι Δy / Δx, όχι Δx / Δy.' }] };
+  } },
+  { id: 'GL4', cat: 'geo', lv: 'L', f: h => {
+    const x0 = ri(-3, 4), y0 = ri(-3, 4), s = pick([1, -1]), C = s * 5 * h - 3 * x0 - 4 * y0;
+    return { txt: `Βρες την απόσταση του σημείου Μ(${num(x0)}, ${num(y0)}) από την ευθεία ε.`, html: `ε: 3${X()} + 4${X('y')}${cst(C)} = 0`, short: `d(Μ, ε), Μ(${num(x0)}, ${num(y0)})<br>ε: 3x + 4y${cst(C)} = 0`, ask: `d = ${Q}`, val: Math.abs(3 * x0 + 4 * y0 + C) / 5,
+      hints: ['d = |Ax₀ + By₀ + Γ| / √(A² + B²).', '√(3² + 4²) = 5'],
+      steps: [`|3 · ${par(x0)} + 4 · ${par(y0)}${cst(C)}| = ${5 * h}`, `d = ${5 * h} : 5 = ${h}`],
+      mistakes: [{ v: 5 * h, msg: 'Μην ξεχάσεις να διαιρέσεις με √(A² + B²) = 5.' }] };
+  } },
+  { id: 'GL5', cat: 'geo', lv: 'L', f: h => {
+    const a = ri(-4, 4), b = ri(-4, 4), c = a * a + b * b - h * h;
+    return { txt: 'Βρες την ακτίνα του κύκλου.', html: `${X()}<sup>2</sup> + ${X('y')}<sup>2</sup>${term(-2 * a)}${term(-2 * b, 'y')}${cst(c)} = 0`, ask: `ρ = ${Q}`, val: Math.sqrt(a * a + b * b - c),
+      hints: ['Συμπλήρωσε τετράγωνα: (x − α)² + (y − β)² = ρ².', `Κέντρο Κ(${num(a)}, ${num(b)}), ρ² = ${pw(par(a), 2)} + ${pw(par(b), 2)}${cst(-c)}`],
+      steps: [`ρ² = ${a * a} + ${b * b}${cst(-c)} = ${h * h}`, `ρ = ${h}`],
+      mistakes: [{ v: h * h, msg: 'Αυτό είναι το ρ². Πάρε τη ρίζα.' }] };
+  } },
+  { id: 'GL6', cat: 'geo', lv: 'L', f: h => {
+    const t = ri(0, 2);
+    if (t === 0) { const a = ri(0, 2 * h), b = 2 * h - a;
+      return { html: `${a ? `${a} · ημ30°` : ''}${a && b ? ' + ' : ''}${b ? `${b} · συν60°` : ''}`, val: a * Math.sin(Math.PI / 6) + b * Math.cos(Math.PI / 3), hints: ['ημ30° = συν60° = ½.'], steps: [`= ${a} · ½ + ${b} · ½`, `= ${fr(a + b, 2)} = ${h}`] }; }
+    if (t === 1) { const q = ri(0, h - 1), p = 2 * (h - q);
+      return { html: `${p} · ημ30°${q ? ` + ${q} · εφ45°` : ''}`, val: p * Math.sin(Math.PI / 6) + q * Math.tan(Math.PI / 4), hints: ['ημ30° = ½ και εφ45° = 1.'], steps: [`= ${p} · ½${q ? ` + ${q} · 1` : ''}`, `= ${p / 2}${q ? ` + ${q}` : ''} = ${h}`] }; }
+    return { html: `${h}(ημ<sup>2</sup>${X('θ')} + συν<sup>2</sup>${X('θ')})`, val: h * (Math.sin(1) ** 2 + Math.cos(1) ** 2), hints: ['Βασική ταυτότητα: ημ²θ + συν²θ = 1.'], steps: ['ημ²θ + συν²θ = 1', `${h} · 1 = ${h}`] };
+  } },
+  { id: 'GL7', cat: 'geo', lv: 'L', f: h => {
+    const pairs = factorPairs(4 * h).filter(([a, b]) => a >= 2);
+    let [b, c] = pick(pairs); if (Math.random() < .5) [b, c] = [c, b];
+    return { txt: `Σε τρίγωνο ΑΒΓ είναι β = ${b}, γ = ${c} και Â = 30°. Βρες το εμβαδόν του.`, fig: figTriAngles('30°', '', ''), short: `β = ${b}, γ = ${c}, Â = 30°<br>Ε = ;`, ask: `Ε = ${Q}`, val: 0.5 * b * c * Math.sin(Math.PI / 6),
+      hints: ['Ε = ½ · β · γ · ημΑ.', 'ημ30° = ½'], steps: [`Ε = ½ · ${b} · ${c} · ½`, `= ${b * c} : 4 = ${h}`],
+      mistakes: [{ v: b * c / 2, msg: 'Μην ξεχάσεις το ημ30° = ½.' }] };
+  } },
+  { id: 'GL8', cat: 'geo', lv: 'L', f: h => {
+    const opts = [];
+    if (h === 7) opts.push([3, 8, 60], [5, 8, 60], [3, 5, 120]);
+    opts.push([h, h, 60]);
+    const [b, c, A] = pick(opts), cosA = A === 60 ? 0.5 : -0.5;
+    const a2 = b * b + c * c - 2 * b * c * cosA;
+    return { txt: `Σε τρίγωνο ΑΒΓ είναι β = ${b}, γ = ${c} και Â = ${A}°. Βρες την πλευρά α.`, fig: figTriAngles(`${A}°`, '', ''), short: `β = ${b}, γ = ${c}, Â = ${A}°<br>α = ;`, ask: `α = ${Q}`, val: Math.sqrt(a2),
+      hints: ['Νόμος συνημιτόνων: α² = β² + γ² − 2βγ · συνΑ.', `συν${A}° = ${A === 60 ? '½' : '−½'}`],
+      steps: [`α² = ${b * b} + ${c * c} − 2 · ${b} · ${c} · ${A === 60 ? '½' : '(−½)'}`, `α² = ${a2}`, `α = ${sq(a2)} = ${h}`] };
+  } }
+);
+
+/* =====================================================================
+   ΑΣΦΑΛΗΣ ΑΝΑΛΥΤΗΣ ΠΑΡΑΣΤΑΣΕΩΝ (για τους γρίφους του χρήστη και για έλεγχο)
+   ===================================================================== */
+function tokenize(src) {
+  const s = src.replace(/×|·|⋅/g, '*').replace(/÷/g, ':').replace(/−|–/g, '-').replace(/\s+/g, '');
+  const out = []; let i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if (/[0-9.,]/.test(ch)) { let j = i; while (j < s.length && /[0-9.,]/.test(s[j])) j++; const t = s.slice(i, j).replace(',', '.'); if (!/^\d*\.?\d+$|^\d+\.$/.test(t)) throw new Error(`Δεν καταλαβαίνω τον αριθμό «${s.slice(i, j)}»`); out.push({ t: 'n', v: parseFloat(t), raw: s.slice(i, j).replace('.', ',') }); i = j; continue; }
+    if (s.startsWith('sqrt', i)) { out.push({ t: 'sqrt' }); i += 4; continue; }
+    if (ch === '√') { out.push({ t: 'sqrt' }); i++; continue; }
+    if (ch === '²' || ch === '³') { out.push({ t: 'sup', v: ch === '²' ? 2 : 3 }); i++; continue; }
+    if ('+-*/:^()[]'.includes(ch)) { out.push({ t: ch === '[' ? '(' : ch === ']' ? ')' : ch }); i++; continue; }
+    throw new Error(`Δεν επιτρέπεται το σύμβολο «${ch}»`);
+  }
+  return out;
+}
+function parseExpr(src) {
+  const tk = tokenize(src); let p = 0;
+  const peek = () => tk[p], eat = t => { if (tk[p] && tk[p].t === t) return tk[p++]; throw new Error(t === ')' ? 'Λείπει μια παρένθεση «)»' : 'Η παράσταση δεν είναι πλήρης'); };
+  function expr() {
+    let n = term();
+    while (peek() && (peek().t === '+' || peek().t === '-')) { const op = tk[p++].t; n = { k: op, a: n, b: term() }; }
+    return n;
+  }
+  function term() {
+    let n = unary();
+    for (;;) {
+      const q = peek(); if (!q) break;
+      if (q.t === '*' || q.t === '/' || q.t === ':') { p++; n = { k: q.t, a: n, b: unary() }; continue; }
+      if (q.t === '(' || q.t === 'sqrt' || (q.t === 'n' && (n.k === 'par' || n.k === 'sqrt'))) { n = { k: '*', a: n, b: unary(), implicit: true }; continue; }
+      break;
+    }
+    return n;
+  }
+  function unary() { if (peek() && peek().t === '-') { p++; return { k: 'neg', a: unary() }; } if (peek() && peek().t === '+') { p++; return unary(); } return power(); }
+  function power() {
+    let b = postfix();
+    if (peek() && peek().t === '^') { p++; return { k: '^', a: b, b: unary() }; }
+    return b;
+  }
+  function postfix() { let n = primary(); while (peek() && peek().t === 'sup') n = { k: '^', a: n, b: { k: 'n', v: tk[p++].v, raw: String(tk[p - 1].v) } }; return n; }
+  function primary() {
+    const q = peek(); if (!q) throw new Error('Η παράσταση δεν είναι πλήρης');
+    if (q.t === 'n') { p++; return { k: 'n', v: q.v, raw: q.raw }; }
+    if (q.t === '(') { p++; const e = expr(); eat(')'); return { k: 'par', a: e }; }
+    if (q.t === 'sqrt') { p++; if (peek() && peek().t === '(') { p++; const e = expr(); eat(')'); return { k: 'sqrt', a: e }; } return { k: 'sqrt', a: postfix() }; }
+    throw new Error('Περίσσευε ή λείπει κάποιο σύμβολο');
+  }
+  if (!tk.length) throw new Error('Γράψε μια παράσταση');
+  const r = expr(); if (p < tk.length) throw new Error(tk[p].t === ')' ? 'Περισσεύει μια παρένθεση «)»' : 'Περίσσευε κάποιο σύμβολο');
+  return r;
+}
+function evalNode(n) {
+  switch (n.k) {
+    case 'n': return n.v;
+    case 'par': return evalNode(n.a);
+    case 'neg': return -evalNode(n.a);
+    case '+': return evalNode(n.a) + evalNode(n.b);
+    case '-': return evalNode(n.a) - evalNode(n.b);
+    case '*': return evalNode(n.a) * evalNode(n.b);
+    case '/': case ':': { const d = evalNode(n.b); if (Math.abs(d) < 1e-12) throw new Error('Διαίρεση με το μηδέν'); return evalNode(n.a) / d; }
+    case '^': return Math.pow(evalNode(n.a), evalNode(n.b));
+    case 'sqrt': { const v = evalNode(n.a); if (v < 0) throw new Error('Ρίζα αρνητικού αριθμού'); return Math.sqrt(v); }
+  }
+  throw new Error('Άγνωστη πράξη');
+}
+const evalExpr = s => evalNode(parseExpr(s));
+function renderNode(n) {
+  switch (n.k) {
+    case 'n': return n.raw ?? num(n.v);
+    case 'par': return `(${renderNode(n.a)})`;
+    case 'neg': return `−${renderNode(n.a)}`;
+    case '+': return `${renderNode(n.a)} + ${renderNode(n.b)}`;
+    case '-': return `${renderNode(n.a)} − ${renderNode(n.b)}`;
+    case '*': return n.implicit ? `${renderNode(n.a)}${renderNode(n.b)}` : `${renderNode(n.a)} · ${renderNode(n.b)}`;
+    case ':': return `${renderNode(n.a)} : ${renderNode(n.b)}`;
+    case '/': { const strip = x => x.k === 'par' ? x.a : x; return fr(renderNode(strip(n.a)), renderNode(strip(n.b))); }
+    case '^': return pw(renderNode(n.a), renderNode(n.b.k === 'par' ? n.b.a : n.b));
+    case 'sqrt': return sq(renderNode(n.a.k === 'par' ? n.a.a : n.a));
+  }
+  return '';
+}
+
+/* =====================================================================
+   ΚΑΤΑΣΤΑΣΗ, ΡΥΘΜΙΣΕΙΣ, ΑΠΟΘΗΚΕΥΣΗ
+   ===================================================================== */
+const LS = { set: 'mathclock-settings-v1', mine: 'mathclock-mine-v1', score: 'mathclock-score-v1', log: 'mathclock-log-v1' };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const settings = Object.assign({
+  level: 'DG', cats: { arith: true, frac: true, pow: true, alg: true, geo: true, prob: true, calc: true },
+  mine: 'mix', nums: true, sec: true, digital: true, requireJust: true, student: ''
+}, store.get(LS.set, {}));
+settings.cats = Object.assign({ arith: true, frac: true, pow: true, alg: true, geo: true, prob: true, calc: true }, settings.cats);
+let mine = store.get(LS.mine, []);
+let score = store.get(LS.score, { right: 0 });
+const puzzles = {};          // ώρα -> γρίφος
+const recent = {};           // ώρα -> πρόσφατοι γεννήτορες (για ποικιλία)
+let selected = null;         // επιλεγμένη ώρα
+let offsetMs = 0;            // για τη δοκιμή «+1 ώρα»
+let lastHour = null;
+/* Παιχνίδι τοποθέτησης: ενεργό όταν δεν εμφανίζονται οι αριθμοί.
+   slotOf[h] = θέση (1–12) όπου βρίσκεται τώρα ο γρίφος με αποτέλεσμα h· placed[h] = μπήκε στη σωστή θέση. */
+let slotOf = {}, placed = {};
+const shuffleMode = () => !settings.nums;
+
+function saveSettings() { store.put(LS.set, settings); }
+const levelOk = g => settings.level === 'DG' || g.lv.includes(settings.level);
+function genAllowed(g) { return !!settings.cats[g.cat] && levelOk(g); }
+function makeCustom(m) {
+  if (m.type === 'expr') {
+    let html;
+    try { html = renderNode(parseExpr(m.expr)); } catch (e) { html = esc(m.expr); }
+    return { html, hints: m.hint ? [esc(m.hint)] : ['Θυμήσου τη σειρά των πράξεων: παρενθέσεις, δυνάμεις/ρίζες, πολλαπλασιασμοί/διαιρέσεις, προσθέσεις/αφαιρέσεις.'],
+      steps: m.sol ? m.sol.split('\n').filter(Boolean).map(esc) : [`Το αποτέλεσμα είναι ${m.hour}.`], mistakes: [], cat: 'mine', lv: 'mine', gid: 'mine-' + m.id };
+  }
+  return { txt: esc(m.text).replace(/\n/g, '<br>'), short: esc(m.text.length > 70 ? m.text.slice(0, 67) + '…' : m.text), ask: Q,
+    hints: m.hint ? [esc(m.hint)] : ['Διάβασε προσεκτικά τι ζητείται και γράψε τι γνωρίζεις.'],
+    steps: m.sol ? m.sol.split('\n').filter(Boolean).map(esc) : [`Η απάντηση είναι ${m.hour}.`], mistakes: [], cat: 'mine', lv: 'mine', gid: 'mine-' + m.id };
+}
+function newPuzzle(h) {
+  const myOnes = mine.filter(m => m.hour === h);
+  const useMine = settings.mine !== 'off' && myOnes.length && (settings.mine === 'only' || Math.random() < Math.min(0.5, 0.2 + 0.1 * myOnes.length));
+  const rec = recent[h] || (recent[h] = []);
+  if (useMine) {
+    const pool = myOnes.filter(m => !rec.includes('mine-' + m.id));
+    const m = pick(pool.length ? pool : myOnes);
+    const pz = makeCustom(m);
+    rec.push(pz.gid); if (rec.length > 6) rec.shift();
+    return finalize(pz, h);
+  }
+  let gens = GEN.filter(genAllowed);
+  if (!gens.length) gens = GEN.filter(levelOk);
+  if (!gens.length) gens = GEN.slice();
+  for (let tries = 0; tries < 200; tries++) {
+    const fresh = gens.filter(g => !rec.includes(g.id));
+    const g = pick(fresh.length ? fresh : gens);
+    const pz = g.f(h);
+    if (!pz) continue;
+    if (pz.calc) { const v = evalExpr(pz.calc); if (Math.abs(v - h) > 1e-9) { console.warn('Λάθος γρίφος', g.id, pz.calc, v); continue; } }
+    if (pz.val !== undefined && !(Math.abs(pz.val - h) < 1e-9)) { console.warn('Λάθος γρίφος', g.id, pz.val); continue; }
+    pz.cat = g.cat; pz.lv = g.lv; pz.gid = g.id;
+    rec.push(g.id); if (rec.length > 6) rec.shift();
+    return finalize(pz, h);
+  }
+  return finalize({ html: `${h} · 1`, hints: ['Κάθε αριθμός επί 1 μένει ίδιος.'], steps: [`${h} · 1 = ${h}`], cat: 'arith', lv: 'D', gid: 'X' }, h);
+}
+function finalize(pz, h) {
+  pz.hour = h; pz.ans = h; pz.solved = false; pz.hintIdx = 0; pz.tries = 0;
+  pz.answered = false; pz.justified = false; pz.viewed = false; pz.just = null; pz.jm = 'explain';
+  // κρατάμε μόνο λάθη που δίνουν διαφορετικό αποτέλεσμα από τη σωστή απάντηση
+  pz.mistakes = (pz.mistakes || []).filter(m => isFinite(m.v) && Math.abs(m.v - h) > 1e-9);
+  return pz;
+}
+
+/* =====================================================================
+   ΡΟΛΟΪ: ΣΧΕΔΙΑΣΗ
+   ===================================================================== */
+const face = $('face'), wrap = $('clockWrap');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, at, parent) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+const CX = 500, CY = 500, RF = 262;   // κέντρο & ακτίνα καντράν
+const BADGE_R = 41.5;                  // θέση πλακιδίων (% του πλάτους από το κέντρο)
+let H_hour, H_min, H_sec, numEls = [], digitalEl;
+function buildFace() {
+  face.innerHTML = '';
+  const defs = el('defs', {}, face);
+  const gr = el('radialGradient', { id: 'gFace', cx: '50%', cy: '42%', r: '65%' }, defs);
+  el('stop', { offset: '0', 'stop-color': '#ffffff' }, gr); el('stop', { offset: '1', 'stop-color': '#f2efe6' }, gr);
+  const gr2 = el('linearGradient', { id: 'gRim', x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+  el('stop', { offset: '0', 'stop-color': '#3f4b52' }, gr2); el('stop', { offset: '1', 'stop-color': '#1f2a2a' }, gr2);
+  const sh = el('filter', { id: 'fShadow', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+  el('feDropShadow', { dx: 0, dy: 6, stdDeviation: 8, 'flood-opacity': .25 }, sh);
+  // ποδιά από το κέντρο προς τα πλακίδια
+  const spokes = el('g', { id: 'spokes' }, face);
+  for (let h = 1; h <= 12; h++) {
+    const a = h * 30 * Math.PI / 180, x1 = CX + (RF + 22) * Math.sin(a), y1 = CY - (RF + 22) * Math.cos(a);
+    const x2 = CX + (BADGE_R * 10 - 85) * Math.sin(a), y2 = CY - (BADGE_R * 10 - 85) * Math.cos(a);
+    el('line', { x1, y1, x2, y2, stroke: '#c9d3d3', 'stroke-width': 3, 'stroke-dasharray': '2 8', 'stroke-linecap': 'round', 'data-sp': h }, spokes);
+  }
+  el('circle', { cx: CX, cy: CY, r: RF + 22, fill: 'url(#gRim)', filter: 'url(#fShadow)' }, face);
+  el('circle', { cx: CX, cy: CY, r: RF + 6, fill: '#d9d4c7' }, face);
+  el('circle', { cx: CX, cy: CY, r: RF, fill: 'url(#gFace)' }, face);
+  const ticks = el('g', {}, face);
+  for (let i = 0; i < 60; i++) {
+    const a = i * 6 * Math.PI / 180, big = i % 5 === 0, r1 = RF - 8, r2 = RF - (big ? 38 : 20);
+    el('line', { x1: CX + r1 * Math.sin(a), y1: CY - r1 * Math.cos(a), x2: CX + r2 * Math.sin(a), y2: CY - r2 * Math.cos(a), stroke: big ? '#1f2a2a' : '#7a8585', 'stroke-width': big ? 7 : 3, 'stroke-linecap': 'round' }, ticks);
+  }
+  const nums = el('g', { id: 'nums' }, face);
+  numEls = [];
+  for (let h = 1; h <= 12; h++) {
+    const a = h * 30 * Math.PI / 180, r = RF - 72;
+    const t = el('text', { x: CX + r * Math.sin(a), y: CY - r * Math.cos(a) + 19, 'text-anchor': 'middle', 'font-size': 56, 'font-weight': 700, 'font-family': 'Noto Serif, Georgia, serif', fill: '#1f2a2a' }, nums);
+    t.textContent = h;
+    numEls[h] = t;
+  }
+  digitalEl = el('text', { x: CX, y: CY + 112, 'text-anchor': 'middle', 'font-size': 30, 'font-family': 'Noto Sans, Arial, sans-serif', fill: '#5d6666', 'letter-spacing': 2 }, face);
+  const lbl = el('text', { x: CX, y: CY - 100, 'text-anchor': 'middle', 'font-size': 26, 'font-style': 'italic', 'font-family': 'Noto Serif, Georgia, serif', fill: '#8a9393' }, face);
+  lbl.textContent = 'π · r² · √x';
+  // δείκτες
+  H_hour = el('g', {}, face);
+  el('line', { x1: CX, y1: CY + 30, x2: CX, y2: CY - 140, stroke: '#1f2a2a', 'stroke-width': 17, 'stroke-linecap': 'round' }, H_hour);
+  H_min = el('g', {}, face);
+  el('line', { x1: CX, y1: CY + 38, x2: CX, y2: CY - 212, stroke: '#2b3a3a', 'stroke-width': 10, 'stroke-linecap': 'round' }, H_min);
+  H_sec = el('g', {}, face);
+  el('line', { x1: CX, y1: CY + 52, x2: CX, y2: CY - 228, stroke: '#d4485a', 'stroke-width': 4, 'stroke-linecap': 'round' }, H_sec);
+  el('circle', { cx: CX, cy: CY - 180, r: 10, fill: '#d4485a' }, H_sec);
+  el('circle', { cx: CX, cy: CY, r: 17, fill: '#1f2a2a' }, face);
+  el('circle', { cx: CX, cy: CY, r: 7, fill: '#d4485a' }, face);
+  applyClockOptions();
+}
+function applyClockOptions() {
+  if (numEls.length) for (let h = 1; h <= 12; h++) numEls[h].style.display = (settings.nums || placed[h]) ? '' : 'none';
+  H_sec.style.display = settings.sec ? '' : 'none';
+  digitalEl.style.display = settings.digital ? '' : 'none';
+}
+
+/* ---------- Πλακίδια ---------- */
+const badgeEls = {};
+function buildBadges() {
+  for (let h = 1; h <= 12; h++) {
+    const b = document.createElement('button');
+    b.className = 'badge'; b.type = 'button';
+    slotOf[h] = h;
+    b.addEventListener('click', () => { if (dragJustEnded) return; selectHour(h); });
+    b.addEventListener('pointerdown', e => startDrag(e, h));
+    wrap.appendChild(b);
+    badgeEls[h] = b;
+    positionBadge(h);
+  }
+  ring = document.createElement('div'); ring.className = 'dropRing'; wrap.appendChild(ring);
+}
+const slotXY = k => { const a = k * 30 * Math.PI / 180; return [50 + BADGE_R * Math.sin(a), 50 - BADGE_R * Math.cos(a)]; };
+function positionBadge(h) { const [x, y] = slotXY(slotOf[h]); badgeEls[h].style.left = x + '%'; badgeEls[h].style.top = y + '%'; }
+const hourAtSlot = k => { for (let h = 1; h <= 12; h++) if (slotOf[h] === k) return h; return k; };
+const isLocked = h => shuffleMode() && !placed[h] && !(puzzles[h].solved || puzzles[h].answered);
+const isMovable = h => shuffleMode() && !placed[h] && (puzzles[h].solved || puzzles[h].answered);
+
+/* ---------- Ανακάτεμα & τοποθέτηση ---------- */
+function shuffleSlots() {
+  // τυχαία μετάθεση χωρίς κανέναν γρίφο στη σωστή του θέση
+  let perm;
+  do { perm = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; for (let i = 11; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; } }
+  while (perm.some((k, i) => k === i + 1));
+  for (let h = 1; h <= 12; h++) { slotOf[h] = perm[h - 1]; placed[h] = false; }
+}
+function setupBoard(animate) {
+  if (shuffleMode()) shuffleSlots();
+  else for (let h = 1; h <= 12; h++) { slotOf[h] = h; placed[h] = false; }
+  for (let h = 1; h <= 12; h++) {
+    const b = badgeEls[h]; if (!b) continue;
+    b.classList.toggle('slide', !!animate); positionBadge(h);
+    if (animate) setTimeout(() => b.classList.remove('slide'), 500);
+  }
+  applyClockOptions(); highlightCurrent();
+}
+let drag = null, dragJustEnded = false, ring = null;
+function startDrag(e, h) {
+  if (!isMovable(h) || e.button > 0) return;
+  const r = wrap.getBoundingClientRect(), b = badgeEls[h];
+  const [x0, y0] = slotXY(slotOf[h]);
+  drag = { h, id: e.pointerId, sx: e.clientX, sy: e.clientY, x0, y0, W: r.width, moved: false };
+  b.setPointerCapture(e.pointerId);
+  b.addEventListener('pointermove', moveDrag); b.addEventListener('pointerup', endDrag); b.addEventListener('pointercancel', endDrag);
+}
+function nearestSlot(x, y) {
+  let best = null, bd = 1e9;
+  for (let k = 1; k <= 12; k++) { const [sx, sy] = slotXY(k), d = Math.hypot(sx - x, sy - y); if (d < bd) { bd = d; best = k; } }
+  return bd < 13 ? best : null;
+}
+function moveDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = (e.clientX - drag.sx) / drag.W * 100, dy = (e.clientY - drag.sy) / drag.W * 100;
+  if (!drag.moved && Math.hypot(dx, dy) < 1.2) return;
+  const b = badgeEls[drag.h];
+  if (!drag.moved) { drag.moved = true; b.classList.add('dragging'); }
+  const x = drag.x0 + dx, y = drag.y0 + dy;
+  b.style.left = x + '%'; b.style.top = y + '%';
+  const k = nearestSlot(x, y);
+  if (k && k !== slotOf[drag.h]) { const [rx, ry] = slotXY(k); ring.style.left = rx + '%'; ring.style.top = ry + '%'; ring.style.display = 'block'; ring.classList.remove('bad'); }
+  else ring.style.display = 'none';
+}
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const { h, moved } = drag, b = badgeEls[h];
+  b.removeEventListener('pointermove', moveDrag); b.removeEventListener('pointerup', endDrag); b.removeEventListener('pointercancel', endDrag);
+  ring.style.display = 'none';
+  drag = null;
+  if (!moved) return;                       // απλό πάτημα: το χειρίζεται το click
+  dragJustEnded = true; setTimeout(() => dragJustEnded = false, 50);
+  b.classList.remove('dragging');
+  const x = parseFloat(b.style.left), y = parseFloat(b.style.top), k = nearestSlot(x, y);
+  if (k === h) { placeAt(h); return; }
+  // επιστροφή στη θέση του
+  b.classList.add('slide'); positionBadge(h); setTimeout(() => b.classList.remove('slide'), 500);
+  if (k && k !== slotOf[h]) {
+    b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    toast(`Δεν είναι αυτή η θέση. Ποιο ήταν το αποτέλεσμα του γρίφου; Εκεί είναι η θέση του.`);
+  }
+}
+function placeAt(h) {
+  // ο γρίφος h πάει στη θέση h· ο γρίφος που ήταν εκεί πηγαίνει στη θέση που άδειασε
+  const other = hourAtSlot(h), from = slotOf[h];
+  slotOf[other] = from; slotOf[h] = h; placed[h] = true;
+  [h, other].forEach(x => { const bb = badgeEls[x]; bb.classList.add('slide'); positionBadge(x); setTimeout(() => bb.classList.remove('slide'), 500); });
+  const t = numEls[h]; t.style.display = ''; t.classList.remove('numPop'); void t.getBBox(); t.classList.add('numPop');
+  highlightCurrent();
+  renderBadge(h); renderBadge(other); updateScore();
+  const n = placedCount();
+  toast(n === 12 ? '🏆 Όλοι οι γρίφοι στη θέση τους! Το ρολόι απέκτησε ξανά όλους τους αριθμούς του.' : `✔ Σωστή θέση! Εμφανίστηκε το ${h} στο ρολόι (${n}/12).`);
+  if (selected === h) renderPanel();
+}
+const placedCount = () => Object.values(placed).filter(Boolean).length;
+function badgeHTML(pz) {
+  let inner = '';
+  if (pz.fig) inner += `<div class="fig">${pz.fig}</div>`;
+  if (pz.short) inner += `<div class="m sh">${pz.short}</div>`;
+  else if (pz.html) inner += `<div class="m">${pz.html}${pz.ask ? '' : ` = ${Q}`}</div>`;
+  if (pz.ask && !pz.short && pz.html) inner += `<div class="q m">${pz.ask}</div>`;
+  if (pz.fig && !pz.short && !pz.html) inner += `<div class="q m">${pz.ask || Q}</div>`;
+  return inner + `<span class="help" aria-hidden="true">💡</span>`;
+}
+function renderBadge(h) {
+  const b = badgeEls[h], pz = puzzles[h];
+  const sm = shuffleMode(), lk = isLocked(h), mv = isMovable(h);
+  const chip = lk ? '🔒' : mv ? '✋' : pz.solved ? '✓' : pz.viewed ? '📖' : (pz.answered && !pz.justified) ? '✍️' : (sm && placed[h]) ? h : '?';
+  b.innerHTML = `<span class="chip" aria-hidden="true">${chip}</span>` + badgeHTML(pz) + (lk ? '<span class="lk" title="Κλειδωμένος: λύσε τον για να τον μετακινήσεις">🔒</span>' : mv ? '<span class="lk" title="Σύρε τον στη σωστή θέση">✋</span>' : '');
+  b.classList.toggle('solved', pz.solved && !pz.viewed);
+  b.classList.toggle('helped', pz.viewed);
+  b.classList.toggle('pending', pz.answered && !pz.justified && !mv);
+  b.classList.toggle('sel', selected === h);
+  b.classList.toggle('cur', h === curHour() && (!sm || placed[h]));
+  b.classList.toggle('locked', lk);
+  b.classList.toggle('movable', mv);
+  b.classList.toggle('placed', sm && !!placed[h] && !pz.solved && !pz.viewed && !(pz.answered && !pz.justified));
+  // αν ξεκλειδώσει ενώ ήδη βρίσκεται στη σωστή θέση (μετά από ανταλλαγή), τοποθετείται αυτόματα
+  if (mv && slotOf[h] === h && !b._auto) { b._auto = true; setTimeout(() => { b._auto = false; if (isMovable(h) && slotOf[h] === h) placeAt(h); }, 700); }
+  b.setAttribute('aria-label', sm && !placed[h] ? `Γρίφος στη θέση ${slotOf[h]}${lk ? ', κλειδωμένος' : ', έτοιμος να μετακινηθεί'}` : `Γρίφος για τις ${h}${pz.solved ? ', λυμένος' : ''}`);
+}
+function renderAllBadges() { for (let h = 1; h <= 12; h++) renderBadge(h); updateScore(); }
+
+/* =====================================================================
+   ΩΡΑ
+   ===================================================================== */
+const nowDate = () => new Date(Date.now() + offsetMs);
+function curHour() { const h = nowDate().getHours() % 12; return h === 0 ? 12 : h; }
+const pad = n => String(n).padStart(2, '0');
+function tick() {
+  const d = nowDate();
+  const ms = d.getMilliseconds(), s = d.getSeconds() + ms / 1000, m = d.getMinutes() + s / 60, hh = (d.getHours() % 12) + m / 60;
+  H_hour.setAttribute('transform', `rotate(${hh * 30} ${CX} ${CY})`);
+  H_min.setAttribute('transform', `rotate(${m * 6} ${CX} ${CY})`);
+  H_sec.setAttribute('transform', `rotate(${s * 6} ${CX} ${CY})`);
+  const txt = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  if (digitalEl.textContent !== txt) {
+    digitalEl.textContent = txt;
+    $('nowTxt').innerHTML = `Ώρα συσκευής: <b>${pad(d.getHours())}:${pad(d.getMinutes())}</b>${offsetMs ? ' <span style="color:#b02a3c">(δοκιμή)</span>' : ''} · ο γρίφος της ώρας είναι δίπλα στο <b>${curHour()}</b>`;
+  }
+  const ch = curHour();
+  if (ch !== lastHour) onHourChange(ch, lastHour !== null);
+  requestAnimationFrame(tick);
+}
+function onHourChange(h, announce) {
+  const prev = lastHour;
+  lastHour = h;
+  highlightCurrent();
+  if (announce) {
+    puzzles[h] = newPuzzle(h);
+    if (prev) renderBadge(prev);
+    renderBadge(h);
+    const hidden = shuffleMode() && !placed[h];
+    if (!hidden) { const b = badgeEls[h]; b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); }
+    toast(hidden ? '🕐 Νέα ώρα! Ένας από τους κλειδωμένους γρίφους άλλαξε.' : `🕐 Νέα ώρα, νέος γρίφος! Δες δίπλα στο ${h}.`);
+    if (selected === h) renderPanel();
+  } else renderAllBadges();
+  updateScore();
+}
+
+function highlightCurrent() {
+  const h = curHour();
+  numEls.forEach((t, i) => { if (t) { t.setAttribute('fill', i === h ? '#c27a00' : '#1f2a2a'); } });
+  face.querySelectorAll('[data-sp]').forEach(l => l.setAttribute('stroke', +l.dataset.sp === h ? '#e0a93a' : '#c9d3d3'));
+}
+
+/* =====================================================================
+   ΠΑΝΕΛ ΓΡΙΦΟΥ
+   ===================================================================== */
+function selectHour(h) {
+  selected = h; renderAllBadges(); renderPanel();
+  if (isCompact()) { const r = $('panel').getBoundingClientRect(); if (r.top > innerHeight * 0.55) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else if (innerWidth < 980) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function renderPanel() {
+  const P = $('panel');
+  if (!selected) {
+    P.innerHTML = `<h2>Πώς παίζεται</h2>
+      <div class="empty">
+        <p>Δίπλα σε κάθε αριθμό του ρολογιού υπάρχει ένας <b>γρίφος</b>. Το αποτέλεσμά του είναι ακριβώς η ώρα δίπλα στην οποία βρίσκεται.</p>
+        <p>Αφού η απάντηση «φαίνεται» από τη θέση του γρίφου, <b>αυτό που μετράει είναι ο τρόπος</b>: μετά τη σωστή απάντηση εξηγείς πώς τη βρήκες ή γράφεις μια <b>δεύτερη παράσταση</b> με το ίδιο αποτέλεσμα.</p>
+        <p>Πάτησε σε έναν γρίφο για να τον λύσεις. Αν κολλήσεις, πάτησε <b>💡 Βοήθεια</b>.</p>
+        <p>Ο <b>γρίφος της ώρας</b> (με κίτρινο) είναι δίπλα στην τρέχουσα ώρα και αλλάζει κάθε φορά που αλλάζει η ώρα.</p>
+        ${shuffleMode() ? `<p class="note" style="font-size:15px">🔀 <b>Ρολόι χωρίς αριθμούς:</b> οι γρίφοι είναι ανακατεμένοι και κλειδωμένοι 🔒. Λύσε έναν για να ξεκλειδώσει ✋ και σύρε τον στη θέση της ώρας που βρήκες. Όταν μπει στη σωστή θέση, εμφανίζεται ο αριθμός στο ρολόι. Τοποθετήθηκαν: <b>${placedCount()}/12</b>.</p>` : ''}
+        <p>Στο <b>⚙️ Ρυθμίσεις</b> διαλέγεις επίπεδο και είδη γρίφων. Στο <b>✏️ Οι γρίφοι μου</b> φτιάχνεις δικούς σου.</p>
+      </div>
+      <div class="row"><button class="btnP" id="startCur">Λύσε τον γρίφο της ώρας</button></div>`;
+    $('startCur').onclick = () => selectHour(shuffleMode() && !placed[curHour()] ? hourAtSlot(curHour()) : curHour());
+    if (shuffleMode()) $('startCur').textContent = 'Ξεκίνα από τον γρίφο στη θέση ' + curHour();
+    return;
+  }
+  const h = selected, pz = puzzles[h];
+  const done = pz.solved || pz.viewed;
+  const lvTxt = pz.lv === 'mine' ? '' : [['D', 'lvD', 'Δημοτικό'], ['G', 'lvG', 'Γυμνάσιο'], ['L', 'lvL', 'Λύκειο']].filter(x => pz.lv.includes(x[0])).map(x => `<span class="cat ${x[1]}">${x[2]}</span>`).join('');
+  let body = '';
+  if (pz.txt) body += `<div class="txt">${pz.txt}</div>`;
+  if (pz.fig) body += `<div class="fig">${pz.fig}</div>`;
+  if (pz.html) body += `<div class="expr m">${pz.html}${pz.ask ? '' : ` = ${Q}`}</div>`;
+  if (pz.ask) body += `<div class="expr m" style="font-size:24px">${pz.ask}</div>`;
+  const lockAns = pz.solved || (pz.answered && !pz.justified);
+  P.innerHTML = `
+    <h2>Γρίφος για τις <span class="hourChip">${done ? h : '?'}</span>${h === curHour() && (!shuffleMode() || placed[h]) ? '<span class="cat" style="background:#fbeed3;color:#8a5f10">γρίφος της ώρας</span>' : ''}</h2>
+    ${shuffleMode() && !placed[h] ? `<div class="note" style="margin:4px 0 8px">${isLocked(h) ? `🔒 Ο γρίφος βρίσκεται στη θέση ${slotOf[h]} και είναι κλειδωμένος. Λύσε τον για να ξεκλειδώσει.` : `🔓 Ξεκλείδωσε! <b>Σύρε τον</b> από τη θέση ${slotOf[h]} στη θέση του ${h} πάνω στο ρολόι.`}</div>` : ''}
+    <div class="cats"><span class="cat">${CAT_NAME[pz.cat] || ''}</span>${lvTxt}</div>
+    <div class="riddle">${body}</div>
+    <div class="answer">
+      <input type="text" id="ans" inputmode="decimal" placeholder="Η απάντησή σου" autocomplete="off" ${lockAns ? `value="${h}" disabled` : ''}>
+      <button class="btnP" id="btnCheck" ${lockAns ? 'disabled' : ''}>Έλεγχος</button>
+    </div>
+    <div class="row">
+      <button class="sbtn" id="btnHint" ${done || pz.answered ? 'disabled' : ''}>💡 Βοήθεια ${pz.hints.length > 1 ? `(${Math.min(pz.hintIdx, pz.hints.length)}/${pz.hints.length})` : ''}</button>
+      <button class="sbtn" id="btnSol">📖 Λύση${settings.requireJust && !pz.justified ? ' 🔒' : ''}</button>
+      <button class="sbtn" id="btnAnother">🔄 Άλλος γρίφος</button>
+    </div>
+    <div class="row" style="justify-content:space-between">
+      <button class="sbtn" id="btnPrev">◀ ${navLabel(h, -1)}</button>
+      <button class="sbtn" id="btnNext">${navLabel(h, 1)} ▶</button>
+    </div>
+    <div class="fb" id="fbHint"></div>
+    <div id="justBox"></div>
+    <div class="fb" id="fb"></div>`;
+  if (pz.hintIdx && !done) showHints();
+  if (pz.solved) showSolved(false);
+  else if (pz.viewed) showSolution();
+  else if (pz.answered && !pz.justified) openJust('answered');
+  else if (pz.justMode === 'stuck') openJust('stuck');
+  const ans = $('ans');
+  if (!lockAns && !pz.viewed) setTimeout(() => ans.focus({ preventScroll: true }), 30);
+  ans.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  $('btnCheck').onclick = check;
+  $('btnHint').onclick = () => { pz.hintIdx = Math.min(pz.hintIdx + 1, pz.hints.length); showHints(); $('btnHint').innerHTML = `💡 Βοήθεια ${pz.hints.length > 1 ? `(${pz.hintIdx}/${pz.hints.length})` : ''}`; };
+  $('btnSol').onclick = () => {
+    if (!settings.requireJust || pz.justified) { pz.viewed = pz.viewed || !pz.solved; showSolution(); if (!pz.solved) { renderBadge(h); } return; }
+    if (pz.answered) { openJust('answered'); return; }
+    pz.justMode = 'stuck'; openJust('stuck');
+  };
+  $('btnAnother').onclick = () => { puzzles[h] = newPuzzle(h); renderBadge(h); renderPanel(); updateScore(); };
+  $('btnPrev').onclick = () => selectHour(navTarget(h, -1));
+  $('btnNext').onclick = () => selectHour(navTarget(h, 1));
+}
+// πλοήγηση: με τη σειρά των θέσεων πάνω στο ρολόι (στο ανακάτεμα, όχι με την ώρα-απάντηση)
+const stepSlot = (k, d) => ((k - 1 + d + 12) % 12) + 1;
+const navTarget = (h, d) => shuffleMode() ? hourAtSlot(stepSlot(slotOf[h], d)) : stepSlot(h, d);
+const navLabel = (h, d) => shuffleMode() ? `θέση ${stepSlot(slotOf[h], d)}` : stepSlot(h, d);
+function showHints() {
+  const pz = puzzles[selected], box = $('fbHint');
+  const hs = pz.hints.slice(0, pz.hintIdx);
+  box.className = 'fb hint show';
+  box.innerHTML = `<b>💡 Βοήθεια</b><ol>${hs.map(x => `<li class="m" style="white-space:normal;font-family:inherit">${x}</li>`).join('')}</ol>`;
+}
+function stepsHTML(pz) { return `<ol>${pz.steps.map(x => `<li style="white-space:normal">${x}</li>`).join('')}</ol>`; }
+function showSolution() {
+  const pz = puzzles[selected], box = $('fb');
+  box.className = 'fb hint show';
+  box.innerHTML = `<b>📖 Λύση βήμα βήμα</b>${stepsHTML(pz)}
+    <div>Άρα η απάντηση είναι <b>${pz.ans}</b>: γι' αυτό ο γρίφος είναι δίπλα στο ${pz.ans}.</div>
+    ${pz.just ? justEcho(pz) : ''}
+    ${!pz.solved ? '<div class="note">Είδες τη λύση πριν βρεις την απάντηση. Δοκίμασε τώρα έναν «🔄 Άλλο γρίφο» της ίδιας ώρας!</div>' : ''}`;
+}
+function justEcho(pz) {
+  if (!pz.just) return '';
+  if (pz.just.type === 'second') return `<div style="margin-top:8px"><b>Η δεύτερη λύση σου:</b> <span class="m">${pz.just.html} = ${pz.ans}</span> ✔</div>`;
+  return `<div style="margin-top:8px"><b>Η εξήγησή σου:</b> «${esc(pz.just.text)}»</div>`;
+}
+
+/* ---------- Εξήγηση ή δεύτερη λύση πριν από τη λύση ---------- */
+function openJust(mode) {
+  const pz = puzzles[selected], h = selected, box = $('justBox');
+  pz.jm = pz.jm || 'explain';
+  const title = mode === 'answered'
+    ? `✔ Σωστή απάντηση! Πριν δεις τη λύση: <u>δείξε πώς το βρήκες</u>.`
+    : `🔒 Για να δεις τη λύση, δείξε πρώτα τι δοκίμασες.`;
+  const intro = mode === 'answered'
+    ? `Ο γρίφος είναι δίπλα στο ${h}, οπότε η απάντηση «φαίνεται». Αυτό που μετράει είναι ο τρόπος. Διάλεξε ένα από τα δύο:`
+    : `Γράψε τι δοκίμασες και πού κόλλησες, ή φτιάξε μια άλλη παράσταση που κάνει ${h}.`;
+  box.innerHTML = `<div class="just">
+    <b>${title}</b><p>${intro}</p>
+    <div class="seg" id="jSeg">
+      <button data-jm="explain" class="${pz.jm === 'explain' ? 'on' : ''}">✍️ ${mode === 'answered' ? 'Εξήγησε πώς το βρήκες' : 'Τι δοκίμασα'}</button>
+      <button data-jm="second" class="${pz.jm === 'second' ? 'on' : ''}">➕ Δεύτερη λύση</button>
+    </div>
+    <div id="jExplain" style="${pz.jm === 'explain' ? '' : 'display:none'}">
+      <textarea id="jText" placeholder="${mode === 'answered' ? 'π.χ. «Πρώτα έκανα την παρένθεση: 3 + 4 = 7. Μετά 7 × 2 = 14 και 14 − 2 = 12.»' : 'π.χ. «Έκανα 5 × 3 = 15 αλλά μετά δεν ήξερα αν προσθέτω ή αφαιρώ…»'}">${esc(pz.draftText || '')}</textarea>
+    </div>
+    <div id="jSecond" style="${pz.jm === 'second' ? '' : 'display:none'}">
+      <div class="note" style="margin-top:6px">Γράψε μια <b>διαφορετική</b> παράσταση που να κάνει <b>${h}</b>. Μπορείς να χρησιμοποιήσεις + − * / : ^ sqrt( ) και παρενθέσεις.</div>
+      <input type="text" id="jExpr" placeholder="π.χ. ${h === 10 ? '4 * 3 − 1' : '4 * 3 − 2'}  (σύνταξη, όχι η απάντηση)" autocomplete="off" value="${esc(pz.draftExpr || '')}">
+      <div class="prev" id="jPrev"></div>
+    </div>
+    <div class="row"><button class="btnP" id="jSend">Υποβολή</button>${mode === 'stuck' ? '<button class="sbtn" id="jCancel">Άκυρο</button>' : ''}</div>
+    <div class="fb" id="jFb"></div>
+  </div>`;
+  box.querySelectorAll('[data-jm]').forEach(b => b.onclick = () => { pz.jm = b.dataset.jm; openJust(mode); });
+  const t = $('jText'), x = $('jExpr');
+  t.addEventListener('input', () => pz.draftText = t.value);
+  x.addEventListener('input', () => { pz.draftExpr = x.value; previewSecond(); });
+  x.addEventListener('keydown', e => { if (e.key === 'Enter') submitJust(mode); });
+  previewSecond();
+  $('jSend').onclick = () => submitJust(mode);
+  const c = $('jCancel'); if (c) c.onclick = () => { pz.justMode = null; box.innerHTML = ''; };
+  setTimeout(() => (pz.jm === 'explain' ? t : x).focus({ preventScroll: true }), 30);
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function previewSecond() {
+  const x = $('jExpr'), pv = $('jPrev'); if (!x || !pv) return;
+  const s = x.value.trim();
+  if (!s) { pv.innerHTML = '<span class="muted" style="font-size:14px">Εδώ θα δεις την παράστασή σου.</span>'; return; }
+  try { const n = parseExpr(s); pv.innerHTML = `<span class="m">${renderNode(n)} = ${num(Math.round(evalNode(n) * 1e6) / 1e6)}</span>`; }
+  catch (e) { pv.innerHTML = `<span class="muted" style="font-size:14px">${esc(e.message)}</span>`; }
+}
+// αριθμοί που υπολογίζονται στα ενδιάμεσα βήματα (όχι τα δεδομένα του γρίφου, όχι η απάντηση)
+function plain(s) {
+  let t = String(s || '');
+  for (let i = 0; i < 3; i++) t = t.replace(/<span class="fr"><span>((?:(?!<span class="fr">).)*?)<\/span><span>((?:(?!<span class="fr">).)*?)<\/span><\/span>/g, '($1)/($2)');
+  return t.replace(/<span class="box"><\/span>/g, '□').replace(/<sup>(.*?)<\/sup>/g, '^$1').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+}
+const numsIn = s => (plain(s).match(/\d+(?:[.,]\d+)?/g) || []).map(v => v.replace('.', ','));
+function intermediates(pz) {
+  const given = new Set(numsIn([pz.html, pz.txt, pz.short, pz.ask, pz.fig].join(' ')));
+  return [...new Set(pz.steps.flatMap(numsIn))].filter(v => !given.has(v) && v !== String(pz.ans));
+}
+function judgeExplanation(t, pz, mode) {
+  const s = t.trim(), words = s.split(/\s+/).filter(Boolean);
+  if (s.length < 20 || words.length < 4) return { ok: false, msg: 'Γράψε λίγο περισσότερα: τουλάχιστον μία πρόταση με τα βήματά σου.' };
+  const otherNums = (s.match(/\d+(?:[.,]\d+)?/g) || []).filter(v => v.replace(',', '.') !== String(pz.ans));
+  const hasNum = otherNums.length > 0;
+  const kw = /(πρόσθ|προσθ|αφαίρ|αφαιρ|πολλαπλ|διαίρ|διαιρ|ρίζ|δύναμ|τετράγων|κλάσμ|παρονομ|αριθμητ|εμβαδ|περίμετρ|γων|μοίρ|εξίσωσ|μέλ|αντίστροφ|παρένθ|κύκλ|ακτίν|πλευρ|άθροισ|γινόμ|πηλίκ|διαφορ|μισό|διπλάσ|τριπλάσ|[+×*:÷=\/−-])/i.test(s);
+  const lazy = /(δίπλα|ρολόι|ρολογ|θέση|κοίταξα|φαίνεται|μάντεψα|τυχαία)/i.test(s);
+  if (lazy && !hasNum) return { ok: false, msg: 'Η θέση στο ρολόι δεν είναι εξήγηση 😉 Γράψε τις πράξεις ή τα βήματα που έκανες.' };
+  if (!hasNum && !kw) return { ok: false, msg: 'Γράψε ποιες πράξεις έκανες ή ποιους αριθμούς βρήκες στα ενδιάμεσα βήματα.' };
+  if (mode === 'stuck') return { ok: true, msg: 'Ευχαριστώ! Δες τώρα τη λύση και σύγκρινέ τη με αυτό που δοκίμασες.' };
+  const inter = intermediates(pz).filter(v => new RegExp('(^|[^\\d,.])' + v.replace(/[.,]/g, '[.,]') + '($|[^\\d,.])').test(s));
+  return { ok: true, msg: inter.length ? `Ωραία εξήγηση! Φαίνεται και το ενδιάμεσο αποτέλεσμα ${inter[0]}.` : 'Ευχαριστώ για την εξήγηση! Σύγκρινέ τη με τη λύση παρακάτω.' };
+}
+function canon(n) { return JSON.stringify(n, (k, v) => k === 'raw' || k === 'implicit' ? undefined : v); }
+function countNums(n) { if (!n || typeof n !== 'object') return 0; return (n.k === 'n' ? 1 : 0) + countNums(n.a) + countNums(n.b); }
+const unpar = n => n && n.k === 'par' ? unpar(n.a) : n;
+function isTrivial(n) {
+  n = unpar(n);
+  const val = x => { try { return evalNode(x); } catch (e) { return NaN; } };
+  if ((n.k === '+' || n.k === '-') && (Math.abs(val(n.b)) < 1e-12 || (n.k === '+' && Math.abs(val(n.a)) < 1e-12))) return true;
+  if ((n.k === '*' || n.k === '/' || n.k === ':') && Math.abs(val(n.b) - 1) < 1e-12) return true;
+  if (n.k === '*' && Math.abs(val(n.a) - 1) < 1e-12) return true;
+  if (n.k === '^' && Math.abs(val(n.b) - 1) < 1e-12) return true;
+  return false;
+}
+function judgeSecond(src, pz) {
+  let n, v;
+  try { n = parseExpr(src); v = evalNode(n); } catch (e) { return { ok: false, msg: e.message + '.' }; }
+  if (countNums(n) < 2 || !['+', '-', '*', '/', ':', '^', 'sqrt'].some(k => JSON.stringify(n).includes(`"k":"${k}"`)))
+    return { ok: false, msg: `Γράψε μια παράσταση με πράξεις, όχι μόνο τον αριθμό ${pz.ans}.` };
+  if (Math.abs(v - pz.ans) > 1e-9) return { ok: false, msg: `Η παράστασή σου κάνει ${num(Math.round(v * 1e6) / 1e6)}, όχι ${pz.ans}. Διόρθωσέ τη.` };
+  if (isTrivial(n)) return { ok: false, msg: 'Πολύ εύκολο! Φτιάξε παράσταση χωρίς «+ 0», «× 1» ή «: 1».' };
+  if (pz.calc) { try { if (canon(parseExpr(pz.calc)) === canon(n)) return { ok: false, msg: 'Αυτή είναι η ίδια παράσταση με τον γρίφο. Φτιάξε μια διαφορετική!' }; } catch (e) {} }
+  const ops = new Set((JSON.stringify(n).match(/"k":"([^"]+)"/g) || []).map(x => x.slice(5, -1)).filter(k => !['n', 'par'].includes(k)));
+  const rich = ops.size >= 2 || ops.has('^') || ops.has('sqrt') || ops.has('/');
+  return { ok: true, html: renderNode(n), src, msg: rich ? 'Εξαιρετική δεύτερη λύση, με διαφορετικές πράξεις!' : 'Σωστή δεύτερη λύση! Την επόμενη φορά δοκίμασε να βάλεις δύο διαφορετικές πράξεις.' };
+}
+function submitJust(mode) {
+  const pz = puzzles[selected], h = selected, fb = $('jFb');
+  let r;
+  if (pz.jm === 'second') r = judgeSecond($('jExpr').value, pz);
+  else r = judgeExplanation($('jText').value, pz, mode);
+  if (!r.ok) { fb.className = 'fb no show'; fb.innerHTML = r.msg; return; }
+  pz.justified = true;
+  pz.just = pz.jm === 'second' ? { type: 'second', html: r.html, src: r.src } : { type: 'explain', text: $('jText').value.trim() };
+  pz.justMsg = r.msg;
+  logJust(pz, mode);
+  if (mode === 'answered') {
+    pz.solved = true;
+    if (!pz.viewed) { score.right++; store.put(LS.score, score); }
+    renderBadge(h); updateScore(); renderPanel(); showSolved(true);
+  } else {
+    pz.viewed = true; pz.justMode = null;
+    renderBadge(h); renderPanel();
+    const box = $('fb'); box.insertAdjacentHTML('afterbegin', `<div style="margin-bottom:6px">✔ ${r.msg}</div>`);
+  }
+}
+
+function parseAnswer(s) {
+  const t = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace(/−/g, '-');
+  if (!t) return null;
+  if (/^-?\d+(\.\d+)?$/.test(t)) return parseFloat(t);
+  if (/^-?\d+\/\d+$/.test(t)) { const [a, b] = t.split('/').map(Number); return b ? a / b : NaN; }
+  return NaN;
+}
+function check() {
+  const pz = puzzles[selected], v = parseAnswer($('ans').value), box = $('fb');
+  if (v === null) { box.className = 'fb no show'; box.textContent = 'Γράψε πρώτα την απάντησή σου.'; return; }
+  if (Number.isNaN(v)) { box.className = 'fb no show'; box.textContent = 'Γράψε έναν αριθμό, π.χ. 7.'; return; }
+  pz.tries++;
+  if (Math.abs(v - pz.ans) < 1e-9) {
+    if (settings.requireJust && !pz.viewed) {
+      pz.answered = true; pz.justMode = null;
+      renderBadge(selected); renderPanel();
+      return;
+    }
+    pz.solved = true;
+    if (!pz.viewed) { score.right++; store.put(LS.score, score); }
+    renderBadge(selected); updateScore(); renderPanel(); showSolved(true);
+    return;
+  }
+  const mis = pz.mistakes.find(m => Math.abs(m.v - v) < 1e-9);
+  let msg = '<b>Όχι ακόμη.</b> ';
+  if (mis) msg += mis.msg;
+  else if (v < 1 || v > 12 || !Number.isInteger(v)) msg += 'Θυμήσου: το αποτέλεσμα είναι μια ώρα του ρολογιού, ένας ακέραιος από 1 έως 12.';
+  else msg += pz.tries >= 2 ? 'Πάτησε 💡 Βοήθεια για ένα βήμα της λύσης.' : 'Έλεγξε ξανά τις πράξεις σου και τη σειρά τους.';
+  if (pz.tries >= 3 && !mis) msg += settings.requireJust ? ' Αν κόλλησες, πάτησε 📖 Λύση και γράψε τι δοκίμασες.' : ' Μπορείς να δεις και τη λύση (📖).';
+  box.className = 'fb no show'; box.innerHTML = msg;
+  const inp = $('ans'); inp.select();
+}
+function showSolved(fresh) {
+  const pz = puzzles[selected], box = $('fb');
+  const praise = pick(['Σωστά!', 'Μπράβο!', 'Τέλεια!', 'Εξαιρετικά!', 'Ακριβώς!']);
+  box.className = 'fb ok show';
+  box.innerHTML = `<b>🎉 ${praise}</b> ${pz.justMsg && fresh ? esc(pz.justMsg) + ' ' : ''}Το αποτέλεσμα είναι <b>${pz.ans}</b>, ${shuffleMode() && !placed[pz.hour] ? `άρα η θέση του γρίφου είναι στο ${pz.ans}. <b>🔓 Ξεκλείδωσε: σύρε τον εκεί πάνω στο ρολόι!</b>` : `γι' αυτό ο γρίφος βρίσκεται δίπλα στο ${pz.ans}.`}
+    ${justEcho(pz)}
+    <div style="margin-top:8px"><b>📖 Η λύση βήμα βήμα:</b></div>${stepsHTML(pz)}
+    ${pz.viewed ? '<div class="note">Είχες δει τη λύση πριν απαντήσεις, γι’ αυτό ο γρίφος δεν μετράει στις σωστές απαντήσεις.</div>' : ''}
+    ${solvedCount() === 12 ? '<div><b>🏆 Έλυσες και τους 12 γρίφους του ρολογιού!</b></div>' : ''}`;
+  if (fresh) {
+    const next = nextUnsolved(selected);
+    if (next) box.innerHTML += `<div class="row"><button class="sbtn" id="goNext">Επόμενος άλυτος: ${shuffleMode() && !placed[next] ? 'θέση ' + slotOf[next] : next} ▶</button></div>`;
+    const g = $('goNext'); if (g) g.onclick = () => selectHour(next);
+  }
+}
+
+/* ---------- Αρχείο εξηγήσεων (για τον εκπαιδευτικό) ---------- */
+function logJust(pz, mode) {
+  const log = store.get(LS.log, []);
+  log.push({
+    t: new Date().toISOString(), name: settings.student || '', hour: pz.hour,
+    riddle: plain((pz.txt ? [pz.txt, pz.html, pz.ask] : [pz.html || pz.short, pz.ask]).filter(Boolean).join(' ')).trim(),
+    stage: mode === 'answered' ? 'μετά τη σωστή απάντηση' : 'πριν από τη λύση (κόλλησε)',
+    type: pz.just.type === 'second' ? 'δεύτερη λύση' : 'εξήγηση',
+    text: pz.just.type === 'second' ? pz.just.src : pz.just.text
+  });
+  if (log.length > 2000) log.splice(0, log.length - 2000);
+  store.put(LS.log, log);
+  updateLogCount();
+}
+function updateLogCount() { const n = store.get(LS.log, []).length; const e = $('logCount'); if (e) e.textContent = n; }
+
+const solvedCount = () => Object.values(puzzles).filter(p => p.solved).length;
+function nextUnsolved(h) {
+  for (let k = 1; k <= 12; k++) { const x = shuffleMode() ? hourAtSlot(stepSlot(slotOf[h], k)) : stepSlot(h, k); if (!puzzles[x].solved && !puzzles[x].answered) return x; }
+  return null;
+}
+function updateScore() {
+  $('scSolved').textContent = `${solvedCount()}/12`; $('scRight').textContent = score.right;
+  const pe = $('scPlacedBox'); if (pe) { pe.style.display = shuffleMode() ? '' : 'none'; $('scPlaced').textContent = `${placedCount()}/12`; }
+}
+
+/* =====================================================================
+   ΟΙ ΓΡΙΦΟΙ ΜΟΥ
+   ===================================================================== */
+for (let h = 1; h <= 12; h++) $('myHour').insertAdjacentHTML('beforeend', `<option value="${h}">${h}</option>`);
+function openMine() {
+  $('mineModal').classList.add('show');
+  if (selected) $('myHour').value = selected;
+  updatePreview(); renderMyList();
+  setTimeout(() => ($('myType').value === 'expr' ? $('myExpr') : $('myText')).focus(), 50);
+}
+$('btnMine').onclick = openMine;
+$('myClose').onclick = () => $('mineModal').classList.remove('show');
+$('mineModal').addEventListener('click', e => { if (e.target.id === 'mineModal') $('mineModal').classList.remove('show'); });
+$('myType').onchange = () => {
+  const ex = $('myType').value === 'expr';
+  $('myExprBox').style.display = ex ? '' : 'none'; $('myTextBox').style.display = ex ? 'none' : '';
+  updatePreview();
+};
+function exprStatus() {
+  const s = $('myExpr').value, h = +$('myHour').value;
+  if (!s.trim()) return { ok: false, html: '', msg: '' };
+  try {
+    const node = parseExpr(s), v = evalNode(node);
+    const html = renderNode(node);
+    if (!isFinite(v)) return { ok: false, html, msg: 'Το αποτέλεσμα δεν είναι αριθμός.' };
+    if (Math.abs(v - h) < 1e-9) return { ok: true, html, msg: `✔ Το αποτέλεσμα είναι ${h}: ταιριάζει με την ώρα.` };
+    return { ok: false, html, msg: `✖ Το αποτέλεσμα είναι ${num(Math.round(v * 1e6) / 1e6)}, όχι ${h}. Άλλαξε την παράσταση ή την ώρα.` };
+  } catch (e) { return { ok: false, html: '', msg: '✖ ' + e.message }; }
+}
+function updatePreview() {
+  if ($('myType').value !== 'expr') return;
+  const st = exprStatus();
+  $('myPrev').innerHTML = st.html ? `<span class="m">${st.html} = ${$('myHour').value}</span>` : '<span class="muted" style="font-size:14px">Εδώ θα δεις την παράσταση όπως θα εμφανίζεται.</span>';
+  $('myPrevMsg').className = 'prevMsg ' + (st.ok ? 'ok' : 'no');
+  $('myPrevMsg').textContent = st.msg;
+}
+$('myExpr').addEventListener('input', updatePreview);
+$('myHour').addEventListener('change', updatePreview);
+$('mySave').onclick = () => {
+  const h = +$('myHour').value, type = $('myType').value;
+  const item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), hour: h, type, hint: $('myHint').value.trim(), sol: $('mySol').value.trim() };
+  if (type === 'expr') {
+    const st = exprStatus();
+    if (!st.ok) { toast(st.msg ? st.msg.replace(/^✖ /, '') : 'Γράψε μια παράσταση.'); return; }
+    item.expr = $('myExpr').value.trim();
+  } else {
+    const t = $('myText').value.trim();
+    if (!t) { toast('Γράψε το κείμενο του γρίφου.'); return; }
+    item.text = t;
+  }
+  mine.push(item); store.put(LS.mine, mine);
+  $('myExpr').value = ''; $('myText').value = ''; $('myHint').value = ''; $('mySol').value = '';
+  updatePreview(); renderMyList();
+  toast(`✔ Ο γρίφος προστέθηκε στις ${h}.`);
+  if (settings.mine !== 'off') { puzzles[h] = finalize(makeCustom(item), h); renderBadge(h); if (selected === h) renderPanel(); }
+};
+function renderMyList() {
+  $('myCount').textContent = `Αποθηκευμένοι γρίφοι (${mine.length})`;
+  const sorted = mine.slice().sort((a, b) => a.hour - b.hour);
+  $('myItems').innerHTML = sorted.length ? sorted.map(m => {
+    let body;
+    if (m.type === 'expr') { try { body = `<span class="m">${renderNode(parseExpr(m.expr))}</span>`; } catch (e) { body = esc(m.expr); } }
+    else body = esc(m.text);
+    return `<div class="myItem"><span class="h">${m.hour}</span><span class="b">${body}</span>
+      <button class="sbtn" data-show="${m.id}" title="Δείξε τον στο ρολόι">▶</button>
+      <button class="sbtn" data-del="${m.id}" title="Διαγραφή" style="color:#b02a3c">🗑</button></div>`;
+  }).join('') : '<div class="note">Δεν έχεις φτιάξει ακόμη γρίφους.</div>';
+}
+$('myItems').addEventListener('click', e => {
+  const s = e.target.closest('[data-show]'), d = e.target.closest('[data-del]');
+  if (s) { const m = mine.find(x => x.id === s.dataset.show); if (!m) return; puzzles[m.hour] = finalize(makeCustom(m), m.hour); $('mineModal').classList.remove('show'); selectHour(m.hour); }
+  if (d) { if (!confirm('Να διαγραφεί ο γρίφος;')) return; mine = mine.filter(x => x.id !== d.dataset.del); store.put(LS.mine, mine); renderMyList(); }
+});
+$('myExport').onclick = () => {
+  const blob = new Blob([JSON.stringify({ app: 'mathclock', v: 1, riddles: mine }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'grifoi-rologiou.json'; document.body.appendChild(a); a.click(); a.remove();
+};
+$('myImport').onclick = () => $('myImportIn').click();
+$('myImportIn').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const o = JSON.parse(await f.text()), list = Array.isArray(o) ? o : o.riddles;
+    let n = 0;
+    for (const m of list || []) {
+      const h = +m.hour; if (!(h >= 1 && h <= 12)) continue;
+      if (m.type === 'expr') { try { if (Math.abs(evalExpr(m.expr) - h) > 1e-9) continue; } catch (err) { continue; } }
+      else if (!m.text) continue;
+      mine.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), hour: h, type: m.type === 'expr' ? 'expr' : 'text', expr: m.expr, text: m.text, hint: String(m.hint || ''), sol: String(m.sol || '') }); n++;
+    }
+    store.put(LS.mine, mine); renderMyList();
+    toast(n ? `Εισήχθησαν ${n} γρίφοι.` : 'Δεν βρέθηκαν έγκυροι γρίφοι στο αρχείο.');
+  } catch (err) { toast('Το αρχείο δεν περιέχει γρίφους ρολογιού.'); }
+  e.target.value = '';
+};
+
+/* =====================================================================
+   ΡΥΘΜΙΣΕΙΣ
+   ===================================================================== */
+function syncSettingsUI() {
+  document.querySelectorAll('#segLevel button').forEach(b => b.classList.toggle('on', b.dataset.v === settings.level));
+  document.querySelectorAll('#catBoxes [data-cat]').forEach(c => c.checked = !!settings.cats[c.dataset.cat]);
+  document.querySelectorAll('[name=mineMode]').forEach(r => r.checked = r.value === settings.mine);
+  $('optNums').checked = settings.nums; $('optSec').checked = settings.sec; $('optDigital').checked = settings.digital;
+  $('optJust').checked = settings.requireJust; $('optName').value = settings.student || ''; updateLogCount();
+}
+function regenerateAll(keepSolved = false) {
+  for (let h = 1; h <= 12; h++) if (!(keepSolved && puzzles[h] && puzzles[h].solved)) puzzles[h] = newPuzzle(h);
+  if (!keepSolved) setupBoard(true);
+  renderAllBadges(); renderPanel();
+}
+$('segLevel').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; settings.level = b.dataset.v; saveSettings(); syncSettingsUI(); regenerateAll(); toast('Νέοι γρίφοι για το επίπεδο που διάλεξες.'); });
+$('catBoxes').addEventListener('change', e => {
+  const c = e.target.closest('[data-cat]'); if (!c) return;
+  settings.cats[c.dataset.cat] = c.checked;
+  if (!Object.values(settings.cats).some(Boolean)) { settings.cats[c.dataset.cat] = true; c.checked = true; toast('Άφησε επιλεγμένο τουλάχιστον ένα είδος γρίφων.'); return; }
+  saveSettings(); regenerateAll();
+});
+document.querySelectorAll('[name=mineMode]').forEach(r => r.addEventListener('change', () => { settings.mine = r.value; saveSettings(); regenerateAll(); }));
+$('optNums').onchange = e => {
+  settings.nums = e.target.checked; saveSettings();
+  setupBoard(true); renderAllBadges(); renderPanel();
+  toast(settings.nums ? 'Οι γρίφοι γύρισαν στις θέσεις τους.' : '🔀 Οι γρίφοι ανακατεύτηκαν και κλειδώθηκαν! Λύσε τους και σύρε τους στη σωστή θέση.');
+};
+$('optSec').onchange = e => { settings.sec = e.target.checked; saveSettings(); applyClockOptions(); };
+$('optDigital').onchange = e => { settings.digital = e.target.checked; saveSettings(); applyClockOptions(); };
+$('optJust').onchange = e => { settings.requireJust = e.target.checked; saveSettings(); renderPanel(); };
+$('optName').oninput = e => { settings.student = e.target.value.trim(); saveSettings(); };
+$('btnLog').onclick = () => {
+  const log = store.get(LS.log, []);
+  if (!log.length) { toast('Δεν υπάρχουν ακόμη εξηγήσεις.'); return; }
+  const lines = ['ΤΟ ΜΑΘΗΜΑΤΙΚΟ ΡΟΛΟΪ: ΕΞΗΓΗΣΕΙΣ ΚΑΙ ΔΕΥΤΕΡΕΣ ΛΥΣΕΙΣ', ''];
+  for (const e of log) {
+    const d = new Date(e.t);
+    lines.push(`${d.toLocaleDateString('el-GR')} ${d.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' })}${e.name ? ' · ' + e.name : ''} · ώρα ${e.hour} · ${e.stage}`);
+    lines.push(`Γρίφος: ${e.riddle}`);
+    lines.push(`${e.type === 'δεύτερη λύση' ? 'Δεύτερη λύση' : 'Εξήγηση'}: ${e.text}${e.type === 'δεύτερη λύση' ? ' = ' + e.hour : ''}`);
+    lines.push('');
+  }
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `exigiseis-rologiou${settings.student ? '-' + settings.student.replace(/\s+/g, '_') : ''}.txt`;
+  document.body.appendChild(a); a.click(); a.remove();
+};
+$('btnLogClear').onclick = () => { if (confirm('Να σβηστούν όλες οι αποθηκευμένες εξηγήσεις;')) { store.put(LS.log, []); updateLogCount(); } };
+$('btnPlusHour').onclick = () => { offsetMs += 3600000; };
+$('btnRealTime').onclick = () => { offsetMs = 0; };
+$('btnNewAll').onclick = () => { regenerateAll(); toast('🔄 Νέοι γρίφοι σε όλες τις ώρες.'); };
+
+// αναδυόμενα
+function closePops() { document.querySelectorAll('.pop.show').forEach(p => p.classList.remove('show')); if ($('menuShade')) syncShade(); }
+document.querySelectorAll('[data-pop]').forEach(b => b.addEventListener('click', e => {
+  e.stopPropagation();
+  const p = $(b.dataset.pop), was = p.classList.contains('show'); closePops(); if (was) return;
+  syncSettingsUI(); p.classList.add('show');
+  if (isCompact()) { syncShade(); return; }   // στο κινητό: φύλλο στο κάτω μέρος
+  const r = b.getBoundingClientRect();
+  p.style.top = (r.bottom + 6) + 'px'; p.style.left = Math.max(8, Math.min(r.left, innerWidth - p.offsetWidth - 8)) + 'px';
+}));
+document.addEventListener('click', e => { if (!e.composedPath().some(n => n.classList && n.classList.contains('pop'))) closePops(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closePops(); closeMenu(); $('mineModal').classList.remove('show'); }
+});
+
+/* ---------- Κινητά: συμπαγής διάταξη και πτυσσόμενο μενού ---------- */
+const MQ = matchMedia('(max-width: 760px), (max-height: 520px) and (pointer: coarse)');
+const isCompact = () => MQ.matches;
+function applyCompact() { document.body.classList.toggle('compact', isCompact()); if (!isCompact()) closeMenu(); }
+function closeMenu() { $('hdrMenu').classList.remove('open'); $('btnMenu').setAttribute('aria-expanded', 'false'); syncShade(); }
+function syncShade() { $('menuShade').classList.toggle('show', isCompact() && !!document.querySelector('.pop.show, #hdrMenu.open')); }
+$('btnMenu').addEventListener('click', e => { e.stopPropagation(); const o = !$('hdrMenu').classList.contains('open'); closePops(); $('hdrMenu').classList.toggle('open', o); $('btnMenu').setAttribute('aria-expanded', o); syncShade(); });
+$('hdrMenu').addEventListener('click', () => { if (isCompact()) { $('hdrMenu').classList.remove('open'); $('btnMenu').setAttribute('aria-expanded', 'false'); setTimeout(syncShade, 0); } }, true);
+$('menuShade').addEventListener('click', () => { closePops(); closeMenu(); });
+MQ.addEventListener ? MQ.addEventListener('change', applyCompact) : MQ.addListener(applyCompact);
+applyCompact();
+// κουμπί «πίσω στο ρολόι» όταν το ρολόι έχει φύγει από την οθόνη
+$('btnToClock').onclick = () => { scrollTo({ top: 0, behavior: 'smooth' }); };
+addEventListener('scroll', () => { $('btnToClock').hidden = !(isCompact() && wrap.getBoundingClientRect().bottom < innerHeight * 0.25); }, { passive: true });
+
+let toastT;
+function toast(m) { const t = $('toast'); t.innerHTML = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); }
+
+/* =====================================================================
+   ΕΚΚΙΝΗΣΗ
+   ===================================================================== */
+buildFace();
+buildBadges();
+for (let h = 1; h <= 12; h++) puzzles[h] = newPuzzle(h);
+setupBoard(false);
+renderPanel();
+requestAnimationFrame(tick);
+
+/* ---- Το ρολόι στο Λύκειο ---- */
+(function () {
+  const bg = document.getElementById('lykBg');
+  const open = e => { if (e) e.preventDefault(); const m = document.getElementById('hdrMenu'); if (m) m.classList.remove('open'); if (typeof closePops === 'function') closePops(); bg.classList.add('show'); };
+  document.getElementById('btnLyk').addEventListener('click', open);
+  document.getElementById('lnkLyk').addEventListener('click', open);
+  document.getElementById('lykClose').addEventListener('click', () => bg.classList.remove('show'));
+  bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('show'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') bg.classList.remove('show'); });
+  if (location.hash === '#lykeio') open();
+})();
+</script>
+<!-- ψηφιακός βοηθός --><script src="../../voithos/voithos.js" data-root="../../" data-app="mathimatiko-roloi" defer></script>
+</body>
+</html>

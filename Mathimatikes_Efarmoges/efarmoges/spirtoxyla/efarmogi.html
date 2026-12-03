@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Γρίφοι με σπιρτόξυλα</title>
+<style>
+  :root {
+    --ink:#2a211a; --muted:#6f6357; --line:#e6dccf; --bg:#f6f1e8; --card:#fff;
+    --wood:#d9a85a; --wood-d:#9a6a2a; --red:#d33a2c; --accent:#1f6f8b; --accent-d:#154e63; --soft:#e3f0f4;
+    --ok:#1f8a4c; --okbg:#e2f5e9; --bad:#c0392b; --badbg:#fdecea; --gold:#e9b949; --shadow:0 6px 20px rgba(60,40,20,.12);
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family:"Noto Sans","Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--bg); font-size:15px; line-height:1.45; }
+  button, input, select, textarea { font:inherit; }
+  header { display:flex; align-items:center; gap:10px; padding:8px 14px; background:#3b2a1d; color:#fff; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:20px; font-family:"Noto Serif",Georgia,serif; display:flex; align-items:center; gap:8px; }
+  header .sp { flex:1; }
+  .hb { border:0; background:rgba(255,255,255,.12); color:#fff; border-radius:10px; padding:7px 12px; cursor:pointer; font-weight:600; }
+  .hb:hover { background:rgba(255,255,255,.22); }
+  .hb.on { background:var(--gold); color:#3b2a1d; }
+  .app { display:grid; grid-template-columns:380px 1fr; height:calc(100% - 50px); }
+  aside { background:#fffdf9; border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  .tabs { display:flex; border-bottom:1px solid var(--line); }
+  .tabs button { flex:1; border:0; background:none; padding:9px 4px; cursor:pointer; color:var(--muted); font-weight:700; font-size:13.5px; border-bottom:3px solid transparent; }
+  .tabs button.on { color:var(--accent-d); border-bottom-color:var(--accent); }
+  .pane { display:none; padding:12px 14px 30px; overflow-y:auto; flex:1; }
+  .pane.on { display:block; }
+  h2.ph { font-size:18px; margin:2px 0 8px; font-family:"Noto Serif",Georgia,serif; color:#4a3320; }
+  h3 { font-size:15px; margin:14px 0 6px; color:#4a3320; }
+  .muted { color:var(--muted); }
+  .btn { border:0; border-radius:10px; padding:8px 12px; cursor:pointer; font-weight:700; background:var(--accent); color:#fff; display:inline-flex; gap:6px; align-items:center; }
+  .btn:hover { background:var(--accent-d); }
+  .btn.ghost { background:#fff; color:var(--accent-d); border:1.5px solid #c9dfe6; }
+  .btn.gold { background:var(--gold); color:#3b2a1d; }
+  .btn.red { background:#fff; color:var(--bad); border:1.5px solid #f0c4be; }
+  .btn.sm { padding:5px 9px; font-size:13.5px; border-radius:8px; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 10px; }
+  .chip { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:5px 11px; cursor:pointer; font-weight:700; font-size:13.5px; color:var(--muted); }
+  .chip.on { border-color:var(--accent); background:var(--soft); color:var(--accent-d); }
+  .plist { display:grid; gap:6px; }
+  .pitem { display:flex; gap:10px; align-items:center; background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:8px 10px; cursor:pointer; text-align:left; }
+  .pitem:hover { border-color:var(--accent); }
+  .pitem.cur { border-color:var(--accent); background:var(--soft); }
+  .pitem .no { width:30px; height:30px; border-radius:50%; background:#f1e4cf; display:flex; align-items:center; justify-content:center; font-weight:800; color:#6b4a22; flex:none; }
+  .pitem.done .no { background:var(--ok); color:#fff; }
+  .pitem b { display:block; font-size:14.5px; }
+  .pitem small { color:var(--muted); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin:8px 0; }
+  .task { background:#fff7e6; border:1.5px solid #f0d9a8; border-radius:12px; padding:10px 12px; font-size:15.5px; }
+  .badge { display:inline-block; border-radius:999px; padding:2px 10px; font-size:12.5px; font-weight:800; background:#f1e4cf; color:#6b4a22; margin-right:4px; }
+  .badge.op { background:#e3f0f4; color:var(--accent-d); }
+  .step { display:flex; gap:8px; align-items:center; margin:14px 0 6px; font-weight:800; color:#4a3320; }
+  .step i { font-style:normal; width:24px; height:24px; border-radius:50%; background:#4a3320; color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .step.dim { opacity:.45; }
+  .q { background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin:6px 0; }
+  .q .qt { font-weight:600; margin-bottom:5px; }
+  .q input { width:120px; border:1.5px solid var(--line); border-radius:8px; padding:5px 8px; font-size:15px; }
+  .q.ok { border-color:#a7dcbb; background:var(--okbg); }
+  .q.bad { border-color:#f0c4be; background:var(--badbg); }
+  .q .fbq { font-size:13.5px; margin-top:4px; }
+  .opts { display:flex; gap:5px; flex-wrap:wrap; }
+  .opts button { border:1.5px solid var(--line); background:#fff; border-radius:8px; padding:4px 9px; cursor:pointer; font-size:14px; }
+  .opts button.picked { border-color:var(--accent); background:var(--soft); }
+  .conds { list-style:none; padding:0; margin:6px 0; }
+  .conds li { padding:3px 0 3px 24px; position:relative; font-size:14px; }
+  .conds li::before { position:absolute; left:2px; content:'✖'; color:var(--bad); font-weight:800; }
+  .conds li.ok::before { content:'✔'; color:var(--ok); }
+  .fb { border-radius:10px; padding:8px 10px; margin:8px 0; font-size:14.5px; display:none; }
+  .fb.show { display:block; }
+  .fb.ok { background:var(--okbg); color:#145c34; }
+  .fb.bad { background:var(--badbg); color:#7d241b; }
+  .fb.hint { background:#fff6dc; color:#6b4a06; }
+  table.props { width:100%; border-collapse:collapse; font-size:14.5px; }
+  table.props td { padding:4px 6px; border-bottom:1px solid #f0e8dc; vertical-align:top; }
+  table.props td:first-child { color:var(--muted); width:42%; }
+  .kindbig { font-size:20px; font-weight:800; color:#4a3320; margin:2px 0 6px; font-family:"Noto Serif",Georgia,serif; }
+  label.f { display:flex; flex-direction:column; gap:3px; font-weight:600; font-size:13.5px; margin:6px 0; }
+  label.f input, label.f select, label.f textarea { border:1.5px solid var(--line); border-radius:8px; padding:6px 8px; font-size:14.5px; font-weight:400; }
+  label.ck { display:flex; gap:6px; align-items:flex-start; font-size:14px; margin:3px 0; }
+  /* ---------- Χώρος εργασίας ---------- */
+  .work { display:flex; flex-direction:column; min-width:0; min-height:0; }
+  .tools { display:flex; gap:5px; flex-wrap:wrap; align-items:center; padding:7px 10px; background:#fffdf9; border-bottom:1px solid var(--line); }
+  .tb { border:1.5px solid var(--line); background:#fff; border-radius:9px; padding:5px 9px; cursor:pointer; font-weight:700; font-size:13.5px; color:#4a3320; display:inline-flex; gap:4px; align-items:center; }
+  .tb:hover { border-color:#c7a978; }
+  .tb.on { background:#4a3320; color:#fff; border-color:#4a3320; }
+  .tb:disabled { opacity:.4; cursor:not-allowed; }
+  .sep { width:1px; height:24px; background:var(--line); margin:0 3px; }
+  .tools select { border:1.5px solid var(--line); border-radius:9px; padding:5px 6px; font-weight:700; font-size:13.5px; background:#fff; }
+  .stage { position:relative; flex:1; min-height:0; overflow:hidden; background:#f3ede2; touch-action:none; }
+  .stage svg { position:absolute; inset:0; width:100%; height:100%; display:block; user-select:none; -webkit-user-select:none; }
+  .hint { position:absolute; left:10px; top:8px; right:10px; font-size:13px; color:var(--muted); pointer-events:none; }
+  .box { position:absolute; left:12px; bottom:12px; width:118px; border-radius:12px; background:#fff; border:2px dashed #c7a978; padding:6px 8px 8px; text-align:center; font-size:12.5px; font-weight:700; color:#6b4a22; cursor:grab; box-shadow:var(--shadow); touch-action:none; }
+  .box.target { border-color:var(--bad); background:#fff1ef; }
+  .box.hidden { display:none; }
+  .box svg { width:100px; height:46px; display:block; margin:0 auto 2px; position:static; }
+  .jpanel { position:absolute; right:12px; top:12px; width:250px; background:#fff; border-radius:14px; box-shadow:var(--shadow); border:1px solid var(--line); padding:10px 12px; display:none; z-index:5; }
+  .jpanel.show { display:block; }
+  .jpanel input[type=range] { width:100%; }
+  .jpanel .big { font-size:26px; font-weight:800; color:var(--accent-d); }
+  .status { position:absolute; right:12px; bottom:12px; background:rgba(255,255,255,.92); border-radius:10px; padding:5px 10px; font-size:13px; font-weight:700; color:#4a3320; box-shadow:var(--shadow); }
+  .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#3b2a1d; color:#fff; padding:9px 16px; border-radius:12px; opacity:0; pointer-events:none; transition:opacity .25s; z-index:90; max-width:min(92vw,560px); text-align:center; }
+  .toast.show { opacity:1; }
+  .modal { position:fixed; inset:0; background:rgba(40,25,10,.45); display:none; align-items:center; justify-content:center; z-index:80; padding:14px; }
+  .modal.show { display:flex; }
+  .modal .in { background:#fff; border-radius:16px; max-width:760px; width:100%; max-height:90vh; overflow-y:auto; padding:18px 22px; }
+  .modal h4 { margin:14px 0 4px; color:#4a3320; }
+  @media (max-width: 860px) {
+    html, body { height:auto; }
+    .app { display:flex; flex-direction:column-reverse; height:auto; }
+    .work { height:68vh; }
+    aside { border-right:0; border-top:1px solid var(--line); }
+    .jpanel { width:auto; left:12px; right:12px; top:auto; bottom:70px; }
+    header h1 { font-size:16px; flex-basis:100%; }
+    header .sp { display:none; }
+    .hb { padding:5px 8px; font-size:13px; }
+    .box { width:96px; } .box svg { width:80px; height:36px; }
+  }
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 10px}
+.cat{border:2px solid #e3d6c0;background:#fffaf1;border-radius:12px;padding:8px 8px 7px;font-family:inherit;font-weight:700;font-size:14px;line-height:1.2;color:#5b3a1e;cursor:pointer;text-align:left}
+.cat small{display:block;font-weight:500;font-size:11.5px;color:#8a7358;margin-top:3px}
+.cat.on{background:#5b3a1e;border-color:#5b3a1e;color:#fff}.cat.on small{color:#f1dfc4}
+.chip .cn{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:rgba(0,0,0,.08);font-size:11px;margin-left:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><rect x="3" y="11" width="24" height="4" rx="2" fill="#d9a85a" transform="rotate(-25 15 13)"/><circle cx="27.5" cy="7.5" r="3.6" fill="#d33a2c" /><rect x="4" y="17" width="24" height="4" rx="2" fill="#d9a85a"/><circle cx="29" cy="19" r="3.6" fill="#d33a2c"/></svg>Γρίφοι με σπιρτόξυλα</h1>
+  <span class="sp"></span>
+  <button class="hb" id="hPuz">🧩 Γρίφοι</button>
+  <button class="hb" id="hFree">✏️ Ελεύθερη κατασκευή</button>
+  <button class="hb" id="hMake">➕ Δικός μου γρίφος</button>
+  <button class="hb" id="hHelp">❓ Οδηγίες</button>
+  <button class="hb" id="hFull" title="Πλήρης οθόνη">⛶</button>
+</header>
+<div class="app">
+  <aside>
+    <div class="tabs" id="tabs">
+      <button data-t="pList">🧩 Γρίφοι</button><button data-t="pPuz">📋 Γρίφος</button><button data-t="pShape">📐 Σχήμα</button><button data-t="pMake">✏️ Δικοί μου</button>
+    </div>
+    <div class="pane" id="pList"></div>
+    <div class="pane" id="pPuz"></div>
+    <div class="pane" id="pShape"></div>
+    <div class="pane" id="pMake"></div>
+  </aside>
+  <section class="work">
+    <div class="tools" id="tools">
+      <button class="tb" id="tAdd" title="Νέο σπίρτο">➕ Σπίρτο</button>
+      <button class="tb" id="tRotL" title="Περιστροφή αριστερά">⟲</button>
+      <button class="tb" id="tRotR" title="Περιστροφή δεξιά">⟳</button>
+      <button class="tb" id="tFlip" title="Αναποδογύρισμα: κεφάλι ↔ πόδι">⇄</button>
+      <button class="tb" id="tDel" title="Διαγραφή του επιλεγμένου σπίρτου">🗑</button>
+      <span class="sep"></span>
+      <button class="tb on" id="tMag" title="Μαγνήτης: τα άκρα κουμπώνουν μεταξύ τους">🧲 Μαγνήτης</button>
+      <button class="tb on" id="tJoin" title="Ένωση: κεφάλι με πόδι ενώνονται και κινούνται μαζί">🔗 Ένωση</button>
+      <select id="tGrid" title="Πλέγμα"><option value="none">Χωρίς πλέγμα</option><option value="sq">▦ Τετράγωνο πλέγμα</option><option value="tri">◬ Τριγωνικό πλέγμα</option><option value="seg" hidden>🔢 Ψηφία</option></select>
+      <button class="tb" id="tShapes" title="Δείξε τα γεωμετρικά σχήματα">📐 Σχήματα</button>
+      <span class="sep"></span>
+      <button class="tb" id="tUndo" title="Αναίρεση">↶</button>
+      <button class="tb" id="tZoomOut" title="Σμίκρυνση">−</button>
+      <button class="tb" id="tZoomIn" title="Μεγέθυνση">+</button>
+      <button class="tb" id="tFit" title="Όλα στην οθόνη">⤢</button>
+      <button class="tb" id="tClear" title="Καθαρισμός">🧹</button>
+    </div>
+    <div class="stage" id="stage">
+      <svg id="sv" aria-label="Χώρος εργασίας με σπιρτόξυλα"></svg>
+      <div class="hint" id="hint"></div>
+      <div class="box" id="box" title="Κουτί με σπίρτα"><svg viewBox="0 0 100 46" aria-hidden="true"><rect x="4" y="8" width="92" height="34" rx="5" fill="#f3d38f" stroke="#9a6a2a" stroke-width="2"/><rect x="12" y="15" width="76" height="20" rx="3" fill="#c0392b"/><g fill="#d9a85a"><rect x="20" y="2" width="4" height="22" rx="2"/><rect x="34" y="0" width="4" height="22" rx="2"/><rect x="48" y="3" width="4" height="22" rx="2"/><rect x="62" y="1" width="4" height="22" rx="2"/></g><g fill="#d33a2c"><circle cx="22" cy="3" r="3.2"/><circle cx="36" cy="1.5" r="3.2"/><circle cx="50" cy="4" r="3.2"/><circle cx="64" cy="2.5" r="3.2"/></g></svg><span id="boxTxt">Πάρε σπίρτο</span></div>
+      <div class="jpanel" id="jpanel"></div>
+      <div class="status" id="status"></div>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="help"><div class="in">
+  <h2 class="ph">❓ Οδηγίες: Γρίφοι με σπιρτόξυλα</h2>
+  <p>Κάθε σπιρτόξυλο έχει το ίδιο μήκος (1 «σπίρτο» = <b>σ</b>). Το κόκκινο άκρο είναι το <b>κεφάλι</b>, το ξύλινο άκρο είναι το <b>πόδι</b>.</p>
+  <h4>Μετακίνηση και περιστροφή</h4>
+  <ul>
+    <li><b>Σύρε</b> ένα σπίρτο με το ποντίκι ή με το δάχτυλο για να το μετακινήσεις.</li>
+    <li>Πάτησε ένα σπίρτο για να το επιλέξεις. Σύρε τον <b>κύκλο περιστροφής</b> ⟳ που εμφανίζεται δίπλα του, ή χρησιμοποίησε τα κουμπιά ⟲ ⟳.</li>
+    <li>Με τον <b>🧲 μαγνήτη</b> τα άκρα κουμπώνουν όταν πλησιάσουν. Σε πλέγμα, τα σπίρτα κουμπώνουν στις θέσεις του πλέγματος.</li>
+    <li>Πάρε νέα σπίρτα από το <b>κουτί</b> (κάτω αριστερά) ή με το ➕. Για να αφαιρέσεις σπίρτο, σύρε το στο κουτί ή πάτησε 🗑.</li>
+  </ul>
+  <h4>Ένωση και γωνία</h4>
+  <ul>
+    <li>Με την <b>🔗 Ένωση</b> ενεργή, όταν το κεφάλι ενός σπίρτου ακουμπήσει το πόδι ενός άλλου, τα δύο ενώνονται και κινούνται μαζί.</li>
+    <li>Πάτησε τον κύκλο της ένωσης για να ορίσεις τη <b>γωνία</b> που σχηματίζουν (0°–360°) ή για να τα αποσυνδέσεις.</li>
+  </ul>
+  <h4>Σχήματα και ιδιότητες</h4>
+  <ul>
+    <li>Με το <b>📐 Σχήματα</b> τα κλειστά σχήματα γεμίζουν με ανοιχτό γκρι. Πάτησε ένα σχήμα για να δεις το είδος του, τις πλευρές, τις γωνίες, την περίμετρο και το εμβαδόν του (καρτέλα 📐 Σχήμα).</li>
+  </ul>
+  <h4>Γρίφοι</h4>
+  <ul>
+    <li>Διάλεξε κατηγορία και γρίφο. Απάντησε πρώτα στις ερωτήσεις για το <b>αρχικό</b> σχήμα, λύσε τον γρίφο και πάτησε <b>✔ Έλεγχος</b>. Μετά απάντησε για το <b>τελικό</b> σχήμα.</li>
+    <li>Στο <b>➕ Δικός μου γρίφος</b> φτιάχνεις δικούς σου γρίφους και τους κατατάσσεις σε κατηγορία.</li>
+  </ul>
+  <div class="row"><button class="btn" id="helpClose">Κλείσιμο</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* =====================================================================
+   ΜΗΧΑΝΗ ΓΕΩΜΕΤΡΙΑΣ: ανάλυση σχηματισμών από σπιρτόξυλα (μήκος σπίρτου = 1)
+   ===================================================================== */
+const HT = Math.sqrt(3) / 2;          // ύψος ισόπλευρου τριγώνου πλευράς 1
+const TOL = 0.12;                     // ανοχή για «ίδιο σημείο»
+const DEG = 180 / Math.PI;
+const headOf = m => ({ x: m.x + Math.cos(m.a), y: m.y + Math.sin(m.a) });
+const r2 = v => Math.round(v * 100) / 100;
+const ptKey = (x, y) => `${r2(x)},${r2(y)}`;
+function segKey(x1, y1, x2, y2) { const a = ptKey(x1, y1), b = ptKey(x2, y2); return a < b ? a + '|' + b : b + '|' + a; }
+const matchKey = m => { const h = headOf(m); return segKey(m.x, m.y, h.x, h.y); };
+const near = (a, b, t = 0.02) => Math.abs(a - b) <= t;
+const norm360 = a => ((a % 360) + 360) % 360;
+
+/* ---------- Ανάλυση ---------- */
+function analyze(ms) {
+  // 1. ομαδοποίηση άκρων σε κορυφές
+  const pts = [];
+  ms.forEach(m => { const h = headOf(m); pts.push({ x: m.x, y: m.y, m: m.id, end: 'f' }, { x: h.x, y: h.y, m: m.id, end: 'h' }); });
+  const par = pts.map((_, i) => i), find = i => par[i] === i ? i : (par[i] = find(par[i]));
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++)
+    if (Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y) < TOL) par[find(i)] = find(j);
+  const vid = {}, V = [];
+  pts.forEach((p, i) => { const r = find(i); if (vid[r] === undefined) { vid[r] = V.length; V.push({ x: 0, y: 0, n: 0, ends: [] }); } const v = V[vid[r]]; v.x += p.x; v.y += p.y; v.n++; v.ends.push({ m: p.m, end: p.end }); p.v = vid[r]; });
+  V.forEach(v => { v.x /= v.n; v.y /= v.n; });
+  // 2. ακμές (ένα σπίρτο = μία ακμή)· διπλά σπίρτα στην ίδια θέση
+  const E = [], seen = {}, overlaps = [];
+  ms.forEach((m, k) => {
+    const u = pts[2 * k].v, v = pts[2 * k + 1].v; if (u === v) return;
+    const key = u < v ? u + '-' + v : v + '-' + u;
+    if (seen[key] !== undefined) { overlaps.push(m.id); return; }
+    seen[key] = E.length; E.push({ u, v, m: m.id });
+  });
+  // 3. συνιστώσες (όλων των ακμών)
+  const cpar = V.map((_, i) => i), cf = i => cpar[i] === i ? i : (cpar[i] = cf(cpar[i]));
+  E.forEach(e => { cpar[cf(e.u)] = cf(e.v); });
+  // 4. αφαίρεση «κρεμασμένων» ακμών (δεν ανήκουν σε κλειστό σχήμα)
+  const alive = E.map(() => true), deg = V.map(() => 0);
+  E.forEach(e => { deg[e.u]++; deg[e.v]++; });
+  let changed = true;
+  while (changed) { changed = false; E.forEach((e, i) => { if (alive[i] && (deg[e.u] === 1 || deg[e.v] === 1)) { alive[i] = false; deg[e.u]--; deg[e.v]--; changed = true; } }); }
+  const loose = E.filter((e, i) => !alive[i]).map(e => e.m);
+  // 5. όψεις με διάσχιση μισο-ακμών
+  const adj = V.map(() => []);
+  E.forEach((e, i) => { if (!alive[i]) return; adj[e.u].push(e.v); adj[e.v].push(e.u); });
+  adj.forEach((L, v) => L.sort((a, b) => Math.atan2(V[a].y - V[v].y, V[a].x - V[v].x) - Math.atan2(V[b].y - V[v].y, V[b].x - V[v].x)));
+  const used = {}, cycles = [];
+  adj.forEach((L, u) => L.forEach(v => {
+    if (used[u + '>' + v]) return;
+    const cyc = []; let a = u, b = v, guard = 0;
+    while (!used[a + '>' + b] && guard++ < 4000) {
+      used[a + '>' + b] = true; cyc.push(a);
+      const Lb = adj[b], i = Lb.indexOf(a), w = Lb[(i - 1 + Lb.length) % Lb.length];
+      a = b; b = w;
+    }
+    cycles.push(cyc);
+  }));
+  const sArea = c => { let s = 0; for (let i = 0; i < c.length; i++) { const p = V[c[i]], q = V[c[(i + 1) % c.length]]; s += p.x * q.y - q.x * p.y; } return s / 2; };
+  const faces = [], outers = {};
+  cycles.forEach(c => {
+    const A = sArea(c);
+    if (A > 1e-6) faces.push(makePoly(c.map(i => V[i]), c));          // φραγμένη όψη
+    else { const k = cf(c[0]); if (!outers[k] || Math.abs(A) > Math.abs(outers[k].A)) outers[k] = { c, A }; }
+  });
+  faces.forEach((f, i) => f.id = i);
+  // 6. συνιστώσες με εξωτερικό περίγραμμα
+  const comps = {};
+  E.forEach(e => { const k = cf(e.u); (comps[k] = comps[k] || { ids: [], faces: [] }).ids.push(e.m); });
+  overlaps.forEach(id => { const k = ms.findIndex(m => m.id === id); const r = cf(pts[2 * k].v); (comps[r] = comps[r] || { ids: [], faces: [] }).ids.push(id); });
+  faces.forEach(f => { const k = cf(f.vi[0]); if (comps[k]) comps[k].faces.push(f.id); });
+  const compList = Object.keys(comps).map(k => {
+    const c = comps[k], o = outers[k];
+    c.outer = null;
+    if (o && c.faces.length) {
+      const simple = new Set(o.c).size === o.c.length;
+      const poly = makePoly(o.c.slice().reverse().map(i => V[i]), o.c.slice().reverse());
+      poly.simple = simple; poly.area = c.faces.reduce((s, fi) => s + faces[fi].area, 0);
+      c.outer = poly;
+    }
+    return c;
+  });
+  return { V, E, faces, comps: compList, loose, overlaps, n: ms.length };
+}
+
+// Πολύγωνο από κορυφές (θετικός προσανατολισμός): γωνίες, πλευρές, είδος
+function makePoly(P, vi) {
+  const n0 = P.length;
+  let A = 0, per = 0;
+  for (let i = 0; i < n0; i++) { const p = P[i], q = P[(i + 1) % n0]; A += p.x * q.y - q.x * p.y; per += Math.hypot(q.x - p.x, q.y - p.y); }
+  A /= 2;
+  // γωνίες σε κάθε κορυφή· οι ευθείες (180°) δεν είναι κορυφές του πολυγώνου
+  const ang = i => {
+    const p = P[(i - 1 + n0) % n0], c = P[i], q = P[(i + 1) % n0];
+    const a1 = Math.atan2(p.y - c.y, p.x - c.x), a2 = Math.atan2(q.y - c.y, q.x - c.x);
+    return norm360((a1 - a2) * DEG);
+  };
+  const corners = [];
+  for (let i = 0; i < n0; i++) { const g = ang(i); if (Math.abs(g - 180) > 0.6) corners.push({ x: P[i].x, y: P[i].y, ang: g, i }); }
+  const n = corners.length, sides = [];
+  for (let k = 0; k < n; k++) {
+    let L = 0; const s = corners[k].i, e = corners[(k + 1) % n].i;
+    for (let i = s; i !== e; i = (i + 1) % n0) { const p = P[i], q = P[(i + 1) % n0]; L += Math.hypot(q.x - p.x, q.y - p.y); }
+    sides.push(L);
+  }
+  const poly = { pts: P.map(p => ({ x: p.x, y: p.y })), vi, corners, sides, n, area: Math.abs(A), perim: per };
+  poly.kind = classify(poly);
+  return poly;
+}
+function classify(P) {
+  const { n, sides: s, corners: c } = P;
+  const eq = (a, b) => Math.abs(a - b) < 0.03, ang = c.map(x => x.ang);
+  const convex = ang.every(a => a < 180);
+  const right = a => Math.abs(a - 90) < 1;
+  if (n < 3) return 'ευθύγραμμο τμήμα';
+  if (n === 3) {
+    if (eq(s[0], s[1]) && eq(s[1], s[2])) return 'ισόπλευρο τρίγωνο';
+    const iso = eq(s[0], s[1]) || eq(s[1], s[2]) || eq(s[0], s[2]);
+    if (ang.some(right)) return iso ? 'ορθογώνιο ισοσκελές τρίγωνο' : 'ορθογώνιο τρίγωνο';
+    return iso ? 'ισοσκελές τρίγωνο' : 'σκαληνό τρίγωνο';
+  }
+  if (n === 4) {
+    if (!convex) return 'μη κυρτό τετράπλευρο';
+    const d = k => { const p = c[k], q = c[(k + 1) % 4]; const L = Math.hypot(q.x - p.x, q.y - p.y); return { x: (q.x - p.x) / L, y: (q.y - p.y) / L }; };
+    const par = (a, b) => Math.abs(a.x * b.y - a.y * b.x) < 0.02;
+    const p02 = par(d(0), d(2)), p13 = par(d(1), d(3));
+    const allEq = eq(s[0], s[1]) && eq(s[1], s[2]) && eq(s[2], s[3]);
+    if (p02 && p13) {
+      if (ang.every(right)) return allEq ? 'τετράγωνο' : 'ορθογώνιο';
+      return allEq ? 'ρόμβος' : 'παραλληλόγραμμο';
+    }
+    if (p02 || p13) {
+      const legs = p02 ? [s[1], s[3]] : [s[0], s[2]];
+      if (eq(legs[0], legs[1])) return 'ισοσκελές τραπέζιο';
+      if (ang.some(right)) return 'ορθογώνιο τραπέζιο';
+      return 'τραπέζιο';
+    }
+    if ((eq(s[0], s[1]) && eq(s[2], s[3])) || (eq(s[1], s[2]) && eq(s[3], s[0]))) return 'χαρταετός';
+    return 'τετράπλευρο';
+  }
+  const NAMES = { 5: 'πεντάγωνο', 6: 'εξάγωνο', 7: 'επτάγωνο', 8: 'οκτάγωνο', 9: 'εννεάγωνο', 10: 'δεκάγωνο', 12: 'δωδεκάγωνο' };
+  const nm = NAMES[n] || `${n}-γωνο`;
+  if (convex && s.every(x => eq(x, s[0])) && ang.every(a => Math.abs(a - ang[0]) < 1)) return 'κανονικό ' + nm;
+  return convex ? nm : nm + ' (μη κυρτό)';
+}
+const KINDS_BY_N = {
+  3: ['ισόπλευρο τρίγωνο', 'ισοσκελές τρίγωνο', 'ορθογώνιο τρίγωνο', 'σκαληνό τρίγωνο'],
+  4: ['τετράγωνο', 'ορθογώνιο', 'ρόμβος', 'παραλληλόγραμμο', 'τραπέζιο', 'ισοσκελές τραπέζιο', 'χαρταετός'],
+  5: ['κανονικό πεντάγωνο', 'πεντάγωνο', 'κανονικό εξάγωνο', 'τραπέζιο'],
+  6: ['κανονικό εξάγωνο', 'εξάγωνο', 'εξάγωνο (μη κυρτό)', 'κανονικό πεντάγωνο']
+};
+function kindOptions(correct, n) {
+  const pool = (KINDS_BY_N[n] || ['πεντάγωνο', 'εξάγωνο', 'οκτάγωνο', 'κανονικό οκτάγωνο', 'δωδεκάγωνο', 'κανονικό δωδεκάγωνο']).filter(k => k !== correct);
+  const opts = [correct];
+  for (const k of pool) { if (opts.length >= 4) break; opts.push(k); }
+  ['τετράγωνο', 'ορθογώνιο', 'ισόπλευρο τρίγωνο', 'κανονικό εξάγωνο'].forEach(k => { if (opts.length < 4 && !opts.includes(k)) opts.push(k); });
+  return opts.sort();
+}
+
+/* ---------- Πλέγματα: όλα τα τετράγωνα / τρίγωνα κάθε μεγέθους ---------- */
+function edgeSet(ms) { const S = new Set(); ms.forEach(m => S.add(matchKey(m))); return S; }
+function countSquaresAll(ms) {
+  const S = edgeSet(ms), xs = [], ys = [];
+  ms.forEach(m => { const h = headOf(m); xs.push(m.x, h.x); ys.push(m.y, h.y); });
+  if (!xs.length) return 0;
+  const x0 = Math.round(Math.min(...xs)), x1 = Math.round(Math.max(...xs)), y0 = Math.round(Math.min(...ys)), y1 = Math.round(Math.max(...ys));
+  const has = (a, b, c, d) => S.has(segKey(a, b, c, d));
+  let cnt = 0;
+  for (let s = 1; s <= Math.min(x1 - x0, y1 - y0); s++)
+    for (let x = x0; x + s <= x1; x++) for (let y = y0; y + s <= y1; y++) {
+      let ok = true;
+      for (let k = 0; k < s && ok; k++) ok = has(x + k, y, x + k + 1, y) && has(x + k, y + s, x + k + 1, y + s) && has(x, y + k, x, y + k + 1) && has(x + s, y + k, x + s, y + k + 1);
+      if (ok) cnt++;
+    }
+  return cnt;
+}
+const triW = (i, j) => ({ x: i + j / 2, y: j * HT });
+function countTrianglesAll(ms) {
+  const S = edgeSet(ms), I = [], J = [];
+  ms.forEach(m => { const h = headOf(m); [[m.x, m.y], [h.x, h.y]].forEach(([x, y]) => { const j = Math.round(y / HT); J.push(j); I.push(Math.round(x - j / 2)); }); });
+  if (!I.length) return 0;
+  const has = (i1, j1, i2, j2) => { const a = triW(i1, j1), b = triW(i2, j2); return S.has(segKey(a.x, a.y, b.x, b.y)); };
+  const i0 = Math.min(...I) - 4, i1 = Math.max(...I) + 4, j0 = Math.min(...J), j1 = Math.max(...J);
+  let cnt = 0;
+  for (let s = 1; s <= j1 - j0; s++) for (let i = i0; i <= i1; i++) for (let j = j0; j + s <= j1; j++) {
+    let up = true, dn = true;
+    for (let k = 0; k < s; k++) {
+      up = up && has(i - k, j + k, i - k - 1, j + k + 1) && has(i, j + k, i, j + k + 1) && has(i - s + k, j + s, i - s + k + 1, j + s);
+      dn = dn && has(i + k, j, i + k + 1, j) && has(i, j + k, i, j + k + 1) && has(i + s - k, j + k, i + s - k - 1, j + k + 1);
+    }
+    if (up) cnt++; if (dn) cnt++;
+  }
+  return cnt;
+}
+
+/* ---------- Αριθμοί και πράξεις με σπίρτα (ψηφία 7 τμημάτων) ---------- */
+const SEG7 = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+function slotGeom(x, s) {
+  return { a: [x, 0, x + 1, 0], b: [x + 1, 0, x + 1, 1], c: [x + 1, 1, x + 1, 2], d: [x + 1, 2, x, 2], e: [x, 2, x, 1], f: [x, 1, x, 0], g: [x, 1, x + 1, 1],
+    m: [x, 1, x + 1, 1], v: [x + 0.5, 0.5, x + 0.5, 1.5], e1: [x, 0.75, x + 1, 0.75], e2: [x, 1.25, x + 1, 1.25] }[s];
+}
+// όλες οι θέσεις (slots) μιας διάταξης π.χ. '6-4=9'
+function segSlots(layout) {
+  const out = [];
+  [...layout].forEach((ch, i) => {
+    const x = 2 * i, kinds = /\d/.test(ch) ? 'abcdefg'.split('') : ch === '=' ? ['e1', 'e2'] : ['m', 'v'];
+    kinds.forEach(s => out.push({ i, s, e: slotGeom(x, s) }));
+  });
+  return out;
+}
+function segStart(layout) {
+  const out = [];
+  [...layout].forEach((ch, i) => { const x = 2 * i; const on = /\d/.test(ch) ? SEG7[ch].split('') : ch === '=' ? ['e1', 'e2'] : ch === '+' ? ['m', 'v'] : ['m']; on.forEach(s => out.push(slotGeom(x, s))); });
+  return out;
+}
+const sameSeg = (e, m) => { const h = headOf(m); return (Math.hypot(e[0] - m.x, e[1] - m.y) < 0.1 && Math.hypot(e[2] - h.x, e[3] - h.y) < 0.1) || (Math.hypot(e[2] - m.x, e[3] - m.y) < 0.1 && Math.hypot(e[0] - h.x, e[1] - h.y) < 0.1); };
+// ανάγνωση: ποια ψηφία και σύμβολα σχηματίζουν τα σπίρτα
+function segRead(layout, ms) {
+  const slots = segSlots(layout), occ = {};
+  let stray = 0;
+  ms.forEach(m => { const s = slots.find(sl => sameSeg(sl.e, m)); if (s) (occ[s.i] = occ[s.i] || []).push(s.s); else stray++; });
+  let str = '', bad = false;
+  [...layout].forEach((ch, i) => {
+    const on = (occ[i] || []).slice().sort().join('');
+    if (/\d/.test(ch)) { if (!on) return; const d = Object.keys(SEG7).find(k => SEG7[k].split('').sort().join('') === on); if (d === undefined) bad = true; else str += d; }
+    else if (ch === '=') { if (on === 'e1e2') str += '='; else bad = true; }
+    else { if (on === 'm') str += '−'; else if (on === 'mv') str += '+'; else bad = true; }
+  });
+  let val = null, eqOk = false;
+  if (!bad && !stray) {
+    const parts = str.split('=');
+    const ev = s => { if (!/^\d+([+−]\d+)*$/.test(s)) return null; let t = 0, sign = 1; s.split(/([+−])/).forEach(p => { if (p === '+') sign = 1; else if (p === '−') sign = -1; else t += sign * +p; }); return t; };
+    if (parts.length === 2) { const l = ev(parts[0]), r = ev(parts[1]); if (l !== null && r !== null) { val = l; eqOk = l === r; } }
+    else if (/^\d+$/.test(str)) val = +str;
+  }
+  return { str: bad || stray ? null : str, val, eqOk, stray, bad };
+}
+
+/* ---------- Κατοπτρικό σχήμα (για «να κοιτάζει αριστερά») ---------- */
+function congruentTo(ms, edges) {
+  if (ms.length !== edges.length) return false;
+  const A = ms.map(m => { const h = headOf(m); return [m.x, m.y, h.x, h.y]; });
+  const minc = E => [Math.min(...E.map(e => Math.min(e[0], e[2]))), Math.min(...E.map(e => Math.min(e[1], e[3])))];
+  const [ax, ay] = minc(A), [bx, by] = minc(edges), used = new Set();
+  return A.every(a => { const p = [a[0] - ax, a[1] - ay, a[2] - ax, a[3] - ay];
+    const k = edges.findIndex((b, j) => { if (used.has(j)) return false; const q = [b[0] - bx, b[1] - by, b[2] - bx, b[3] - by];
+      return (Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.08 && Math.hypot(p[2] - q[2], p[3] - q[3]) < 0.08) || (Math.hypot(p[0] - q[2], p[1] - q[3]) < 0.08 && Math.hypot(p[2] - q[0], p[3] - q[1]) < 0.08); });
+    if (k < 0) return false; used.add(k); return true; });
+}
+
+/* ---------- Μεγέθη για στόχους και ερωτήσεις ---------- */
+const TRI_A = Math.sqrt(3) / 4;
+function measures(ms, lat, P) {
+  const R = analyze(ms), M = { R };
+  if (P && P.seg) { const r = segRead(P.seg, ms); M.seg = r; if (r.str) { if (r.str.includes('=')) M.segVal = r.val; else M.segNum = r.val; } }
+  M.nMatches = ms.length;
+  M.nFaces = R.faces.length;
+  M.totalArea = R.faces.reduce((s, f) => s + f.area, 0);
+  const kinds = {}; R.faces.forEach(f => kinds[f.kind] = (kinds[f.kind] || 0) + 1); M.kinds = kinds;
+  M.faceKind = Object.keys(kinds).length === 1 ? Object.keys(kinds)[0] : null;
+  if (R.faces.length) M.faceMinAngle = Math.min(...R.faces.map(f => Math.min(...f.corners.map(c => c.ang))));
+  M.noLoose = !R.loose.length && !R.overlaps.length;
+  M.comps = R.comps.length;
+  const withOuter = R.comps.filter(c => c.outer);
+  if (R.comps.length === 1 && withOuter.length === 1 && withOuter[0].outer.simple) {
+    const o = withOuter[0].outer;
+    M.outer = o; M.outerKind = o.kind; M.outerPerim = o.perim; M.outerArea = o.area; M.outerSides = o.n;
+    M.angleSum = o.corners.reduce((s, c) => s + c.ang, 0);
+    M.minAngle = Math.min(...o.corners.map(c => c.ang)); M.maxAngle = Math.max(...o.corners.map(c => c.ang));
+    M.sideList = o.sides.map(r2).sort((a, b) => a - b);
+    if (o.corners.every(c => Math.abs(c.ang - o.corners[0].ang) < 0.5)) M.angle = o.corners[0].ang;
+    M.outerAreaT = o.area / TRI_A;
+  }
+  if (lat === 'sq') M.sqAll = countSquaresAll(ms);
+  if (lat === 'tri') M.triAll = countTrianglesAll(ms);
+  // ανοιχτή τεθλασμένη (χωρίς κλειστό σχήμα)
+  if (!R.faces.length && R.comps.length === 1) M.chainLen = ms.length;
+  return M;
+}
+
+/* ---------- Έλεγχος στόχου γρίφου ---------- */
+// cond: { faces, kinds:{είδος:πλήθος}, only, sqAll, triAll, noLoose, outerKind, outerArea, outerPerim, sides:[...], comps }
+function checkGoal(P, ms, startKeys, startEdges) {
+  const M = measures(ms, P.lat, P), C = P.cond || {}, out = [];
+  const add = (ok, txt) => out.push({ ok: !!ok, txt });
+  // κινήσεις
+  const keys = ms.map(matchKey), cnt = {}; keys.forEach(k => cnt[k] = (cnt[k] || 0) + 1);
+  const st = {}; startKeys.forEach(k => st[k] = (st[k] || 0) + 1);
+  let missing = 0; Object.keys(st).forEach(k => missing += Math.max(0, st[k] - (cnt[k] || 0)));
+  const n0 = startKeys.length, k = P.k;
+  if (P.op === 'move') { add(ms.length === n0, `Χρησιμοποιούνται και τα ${n0} σπίρτα`); add(missing >= 1 && missing <= k, `Μετακινήθηκαν ${missing} σπίρτα (το πολύ ${k})`); }
+  if (P.op === 'remove') add(ms.length === n0 - k && missing === k, `Αφαιρέθηκαν ${n0 - ms.length} σπίρτα (ζητούνται ${k}), χωρίς να μετακινηθούν άλλα`);
+  if (P.op === 'add') add(ms.length === n0 + k && missing === 0, `Προστέθηκαν ${ms.length - n0} σπίρτα (ζητούνται ${k}), χωρίς να μετακινηθούν τα αρχικά`);
+  if (P.op === 'free') add(ms.length === n0, `Χρησιμοποιούνται και τα ${n0} σπίρτα`);
+  if (C.maxMatches !== undefined) add(ms.length <= C.maxMatches, `Χρησιμοποιήθηκαν ${ms.length} σπίρτα (το πολύ ${C.maxMatches})`);
+  if (C.mirror) add(congruentTo(ms, (startEdges || P.start || []).map(e => [-e[0], e[1], -e[2], e[3]])), 'Το σχήμα είναι ίδιο με το αρχικό, αλλά κοιτάζει προς την αντίθετη πλευρά');
+  if (C.eq) add(M.seg && M.seg.eqOk, M.seg && M.seg.stray ? 'Κάποιο σπίρτο δεν είναι σε θέση ψηφίου ή συμβόλου' : M.seg && M.seg.str ? `Η ισότητα ${M.seg.str} είναι σωστή` : 'Όλα τα σύμβολα πρέπει να είναι ψηφία ή σύμβολα πράξεων');
+  if (C.num !== undefined) add(M.segNum === C.num, M.seg && M.seg.str ? `Ο αριθμός ${M.seg.str} είναι ο μεγαλύτερος δυνατός` : 'Όλα τα ψηφία πρέπει να είναι σωστά σχηματισμένα');
+  if (C.kinds) Object.entries(C.kinds).forEach(([kd, n]) => add((M.kinds[kd] || 0) === n, `${cap(kd)}: ${M.kinds[kd] || 0} (ζητούνται ${n})`));
+  if (C.only) add(M.nFaces === Object.values(C.kinds || {}).reduce((s, v) => s + v, 0), `Κανένα άλλο κλειστό σχήμα (συνολικά ${M.nFaces})`);
+  if (C.faces !== undefined) add(M.nFaces === C.faces, `Κλειστά σχήματα: ${M.nFaces} (ζητούνται ${C.faces})`);
+  if (C.sqAll !== undefined) add(M.sqAll === C.sqAll, `Τετράγωνα κάθε μεγέθους: ${M.sqAll} (ζητούνται ${C.sqAll})`);
+  if (C.triAll !== undefined) add(M.triAll === C.triAll, `Τρίγωνα κάθε μεγέθους: ${M.triAll} (ζητούνται ${C.triAll})`);
+  if (C.noLoose) add(M.noLoose, M.R.overlaps.length ? 'Δύο σπίρτα βρίσκονται στην ίδια θέση' : `Κάθε σπίρτο είναι πλευρά κλειστού σχήματος${M.R.loose.length ? ` (περισσεύουν ${M.R.loose.length})` : ''}`);
+  if (C.outerKind) add(M.outerKind === C.outerKind, `Το σχήμα είναι ${C.outerKind}${M.outerKind && M.outerKind !== C.outerKind ? ` (τώρα: ${M.outerKind})` : ''}`);
+  if (C.outerArea !== undefined) add(M.outerArea !== undefined && Math.abs(M.outerArea - C.outerArea) < 0.02, `Εμβαδόν ${fmtNum(C.outerArea)} σ²${M.outerArea !== undefined ? ` (τώρα ${fmtNum(M.outerArea)})` : ''}`);
+  if (C.outerPerim !== undefined) add(M.outerPerim !== undefined && Math.abs(M.outerPerim - C.outerPerim) < 0.02, `Περίμετρος ${fmtNum(C.outerPerim)} σπίρτα${M.outerPerim !== undefined ? ` (τώρα ${fmtNum(M.outerPerim)})` : ''}`);
+  if (C.sides) add(M.sideList && JSON.stringify(M.sideList) === JSON.stringify(C.sides.slice().sort((a, b) => a - b)), `Πλευρές ${C.sides.join(', ')}`);
+  if (C.minAngle !== undefined) add(M.minAngle !== undefined && Math.abs(M.minAngle - C.minAngle) < 0.6, `Μικρότερη γωνία ${fmtNum(C.minAngle, 1)}°${M.minAngle !== undefined ? ` (τώρα ${fmtNum(M.minAngle, 1)}°)` : ''}`);
+  if (C.comps !== undefined) add(M.comps === C.comps, `Χωριστά κομμάτια: ${M.comps} (ζητούνται ${C.comps})`);
+  return { ok: out.every(x => x.ok), list: out, M };
+}
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+function fmtNum(v, d = 2) { const r = Math.round(v * 10 ** d) / 10 ** d; return String(r).replace('.', ','); }
+// ακριβής γραφή εμβαδών (π.χ. 3√3/4)
+function exactArea(a) {
+  if (Math.abs(a - Math.round(a)) < 1e-6) return String(Math.round(a));
+  const k = a / TRI_A;
+  if (Math.abs(k - Math.round(k)) < 1e-4) { const K = Math.round(k), g = gcd(K, 4), num = K / g, den = 4 / g; return `${num === 1 ? '' : num}√3${den === 1 ? '' : '/' + den}`; }
+  for (const d of [2, 4]) if (Math.abs(a * d - Math.round(a * d)) < 1e-6) { const N = Math.round(a * d), g = gcd(N, d); return `${N / g}/${d / g}`; }
+  return null;
+}
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; }
+
+/* ---------- Ανάγνωση απαντήσεων: 12 · 2,5 · 3/4 · √3 · 3√3/4 · 2(1+√2) ---------- */
+function parseAns(s) {
+  let t = String(s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/,/g, '.').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/°|μοίρες|σ²|σ|εκ|cm/g, '').replace(/sqrt/g, '√').replace(/²/g, '^2').replace(/³/g, '^3');
+  if (!t) return null;
+  let p = 0;
+  const num = () => { const m = t.slice(p).match(/^\d*\.?\d+/); if (!m) return null; p += m[0].length; return parseFloat(m[0]); };
+  function expr() { let v = term(); while (t[p] === '+' || t[p] === '-') { const o = t[p++]; const w = term(); v = o === '+' ? v + w : v - w; } return v; }
+  function term() { let v = factor(); for (;;) { if (t[p] === '*' || t[p] === '/') { const o = t[p++]; const w = factor(); v = o === '*' ? v * w : v / w; } else if (t[p] === '√' || t[p] === '(' || /\d/.test(t[p] || '')) v = v * factor(); else break; } return v; }
+  function factor() {
+    if (t[p] === '-') { p++; return -factor(); }
+    if (t[p] === '√') { p++; return Math.sqrt(factor()); }
+    if (t[p] === '(') { p++; const v = expr(); if (t[p] === ')') p++; else throw 0; return v; }
+    const v = num(); if (v === null) throw 0; return v;
+  }
+  const base = factor;
+  factor = function () { const v = base(); if (t[p] === '^') { p++; return Math.pow(v, factor()); } return v; };
+  try { const v = expr(); return p === t.length && isFinite(v) ? v : NaN; } catch (e) { return NaN; }
+}
+if (typeof module !== 'undefined') module.exports = { segSlots, segStart, segRead, congruentTo, analyze, measures, checkGoal, countSquaresAll, countTrianglesAll, headOf, matchKey, segKey, parseAns, exactArea, kindOptions, triW, HT, TRI_A, fmtNum };
+
+/* =====================================================================
+   ΕΤΟΙΜΟΙ ΓΡΙΦΟΙ (10 ανά κατηγορία)
+   Κάθε ακμή: [x1, y1, x2, y2] σε συντεταγμένες κόσμου (μήκος σπίρτου = 1), πόδι → κεφάλι.
+   ===================================================================== */
+const SQ = {
+  cell: (x, y) => [[x, y, x + 1, y], [x + 1, y, x + 1, y + 1], [x + 1, y + 1, x, y + 1], [x, y + 1, x, y]],
+  e: (x1, y1, x2, y2) => [[x1, y1, x2, y2]]
+};
+function edgesU(cells, cellFn) { const out = [], seen = {}; cells.forEach(c => cellFn(...c).forEach(e => { const k = segKey(...e); if (!seen[k]) { seen[k] = 1; out.push(e); } })); return out; }
+function edgesB(cells, cellFn) { const cnt = {}, first = {}; cells.forEach(c => cellFn(...c).forEach(e => { const k = segKey(...e); cnt[k] = (cnt[k] || 0) + 1; first[k] = first[k] || e; })); return Object.keys(cnt).filter(k => cnt[k] === 1).map(k => first[k]); }
+const sqU = cells => edgesU(cells, SQ.cell), sqB = cells => edgesB(cells, SQ.cell);
+const rect = (w, h, x = 0, y = 0) => { const c = []; for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) c.push([x + i, y + j]); return c; };
+// τριγωνικό πλέγμα: κορυφή (i, j) → (i + j/2, j·√3/2)
+const TW = (i, j) => [i + j / 2, j * HT];
+const TRI = {
+  up: (i, j) => [[...TW(i, j), ...TW(i - 1, j + 1)], [...TW(i - 1, j + 1), ...TW(i, j + 1)], [...TW(i, j + 1), ...TW(i, j)]],
+  dn: (i, j) => [[...TW(i, j), ...TW(i + 1, j)], [...TW(i + 1, j), ...TW(i, j + 1)], [...TW(i, j + 1), ...TW(i, j)]],
+  e: (i1, j1, i2, j2) => [[...TW(i1, j1), ...TW(i2, j2)]]
+};
+const triCell = (t, i, j) => TRI[t](i, j);
+const trU = tris => edgesU(tris, triCell), trB = tris => edgesB(tris, triCell);
+const BIG2 = [['up', 0, 0], ['up', -1, 1], ['up', 0, 1], ['dn', -1, 1]];
+function bigTri(s, i0 = 0, j0 = 0) { const t = []; for (let r = 0; r < s; r++) { for (let c = 0; c <= r; c++) t.push(['up', i0 - r + c, j0 + r]); for (let c = 0; c < r; c++) t.push(['dn', i0 - r + c, j0 + r]); } return t; }
+const HEX6 = [['up', 0, 0], ['dn', 0, 0], ['dn', -1, 0], ['up', 1, -1], ['up', 0, -1], ['dn', 0, -1]];
+const PARA = [['up', 0, 0], ['dn', 0, 0], ['up', 1, 0], ['dn', 1, 0]];
+const TRAP = [['up', 0, 0], ['dn', 0, 0], ['up', 1, 0]];
+const minus = (A, B) => { const s = new Set(B.map(e => segKey(...e))); return A.filter(e => !s.has(segKey(...e))); };
+// «χελώνα»: ευθύγραμμα κομμάτια με στροφές (μοίρες, αριστερόστροφα στην οθόνη)
+function turtle(x, y, dir, steps) { const out = []; let a = dir * Math.PI / 180; steps.forEach(s => { if (s.t !== undefined) { a -= s.t * Math.PI / 180; return; } for (let k = 0; k < s.f; k++) { const nx = x + Math.cos(a), ny = y + Math.sin(a); out.push([x, y, nx, ny]); x = nx; y = ny; } }); return out; }
+const F = f => ({ f }), Tn = t => ({ t });
+const chain = n => turtle(0, 0, 0, [F(n)]);
+const poly = (n, sides) => { const s = []; for (let i = 0; i < n; i++) { s.push(F(sides ? sides[i] : 1), Tn(360 / n)); } return s; };
+
+const PUZZLES = [
+  /* ===================== Α΄–Γ΄ Δημοτικού ===================== */
+  { lv: 'AB', title: 'Κλείσε το τετράγωνο', lat: 'sq', op: 'move',
+    start: [...SQ.e(0, 0, 1, 0), ...SQ.e(1, 0, 1, 1), ...SQ.e(0, 1, 0, 0), ...SQ.e(3, 0, 3, 1)], sol: sqU([[0, 0]]),
+    text: 'Μετακίνησε 1 σπίρτο ώστε να φτιάξεις ένα τετράγωνο.', cond: { kinds: { 'τετράγωνο': 1 }, only: true, noLoose: true },
+    hints: ['Ποια πλευρά λείπει από το τετράγωνο;', 'Το σπίρτο που είναι μόνο του μπορεί να γίνει η κάτω πλευρά.'], qs: { start: ['nMatches'], end: ['outerKind', 'outerPerim'] } },
+  { lv: 'AB', title: 'Δύο τετράγωνα', lat: 'sq', op: 'move',
+    start: [...sqB(rect(2, 1)), ...SQ.e(3, 0, 3, 1)], sol: sqU(rect(2, 1)),
+    text: 'Μετακίνησε 1 σπίρτο ώστε να γίνουν 2 τετράγωνα.', cond: { kinds: { 'τετράγωνο': 2 }, only: true, noLoose: true },
+    hints: ['Το ορθογώνιο μπορεί να χωριστεί στη μέση.', 'Βάλε το σπίρτο όρθιο στη μέση του ορθογωνίου.'], qs: { start: ['faceKind', 'nMatches'], end: ['nFaces', 'faceKind'] } },
+  { lv: 'AB', title: 'Δύο τρίγωνα σε ρόμβο', lat: 'tri', op: 'move',
+    start: [...trB([['up', 0, 0], ['dn', 0, 0]]), ...TRI.e(3, 0, 4, 0)], sol: trU([['up', 0, 0], ['dn', 0, 0]]),
+    text: 'Μετακίνησε 1 σπίρτο ώστε να γίνουν 2 τρίγωνα.', cond: { kinds: { 'ισόπλευρο τρίγωνο': 2 }, only: true, noLoose: true },
+    hints: ['Ένωσε δύο απέναντι γωνίες του ρόμβου.', 'Το σπίρτο μπαίνει πλάγια, από πάνω αριστερά προς τα κάτω δεξιά.'], qs: { start: ['faceKind', 'nMatches'], end: ['nFaces', 'faceKind'] } },
+  { lv: 'AB', title: 'Από δύο τετράγωνα σε ορθογώνιο', lat: 'sq', op: 'remove', k: 1,
+    start: sqU(rect(2, 1)), sol: sqB(rect(2, 1)),
+    text: 'Αφαίρεσε 1 σπίρτο ώστε να μείνει ένα ορθογώνιο. Σύρε το σπίρτο στο κουτί.', cond: { faces: 1, outerKind: 'ορθογώνιο', noLoose: true },
+    hints: ['Ποιο σπίρτο χωρίζει το ορθογώνιο σε δύο τετράγωνα;'], qs: { start: ['nFaces', 'nMatches'], end: ['outerKind', 'outerPerim'] } },
+  { lv: 'AB', title: 'Το ορθογώνιο γίνεται δύο τετράγωνα', lat: 'sq', op: 'move',
+    start: sqB(rect(3, 1)), sol: [...sqU([[0, 0]]), ...sqU([[2, 0]])],
+    text: 'Μετακίνησε 2 σπίρτα ώστε να γίνουν 2 τετράγωνα.', cond: { kinds: { 'τετράγωνο': 2 }, only: true, noLoose: true },
+    hints: ['Χρειάζεσαι 2 όρθια σπίρτα μέσα στο ορθογώνιο.', 'Πάρε 2 σπίρτα από το μεσαίο κομμάτι, ένα από πάνω και ένα από κάτω.'], qs: { start: ['outerKind', 'outerPerim'], end: ['nFaces', 'faceKind'] } },
+  { lv: 'AB', title: 'Το μεγάλο τρίγωνο', lat: 'tri', op: 'remove', k: 3,
+    start: trU(BIG2), sol: trB(BIG2),
+    text: 'Αφαίρεσε 3 σπίρτα ώστε να μείνει ένα μεγάλο τρίγωνο.', cond: { faces: 1, outerKind: 'ισόπλευρο τρίγωνο', noLoose: true },
+    hints: ['Τα σπίρτα που αφαιρείς είναι μέσα στο μεγάλο τρίγωνο.', 'Αφαίρεσε το ανάποδο τρίγωνο της μέσης.'], qs: { start: ['nFaces', 'triAll'], end: ['outerKind', 'outerPerim'] } },
+  { lv: 'AB', title: 'Η σημαία γίνεται ορθογώνιο', lat: 'sq', op: 'move',
+    start: [...sqU([[0, 0]]), ...SQ.e(1, 0, 2, 0), ...SQ.e(2, 0, 3, 0)], sol: sqB(rect(2, 1)),
+    text: 'Μετακίνησε 2 σπίρτα ώστε να φτιάξεις ένα ορθογώνιο.', cond: { faces: 1, outerKind: 'ορθογώνιο', noLoose: true },
+    hints: ['Το ορθογώνιο έχει δύο μακριές και δύο κοντές πλευρές.', 'Κράτα το πάνω «κοντάρι» και το αριστερό μισό του τετραγώνου.'], qs: { start: ['outerKind', 'nMatches'], end: ['outerKind', 'outerPerim'] } },
+  { lv: 'AB', title: 'Δύο τρίγωνα γίνονται ένα', lat: 'tri', op: 'move',
+    start: [...trU([['up', 0, 0]]), ...trU([['up', 0, 1]])], sol: trB(BIG2),
+    text: 'Μετακίνησε 2 σπίρτα ώστε να φτιάξεις ένα μεγάλο τρίγωνο.', cond: { faces: 1, outerKind: 'ισόπλευρο τρίγωνο', noLoose: true },
+    hints: ['Το μεγάλο τρίγωνο έχει πλευρά 2 σπίρτα.', 'Τα δύο σπίρτα που είναι «μέσα» στο μεγάλο τρίγωνο πρέπει να βγουν στην αριστερή και στην κάτω πλευρά.'], qs: { start: ['nFaces', 'nMatches'], end: ['outerKind', 'outerPerim', 'outerAreaT'] } },
+  { lv: 'AB', title: 'Το μεγάλο τετράγωνο', lat: 'sq', op: 'remove', k: 4,
+    start: sqU(rect(2, 2)), sol: sqB(rect(2, 2)),
+    text: 'Αφαίρεσε 4 σπίρτα ώστε να μείνει ένα μεγάλο τετράγωνο.', cond: { faces: 1, outerKind: 'τετράγωνο', noLoose: true },
+    hints: ['Τα σπίρτα που αφαιρείς σχηματίζουν έναν σταυρό στη μέση.'], qs: { start: ['sqAll', 'nMatches'], end: ['outerKind', 'outerPerim', 'outerArea'] } },
+  { lv: 'AB', title: 'Τρία τετράγωνα', lat: 'sq', op: 'add', k: 3,
+    start: sqU(rect(2, 1)), sol: sqU(rect(3, 1)),
+    text: 'Πρόσθεσε 3 σπίρτα ώστε να γίνουν 3 τετράγωνα. Πάρε σπίρτα από το κουτί.', cond: { kinds: { 'τετράγωνο': 3 }, only: true, noLoose: true },
+    hints: ['Το καινούργιο τετράγωνο μοιράζεται μια πλευρά με τα άλλα.'], qs: { start: ['nFaces', 'nMatches'], end: ['nFaces', 'nMatches'] } },
+
+  /* ===================== Δ΄–ΣΤ΄ Δημοτικού ===================== */
+  { lv: 'DS', title: 'Τρία ίσα τετράγωνα', lat: 'sq', op: 'move',
+    start: sqU(rect(2, 2)), sol: [...sqU([[0, 0]]), ...sqU([[1, 1]]), ...sqU([[2, 0]])],
+    text: 'Μετακίνησε 3 σπίρτα ώστε να γίνουν 3 ίσα τετράγωνα.', cond: { kinds: { 'τετράγωνο': 3 }, only: true, noLoose: true },
+    hints: ['Τα 3 τετράγωνα δεν θα έχουν κοινές πλευρές· μπορούν να ακουμπούν μόνο στις γωνίες.', 'Κράτα το πάνω αριστερά και το κάτω δεξιά τετράγωνο.'], qs: { start: ['sqAll', 'outerPerim', 'outerArea'], end: ['nFaces', 'totalArea'] } },
+  { lv: 'DS', title: 'Από τη σειρά στο Γ', lat: 'sq', op: 'move',
+    start: sqU(rect(3, 1)), sol: sqU([[0, 0], [1, 0], [0, 1]]),
+    text: 'Μετακίνησε 3 σπίρτα ώστε τα 3 τετράγωνα να σχηματίσουν το γράμμα Γ.', cond: { kinds: { 'τετράγωνο': 3 }, only: true, noLoose: true, outerKind: 'εξάγωνο (μη κυρτό)' },
+    hints: ['Το τρίτο τετράγωνο πάει κάτω από το πρώτο.', 'Πάρε τα 3 σπίρτα του τελευταίου τετραγώνου που δεν ακουμπούν το μεσαίο.'], qs: { start: ['outerKind', 'outerPerim', 'outerArea'], end: ['outerSides', 'outerPerim', 'outerArea'] } },
+  { lv: 'DS', title: 'Ίδια περίμετρος, μικρότερο εμβαδόν', lat: 'sq', op: 'move',
+    start: sqB(rect(2, 2)), sol: sqB([[0, 0], [1, 0], [0, 1]]),
+    text: 'Μετακίνησε 2 σπίρτα ώστε η περίμετρος να μείνει 8 σπίρτα και το εμβαδόν να γίνει 3 τετραγωνάκια.', cond: { faces: 1, outerArea: 3, outerPerim: 8, noLoose: true },
+    hints: ['«Σπρώξε» μια γωνία του τετραγώνου προς τα μέσα.', 'Τα 2 σπίρτα μιας γωνίας πάνε μία θέση πιο μέσα.'], qs: { start: ['outerKind', 'outerPerim', 'outerArea'], end: ['outerSides', 'outerPerim', 'outerArea'] } },
+  { lv: 'DS', title: 'Το μεγαλύτερο εμβαδόν', lat: 'sq', op: 'free',
+    start: sqB(rect(5, 1)), sol: sqB(rect(3, 3)),
+    text: 'Με τα ίδια 12 σπίρτα (ίδια περίμετρος) φτιάξε το σχήμα με το μεγαλύτερο δυνατό εμβαδόν. Μετακίνησε όσα σπίρτα θέλεις.', cond: { faces: 1, outerArea: 9, noLoose: true },
+    hints: ['Δοκίμασε ορθογώνια με περίμετρο 12: 5×1, 4×2, 3×3.', 'Ποιο ορθογώνιο είναι πιο «στρογγυλό»;'], qs: { start: ['outerKind', 'outerPerim', 'outerArea'], end: ['outerKind', 'outerArea'] } },
+  { lv: 'DS', title: 'Δύο τετράγωνα κάθε μεγέθους', lat: 'sq', op: 'remove', k: 2,
+    start: sqU(rect(2, 2)), sol: minus(sqU(rect(2, 2)), [[1, 0, 1, 1], [0, 1, 1, 1]]),
+    text: 'Αφαίρεσε 2 σπίρτα ώστε να μείνουν ακριβώς 2 τετράγωνα (μετράνε και τα μεγάλα). Κάθε σπίρτο πρέπει να είναι πλευρά τετραγώνου.', cond: { sqAll: 2, noLoose: true },
+    hints: ['Το μεγάλο εξωτερικό τετράγωνο μετράει!', 'Κράτα ένα μικρό τετράγωνο σε μια γωνία μέσα στο μεγάλο.'], qs: { start: ['sqAll', 'nMatches'], end: ['sqAll', 'nFaces'] } },
+  { lv: 'DS', title: 'Ρόμβοι στο εξάγωνο', lat: 'tri', op: 'remove', k: 2,
+    start: trU(HEX6), sol: minus(trU(HEX6), [[...TW(0, 0), ...TW(1, 0)], [...TW(0, 0), ...TW(-1, 0)]]),
+    text: 'Αφαίρεσε 2 σπίρτα ώστε να μείνουν 2 τρίγωνα και 2 ρόμβοι.', cond: { kinds: { 'ισόπλευρο τρίγωνο': 2, 'ρόμβος': 2 }, only: true, noLoose: true },
+    hints: ['Όταν αφαιρείς ένα σπίρτο ανάμεσα σε δύο τρίγωνα, γίνονται ρόμβος.', 'Αφαίρεσε δύο απέναντι «ακτίνες» από το κέντρο.'], qs: { start: ['outerKind', 'nFaces', 'faceKind'], end: ['nFaces', 'outerPerim'] } },
+  { lv: 'DS', title: 'Από το τρίγωνο στο παραλληλόγραμμο', lat: 'tri', op: 'move',
+    start: trU(BIG2), sol: trU([['up', 0, 1], ['dn', 0, 1], ['up', 1, 1], ['dn', -1, 1]]),
+    text: 'Μετακίνησε σπίρτα ώστε να φτιάξεις ένα παραλληλόγραμμο από 4 μικρά τρίγωνα.', cond: { kinds: { 'ισόπλευρο τρίγωνο': 4 }, only: true, noLoose: true, outerKind: 'παραλληλόγραμμο' },
+    hints: ['Το παραλληλόγραμμο έχει 2 τρίγωνα «όρθια» και 2 «ανάποδα».', 'Κράτα την κάτω σειρά και μετακίνησε το πάνω τρίγωνο.'], qs: { start: ['outerKind', 'triAll', 'outerPerim'], end: ['outerKind', 'outerPerim', 'outerAreaT'] } },
+  { lv: 'DS', title: 'Ορθογώνιο με το μεγαλύτερο εμβαδόν', lat: 'sq', op: 'free',
+    start: sqU([[0, 0], [1, 0], [0, 1]]), sol: sqB(rect(3, 2)),
+    text: 'Με τα ίδια 10 σπίρτα φτιάξε ένα ορθογώνιο (όχι τετράγωνο) με το μεγαλύτερο δυνατό εμβαδόν.', cond: { faces: 1, outerKind: 'ορθογώνιο', outerArea: 6, noLoose: true },
+    hints: ['Η περίμετρος του ορθογωνίου θα είναι 10 σπίρτα.', 'Μήκος + πλάτος = 5. Ποιο ζευγάρι δίνει το μεγαλύτερο γινόμενο;'], qs: { start: ['nFaces', 'outerPerim', 'outerArea'], end: ['outerPerim', 'outerArea'] } },
+  { lv: 'DS', title: 'Η γωνία μπαίνει μέσα', lat: 'sq', op: 'move',
+    start: sqB(rect(3, 3)), sol: sqB(rect(3, 3).filter(c => !(c[0] === 2 && c[1] === 2))),
+    text: 'Μετακίνησε 2 σπίρτα ώστε το εμβαδόν να γίνει 8 τετραγωνάκια, ενώ η περίμετρος μένει ίδια.', cond: { faces: 1, outerArea: 8, outerPerim: 12, noLoose: true },
+    hints: ['Αν «σπρώξεις» μια γωνία προς τα μέσα, η περίμετρος δεν αλλάζει.'], qs: { start: ['outerKind', 'outerPerim', 'outerArea'], end: ['outerSides', 'outerPerim', 'outerArea'] } },
+  { lv: 'DS', title: 'Πέντε τρίγωνα', lat: 'tri', op: 'add', k: 2,
+    start: trU([['up', -1, 1], ['dn', -1, 1], ['up', 0, 1]]), sol: trU(BIG2),
+    text: 'Πρόσθεσε 2 σπίρτα ώστε να υπάρχουν 5 τρίγωνα (μετράνε και τα μεγάλα).', cond: { triAll: 5, noLoose: true },
+    hints: ['Χτίσε ένα τρίγωνο πάνω από το τραπέζιο.', 'Τότε σχηματίζεται και ένα μεγάλο τρίγωνο!'], qs: { start: ['outerKind', 'triAll', 'outerPerim'], end: ['outerKind', 'triAll', 'outerPerim'] } },
+
+  /* ===================== Γυμνάσιο ===================== */
+  { lv: 'GY', title: 'Εξάγωνο ή τρίγωνο;', lat: 'tri', op: 'free',
+    start: trB(HEX6), sol: trB(bigTri(2, 0, -1)),
+    text: 'Με τα ίδια 6 σπίρτα φτιάξε ένα ισόπλευρο τρίγωνο. Σύγκρινε τα εμβαδά των δύο σχημάτων.', cond: { faces: 1, outerKind: 'ισόπλευρο τρίγωνο', noLoose: true },
+    hints: ['Η πλευρά του τριγώνου θα είναι 2 σπίρτα.'], qs: { start: ['outerKind', 'angle', 'outerArea'], end: ['outerArea', 'angleSum'] } },
+  { lv: 'GY', title: 'Τρεις ρόμβοι', lat: 'tri', op: 'remove', k: 3,
+    start: trU(HEX6), sol: minus(trU(HEX6), [[...TW(0, 0), ...TW(1, 0)], [...TW(0, 0), ...TW(-1, 1)], [...TW(0, 0), ...TW(0, -1)]]),
+    text: 'Αφαίρεσε 3 σπίρτα ώστε να μείνουν 3 ίσοι ρόμβοι.', cond: { kinds: { 'ρόμβος': 3 }, only: true, noLoose: true },
+    hints: ['Αφαίρεσε μία «ακτίνα» και άφησε την επόμενη.'], qs: { start: ['outerKind', 'angleSum', 'outerArea'], end: ['faceKind', 'faceMinAngle'] } },
+  { lv: 'GY', title: '16 σπίρτα, μέγιστο εμβαδόν', lat: 'sq', op: 'free',
+    start: sqB(rect(7, 1)), sol: sqB(rect(4, 4)),
+    text: 'Με τα ίδια 16 σπίρτα φτιάξε σχήμα με το μεγαλύτερο δυνατό εμβαδόν.', cond: { faces: 1, outerArea: 16, noLoose: true },
+    hints: ['Αν μήκος + πλάτος = 8, πότε το γινόμενο γίνεται μέγιστο;'], qs: { start: ['outerPerim', 'outerArea'], end: ['outerKind', 'outerArea'] } },
+  { lv: 'GY', title: 'Από το παραλληλόγραμμο στο τραπέζιο', lat: 'tri', op: 'remove', k: 2,
+    start: trU(PARA), sol: trU(TRAP),
+    text: 'Αφαίρεσε 2 σπίρτα ώστε να μείνει ένα ισοσκελές τραπέζιο από 3 τρίγωνα.', cond: { kinds: { 'ισόπλευρο τρίγωνο': 3 }, only: true, noLoose: true, outerKind: 'ισοσκελές τραπέζιο' },
+    hints: ['Το ένα ακριανό τρίγωνο πρέπει να «φύγει», αλλά η κοινή του πλευρά μένει.'], qs: { start: ['outerKind', 'minAngle', 'angleSum'], end: ['outerKind', 'minAngle', 'maxAngle'] } },
+  { lv: 'GY', title: 'Τρίγωνο σε τραπέζιο', lat: 'tri', op: 'free',
+    start: trB(bigTri(3)), sol: turtle(...TW(0, 0), 0, [F(3), Tn(60), F(1), Tn(120), F(4), Tn(120), F(1)]),
+    text: 'Με τα ίδια 9 σπίρτα φτιάξε ένα ισοσκελές τραπέζιο. Είναι μεγαλύτερο ή μικρότερο το εμβαδόν του;', cond: { faces: 1, outerKind: 'ισοσκελές τραπέζιο', noLoose: true },
+    hints: ['Τα σκέλη του τραπεζίου είναι 1 σπίρτο.', 'Βάσεις 3 και 4 σπίρτα.'], qs: { start: ['outerArea', 'outerAreaT'], end: ['outerAreaT', 'outerArea', 'maxAngle'] } },
+  { lv: 'GY', title: 'Πέντε τετράγωνα', lat: 'sq', op: 'remove', k: 4,
+    start: sqU(rect(3, 3)), sol: null,
+    text: 'Αφαίρεσε 4 σπίρτα ώστε να μείνουν ακριβώς 5 τετράγωνα (κάθε μεγέθους). Κάθε σπίρτο πρέπει να είναι πλευρά τετραγώνου.', cond: { sqAll: 5, noLoose: true },
+    hints: ['Μέτρησε πρώτα: πόσα τετράγωνα 1×1, 2×2 και 3×3 υπάρχουν στην αρχή;', 'Το μεγάλο 3×3 τετράγωνο μετράει.'], qs: { start: ['sqAll', 'outerPerim'], end: ['sqAll', 'nFaces'] } },
+  { lv: 'GY', title: 'Κανονικό πεντάγωνο', lat: 'free', op: 'free', joints: true,
+    start: chain(5), sol: turtle(0, 0, 0, poly(5)),
+    text: 'Ρύθμισε τις γωνίες στις ενώσεις ώστε τα 5 σπίρτα να σχηματίσουν κανονικό πεντάγωνο.', cond: { faces: 1, outerKind: 'κανονικό πεντάγωνο' },
+    hints: ['Άθροισμα γωνιών πενταγώνου = (5 − 2) · 180°.', 'Κάθε γωνία είναι 540° : 5.'], qs: { start: ['chainLen'], end: ['angleSum', 'angle', 'outerPerim'] } },
+  { lv: 'GY', title: 'Κανονικό εξάγωνο', lat: 'free', op: 'free', joints: true,
+    start: chain(6), sol: turtle(0, 0, 0, poly(6)),
+    text: 'Ρύθμισε τις γωνίες ώστε τα 6 σπίρτα να σχηματίσουν κανονικό εξάγωνο.', cond: { faces: 1, outerKind: 'κανονικό εξάγωνο' },
+    hints: ['Άθροισμα γωνιών εξαγώνου = (6 − 2) · 180°.'], qs: { start: ['chainLen'], end: ['angleSum', 'angle', 'outerArea'] } },
+  { lv: 'GY', title: 'Ρόμβος με γωνία 60°', lat: 'free', op: 'free', joints: true,
+    start: chain(4), sol: turtle(0, 0, 0, [F(1), Tn(120), F(1), Tn(60), F(1), Tn(120), F(1)]),
+    text: 'Ρύθμισε τις γωνίες ώστε τα 4 σπίρτα να σχηματίσουν ρόμβο με μικρή γωνία 60°.', cond: { faces: 1, outerKind: 'ρόμβος', minAngle: 60 },
+    hints: ['Οι διαδοχικές γωνίες του ρόμβου έχουν άθροισμα 180°.'], qs: { start: ['chainLen'], end: ['maxAngle', 'angleSum', 'outerArea'] } },
+  { lv: 'GY', title: 'Τρία τετράγωνα από έξι', lat: 'sq', op: 'remove', k: 3,
+    start: sqU(rect(3, 2)), sol: null,
+    text: 'Αφαίρεσε 3 σπίρτα ώστε να μείνουν ακριβώς 3 τετράγωνα (κάθε μεγέθους). Κάθε σπίρτο πρέπει να είναι πλευρά τετραγώνου.', cond: { sqAll: 3, noLoose: true },
+    hints: ['Μετράνε και τα τετράγωνα 2×2.'], qs: { start: ['sqAll', 'outerKind', 'outerArea'], end: ['sqAll', 'nFaces'] } },
+
+  /* ===================== Λύκειο ===================== */
+  { lv: 'LY', title: 'Πυθαγόρειο τρίγωνο 3-4-5', lat: 'free', op: 'free', joints: true,
+    start: chain(12), sol: turtle(0, 0, 0, [F(3), Tn(90), F(4), Tn(180 - Math.atan(3 / 4) * DEG), F(5)]),
+    text: 'Ρύθμισε τις γωνίες ώστε τα 12 σπίρτα να σχηματίσουν ορθογώνιο τρίγωνο με πλευρές 3, 4 και 5 σπίρτα.', cond: { faces: 1, outerKind: 'ορθογώνιο τρίγωνο', sides: [3, 4, 5] },
+    hints: ['Στην 3η ένωση η γωνία είναι 90°.', 'Στην 7η ένωση: εφ φ = 3/4, άρα φ = τοξεφ(0,75).'], qs: { start: ['chainLen'], end: ['outerArea', 'minAngle', 'angleSum'] } },
+  { lv: 'LY', title: 'Κανονικό οκτάγωνο', lat: 'free', op: 'free', joints: true,
+    start: chain(8), sol: turtle(0, 0, 0, poly(8)),
+    text: 'Σχημάτισε κανονικό οκτάγωνο και υπολόγισε ακριβώς το εμβαδόν του.', cond: { faces: 1, outerKind: 'κανονικό οκτάγωνο' },
+    hints: ['Κάθε γωνία: (8 − 2) · 180° : 8.', 'Εμβαδόν = 2(1 + √2) · α².'], qs: { start: ['chainLen'], end: ['angle', 'outerArea'] } },
+  { lv: 'LY', title: 'Τρία τετράγωνα στο πλέγμα 3×3', lat: 'sq', op: 'remove', k: 6,
+    start: sqU(rect(3, 3)), sol: null,
+    text: 'Αφαίρεσε 6 σπίρτα ώστε να μείνουν ακριβώς 3 τετράγωνα (κάθε μεγέθους). Κάθε σπίρτο πρέπει να είναι πλευρά τετραγώνου.', cond: { sqAll: 3, noLoose: true },
+    hints: ['Αρχικά υπάρχουν 9 + 4 + 1 τετράγωνα.', 'Σκέψου τετράγωνα διαφορετικών μεγεθών το ένα μέσα στο άλλο.'], qs: { start: ['sqAll', 'nMatches'], end: ['sqAll', 'nFaces'] } },
+  { lv: 'LY', title: 'Ρόμβος με εμβαδόν ½', lat: 'free', op: 'free', joints: true,
+    start: chain(4), sol: turtle(0, 0, 0, [F(1), Tn(150), F(1), Tn(30), F(1), Tn(150), F(1)]),
+    text: 'Ρύθμισε τις γωνίες ώστε να σχηματιστεί ρόμβος με εμβαδόν 1/2 σ².', cond: { faces: 1, outerKind: 'ρόμβος', outerArea: 0.5 },
+    hints: ['Εμβαδόν ρόμβου = α² · ημ θ.', 'ημ θ = 1/2.'], qs: { start: ['chainLen'], end: ['minAngle', 'maxAngle'] } },
+  { lv: 'LY', title: 'Παραλληλόγραμμο με εμβαδόν 1', lat: 'free', op: 'free', joints: true,
+    start: chain(6), sol: turtle(0, 0, 0, [F(2), Tn(150), F(1), Tn(30), F(2), Tn(150), F(1)]),
+    text: 'Σχημάτισε παραλληλόγραμμο με πλευρές 2 και 1 σπίρτα και εμβαδόν 1 σ².', cond: { faces: 1, outerKind: 'παραλληλόγραμμο', sides: [1, 1, 2, 2], outerArea: 1 },
+    hints: ['Οι δύο πρώτες ενώσεις μένουν ευθείες ή όχι;', 'Ε = α · β · ημ θ = 2 ημ θ.'], qs: { start: ['chainLen'], end: ['minAngle', 'outerPerim'] } },
+  { lv: 'LY', title: 'Ο χαρταετός με το μέγιστο εμβαδόν', lat: 'free', op: 'free', joints: true,
+    start: chain(6), sol: turtle(0, 0, 0, [F(1), Tn(180 - 2 * Math.atan(2) * DEG), F(1), Tn(90), F(2), Tn(180 - 2 * Math.atan(0.5) * DEG), F(2)]),
+    text: 'Σχημάτισε χαρταετό με πλευρές 1, 1, 2, 2 σπίρτα και το μεγαλύτερο δυνατό εμβαδόν.', cond: { faces: 1, outerKind: 'χαρταετός', sides: [1, 1, 2, 2], outerArea: 2 },
+    hints: ['Ο χαρταετός είναι δύο ίσα τρίγωνα με πλευρές 1 και 2.', 'Το εμβαδόν κάθε τριγώνου ½ · 1 · 2 · ημ φ γίνεται μέγιστο όταν φ = 90°.'], qs: { start: ['chainLen'], end: ['outerArea', 'maxAngle', 'minAngle'] } },
+  { lv: 'LY', title: 'Τρίγωνα στο μεγάλο τρίγωνο', lat: 'tri', op: 'remove', k: 6,
+    start: trU(bigTri(3)), sol: null,
+    text: 'Αφαίρεσε 6 σπίρτα ώστε να μείνουν ακριβώς 5 τρίγωνα (κάθε μεγέθους). Κάθε σπίρτο πρέπει να είναι πλευρά τριγώνου.', cond: { triAll: 5, noLoose: true },
+    hints: ['Μέτρησε στην αρχή: τρίγωνα πλευράς 1, 2 και 3.'], qs: { start: ['triAll', 'outerArea'], end: ['triAll', 'nFaces'] } },
+  { lv: 'LY', title: 'Κανονικό δωδεκάγωνο', lat: 'free', op: 'free', joints: true,
+    start: chain(12), sol: turtle(0, 0, 0, poly(12)),
+    text: 'Με τα 12 σπίρτα σχημάτισε κανονικό δωδεκάγωνο. Σύγκρινε το εμβαδόν του με του τετραγώνου 3 × 3.', cond: { faces: 1, outerKind: 'κανονικό δωδεκάγωνο' },
+    hints: ['Κάθε γωνία: (12 − 2) · 180° : 12.', 'Εμβαδόν = 3(2 + √3) · α².'], qs: { start: ['chainLen'], end: ['angle', 'outerArea'] } },
+  { lv: 'LY', title: 'Ισοσκελές τραπέζιο με βάσεις 3 και 1', lat: 'free', op: 'free', joints: true,
+    start: chain(8), sol: turtle(0, 0, 0, [F(3), Tn(120), F(2), Tn(60), F(1), Tn(60), F(2)]),
+    text: 'Σχημάτισε ισοσκελές τραπέζιο με βάσεις 3 και 1 σπίρτα και σκέλη 2 σπίρτα.', cond: { faces: 1, outerKind: 'ισοσκελές τραπέζιο', sides: [1, 2, 2, 3] },
+    hints: ['Η προβολή κάθε σκέλους στη βάση είναι (3 − 1) : 2 = 1.', 'συν φ = 1/2.'], qs: { start: ['chainLen'], end: ['minAngle', 'outerArea'] } },
+  { lv: 'LY', title: 'Από το τρίγωνο στο εξάγωνο', lat: 'tri', op: 'free',
+    start: trB(bigTri(4)), sol: turtle(...TW(0, 0), 0, [F(2), Tn(60), F(2), Tn(60), F(2), Tn(60), F(2), Tn(60), F(2), Tn(60), F(2)]),
+    text: 'Με τα ίδια 12 σπίρτα φτιάξε κανονικό εξάγωνο. Πόσες φορές μεγαλύτερο είναι το εμβαδόν του;', cond: { faces: 1, outerKind: 'κανονικό εξάγωνο', noLoose: true },
+    hints: ['Η πλευρά του εξαγώνου είναι 2 σπίρτα.', 'Το εξάγωνο αποτελείται από 6 ισόπλευρα τρίγωνα πλευράς 2.'], qs: { start: ['outerArea'], end: ['outerArea', 'angle'] } }
+];
+
+/* =====================================================================
+   ΓΡΙΦΟΙ ΑΠΟ ΤΑ ΦΥΛΛΑ ΕΡΓΑΣΙΑΣ «Μαθηματικά με σπίρτα»
+   ===================================================================== */
+const WS1 = 'Φύλλα εργασίας «Μαθηματικά με σπίρτα» (Γεωμετρία, Αριθμητική, Μοτίβα)';
+const WS2 = 'Φύλλα εργασίας «Μαθηματικά με σπίρτα και ξυλάκια» (Μοτίβα, Γεωμετρία και Λογική)';
+const r6 = v => Math.round(v * 1e6) / 1e6;
+const Q2 = Math.SQRT1_2, H3 = HT;
+const FISH = [[0, 0, Q2, -Q2], [0, 0, Q2, Q2], [Q2, -Q2, 2 * Q2, 0], [Q2, Q2, 2 * Q2, 0], [-Q2, -Q2, 0, 0], [-Q2, Q2, 0, 0], [0, -2 * Q2, Q2, -Q2], [0, 2 * Q2, Q2, Q2]].map(e => e.map(r6));
+const HOUSE = [[0, 1, 1, 1], [1, 1, 2, 1], [0, 0, 0, 1], [1, 0, 1, 1], [2, 0, 2, 1], [0, 0, 1, 0], [0, 0, 0.5, -H3], [0.5, -H3, 1.5, -H3], [1.5, -H3, 1, 0], [1.5, -H3, 2, 0]].map(e => e.map(r6));
+const h1 = (x, y) => [x, y, x + 1, y], v1 = (x, y) => [x, y, x, y + 1];
+const FIVE = [h1(0, 0), h1(2, 0), h1(0, 1), h1(1, 1), h1(2, 1), h1(0, 2), h1(2, 2), v1(0, 0), v1(1, 0), v1(2, 0), v1(3, 0), v1(0, 1), v1(1, 1), v1(2, 1), v1(3, 1)];
+const THREE11 = [h1(0, 0), h1(1, 0), v1(0, 0), v1(1, 0), v1(2, 0), h1(0, 1), h1(1, 1), h1(2, 1), v1(2, 1), v1(3, 1), h1(2, 2)];
+const sameE = (a, b) => segKey(...a) === segKey(...b);
+const WSP = [
+  /* ---------- Α΄–Γ΄ Δημοτικού ---------- */
+  { lv: 'AB', ws: WS1, title: 'Φτιάχνω ένα τετράγωνο', lat: 'sq', op: 'build', start: [], sol: sqU([[0, 0]]),
+    text: 'Πάρε σπίρτα από το κουτί και φτιάξε ένα τετράγωνο.', cond: { kinds: { 'τετράγωνο': 1 }, only: true, noLoose: true },
+    hints: ['Το τετράγωνο έχει 4 ίσες πλευρές.'], qs: { start: [], end: ['nMatches', 'outerPerim'] } },
+  { lv: 'AB', ws: WS1, title: 'Δύο τετράγωνα με κοινή πλευρά', lat: 'sq', op: 'build', start: [], sol: sqU(rect(2, 1)),
+    text: 'Φτιάξε δύο τετράγωνα που έχουν μία κοινή πλευρά. Πόσα σπίρτα χρειάζεσαι;', cond: { kinds: { 'τετράγωνο': 2 }, only: true, noLoose: true, maxMatches: 7 },
+    hints: ['Το δεύτερο τετράγωνο «δανείζεται» μία πλευρά από το πρώτο.'], qs: { start: [], end: ['nMatches', 'outerKind', 'outerPerim'] } },
+  { lv: 'AB', ws: WS1, title: 'Τρία τετράγωνα στη σειρά', lat: 'sq', op: 'build', start: [], sol: sqU(rect(3, 1)),
+    text: 'Φτιάξε τρία τετράγωνα στη σειρά. Μπορείς να τα φτιάξεις με λιγότερα από 12 σπίρτα;', cond: { kinds: { 'τετράγωνο': 3 }, only: true, noLoose: true, outerKind: 'ορθογώνιο', maxMatches: 11 },
+    hints: ['Τα γειτονικά τετράγωνα μοιράζονται μία πλευρά.', 'Κάθε νέο τετράγωνο χρειάζεται μόνο 3 σπίρτα.'], qs: { start: [], end: ['nMatches', 'outerPerim', 'outerArea'] },
+    qx: { end: [{ t: 'Πόσα σπίρτα θα χρειαζόσουν για 3 χωριστά τετράγωνα;', a: 12 }] } },
+  { lv: 'AB', ws: WS1, title: 'Τρία τρίγωνα στη σειρά', lat: 'tri', op: 'build', start: [], sol: trU(TRAP),
+    text: 'Φτιάξε ένα τρίγωνο, μετά δύο και μετά τρία τρίγωνα στη σειρά, το καθένα με κοινή πλευρά με το προηγούμενο. Πόσα σπίρτα χρειάζεσαι για τα 3 τρίγωνα;', cond: { kinds: { 'ισόπλευρο τρίγωνο': 3 }, only: true, noLoose: true, outerKind: 'ισοσκελές τραπέζιο' },
+    hints: ['Το δεύτερο τρίγωνο είναι «ανάποδο» και μοιράζεται μία πλευρά με το πρώτο.'], qs: { start: [], end: ['nMatches', 'outerKind'] },
+    qx: { end: [{ t: 'Πόσα σπίρτα χρειάζονται για 1 τρίγωνο;', a: 3 }, { t: 'Πόσα σπίρτα χρειάζονται για 2 τρίγωνα στη σειρά;', a: 5 }] } },
+  { lv: 'AB', ws: WS1, title: 'Τα 3 τετράγωνα', lat: 'sq', op: 'remove', k: 3, start: THREE11, sol: THREE11.filter(e => ![h1(1, 0), h1(1, 1), v1(2, 0)].some(r => sameE(r, e))),
+    text: 'Σου δίνονται 3 τετράγωνα (11 σπίρτα). Αφαίρεσε 3 σπίρτα ώστε να μείνουν ακριβώς 2 τετράγωνα.', cond: { kinds: { 'τετράγωνο': 2 }, only: true, noLoose: true },
+    hints: ['Δεν πρέπει να περισσεύει κανένα σπίρτο.', 'Ποιο τετράγωνο έχει 3 πλευρές που δεν τις μοιράζεται με κανένα άλλο;'], qs: { start: ['nFaces', 'nMatches'], end: ['nFaces', 'nMatches'] } },
+  { lv: 'AB', ws: WS1, title: 'Η λάθος ισότητα 6 − 4 = 9', lat: 'seg', seg: '6-4=9', op: 'move', k: 1, start: segStart('6-4=9'), sol: segStart('5+4=9'),
+    text: 'Μετακίνησε μόνο 1 σπίρτο για να γίνει η ισότητα σωστή.', cond: { eq: true },
+    hints: ['Μπορείς να αλλάξεις και το σύμβολο της πράξης.', 'Αν το 6 γίνει 5, πού θα πάει το σπίρτο που περισσεύει;'], qs: { start: [], end: ['segVal'] },
+    qx: { start: [{ t: 'Πόσο κάνει στην πραγματικότητα 6 − 4;', a: 2 }, { t: 'Πόσα σπίρτα έχει το ψηφίο 6;', a: 6 }] } },
+  { lv: 'AB', ws: WS1, title: 'Ο μεγαλύτερος αριθμός (508)', lat: 'seg', seg: '508', op: 'move', k: 1, start: segStart('508'), sol: segStart('909'),
+    text: 'Μετακίνησε μόνο 1 σπίρτο για να φτιάξεις τον μεγαλύτερο δυνατό αριθμό.', cond: { num: 909 },
+    hints: ['Ποιο ψηφίο μπορεί να «δώσει» ένα σπίρτο και να γίνει άλλο ψηφίο;', 'Αν το 8 χάσει ένα σπίρτο, μπορεί να γίνει 9.'], qs: { start: ['nMatches'], end: ['segNum'] },
+    qx: { start: [{ t: 'Πόσα σπίρτα έχει το ψηφίο 0;', a: 6 }], end: [{ t: 'Πόσο μεγαλύτερος είναι από το 508;', a: 401 }] } },
+  { lv: 'AB', ws: WS1, title: 'Η λάθος ισότητα 7 − 2 = 8', lat: 'seg', seg: '7-2=8', op: 'remove', k: 2, start: segStart('7-2=8'), sol: segStart('7-2=5'),
+    text: 'Αφαίρεσε μόνο 2 σπίρτα για να γίνει η ισότητα σωστή.', cond: { eq: true },
+    hints: ['Πόσο κάνει 7 − 2;', 'Ποιο ψηφίο γίνεται 5 αν του βγάλεις 2 σπίρτα;'], qs: { start: [], end: ['segVal'] },
+    qx: { start: [{ t: 'Πόσο κάνει 7 − 2;', a: 5 }] } },
+  /* ---------- Δ΄–ΣΤ΄ Δημοτικού ---------- */
+  { lv: 'DS', ws: WS2, title: 'Αλυσίδες τετραγώνων (μοτίβο)', lat: 'sq', op: 'build', start: [], sol: sqU(rect(4, 1)),
+    text: 'Φτιάξε το 4ο σχήμα της αλυσίδας: 4 τετράγωνα στη σειρά (το 1ο είναι 1 τετράγωνο, το 2ο 2 τετράγωνα, το 3ο 3 τετράγωνα). Βρες τον κανόνα για το ν-οστό σχήμα.', cond: { kinds: { 'τετράγωνο': 4 }, only: true, noLoose: true, outerKind: 'ορθογώνιο' },
+    hints: ['Μέτρησε: 1 τετράγωνο → 4 σπίρτα, 2 → 7, 3 → 10.', 'Κάθε νέο τετράγωνο προσθέτει 3 σπίρτα.'], qs: { start: [], end: ['nMatches'] },
+    qx: { end: [{ t: 'Πόσα σπίρτα χρειάζονται για 10 τετράγωνα;', a: 31 }, { t: 'Πόσα σπίρτα χρειάζονται για 20 τετράγωνα;', a: 61 }, { t: 'Γράψε τον κανόνα για ν τετράγωνα (π.χ. 2ν + 3):', f: '3n+1' }] } },
+  { lv: 'DS', ws: WS2, title: 'Αλυσίδες τριγώνων (μοτίβο)', lat: 'tri', op: 'build', start: [], sol: trU(PARA),
+    text: 'Φτιάξε 4 τρίγωνα ενωμένα στη σειρά (εναλλάξ όρθια και ανάποδα). Βρες τον κανόνα για ν τρίγωνα.', cond: { kinds: { 'ισόπλευρο τρίγωνο': 4 }, only: true, noLoose: true, outerKind: 'παραλληλόγραμμο' },
+    hints: ['Μέτρησε: 1 τρίγωνο → 3 σπίρτα, 2 → 5, 3 → 7.', 'Κάθε νέο τρίγωνο προσθέτει 2 σπίρτα.'], qs: { start: [], end: ['nMatches', 'outerKind'] },
+    qx: { end: [{ t: 'Πόσα σπίρτα χρειάζονται για 10 τρίγωνα;', a: 21 }, { t: 'Γράψε τον κανόνα για ν τρίγωνα:', f: '2n+1' }] } },
+  { lv: 'DS', ws: WS2, title: 'Το ψάρι', lat: 'free', op: 'move', k: 3, start: FISH,
+    sol: [FISH[1], FISH[3], FISH[5], FISH[7], FISH[0], [0, 2 * Q2, -Q2, Q2], [2 * Q2, 2 * Q2, Q2, Q2], [Q2, 3 * Q2, 0, 2 * Q2]].map(e => e.map(r6)),
+    text: 'Το ψάρι κοιτάζει δεξιά. Μετακίνησε 3 σπίρτα ώστε να κοιτάζει αριστερά (να γίνει ίδιο, αλλά γυρισμένο).', cond: { mirror: true },
+    hints: ['Δεν χρειάζεται το ψάρι να μείνει στην ίδια θέση· μπορεί να «κολυμπήσει» λίγο πιο κάτω.', 'Κράτα 3 πλευρές του σώματος και το ένα πτερύγιο· φτιάξε από κάτω νέα ουρά.'], qs: { start: ['nMatches', 'faceKind'], end: ['faceKind'] },
+    qx: { start: [{ t: 'Πόσες μοίρες είναι κάθε γωνία του σώματος;', a: 90 }] } },
+  { lv: 'DS', ws: WS2, title: 'Το σπίτι', lat: 'free', op: 'move', k: 2, start: HOUSE,
+    sol: [...HOUSE.filter(e => !sameE(e, [0, 0, 1, 0]) && !sameE(e, [1.5, -H3, 1, 0])), [2, 0, 1, 0], [0.5, -H3, 1, 0]].map(e => e.map(r6)),
+    text: 'Το σπίτι «κοιτάζει» δεξιά. Μετακίνησε ακριβώς 2 σπίρτα ώστε να κοιτάζει αριστερά.', cond: { mirror: true },
+    hints: ['Η στέγη έχει ένα τρίγωνο και ένα παραλληλόγραμμο.', 'Το τρίγωνο της στέγης πρέπει να πάει αριστερά.'], qs: { start: ['nFaces', 'nMatches'], end: ['nFaces'] } },
+  { lv: 'DS', ws: WS2, title: 'Ο μεγαλύτερος τριψήφιος (308)', lat: 'seg', seg: '308', op: 'move', k: 2, start: segStart('308'), sol: segStart('999'),
+    text: 'Μετακίνησε μόνο 2 σπίρτα για να φτιάξεις τον μεγαλύτερο δυνατό τριψήφιο αριθμό.', cond: { num: 999 },
+    hints: ['Ο μεγαλύτερος τριψήφιος είναι το 999. Γίνεται;', 'Μετακινήσεις μπορούν να γίνουν και μέσα στο ίδιο ψηφίο.'], qs: { start: ['nMatches'], end: ['segNum'] },
+    qx: { start: [{ t: 'Πόσα σπίρτα έχει το ψηφίο 9;', a: 6 }] } },
+  { lv: 'DS', ws: WS2, title: 'Τα 5 τετράγωνα', lat: 'sq', op: 'move', k: 2, start: FIVE,
+    sol: [...FIVE.filter(e => !sameE(e, h1(0, 0)) && !sameE(e, v1(0, 0))), h1(1, 0), h1(1, 2)],
+    text: 'Μετακίνησε μόνο 2 σπίρτα για να φτιάξεις πέντε ίσα τετράγωνα.', cond: { kinds: { 'τετράγωνο': 5 }, only: true, noLoose: true },
+    hints: ['Ανάμεσα στα τετράγωνα υπάρχουν δύο «ανοιχτά» κουτάκια.', 'Κλείσε τα κενά πάνω και κάτω στη μέση.'], qs: { start: ['nFaces', 'nMatches'], end: ['nFaces', 'outerSides'] } },
+  /* ---------- Άλλοι γρίφοι: Γυμνάσιο ---------- */
+  { lv: 'GY', cat: 'num', title: 'Διπλή αλυσίδα τετραγώνων (μοτίβο)', lat: 'sq', op: 'build', start: [], sol: sqU(rect(3, 2)),
+    text: 'Φτιάξε μια «διπλή» αλυσίδα: 2 σειρές με 3 τετράγωνα η καθεμία. Μέτρησε τα σπίρτα και βρες τον κανόνα για 2 σειρές με ν τετράγωνα.', cond: { kinds: { 'τετράγωνο': 6 }, only: true, noLoose: true, outerKind: 'ορθογώνιο' },
+    hints: ['Μέτρησε χωριστά τα οριζόντια και τα κάθετα σπίρτα.', 'Οριζόντια: 3 σειρές των ν. Κάθετα: 2 σειρές των ν + 1.'], qs: { start: [], end: ['nMatches', 'outerPerim', 'outerArea'] },
+    qx: { end: [{ t: 'Πόσα σπίρτα χρειάζονται για 2 σειρές των 10 τετραγώνων;', a: 52 }, { t: 'Γράψε τον κανόνα για 2 σειρές των ν τετραγώνων:', f: '5n+2' }, { t: 'Με 102 σπίρτα, πόσα τετράγωνα έχει κάθε σειρά;', a: 20 }] } },
+  { lv: 'GY', cat: 'num', title: 'Ισότητα με διψήφιους (37 − 26 = 17)', lat: 'seg', seg: '37-26=17', op: 'move', k: 1, start: segStart('37-26=17'), sol: segStart('37-20=17'),
+    text: 'Μετακίνησε μόνο 1 σπίρτο για να γίνει η ισότητα σωστή.', cond: { eq: true },
+    hints: ['Πόσο πρέπει να αφαιρέσεις από το 37 για να πάρεις 17;', 'Ποιο ψηφίο γίνεται 0 αν μετακινήσεις ένα μόνο σπίρτο του;'], qs: { start: [], end: ['segVal'] },
+    qx: { start: [{ t: 'Πόσο κάνει στην πραγματικότητα 37 − 26;', a: 11 }] } },
+  { lv: 'GY', cat: 'num', title: 'Ισότητα με τριψήφιο (39 + 45 = 104)', lat: 'seg', seg: '39+45=104', op: 'move', k: 1, start: segStart('39+45=104'), sol: segStart('59+45=104'),
+    text: 'Μετακίνησε μόνο 1 σπίρτο για να γίνει η ισότητα σωστή.', cond: { eq: true },
+    hints: ['Πόσο πρέπει να είναι ο πρώτος προσθετέος ώστε με το 45 να κάνει 104;', 'Το 3 και το 5 διαφέρουν σε ένα μόνο σπίρτο.'], qs: { start: [], end: ['segVal'] },
+    qx: { start: [{ t: 'Πόσο κάνει στην πραγματικότητα 39 + 45;', a: 84 }] } },
+  /* ---------- Άλλοι γρίφοι: Λύκειο ---------- */
+  { lv: 'LY', cat: 'num', title: 'Τρίγωνο από τρίγωνα (τετραγωνικό μοτίβο)', lat: 'tri', op: 'build', start: [], sol: trU(bigTri(3)),
+    text: 'Φτιάξε ένα μεγάλο ισόπλευρο τρίγωνο με πλευρά 3 σπίρτα, χωρισμένο σε μικρά τρίγωνα. Βρες πόσα σπίρτα χρειάζεται το τρίγωνο με πλευρά ν.', cond: { kinds: { 'ισόπλευρο τρίγωνο': 9 }, only: true, noLoose: true, outerKind: 'ισόπλευρο τρίγωνο' },
+    hints: ['Πλευρά 1 → 3 σπίρτα, πλευρά 2 → 9 σπίρτα.', 'Τα σπίρτα κάθε διεύθυνσης είναι 1 + 2 + … + ν.'], qs: { start: [], end: ['nMatches', 'triAll'] },
+    qx: { end: [{ t: 'Πόσα σπίρτα χρειάζεται το τρίγωνο με πλευρά 10;', a: 165 }, { t: 'Γράψε τον κανόνα για πλευρά ν:', f: '3*n*(n+1)/2' }] } },
+  { lv: 'LY', cat: 'num', title: 'Τετραγωνικό πλέγμα ν × ν (μοτίβο)', lat: 'sq', op: 'build', start: [], sol: sqU(rect(3, 3)),
+    text: 'Φτιάξε ένα τετράγωνο πλέγμα 3 × 3 από μικρά τετράγωνα. Βρες πόσα σπίρτα χρειάζεται το πλέγμα ν × ν.', cond: { kinds: { 'τετράγωνο': 9 }, only: true, noLoose: true, outerKind: 'τετράγωνο' },
+    hints: ['Πλέγμα 1 × 1 → 4 σπίρτα, 2 × 2 → 12 σπίρτα.', 'Υπάρχουν ν + 1 οριζόντιες γραμμές με ν σπίρτα η καθεμία, και το ίδιο κάθετα.'], qs: { start: [], end: ['nMatches', 'sqAll'] },
+    qx: { end: [{ t: 'Πόσα σπίρτα χρειάζεται το πλέγμα 10 × 10;', a: 220 }, { t: 'Γράψε τον κανόνα για πλέγμα ν × ν:', f: '2*n*(n+1)' }, { t: 'Ποιο είναι το μεγαλύτερο ν για το οποίο φτάνουν 100 σπίρτα;', a: 6 }] } },
+  { lv: 'LY', cat: 'num', title: 'Δύο κινήσεις: 3 + 9 = 18', lat: 'seg', seg: '3+9=18', op: 'move', k: 2, start: segStart('3+9=18'), sol: segStart('2+8=10'),
+    text: 'Μετακίνησε ακριβώς 2 σπίρτα για να γίνει η ισότητα σωστή. Με 1 μόνο σπίρτο δεν γίνεται.', cond: { eq: true },
+    hints: ['Δοκίμασε να αλλάξεις και τα δύο μέλη της ισότητας.', 'Το 9 γίνεται 8 αν του προσθέσεις ένα σπίρτο, το 8 γίνεται 0 αν του αφαιρέσεις ένα.'], qs: { start: [], end: ['segVal'] },
+    qx: { start: [{ t: 'Πόσα σπίρτα έχει συνολικά η ισότητα;', a: 24 }] } },
+  { lv: 'LY', cat: 'num', title: 'Δύο κινήσεις: 4 + 7 = 8', lat: 'seg', seg: '4+7=8', op: 'move', k: 2, start: segStart('4+7=8'), sol: segStart('9-1=8'),
+    text: 'Μετακίνησε ακριβώς 2 σπίρτα για να γίνει η ισότητα σωστή. Μπορεί να αλλάξει και το σύμβολο της πράξης.', cond: { eq: true },
+    hints: ['Το + μπορεί να γίνει −.', 'Το 7 γίνεται 1 αν του πάρεις ένα σπίρτο.'], qs: { start: [], end: ['segVal'] } }
+];
+PUZZLES.push(...WSP);
+PUZZLES.forEach(p => { if (p.title === 'Δύο τετράγωνα κάθε μεγέθους') p.ws = WS1; if (p.seg || /μοτίβο/.test(p.title)) p.cat = 'num'; if (!p.cat) p.cat = 'geo'; });
+const CATS = { geo: '📐 Γεωμετρικοί γρίφοι', num: '🔢 Άλλοι γρίφοι' };
+const LEVELS = { AB: 'Α΄–Γ΄ Δημοτικού', DS: 'Δ΄–ΣΤ΄ Δημοτικού', GY: 'Γυμνάσιο', LY: 'Λύκειο' };
+if (typeof module !== 'undefined') module.exports = { PUZZLES, LEVELS, sqU, sqB, trU, trB, rect, bigTri, TW, turtle, F, Tn, HEX6 };
+
+const SOLREM = {"25":[0,3,4,7],"29":[0,3,4],"32":[0,1,3,4,10,15],"36":[0,1,2,3,5,7]};
+/* =====================================================================
+   ΔΙΕΠΑΦΗ
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, at, parent) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+function toast(m) { const t = $('toast'); t.innerHTML = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2800); }
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+// εφαρμογή των λύσεων που βρέθηκαν με αναζήτηση (δείκτες σπίρτων που αφαιρούνται)
+Object.entries(SOLREM).forEach(([i, rem]) => { const p = PUZZLES[+i]; p.sol = p.start.filter((_, j) => !rem.includes(j)); });
+PUZZLES.forEach((p, i) => {
+  p.id = 'p' + i;
+  if (p.op === 'move' && !p.k) { const s = new Set(p.sol.map(e => segKey(...e))); p.k = p.start.filter(e => !s.has(segKey(...e))).length; }
+});
+
+const S = {
+  mode: 'free', lat: 'none', magnet: true, join: true, shapes: false,
+  ms: [], joints: [], sel: null, selJoint: null, selShape: null,
+  view: { s: 70, ox: 200, oy: 200 }, nid: 1, undo: [],
+  pz: null, cm: 5, level: 'AB', make: null
+};
+const LAT_DIRS = { sq: 4, tri: 6 };
+
+/* ---------- Σπίρτα ---------- */
+function newMatch(x, y, a) { return { id: S.nid++, x, y, a }; }
+const byId = id => S.ms.find(m => m.id === id);
+function fromEdges(E) { return E.map(e => newMatch(e[0], e[1], Math.atan2(e[3] - e[1], e[2] - e[0]))); }
+function snapshot() { return JSON.stringify({ ms: S.ms, joints: S.joints, nid: S.nid }); }
+function pushUndo() { S.undo.push(snapshot()); if (S.undo.length > 80) S.undo.shift(); }
+function undo() { const s = S.undo.pop(); if (!s) return toast('Δεν υπάρχει άλλη αναίρεση.'); const o = JSON.parse(s); S.ms = o.ms; S.joints = o.joints; S.nid = o.nid; S.sel = null; S.selJoint = null; changed(); }
+// ομάδα: σπίρτα ενωμένα μέσω ενώσεων
+function groupOf(id) {
+  const g = new Set([id]); let grow = true;
+  while (grow) { grow = false; S.joints.forEach(j => { if (g.has(j.a) !== g.has(j.b)) { g.add(j.a); g.add(j.b); grow = true; } }); }
+  return [...g];
+}
+function rotateIds(ids, cx, cy, d) {
+  const c = Math.cos(d), s = Math.sin(d);
+  ids.forEach(id => { const m = byId(id), dx = m.x - cx, dy = m.y - cy; m.x = cx + dx * c - dy * s; m.y = cy + dx * s + dy * c; m.a += d; });
+}
+// κέντρο περιστροφής: στο πλέγμα το πόδι (για να μένει στις θέσεις του), αλλιώς το μέσο
+const pivotOf = m => (S.lat === 'sq' || S.lat === 'tri') && !(S.pz && S.pz.p.seg) && groupOf(m.id).length === 1 ? { x: m.x, y: m.y } : center(m);
+const center = m => { const h = headOf(m); return { x: (m.x + h.x) / 2, y: (m.y + h.y) / 2 }; };
+function cleanJoints() {
+  S.joints = S.joints.filter(j => { const A = byId(j.a), B = byId(j.b); if (!A || !B) return false; const h = headOf(A); return Math.hypot(h.x - B.x, h.y - B.y) < 0.05; });
+}
+// αυτόματη ένωση: κεφάλι που ακουμπά πόδι
+function autoJoin() {
+  if (!S.join) return;
+  S.ms.forEach(A => { const h = headOf(A); S.ms.forEach(B => { if (A === B) return; if (Math.hypot(h.x - B.x, h.y - B.y) < 0.05 && !S.joints.some(j => j.a === A.id && j.b === B.id) && !S.joints.some(j => j.b === B.id) && !S.joints.some(j => j.a === A.id)) S.joints.push({ a: A.id, b: B.id }); }); });
+}
+
+/* ---------- Πλέγμα ---------- */
+function latPoint(x, y) {
+  if (S.lat === 'sq') return { x: Math.round(x), y: Math.round(y) };
+  if (S.lat === 'tri') { const j = Math.round(y / HT), i = Math.round(x - j / 2); return { x: i + j / 2, y: j * HT }; }
+  return null;
+}
+function snapAngle(a, step) { return Math.round(a / step) * step; }
+// τοποθέτηση ομάδας μετά από σύρσιμο ή περιστροφή
+function settle(ids) {
+  const set = new Set(ids);
+  if (S.lat === 'seg' && S.pz && S.pz.p.seg && ids.length === 1 && S.magnet) {
+    const m = byId(ids[0]), c = center(m); let best = null;
+    segSlots(S.pz.p.seg).forEach(sl => { const e = sl.e, mx = (e[0] + e[2]) / 2, my = (e[1] + e[3]) / 2, r = Math.atan2(e[3] - e[1], e[2] - e[0]);
+      let da = Math.abs(((m.a - r) % Math.PI + Math.PI) % Math.PI); da = Math.min(da, Math.PI - da);
+      const sc = Math.hypot(mx - c.x, my - c.y) + 0.6 * da; if (!best || sc < best.sc) best = { sc, e, r }; });
+    if (best && best.sc < 1.3) { const e = best.e; if (Math.cos(m.a - best.r) >= 0) { m.x = e[0]; m.y = e[1]; m.a = best.r; } else { m.x = e[2]; m.y = e[3]; m.a = best.r + Math.PI; } }
+    return;
+  }
+  if ((S.lat === 'sq' || S.lat === 'tri') && S.magnet) {
+    if (ids.length === 1) {
+      // πλησιέστερη «θέση» του πλέγματος: απόσταση κέντρων + διαφορά διεύθυνσης
+      const m = byId(ids[0]), c = center(m), dirs = S.lat === 'sq' ? [0, 90] : [0, 60, 120];
+      const p0 = latPoint(c.x, c.y); let best = null;
+      for (let di = -3; di <= 3; di++) for (let dj = -3; dj <= 3; dj++) {
+        const q = S.lat === 'sq' ? { x: p0.x + di, y: p0.y + dj } : (() => { const j = Math.round(p0.y / HT) + dj, i = Math.round(p0.x - (p0.y / HT) / 2) + di; return { x: i + j / 2, y: j * HT }; })();
+        dirs.forEach(d => {
+          const r = d / DEG, mx = q.x + Math.cos(r) / 2, my = q.y + Math.sin(r) / 2;
+          let da = Math.abs(((m.a - r) % Math.PI + Math.PI) % Math.PI); da = Math.min(da, Math.PI - da);
+          const sc = Math.hypot(mx - c.x, my - c.y) + 0.6 * da;
+          if (!best || sc < best.sc) best = { sc, q, r };
+        });
+      }
+      // διατήρηση της φοράς (πού κοιτάει το κεφάλι)
+      const fwd = Math.cos(m.a - best.r) >= 0;
+      if (fwd) { m.x = best.q.x; m.y = best.q.y; m.a = best.r; } else { m.x = best.q.x + Math.cos(best.r); m.y = best.q.y + Math.sin(best.r); m.a = best.r + Math.PI; }
+    } else {
+      const m = byId(ids[0]), p = latPoint(m.x, m.y), dx = p.x - m.x, dy = p.y - m.y;
+      ids.forEach(id => { const q = byId(id); q.x += dx; q.y += dy; });
+    }
+  } else if (S.magnet) {
+    const best = magnetPair(set);
+    if (best) ids.forEach(id => { const q = byId(id); q.x += best.dx; q.y += best.dy; });
+  }
+  cleanJoints(); autoJoin();
+}
+function endsOf(m) { const h = headOf(m); return [{ x: m.x, y: m.y, e: 'f', m }, { x: h.x, y: h.y, e: 'h', m }]; }
+function magnetPair(set, R = 0.35) {
+  let best = null;
+  S.ms.forEach(A => { if (!set.has(A.id)) return; endsOf(A).forEach(p => S.ms.forEach(B => { if (set.has(B.id)) return; endsOf(B).forEach(q => {
+    let d = Math.hypot(p.x - q.x, p.y - q.y); if (d > R) return;
+    if (p.e !== q.e) d -= 0.08;          // προτίμηση: κεφάλι με πόδι
+    if (!best || d < best.d) best = { d, dx: q.x - p.x, dy: q.y - p.y, tx: q.x, ty: q.y };
+  }); })); });
+  return best;
+}
+
+/* ---------- Σχεδίαση ---------- */
+const sv = $('sv'), stage = $('stage');
+const W2S = (x, y) => [S.view.ox + x * S.view.s, S.view.oy + y * S.view.s];
+const S2W = (X, Y) => [(X - S.view.ox) / S.view.s, (Y - S.view.oy) / S.view.s];
+let AN = null;
+function render() {
+  const s = S.view.s, Wd = stage.clientWidth, Hd = stage.clientHeight;
+  sv.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`);
+  sv.innerHTML = `<defs>
+    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1cf8e"/><stop offset=".55" stop-color="#d9a85a"/><stop offset="1" stop-color="#b8853d"/></linearGradient>
+    <radialGradient id="gh" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ff8a6e"/><stop offset=".45" stop-color="#d33a2c"/><stop offset="1" stop-color="#8e1d14"/></radialGradient>
+    <filter id="sh" x="-10%" y="-50%" width="120%" height="200%"><feDropShadow dx="1.5" dy="2.5" stdDeviation="1.6" flood-opacity=".28"/></filter></defs>`;
+  const gG = el('g', {}, sv), gS = el('g', {}, sv), gM = el('g', {}, sv), gJ = el('g', {}, sv), gL = el('g', {}, sv);
+  // πλέγμα
+  const [x0, y0] = S2W(0, 0), [x1, y1] = S2W(Wd, Hd);
+  if (S.lat === 'sq' || S.lat === 'seg') {
+    for (let x = Math.floor(x0); x <= x1; x++) { const [X] = W2S(x, 0); el('line', { x1: X, y1: 0, x2: X, y2: Hd, stroke: '#e2d6c3', 'stroke-width': 1 }, gG); }
+    for (let y = Math.floor(y0); y <= y1; y++) { const [, Y] = W2S(0, y); el('line', { x1: 0, y1: Y, x2: Wd, y2: Y, stroke: '#e2d6c3', 'stroke-width': 1 }, gG); }
+  } else if (S.lat === 'tri') {
+    for (let j = Math.floor(y0 / HT) - 1; j <= y1 / HT + 1; j++) for (let i = Math.floor(x0 - j / 2) - 1; i <= x1 - j / 2 + 1; i++) { const [X, Y] = W2S(i + j / 2, j * HT); el('circle', { cx: X, cy: Y, r: 2.4, fill: '#cdbda5' }, gG); }
+  } else {
+    for (let x = Math.floor(x0); x <= x1; x++) for (let y = Math.floor(y0); y <= y1; y++) { const [X, Y] = W2S(x, y); el('circle', { cx: X, cy: Y, r: 1.3, fill: '#ddd0bc' }, gG); }
+  }
+  // σχήματα
+  AN = analyze(S.ms);
+  if (S.shapes) {
+    AN.faces.forEach(f => {
+      const sel = S.selShape && S.selShape.t === 'face' && S.selShape.i === f.id;
+      el('polygon', { points: f.pts.map(p => W2S(p.x, p.y).join(',')).join(' '), fill: sel ? '#b9c1cb' : '#dfe3e8', stroke: sel ? '#6b7785' : 'none', 'stroke-width': 2, 'data-face': f.id, style: 'cursor:pointer' }, gS);
+    });
+    const so = selPoly();
+    if (so && S.selShape.t === 'outer') el('polygon', { points: so.pts.map(p => W2S(p.x, p.y).join(',')).join(' '), fill: 'rgba(120,135,150,.28)', stroke: '#6b7785', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, gS);
+  }
+  // σπίρτα
+  const L = s, w = Math.max(5, s * 0.085), hr = Math.max(5, s * 0.075);
+  S.ms.forEach(m => {
+    const [X, Y] = W2S(m.x, m.y), sel = S.sel === m.id;
+    const g = el('g', { transform: `translate(${X},${Y}) rotate(${m.a * DEG})`, 'data-m': m.id, style: 'cursor:grab' }, gM);
+    el('rect', { x: -4, y: -Math.max(14, s * 0.18), width: L + 8, height: 2 * Math.max(14, s * 0.18), fill: 'transparent' }, g);
+    if (sel) el('rect', { x: -5, y: -w / 2 - 5, width: L + 10, height: w + 10, rx: w / 2 + 5, fill: 'rgba(31,111,139,.18)', stroke: '#1f6f8b', 'stroke-width': 2 }, g);
+    el('rect', { x: 1, y: -w / 2, width: L - hr * 1.2, height: w, rx: 2, fill: 'url(#gw)', stroke: '#9a6a2a', 'stroke-width': 1, filter: 'url(#sh)' }, g);
+    el('rect', { x: 1, y: -w / 2, width: 3, height: w, fill: '#8f6127', opacity: .55 }, g);
+    el('ellipse', { cx: L - hr * 0.95, cy: 0, rx: hr * 1.25, ry: hr, fill: 'url(#gh)', stroke: '#7a1a12', 'stroke-width': 1 }, g);
+  });
+  // ενώσεις
+  if (S.join) S.joints.forEach((j, k) => {
+    const A = byId(j.a); if (!A) return; const h = headOf(A), [X, Y] = W2S(h.x, h.y), sel = S.selJoint === k;
+    el('circle', { cx: X, cy: Y, r: sel ? 11 : 8, fill: sel ? '#1f6f8b' : '#fff', stroke: '#1f6f8b', 'stroke-width': 2.5, 'data-j': k, style: 'cursor:pointer' }, gJ);
+  });
+  // γωνία επιλεγμένης ένωσης
+  if (S.selJoint !== null && S.joints[S.selJoint]) drawJointAngle(gL);
+  if (rotView) drawRotAngle(gS, gL);
+  // ετικέτες επιλεγμένου σχήματος
+  const sp = selPoly(); if (sp) drawPolyLabels(sp, gL);
+  // λαβή περιστροφής
+  const m = byId(S.sel);
+  if (m && rotAllowed()) {
+    const c = center(m), d = 0.5 + 0.42, [X, Y] = W2S(c.x + Math.cos(m.a) * d, c.y + Math.sin(m.a) * d), [CX, CY] = W2S(c.x, c.y);
+    el('line', { x1: CX, y1: CY, x2: X, y2: Y, stroke: '#1f6f8b', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, gL);
+    const hg = el('g', { 'data-rot': 1, style: 'cursor:grab' }, gL);
+    el('circle', { cx: X, cy: Y, r: 15, fill: '#1f6f8b' }, hg);
+    const t = el('text', { x: X, y: Y + 6, 'text-anchor': 'middle', 'font-size': 17, fill: '#fff', 'font-weight': 700 }, hg); t.textContent = '⟳';
+  }
+  if (dragSnap) { const [X, Y] = W2S(dragSnap.tx, dragSnap.ty); el('circle', { cx: X, cy: Y, r: 13, fill: 'none', stroke: '#1f8a4c', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, gL); }
+  renderStatus();
+}
+const rotAllowed = () => !(S.pz && (S.pz.p.op === 'remove' || (S.pz.p.op === 'add' && (S.sel === null || S.pz.startIds.has(S.sel)))));
+function selPoly() {
+  if (!S.selShape || !AN) return null;
+  if (S.selShape.t === 'face') return AN.faces[S.selShape.i] || null;
+  const c = AN.comps[S.selShape.i]; return c && c.outer && c.outer.simple ? c.outer : null;
+}
+function drawPolyLabels(P, g) {
+  const s = S.view.s, cx = P.pts.reduce((a, p) => a + p.x, 0) / P.pts.length, cy = P.pts.reduce((a, p) => a + p.y, 0) / P.pts.length;
+  const n = P.corners.length;
+  P.corners.forEach((c, k) => {
+    const q = P.corners[(k + 1) % n], mx = (c.x + q.x) / 2, my = (c.y + q.y) / 2;
+    const dx = q.x - c.x, dy = q.y - c.y, L = Math.hypot(dx, dy); let nx = dy / L, ny = -dx / L;
+    if (nx * (mx - cx) + ny * (my - cy) < 0) { nx = -nx; ny = -ny; }   // προς τα έξω
+    const [X, Y] = W2S(mx + nx * 0.26, my + ny * 0.26);
+    label(g, X, Y, fmtNum(P.sides[k], 2), '#4a3320');
+  });
+  P.corners.forEach((c, k) => {
+    const p = P.corners[(k - 1 + n) % n], q = P.corners[(k + 1) % n];
+    const a1 = Math.atan2(p.y - c.y, p.x - c.x), a2 = a1 - c.ang / DEG, r = Math.min(0.3, 0.45 * Math.min(P.sides[k], P.sides[(k - 1 + n) % n]));
+    const [X, Y] = W2S(c.x, c.y), R = r * s, large = c.ang > 180 ? 1 : 0;
+    const sx = X + R * Math.cos(a1), sy = Y + R * Math.sin(a1), ex = X + R * Math.cos(a2), ey = Y + R * Math.sin(a2);
+    el('path', { d: `M${X},${Y} L${sx},${sy} A${R},${R} 0 ${large} 0 ${ex},${ey} Z`, fill: 'rgba(211,58,44,.16)', stroke: '#d33a2c', 'stroke-width': 1.5 }, g);
+    const am = a1 - c.ang / DEG / 2, [LX, LY] = [X + (R + 20) * Math.cos(am), Y + (R + 20) * Math.sin(am)];
+    label(g, LX, LY, fmtNum(c.ang, 1) + '°', '#b02a1e');
+  });
+}
+function label(g, x, y, t, col) {
+  const w = t.length * 7.6 + 10;
+  el('rect', { x: x - w / 2, y: y - 11, width: w, height: 21, rx: 6, fill: 'rgba(255,255,255,.92)', stroke: col, 'stroke-width': 1 }, g);
+  const e = el('text', { x, y: y + 4.5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: col }, g); e.textContent = t;
+}
+function jointAngle(j) { const A = byId(j.a), B = byId(j.b); return norm360((B.a - A.a - Math.PI) * DEG); }
+function drawJointAngle(g) {
+  const j = S.joints[S.selJoint], A = byId(j.a), h = headOf(A), [X, Y] = W2S(h.x, h.y), R = 0.32 * S.view.s, th = jointAngle(j);
+  const a1 = A.a + Math.PI, a2 = a1 + th / DEG, large = th > 180 ? 1 : 0;
+  el('path', { d: `M${X},${Y} L${X + R * Math.cos(a1)},${Y + R * Math.sin(a1)} A${R},${R} 0 ${large} 1 ${X + R * Math.cos(a2)},${Y + R * Math.sin(a2)} Z`, fill: 'rgba(31,111,139,.18)', stroke: '#1f6f8b', 'stroke-width': 2 }, g);
+  const am = (a1 + a2) / 2; label(g, X + (R + 22) * Math.cos(am), Y + (R + 22) * Math.sin(am), fmtNum(th, 1) + '°', '#154e63');
+}
+/* ---------- Γωνία περιστροφής ---------- */
+let rotView = null, rotTimer = 0;
+function startRotView(m, c, ids) { clearTimeout(rotTimer); rotView = { cx: c.x, cy: c.y, a0: m.a, a1: m.a, id: m.id, ghost: ids.map(i => { const q = byId(i), h = headOf(q); return [q.x, q.y, h.x, h.y]; }) }; }
+function endRotView(ms = 1800) { clearTimeout(rotTimer); rotTimer = setTimeout(() => { rotView = null; render(); }, ms); }
+function rotDelta() { const m = byId(rotView.id); if (!m) return 0; let d = (m.a - rotView.a0) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d <= -Math.PI) d += 2 * Math.PI; return d; }
+function drawRotAngle(gS, gL) {
+  const m = byId(rotView.id); if (!m) return;
+  rotView.ghost.forEach(e => { const [a, b] = W2S(e[0], e[1]), [c, d] = W2S(e[2], e[3]);
+    el('line', { x1: a, y1: b, x2: c, y2: d, stroke: '#b8853d', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': '3 6', opacity: .55 }, gS); });
+  const d = rotDelta(), deg = Math.abs(d) * DEG; if (deg < 0.05) return;
+  const [X, Y] = W2S(rotView.cx, rotView.cy), R = Math.max(40, 0.6 * S.view.s), a0 = rotView.a0, a1 = a0 + d;
+  const P = a => [X + R * Math.cos(a), Y + R * Math.sin(a)], [p0x, p0y] = P(a0), [p1x, p1y] = P(a1);
+  const col = '#7a3fb0';
+  el('path', { d: `M${X},${Y} L${p0x},${p0y} A${R},${R} 0 0 ${d > 0 ? 1 : 0} ${p1x},${p1y} Z`, fill: 'rgba(122,63,176,.16)', stroke: col, 'stroke-width': 2 }, gL);
+  [a0, a1].forEach((a, i) => { const [x, y] = [X + (R + 8) * Math.cos(a), Y + (R + 8) * Math.sin(a)]; el('line', { x1: X, y1: Y, x2: x, y2: y, stroke: col, 'stroke-width': 2, 'stroke-dasharray': i ? '' : '5 4' }, gL); });
+  // βέλος φοράς στο τέλος του τόξου
+  const s = d > 0 ? 1 : -1, tx = -Math.sin(a1) * s, ty = Math.cos(a1) * s, nx = Math.cos(a1), ny = Math.sin(a1);
+  el('path', { d: `M${p1x + tx * 2},${p1y + ty * 2} L${p1x - tx * 9 + nx * 5},${p1y - ty * 9 + ny * 5} L${p1x - tx * 9 - nx * 5},${p1y - ty * 9 - ny * 5} Z`, fill: col }, gL);
+  el('circle', { cx: X, cy: Y, r: 4, fill: col }, gL);
+  const am = a0 + d / 2; label(gL, X + (R + 26) * Math.cos(am), Y + (R + 26) * Math.sin(am), `${d > 0 ? '↻' : '↺'} ${fmtNum(deg, 1)}°`, col);
+}
+function renderStatus() {
+  const n = S.ms.length, f = AN ? AN.faces.length : 0;
+  $('status').textContent = `🪵 ${n} σπίρτα · ${f} κλειστά σχήματα`;
+}
+
+/* ---------- Αλληλεπίδραση ---------- */
+let drag = null, dragSnap = null;
+const evW = e => { const r = stage.getBoundingClientRect(); return S2W(e.clientX - r.left, e.clientY - r.top); };
+sv.addEventListener('pointerdown', e => {
+  const t = e.target, mg = t.closest('[data-m]'), rot = t.closest('[data-rot]'), jt = t.closest('[data-j]'), fc = t.closest('[data-face]');
+  const [wx, wy] = evW(e);
+  if (jt) { S.selJoint = +jt.dataset.j; S.sel = null; showJointPanel(); render(); return; }
+  if (rot && S.sel) { const m = byId(S.sel), c = pivotOf(m); pushUndo(); drag = { kind: 'rot', ids: groupOf(m.id), cx: c.x, cy: c.y, a0: Math.atan2(wy - c.y, wx - c.x), ma0: m.a, last: 0, m }; startRotView(m, c, drag.ids); sv.setPointerCapture(e.pointerId); render(); return; }
+  if (mg) {
+    const id = +mg.dataset.m;
+    if (S.pz && S.pz.p.op === 'add' && S.pz.startIds.has(id)) { S.sel = id; render(); toast('Σε αυτόν τον γρίφο τα αρχικά σπίρτα μένουν στη θέση τους. Πρόσθεσε σπίρτα από το κουτί.'); return; }
+    drag = { kind: 'move', id, ids: groupOf(id), sx: wx, sy: wy, moved: false, orig: groupOf(id).map(i => { const m = byId(i); return { id: i, x: m.x, y: m.y }; }), undo: snapshot() };
+    S.selJoint = null; hideJointPanel();
+    sv.setPointerCapture(e.pointerId); return;
+  }
+  if (fc && S.shapes) { selectShape({ t: 'face', i: +fc.dataset.face }); return; }
+  S.sel = null; S.selJoint = null; hideJointPanel();
+  drag = { kind: 'pan', X: e.clientX, Y: e.clientY, ox: S.view.ox, oy: S.view.oy, moved: false };
+  sv.setPointerCapture(e.pointerId); render();
+});
+sv.addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (drag.kind === 'pan') { const dx = e.clientX - drag.X, dy = e.clientY - drag.Y; if (Math.hypot(dx, dy) > 3) drag.moved = true; S.view.ox = drag.ox + dx; S.view.oy = drag.oy + dy; render(); return; }
+  const [wx, wy] = evW(e);
+  if (drag.kind === 'rot') {
+    let d = Math.atan2(wy - drag.cy, wx - drag.cx) - drag.a0;
+    let target = drag.ma0 + d;
+    const step = (S.lat === 'sq' || S.lat === 'tri' || S.lat === 'seg') ? 2 * Math.PI / (LAT_DIRS[S.lat] || 4) : (S.magnet ? Math.PI / 12 : 0);
+    if (step) target = snapAngle(target, step);
+    const delta = target - drag.m.a; if (Math.abs(delta) > 1e-9) rotateIds(drag.ids, drag.cx, drag.cy, delta);
+    render(); return;
+  }
+  const dx = wx - drag.sx, dy = wy - drag.sy;
+  if (!drag.moved && Math.hypot(dx, dy) * S.view.s < 4) return;
+  if (!drag.moved) { drag.moved = true; S.undo.push(drag.undo); S.sel = drag.id; }
+  drag.orig.forEach(o => { const m = byId(o.id); m.x = o.x + dx; m.y = o.y + dy; });
+  dragSnap = S.magnet && S.lat === 'none' ? magnetPair(new Set(drag.ids)) : null;
+  const ob = overBox(e); $('box').classList.toggle('target', ob && boxTakes());
+  render();
+});
+sv.addEventListener('pointerup', e => {
+  if (!drag) return;
+  const d = drag; drag = null; dragSnap = null;
+  if (d.kind === 'pan') { if (!d.moved) { S.selShape = null; if (S.shapes) renderShapePane(); } render(); return; }
+  if (d.kind === 'rot') { settle(d.ids); changed(); endRotView(); return; }
+  $('box').classList.remove('target');
+  if (!d.moved) { S.sel = d.id; render(); renderShapePane(); syncTools(); return; }
+  if (overBox(e) && boxTakes()) { removeIds(d.ids); return; }
+  settle(d.ids); changed();
+});
+sv.addEventListener('wheel', e => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.12 : 1 / 1.12); }, { passive: false });
+function zoomAt(X, Y, f) { const [wx, wy] = S2W(X, Y); S.view.s = Math.max(22, Math.min(180, S.view.s * f)); S.view.ox = X - wx * S.view.s; S.view.oy = Y - wy * S.view.s; render(); }
+function fit() {
+  const Wd = stage.clientWidth, Hd = stage.clientHeight;
+  if (!S.ms.length) { S.view = { s: 70, ox: Wd / 2, oy: Hd / 2 }; render(); return; }
+  const xs = [], ys = []; S.ms.forEach(m => endsOf(m).forEach(p => { xs.push(p.x); ys.push(p.y); }));
+  const bx0 = Math.min(...xs), bx1 = Math.max(...xs), by0 = Math.min(...ys), by1 = Math.max(...ys);
+  const s = Math.max(24, Math.min(110, Math.min((Wd - 160) / Math.max(1, bx1 - bx0 + 1.2), (Hd - 150) / Math.max(1, by1 - by0 + 1.2))));
+  S.view = { s, ox: Wd / 2 - (bx0 + bx1) / 2 * s + 30, oy: Hd / 2 - (by0 + by1) / 2 * s - 10 };
+  render();
+}
+function overBox(e) { const r = $('box').getBoundingClientRect(); return !$('box').classList.contains('hidden') && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
+const boxTakes = () => !S.pz || S.pz.p.op === 'remove' || S.pz.p.op === 'add' || S.pz.p.op === 'build';
+function removeIds(ids) {
+  if (S.pz && S.pz.p.op === 'add' && ids.some(i => S.pz.startIds.has(i))) { toast('Τα αρχικά σπίρτα μένουν στη θέση τους.'); changed(); return; }
+  S.ms = S.ms.filter(m => !ids.includes(m.id)); S.sel = null; cleanJoints(); changed();
+  toast(S.pz && S.pz.p.op === 'remove' ? `Αφαιρέθηκαν ${S.pz.n0 - S.ms.length} από ${S.pz.p.k}.` : 'Το σπίρτο μπήκε στο κουτί.');
+}
+// κουτί: σύρσιμο για νέο σπίρτο
+$('box').addEventListener('pointerdown', e => {
+  if (S.pz && S.pz.p.op !== 'add' && S.pz.p.op !== 'build') { if (S.pz.p.op === 'remove') toast('Σύρε εδώ τα σπίρτα που θέλεις να αφαιρέσεις.'); else toast('Σε αυτόν τον γρίφο μετακινείς τα σπίρτα που υπάρχουν.'); return; }
+  if (S.pz && S.pz.p.op === 'add' && S.ms.length >= S.pz.n0 + S.pz.p.k) { toast(`Μπορείς να προσθέσεις μόνο ${S.pz.p.k} σπίρτα.`); return; }
+  e.preventDefault(); pushUndo();
+  const [wx, wy] = evW(e), m = newMatch(wx - 0.5, wy, S.lat === 'tri' ? 0 : 0); S.ms.push(m); S.sel = m.id;
+  drag = { kind: 'move', id: m.id, ids: [m.id], sx: wx, sy: wy, moved: true, orig: [{ id: m.id, x: m.x, y: m.y }] };
+  sv.setPointerCapture(e.pointerId); render();
+});
+function addMatch() {
+  if (S.pz && S.pz.p.op !== 'add' && S.pz.p.op !== 'build') return toast('Σε αυτόν τον γρίφο δεν προσθέτεις σπίρτα.');
+  if (S.pz && S.pz.p.op === 'add' && S.ms.length >= S.pz.n0 + S.pz.p.k) return toast(`Μπορείς να προσθέσεις μόνο ${S.pz.p.k} σπίρτα.`);
+  pushUndo();
+  const [cx, cy] = S2W(stage.clientWidth / 2, stage.clientHeight / 2);
+  let y = cy; while (S.ms.some(m => Math.abs(m.y - y) < 0.3 && Math.abs(m.x - (cx - 0.5)) < 1)) y += 0.4;
+  const m = newMatch(cx - 0.5, y, 0); S.ms.push(m); S.sel = m.id; settle([m.id]); changed();
+}
+function rotSel(dir) {
+  const m = byId(S.sel); if (!m) return toast('Επίλεξε πρώτα ένα σπίρτο.');
+  if (!rotAllowed()) return toast('Σε αυτόν τον γρίφο τα σπίρτα δεν περιστρέφονται.');
+  pushUndo();
+  const step = S.lat === 'sq' || S.lat === 'seg' ? Math.PI / 2 : S.lat === 'tri' ? Math.PI / 3 : Math.PI / 12, c = pivotOf(m);
+  const ids = groupOf(m.id); if (!rotView || rotView.id !== m.id) startRotView(m, c, ids);
+  rotateIds(ids, c.x, c.y, dir * step); settle(ids); changed(); endRotView(2500);
+}
+function flipSel() {
+  const m = byId(S.sel); if (!m) return toast('Επίλεξε πρώτα ένα σπίρτο.');
+  pushUndo(); const h = headOf(m); m.x = h.x; m.y = h.y; m.a += Math.PI;
+  S.joints = S.joints.filter(j => j.a !== m.id && j.b !== m.id); autoJoin(); changed();
+}
+function delSel() {
+  if (S.pz && S.pz.p.op !== 'remove' && S.pz.p.op !== 'build') return toast(S.pz.p.op === 'add' ? 'Σύρε στο κουτί μόνο σπίρτα που πρόσθεσες.' : 'Σε αυτόν τον γρίφο δεν αφαιρείς σπίρτα.');
+  if (!S.sel) return toast('Επίλεξε πρώτα ένα σπίρτο.');
+  pushUndo(); removeIds([S.sel]);
+}
+document.addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key === 'Delete' || e.key === 'Backspace') { delSel(); e.preventDefault(); }
+  if (e.key === 'q' || e.key === 'Q') rotSel(-1);
+  if (e.key === 'e' || e.key === 'E') rotSel(1);
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z') { undo(); e.preventDefault(); }
+  if (e.key === 'Escape') { S.sel = null; S.selJoint = null; hideJointPanel(); $('help').classList.remove('show'); render(); }
+});
+
+/* ---------- Γωνία ένωσης ---------- */
+function showJointPanel() {
+  const j = S.joints[S.selJoint]; if (!j) return hideJointPanel();
+  const th = jointAngle(j), P = $('jpanel');
+  P.innerHTML = `<b>🔗 Γωνία ένωσης</b>
+    <div class="row" style="margin:4px 0"><span class="big" id="jVal">${fmtNum(th, 1)}°</span></div>
+    <input type="range" id="jRange" min="0" max="360" step="1" value="${Math.round(th)}">
+    <div class="row"><input type="number" id="jNum" step="0.01" min="0" max="360" value="${Math.round(th * 100) / 100}" style="width:90px;border:1.5px solid #e6dccf;border-radius:8px;padding:4px 6px"> <button class="btn sm" id="jSet">Ορισμός</button></div>
+    <div class="chips">${[30, 45, 60, 90, 108, 120, 135, 150, 180].map(a => `<button class="chip" data-ja="${a}">${a}°</button>`).join('')}</div>
+    <div class="row"><button class="btn red sm" id="jCut">✂ Αποσύνδεση</button><button class="btn ghost sm" id="jClose">Κλείσιμο</button></div>
+    <div class="muted" style="font-size:12.5px">Η γωνία μετριέται ανάμεσα στα δύο σπίρτα, μέσα στο μπλε τόξο.</div>`;
+  P.classList.add('show');
+  let undoPushed = false;
+  const set = (v, live) => { if (!undoPushed) { pushUndo(); undoPushed = true; } setJointAngle(S.selJoint, v); $('jVal').textContent = fmtNum(v, 1) + '°'; if (!live) { $('jNum').value = v; $('jRange').value = Math.round(v); } };
+  $('jRange').oninput = () => set(+$('jRange').value, true);
+  $('jRange').onchange = () => { undoPushed = false; changed(); };
+  $('jSet').onclick = () => { const v = parseAns($('jNum').value); if (!(v >= 0 && v <= 360)) return toast('Γράψε γωνία από 0 έως 360.'); set(v); undoPushed = false; changed(); };
+  $('jNum').onkeydown = e => { if (e.key === 'Enter') $('jSet').click(); };
+  P.querySelectorAll('[data-ja]').forEach(b => b.onclick = () => { set(+b.dataset.ja); undoPushed = false; changed(); });
+  $('jCut').onclick = () => { pushUndo(); S.joints.splice(S.selJoint, 1); S.selJoint = null; hideJointPanel(); changed(); };
+  $('jClose').onclick = () => { S.selJoint = null; hideJointPanel(); render(); };
+}
+function hideJointPanel() { $('jpanel').classList.remove('show'); }
+function setJointAngle(k, deg) {
+  const j = S.joints[k]; if (!j) return;
+  const A = byId(j.a), B = byId(j.b), h = headOf(A), d = (A.a + Math.PI + deg / DEG) - B.a;
+  // η πλευρά του B: ό,τι συνδέεται με το B χωρίς να περάσει από αυτή την ένωση
+  const side = new Set([B.id]); let grow = true;
+  while (grow) { grow = false; S.joints.forEach((q, i) => { if (i === k) return; if (side.has(q.a) !== side.has(q.b)) { side.add(q.a); side.add(q.b); grow = true; } }); }
+  let ids = [...side];
+  if (side.has(A.id)) { ids = [B.id]; S.joints = S.joints.filter((q, i) => i === k || (q.a !== B.id && q.b !== B.id)); k = S.joints.indexOf(j); S.selJoint = k; }
+  rotateIds(ids, h.x, h.y, d);
+  cleanJoints(); S.selJoint = S.joints.indexOf(j); autoJoin();
+  render();
+}
+
+/* ---------- Αλλαγές ---------- */
+const centroid = P => ({ x: P.pts.reduce((a, p) => a + p.x, 0) / P.pts.length, y: P.pts.reduce((a, p) => a + p.y, 0) / P.pts.length });
+function changed() {
+  // κρατά το επιλεγμένο σχήμα αν υπάρχει ακόμη (ίδιο κέντρο)
+  if (S.selShape && S.selShape.t === 'face' && S.selShape.c) {
+    const R = analyze(S.ms), k = R.faces.findIndex(f => { const c = centroid(f); return Math.hypot(c.x - S.selShape.c.x, c.y - S.selShape.c.y) < 0.15 && Math.abs(f.area - S.selShape.A) < 0.02; });
+    S.selShape = k >= 0 ? { t: 'face', i: k, c: S.selShape.c, A: S.selShape.A } : null;
+  } else if (S.selShape && S.selShape.t === 'face') S.selShape = null;
+  render(); renderShapePane();
+  if (S.pz && S.pz.checked && !S.pz.solved) livePuzzleCheck();
+  if (S.joints[S.selJoint]) showJointPanel(); else { S.selJoint = null; hideJointPanel(); }
+  syncTools();
+}
+function syncTools() {
+  $('tMag').classList.toggle('on', S.magnet); $('tJoin').classList.toggle('on', S.join); $('tShapes').classList.toggle('on', S.shapes);
+  $('tGrid').value = S.lat; $('tGrid').disabled = !!S.pz;
+  $('tJoin').disabled = !!(S.pz && !S.pz.p.joints);
+  const pz = S.pz && S.pz.p;
+  $('tAdd').disabled = !!(pz && pz.op !== 'add' && pz.op !== 'build'); $('tDel').disabled = !!(pz && pz.op !== 'remove' && pz.op !== 'build');
+  $('tRotL').disabled = $('tRotR').disabled = !rotAllowed(); $('tFlip').disabled = !!pz; $('tClear').disabled = !!pz;
+  const box = $('box');
+  box.classList.toggle('hidden', !!(pz && pz.op !== 'add' && pz.op !== 'remove' && pz.op !== 'build'));
+  $('boxTxt').textContent = !pz || pz.op === 'build' ? 'Πάρε σπίρτο' : pz.op === 'remove' ? `Σύρε εδώ για αφαίρεση (${S.pz.n0 - S.ms.length}/${pz.k})` : `Πάρε σπίρτο (${S.ms.length - S.pz.n0}/${pz.k})`;
+  $('hint').textContent = S.pz ? '' : S.mode === 'make' ? 'Δημιουργία γρίφου: φτιάξε τη διάταξη και ακολούθησε τα βήματα στην καρτέλα ✏️.' : 'Σύρε σπίρτα από το κουτί. Πάτησε ένα σπίρτο για να το περιστρέψεις με τον μπλε κύκλο.';
+}
+$('tAdd').onclick = addMatch;
+$('tRotL').onclick = () => rotSel(-1); $('tRotR').onclick = () => rotSel(1);
+$('tFlip').onclick = flipSel; $('tDel').onclick = delSel; $('tUndo').onclick = undo;
+$('tMag').onclick = () => { S.magnet = !S.magnet; syncTools(); toast(S.magnet ? '🧲 Μαγνήτης ενεργός.' : 'Μαγνήτης ανενεργός.'); };
+$('tJoin').onclick = () => { S.join = !S.join; if (S.join) autoJoin(); else { S.joints = []; S.selJoint = null; hideJointPanel(); } changed(); toast(S.join ? '🔗 Τα σπίρτα ενώνονται κεφάλι με πόδι.' : 'Οι ενώσεις αφαιρέθηκαν.'); };
+$('tGrid').onchange = () => { S.lat = $('tGrid').value; render(); };
+$('tShapes').onclick = () => { S.shapes = !S.shapes; if (!S.shapes) S.selShape = null; changed(); if (S.shapes) { showTab('pShape'); if (AN.faces.length && !S.selShape) selectShape({ t: 'face', i: 0 }); } };
+$('tZoomIn').onclick = () => zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 1.2);
+$('tZoomOut').onclick = () => zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 1 / 1.2);
+$('tFit').onclick = fit;
+$('tClear').onclick = () => { if (!S.ms.length) return; pushUndo(); S.ms = []; S.joints = []; S.sel = null; S.selShape = null; changed(); toast('Ο χώρος καθάρισε (↶ για αναίρεση).'); };
+addEventListener('resize', () => render());
+
+/* ---------- Καρτέλα «Σχήμα» ---------- */
+function selectShape(sh) { if (sh.t === 'face') { const f = analyze(S.ms).faces[sh.i]; if (f) { sh.c = centroid(f); sh.A = f.area; } } S.selShape = sh; S.shapes = true; render(); renderShapePane(); showTab('pShape'); syncTools(); }
+function areaTxt(a, lat) {
+  const ex = exactArea(a), dec = fmtNum(a, 3);
+  let t = ex && ex !== dec.replace(',', '.') && !/^\d+$/.test(ex) ? `${ex} ≈ ${dec} σ²` : `${dec} σ²`;
+  if (lat === 'sq' && Math.abs(a - Math.round(a)) < 1e-6) t += ` (${Math.round(a)} τετραγωνάκια)`;
+  const k = a / TRI_A; if (lat === 'tri' && Math.abs(k - Math.round(k)) < 1e-4) t += ` (${Math.round(k)} τριγωνάκια)`;
+  return t + ` · ${fmtNum(a * S.cm * S.cm, 1)} cm²`;
+}
+function renderShapePane() {
+  const P = $('pShape'), sp = selPoly();
+  let h = `<h2 class="ph">📐 Σχήμα και ιδιότητες</h2>`;
+  if (!AN || !AN.faces.length) {
+    h += `<p class="muted">Δεν υπάρχει ακόμη κλειστό σχήμα. Ένωσε τα σπίρτα ώστε να κλείσει ένα σχήμα, και πάτησε <b>📐 Σχήματα</b>.</p>`;
+    const m = byId(S.sel);
+    if (m) { const g = groupOf(m.id); h += `<div class="card">Επιλεγμένη ομάδα: <b>${g.length}</b> σπίρτα, συνολικό μήκος <b>${g.length} σ</b> (${g.length * S.cm} cm).</div>`; }
+  } else if (!sp) {
+    h += `<p>Βρέθηκαν <b>${AN.faces.length}</b> κλειστά σχήματα. Πάτησε ένα γκρι σχήμα στον χώρο εργασίας για να δεις τις ιδιότητές του.</p><div class="row"><button class="btn sm" id="shFirst">Δείξε το 1ο σχήμα</button></div>`;
+  } else {
+    const isOuter = S.selShape.t === 'outer', lat = S.pz ? S.pz.p.lat : S.lat;
+    const par = []; const n = sp.corners.length;
+    const dir = k => { const p = sp.corners[k], q = sp.corners[(k + 1) % n], L = Math.hypot(q.x - p.x, q.y - p.y); return [(q.x - p.x) / L, (q.y - p.y) / L]; };
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) { const u = dir(a), v = dir(b); if (Math.abs(u[0] * v[1] - u[1] * v[0]) < 0.02) par.push(`${a + 1}∥${b + 1}`); }
+    const angSum = sp.corners.reduce((s, c) => s + c.ang, 0), convex = sp.corners.every(c => c.ang < 180);
+    const angType = n === 3 ? (sp.corners.some(c => Math.abs(c.ang - 90) < 1) ? 'ορθογώνιο' : sp.corners.some(c => c.ang > 90) ? 'αμβλυγώνιο' : 'οξυγώνιο') : '';
+    h += `<div class="kindbig">${cap(sp.kind)}</div>
+      <div class="muted">${isOuter ? 'Περίγραμμα όλου του σχηματισμού' : `Σχήμα ${S.selShape.i + 1} από ${AN.faces.length}`}</div>
+      <table class="props">
+        <tr><td>Πλευρές / κορυφές</td><td>${n}</td></tr>
+        <tr><td>Μήκη πλευρών</td><td>${sp.sides.map(s => fmtNum(s, 2)).join(' · ')} σ<br><small class="muted">${sp.sides.map(s => fmtNum(s * S.cm, 1)).join(' · ')} cm</small></td></tr>
+        <tr><td>Γωνίες</td><td>${sp.corners.map(c => fmtNum(c.ang, 1) + '°').join(' · ')}</td></tr>
+        <tr><td>Άθροισμα γωνιών</td><td>${fmtNum(angSum, 1)}° ${n > 2 ? `<small class="muted">= (${n} − 2) · 180°</small>` : ''}</td></tr>
+        ${angType ? `<tr><td>Ως προς τις γωνίες</td><td>${angType}</td></tr>` : ''}
+        <tr><td>Κυρτό</td><td>${convex ? 'ναι' : 'όχι (έχει γωνία μεγαλύτερη από 180°)'}</td></tr>
+        <tr><td>Παράλληλες πλευρές</td><td>${par.length ? par.join(', ') : 'καμία'}</td></tr>
+        <tr><td>Περίμετρος</td><td><b>${fmtNum(sp.perim, 2)} σ</b> · ${fmtNum(sp.perim * S.cm, 1)} cm</td></tr>
+        <tr><td>Εμβαδόν</td><td><b>${areaTxt(sp.area, lat)}</b></td></tr>
+      </table>
+      <div class="row">${AN.faces.length > 1 || isOuter ? '<button class="btn ghost sm" id="shNext">Επόμενο σχήμα ▶</button>' : ''}
+        ${AN.comps.some(c => c.outer && c.outer.simple && c.faces.length > 1) ? '<button class="btn ghost sm" id="shOuter">⬚ Όλο το σχήμα (περίγραμμα)</button>' : ''}</div>`;
+  }
+  h += `<h3>Μονάδες</h3><label class="ck">1 σπίρτο (σ) = <input type="number" id="cmIn" min="1" max="20" step="0.5" value="${S.cm}" style="width:70px;border:1.5px solid #e6dccf;border-radius:8px;padding:3px 6px"> cm</label>`;
+  P.innerHTML = h;
+  const b1 = $('shFirst'); if (b1) b1.onclick = () => selectShape({ t: 'face', i: 0 });
+  const b2 = $('shNext'); if (b2) b2.onclick = () => selectShape({ t: 'face', i: S.selShape.t === 'face' ? (S.selShape.i + 1) % AN.faces.length : 0 });
+  const b3 = $('shOuter'); if (b3) b3.onclick = () => { const k = AN.comps.findIndex(c => c.outer && c.outer.simple && c.faces.length > 1 && (S.selShape.t !== 'face' || c.faces.includes(S.selShape.i))); selectShape({ t: 'outer', i: k >= 0 ? k : AN.comps.findIndex(c => c.outer && c.outer.simple) }); };
+  $('cmIn').onchange = () => { S.cm = Math.max(1, +$('cmIn').value || 5); renderShapePane(); };
+}
+
+/* ---------- Καρτέλες ---------- */
+function showTab(id) { document.querySelectorAll('#tabs [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === id)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === id)); }
+document.querySelectorAll('#tabs [data-t]').forEach(b => b.onclick = () => { showTab(b.dataset.t); if (b.dataset.t === 'pMake') renderMake(); });
+
+/* =====================================================================
+   ΓΡΙΦΟΙ: λίστα, πάνελ, ερωτήσεις, έλεγχος, λύση, πρόοδος
+   ===================================================================== */
+let PROG = store.get('spirta.progress', {});
+let MY = store.get('spirta.my', []);
+const OPTXT = { build: () => 'Φτιάξε με σπίρτα από το κουτί', move: k => `Μετακίνησε ${k} ${k === 1 ? 'σπίρτο' : 'σπίρτα'}`, remove: k => `Αφαίρεσε ${k} ${k === 1 ? 'σπίρτο' : 'σπίρτα'}`, add: k => `Πρόσθεσε ${k} ${k === 1 ? 'σπίρτο' : 'σπίρτα'}`, free: () => 'Όσες κινήσεις θέλεις' };
+PUZZLES.forEach(p => { if (p.joints) p.jp = p.start.slice(1).map((_, i) => [i, i + 1]); });
+
+// ερωτήσεις: κείμενο, είδος, ανοχή
+function qDef(key, lat) {
+  const D = {
+    nMatches: ['Πόσα σπίρτα υπάρχουν;', 'num', 0],
+    nFaces: ['Πόσα κλειστά σχήματα (κομμάτια) σχηματίζονται;', 'num', 0],
+    faceKind: ['Τι σχήμα έχει κάθε κομμάτι;', 'mc'],
+    outerKind: ['Τι σχήμα έχει ο σχηματισμός (το περίγραμμά του);', 'mc'],
+    outerPerim: ['Πόση είναι η περίμετρος; (σε σπίρτα)', 'num', 0.02],
+    outerArea: [lat === 'sq' ? 'Πόσο είναι το εμβαδόν; (σε τετραγωνάκια)' : 'Πόσο είναι το εμβαδόν σε σ²; (π.χ. 3√3/4 ή 1,30)', 'num', 0.02],
+    outerAreaT: ['Πόσα μικρά ισόπλευρα τριγωνάκια χωράνε μέσα στο σχήμα;', 'num', 0.02],
+    outerSides: ['Πόσες πλευρές (και πόσες κορυφές) έχει το σχήμα;', 'num', 0],
+    angleSum: ['Πόσο είναι το άθροισμα των γωνιών του; (σε μοίρες)', 'num', 0.6],
+    angle: ['Πόσες μοίρες είναι κάθε γωνία του;', 'num', 0.6],
+    minAngle: ['Πόσες μοίρες είναι η μικρότερη γωνία του; (με ακρίβεια δεκάτου)', 'num', 0.6],
+    maxAngle: ['Πόσες μοίρες είναι η μεγαλύτερη γωνία του; (με ακρίβεια δεκάτου)', 'num', 0.6],
+    faceMinAngle: ['Πόσες μοίρες είναι η μικρότερη γωνία κάθε κομματιού;', 'num', 0.6],
+    sqAll: ['Πόσα τετράγωνα υπάρχουν συνολικά (κάθε μεγέθους);', 'num', 0],
+    triAll: ['Πόσα τρίγωνα υπάρχουν συνολικά (κάθε μεγέθους);', 'num', 0],
+    totalArea: [lat === 'sq' ? 'Πόσο είναι το συνολικό εμβαδόν των κομματιών; (σε τετραγωνάκια)' : 'Πόσο είναι το συνολικό εμβαδόν των κομματιών; (σε σ²)', 'num', 0.02],
+    chainLen: ['Πόσο μήκος έχει η αλυσίδα από σπίρτα; (σε σπίρτα)', 'num', 0],
+    segVal: ['Πόσο κάνει κάθε μέλος της σωστής ισότητας που έφτιαξες;', 'num', 0],
+    segNum: ['Ποιον αριθμό σχημάτισες;', 'num', 0]
+  }[key];
+  return D ? { key, txt: D[0], type: D[1], tol: D[2] } : null;
+}
+function qList(keys, M, lat, custom) {
+  const L = (keys || []).map(k => qDef(k, lat)).filter(q => q && M[q.key] !== undefined && M[q.key] !== null);
+  L.forEach(q => q.val = M[q.key]);
+  (custom || []).forEach((c, i) => L.push({ key: 'x' + i, txt: c.t, type: c.f ? 'formula' : 'num', tol: 0.01, val: c.a, f: c.f }));
+  return L;
+}
+const qsOf = (p, ph, M) => qList(p.qs && p.qs[ph], M, p.lat, p.qx && p.qx[ph]);
+const prettyF = f => f.replace(/n/g, 'ν').replace(/\*/g, '').replace(/([+−-])/g, ' $1 ');
+function formulaOk(raw, f) {
+  const s = String(raw).toLowerCase().replace(/ν|n|x/g, 'N'); if (!/N/.test(s)) return false;
+  for (let n = 1; n <= 6; n++) { const a = parseAns(s.replace(/N/g, `(${n})`)), b = parseAns(f.replace(/n/g, `(${n})`)); if (!(Math.abs(a - b) < 1e-9)) return false; }
+  return true;
+}
+
+/* ---------- Λίστα γρίφων ---------- */
+function renderList() {
+  const P = $('pList'), lv = S.level;
+  const cat = S.cat || (S.cat = 'geo'), catOf = p => p.cat || 'geo';
+  const list = PUZZLES.filter(p => p.lv === lv && catOf(p) === cat), mine = MY.filter(p => p.lv === lv && catOf(p) === cat);
+  const cnt = c => PUZZLES.filter(p => p.lv === lv && catOf(p) === c).length;
+  const item = (p, i) => { const st = PROG[p.id] || {}; return `<button class="pitem${st.solved ? ' done' : ''}${S.pz && S.pz.p.id === p.id ? ' cur' : ''}" data-pid="${p.id}"><span class="no">${st.solved ? '✓' : i + 1}</span><span><b>${esc(p.title)}</b><small>${OPTXT[p.op](p.k)} · ${p.seg ? '🔢 αριθμοί με σπίρτα' : p.lat === 'sq' ? '▦ τετράγωνο πλέγμα' : p.lat === 'tri' ? '◬ τριγωνικό πλέγμα' : p.joints ? '🔗 ενώσεις και γωνίες' : '✦ χωρίς πλέγμα'}${st.helped ? ' · με βοήθεια' : ''}</small></span></button>`; };
+  const solved = list.filter(p => (PROG[p.id] || {}).solved).length;
+  P.innerHTML = `<h2 class="ph">🧩 Έτοιμοι γρίφοι</h2>
+    <div class="cats">${Object.entries(CATS).map(([k, t]) => `<button class="cat${k === cat ? ' on' : ''}" data-cat="${k}">${t}<small>${k === 'geo' ? 'σχήματα, ιδιότητες, προσανατολισμός' : 'αριθμοί, ισότητες, μοτίβα'}</small></button>`).join('')}</div>
+    <div class="chips">${Object.entries(LEVELS).map(([k, t]) => `<button class="chip${k === lv ? ' on' : ''}" data-lv="${k}">${t} <span class="cn">${PUZZLES.filter(p => p.lv === k && catOf(p) === cat).length}</span></button>`).join('')}</div>
+    <h3 style="margin-top:4px">${CATS[cat]} · ${LEVELS[lv]}</h3>
+    <div class="muted" style="margin-bottom:6px">Λυμένοι: <b>${solved}/${list.length}</b></div>
+    <div class="plist">${list.length ? list.map(item).join('') : '<p class="muted">Δεν υπάρχουν γρίφοι αυτού του είδους σε αυτή την τάξη.</p>'}</div>
+    <h3>✏️ Οι δικοί μου γρίφοι (${CATS[cat].slice(3)}, ${LEVELS[lv]})</h3>
+    <div class="plist">${mine.length ? mine.map(item).join('') : '<p class="muted">Δεν υπάρχουν ακόμη. Φτιάξε έναν από το «➕ Δικός μου γρίφος».</p>'}</div>`;
+  P.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { S.level = b.dataset.lv; renderList(); });
+  P.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { S.cat = b.dataset.cat; renderList(); });
+  P.querySelectorAll('[data-pid]').forEach(b => b.onclick = () => { const p = PUZZLES.find(x => x.id === b.dataset.pid) || MY.find(x => x.id === b.dataset.pid); if (p) loadPuzzle(p); });
+}
+
+/* ---------- Φόρτωση γρίφου ---------- */
+function loadPuzzle(p) {
+  S.level = p.lv; S.cat = p.cat || 'geo';
+  S.mode = 'puzzle'; S.lat = p.seg ? 'seg' : p.lat === 'free' ? 'none' : p.lat; S.join = !!p.joints; S.magnet = true;
+  S.ms = fromEdges(p.start); S.joints = (p.jp || []).map(([i, j]) => ({ a: S.ms[i].id, b: S.ms[j].id }));
+  S.sel = null; S.selJoint = null; S.selShape = null; S.undo = []; hideJointPanel();
+  const M0 = measures(S.ms, p.lat, p);
+  S.pz = { p, n0: S.ms.length, startKeys: S.ms.map(matchKey), startIds: new Set(S.ms.map(m => m.id)), M0, M1: null, solved: false, checked: false, hint: 0, helped: false, ans: { start: {}, end: {} }, tries: { start: {}, end: {} }, startDone: false, refl: null };
+  setHeader('hPuz'); fit(); syncTools(); renderPuz(); renderList(); showTab('pPuz'); renderShapePane();
+}
+function qHTML(phase, qs, M) {
+  const A = S.pz.ans[phase];
+  return qs.map(q => {
+    const st = A[q.key], cls = st && st.ok ? 'ok' : st && st.ok === false ? 'bad' : '';
+    let inp;
+    if (q.type === 'mc') {
+      const correct = q.val, n = q.key === 'faceKind' ? (M.R.faces[0] ? M.R.faces[0].n : 4) : M.outerSides;
+      inp = `<div class="opts">${kindOptions(correct, n).map(o => `<button data-q="${phase}:${q.key}" data-v="${esc(o)}" class="${st && st.v === o ? 'picked' : ''}" ${st && st.ok ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
+    } else inp = `<input data-q="${phase}:${q.key}" inputmode="decimal" value="${esc(st ? st.v : '')}" ${st && st.ok ? 'disabled' : ''} placeholder="απάντηση">`;
+    return `<div class="q ${cls}"><div class="qt">${esc(q.txt)}</div>${inp}${st && st.msg ? `<div class="fbq">${st.msg}</div>` : ''}</div>`;
+  }).join('');
+}
+function answerText(q, M) {
+  const v = q.val !== undefined ? q.val : M[q.key];
+  if (q.type === 'formula') return prettyF(q.f);
+  if (q.type === 'mc') return v;
+  if (/Area/.test(q.key) || q.key === 'totalArea') { const ex = exactArea(v); return ex && /√|\//.test(ex) ? `${ex} ≈ ${fmtNum(v, 3)}` : fmtNum(v, 3); }
+  return fmtNum(v, 2);
+}
+function judge(phase, q, raw, M) {
+  const A = S.pz.ans[phase], T = S.pz.tries[phase];
+  T[q.key] = (T[q.key] || 0) + 1;
+  let ok;
+  if (q.type === 'mc') ok = raw === q.val;
+  else if (q.type === 'formula') { if (!/[νnx]/i.test(raw)) { A[q.key] = { v: raw, ok: false, msg: 'Γράψε τον κανόνα με το ν, π.χ. 2ν + 3.' }; T[q.key]--; return; } ok = formulaOk(raw, q.f); }
+  else { const v = parseAns(raw); if (v === null || Number.isNaN(v)) { A[q.key] = { v: raw, ok: false, msg: 'Γράψε έναν αριθμό (π.χ. 6, 2,5, 3/4 ή 3√3/4).' }; T[q.key]--; return; } ok = Math.abs(v - q.val) <= Math.max(q.tol, Math.abs(q.val) * 0.005); }
+  let msg = ok ? '✔ Σωστά!' : '✖ Όχι ακόμη. ';
+  if (!ok) {
+    if (q.key === 'outerPerim') msg += 'Μέτρησε τα σπίρτα γύρω γύρω από το σχήμα.';
+    else if (/Area/.test(q.key)) msg += S.pz.p.lat === 'sq' ? 'Μέτρησε τα τετραγωνάκια μέσα στο σχήμα.' : 'Χώρισε το σχήμα σε ισόπλευρα τρίγωνα (το καθένα έχει εμβαδόν √3/4).';
+    else if (/ngle/.test(q.key)) msg += 'Θυμήσου: άθροισμα γωνιών ν-γώνου = (ν − 2) · 180°.';
+    else if (q.key === 'sqAll' || q.key === 'triAll') msg += 'Μέτρησε χωριστά τα μικρά, τα μεσαία και τα μεγάλα.';
+    else if (q.type === 'formula') msg += 'Φτιάξε πίνακα: ν = 1, 2, 3 και πόσα σπίρτα. Πόσα προστίθενται κάθε φορά;';
+    else if (q.key[0] === 'x' || /seg/.test(q.key)) msg += 'Μέτρησε ξανά προσεκτικά.';
+    else msg += 'Ενεργοποίησε το 📐 Σχήματα για να δεις καλύτερα.';
+    if (T[q.key] >= 3) msg += ` <b>Η σωστή απάντηση: ${esc(answerText(q, M))}</b>`;
+  }
+  A[q.key] = { v: raw, ok, msg, shown: !ok && T[q.key] >= 3 };
+}
+function renderPuz() {
+  const P = $('pPuz'), Z = S.pz;
+  if (!Z) { P.innerHTML = `<h2 class="ph">📋 Γρίφος</h2><p class="muted">Διάλεξε έναν γρίφο από την καρτέλα 🧩 Γρίφοι.</p>`; return; }
+  const p = Z.p, qs0 = qsOf(p, 'start', Z.M0), qs1 = Z.M1 ? qsOf(p, 'end', Z.M1) : [];
+  const allOk = (phase, qs) => qs.every(q => S.pz.ans[phase][q.key] && (S.pz.ans[phase][q.key].ok || S.pz.ans[phase][q.key].shown));
+  let h = `<div><span class="badge">${LEVELS[p.lv] || ''}</span><span class="badge op">${OPTXT[p.op](p.k)}</span>${p.mine ? '<span class="badge">δικός μου</span>' : ''}${p.ws ? `<span class="badge" title="${esc(p.ws)}">📄 φύλλο εργασίας</span>` : ''}</div>
+    <h2 class="ph" style="margin-top:6px">${esc(p.title)}</h2>
+    <div class="task">${esc(p.text)}</div>`;
+  // Βήμα 1
+  h += `<div class="step"><i>1</i> Παρατήρησε το αρχικό σχήμα</div>`;
+  if (qs0.length) {
+    h += qHTML('start', qs0, Z.M0);
+    h += Z.startDone ? '' : `<div class="row"><button class="btn sm" id="q0Check">Έλεγχος απαντήσεων</button><button class="btn ghost sm" id="q0Skip">Συνέχεια στον γρίφο ▶</button></div>`;
+  } else h += `<p class="muted">Δες προσεκτικά το σχήμα πριν αρχίσεις.</p>`;
+  // Βήμα 2
+  h += `<div class="step${!Z.startDone && qs0.length ? ' dim' : ''}"><i>2</i> Λύσε τον γρίφο</div>
+    <div class="row"><button class="btn" id="pzCheck" ${Z.solved ? 'disabled' : ''}>✔ Έλεγχος</button><button class="btn ghost" id="pzHint" ${Z.solved ? 'disabled' : ''}>💡 Βοήθεια</button><button class="btn ghost" id="pzReset">↺ Από την αρχή</button><button class="btn ghost" id="pzSol">👁 Λύση</button></div>
+    <div class="fb" id="pzFb"></div><ul class="conds" id="pzConds"></ul>`;
+  // Βήμα 3
+  h += `<div class="step${Z.solved ? '' : ' dim'}"><i>3</i> Παρατήρησε το τελικό σχήμα</div>`;
+  if (Z.solved) {
+    h += qs1.length ? qHTML('end', qs1, Z.M1) + (allOk('end', qs1) ? '' : `<div class="row"><button class="btn sm" id="q1Check">Έλεγχος απαντήσεων</button></div>`) : '<p class="muted">Πάτησε 📐 Σχήματα για να δεις τις ιδιότητες του τελικού σχήματος.</p>';
+    h += `<div class="row"><button class="btn ghost sm" id="pzShapes">📐 Δες τις ιδιότητες του σχήματος</button></div>`;
+    // Βήμα 4: αναστοχασμός
+    h += `<div class="step"><i>4</i> Σκέψου πώς το έλυσες</div>
+      <div class="card"><div>Τι σε βοήθησε περισσότερο;</div>
+      <div class="chips">${['Έκανα σχέδιο πριν κινήσω', 'Δοκίμασα και διόρθωσα', 'Μέτρησα πλευρές και γωνίες', 'Οι βοήθειες'].map(t => `<button class="chip${Z.refl === t ? ' on' : ''}" data-refl="${t}">${t}</button>`).join('')}</div>
+      <div class="muted" style="font-size:13.5px">Θα μπορούσες να το λύσεις με λιγότερες κινήσεις; Υπάρχει και άλλη λύση;</div></div>
+      <div class="row"><button class="btn gold" id="pzNext">Επόμενος γρίφος ▶</button></div>`;
+  } else h += `<p class="muted">Θα ανοίξει όταν λύσεις τον γρίφο.</p>`;
+  P.innerHTML = h;
+  // συμβάντα
+  P.querySelectorAll('.opts [data-q]').forEach(b => b.onclick = () => { const [ph, key] = b.dataset.q.split(':'), M = ph === 'start' ? Z.M0 : Z.M1; judge(ph, qsOf(p, ph, M).find(q => q.key === key), b.dataset.v, M); maybeDone(ph); renderPuz(); });
+  P.querySelectorAll('input[data-q]').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') { const ph = i.dataset.q.split(':')[0]; checkPhase(ph); } });
+  const c0 = $('q0Check'); if (c0) c0.onclick = () => checkPhase('start');
+  const s0 = $('q0Skip'); if (s0) s0.onclick = () => { Z.startDone = true; renderPuz(); };
+  const c1 = $('q1Check'); if (c1) c1.onclick = () => checkPhase('end');
+  $('pzCheck').onclick = () => { if (!Z.startDone && qs0.length) { Z.startDone = true; } puzzleCheck(); };
+  $('pzHint').onclick = () => { const hs = p.hints || []; const fb = $('pzFb'); fb.className = 'fb hint show'; fb.innerHTML = hs.length ? '💡 ' + hs.slice(0, Z.hint + 1).map(esc).join('<br>💡 ') : '💡 Ποιο σπίρτο δεν χρειάζεται εκεί που είναι;'; Z.hint = Math.min(Z.hint + 1, Math.max(0, hs.length - 1)); Z.helped = Z.helped || Z.hint > 1; };
+  $('pzReset').onclick = () => { if (!confirm('Να ξεκινήσει ο γρίφος από την αρχή;')) return; loadPuzzle(p); };
+  $('pzSol').onclick = () => { if (!confirm('Θέλεις να δεις μια λύση; Προσπάθησε πρώτα λίγο ακόμη!')) return; Z.helped = true; showSolution(); };
+  const sh = $('pzShapes'); if (sh) sh.onclick = () => { S.shapes = true; changed(); const k = AN.comps.findIndex(c => c.outer && c.outer.simple); selectShape(k >= 0 && AN.faces.length > 1 ? { t: 'outer', i: k } : { t: 'face', i: 0 }); };
+  P.querySelectorAll('[data-refl]').forEach(b => b.onclick = () => { Z.refl = b.dataset.refl; saveProg(); renderPuz(); });
+  const nx = $('pzNext'); if (nx) nx.onclick = () => { const L = p.mine ? MY.filter(x => x.lv === p.lv && (x.cat || 'geo') === (p.cat || 'geo')) : PUZZLES.filter(x => x.lv === p.lv && x.cat === p.cat), i = L.indexOf(p); if (i >= 0 && i < L.length - 1) loadPuzzle(L[i + 1]); else { toast('Τέλος κατηγορίας! Διάλεξε άλλη κατηγορία.'); showTab('pList'); } };
+  if (Z.checked) livePuzzleCheck();
+}
+function checkPhase(ph) {
+  const Z = S.pz, p = Z.p, M = ph === 'start' ? Z.M0 : Z.M1, qs = qsOf(p, ph, M);
+  qs.forEach(q => { if (q.type === 'mc') return; const i = document.querySelector(`input[data-q="${ph}:${q.key}"]`); if (i && !i.disabled && i.value.trim()) judge(ph, q, i.value, M); });
+  maybeDone(ph); renderPuz();
+}
+function maybeDone(ph) {
+  const Z = S.pz, M = ph === 'start' ? Z.M0 : Z.M1, qs = qsOf(Z.p, ph, M);
+  if (qs.every(q => Z.ans[ph][q.key] && (Z.ans[ph][q.key].ok || Z.ans[ph][q.key].shown))) {
+    if (ph === 'start' && !Z.startDone) { Z.startDone = true; toast('Ωραία! Τώρα λύσε τον γρίφο.'); }
+    if (ph === 'end') { saveProg(); toast('🏆 Ολοκλήρωσες τον γρίφο!'); }
+  }
+}
+function livePuzzleCheck() {
+  const Z = S.pz, r = checkGoal(Z.p, S.ms, Z.startKeys, Z.p.start), ul = $('pzConds'); if (!ul) return r;
+  ul.innerHTML = r.list.map(x => `<li class="${x.ok ? 'ok' : ''}">${esc(x.txt)}</li>`).join('');
+  return r;
+}
+function puzzleCheck() {
+  const Z = S.pz; Z.checked = true;
+  const r = livePuzzleCheck(), fb = $('pzFb');
+  if (r.ok) {
+    Z.solved = true; Z.M1 = r.M; saveProg(); S.shapes = true;
+    renderPuz(); changed();
+    const f = $('pzFb'); f.className = 'fb ok show'; f.innerHTML = `🎉 <b>Μπράβο, τον έλυσες!</b> ${Z.helped ? 'Χρησιμοποίησες βοήθεια· δοκίμασε αργότερα να τον λύσεις μόνος/μόνη σου.' : ''} Απάντησε τώρα για το τελικό σχήμα.`;
+    return;
+  }
+  const bad = r.list.filter(x => !x.ok).length;
+  fb.className = 'fb bad show'; fb.innerHTML = `Όχι ακόμη: ${bad === 1 ? 'λείπει 1 στόχος' : `λείπουν ${bad} στόχοι`} (✖). Ποιον θα διορθώσεις πρώτα; Η λίστα ενημερώνεται σε κάθε κίνηση.`;
+}
+function saveProg() { const Z = S.pz; if (!Z) return; const o = PROG[Z.p.id] || {}; if (Z.solved) o.solved = true; o.helped = !!Z.helped && !o.solvedClean; if (Z.solved && !Z.helped) o.solvedClean = true; if (Z.refl) o.refl = Z.refl; PROG[Z.p.id] = o; store.put('spirta.progress', PROG); renderList(); }
+// δείξε μια λύση (με κίνηση)
+function showSolution() {
+  const Z = S.pz, p = Z.p; if (!p.sol) return toast('Δεν υπάρχει αποθηκευμένη λύση.');
+  pushUndo();
+  const target = [];
+  if (p.jp && p.jp.length) {
+    const ord = S.ms.slice(0, p.sol.length); ord.forEach((m, i) => target.push({ m, e: p.sol[i] }));
+  } else {
+    const solKeys = p.sol.map(e => segKey(...e)), free = p.sol.slice(), keep = new Set();
+    S.ms.forEach(m => { const k = free.findIndex(e => segKey(...e) === matchKey(m)); if (k >= 0) { keep.add(m.id); free.splice(k, 1); } });
+    const rest = S.ms.filter(m => !keep.has(m.id));
+    if (p.op === 'remove') S.ms = S.ms.filter(m => keep.has(m.id));
+    else {
+      rest.forEach((m, i) => { if (free[i]) target.push({ m, e: free[i] }); });
+      if (p.op === 'add' || p.op === 'build') free.slice(rest.length).forEach(e => { const m = newMatch(e[0], e[1], Math.atan2(e[3] - e[1], e[2] - e[0])); S.ms.push(m); });
+      if (p.op === 'build' && rest.length > free.length) { const drop = new Set(rest.slice(free.length).map(m => m.id)); S.ms = S.ms.filter(m => !drop.has(m.id)); }
+    }
+    void solKeys;
+  }
+  const t0 = performance.now(), from = target.map(t => ({ x: t.m.x, y: t.m.y, a: t.m.a }));
+  const to = target.map(t => { let a = Math.atan2(t.e[3] - t.e[1], t.e[2] - t.e[0]); return { x: t.e[0], y: t.e[1], a }; });
+  to.forEach((q, i) => { let d = q.a - from[i].a; d = Math.atan2(Math.sin(d), Math.cos(d)); q.a = from[i].a + d; });
+  (function step(now) {
+    const k = Math.min(1, (now - t0) / 700), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    target.forEach((t, i) => { t.m.x = from[i].x + (to[i].x - from[i].x) * e; t.m.y = from[i].y + (to[i].y - from[i].y) * e; t.m.a = from[i].a + (to[i].a - from[i].a) * e; });
+    render();
+    if (k < 1) requestAnimationFrame(step); else { cleanJoints(); autoJoin(); changed(); fit(); toast('👁 Αυτή είναι μία λύση. Πάτησε ✔ Έλεγχος.'); }
+  })(t0);
+}
+
+/* =====================================================================
+   ΔΙΚΟΙ ΜΟΥ ΓΡΙΦΟΙ
+   ===================================================================== */
+const COND_LABEL = c => [];
+function edgesOf(ms) { return ms.map(m => { const h = headOf(m); return [m.x, m.y, h.x, h.y].map(v => Math.round(v * 1e6) / 1e6); }); }
+function jpOf(ms, joints) { const ix = id => ms.findIndex(m => m.id === id); return joints.map(j => [ix(j.a), ix(j.b)]).filter(x => x[0] >= 0 && x[1] >= 0); }
+function renderMake() {
+  const P = $('pMake'), K = S.make;
+  let h = `<h2 class="ph">✏️ Οι δικοί μου γρίφοι</h2>`;
+  if (!K) {
+    h += `<p>Φτιάξε έναν γρίφο σε 3 βήματα: η <b>αρχική διάταξη</b>, η <b>λύση</b>, και τι ζητείται.</p>
+      <div class="row"><button class="btn" id="mkNew">➕ Νέος γρίφος</button></div>
+      <h3>Αποθηκευμένοι (${MY.length})</h3>
+      <div class="plist">${MY.length ? MY.map((p, i) => `<div class="pitem" style="cursor:default"><span class="no">${i + 1}</span><span style="flex:1"><b>${esc(p.title)}</b><small>${LEVELS[p.lv]} · ${OPTXT[p.op](p.k)}</small></span><button class="btn sm" data-play="${i}">▶</button><button class="btn red sm" data-del="${i}">🗑</button></div>`).join('') : '<p class="muted">Δεν υπάρχουν ακόμη.</p>'}</div>
+      <div class="row"><button class="btn ghost sm" id="mkExp" ${MY.length ? '' : 'disabled'}>⬇ Εξαγωγή σε αρχείο</button><button class="btn ghost sm" id="mkImp">📂 Εισαγωγή</button><input type="file" id="mkFile" accept=".json" style="display:none"></div>
+      <p class="muted" style="font-size:13px">Οι γρίφοι αποθηκεύονται σε αυτόν τον φυλλομετρητή. Με την εξαγωγή τους δίνετε σε μαθητές ή συναδέλφους.</p>`;
+    P.innerHTML = h;
+    $('mkNew').onclick = () => { S.pz = null; S.mode = 'make'; S.make = { step: 1, lat: 'sq' }; S.lat = 'sq'; S.join = false; S.ms = []; S.joints = []; S.undo = []; setHeader('hMake'); fit(); syncTools(); renderMake(); renderPuz(); };
+    P.querySelectorAll('[data-play]').forEach(b => b.onclick = () => loadPuzzle(MY[+b.dataset.play]));
+    P.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Να διαγραφεί ο γρίφος;')) return; MY.splice(+b.dataset.del, 1); store.put('spirta.my', MY); renderMake(); renderList(); });
+    $('mkExp').onclick = () => { const blob = new Blob([JSON.stringify({ app: 'spirta', v: 1, puzzles: MY }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'grifoi-spirta.json'; document.body.appendChild(a); a.click(); a.remove(); };
+    $('mkImp').onclick = () => $('mkFile').click();
+    $('mkFile').onchange = () => { const f = $('mkFile').files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result), L = (o.puzzles || o).filter(p => p && Array.isArray(p.start) && Array.isArray(p.sol) && LEVELS[p.lv]); L.forEach(p => { p.mine = true; p.id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); MY.push(p); }); store.put('spirta.my', MY); renderMake(); renderList(); toast(`Εισήχθησαν ${L.length} γρίφοι.`); } catch (e) { toast('Το αρχείο δεν περιέχει γρίφους.'); } }; r.readAsText(f); $('mkFile').value = ''; };
+    return;
+  }
+  const st = n => K.step > n ? '✔' : n;
+  h += `<div class="step"><i>${st(1)}</i> Πλέγμα και αρχική διάταξη</div>`;
+  if (K.step === 1) h += `<div class="chips">${[['sq', '▦ Τετράγωνο πλέγμα'], ['tri', '◬ Τριγωνικό πλέγμα'], ['free', '🔗 Χωρίς πλέγμα, με ενώσεις']].map(([v, t]) => `<button class="chip${K.lat === v ? ' on' : ''}" data-lat="${v}">${t}</button>`).join('')}</div>
+      <p class="muted">Φτιάξε στον χώρο εργασίας το σχήμα που θα δουν οι μαθητές στην αρχή.</p>
+      <div class="row"><button class="btn" id="mk1">📸 Κράτα την αρχική διάταξη</button></div>`;
+  else h += `<p class="muted">${K.start.length} σπίρτα · ${K.lat === 'sq' ? 'τετράγωνο πλέγμα' : K.lat === 'tri' ? 'τριγωνικό πλέγμα' : 'με ενώσεις'}</p>`;
+  h += `<div class="step${K.step < 2 ? ' dim' : ''}"><i>${st(2)}</i> Η λύση</div>`;
+  if (K.step === 2) h += `<p class="muted">Τώρα άλλαξε τη διάταξη ώστε να δείχνει τη λύση: μετακίνησε, αφαίρεσε (στο κουτί) ή πρόσθεσε σπίρτα.</p>
+      <div class="row"><button class="btn" id="mk2">🎯 Κράτα τη λύση</button><button class="btn ghost sm" id="mkBack1">↩ Πίσω στην αρχική</button></div>`;
+  if (K.step === 3) {
+    const M = K.Msol, cands = [];
+    if (M.nFaces) { Object.entries(M.kinds).forEach(([kd, n]) => cands.push({ id: 'k:' + kd, txt: `${cap(kd)}: ${n}`, on: true })); cands.push({ id: 'only', txt: 'Κανένα άλλο κλειστό σχήμα', on: true }); }
+    cands.push({ id: 'faces', txt: `Κλειστά σχήματα: ${M.nFaces}`, on: false });
+    if (M.noLoose) cands.push({ id: 'noLoose', txt: 'Κάθε σπίρτο είναι πλευρά κλειστού σχήματος', on: true });
+    if (M.outerKind) cands.push({ id: 'outerKind', txt: `Είδος σχήματος: ${M.outerKind}`, on: M.nFaces === 1 }, { id: 'outerArea', txt: `Εμβαδόν: ${fmtNum(M.outerArea, 3)} σ²`, on: false }, { id: 'outerPerim', txt: `Περίμετρος: ${fmtNum(M.outerPerim, 2)} σ`, on: false });
+    if (M.sqAll !== undefined) cands.push({ id: 'sqAll', txt: `Τετράγωνα κάθε μεγέθους: ${M.sqAll}`, on: false });
+    if (M.triAll !== undefined) cands.push({ id: 'triAll', txt: `Τρίγωνα κάθε μεγέθους: ${M.triAll}`, on: false });
+    K.cands = K.cands || cands;
+    const qk = (M_, ph) => ['nMatches', 'nFaces', 'faceKind', 'outerKind', 'outerPerim', 'outerArea', 'outerSides', 'angleSum', 'angle', 'minAngle', 'maxAngle', 'sqAll', 'triAll', 'totalArea', 'chainLen'].filter(k => M_[k] !== undefined && M_[k] !== null).map(k => `<label class="ck"><input type="checkbox" data-qk="${ph}:${k}" ${(K.qs[ph] || []).includes(k) ? 'checked' : ''}> ${esc(qDef(k, K.lat === 'free' ? 'none' : K.lat).txt)} <small class="muted">(${esc(answerText(qDef(k, K.lat), M_))})</small></label>`).join('');
+    h += `<p class="muted">${K.start.length} → ${K.sol.length} σπίρτα</p>
+      <div class="step"><i>3</i> Τι ζητείται</div>
+      <label class="f">Είδος κίνησης<select id="mkOp">${['move', 'remove', 'add', 'free'].map(o => `<option value="${o}" ${K.op === o ? 'selected' : ''}>${{ move: 'Μετακίνηση', remove: 'Αφαίρεση', add: 'Προσθήκη', free: 'Ελεύθερες κινήσεις' }[o]}</option>`).join('')}</select></label>
+      <label class="f">Πλήθος σπίρτων<input type="number" id="mkK" min="1" max="30" value="${K.k || 1}"></label>
+      <div class="card"><b>Στόχοι που θα ελέγχονται</b>${K.cands.map((c, i) => `<label class="ck"><input type="checkbox" data-cd="${i}" ${c.on ? 'checked' : ''}> ${esc(c.txt)}</label>`).join('')}</div>
+      <div class="card"><b>Ερωτήσεις για το αρχικό σχήμα</b>${qk(K.M0, 'start') || '<div class="muted">—</div>'}</div>
+      <div class="card"><b>Ερωτήσεις για το τελικό σχήμα</b>${qk(M, 'end') || '<div class="muted">—</div>'}</div>
+      <label class="f">Τίτλος<input id="mkTitle" value="${esc(K.title || '')}" placeholder="π.χ. Τα τρία τετράγωνα"></label>
+      <label class="f">Εκφώνηση<textarea id="mkText" rows="3">${esc(K.text || '')}</textarea></label>
+      <label class="f">Τάξη<select id="mkLv">${Object.entries(LEVELS).map(([k, t]) => `<option value="${k}" ${K.lv === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label class="f">Είδος γρίφου<select id="mkCat">${Object.entries(CATS).map(([k, t]) => `<option value="${k}" ${(K.cat || 'geo') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label class="f">Βοήθειες (μία σε κάθε γραμμή)<textarea id="mkHints" rows="2">${esc(K.hints || '')}</textarea></label>
+      <div class="fb" id="mkFb"></div>
+      <div class="row"><button class="btn gold" id="mkSave">💾 Αποθήκευση γρίφου</button><button class="btn ghost sm" id="mkBack2">↩ Πίσω στη λύση</button></div>`;
+  }
+  h += `<div class="row"><button class="btn red sm" id="mkCancel">✕ Ακύρωση</button></div>`;
+  P.innerHTML = h;
+  P.querySelectorAll('[data-lat]').forEach(b => b.onclick = () => { K.lat = b.dataset.lat; S.lat = K.lat === 'free' ? 'none' : K.lat; S.join = K.lat === 'free'; if (!S.join) S.joints = []; changed(); renderMake(); });
+  const b1 = $('mk1'); if (b1) b1.onclick = () => { if (!S.ms.length) return toast('Φτιάξε πρώτα τη διάταξη με σπίρτα.'); K.start = edgesOf(S.ms); K.jp = jpOf(S.ms, S.joints); K.M0 = measures(S.ms, K.lat === 'free' ? 'none' : K.lat); K.startSnap = snapshot(); K.step = 2; toast('📸 Η αρχική διάταξη κρατήθηκε. Τώρα φτιάξε τη λύση.'); renderMake(); };
+  const bb1 = $('mkBack1'); if (bb1) bb1.onclick = () => { const o = JSON.parse(K.startSnap); S.ms = o.ms; S.joints = o.joints; K.step = 1; changed(); renderMake(); };
+  const b2 = $('mk2'); if (b2) b2.onclick = () => {
+    if (!S.ms.length) return toast('Η λύση δεν έχει σπίρτα.');
+    K.sol = edgesOf(S.ms); K.Msol = measures(S.ms, K.lat === 'free' ? 'none' : K.lat); K.solSnap = snapshot();
+    const sk = K.start.map(e => segKey(...e)), ok = K.sol.map(e => segKey(...e)), cnt = a => a.reduce((o, k) => (o[k] = (o[k] || 0) + 1, o), {});
+    const cs = cnt(sk), co = cnt(ok); let miss = 0, extra = 0; Object.keys(cs).forEach(k => miss += Math.max(0, cs[k] - (co[k] || 0))); Object.keys(co).forEach(k => extra += Math.max(0, co[k] - (cs[k] || 0)));
+    if (K.lat === 'free') { K.op = 'free'; K.k = 0; }
+    else if (ok.length < sk.length && extra === 0) { K.op = 'remove'; K.k = miss; }
+    else if (ok.length > sk.length && miss === 0) { K.op = 'add'; K.k = extra; }
+    else if (ok.length === sk.length) { K.op = miss <= 5 ? 'move' : 'free'; K.k = miss; }
+    else { K.op = 'free'; K.k = 0; }
+    K.qs = { start: ['outerKind', 'outerPerim', 'nFaces'].filter(k => K.M0[k] !== undefined && K.M0[k] !== null).slice(0, 2), end: ['outerKind', 'outerPerim', 'outerArea', 'nFaces'].filter(k => K.Msol[k] !== undefined && K.Msol[k] !== null).slice(0, 2) };
+    K.lv = K.lv || S.level; K.cat = K.cat || S.cat || 'geo'; K.step = 3; K.cands = null;
+    K.text = K.text || `${OPTXT[K.op](K.k)} ώστε ${K.Msol.outerKind && K.Msol.nFaces === 1 ? `να σχηματιστεί ${K.Msol.outerKind}` : `να γίνουν ${Object.entries(K.Msol.kinds).map(([kd, n]) => `${n} ${kd}`).join(' και ')}`}.`;
+    renderMake();
+  };
+  const bb2 = $('mkBack2'); if (bb2) bb2.onclick = () => { const o = JSON.parse(K.solSnap); S.ms = o.ms; S.joints = o.joints; K.step = 2; changed(); renderMake(); };
+  const sv_ = $('mkSave'); if (sv_) sv_.onclick = () => {
+    const cond = {};
+    P.querySelectorAll('[data-cd]').forEach(c => { K.cands[+c.dataset.cd].on = c.checked; });
+    K.cands.filter(c => c.on).forEach(c => {
+      if (c.id.startsWith('k:')) (cond.kinds = cond.kinds || {})[c.id.slice(2)] = K.Msol.kinds[c.id.slice(2)];
+      else if (c.id === 'only') cond.only = true; else if (c.id === 'noLoose') cond.noLoose = true;
+      else if (c.id === 'faces') cond.faces = K.Msol.nFaces; else if (c.id === 'outerKind') cond.outerKind = K.Msol.outerKind;
+      else if (c.id === 'outerArea') cond.outerArea = K.Msol.outerArea; else if (c.id === 'outerPerim') cond.outerPerim = K.Msol.outerPerim;
+      else if (c.id === 'sqAll') cond.sqAll = K.Msol.sqAll; else if (c.id === 'triAll') cond.triAll = K.Msol.triAll;
+    });
+    const qs = { start: [], end: [] }; P.querySelectorAll('[data-qk]').forEach(c => { if (c.checked) { const [ph, k] = c.dataset.qk.split(':'); qs[ph].push(k); } });
+    const p = { id: 'm' + Date.now().toString(36), mine: true, lv: $('mkLv').value, cat: $('mkCat').value, title: $('mkTitle').value.trim(), text: $('mkText').value.trim(), lat: K.lat, op: $('mkOp').value, k: Math.max(1, +$('mkK').value || 1), start: K.start, sol: K.sol, cond, qs, hints: $('mkHints').value.split('\n').map(s => s.trim()).filter(Boolean), joints: K.lat === 'free', jp: K.jp };
+    const fb = $('mkFb');
+    if (!p.title) { fb.className = 'fb bad show'; fb.textContent = 'Δώσε τίτλο στον γρίφο.'; return; }
+    if (!Object.keys(cond).length) { fb.className = 'fb bad show'; fb.textContent = 'Διάλεξε τουλάχιστον έναν στόχο.'; return; }
+    const toMs = E => E.map((e, i) => ({ id: i, x: e[0], y: e[1], a: Math.atan2(e[3] - e[1], e[2] - e[0]) })), sk = toMs(p.start).map(matchKey);
+    const rs = checkGoal(p, toMs(p.sol), sk, p.start), r0 = checkGoal(p, toMs(p.start), sk, p.start);
+    if (!rs.ok) { fb.className = 'fb bad show'; fb.innerHTML = 'Η λύση δεν ικανοποιεί τους στόχους: ' + rs.list.filter(x => !x.ok).map(x => esc(x.txt)).join('· ') + '. Άλλαξε το είδος κίνησης, το πλήθος ή τους στόχους.'; return; }
+    if (r0.ok) { fb.className = 'fb bad show'; fb.textContent = 'Η αρχική διάταξη ικανοποιεί ήδη τους στόχους. Διάλεξε άλλους στόχους.'; return; }
+    if (!p.text) p.text = K.text;
+    MY.push(p); store.put('spirta.my', MY); S.make = null; S.level = p.lv; S.cat = p.cat;
+    toast('💾 Ο γρίφος αποθηκεύτηκε στην κατηγορία ' + LEVELS[p.lv] + '.'); renderMake(); loadPuzzle(p);
+  };
+  const cc = $('mkCancel'); if (cc) cc.onclick = () => { if (!confirm('Να ακυρωθεί η δημιουργία του γρίφου;')) return; S.make = null; S.mode = 'free'; renderMake(); syncTools(); };
+  P.querySelectorAll('[data-cd]').forEach(c => c.onchange = () => { K.cands[+c.dataset.cd].on = c.checked; });
+  ['mkTitle', 'mkText', 'mkHints'].forEach(id => { const e = $(id); if (e) e.oninput = () => { K[{ mkTitle: 'title', mkText: 'text', mkHints: 'hints' }[id]] = e.value; }; });
+  const ls = $('mkLv'); if (ls) ls.onchange = () => K.lv = ls.value;
+  const lc = $('mkCat'); if (lc) lc.onchange = () => K.cat = lc.value;
+  const op = $('mkOp'); if (op) op.onchange = () => { K.op = op.value; };
+  const kk = $('mkK'); if (kk) kk.onchange = () => { K.k = +kk.value; };
+}
+
+/* ---------- Κεφαλίδα και εκκίνηση ---------- */
+function setHeader(id) { ['hPuz', 'hFree', 'hMake'].forEach(x => $(x).classList.toggle('on', x === id)); }
+$('hPuz').onclick = () => { showTab('pList'); renderList(); if (!S.pz) loadPuzzle(PUZZLES.find(p => p.lv === S.level)); };
+$('hFree').onclick = () => { S.pz = null; S.make = null; S.mode = 'free'; S.lat = 'none'; S.join = true; S.ms = []; S.joints = []; S.undo = []; S.sel = null; S.selShape = null; setHeader('hFree'); demo(); renderPuz(); renderList(); showTab('pShape'); };
+$('hMake').onclick = () => { showTab('pMake'); renderMake(); if (!S.make) $('mkNew').click(); };
+$('hHelp').onclick = () => $('help').classList.add('show');
+$('helpClose').onclick = () => $('help').classList.remove('show');
+$('help').addEventListener('click', e => { if (e.target.id === 'help') $('help').classList.remove('show'); });
+$('hFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => toast('Η πλήρης οθόνη δεν επιτρέπεται εδώ.')); };
+// αρχική επίδειξη: τετράγωνο από ενωμένα σπίρτα και δύο ελεύθερα σπίρτα
+function demo() {
+  S.ms = fromEdges([...turtle(0, 0, 0, poly(4)), [2, 0.5, 3, 0.5], [2, 1.5, 3, 1.5]]);
+  S.joints = [[0, 1], [1, 2], [2, 3], [3, 0]].map(([i, j]) => ({ a: S.ms[i].id, b: S.ms[j].id }));
+  S.shapes = true; fit(); changed(); selectShape({ t: 'face', i: 0 });
+}
+setHeader('hFree'); renderList(); renderPuz(); renderMake(); demo(); showTab('pList'); syncTools();
+</script>
+<!-- ψηφιακός βοηθός --><script src="../../voithos/voithos.js" data-root="../../" data-app="spirtoxyla" data-pos="up" defer></script>
+</body>
+</html>

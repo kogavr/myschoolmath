@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17463f">
+<link rel="icon" href="eikonidia/icon-192.png">
+<link rel="apple-touch-icon" href="eikonidia/icon-192.png">
+<title>Μαθηματικές εφαρμογές</title>
+<style>
+  :root {
+    --ink:#1f2a2a; --muted:#5d6b6b; --line:#dfe6e4; --bg:#f4f6f5; --card:#fff;
+    --accent:#1e7a6a; --accent-d:#135c50; --accent-soft:#dcefea; --gold:#e9b949; --rose:#d4485a;
+    --dim:#7d8b8b; --shadow:0 6px 22px rgba(20,50,45,.10);
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body { font-family:"Noto Sans", "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  a { color:var(--accent-d); }
+  button, input, select, textarea { font:inherit; }
+
+  /* ---------- Κεφαλίδα ---------- */
+  .hero { background:linear-gradient(135deg, #17463f, #1e7a6a 60%, #2a8f7e); color:#fff; padding:28px 20px 30px; position:relative; overflow:hidden; }
+  .hero .in { max-width:1180px; margin:0 auto; position:relative; z-index:1; }
+  .hero h1 { font-family:"Noto Serif", Georgia, serif; font-size:clamp(30px, 4.4vw, 46px); margin:0 0 6px; letter-spacing:.3px; }
+  .hero p { margin:0; max-width:760px; opacity:.92; font-size:17px; }
+  .hero .deco { position:absolute; right:-30px; top:-20px; width:320px; opacity:.16; pointer-events:none; }
+  .hero .stats { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; }
+  .hero .stats span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:4px 12px; font-size:14px; }
+
+  /* ---------- Εργαλειοθήκη ---------- */
+  .bar { max-width:1180px; margin:-18px auto 0; padding:0 20px; position:relative; z-index:2; }
+  .bar .in { background:#fff; border-radius:16px; box-shadow:var(--shadow); padding:12px 14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .search { flex:1 1 220px; display:flex; align-items:center; gap:8px; border:2px solid var(--line); border-radius:12px; padding:6px 10px; }
+  .search input { border:0; outline:0; width:100%; font-size:16px; background:transparent; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { border:2px solid var(--line); background:#fff; border-radius:999px; padding:5px 12px; cursor:pointer; font-weight:600; font-size:14px; color:var(--muted); }
+  .chip.on { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-d); }
+  .openmode { display:flex; align-items:center; gap:6px; font-size:14px; color:var(--muted); }
+  .seg { display:inline-flex; border:2px solid var(--line); border-radius:12px; overflow:hidden; }
+  .seg button { border:0; background:#fff; padding:6px 10px; cursor:pointer; color:var(--muted); font-weight:600; font-size:14px; }
+  .seg button.on { background:var(--accent); color:#fff; }
+  .btn { border:0; border-radius:12px; padding:9px 14px; font-weight:700; cursor:pointer; background:var(--accent); color:#fff; display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-size:15px; }
+  .btn:hover { background:var(--accent-d); }
+  .btn.ghost { background:#fff; color:var(--accent-d); border:2px solid var(--accent-soft); }
+  .btn.ghost:hover { border-color:var(--accent); }
+  .btn.gold { background:var(--gold); color:#3b2c00; }
+  .btn.sm { padding:6px 10px; font-size:14px; border-radius:10px; }
+
+  /* ---------- Κάρτες ---------- */
+  main { max-width:1240px; margin:26px auto 40px; padding:0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:24px; }
+  .card { --c:#1e7a6a; background:var(--card); border-radius:22px; box-shadow:0 8px 26px rgba(20,50,45,.12); overflow:hidden; display:flex; flex-direction:column; border:2px solid color-mix(in srgb, var(--c) 22%, #fff); transition:transform .18s, box-shadow .18s; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 16px 38px rgba(20,50,45,.18); }
+  .cover { position:relative; padding:18px 18px 0; background:linear-gradient(150deg, var(--c), color-mix(in srgb, var(--c) 62%, #000)); cursor:pointer; }
+  .cover .lvls { position:absolute; top:12px; left:14px; right:14px; display:flex; gap:6px; flex-wrap:wrap; z-index:2; }
+  .lvb { border-radius:999px; padding:3px 11px; font-size:13px; font-weight:800; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.18); }
+  .lvb.d { color:#b45309; } .lvb.g { color:#1d4ed8; } .lvb.l { color:#7c3aed; } .lvb.x { color:#be123c; }
+  .screen { margin-top:30px; aspect-ratio:16/9; border-radius:14px 14px 0 0; overflow:hidden; background:#fff; position:relative; box-shadow:0 -4px 20px rgba(0,0,0,.25); border:4px solid rgba(255,255,255,.9); border-bottom:0; }
+  .screen img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .35s; }
+  .screen .ph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:84px; background:color-mix(in srgb, var(--c) 12%, #fff); }
+  .card:hover .screen img { transform:scale(1.04); }
+  .cover .play { position:absolute; left:50%; top:58%; transform:translate(-50%, -50%) scale(.9); width:74px; height:74px; border-radius:50%; background:rgba(255,255,255,.95); color:var(--c); font-size:30px; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,.3); opacity:0; transition:opacity .2s, transform .2s; z-index:3; padding-left:6px; }
+  .cover:hover .play, .cover:focus-visible .play { opacity:1; transform:translate(-50%, -50%) scale(1); }
+  .ico { position:absolute; left:18px; bottom:-30px; width:64px; height:64px; border-radius:18px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:36px; box-shadow:0 6px 18px rgba(0,0,0,.2); border:3px solid var(--c); z-index:4; }
+  .card .body { padding:38px 20px 4px; flex:1; }
+  .card h3 { margin:0 0 6px; font-size:23px; line-height:1.2; font-family:"Noto Serif", Georgia, serif; color:color-mix(in srgb, var(--c) 70%, #000); }
+  .card p.desc { margin:6px 0 10px; color:#3f4d4b; font-size:15.5px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .card p.desc.full { -webkit-line-clamp:unset; display:block; }
+  .more { border:0; background:none; color:var(--c); font-weight:700; cursor:pointer; padding:0; font-size:14px; }
+  .tags { display:flex; gap:5px; flex-wrap:wrap; margin:6px 0 4px; }
+  .tag { background:color-mix(in srgb, var(--c) 10%, #fff); color:color-mix(in srgb, var(--c) 75%, #000); border-radius:999px; padding:2px 10px; font-size:12.5px; font-weight:700; }
+  .tag.local { background:#fde6ea; color:var(--rose); }
+  .card .acts { padding:10px 20px 20px; display:grid; gap:8px; }
+  .btn.big { justify-content:center; font-size:17px; padding:13px 16px; border-radius:14px; background:var(--c); box-shadow:0 4px 12px color-mix(in srgb, var(--c) 35%, transparent); }
+  .btn.big:hover { background:color-mix(in srgb, var(--c) 80%, #000); }
+  .acts .sub { display:flex; flex-wrap:wrap; gap:6px; }
+  .acts .sub .btn { flex:1 1 auto; white-space:nowrap; }
+  .acts .sub .btn { justify-content:center; color:color-mix(in srgb, var(--c) 75%, #000); border-color:color-mix(in srgb, var(--c) 20%, #fff); }
+  .acts .sub .btn:hover { border-color:var(--c); }
+  .acts .sub .btn:disabled { opacity:.4; cursor:not-allowed; }
+  .empty { text-align:center; color:var(--muted); padding:40px 10px; }
+  .count { color:var(--muted); font-size:14.5px; margin:0 0 12px; }
+
+  /* ---------- Σύνδεση / εκτός σύνδεσης ---------- */
+  .net { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:5px 12px; font-size:13.5px; font-weight:700; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); }
+  .net.ok { background:#d8f5e5; color:#11613a; border-color:#a7e3c2; }
+  .net.off { background:#fff1d6; color:#8a5a00; border-color:#f0cf8a; }
+
+  /* ---------- Ενότητα προσθήκης ---------- */
+  .panel { background:#fff; border-radius:18px; box-shadow:var(--shadow); padding:20px 22px; margin-top:28px; border:1px solid #e8eeec; }
+  .panel h2 { font-family:"Noto Serif", Georgia, serif; margin:0 0 8px; color:var(--accent-d); font-size:24px; }
+  details.panel > summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; font-family:"Noto Serif", Georgia, serif; font-size:21px; font-weight:700; color:var(--accent-d); }
+  details.panel > summary::-webkit-details-marker { display:none; }
+  details.panel > summary::after { content:'▾'; margin-left:auto; transition:transform .2s; }
+  details.panel[open] > summary::after { transform:rotate(180deg); }
+  details.panel > summary small { font-family:"Noto Sans", Arial, sans-serif; font-weight:500; font-size:14px; color:var(--muted); }
+  details.panel[open] > summary { margin-bottom:10px; }
+  .steps { counter-reset:s; list-style:none; padding:0; margin:10px 0 18px; display:grid; gap:8px; }
+  .steps li { counter-increment:s; position:relative; padding:8px 12px 8px 46px; background:#f7faf9; border-radius:12px; border:1px solid var(--line); }
+  .steps li::before { content:counter(s); position:absolute; left:10px; top:8px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  code, .mono { font-family:Consolas, "Courier New", monospace; background:#eef3f1; border-radius:6px; padding:1px 6px; font-size:.92em; }
+  .form { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px 16px; }
+  .form label { display:flex; flex-direction:column; gap:4px; font-weight:600; font-size:14px; }
+  .form label small { font-weight:400; color:var(--muted); }
+  .form input, .form textarea, .form select { border:2px solid var(--line); border-radius:10px; padding:8px 10px; font-size:15px; }
+  .form input:focus, .form textarea:focus { outline:none; border-color:var(--accent); }
+  .form .full { grid-column:1 / -1; }
+  .checks { display:flex; gap:10px; flex-wrap:wrap; font-weight:400; }
+  .checks label { flex-direction:row; align-items:center; font-weight:500; }
+  pre.out { background:#14302b; color:#d9f2ea; border-radius:12px; padding:14px; overflow:auto; font-size:13.5px; white-space:pre-wrap; margin:10px 0; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .note { background:#fff6dc; border:1px solid #efd6a2; border-radius:12px; padding:10px 12px; font-size:14.5px; margin:12px 0; }
+  details.help summary { cursor:pointer; font-weight:700; color:var(--accent-d); }
+  footer { text-align:center; color:var(--muted); font-size:14px; padding:20px 10px 40px; }
+
+  /* ---------- Προβολή εφαρμογής μέσα στη σελίδα ---------- */
+  .viewer { position:fixed; inset:0; background:rgba(15,35,32,.55); z-index:50; display:none; padding:14px; }
+  .viewer.open { display:flex; }
+  .viewer .win { background:#fff; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; width:100%; height:100%; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  .viewer .top { display:flex; align-items:center; gap:8px; padding:8px 10px; background:#17463f; color:#fff; flex-wrap:wrap; }
+  .viewer .top .t { font-weight:700; font-size:17px; margin-right:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:40vw; }
+  .viewer .tabs { display:flex; gap:4px; background:rgba(255,255,255,.12); border-radius:12px; padding:3px; }
+  .viewer .tabs button { border:0; background:transparent; color:#d9efe9; padding:6px 12px; border-radius:9px; cursor:pointer; font-weight:700; font-size:14px; }
+  .viewer .tabs button.on { background:#fff; color:#17463f; }
+  .viewer .tabs button:disabled { opacity:.4; cursor:not-allowed; }
+  .viewer .tb { border:0; background:rgba(255,255,255,.14); color:#fff; border-radius:10px; padding:6px 10px; cursor:pointer; font-weight:700; font-size:14px; text-decoration:none; }
+  .viewer .tb:hover { background:rgba(255,255,255,.26); }
+  .viewer iframe { border:0; width:100%; flex:1; background:#fff; }
+  .viewer .win:fullscreen { border-radius:0; }
+
+  .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#17463f; color:#fff; padding:10px 16px; border-radius:12px; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .25s; z-index:80; max-width:min(92vw, 560px); text-align:center; }
+  .toast.show { opacity:1; }
+
+  @media (max-width: 720px) {
+    .form { grid-template-columns:1fr; }
+    .viewer { padding:0; }
+    .viewer .win { border-radius:0; }
+    .viewer .top .t { max-width:100%; flex-basis:100%; }
+    .openmode .lbl { display:none; }
+  }
+  @media (max-width: 560px) { .card h3 { font-size:21px; } }
+  @media print { .bar, .viewer, .panel, .acts { display:none !important; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="deco" viewBox="0 0 34 21" aria-hidden="true"><rect x="0.5" y="0.5" width="13" height="13" fill="none" stroke="#fff"/><rect x="13.5" y="0.5" width="20" height="20" fill="none" stroke="#fff"/><rect x="0.5" y="13.5" width="13" height="7" fill="none" stroke="#fff"/><path d="M33.5 20.5 A20 20 0 0 0 13.5 0.5 A13 13 0 0 0 0.5 13.5 A7 7 0 0 0 7.5 20.5" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
+  <div class="in">
+    <h1>Μαθηματικές εφαρμογές</h1>
+    <p>Ψηφιακά διαδραστικά αντικείμενα για τη μάθηση και τη διδασκαλία των Μαθηματικών, με οδηγίες χρήσης και οδηγό αξιοποίησης για τον εκπαιδευτικό.</p>
+    <div class="stats" id="stats"></div>
+    <div class="stats"><span class="net" id="net">💻 Τοπικά, από τον υπολογιστή</span></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="in">
+    <div class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Αναζήτηση (τίτλος, θέμα, τάξη…)" aria-label="Αναζήτηση"></div>
+    <div class="chips" id="lvChips" role="group" aria-label="Βαθμίδα"></div>
+    <div class="openmode"><span class="lbl">Άνοιγμα:</span>
+      <div class="seg" id="openSeg"><button data-v="here">📄 Σε αυτή τη σελίδα</button><button data-v="new">↗ Σε νέο παράθυρο</button></div>
+    </div>
+    <a class="btn gold sm" href="#add" id="goAdd">➕ Προσθήκη εφαρμογής</a>
+  </div>
+</div>
+
+<main>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>Δεν βρέθηκαν εφαρμογές με αυτά τα κριτήρια.</div>
+
+  <!-- ===================== Προσθήκη νέας εφαρμογής ===================== -->
+  <details class="panel" id="add">
+    <summary>➕ Προσθήκη νέας εφαρμογής <small>για τον εκπαιδευτικό</small></summary>
+    <p>Κάθε εφαρμογή έχει τον δικό της υποφάκελο μέσα στον φάκελο <code>efarmoges</code>, με τρία αρχεία: την εφαρμογή, τις οδηγίες χρήσης και τον οδηγό αξιοποίησης. Ο κατάλογος του index βρίσκεται στο αρχείο <code>apps.js</code>.</p>
+    <ol class="steps">
+      <li>Αντιγράψτε τον φάκελο <code>efarmoges/_protypo</code> και μετονομάστε το αντίγραφο, π.χ. <code>efarmoges/trigona</code> (λατινικά, χωρίς κενά).</li>
+      <li>Μέσα στον νέο φάκελο βάλτε την εφαρμογή σας ως <code>efarmogi.html</code>. Συμπληρώστε τα <code>odigies.html</code> και <code>odigos.html</code> ή αντικαταστήστε τα με τα δικά σας. Προαιρετικά, προσθέστε μια εικόνα <code>eikona.jpg</code> για την κάρτα.</li>
+      <li>Συμπληρώστε τη φόρμα παρακάτω. Για να ενημερωθεί ο κατάλογος, κάντε <b>ένα από τα δύο</b>:
+        <ul>
+          <li>πατήστε <b>⬇ Λήψη νέου apps.js</b> και αντικαταστήστε το παλιό <code>apps.js</code> στον φάκελο του site, <i>ή</i></li>
+          <li>πατήστε <b>📋 Αντιγραφή</b>, ανοίξτε το <code>apps.js</code> με το Σημειωματάριο και επικολλήστε τη γραμμή πριν από το <code>];</code> στο τέλος.</li>
+        </ul>
+      </li>
+      <li>Ανανεώστε το index (F5). Η νέα εφαρμογή εμφανίζεται στον κατάλογο.</li>
+    </ol>
+
+    <form class="form" id="addForm" autocomplete="off" onsubmit="return false">
+      <label>Τίτλος εφαρμογής *<input id="fTitle" required placeholder="π.χ. Τρίγωνα και γωνίες"></label>
+      <label>Όνομα φακέλου *<small>μέσα στο efarmoges/ — λατινικά, χωρίς κενά</small><input id="fFolder" required placeholder="π.χ. trigona"></label>
+      <label class="full">Σύντομη περιγραφή<textarea id="fDesc" rows="2" placeholder="Τι κάνει η εφαρμογή και τι μαθαίνουν οι μαθητές"></textarea></label>
+      <label>Εικονίδιο (emoji)<input id="fIcon" maxlength="4" placeholder="📐"></label>
+      <label>Θέματα<small>χωρισμένα με κόμμα</small><input id="fTopics" placeholder="π.χ. Γεωμετρία, Γωνίες"></label>
+      <div class="full"><b style="font-size:14px">Βαθμίδες</b>
+        <div class="checks" id="fLevels"></div></div>
+      <label>Αρχείο εφαρμογής<input id="fApp" value="efarmogi.html"></label>
+      <label>Αρχείο οδηγιών<small>αφήστε κενό αν δεν υπάρχει</small><input id="fDocs" value="odigies.html"></label>
+      <label>Αρχείο οδηγού αξιοποίησης<small>αφήστε κενό αν δεν υπάρχει</small><input id="fGuide" value="odigos.html"></label>
+      <label>Εικόνα κάρτας<small>αφήστε κενό για το εικονίδιο</small><input id="fImg" placeholder="eikona.jpg"></label>
+      <label>Χρώμα κάρτας<small>για να ξεχωρίζει από τις άλλες</small><input id="fColor" type="color" value="#0f766e" style="height:42px;padding:3px"></label>
+    </form>
+    <p style="margin:14px 0 4px"><b>Η γραμμή για το apps.js:</b></p>
+    <pre class="out" id="fOut">Συμπληρώστε τίτλο και φάκελο…</pre>
+    <div class="row">
+      <button class="btn" id="bCopy">📋 Αντιγραφή</button>
+      <button class="btn" id="bDownload">⬇ Λήψη νέου apps.js</button>
+      <button class="btn ghost" id="bTry">👁 Δοκιμαστική προβολή σε αυτόν τον φυλλομετρητή</button>
+      <button class="btn ghost" id="bClearLocal" hidden>🗑 Διαγραφή δοκιμαστικών</button>
+    </div>
+    <div class="note">Η <b>δοκιμαστική προβολή</b> προσθέτει την εφαρμογή μόνο σε αυτόν τον φυλλομετρητή (με την ένδειξη «δοκιμαστική»), για να ελέγξετε ότι ανοίγει σωστά. Για να φαίνεται μόνιμα σε κάθε υπολογιστή, πρέπει να ενημερωθεί το <code>apps.js</code>. Το <b>⬇ Λήψη νέου apps.js</b> περιλαμβάνει όλες τις εφαρμογές του καταλόγου, τις δοκιμαστικές και τη νέα.</div>
+    <details class="help">
+      <summary>Πώς είναι οργανωμένος ο φάκελος;</summary>
+<pre class="out">Mathimatikes_Efarmoges/
+├── index.html            ← η αρχική σελίδα (αυτή)
+├── apps.js               ← ο κατάλογος των εφαρμογών
+├── ODIGIES_PROSTHIKIS.txt
+├── ODIGIES_DIADIKTYO.txt
+├── sw.js, manifest.webmanifest  ← για χρήση online και χωρίς σύνδεση
+└── efarmoges/
+    ├── _protypo/         ← πρότυπο για νέα εφαρμογή
+    │   ├── efarmogi.html
+    │   ├── odigies.html
+    │   └── odigos.html
+    ├── geopinakas/
+    │   ├── efarmogi.html
+    │   ├── odigies.html
+    │   ├── odigos.html
+    │   └── eikona.jpg
+    └── …</pre>
+      <p>Κάθε εγγραφή του <code>apps.js</code> έχει τα πεδία: <code>titlos</code>, <code>fakelos</code>, <code>efarmogi</code>, <code>odigies</code>, <code>odigos</code>, <code>perigrafi</code>, <code>eikonidio</code>, <code>eikona</code>, <code>xroma</code>, <code>vathmides</code>, <code>themata</code>. Οι διαδρομές είναι σχετικές με τον φάκελο της εφαρμογής. Για εφαρμογή που βρίσκεται στο διαδίκτυο, γράψτε στο <code>efarmogi</code> ολόκληρη τη διεύθυνση (https://…). Ορισμένοι ιστότοποι δεν επιτρέπουν να ανοίξουν μέσα σε άλλη σελίδα· τότε χρησιμοποιήστε το «↗ Σε νέο παράθυρο».</p>
+    </details>
+  </details>
+
+  <details class="panel" id="online">
+    <summary>🌐 Χρήση χωρίς σύνδεση και στο διαδίκτυο <small>τοπικά, USB, ιστότοπος</small></summary>
+    <p>Το ίδιο φάκελο μπορείτε να τον χρησιμοποιήσετε με δύο τρόπους, χωρίς καμία αλλαγή στα αρχεία.</p>
+    <ol class="steps">
+      <li><b>Χωρίς σύνδεση (υπολογιστής ή USB):</b> αντιγράψτε τον φάκελο <code>Mathimatikes_Efarmoges</code> όπου θέλετε και ανοίξτε το <code>index.html</code> με διπλό κλικ. Δεν χρειάζεται διαδίκτυο.</li>
+      <li><b>Στο διαδίκτυο:</b> ανεβάστε <b>ολόκληρο</b> τον φάκελο σε έναν οποιονδήποτε χώρο φιλοξενίας στατικών σελίδων: τον ιστότοπο του σχολείου, το GitHub Pages ή το Netlify. Δεν χρειάζεται βάση δεδομένων ούτε ρυθμίσεις. Οι μαθητές ανοίγουν τη διεύθυνση του <code>index.html</code> από οποιαδήποτε συσκευή.</li>
+      <li><b>Από το διαδίκτυο και μετά χωρίς σύνδεση:</b> όταν το site ανοίγει από διεύθυνση <code>https://</code>, ο φυλλομετρητής αποθηκεύει αυτόματα όλες τις εφαρμογές. Στις επόμενες επισκέψεις ανοίγουν ακόμη κι αν χαθεί η σύνδεση. Σε κινητό ή tablet μπορείτε να το «εγκαταστήσετε» από το μενού του φυλλομετρητή («Προσθήκη στην αρχική οθόνη»).</li>
+    </ol>
+    <p>Η ένδειξη στην κορυφή της σελίδας δείχνει πώς τρέχει τώρα το site: <b>💻 Τοπικά</b>, <b>🌐 Online</b> ή <b>📴 Χωρίς σύνδεση</b>. Αναλυτικές οδηγίες για το ανέβασμα στο διαδίκτυο υπάρχουν στο αρχείο <code>ODIGIES_DIADIKTYO.txt</code> του φακέλου.</p>
+    <div class="note">Όταν αλλάζετε ή προσθέτετε εφαρμογές στο online site, ανεβάστε τα νέα αρχεία και το νέο <code>apps.js</code>. Οι επισκέπτες βλέπουν τις αλλαγές με την επόμενη ανανέωση της σελίδας. Οι δικές σας ρυθμίσεις και δραστηριότητες μέσα στις εφαρμογές αποθηκεύονται χωριστά σε κάθε φυλλομετρητή: ό,τι αποθηκεύσατε τοπικά δεν εμφανίζεται online, και αντίστροφα. Μεταφέρετέ τα με τα κουμπιά εξαγωγής και εισαγωγής κάθε εφαρμογής.</div>
+  </details>
+</main>
+
+<footer>Μαθηματικές εφαρμογές · Λειτουργούν τοπικά (διπλό κλικ στο <code>index.html</code>) και από το διαδίκτυο, και με ή χωρίς σύνδεση.</footer>
+
+<!-- Προβολή μέσα στη σελίδα -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="win" id="vWin">
+    <div class="top">
+      <span class="t" id="vTitle"></span>
+      <div class="tabs" id="vTabs">
+        <button data-t="app">🧮 Εφαρμογή</button><button data-t="docs">📄 Οδηγίες</button><button data-t="guide">📘 Οδηγός αξιοποίησης</button>
+      </div>
+      <a class="tb" id="vNew" target="_blank" rel="noopener" title="Άνοιγμα σε νέο παράθυρο">↗ Νέο παράθυρο</a>
+      <button class="tb" id="vFull" title="Πλήρης οθόνη">⛶</button>
+      <button class="tb" id="vClose" title="Κλείσιμο (Esc)">✕ Κλείσιμο</button>
+    </div>
+    <iframe id="vFrame" title="Εφαρμογή" allow="fullscreen; clipboard-write; autoplay" allowfullscreen></iframe>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="apps.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const LEVELS = ['Δημοτικό', 'Γυμνάσιο', 'Λύκειο'];
+  const LKEY = 'mathEfarmoges.local', MKEY = 'mathEfarmoges.openMode';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const isAbs = u => /^(https?:)?\/\//i.test(u || '');
+  const pathOf = (a, f) => !f ? '' : isAbs(f) ? f : `efarmoges/${a.fakelos}/${f}`;
+  const loadLocal = () => { try { return JSON.parse(localStorage.getItem(LKEY) || '[]'); } catch (e) { return []; } };
+  const saveLocal = L => { try { localStorage.setItem(LKEY, JSON.stringify(L)); } catch (e) { } };
+  let openMode = 'here'; try { openMode = localStorage.getItem(MKEY) || 'here'; } catch (e) { }
+  let level = 'Όλες';
+  const allApps = () => (window.APPS || []).map(a => Object.assign({}, a)).concat(loadLocal().map(a => Object.assign({ _local: true }, a)));
+  const idOf = a => a.fakelos;
+
+  function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2600); }
+
+  /* ---------- Κατάλογος ---------- */
+  function renderChips() {
+    $('lvChips').innerHTML = ['Όλες'].concat(LEVELS).map(l => `<button class="chip${l === level ? ' on' : ''}" data-l="${l}">${l}</button>`).join('');
+    $('lvChips').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { level = b.dataset.l; renderChips(); render(); });
+  }
+  function render() {
+    const q = $('q').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const apps = allApps().filter(a => {
+      if (level !== 'Όλες' && !(a.vathmides || []).includes(level)) return false;
+      if (!q) return true;
+      const hay = [a.titlos, a.perigrafi, (a.themata || []).join(' '), (a.vathmides || []).join(' ')].join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      return hay.includes(q);
+    });
+    const PAL = ['#1f6fd1', '#c2410c', '#7c3aed', '#b7791f', '#db2777', '#0f766e', '#4d7c0f', '#0369a1'];
+    const colorOf = (a, i) => /^#[0-9a-f]{6}$/i.test(a.xroma || '') ? a.xroma : PAL[i % PAL.length];
+    const LVC = { 'Δημοτικό': 'd', 'Γυμνάσιο': 'g', 'Λύκειο': 'l' };
+    $('grid').innerHTML = apps.map((a, i) => {
+      const id = esc(idOf(a)), icon = esc(a.eikonidio || '🧮');
+      const img = a.eikona ? `<img src="${esc(pathOf(a, a.eikona))}" alt="" loading="lazy" onerror="this.remove()">` : '';
+      const th = a.themata || [], shown = th.slice(0, 4);
+      return `<article class="card" style="--c:${colorOf(a, allApps().findIndex(x => idOf(x) === idOf(a)))}">
+        <div class="cover" data-open="${id}" tabindex="0" role="button" aria-label="Άνοιγμα: ${esc(a.titlos)}">
+          <div class="lvls">${(a.vathmides || []).map(v => `<span class="lvb ${LVC[v] || 'x'}">${esc(v)}</span>`).join('')}${a._local ? '<span class="lvb x">δοκιμαστική</span>' : ''}</div>
+          <div class="screen"><span class="ph" aria-hidden="true">${icon}</span>${img}</div>
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="ico" aria-hidden="true">${icon}</span>
+        </div>
+        <div class="body">
+          <h3>${esc(a.titlos)}</h3>
+          <p class="desc">${esc(a.perigrafi || '')}</p>
+          <div class="tags">${shown.map(v => `<span class="tag">${esc(v)}</span>`).join('')}${th.length > shown.length ? `<span class="tag" title="${esc(th.slice(4).join(', '))}">+${th.length - shown.length}</span>` : ''}</div>
+        </div>
+        <div class="acts">
+          <button class="btn big" data-open="${id}">▶ Άνοιγμα εφαρμογής</button>
+          <div class="sub">
+            <button class="btn ghost sm" data-open="${id}" data-tab="docs" ${a.odigies ? '' : 'disabled'}>📄 Οδηγίες</button>
+            <button class="btn ghost sm" data-open="${id}" data-tab="guide" ${a.odigos ? '' : 'disabled'}>📘 Οδηγός</button>
+            <a class="btn ghost sm" href="${esc(pathOf(a, a.efarmogi))}" target="_blank" rel="noopener" title="Άνοιγμα σε νέο παράθυρο">↗ Νέο παράθυρο</a>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+    $('count').textContent = apps.length === allApps().length ? '' : `Εμφανίζονται ${apps.length} από ${allApps().length} εφαρμογές.`;
+    $('empty').hidden = apps.length > 0;
+    $('grid').querySelectorAll('[data-open]').forEach(el => { el.addEventListener('click', () => open(el.dataset.open, el.dataset.tab || 'app')); if (el.classList.contains('cover')) el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el.dataset.open, 'app'); } }); });
+    const all = allApps();
+    $('stats').innerHTML = `<span>${all.length} εφαρμογές</span>` + LEVELS.map(l => `<span>${l}: ${all.filter(a => (a.vathmides || []).includes(l)).length}</span>`).join('');
+  }
+
+  /* ---------- Άνοιγμα ---------- */
+  let cur = null, curTab = 'app';
+  const fileFor = (a, t) => t === 'docs' ? a.odigies : t === 'guide' ? a.odigos : a.efarmogi;
+  function open(id, tab, fromHash) {
+    const a = allApps().find(x => idOf(x) === id); if (!a) return;
+    if (openMode === 'new' && !fromHash) { window.open(pathOf(a, fileFor(a, tab)), '_blank', 'noopener'); return; }
+    cur = a; $('vTitle').textContent = `${a.eikonidio || '🧮'} ${a.titlos}`;
+    $('viewer').classList.add('open'); document.body.style.overflow = 'hidden';
+    show(tab);
+  }
+  function show(tab) {
+    if (!fileFor(cur, tab)) tab = 'app';
+    curTab = tab;
+    $('vTabs').querySelectorAll('[data-t]').forEach(b => { b.classList.toggle('on', b.dataset.t === tab); b.disabled = !fileFor(cur, b.dataset.t); });
+    const url = pathOf(cur, fileFor(cur, tab));
+    $('vFrame').src = url; $('vNew').href = url;
+    history.replaceState(null, '', `#${encodeURIComponent(idOf(cur))}${tab === 'app' ? '' : '/' + tab}`);
+  }
+  function close() {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
+    $('viewer').classList.remove('open'); $('vFrame').src = 'about:blank'; document.body.style.overflow = ''; cur = null;
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  $('vTabs').querySelectorAll('[data-t]').forEach(b => b.onclick = () => show(b.dataset.t));
+  $('vClose').onclick = close;
+  $('vFull').onclick = () => { const w = $('vWin'); if (document.fullscreenElement) document.exitFullscreen(); else if (w.requestFullscreen) w.requestFullscreen().catch(() => toast('Η πλήρης οθόνη δεν επιτρέπεται εδώ.')); };
+  $('viewer').addEventListener('click', e => { if (e.target.id === 'viewer') close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur && !document.fullscreenElement) close(); });
+  function syncSeg() { $('openSeg').querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === openMode)); }
+  $('openSeg').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { openMode = b.dataset.v; try { localStorage.setItem(MKEY, openMode); } catch (e) { } syncSeg(); toast(openMode === 'here' ? 'Οι εφαρμογές θα ανοίγουν σε αυτή τη σελίδα.' : 'Οι εφαρμογές θα ανοίγουν σε νέο παράθυρο.'); });
+
+  /* ---------- Φόρμα προσθήκης ---------- */
+  const TR = { 'α': 'a', 'β': 'v', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 'i', 'θ': 'th', 'ι': 'i', 'κ': 'k', 'λ': 'l', 'μ': 'm', 'ν': 'n', 'ξ': 'x', 'ο': 'o', 'π': 'p', 'ρ': 'r', 'σ': 's', 'ς': 's', 'τ': 't', 'υ': 'y', 'φ': 'f', 'χ': 'ch', 'ψ': 'ps', 'ω': 'o' };
+  const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split('').map(c => TR[c] !== undefined ? TR[c] : c).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  $('fLevels').innerHTML = LEVELS.map(l => `<label><input type="checkbox" value="${l}"> ${l}</label>`).join('');
+  let folderTouched = false;
+  $('fFolder').addEventListener('input', () => { folderTouched = true; $('fFolder').value = $('fFolder').value.replace(/[^A-Za-z0-9_-]/g, '').toLowerCase(); update(); });
+  $('fTitle').addEventListener('input', () => { if (!folderTouched) $('fFolder').value = slug($('fTitle').value); update(); });
+  ['fDesc', 'fIcon', 'fTopics', 'fApp', 'fDocs', 'fGuide', 'fImg', 'fColor'].forEach(id => $(id).addEventListener('input', update));
+  $('fLevels').addEventListener('change', update);
+  function entry() {
+    const t = $('fTitle').value.trim(), f = $('fFolder').value.trim();
+    if (!t || !f) return null;
+    return {
+      titlos: t, fakelos: f, efarmogi: $('fApp').value.trim() || 'efarmogi.html', odigies: $('fDocs').value.trim(), odigos: $('fGuide').value.trim(),
+      perigrafi: $('fDesc').value.trim(), eikonidio: $('fIcon').value.trim() || '🧮', eikona: $('fImg').value.trim(), xroma: $('fColor').value,
+      vathmides: [...$('fLevels').querySelectorAll('input:checked')].map(i => i.value),
+      themata: $('fTopics').value.split(',').map(s => s.trim()).filter(Boolean)
+    };
+  }
+  const line = e => '  ' + JSON.stringify(e) + ',';
+  function update() { const e = entry(); $('fOut').textContent = e ? line(e) : 'Συμπληρώστε τίτλο και φάκελο…'; }
+  function copy(txt) {
+    const ok = () => toast('Αντιγράφηκε. Επικολλήστε το στο apps.js πριν από το ];');
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, () => fb()); else fb();
+    function fb() { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) { } ta.remove(); ok(); }
+  }
+  $('bCopy').onclick = () => { const e = entry(); if (!e) return toast('Συμπληρώστε τίτλο και φάκελο.'); copy(line(e)); };
+  $('bTry').onclick = () => {
+    const e = entry(); if (!e) return toast('Συμπληρώστε τίτλο και φάκελο.');
+    if (allApps().some(a => a.fakelos === e.fakelos && !a._local)) return toast('Υπάρχει ήδη εφαρμογή με αυτόν τον φάκελο.');
+    const L = loadLocal().filter(a => a.fakelos !== e.fakelos); L.push(e); saveLocal(L); render(); syncLocalBtn();
+    toast('Προστέθηκε δοκιμαστικά. Δείτε την κάρτα στον κατάλογο.'); window.scrollTo({ top: 0, behavior: 'smooth' }); cacheAll();
+  };
+  $('bClearLocal').onclick = () => { if (confirm('Να διαγραφούν οι δοκιμαστικές εφαρμογές αυτού του φυλλομετρητή;')) { saveLocal([]); render(); syncLocalBtn(); } };
+  function syncLocalBtn() { $('bClearLocal').hidden = !loadLocal().length; }
+  $('bDownload').onclick = () => {
+    const e = entry();
+    const list = (window.APPS || []).concat(loadLocal()).filter(a => !e || a.fakelos !== e.fakelos).map(a => { const c = Object.assign({}, a); delete c._local; return c; });
+    if (e) list.push(e);
+    const txt = '/* Κατάλογος εφαρμογών του site «Μαθηματικές εφαρμογές».\n   Κάθε γραμμή είναι μία εφαρμογή. Οι διαδρομές είναι σχετικές με τον φάκελο efarmoges/<fakelos>/.\n   Για νέα εφαρμογή: προσθέστε μια γραμμή πριν από το ]; (ή χρησιμοποιήστε τη φόρμα στο index). */\nwindow.APPS = [\n' + list.map(line).join('\n') + '\n];\n';
+    const blob = new Blob([txt], { type: 'text/javascript;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'apps.js'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast('Αντικαταστήστε το apps.js στον φάκελο του site με αυτό που κατέβηκε.');
+  };
+
+  /* ---------- Άνοιγμα των ενοτήτων «Προσθήκη» και «Διαδίκτυο» ---------- */
+  function openSection(id) { const d = $(id); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); } }
+  $('goAdd').addEventListener('click', e => { e.preventDefault(); openSection('add'); });
+
+  /* ---------- Online / εκτός σύνδεσης (service worker, μόνο από http/https) ---------- */
+  const WEB = /^https?:$/.test(location.protocol);
+  const EXTRA = 'mathef-efarmoges';
+  let swReady = false, cachedAll = false;
+  function netStatus() {
+    const n = $('net');
+    if (!WEB) { n.className = 'net'; n.textContent = '💻 Τοπικά, από τον υπολογιστή · χωρίς σύνδεση'; n.title = 'Το site ανοίχτηκε από αρχείο (διπλό κλικ). Δεν χρειάζεται διαδίκτυο.'; return; }
+    if (!navigator.onLine) { n.className = 'net off'; n.textContent = '📴 Χωρίς σύνδεση · από την αποθήκευση'; n.title = 'Οι εφαρμογές ανοίγουν από τα αποθηκευμένα αρχεία.'; return; }
+    n.className = 'net' + (cachedAll ? ' ok' : '');
+    n.textContent = cachedAll ? '🌐 Online · ✓ διαθέσιμο και χωρίς σύνδεση' : swReady ? '🌐 Online · αποθήκευση για χρήση χωρίς σύνδεση…' : '🌐 Online';
+    n.title = cachedAll ? 'Όλες οι εφαρμογές έχουν αποθηκευτεί σε αυτή τη συσκευή.' : '';
+  }
+  // αποθηκεύει τα αρχεία όλων των εφαρμογών του καταλόγου (και όσων προστέθηκαν αργότερα στο apps.js)
+  async function cacheAll() {
+    if (!WEB || !('caches' in window) || !navigator.onLine) return;
+    try {
+      const c = await caches.open(EXTRA), urls = new Set(['index.html', 'apps.js']);
+      allApps().forEach(a => ['efarmogi', 'odigies', 'odigos', 'eikona'].forEach(k => { const u = a[k] && pathOf(a, a[k]); if (u && !isAbs(u)) urls.add(u); }));
+      await Promise.all([...urls].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? c.put(u, r) : null).catch(() => null)));
+      cachedAll = true; netStatus();
+    } catch (e) { }
+  }
+  if (WEB) {
+    const m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.webmanifest'; document.head.appendChild(m);
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { swReady = true; netStatus(); cacheAll(); }).catch(() => { });
+    addEventListener('online', () => { netStatus(); cacheAll(); }); addEventListener('offline', netStatus);
+  }
+  netStatus();
+
+  /* ---------- Εκκίνηση ---------- */
+  $('q').addEventListener('input', render);
+  renderChips(); render(); syncSeg(); syncLocalBtn(); update();
+  if (!window.APPS) toast('Δεν βρέθηκε το αρχείο apps.js δίπλα στο index.html.');
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'add' || h === 'online') openSection(h); else if (h) { const [id, t] = h.split('/'); open(id, t || 'app', true); }
+  /* για τον ψηφιακό βοηθό: άνοιγμα εφαρμογής μέσα στο site */
+  window.MATHEF_OPEN = (id, tab) => open(id, tab || 'app');
+})();
+</script>
+<!-- ψηφιακός βοηθός --><script src="voithos/voithos.js" data-root="" data-app="" defer></script>
+</body>
+</html>
