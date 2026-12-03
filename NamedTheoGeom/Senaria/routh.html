@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Σενάριο: το θεώρημα του Routh</title>
+<style>
+:root{--ink:#1d2330;--mut:#5e6678;--acc:#0b7285;--acc2:#e8590c;--pap:#fff;--bg:#f4f6f8;--line:#d9dee6;--soft:#e6f4f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;font-size:16.5px;line-height:1.6}
+header{background:radial-gradient(circle at 20% 20%,#137d91,#052f38 75%);color:#fff;padding:34px 18px 28px}
+header .in,main{max-width:980px;margin:0 auto}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;opacity:.85}
+h1{font-family:Georgia,serif;font-size:36px;line-height:1.15;margin:8px 0 6px}
+header p{margin:0;font-size:17.5px;opacity:.95;max-width:760px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;font-size:15px;border:0;border-radius:10px;padding:8px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+header button{background:#fff;color:#073d47}
+header button.alt{background:transparent;color:#fff;border:1px solid #fff}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(244,246,248,.96);border-bottom:1px solid var(--line)}
+nav.toc .in{max-width:980px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;padding:8px 18px;font-size:14.5px}
+nav.toc a{color:var(--acc);text-decoration:none;font-weight:600}
+main{padding:6px 18px 50px}
+section{background:var(--pap);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:22px 0}
+h2{font-family:Georgia,serif;font-size:27px;color:#073d47;margin:0 0 10px}
+h3{font-size:19px;color:#073d47;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--soft)}
+.tag{display:inline-block;background:var(--soft);color:#073d47;border-radius:12px;padding:2px 10px;font-size:13.5px;font-weight:600;margin:0 6px 6px 0}
+.box{background:#fff8e6;border-left:5px solid #f0a500;border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
+.note{background:var(--soft);border-left:5px solid var(--acc);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
+.story{font-family:Georgia,serif;font-size:17.5px;background:#fbfaf6;border:1px solid #ece6d6;border-radius:12px;padding:14px 18px}
+.task{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0;break-inside:avoid}
+.task h4{margin:0 0 6px;font-size:17px;color:var(--acc)}
+.task .lvl{float:right;font-size:12.5px;color:var(--mut)}
+.write{border:1px dashed #b7c0cc;border-radius:10px;min-height:70px;margin-top:8px;background:repeating-linear-gradient(#fff,#fff 27px,#eef1f5 28px)}
+.chk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:15px}
+.chk input{font:inherit;width:120px;padding:5px 8px;border:1px solid #b7c0cc;border-radius:8px}
+.fb{font-weight:600}
+.fb.ok{color:#2b8a3e}.fb.no{color:#c92a2a}
+.lab{background:#f8fafb;border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0}
+.lab .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:15px}
+.lab select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid #b7c0cc}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}h1{font-size:28px}section{padding:16px}}
+svg#mor{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:none;user-select:none}
+.out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.out b{color:#073d47}
+.big{font-size:22px;font-weight:700}
+pre{background:#11262b;color:#e6f6f8;border-radius:10px;padding:12px 14px;overflow:auto;font-size:13.5px;line-height:1.5}
+code{font-family:Consolas,"Courier New",monospace}
+.blur{filter:blur(6px);user-select:none;pointer-events:none;transition:filter .3s}
+#answers.show .blur{filter:none;user-select:auto;pointer-events:auto}
+.ans{border-left:4px solid #2b8a3e;padding:4px 12px;margin:10px 0}
+.ans h4{margin:0 0 4px;color:#2b8a3e}
+ol li,ul li{margin-bottom:4px}
+.sign{color:var(--mut);font-size:13.5px;text-align:center;margin-top:24px}
+@page{size:A4;margin:14mm 14mm}
+@media print{
+  .pf,.pfctl{display:none !important}
+  .pfprint{display:block !important}
+  section#review{display:none !important}
+  body{background:#fff;font-size:11.5pt}
+  header{padding:12px 0;background:#073d47 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .noprint,nav.toc,.btns,.chk button{display:none !important}
+  section{border:0;border-radius:0;padding:0;margin:0 0 6mm;break-before:page}
+  section#guide{break-before:auto}
+  .blur{filter:none !important}
+  .lab{break-inside:avoid}
+  body.ws-only section:not(#worksheet),body.ws-only header{display:none !important}
+  body.ws-only section#worksheet{break-before:auto}
+  a{color:inherit;text-decoration:none}
+}
+:root{color-scheme:light}
+.claim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.claim select{font:inherit;font-size:15px;padding:4px 8px;border-radius:8px;border:1px solid #b7c0cc}
+.claim .cf{grid-column:1/-1;font-size:14.5px}
+.aibubble{background:#f1f3f5;border-radius:16px 16px 16px 4px;padding:12px 16px;margin:10px 0;font-size:15.5px;position:relative}
+.aibubble::before{content:"Απάντηση chatbot";display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.prompt{background:#11262b;color:#e6f6f8;border-radius:10px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;font-size:14px;white-space:pre-wrap;margin:8px 0}
+#review .crit{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+#review .crit h4{margin:0 0 4px;color:#073d47;font-size:16.5px}
+#review .crit p{margin:0 0 6px;font-size:14.5px;color:var(--mut)}
+.stars{display:flex;gap:4px;flex-wrap:wrap}
+.stars button{background:#fff;color:#adb5bd;border:1px solid #ced4da;font-size:20px;line-height:1;padding:6px 9px;min-width:44px;min-height:40px}
+.stars button.on{background:#fff4d6;color:#e8590c;border-color:#f0a500}
+#review textarea{font:inherit;font-size:16px;width:100%;min-height:70px;border:1px solid #b7c0cc;border-radius:10px;padding:8px 10px;resize:vertical}
+.etiq{background:#fff8e6;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.rvstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin:10px 0}
+.rvstat div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.rvstat b{display:block;font-size:26px;color:#073d47}
+.rvstat span{font-size:13.5px;color:var(--mut)}
+.rv{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.rv .meta{font-size:13.5px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rv .sc{font-size:14.5px;margin:4px 0}
+.rv p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv .del{background:#c92a2a;font-size:13.5px;padding:5px 10px}
+.rv .del.sure{background:#7d1010}
+.rvmsg{font-weight:600;margin-top:8px}
+.rvmsg.ok{color:#2b8a3e}.rvmsg.no{color:#c92a2a}
+@media screen and (max-width:760px){table{display:block;overflow-x:auto;font-size:13.5px}pre{max-width:100%}}
+body{overflow-x:clip}
+[hidden]{display:none!important}
+.pf{list-style:none;padding:0;margin:10px 0}
+.pf li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:#fff}
+.pf li.out{background:#f8f9fa;opacity:.75}
+.pf li.good{border-color:#2b8a3e;box-shadow:inset 4px 0 0 #2b8a3e}
+.pf li.bad{border-color:#c92a2a;box-shadow:inset 4px 0 0 #c92a2a}
+.pf .let{font-weight:700;color:#073d47;background:var(--soft);border-radius:8px;min-width:30px;text-align:center;padding:2px 6px}
+.pf .txt{font-size:15.5px}
+.pf .why{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:14px}
+.pf .why label{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;max-width:100%}
+.pf .why select{font:inherit;font-size:14px;padding:3px 6px;border-radius:8px;border:1px solid #b7c0cc;width:100%;max-width:26em}
+.pf .mv{display:flex;flex-direction:column;gap:4px}
+.pf .mv button{padding:4px 10px;min-width:40px;font-size:15px}
+.pf .pnote{font-size:13.5px;margin-top:4px}
+.pfprint{display:none}
+#proofTask{break-inside:auto}
+.pfprint tr{break-inside:avoid}
+.pfprint table{table-layout:fixed}
+.pfprint th:nth-child(1){width:9%}.pfprint th:nth-child(2){width:55%}.pfprint th:nth-child(3){width:12%}.pfprint th:nth-child(4){width:24%}
+nav.toc .in{align-items:center}
+.aud{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-right:6px;padding-right:12px;border-right:1px solid var(--line)}
+.aud span{color:var(--mut);font-size:13.5px}
+.aud button{font-size:14px;padding:5px 12px;min-height:34px;border-radius:999px;background:#fff;color:var(--mut);border:1px solid #b7c0cc}
+.aud button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.aud button[aria-pressed="true"]::before{content:"✓ "}
+body.hide-t [data-aud="t"]{display:none !important}
+body.hide-s [data-aud="s"]{display:none !important}
+body.hide-t.hide-s [data-aud="ts"]{display:none !important}
+#audEmpty{display:none;text-align:center;color:var(--mut);padding:40px 10px}
+body.hide-t.hide-s #audEmpty{display:block}
+body.ws-only section#worksheet{display:block !important}
+@media print{section.first-vis{break-before:auto !important}}
+.ownerbar{background:#073d47;color:#fff;border-radius:10px;padding:8px 12px;font-size:14.5px;margin:8px 0}
+
+svg.labsvg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;user-select:none}
+.bar{height:14px;background:#eef1f5;border-radius:7px;overflow:hidden;margin:2px 0 6px;white-space:nowrap;font-size:0}
+.bar i{display:inline-block;height:100%}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <div class="kicker">Διδακτικό σενάριο · Γεωμετρία · Α΄–Β΄ Λυκείου</div>
+    <h1>Το κόκκινο τρίγωνο του χαρταετού<br>Το θεώρημα του Routh</h1>
+    <p>Τρία καλαμάκια, το καθένα από μια κορυφή προς την απέναντι πλευρά, σχηματίζουν στη μέση ένα μικρό τρίγωνο. Πόσο μέρος του όλου πιάνει; Ένας τύπος με τρεις λόγους το λέει για κάθε τρίγωνο. Περιέχει το 1/7 του Feynman, το θεώρημα του Ceva και, κάπου κρυμμένο, τη χρυσή τομή.</p>
+    <div class="btns noprint">
+      <button onclick="printWorksheet()">🖨 Εκτύπωση φύλλου</button>
+      <button class="alt" onclick="printAll()">🖨 Εκτύπωση όλων</button>
+    </div>
+  </div>
+</header>
+<nav class="toc noprint"><div class="in">
+  <div class="aud" role="group" aria-label="Τι εμφανίζεται"><span>Εμφάνιση:</span><button type="button" id="audT" aria-pressed="true">Εκπαιδευτικός</button><button type="button" id="audS" aria-pressed="true">Μαθητές</button></div>
+  <a href="../index.html" class="home" style="color:#073d47">⌂ Όλα τα σενάρια</a>
+  <a href="#guide" data-aud="t">Οδηγός εκπαιδευτικού</a><a href="#worksheet" data-aud="s">Φύλλο εργασίας</a><a href="#answers" data-aud="t">Απαντήσεις</a><a href="#appA" data-aud="t">Παράρτημα Α</a><a href="#appB" data-aud="ts">Παράρτημα Β</a><a href="#appC" data-aud="ts">Παράρτημα Γ</a><a href="#appD" data-aud="ts">Παράρτημα Δ · ΤΝ</a><a href="#review" data-aud="t">Αξιολόγηση</a>
+</div></nav>
+
+<main>
+<p id="audEmpty">Όλα είναι κρυμμένα. Ενεργοποιήστε «Εκπαιδευτικός» ή «Μαθητές» στη γραμμή πάνω.</p>
+
+<!-- ===================== ΟΔΗΓΟΣ ===================== -->
+<section id="guide" data-aud="t">
+  <h2>Οδηγός εκπαιδευτικού</h2>
+  <span class="tag">Α΄–Β΄ Λυκείου</span><span class="tag">2 διδακτικές ώρες (+1 με ΤΝ)</span><span class="tag">Λόγοι εμβαδών · Μενέλαος · Ceva · Αλγεβρικός λογισμός</span><span class="tag">Διερεύνηση με δυναμικό σχήμα</span>
+
+  <p>Ο Edward John Routh (1831–1907) γεννήθηκε στο Κεμπέκ του Καναδά και έγινε ο πιο φημισμένος «προπονητής» μαθηματικών στο Κέιμπριτζ του 19ου αιώνα: δεκάδες φοιτητές του βγήκαν πρώτοι στις περίφημες εξετάσεις Tripos. Ο ίδιος βγήκε πρώτος το 1854, μπροστά από τον James Clerk Maxwell. Το θεώρημα εμφανίζεται στο βιβλίο του για τη Στατική, το 1896, ανάμεσα σε ασκήσεις με κέντρα βάρους.</p>
+  <p>Το θεώρημα δένει τρία σενάρια της συλλογής. Όταν και οι τρεις λόγοι είναι 2, δίνει το 1/7 του τριγώνου του Feynman. Όταν το γινόμενο των λόγων είναι 1, το εσωτερικό τρίγωνο εξαφανίζεται: είναι το θεώρημα του Ceva. Και η απόδειξη χρησιμοποιεί τον Μενέλαο. Οι μαθητές εδώ δεν μαθαίνουν απλώς έναν τύπο. Βλέπουν πώς τρία αποτελέσματα που ήξεραν χωριστά είναι κομμάτια μιας μεγαλύτερης εικόνας.</p>
+
+  <h3>Μαθησιακοί στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές θα μπορούν:</p>
+  <ol>
+    <li>να υπολογίζουν το εμβαδόν του εσωτερικού τριγώνου με τον τύπο του Routh·</li>
+    <li>να αναγνωρίζουν ως ειδικές περιπτώσεις το 1/7 και το θεώρημα του Ceva·</li>
+    <li>να υπολογίζουν τα εμβαδά των «εξωτερικών» τριγώνων με τον Μενέλαο και λόγους εμβαδών·</li>
+    <li>να μελετούν τη συνάρτηση (k − 1)²/(k² + k + 1) και να λύνουν αντίστροφα προβλήματα·</li>
+    <li>να βάζουν σε λογική σειρά και να αιτιολογούν τα βήματα μιας απόδειξης.</li>
+  </ol>
+
+  <h3>Προαπαιτούμενα</h3>
+  <ul>
+    <li>Τρίγωνα με ίδιο ύψος: ο λόγος εμβαδών ισούται με τον λόγο των βάσεων.</li>
+    <li>Θεώρημα του Μενελάου (σενάριο της συλλογής). Θεώρημα του Ceva για τη Δραστηριότητα 5.</li>
+    <li>Πράξεις με ρητές παραστάσεις. Εξίσωση δευτέρου βαθμού (Δραστηριότητα 9).</li>
+  </ul>
+
+  <h3>Υλικά και εργαλεία</h3>
+  <ul>
+    <li>Το «Εργαστήριο Routh» μέσα σε αυτή τη σελίδα. Λειτουργεί χωρίς σύνδεση στο διαδίκτυο.</li>
+    <li>Χαρτόνι, χάρακας και ψαλίδι, για έναν χάρτινο «χαρταετό» (προαιρετικά).</li>
+    <li>Προαιρετικά: GeoGebra (Παράρτημα Γ), Python ή λογιστικό φύλλο (Παράρτημα Β).</li>
+  </ul>
+
+  <h3>Πορεία της διδασκαλίας</h3>
+  <table>
+    <tr><th style="width:17%">Φάση</th><th style="width:10%">Χρόνος</th><th>Τι γίνεται</th></tr>
+    <tr><td>1. Αφόρμηση</td><td>10′</td><td>Η ιστορία του χαρταετού. Ερώτηση: «Πόσο κόκκινο χαρτί θέλει το μεσαίο τρίγωνο;» Εκτιμήσεις με το μάτι.</td></tr>
+    <tr><td>2. Πειραματισμός</td><td>20′</td><td>Δραστηριότητες 1–2: το 1/7, τα ρυθμιστικά, ο τύπος. Πότε το τρίγωνο εξαφανίζεται;</td></tr>
+    <tr><td>3. Εφαρμογές</td><td>20′</td><td>Δραστηριότητες 3–7: ο χαρταετός, ίσοι λόγοι, ο Ceva, τα ακραία, τα τρία εξωτερικά κομμάτια.</td></tr>
+    <tr><td>4. Απόδειξη</td><td>30′</td><td>Δραστηριότητα 8 σε ζευγάρια (απόδειξη σε καρτέλες με Μενέλαο). Όσοι προχωρούν: Δραστηριότητα 9.</td></tr>
+    <tr><td>5. Κλείσιμο</td><td>10′</td><td>Πίνακας: «ένας τύπος, τρία σενάρια» (1/7, Ceva, Μενέλαος). Η Δραστηριότητα 10 για το σπίτι.</td></tr>
+  </table>
+
+  <h3>Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <ul>
+    <li><b>Λόγος προς όλη την πλευρά αντί για λόγο τμημάτων.</b> Ο τύπος θέλει ΒΔ/ΔΓ, όχι ΒΔ/ΒΓ. Στο 1/7 είναι 2, όχι 2/3.</li>
+    <li><b>Η σειρά των λόγων.</b> Όπως στον Ceva, οι λόγοι «κυκλοφορούν»: ΒΔ/ΔΓ, ΓΕ/ΕΑ, ΑΖ/ΖΒ. Με άλλη σειρά οι παρονομαστές του τύπου αλλάζουν.</li>
+    <li><b>«Τα τρία εξωτερικά κομμάτια είναι ίσα.»</b> Είναι ίσα στο 1/7 (2/7 το καθένα), αλλά όχι γενικά. Η παρείσακτη καρτέλα στηρίζεται σε αυτό.</li>
+    <li><b>Μεγαλύτερος λόγος, μεγαλύτερο τρίγωνο;</b> Όχι πάντα. Με ίσους λόγους k, το εμβαδόν μηδενίζεται στο k = 1 και μεγαλώνει προς τις δύο μεριές.</li>
+  </ul>
+</section>
+
+<!-- ===================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ===================== -->
+<section id="worksheet" data-aud="s">
+  <h2>Φύλλο εργασίας · Ο χαρταετός της Καθαράς Δευτέρας</h2>
+  <p class="noprint" style="color:var(--mut);font-size:14.5px">Ονοματεπώνυμο: __________________________ Τμήμα: ______ Ημερομηνία: __________</p>
+  <div class="story">
+    Ο παππούς του Νίκου φτιάχνει κάθε χρόνο χαρταετό για την Καθαρά Δευτέρα. Φέτος τον θέλει τριγωνικό, με βάση ΒΓ = 80 cm και ύψος 60 cm, άρα εμβαδόν 2400 cm². Για να μη λυγίζει, βάζει τρία καλαμάκια, το καθένα από μια κορυφή ως την απέναντι πλευρά:<br><br>
+    • από το Α στο μέσο Δ της ΒΓ·<br>
+    • από το Β σε ένα σημείο Ε της ΓΑ, με ΓΕ τριπλάσιο του ΕΑ·<br>
+    • από το Γ σε ένα σημείο Ζ της ΑΒ, με ΑΖ διπλάσιο του ΖΒ.<br><br>
+    Τα καλαμάκια δεν περνούν από το ίδιο σημείο: στη μέση σχηματίζουν ένα μικρό τρίγωνο.<br>
+    — Αυτό θα το κάνουμε κόκκινο, λέει ο παππούς. Πόσο κόκκινο χαρτί να κόψω;<br>
+    — Ένα δέκατο, λέει ο Νίκος.<br>
+    — Από το μάτι το είπες;<br>
+    — Όχι, παππού. Από τον Routh.
+  </div>
+
+  <div class="lab" id="labbox">
+    <div class="row noprint"><b>🔬 Εργαστήριο Routh</b>
+      <label><input type="checkbox" id="showMeas" checked> μετρήσεις</label>
+      <label><input type="checkbox" id="showParts"> τα τρία εξωτερικά κομμάτια</label>
+    </div>
+    <div class="row noprint">
+      <label>x = ΒΔ/ΔΓ: <input type="range" id="sx" min="-2.3" max="2.3" step="0.01" value="0"> <b id="vx"></b></label>
+      <label>y = ΓΕ/ΕΑ: <input type="range" id="sy" min="-2.3" max="2.3" step="0.01" value="1.0986"> <b id="vy"></b></label>
+      <label>z = ΑΖ/ΖΒ: <input type="range" id="sz" min="-2.3" max="2.3" step="0.01" value="0.6931"> <b id="vz"></b></label>
+    </div>
+    <div class="row noprint">
+      <button class="alt" onclick="preset('kite')">Ο χαρταετός</button>
+      <button class="alt" onclick="preset('seven')">Το 1/7</button>
+      <button class="alt" onclick="preset('med')">Διάμεσοι</button>
+      <button class="alt" onclick="preset('k3')">Όλοι 3</button>
+      <button class="alt" onclick="preset('k114')">1, 1, 4</button>
+      <button class="alt" onclick="preset('ceva')">2, 3, 1/6</button>
+      <button class="alt" onclick="preset('gold')">Όλοι φ²</button>
+      <button onclick="record()">➕ Καταγραφή μέτρησης</button>
+    </div>
+    <div class="labgrid">
+      <svg id="ro" class="labsvg" viewBox="0 0 600 470" aria-label="Δυναμικό σχήμα: τρίγωνο ΑΒΓ, τρεις ευθείες από τις κορυφές και το εσωτερικό τρίγωνο που σχηματίζουν"></svg>
+      <div class="out" id="roOut"></div>
+    </div>
+    <p class="noprint" style="font-size:13.5px;color:var(--mut);margin:6px 0 0">Σύρετε τις κορυφές ή τα ρυθμιστικά. Τα ρυθμιστικά είναι λογαριθμικά: στη μέση ο λόγος είναι 1, δεξιά μεγαλώνει ως 10, αριστερά μικραίνει ως 0,1. Μήκη σε cm: 1 τετραγωνάκι = 10 cm.</p>
+  </div>
+
+  <div class="task">
+    <span class="lvl">★ εύκολη</span>
+    <h4>Δραστηριότητα 1 · Το γνωστό 1/7</h4>
+    <p>Πατήστε «Το 1/7». Εδώ x = y = z = 2: κάθε σημείο χωρίζει την πλευρά του σε λόγο 2 : 1. Τι μέρος του τριγώνου πιάνει το κόκκινο τρίγωνο; Τώρα ελέγξτε ότι ο τύπος του Routh δίνει το ίδιο:</p>
+    <p style="text-align:center;font-size:17px">(ΚΛΜ)/(ΑΒΓ) = (xyz − 1)² / [(xy + x + 1)(yz + y + 1)(zx + z + 1)]</p>
+    <div class="chk noprint">λόγος ≈ <input id="q1" inputmode="decimal"> <button onclick="chk('q1',0.1429,0.001)">Έλεγχος</button><span class="fb" id="q1f"></span></div>
+    <div class="write"></div>
+  </div>
+
+  <div class="task">
+    <span class="lvl">★ εύκολη</span>
+    <h4>Δραστηριότητα 2 · Το πείραμα</h4>
+    <p>Μετακινήστε τα ρυθμιστικά και σύρετε τις κορυφές. Καταγράψτε τουλάχιστον τρεις περιπτώσεις και συγκρίνετε τον λόγο που μετράει το Εργαστήριο με τον τύπο. Επηρεάζει το σχήμα του τριγώνου τον λόγο; Βρείτε μια θέση όπου το κόκκινο τρίγωνο εξαφανίζεται. Πόσο είναι τότε το xyz;</p>
+    <table>
+      <tr><th>#</th><th>x</th><th>y</th><th>z</th><th>xyz</th><th>λόγος (μέτρηση)</th><th>λόγος (τύπος)</th></tr>
+      <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <div id="recTable" class="noprint"></div>
+    <div class="write"></div>
+  </div>
+
+  <div class="task">
+    <span class="lvl">★★ μέτρια</span>
+    <h4>Δραστηριότητα 3 · Το κόκκινο χαρτί</h4>
+    <p>Στον χαρταετό x = ΒΔ/ΔΓ = 1, y = ΓΕ/ΕΑ = 3, z = ΑΖ/ΖΒ = 2. (α) Υπολογίστε τον λόγο με τον τύπο του Routh. (β) Πόσα cm² κόκκινο χαρτί χρειάζονται; Ελέγξτε με «Ο χαρταετός».</p>
+    <div class="chk noprint">κόκκινο = <input id="q3" inputmode="decimal"> cm² <button onclick="chk('q3',240,1)">Έλεγχος</button><span class="fb" id="q3f"></span></div>
+    <div class="write"></div>
+  </div>
+
+  <div class="task">
+    <span class="lvl">★★ μέτρια</span>
+    <h4>Δραστηριότητα 4 · Ίσοι λόγοι</h4>
+    <p>Όταν x = y = z = k, δείξτε ότι ο τύπος γίνεται (k − 1)² / (k² + k + 1). (Βοήθεια: k³ − 1 = (k − 1)(k² + k + 1).) Υπολογίστε τον λόγο για k = 3. Ελέγξτε με «Όλοι 3».</p>
+    <div class="chk noprint">λόγος για k = 3 ≈ <input id="q4" inputmode="decimal"> <button onclick="chk('q4',0.3077,0.001)">Έλεγχος</button><span class="fb" id="q4f"></span></div>
+    <div class="write"></div>
+  </div>
+
+  <div class="task">
+    <span class="lvl">★★ μέτρια</span>
+    <h4>Δραστηριότητα 5 · Όταν το τρίγωνο εξαφανίζεται</h4>
+    <p>Πατήστε «Διάμεσοι» και μετά «2, 3, 1/6». Τι γίνεται με το κόκκινο τρίγωνο; Τι δείχνει ο τύπος του Routh όταν xyz = 1; Ποιο θεώρημα της συλλογής ξαναβρήκατε;</p>
+    <div class="write"></div>
+  </div>
+
+  <div class="task">
+    <span class="lvl">★★ μέτρια</span>
+    <h4>Δραστηριότητα 6 · Τα τρία εξωτερικά κομμάτια</h4>
+    <p>Ενεργοποιήστε «τα τρία εξωτερικά κομμάτια». Με Κ = ΑΔ ∩ ΒΕ, Λ = ΒΕ ∩ ΓΖ, Μ = ΓΖ ∩ ΑΔ, το τρίγωνο χωρίζεται στα ΑΒΚ, ΒΓΛ, ΓΑΜ και στο ΚΛΜ. Αποδεικνύεται (Δραστηριότητα 8) ότι (ΑΒΚ)/(ΑΒΓ) = x/(xy + x + 1), και ανάλογα για τα άλλα δύο. Στον χαρταετό, υπολογίστε τα τρία εμβαδά. Πόσο είναι το άθροισμά τους; Ταιριάζει με τη Δραστηριότητα 3;</p>
+    <div class="chk noprint">άθροισμα = <input id="q6" inputmode="decimal"> cm² <button onclick="chk('q6',2160,1)">Έλεγχος</button><span class="fb" id="q6f"></span></div>
+    <div class="write"></div>
+  </div>
+
+  <div class="task">
+    <span class="lvl">★★★ απαιτητική</span>
+    <h4>Δραστηριότητα 7 · Δύο διάμεσοι και ένα τρίτο</h4>
+    <p>Οι ΑΔ και ΒΕ είναι διάμεσοι (x = y = 1) και το Ζ χωρίζει την ΑΒ σε λόγο z = 4. (α) Απλοποιήστε τον τύπο για x = y = 1. (β) Υπολογίστε τον λόγο για z = 4. Ελέγξτε με «1, 1, 4». (γ) Γιατί για z = 1 βγαίνει 0;</p>
+    <div class="chk noprint">λόγος ≈ <input id="q7" inputmode="decimal"> <button onclick="chk('q7',0.0556,0.001)">Έλεγχος</button><span class="fb" id="q7f"></span></div>
+    <div class="write"></div>
+  </div>
+
+  <div class="task" id="proofTask">
+    <span class="lvl">★★ μέτρια · σε ζευγάρια</span>
+    <h4>Δραστηριότητα 8 · Η απόδειξη σε κομμάτια</h4>
+    <p>Οι καρτέλες περιέχουν την απόδειξη του θεωρήματος, ανακατεμένες. Μία καρτέλα <b>δεν ανήκει</b> στην απόδειξη, γιατί στηρίζεται σε κάτι ψευδές.</p>
+    <ol style="margin:4px 0 8px">
+      <li>Βάλτε τις καρτέλες σε λογική σειρά με τα βελάκια ↑ ↓.</li>
+      <li>Βρείτε την παρείσακτη καρτέλα και τσεκάρετε «δεν ανήκει».</li>
+      <li>Για κάθε βήμα διαλέξτε την αιτιολόγηση: γιατί ισχύει;</li>
+    </ol>
+    <p style="font-size:14.5px;color:var(--mut)">Συμβολισμοί: x = ΒΔ/ΔΓ, y = ΓΕ/ΕΑ, z = ΑΖ/ΖΒ· Κ = ΑΔ ∩ ΒΕ, Λ = ΒΕ ∩ ΓΖ, Μ = ΓΖ ∩ ΑΔ· (ΧΨΩ) το εμβαδόν.</p>
+    <ul class="pf" id="pfList"></ul>
+    <div class="chk pfctl noprint"><button onclick="pfCheck()">Έλεγχος</button><button class="alt" onclick="pfReset()">Ανακάτεμα ξανά</button><span class="fb" id="pfMsg"></span></div>
+    <div class="pfprint" id="pfPrint"></div>
+    <p>Γιατί η παρείσακτη καρτέλα είναι λάθος; Πότε θα ήταν σωστή;</p>
+    <div class="write"></div>
+  </div>
+
+  <div class="task">
+    <span class="lvl">★★★ εμβάθυνση</span>
+    <h4>Δραστηριότητα 9 · Το ένα τέταρτο και η χρυσή τομή</h4>
+    <p>Με ίσους λόγους k &gt; 1, πόσο πρέπει να είναι το k ώστε το κόκκινο τρίγωνο να πιάνει το 1/4 του τριγώνου; Λύστε την εξίσωση (k − 1)²/(k² + k + 1) = 1/4. Συγκρίνετε τη λύση με τον χρυσό λόγο φ = (1 + √5)/2 ≈ 1,618. Τι παρατηρείτε; Ελέγξτε με «Όλοι φ²».</p>
+    <div class="chk noprint">k ≈ <input id="q9" inputmode="decimal"> <button onclick="chk('q9',2.618,0.005)">Έλεγχος</button><span class="fb" id="q9f"></span></div>
+    <div class="write" style="min-height:110px"></div>
+  </div>
+
+  <div class="task">
+    <span class="lvl">★★★ εμβάθυνση · για το σπίτι</span>
+    <h4>Δραστηριότητα 10 · Η άλγεβρα του τέλους</h4>
+    <p>Για x = y = z = k, ξεκινήστε από 1 − 3·k/(k² + k + 1) και δείξτε ότι ισούται με (k − 1)²/(k² + k + 1). Μετά δοκιμάστε την πλήρη άλγεβρα για γενικά x, y, z (ή ζητήστε από ένα πρόγραμμα συμβολικού υπολογισμού να την ελέγξει, Παράρτημα Β).</p>
+    <div class="write"></div>
+  </div>
+</section>
+
+<!-- ===================== ΑΠΑΝΤΗΣΕΙΣ ===================== -->
+<section id="answers" data-aud="t">
+  <h2>Απαντήσεις</h2>
+  <p class="noprint"><button onclick="document.getElementById('answers').classList.toggle('show')">👁 Εμφάνιση / απόκρυψη απαντήσεων</button></p>
+  <div class="blur">
+    <div class="ans"><h4>Δραστηριότητα 1</h4>Το Εργαστήριο δείχνει 1/7 ≈ <b>0,1429</b>. Τύπος: (8 − 1)² / (7·7·7) = 49/343 = 1/7. ✔</div>
+    <div class="ans"><h4>Δραστηριότητα 2</h4>Η μέτρηση και ο τύπος συμφωνούν πάντα. Το σχήμα του τριγώνου δεν επηρεάζει τον λόγο, μόνο οι τρεις λόγοι x, y, z. Το κόκκινο τρίγωνο εξαφανίζεται ακριβώς όταν xyz = 1.</div>
+    <div class="ans"><h4>Δραστηριότητα 3</h4>(α) xyz = 6, (6 − 1)² = 25. Παρονομαστής: (3 + 1 + 1)(6 + 3 + 1)(2 + 2 + 1) = 5·10·5 = 250. Λόγος 25/250 = 1/10. (β) 2400/10 = <b>240 cm²</b>.</div>
+    <div class="ans"><h4>Δραστηριότητα 4</h4>Με x = y = z = k: (k³ − 1)²/(k² + k + 1)³ = (k − 1)²(k² + k + 1)²/(k² + k + 1)³ = (k − 1)²/(k² + k + 1). Για k = 3: 4/13 ≈ <b>0,3077</b>.</div>
+    <div class="ans"><h4>Δραστηριότητα 5</h4>Το κόκκινο τρίγωνο γίνεται σημείο: οι τρεις ευθείες συντρέχουν. Στις διαμέσους xyz = 1, και στο 2·3·(1/6) = 1. Ο αριθμητής (xyz − 1)² μηδενίζεται. Είναι το θεώρημα του Ceva: ο Routh το περιέχει.</div>
+    <div class="ans"><h4>Δραστηριότητα 6</h4>(ΑΒΚ) = 2400·1/(3 + 1 + 1) = 480, (ΒΓΛ) = 2400·3/(6 + 3 + 1) = 720, (ΓΑΜ) = 2400·2/(2 + 2 + 1) = 960 cm². Άθροισμα <b>2160 cm²</b>, και 2400 − 2160 = 240: το κόκκινο τρίγωνο της Δραστηριότητας 3. ✔</div>
+    <div class="ans"><h4>Δραστηριότητα 7</h4>(α) Με x = y = 1: (z − 1)² / [3·(z + 2)·(2z + 1)]. (β) Για z = 4: 9/(3·6·9) = 1/18 ≈ <b>0,0556</b>. (γ) Για z = 1 και οι τρεις είναι διάμεσοι: συντρέχουν στο βαρύκεντρο.</div>
+    <div class="ans"><h4>Δραστηριότητα 8 · Η απόδειξη σε κομμάτια</h4>
+      <div id="pfAns"></div>
+      Η παρείσακτη καρτέλα λέει ότι τα τρία εξωτερικά κομμάτια είναι πάντα ίσα. Στον χαρταετό είναι 480, 720 και 960 cm². Είναι ίσα μόνο όταν x = y = z, όπως στο 1/7.
+    </div>
+    <div class="ans"><h4>Δραστηριότητα 9</h4>4(k − 1)² = k² + k + 1 ⇒ 3k² − 9k + 3 = 0 ⇒ k² − 3k + 1 = 0 ⇒ k = (3 + √5)/2 ≈ <b>2,618</b> (η άλλη ρίζα, ≈ 0,382, είναι η αντίστροφη, με τα σημεία από την άλλη μεριά). Παρατήρηση: (3 + √5)/2 = φ² = φ + 1. Η χρυσή τομή εμφανίζεται μέσα σε ένα τρίγωνο χωρίς πεντάγωνα!</div>
+    <div class="ans"><h4>Δραστηριότητα 10</h4>1 − 3k/(k² + k + 1) = (k² + k + 1 − 3k)/(k² + k + 1) = (k² − 2k + 1)/(k² + k + 1) = (k − 1)²/(k² + k + 1). Για γενικά x, y, z οι πράξεις είναι μακριές αλλά απλές: στο Παράρτημα Β ένα πρόγραμμα συμβολικού υπολογισμού τις ελέγχει.</div>
+  </div>
+</section>
+
+<!-- ===================== ΠΑΡΑΡΤΗΜΑ Α ===================== -->
+<section id="appA" data-aud="t">
+  <h2>Παράρτημα Α · Διαφοροποίηση</h2>
+  <h3>Για μαθητές που χρειάζονται στήριξη</h3>
+  <ul>
+    <li>Δουλέψτε μόνο με ίσους λόγους (Δραστηριότητα 4) και τον απλό τύπο (k − 1)²/(k² + k + 1). Φτιάξτε πίνακα τιμών για k = 1, 2, 3, 4.</li>
+    <li>Κρατήστε τη σειρά των λόγων πάνω στο σχήμα με βελάκια: Β → Δ → Γ → Ε → Α → Ζ → Β.</li>
+    <li>Στη Δραστηριότητα 3 δώστε έτοιμο τον παρονομαστή σε τρεις παρενθέσεις και ζητήστε μόνο τις πράξεις μέσα σε κάθε μία.</li>
+    <li>Στην απόδειξη (Δραστηριότητα 8), στερεώστε την πρώτη και την τελευταία καρτέλα στη θέση τους.</li>
+  </ul>
+  <h3>Για μαθητές που θέλουν εμβάθυνση</h3>
+  <ul>
+    <li><b>Απόδειξη με βαρυκεντρικές συντεταγμένες.</b> Βάλτε «μάζες» στις κορυφές, όπως στο σενάριο του Ceva, και βρείτε τα Κ, Λ, Μ ως κέντρα μάζας. Το εμβαδόν βγαίνει από μια ορίζουσα 3 × 3.</li>
+    <li><b>Η συνάρτηση f(k) = (k − 1)²/(k² + k + 1).</b> Δείξτε ότι f(1/k) = f(k). Τι σημαίνει γεωμετρικά; Πού τείνει όταν k → ∞;</li>
+    <li><b>Ποιο είναι το μέγιστο;</b> Μπορεί το κόκκινο τρίγωνο να πιάσει ολόκληρο το ΑΒΓ; (Όχι για θετικούς λόγους· μόνο στο όριο.)</li>
+    <li><b>Σημεία στις προεκτάσεις.</b> Με αρνητικούς λόγους ο τύπος ισχύει ακόμα, αλλά προσοχή στα πρόσημα. Συνδέστε με τον Μενέλαο.</li>
+  </ul>
+</section>
+
+<!-- ===================== ΠΑΡΑΡΤΗΜΑ Β ===================== -->
+<section id="appB" data-aud="ts">
+  <h2>Παράρτημα Β · Διαθεματικές συνδέσεις, Python και λογιστικό φύλλο</h2>
+  <h3>Διαθεματικές συνδέσεις</h3>
+  <ul>
+    <li><b>Φυσική:</b> ο Routh έγραψε το θεώρημα σε βιβλίο Στατικής. Τα κέντρα βάρους και οι ισορροπίες συνδέονται με λόγους τμημάτων, όπως στα σενάρια του Ceva και του Wittenbauer.</li>
+    <li><b>Παράδοση και τεχνολογία:</b> οι χαρταετοί της Καθαράς Δευτέρας. Τα καλαμάκια δίνουν ακαμψία, το χαρτί επιφάνεια. Πώς αλλάζει η ισορροπία του χαρταετού αν το κόκκινο κομμάτι είναι από βαρύτερο υλικό;</li>
+    <li><b>Ιστορία της εκπαίδευσης:</b> το Mathematical Tripos του Κέιμπριτζ, οι «coaches» και η κουλτούρα του ανταγωνισμού. Συζήτηση: τι κερδίζει και τι χάνει η μάθηση από τις κατατάξεις;</li>
+  </ul>
+  <h3>Python: μέτρηση και τύπος σε 10.000 τυχαία τρίγωνα</h3>
+<pre><code>import random
+
+def tomi(p1, p2, p3, p4):
+    r = (p2[0]-p1[0], p2[1]-p1[1]); s = (p4[0]-p3[0], p4[1]-p3[1])
+    det = r[0]*s[1] - r[1]*s[0]
+    t = ((p3[0]-p1[0])*s[1] - (p3[1]-p1[1])*s[0]) / det
+    return (p1[0] + t*r[0], p1[1] + t*r[1])
+
+def E(P, Q, R):
+    return abs((Q[0]-P[0])*(R[1]-P[1]) - (R[0]-P[0])*(Q[1]-P[1])) / 2
+
+def shmeio(P, Q, lam):                 # σημείο Χ του PQ με PX/XQ = lam
+    t = lam / (1 + lam)
+    return (P[0] + t*(Q[0]-P[0]), P[1] + t*(Q[1]-P[1]))
+
+def routh(x, y, z):
+    return (x*y*z - 1)**2 / ((x*y + x + 1)*(y*z + y + 1)*(z*x + z + 1))
+
+megisto = 0
+for _ in range(10000):
+    A, B, C = [(random.uniform(0, 10), random.uniform(0, 10)) for _ in range(3)]
+    if E(A, B, C) &lt; 0.5:
+        continue
+    x, y, z = [random.uniform(0.1, 10) for _ in range(3)]
+    D, Ee, Z = shmeio(B, C, x), shmeio(C, A, y), shmeio(A, B, z)
+    K, L, M = tomi(A, D, B, Ee), tomi(B, Ee, C, Z), tomi(C, Z, A, D)
+    metrisi = E(K, L, M) / E(A, B, C)
+    megisto = max(megisto, abs(metrisi - routh(x, y, z)))
+print("μεγαλύτερη διαφορά:", megisto)     # πολύ μικρή
+print("χαρταετός:", routh(1, 3, 2) * 2400) # 240
+
+# συμβολικός έλεγχος της άλγεβρας (χρειάζεται: pip install sympy)
+# import sympy as sp
+# x, y, z = sp.symbols('x y z', positive=True)
+# expr = 1 - x/(x*y + x + 1) - y/(y*z + y + 1) - z/(z*x + z + 1)
+# print(sp.simplify(expr - routh(x, y, z)))   # 0</code></pre>
+  <h3>Λογιστικό φύλλο: ο υπολογιστής του χαρταετού</h3>
+  <table>
+    <tr><th>Κελί</th><th>Περιεχόμενο</th><th>Χαρταετός</th></tr>
+    <tr><td>A2, B2, C2</td><td>x, y, z</td><td>1 · 3 · 2</td></tr>
+    <tr><td>D2</td><td>εμβαδόν ΑΒΓ</td><td>2400</td></tr>
+    <tr><td>E2</td><td><code>=(A2*B2*C2-1)^2/((A2*B2+A2+1)*(B2*C2+B2+1)*(C2*A2+C2+1))</code></td><td>0,1</td></tr>
+    <tr><td>F2</td><td><code>=D2*E2</code> (κόκκινο)</td><td>240</td></tr>
+    <tr><td>G2</td><td><code>=D2*A2/(A2*B2+A2+1)</code> (ΑΒΚ)</td><td>480</td></tr>
+  </table>
+  <p style="font-size:14.5px;color:var(--mut)">Σε μια στήλη βάλτε k = 0,1 έως 10 και υπολογίστε (k − 1)²/(k² + k + 1). Φτιάξτε γράφημα με λογαριθμικό άξονα x: η καμπύλη είναι συμμετρική γύρω από το k = 1.</p>
+</section>
+
+<!-- ===================== ΠΑΡΑΡΤΗΜΑ Γ ===================== -->
+<section id="appC" data-aud="ts">
+  <h2>Παράρτημα Γ · Κατασκευή στο GeoGebra</h2>
+<pre><code>A = (30, 60)
+B = (0, 0)
+C = (80, 0)
+t = Polygon(A, B, C)
+x = Slider(0.1, 10, 0.1)
+y = Slider(0.1, 10, 0.1)
+z = Slider(0.1, 10, 0.1)
+D = B + x/(1+x)*(C - B)
+E = C + y/(1+y)*(A - C)
+F = A + z/(1+z)*(B - A)
+K = Intersect(Line(A, D), Line(B, E))
+L = Intersect(Line(B, E), Line(C, F))
+M = Intersect(Line(C, F), Line(A, D))
+r = Polygon(K, L, M)
+metrisi = Area(r) / Area(t)
+tupos = (x*y*z - 1)^2 / ((x*y + x + 1)*(y*z + y + 1)*(z*x + z + 1))</code></pre>
+  <ol>
+    <li>Βάλτε x = 1, y = 3, z = 2. Συμφωνούν τα «metrisi» και «tupos»; Πόσο είναι το εμβαδόν του r;</li>
+    <li>Σύρετε τις κορυφές. Αλλάζει ο λόγος;</li>
+    <li>Βάλτε z = 1/(x·y). Τι γίνεται με το r;</li>
+  </ol>
+  <div class="box">Οι εντολές δεν έχουν ελεγχθεί σε όλες τις εκδόσεις του GeoGebra: συνιστάται μια γρήγορη δοκιμή πριν από την τάξη. Αν το πολύγωνο r εκφυλιστεί σε σημείο, το GeoGebra μπορεί να το δείξει ως «απροσδιόριστο».</div>
+</section>
+
+<!-- ===================== ΠΑΡΑΡΤΗΜΑ Δ ===================== -->
+<section id="appD" data-aud="ts">
+  <h2>Παράρτημα Δ · Επέκταση με Τεχνητή Νοημοσύνη</h2>
+  <div data-aud="t">
+  <span class="tag">1 διδακτική ώρα</span><span class="tag">μετά τη Δραστηριότητα 7</span><span class="tag">κριτική χρήση της ΤΝ</span>
+  <p>Ο τύπος του Routh είναι λιγότερο γνωστός, και τα chatbots συχνά τον γράφουν με μπερδεμένους παρονομαστές ή χρησιμοποιούν λόγους προς όλη την πλευρά. Το 1/7 και ο χαρταετός (1/10) είναι εύκολοι έλεγχοι. Οι μαθητές συγκρίνουν με το Εργαστήριο.</p>
+  </div>
+  <div data-aud="s">
+  <h3>Δ1 · Ο ελεγκτής: βρείτε τα λάθη του chatbot</h3>
+  <p>Η παρακάτω απάντηση είναι γραμμένη στο ύφος που έχουν συνήθως τα chatbots. Κάποιες προτάσεις της είναι σωστές και κάποιες λάθος. Για καθεμία, αποφασίστε <b>Σωστό</b> ή <b>Λάθος</b> και γράψτε πώς το ελέγξατε.</p>
+  <div class="aibubble">Φυσικά! Το θεώρημα του Routh είναι μια όμορφη γενίκευση που συνδέει πολλά αποτελέσματα της Γεωμετρίας. Δες τα βασικά.</div>
+  <div id="claims"></div>
+  <div class="chk noprint"><button onclick="checkClaims()">Έλεγχος απαντήσεων</button><span class="fb" id="claimsf"></span></div>
+
+  <h3>Δ2 · Γράφουμε καλές ερωτήσεις (prompts)</h3>
+  <p>Δοκιμάστε τις τρεις ερωτήσεις και συγκρίνετε τις απαντήσεις.</p>
+  <div class="prompt">1. Πόσο είναι το μεσαίο τρίγωνο στον χαρταετό μου;</div>
+  <div class="prompt">2. Τρίγωνο ΑΒΓ με εμβαδόν 2400. Σημεία Δ στη ΒΓ, Ε στη ΓΑ, Ζ στην ΑΒ με ΒΔ/ΔΓ = 1, ΓΕ/ΕΑ = 3, ΑΖ/ΖΒ = 2. Βρες με το θεώρημα του Routh το εμβαδόν του τριγώνου που σχηματίζουν οι ΑΔ, ΒΕ, ΓΖ.</div>
+  <div class="prompt">3. Έλεγξε την απάντηση με συντεταγμένες: Β(0, 0), Γ(80, 0), Α(30, 60). Βρες τα σημεία τομής και το εμβαδόν με τον τύπο του κορδονιού.</div>
+  <p>Η πρώτη ερώτηση είχε αρκετή πληροφορία; Ποια ερώτηση έδωσε απάντηση που μπορείτε να ελέγξετε;</p>
+  <div class="write"></div>
+
+  <h3>Δ3 · Μπορεί η ΤΝ να «πειστεί» για κάτι λάθος;</h3>
+  <p>Ζητήστε: <i>«Απόδειξε ότι αν κάθε σημείο είναι στο 1/4 της πλευράς του, το μεσαίο τρίγωνο είναι το 1/7 του τριγώνου, όπως και με το 1/3.»</i> Όταν κάθε σημείο είναι στο 1/4 της πλευράς του, ο λόγος των τμημάτων είναι 1 : 3, και το μεσαίο τρίγωνο πιάνει τα 4/13 (Δραστηριότητα 4 και Παράρτημα Α: f(1/k) = f(k)). Σας διορθώνει η ΤΝ;</p>
+  <div class="write"></div>
+
+  <h3>Δ4 · Η ΤΝ ως βοηθός προγραμματιστή</h3>
+  <p>Ζητήστε από την ΤΝ ένα πρόγραμμα που υπολογίζει τον λόγο του Routh και τον ελέγχει με συντεταγμένες. Δοκιμάστε το με (2, 2, 2) → 1/7, (1, 3, 2) → 1/10 και (1, 1, 1). Τι κάνει το πρόγραμμα στην τελευταία περίπτωση, όπου οι τρεις ευθείες συντρέχουν;</p>
+  </div>
+  <div data-aud="t">
+  <h3>Για τον εκπαιδευτικό</h3>
+  <ul>
+    <li><b>Ηλικία και λογαριασμοί.</b> Αν οι μαθητές δεν μπορούν να χρησιμοποιήσουν υπηρεσίες ΤΝ, η Δ1 λειτουργεί αυτούσια με την έτοιμη απάντηση, και οι Δ2–Δ4 γίνονται από τον εκπαιδευτικό στον προβολέα.</li>
+    <li><b>Προσωπικά δεδομένα.</b> Οι μαθητές δεν γράφουν ονόματα, σχολείο ή φωτογραφίες στο chatbot.</li>
+    <li><b>Διαφάνεια.</b> Όταν μια απάντηση στο φύλλο εργασίας προέρχεται από ΤΝ, ο μαθητής το σημειώνει και γράφει πώς την έλεγξε.</li>
+    <li><b>Η περίπτωση (1, 1, 1).</b> Ο τύπος δίνει 0 χωρίς πρόβλημα, αλλά ο υπολογισμός με συντεταγμένες βρίσκει τρία σχεδόν ίδια σημεία και εμβαδόν της τάξης του 10<sup>−15</sup>. Καλή αφορμή για συζήτηση για την ακρίβεια των υπολογιστών.</li>
+  </ul>
+  <h3>Ρουμπρίκα για τη χρήση της ΤΝ</h3>
+  <table>
+    <tr><th>Κριτήριο</th><th>Αρχάριο</th><th>Αναπτυσσόμενο</th><th>Ώριμο</th></tr>
+    <tr><td>Έλεγχος ισχυρισμών</td><td>Αποδέχεται την απάντηση όπως είναι</td><td>Ελέγχει τους αριθμούς</td><td>Ελέγχει αριθμούς, ορισμό των λόγων και ειδικές περιπτώσεις</td></tr>
+    <tr><td>Διατύπωση ερωτήσεων</td><td>Χωρίς δεδομένα</td><td>Δίνει τα δεδομένα</td><td>Δίνει δεδομένα, ορίζει τους λόγους και ζητά ανεξάρτητο έλεγχο</td></tr>
+    <tr><td>Τεκμηρίωση</td><td>«Το είπε η ΤΝ»</td><td>Αναφέρει ένα εργαλείο ελέγχου</td><td>Συνδυάζει Εργαστήριο, υπολογισμό και απόδειξη</td></tr>
+    <tr><td>Διαφάνεια</td><td>Δεν σημειώνει τη χρήση</td><td>Σημειώνει ότι χρησιμοποίησε ΤΝ</td><td>Σημειώνει τι ρώτησε, τι πήρε και τι άλλαξε</td></tr>
+  </table>
+  <div class="box">Στην απάντηση της Δ1 υπάρχουν 4 λάθη σε 8 προτάσεις. Η απάντηση γράφτηκε επίτηδες για το σενάριο, ώστε να καλύπτει τις παρανοήσεις που συναντάμε στην τάξη.</div>
+  </div>
+  <p class="sign">Σενάριο: Το θεώρημα του Routh · Ελεύθερο εκπαιδευτικό υλικό · Λειτουργεί τοπικά, χωρίς σύνδεση.</p>
+</section>
+
+<section id="review" data-aud="t">
+  <h2>Αξιολογήστε το σενάριο</h2>
+  <p>Δοκιμάσατε το σενάριο στην τάξη σας ή το διαβάσατε προσεκτικά; Η γνώμη σας βοηθά να γίνει καλύτερο. Η αξιολόγηση είναι <b>ανώνυμη</b>: δεν εμφανίζεται όνομα, μόνο οι βαθμοί και τα σχόλιά σας. Κάθε επισκέπτης γράφει μία αξιολόγηση και μπορεί να τη διορθώσει αργότερα.</p>
+  <div class="etiq">✋ <b>Πριν γράψετε:</b> κρίνετε το σενάριο, όχι πρόσωπα. Η αυστηρή κριτική είναι ευπρόσδεκτη, αρκεί να είναι ευγενική και τεκμηριωμένη. Μη χρησιμοποιείτε υβριστικές, προσβλητικές ή ακατάλληλες εκφράσεις. Σχόλια με τέτοιες εκφράσεις δεν αποθηκεύονται, και ο κάτοχος του σεναρίου μπορεί να διαγράψει οποιαδήποτε αξιολόγηση.</div>
+
+  <div id="rvOffline" class="note">Η αξιολόγηση λειτουργεί στη δημοσιευμένη (online) έκδοση του σεναρίου. Στο τοπικό αρχείο τα υπόλοιπα μέρη λειτουργούν κανονικά.</div>
+  <div id="rvOwner" class="ownerbar" hidden>Είστε ο κάτοχος του σεναρίου. Δίπλα σε κάθε αξιολόγηση υπάρχει κουμπί διαγραφής.</div>
+
+  <form id="rvForm" hidden>
+    <div class="crit" data-k="sci">
+      <h4>1. Επιστημονική πληρότητα</h4>
+      <p>Είναι σωστά τα μαθηματικά; Καλύπτουν το θέμα σε βάθος κατάλληλο για την τάξη; Είναι ακριβείς οι ορισμοί, οι υπολογισμοί και η απόδειξη;</p>
+      <div class="stars" role="radiogroup" aria-label="Επιστημονική πληρότητα"></div>
+      <textarea id="rv_sci" maxlength="800" placeholder="Τι σας έπεισε ή τι λείπει; (προαιρετικό)"></textarea>
+    </div>
+    <div class="crit" data-k="ped">
+      <h4>2. Προστιθέμενη παιδαγωγική αξία</h4>
+      <p>Τι προσφέρει το σενάριο που δεν θα προσέφερε μια συνηθισμένη διδασκαλία του θέματος; Βοηθούν το Εργαστήριο, η διερεύνηση και η ΤΝ;</p>
+      <div class="stars" role="radiogroup" aria-label="Προστιθέμενη παιδαγωγική αξία"></div>
+      <textarea id="rv_ped" maxlength="800" placeholder="Τι πρόσθεσε στη μάθηση; (προαιρετικό)"></textarea>
+    </div>
+    <div class="crit" data-k="eff">
+      <h4>3. Διδακτική αποτελεσματικότητα</h4>
+      <p>Λειτουργεί στην τάξη; Επαρκεί ο χρόνος; Πέτυχαν οι μαθητές τους στόχους;</p>
+      <div class="stars" role="radiogroup" aria-label="Διδακτική αποτελεσματικότητα"></div>
+      <textarea id="rv_eff" maxlength="800" placeholder="Πώς πήγε στην πράξη; (προαιρετικό)"></textarea>
+    </div>
+    <label for="rv_gen"><b>Γενικό σχόλιο ή πρόταση βελτίωσης</b></label>
+    <textarea id="rv_gen" maxlength="1200" placeholder="Μία αλλαγή που θα κάνατε…"></textarea>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:15px"><input type="checkbox" id="rv_ok" style="margin-top:5px"> Δηλώνω ότι η αξιολόγησή μου είναι ευγενική και δεν περιέχει ακατάλληλες εκφράσεις.</label>
+    <div class="chk"><button type="submit" id="rvSubmit">Υποβολή αξιολόγησης</button><button type="button" class="alt" id="rvDeleteMine" hidden>Διαγραφή της αξιολόγησής μου</button></div>
+    <div id="rvMsg" class="rvmsg"></div>
+  </form>
+  <div id="rvReadonly" class="note" hidden>Μπορείτε να διαβάσετε τις αξιολογήσεις. Για να γράψετε δική σας, χρειάζεστε δικαίωμα συμμετοχής στο σενάριο· ζητήστε το από τον κάτοχό του.</div>
+
+  <h3>Τι λένε οι συνάδελφοι</h3>
+  <div class="rvstat" id="rvStats"></div>
+  <div id="rvList"><p style="color:var(--mut)">Δεν υπάρχουν ακόμα αξιολογήσεις. Γράψτε την πρώτη.</p></div>
+</section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var svg = document.getElementById('ro'), NS = 'http://www.w3.org/2000/svg';
+  var W = 600, H = 470, K = 5, O0 = [100,400];                         // 5 px = 1 cm
+  var KEYS = ['A','B','C'], NAMES = {A:'Α', B:'Β', C:'Γ'};
+  var KITE = {A:[30,60], B:[0,0], C:[80,0]};
+  var P = {A:[30,60], B:[0,0], C:[80,0]}, R = {x:1, y:3, z:2}, drag = null, recs = [], last = null;
+  var SL = {x:document.getElementById('sx'), y:document.getElementById('sy'), z:document.getElementById('sz')};
+  function toPx(m){ return [O0[0] + m[0]*K, O0[1] - m[1]*K]; }
+  function toM(p){ return [(p[0] - O0[0])/K, (O0[1] - p[1])/K]; }
+  function el(t, a, txt){ var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; }
+  function fmt(x, d){ var v = Math.round(x*Math.pow(10,d))/Math.pow(10,d); if (Math.abs(v) < Math.pow(10,-d)/2) v = 0; return v.toFixed(d).replace('.', ',').replace('-', '−'); }
+  function sub(p, q){ return [p[0]-q[0], p[1]-q[1]]; }
+  function add(p, q){ return [p[0]+q[0], p[1]+q[1]]; }
+  function mul(p, k){ return [p[0]*k, p[1]*k]; }
+  function len(v){ return Math.hypot(v[0], v[1]); }
+  function cross(u, v){ return u[0]*v[1] - u[1]*v[0]; }
+  function area(a, b, c){ return Math.abs(cross(sub(b,a), sub(c,a)))/2; }
+  function pts(a){ return a.map(function(p){ var q = toPx(p); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); }
+  function inter(p1, p2, p3, p4){ var r = sub(p2,p1), s = sub(p4,p3), den = cross(r, s); return add(p1, mul(r, cross(sub(p3,p1), s)/den)); }
+  function div(P1, P2, lam){ return add(P1, mul(sub(P2, P1), lam/(1 + lam))); }
+  function frac(x){ for (var d = 1; d <= 400; d++){ var n = Math.round(x*d); if (n > 0 && Math.abs(x - n/d) < 1e-7) return n + '/' + d; } return null; }
+  function rf(x, d){ var f = frac(x); return fmt(x, d || 4) + (f && !/\/1$/.test(f) ? ' (' + f + ')' : ''); }
+  function routh(x, y, z){ return Math.pow(x*y*z - 1, 2)/((x*y + x + 1)*(y*z + y + 1)*(z*x + z + 1)); }
+  function lbl(p, t, c, sz){ el('text', {x:p[0], y:p[1], 'font-size':sz || 14, 'font-weight':700, fill:c, 'text-anchor':'middle', style:'paint-order:stroke;stroke:#fff;stroke-width:4px'}, t); }
+  function draw(){
+    var A = P.A, B = P.B, C = P.C, x = R.x, y = R.y, z = R.z;
+    ['x','y','z'].forEach(function(k){ document.getElementById('v' + k).textContent = fmt(R[k], 2); });
+    var D = div(B, C, x), E = div(C, A, y), F = div(A, B, z);
+    var Kp = inter(A, D, B, E), L = inter(B, E, C, F), M = inter(C, F, A, D);
+    svg.innerHTML = '';
+    el('rect', {x:0, y:0, width:W, height:H, fill:'#fff'});
+    var g = 10*K;
+    for (var gx = O0[0] % g; gx <= W; gx += g) el('line', {x1:gx, y1:0, x2:gx, y2:H, stroke:'#f1f3f5', 'stroke-width':1});
+    for (var gy = O0[1] % g; gy <= H; gy += g) el('line', {x1:0, y1:gy, x2:W, y2:gy, stroke:'#f1f3f5', 'stroke-width':1});
+    el('polygon', {points:pts([A,B,C]), fill:'#fff9db', stroke:'#5c4400', 'stroke-width':2.6});
+    var parts = document.getElementById('showParts').checked;
+    if (parts){ el('polygon', {points:pts([A,B,Kp]), fill:'#a5d8ff', opacity:.75}); el('polygon', {points:pts([B,C,L]), fill:'#b2f2bb', opacity:.75}); el('polygon', {points:pts([C,A,M]), fill:'#ffd8a8', opacity:.75}); }
+    el('polygon', {points:pts([Kp,L,M]), fill:'#e03131', 'fill-opacity':.9, stroke:'#c92a2a', 'stroke-width':1});
+    [[A,D],[B,E],[C,F]].forEach(function(s){ var a = toPx(s[0]), b = toPx(s[1]); el('line', {x1:a[0], y1:a[1], x2:b[0], y2:b[1], stroke:'#8d6e63', 'stroke-width':4, 'stroke-linecap':'round'}); });
+    var cen = mul(add(add(toPx(A), toPx(B)), toPx(C)), 1/3);
+    [['Δ',D],['Ε',E],['Ζ',F]].forEach(function(q){ var p = toPx(q[1]), dv = sub(p, cen), l = len(dv) || 1; el('circle', {cx:p[0], cy:p[1], r:5.5, fill:'#5c4400'}); lbl([p[0] + dv[0]/l*18, p[1] + dv[1]/l*18 + 5], q[0], '#5c4400', 15); });
+    if (parts){ [['Κ',Kp],['Λ',L],['Μ',M]].forEach(function(q){ var p = toPx(q[1]), dv = sub(p, cen), l = len(dv) || 1; lbl([p[0] - dv[0]/l*14, p[1] - dv[1]/l*14 + 5], q[0], '#862e9c', 13); }); }
+    KEYS.forEach(function(k){ var p = toPx(P[k]), dv = sub(p, cen), l = len(dv) || 1;
+      el('circle', {cx:p[0], cy:p[1], r:9, fill:'#ffd43b', stroke:'#5c4400', 'stroke-width':2, style:'cursor:grab'});
+      el('text', {x:p[0] + dv[0]/l*22, y:p[1] + dv[1]/l*22 + 5, 'font-size':17, 'font-weight':700, fill:'#5c4400', 'text-anchor':'middle'}, NAMES[k]); });
+    var S = area(A, B, C), inn = area(Kp, L, M), meas = inn/S, form = routh(x, y, z), prod = x*y*z;
+    last = {x:x, y:y, z:z, p:prod, m:meas, f:form};
+    var h = '<div style="font-size:14px">Εμβαδόν ΑΒΓ = ' + fmt(S, 0) + ' cm²</div>';
+    if (document.getElementById('showMeas').checked){
+      h += '<div style="margin-top:6px">x = ' + fmt(x,3) + ' · y = ' + fmt(y,3) + ' · z = ' + fmt(z,3) + '<br>xyz = <b>' + fmt(prod,3) + '</b></div>';
+      h += '<div style="margin-top:6px;color:#c92a2a">Κόκκινο τρίγωνο: <b>' + fmt(inn, 1) + ' cm²</b></div>';
+      h += '<div>Μέτρηση: (ΚΛΜ)/(ΑΒΓ) = <b>' + rf(meas) + '</b></div>';
+      h += '<div>Τύπος του Routh: <b>' + rf(form) + '</b></div>';
+      if (Math.abs(prod - 1) < 1e-3) h += '<div class="big" style="margin-top:4px;color:#2b8a3e">xyz = 1: οι ευθείες συντρέχουν (Ceva)</div>';
+      if (parts){ var a1 = area(A,B,Kp), a2 = area(B,C,L), a3 = area(C,A,M); h += '<div style="font-size:14px;margin-top:6px"><span style="background:#a5d8ff;padding:0 4px">ΑΒΚ = ' + fmt(a1,1) + '</span> <span style="background:#b2f2bb;padding:0 4px">ΒΓΛ = ' + fmt(a2,1) + '</span> <span style="background:#ffd8a8;padding:0 4px">ΓΑΜ = ' + fmt(a3,1) + '</span><br>Άθροισμα με το κόκκινο: ' + fmt(a1 + a2 + a3 + inn, 1) + ' cm²</div>'; }
+    } else h += '<div style="margin-top:8px;color:#5e6678">Οι μετρήσεις είναι κρυμμένες. Τι μέρος του τριγώνου είναι κόκκινο;</div>';
+    document.getElementById('roOut').innerHTML = h;
+  }
+  function pt(e){ var r = svg.getBoundingClientRect(); return [(e.clientX - r.left)*W/r.width, (e.clientY - r.top)*H/r.height]; }
+  svg.addEventListener('pointerdown', function(e){ var p = pt(e), best = null, bd = 24; KEYS.forEach(function(k){ var d = len(sub(toPx(P[k]), p)); if (d < bd){ bd = d; best = k; } }); if (best){ drag = best; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (er) {} } });
+  svg.addEventListener('pointermove', function(e){ if (!drag) return; var p = pt(e); p = [Math.max(10, Math.min(W-10, p[0])), Math.max(10, Math.min(H-10, p[1]))]; P[drag] = toM(p).map(function(v){ return Math.round(v); }); if (area(P.A, P.B, P.C) > 1) draw(); });
+  ['pointerup','pointercancel'].forEach(function(t){ svg.addEventListener(t, function(){ drag = null; }); });
+  svg.style.touchAction = 'none';
+  ['x','y','z'].forEach(function(k){ SL[k].addEventListener('input', function(){ R[k] = Math.round(Math.exp(+this.value)*100)/100; draw(); }); });
+  ['showMeas','showParts'].forEach(function(id){ document.getElementById(id).addEventListener('change', draw); });
+  window.preset = function(k){
+    P = {A:KITE.A.slice(), B:KITE.B.slice(), C:KITE.C.slice()};
+    var phi2 = (3 + Math.sqrt(5))/2;
+    var T = {kite:[1,3,2], seven:[2,2,2], med:[1,1,1], k3:[3,3,3], k114:[1,1,4], ceva:[2,3,1/6], gold:[phi2,phi2,phi2]}[k];
+    R = {x:T[0], y:T[1], z:T[2]};
+    ['x','y','z'].forEach(function(q){ SL[q].value = Math.log(R[q]); });
+    draw();
+  };
+  window.record = function(){ if (!last) return; recs.push(last); document.getElementById('recTable').innerHTML = '<table><tr><th>#</th><th>x</th><th>y</th><th>z</th><th>xyz</th><th>μέτρηση</th><th>τύπος</th></tr>' + recs.map(function(r, i){ return '<tr><td>' + (i+1) + '</td><td>' + fmt(r.x,2) + '</td><td>' + fmt(r.y,2) + '</td><td>' + fmt(r.z,2) + '</td><td>' + fmt(r.p,3) + '</td><td>' + fmt(r.m,4) + '</td><td>' + fmt(r.f,4) + '</td></tr>'; }).join('') + '</table>'; };
+  window.chk = function(id, val, tol){ var v = parseFloat(String(document.getElementById(id).value).replace(/\s/g, '').replace(',', '.').replace('−', '-')), f = document.getElementById(id + 'f');
+    if (isNaN(v)){ f.textContent = 'Γράψτε έναν αριθμό.'; f.className = 'fb no'; return; }
+    if (Math.abs(v - val) <= tol + 1e-9){ f.textContent = '✔ Σωστά!'; f.className = 'fb ok'; } else { f.textContent = '✘ Όχι ακόμα. Ξαναδείτε τους υπολογισμούς σας.'; f.className = 'fb no'; } };
+  window.printWorksheet = function(){ document.body.classList.add('ws-only'); window.print(); setTimeout(function(){ document.body.classList.remove('ws-only'); }, 500); };
+  window.printAll = function(){ document.body.classList.remove('ws-only'); window.print(); };
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('ws-only'); });
+  draw();
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  /* ---------- Παράρτημα Δ: ισχυρισμοί του chatbot ---------- */
+  var CL = [
+    ['Με x = ΒΔ/ΔΓ, y = ΓΕ/ΕΑ, z = ΑΖ/ΖΒ, το εσωτερικό τρίγωνο έχει λόγο εμβαδών (xyz − 1)² / [(xy + x + 1)(yz + y + 1)(zx + z + 1)].', true, 'Σωστό. Είναι το θεώρημα του Routh.'],
+    ['Στον τύπο, το x είναι ο λόγος ΒΔ/ΒΓ, δηλαδή το κομμάτι προς όλη την πλευρά.', false, 'Λάθος. Είναι ο λόγος των δύο τμημάτων ΒΔ/ΔΓ. Στο 1/7 είναι 2, όχι 2/3.'],
+    ['Όταν x = y = z = 2, το εσωτερικό τρίγωνο είναι το 1/7 του τριγώνου.', true, 'Σωστό (Δραστηριότητα 1).'],
+    ['Όσο μεγαλώνουν οι λόγοι, τόσο μικραίνει το εσωτερικό τρίγωνο.', false, 'Λάθος. Με ίσους λόγους k, το εμβαδόν μηδενίζεται στο k = 1 και μεγαλώνει προς τις δύο μεριές (Δραστηριότητα 4).'],
+    ['Αν xyz = 1, το εσωτερικό τρίγωνο εξαφανίζεται, όπως λέει το θεώρημα του Ceva.', true, 'Σωστό (Δραστηριότητα 5).'],
+    ['Ο Routh ήταν Γάλλος γεωμέτρης του 17ου αιώνα.', false, 'Λάθος. Γεννήθηκε στον Καναδά (1831) και δίδαξε στο Κέιμπριτζ. Το θεώρημα δημοσιεύτηκε το 1896.'],
+    ['Στον χαρταετό (x = 1, y = 3, z = 2, εμβαδόν 2400 cm²) το κόκκινο τρίγωνο έχει 400 cm².', false, 'Λάθος. Ο λόγος είναι 25/250 = 1/10, άρα 240 cm² (Δραστηριότητα 3).'],
+    ['Με ίσους λόγους, το εσωτερικό τρίγωνο πιάνει το 1/4 όταν k = φ², το τετράγωνο του χρυσού λόγου.', true, 'Σωστό (Δραστηριότητα 9).']
+  ];
+  var box = document.getElementById('claims');
+  box.innerHTML = CL.map(function(c, i){
+    return '<div class="claim"><div><b>' + (i+1) + '.</b> ' + c[0] + '</div>' +
+      '<select id="cl' + i + '" aria-label="Ισχυρισμός ' + (i+1) + '"><option value="">—</option><option value="1">Σωστό</option><option value="0">Λάθος</option></select>' +
+      '<div class="cf" id="clf' + i + '"></div></div>';
+  }).join('');
+  window.checkClaims = function(){
+    var ok = 0, done = 0;
+    CL.forEach(function(c, i){
+      var v = document.getElementById('cl' + i).value, f = document.getElementById('clf' + i);
+      if (v === ''){ f.textContent = ''; return; }
+      done++;
+      var right = (v === '1') === c[1]; if (right) ok++;
+      f.textContent = (right ? '✔ ' : '✘ ') + c[2];
+      f.style.color = right ? '#2b8a3e' : '#c92a2a';
+    });
+    var t = document.getElementById('claimsf');
+    t.textContent = done ? ok + ' σωστές στις ' + done + (done < CL.length ? ' (απαντήσατε ' + done + ' από ' + CL.length + ')' : '') : 'Επιλέξτε Σωστό ή Λάθος σε κάθε πρόταση.';
+    t.className = 'fb ' + (done && ok === done ? 'ok' : 'no');
+  };
+
+  /* ---------- Εκτύπωση μέσα στο claude.ai ---------- */
+  var embedded = false; try { embedded = window.top !== window.self; } catch (e) { embedded = true; }
+  if (embedded){
+    document.querySelectorAll('header .btns button').forEach(function(b){ b.hidden = true; });
+    var hm = document.querySelector('a.home'); if (hm) hm.hidden = true;
+    var n = document.createElement('span'); n.style.cssText = 'font-size:14px;opacity:.9';
+    n.textContent = 'Για εκτύπωση ή PDF, ανοίξτε το τοπικό αρχείο html στον φυλλομετρητή σας.';
+    document.querySelector('header .btns').appendChild(n);
+  }
+
+  /* ---------- Αξιολόγηση ---------- */
+  var CRIT = [['sci','Επιστημονική πληρότητα'],['ped','Παιδαγωγική αξία'],['eff','Διδακτική αποτελεσματικότητα']];
+  var score = {sci:0, ped:0, eff:0};
+  document.querySelectorAll('#review .crit').forEach(function(c){
+    var k = c.getAttribute('data-k'), st = c.querySelector('.stars');
+    for (var i = 1; i <= 5; i++){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = '★'; b.setAttribute('aria-label', i + ' από 5'); b.dataset.v = i;
+      b.addEventListener('click', function(){ score[k] = +this.dataset.v; paint(); });
+      st.appendChild(b);
+    }
+  });
+  function paint(){
+    document.querySelectorAll('#review .crit').forEach(function(c){
+      var k = c.getAttribute('data-k');
+      c.querySelectorAll('.stars button').forEach(function(b){ b.classList.toggle('on', +b.dataset.v <= score[k]); });
+    });
+  }
+  function norm(t){ return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ'); }
+  var BAD = /(^|[^a-zα-ω])(μαλακ|γαμ(ω|ησ|ιε|ιο|ημεν|ατε|ιολ|ιεσ)|πουταν|πουστ|αρχιδ|σκατ|παπαρ|μουνι|μουνο|ηλιθι|βλακ|καριολ|κερατα|κωλο|κωλε|ψοφ|τζουτζ|στοκο|ζωον|ζωο |χεστ|malak|gam(w|o|is|ie)|poutan|pousti|arxid|skata|vlak|ilithi|fuck|shit|bitch|idiot|stupid|asshole|dick|bastard)/;
+  function isBad(t){ return BAD.test(' ' + norm(t) + ' '); }
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function msg(t, ok){ var m = document.getElementById('rvMsg'); m.textContent = t; m.className = 'rvmsg ' + (ok ? 'ok' : 'no'); }
+  function fmt1(x){ return x.toFixed(1).replace('.', ','); }
+
+  var db = null, me = null, isOwner = false, rows = [];
+  function render(){
+    var list = document.getElementById('rvList'), st = document.getElementById('rvStats');
+    var avg = CRIT.map(function(c){ var v = rows.map(function(r){ return +r.d[c[0]] || 0; }).filter(function(x){ return x > 0; }); return v.length ? v.reduce(function(a,b){ return a+b; }, 0) / v.length : 0; });
+    st.innerHTML = '<div><b>' + rows.length + '</b><span>αξιολογήσεις</span></div>' + CRIT.map(function(c, i){ return '<div><b>' + (avg[i] ? fmt1(avg[i]) + ' / 5' : '–') + '</b><span>' + c[1] + '</span></div>'; }).join('');
+    if (!rows.length){ list.innerHTML = '<p style="color:var(--mut)">Δεν υπάρχουν ακόμα αξιολογήσεις. Γράψτε την πρώτη.</p>'; return; }
+    list.innerHTML = rows.map(function(r){
+      var d = r.d, when = d.at ? new Date(d.at).toLocaleDateString('el-GR', {day:'numeric', month:'long', year:'numeric'}) : '';
+      var com = CRIT.map(function(c){ return d['c_' + c[0]] ? '<p><b>' + c[1] + ':</b> ' + esc(d['c_' + c[0]]) + '</p>' : ''; }).join('') + (d.gen ? '<p><b>Γενικά:</b> ' + esc(d.gen) + '</p>' : '');
+      return '<div class="rv"><div class="meta"><span>Ανώνυμη αξιολόγηση' + (r.id === me ? ' · <b>η δική σας</b>' : '') + '</span><span>' + esc(when) + '</span></div>' +
+        '<div class="sc">' + CRIT.map(function(c){ var v = +d[c[0]] || 0; return c[1] + ': <b>' + '★'.repeat(v) + '☆'.repeat(5 - v) + '</b>'; }).join(' · ') + '</div>' + com +
+        (isOwner ? '<button type="button" class="del" data-id="' + esc(r.id) + '">Διαγραφή</button>' : '') + '</div>';
+    }).join('');
+  }
+  document.getElementById('rvList').addEventListener('click', function(e){
+    var b = e.target.closest('.del'); if (!b || !db) return;
+    if (!b.classList.contains('sure')){ b.classList.add('sure'); b.textContent = 'Σίγουρα; Πατήστε ξανά'; setTimeout(function(){ if (b.isConnected){ b.classList.remove('sure'); b.textContent = 'Διαγραφή'; } }, 4000); return; }
+    b.disabled = true; b.textContent = 'Διαγράφεται…';
+    db.doc('reviews/' + b.dataset.id).delete().catch(function(){ b.disabled = false; b.textContent = 'Δεν διαγράφηκε. Ξαναδοκιμάστε'; });
+  });
+
+  document.getElementById('rvForm').addEventListener('submit', function(e){
+    e.preventDefault(); if (!db || !me) return;
+    if (!score.sci || !score.ped || !score.eff){ msg('Βάλτε αστέρια και στα τρία κριτήρια.', false); return; }
+    if (!document.getElementById('rv_ok').checked){ msg('Επιβεβαιώστε ότι η αξιολόγησή σας είναι ευγενική.', false); return; }
+    var data = {sci:score.sci, ped:score.ped, eff:score.eff, at:new Date().toISOString()};
+    var texts = ['sci','ped','eff'].map(function(k){ return document.getElementById('rv_' + k).value.trim(); }).concat(document.getElementById('rv_gen').value.trim());
+    if (texts.some(isBad)){ msg('Το κείμενο περιέχει εκφράσεις που δεν ταιριάζουν σε μια αξιολόγηση. Διατυπώστε το διαφορετικά, με σεβασμό.', false); return; }
+    data.c_sci = texts[0]; data.c_ped = texts[1]; data.c_eff = texts[2]; data.gen = texts[3];
+    var btn = document.getElementById('rvSubmit'); btn.disabled = true;
+    db.doc('reviews/' + me).set(data).then(function(){ msg('Ευχαριστούμε! Η αξιολόγησή σας αποθηκεύτηκε.', true); document.getElementById('rvDeleteMine').hidden = false; })
+      .catch(function(err){
+        if (err && err.code === 'invalid_argument'){ document.getElementById('rvForm').hidden = true; document.getElementById('rvReadonly').hidden = false; }
+        else if (err && err.code === 'quota_exceeded') msg('Ο χώρος για αξιολογήσεις γέμισε. Ενημερώστε τον κάτοχο του σεναρίου.', false);
+        else msg('Δεν αποθηκεύτηκε. Ελέγξτε τη σύνδεση και ξαναδοκιμάστε.', false);
+      }).then(function(){ btn.disabled = false; });
+  });
+  document.getElementById('rvDeleteMine').addEventListener('click', function(){
+    var b = this; if (!db || !me) return;
+    if (!b.dataset.sure){ b.dataset.sure = '1'; b.textContent = 'Σίγουρα; Πατήστε ξανά'; return; }
+    db.doc('reviews/' + me).delete().then(function(){ b.hidden = true; delete b.dataset.sure; b.textContent = 'Διαγραφή της αξιολόγησής μου'; score = {sci:0, ped:0, eff:0}; paint(); ['sci','ped','eff','gen'].forEach(function(k){ document.getElementById('rv_' + k).value = ''; }); msg('Η αξιολόγησή σας διαγράφηκε.', true); });
+  });
+
+  function fillMine(){
+    var r = rows.filter(function(x){ return x.id === me; })[0]; if (!r) return;
+    var d = r.d; score = {sci:+d.sci || 0, ped:+d.ped || 0, eff:+d.eff || 0}; paint();
+    ['sci','ped','eff'].forEach(function(k){ document.getElementById('rv_' + k).value = d['c_' + k] || ''; });
+    document.getElementById('rv_gen').value = d.gen || '';
+    document.getElementById('rvDeleteMine').hidden = false;
+    document.getElementById('rvSubmit').textContent = 'Ενημέρωση αξιολόγησης';
+  }
+
+  if (window.claude && window.claude.use){
+    Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function(res){
+      db = res[0]; var user = res[1]; if (!db) return;
+      document.getElementById('rvOffline').hidden = true;
+      return Promise.all([user ? user.id() : null, user ? user.isOwner() : false, user && user.can ? user.can('data.write') : null]).then(function(v){
+        me = v[0]; isOwner = !!v[1];
+        if (isOwner) document.getElementById('rvOwner').hidden = false;
+        if (me && v[2] !== false) document.getElementById('rvForm').hidden = false; else document.getElementById('rvReadonly').hidden = false;
+        var first = true, timer = setTimeout(function(){ document.getElementById('rvList').innerHTML = '<p style="color:var(--mut)">Οι αξιολογήσεις δεν φορτώθηκαν ακόμα. Ελέγξτε τη σύνδεσή σας.</p>'; }, 10000);
+        db.collection('reviews').orderBy('at', 'desc').onSnapshot(function(snap){
+          if (!snap.metadata.fromCache) clearTimeout(timer);
+          rows = snap.docs.map(function(d){ return {id:d.id, d:d.data() || {}}; });
+          render(); if (first && rows.length){ fillMine(); first = false; }
+        }, function(){ clearTimeout(timer); document.getElementById('rvList').innerHTML = '<p style="color:var(--mut)">Οι αξιολογήσεις δεν είναι διαθέσιμες αυτή τη στιγμή.</p>'; });
+      });
+    }).catch(function(){});
+  }
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var WHY = ['Ορισμός ή συμβολισμός','Διαμέριση: το εμβαδόν του όλου είναι το άθροισμα των κομματιών','Θεώρημα του Μενελάου','Πράξεις με λόγους','Τρίγωνα με ίδιο ύψος: λόγος εμβαδών = λόγος βάσεων','Πολλαπλασιασμός λόγων','Ο ίδιος συλλογισμός κυκλικά','Αφαίρεση και αλγεβρικές πράξεις'];
+  var ST = [
+    {t:'Έστω Κ = ΑΔ ∩ ΒΕ, Λ = ΒΕ ∩ ΓΖ, Μ = ΓΖ ∩ ΑΔ, και x = ΒΔ/ΔΓ, y = ΓΕ/ΕΑ, z = ΑΖ/ΖΒ.', w:0},
+    {t:'Το ΑΒΓ χωρίζεται στα τρίγωνα ΑΒΚ, ΒΓΛ, ΓΑΜ και στο εσωτερικό ΚΛΜ.', w:1},
+    {t:'Στο τρίγωνο ΑΔΓ με την ευθεία Β–Κ–Ε: (ΑΚ/ΚΔ)·(ΔΒ/ΒΓ)·(ΓΕ/ΕΑ) = 1.', w:2},
+    {t:'Αφού ΔΒ/ΒΓ = x/(x + 1), βρίσκουμε ΑΚ/ΚΔ = (x + 1)/(xy), άρα ΑΚ/ΑΔ = (x + 1)/(xy + x + 1).', w:3},
+    {t:'(ΑΒΔ)/(ΑΒΓ) = ΒΔ/ΒΓ = x/(x + 1) και (ΑΒΚ)/(ΑΒΔ) = ΑΚ/ΑΔ.', w:4},
+    {t:'Πολλαπλασιάζουμε: (ΑΒΚ)/(ΑΒΓ) = x/(xy + x + 1).', w:5},
+    {t:'Με τον ίδιο τρόπο (ΒΓΛ)/(ΑΒΓ) = y/(yz + y + 1) και (ΓΑΜ)/(ΑΒΓ) = z/(zx + z + 1).', w:6},
+    {t:'Άρα (ΚΛΜ)/(ΑΒΓ) = 1 − x/(xy + x + 1) − y/(yz + y + 1) − z/(zx + z + 1), που με πράξεις γίνεται (xyz − 1)²/[(xy + x + 1)(yz + y + 1)(zx + z + 1)]. ∎', w:7},
+    {t:'Τα τρία εξωτερικά τρίγωνα ΑΒΚ, ΒΓΛ, ΓΑΜ έχουν πάντα ίσα εμβαδά, άρα αρκεί να υπολογίσουμε το ένα.', w:-1}
+  ];
+  var LET = ['◆','●','■','▲','★','♥','♣','✿','☀'];
+  var START = [6,2,8,0,4,7,1,5,3];                 // σταθερή αρχική ανάμειξη (ίδια με την εκτύπωση)
+  var order, out, why;
+  function L(i){ return LET[START.indexOf(i)]; }   // γράμμα = θέση στην αρχική ανάμειξη
+  function init(perm){ order = perm.slice(); out = {}; why = {}; draw(); }
+  function opts(i){ return '<option value="">— διαλέξτε —</option>' + WHY.map(function(w, k){ return '<option value="' + k + '"' + (why[i] === k ? ' selected' : '') + '>' + w + '</option>'; }).join(''); }
+  function draw(){
+    var ul = document.getElementById('pfList');
+    ul.innerHTML = order.map(function(i, pos){
+      return '<li data-i="' + i + '" class="' + (out[i] ? 'out' : '') + '"><span class="let">' + L(i) + '</span><div><div class="txt">' + ST[i].t + '</div>' +
+        '<div class="why"><label><input type="checkbox" data-o="' + i + '"' + (out[i] ? ' checked' : '') + '> δεν ανήκει</label>' +
+        (out[i] ? '' : '<label>Αιτιολόγηση: <select data-w="' + i + '">' + opts(i) + '</select></label>') + '</div><div class="pnote" id="pn' + i + '"></div></div>' +
+        '<div class="mv"><button type="button" class="alt" data-u="' + pos + '" aria-label="Πάνω"' + (pos ? '' : ' disabled') + '>↑</button><button type="button" class="alt" data-d="' + pos + '" aria-label="Κάτω"' + (pos < order.length - 1 ? '' : ' disabled') + '>↓</button></div></li>';
+    }).join('');
+    document.getElementById('pfMsg').textContent = '';
+  }
+  var ul = document.getElementById('pfList');
+  ul.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var p = b.dataset.u !== undefined ? +b.dataset.u : +b.dataset.d, q = b.dataset.u !== undefined ? p - 1 : p + 1;
+    if (q < 0 || q >= order.length) return;
+    var t = order[p]; order[p] = order[q]; order[q] = t; draw();
+    var btn = ul.querySelector('[data-' + (b.dataset.u !== undefined ? 'u' : 'd') + '="' + q + '"]'); if (btn && !btn.disabled) btn.focus();
+  });
+  ul.addEventListener('change', function(e){
+    var t = e.target;
+    if (t.dataset.o !== undefined){ out[t.dataset.o] = t.checked; draw(); }
+    else if (t.dataset.w !== undefined){ why[t.dataset.w] = t.value === '' ? undefined : +t.value; }
+  });
+  window.pfCheck = function(){
+    var kept = order.filter(function(i){ return !out[i]; });
+    var outOk = out[8] === true && Object.keys(out).filter(function(k){ return out[k]; }).length === 1;
+    var seqOk = kept.length === 8 && kept.every(function(i, k){ return i === k; });
+    var wOk = 0, wDone = 0;
+    order.forEach(function(i){
+      var li = ul.querySelector('li[data-i="' + i + '"]'), pn = document.getElementById('pn' + i);
+      li.classList.remove('good','bad'); pn.textContent = '';
+      if (out[i]){ li.classList.add(i === 8 ? 'good' : 'bad'); pn.textContent = i === 8 ? '✔ Σωστά, δεν ανήκει.' : '✘ Αυτό το βήμα χρειάζεται στην απόδειξη.'; pn.style.color = i === 8 ? '#2b8a3e' : '#c92a2a'; return; }
+      if (i === 8){ li.classList.add('bad'); pn.textContent = '✘ Είναι αλήθεια αυτό; Δοκιμάστε στο Εργαστήριο.'; pn.style.color = '#c92a2a'; return; }
+      if (why[i] !== undefined){ wDone++; if (why[i] === ST[i].w){ wOk++; } else { pn.textContent = '✘ Ξανασκεφτείτε την αιτιολόγηση.'; pn.style.color = '#c92a2a'; } }
+      var k = kept.indexOf(i), okPos = kept.length === 8 && k === i;
+      li.classList.add(okPos ? 'good' : 'bad');
+    });
+    var m = document.getElementById('pfMsg'), parts = [];
+    parts.push(seqOk ? 'Η σειρά είναι σωστή.' : 'Η σειρά θέλει ακόμα δουλειά (πράσινες οι καρτέλες στη σωστή θέση).');
+    parts.push(outOk ? 'Βρήκατε την παρείσακτη καρτέλα.' : 'Η παρείσακτη καρτέλα δεν έχει βρεθεί.');
+    parts.push('Αιτιολογήσεις: ' + wOk + ' σωστές από 8' + (wDone < 8 ? ' (συμπληρώσατε ' + wDone + ')' : '') + '.');
+    m.textContent = parts.join(' '); m.className = 'fb ' + (seqOk && outOk && wOk === 8 ? 'ok' : 'no');
+    if (seqOk && outOk && wOk === 8) m.textContent = '✔ Τέλεια! Η απόδειξη στέκει, βήμα βήμα. ' + m.textContent;
+  };
+  window.pfReset = function(){
+    var a = ST.map(function(_, i){ return i; });
+    do { for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } } while (a.every(function(v, k){ return v === k; }));
+    init(a);
+  };
+  // έκδοση για εκτύπωση και απαντήσεις
+  document.getElementById('pfPrint').innerHTML = '<table><tr><th>Καρτέλα</th><th>Βήμα</th><th>Σειρά (1–8) ή «Χ»</th><th>Αιτιολόγηση (αριθμός)</th></tr>' +
+    START.map(function(i){ return '<tr><td><b>' + L(i) + '</b></td><td>' + ST[i].t + '</td><td></td><td></td></tr>'; }).join('') + '</table>' +
+    '<p style="font-size:13px">Αιτιολογήσεις για να διαλέξετε: ' + WHY.map(function(w, k){ return '(' + (k+1) + ') ' + w; }).join(' · ') + '</p>';
+  document.getElementById('pfAns').innerHTML = '<p>Σωστή σειρά των καρτελών: <b>' + ST.slice(0, 8).map(function(_, i){ return L(i); }).join(' → ') + '</b>. Η καρτέλα <b>' + L(8) + '</b> δεν ανήκει.</p><ol>' +
+    ST.slice(0, 8).map(function(st, i){ return '<li>' + st.t + ' <i>(' + WHY[st.w] + ')</i></li>'; }).join('') + '</ol>';
+  init(START);
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var bT = document.getElementById('audT'), bS = document.getElementById('audS');
+  function apply(t, sv, save){
+    document.body.classList.toggle('hide-t', !t); document.body.classList.toggle('hide-s', !sv);
+    bT.setAttribute('aria-pressed', t ? 'true' : 'false'); bS.setAttribute('aria-pressed', sv ? 'true' : 'false');
+    var first = true; document.querySelectorAll('main > section').forEach(function(sec){ sec.classList.remove('first-vis'); if (first && getComputedStyle(sec).display !== 'none'){ sec.classList.add('first-vis'); first = false; } });
+    if (save){ try { localStorage.setItem('roAud', (t ? 't' : '') + (sv ? 's' : '')); } catch (e) {} }
+  }
+  var t = true, sv = true, h = (location.hash || '').toLowerCase();
+  if (h === '#mathites'){ t = false; }
+  else if (h === '#ekpaideftikos'){ sv = false; }
+  else { try { var v = localStorage.getItem('roAud'); if (v !== null){ t = v.indexOf('t') >= 0; sv = v.indexOf('s') >= 0; } } catch (e) {} }
+  apply(t, sv, false);
+  bT.addEventListener('click', function(){ t = !t; apply(t, sv, true); });
+  bS.addEventListener('click', function(){ sv = !sv; apply(t, sv, true); });
+})();
+</script>
+<!--BOITHOS-->
+<style id="bo-css">
+#bo-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9000;display:flex;align-items:center;gap:8px;background:#073d47;color:#fff;border:0;border-radius:999px;padding:12px 18px 12px 14px;font:inherit;font-size:15.5px;font-weight:700;box-shadow:0 6px 22px rgba(7,61,71,.35);cursor:pointer}
+#bo-fab:hover{background:#0b5563}
+#bo-fab svg{width:22px;height:22px}
+#bo-panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9001;width:min(420px,calc(100vw - 32px));height:min(640px,calc(100vh - 32px));background:#fff;border:1px solid #cfd8dc;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;font-size:15px;line-height:1.5;color:#1d2330}
+#bo-panel[hidden]{display:none!important}
+#bo-head{background:#073d47;color:#fff;padding:12px 14px 0}
+#bo-head .bo-top{display:flex;align-items:center;gap:8px}
+#bo-head b{font-size:16.5px;flex:1;min-width:0}
+#bo-head .bo-x{background:transparent;border:0;color:#fff;font-size:22px;line-height:1;padding:2px 8px;cursor:pointer;border-radius:8px}
+#bo-head .bo-sub{font-size:12.5px;opacity:.85;margin:2px 0 8px}
+#bo-who{display:flex;gap:6px;margin:0 0 10px}
+#bo-who button{flex:1;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 8px;font:inherit;font-size:13.5px;cursor:pointer}
+#bo-who button[aria-pressed=true]{background:#fff;color:#073d47;font-weight:700}
+#bo-tabs{display:flex;gap:2px}
+#bo-tabs button{flex:1;background:transparent;color:#cde7eb;border:0;border-bottom:3px solid transparent;padding:8px 4px;font:inherit;font-size:14px;cursor:pointer;border-radius:0}
+#bo-tabs button[aria-selected=true]{color:#fff;border-bottom-color:#ffd43b;font-weight:700}
+#bo-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px}
+#bo-body h5{margin:12px 0 6px;font-size:14.5px;color:#073d47}
+#bo-body select,#bo-body input[type=text],#bo-body textarea{font:inherit;font-size:15px;width:100%;border:1px solid #b7c0cc;border-radius:10px;padding:7px 10px;background:#fff;color:#1d2330}
+.bo-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.bo-chips button{background:#e6f4f6;color:#073d47;border:1px solid #b6dde3;border-radius:999px;padding:6px 11px;font:inherit;font-size:13.5px;cursor:pointer}
+.bo-chips button:hover{background:#d0ebef}
+.bo-card{background:#f8fafb;border:1px solid #e1e7ea;border-left:4px solid #0b7285;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:14.5px}
+.bo-card.t{border-left-color:#e8590c}
+.bo-card.w{border-left-color:#f59f00;background:#fffaf0}
+.bo-card .lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5e6678;margin-bottom:3px}
+.bo-card ul{margin:4px 0;padding-left:18px}
+.bo-mask{display:inline-block;min-width:2.2em;border-bottom:2px dashed #e8590c;color:transparent;user-select:none}
+.bo-steps{display:flex;gap:6px;margin:8px 0}
+.bo-steps button{flex:1;background:#0b7285;color:#fff;border:0;border-radius:10px;padding:8px 6px;font:inherit;font-size:13.5px;cursor:pointer}
+.bo-steps button:disabled{background:#adb5bd;cursor:default}
+.bo-chat{display:flex;flex-direction:column;gap:8px}
+.bo-msg{max-width:92%;padding:8px 12px;border-radius:14px;font-size:14.5px;white-space:normal;overflow-wrap:anywhere}
+.bo-msg.u{align-self:flex-end;background:#073d47;color:#fff;border-bottom-right-radius:4px}
+.bo-msg.a{align-self:flex-start;background:#f1f3f5;border-bottom-left-radius:4px}
+.bo-msg.s{align-self:center;background:#fff4e6;color:#8a4b08;font-size:13px;text-align:center}
+#bo-form{display:flex;gap:6px;border-top:1px solid #e1e7ea;padding:10px 14px;background:#fff}
+#bo-form textarea{flex:1;min-width:0;resize:none;height:44px;font:inherit;font-size:15px;border:1px solid #b7c0cc;border-radius:10px;padding:8px 10px}
+#bo-form button{background:#e8590c;color:#fff;border:0;border-radius:10px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
+#bo-form button:disabled{background:#adb5bd}
+#bo-form[hidden]{display:none!important}
+.bo-note{font-size:12.5px;color:#5e6678;margin:6px 0}
+.bo-res a{color:#0b7285;font-weight:700;text-decoration:none}
+.bo-res .bo-card{border-left-color:var(--c,#0b7285)}
+.bo-flash{outline:3px solid #ffd43b;outline-offset:4px;transition:outline-color 1.2s}
+@media (max-width:520px){#bo-panel{right:0;bottom:0;width:100vw;height:100%;border-radius:0}#bo-fab span{display:none}#bo-fab{padding:13px}}
+@media print{#bo-fab,#bo-panel{display:none!important}}
+</style>
+<script>
+(function(){
+  'use strict';
+  if (document.getElementById('bo-fab')) return;
+  // ---------- Λεξιλόγιο (κοινό για όλη τη συλλογή) ----------
+  var GLOSS = [
+    ['διάμεσος', 'Το τμήμα από μια κορυφή τριγώνου ως το μέσο της απέναντι πλευράς. Οι τρεις διάμεσοι περνούν από το βαρύκεντρο.'],
+    ['ύψος', 'Το κάθετο τμήμα από μια κορυφή στην ευθεία της απέναντι πλευράς. Τα τρία ύψη (ή οι προεκτάσεις τους) περνούν από το ορθόκεντρο.'],
+    ['διχοτόμος', 'Η ημιευθεία που χωρίζει μια γωνία σε δύο ίσες. Οι τρεις διχοτόμοι τριγώνου περνούν από το έγκεντρο.'],
+    ['μεσοκάθετος', 'Η ευθεία που είναι κάθετη σε ένα τμήμα και περνά από το μέσο του. Κάθε σημείο της ισαπέχει από τα άκρα του τμήματος.'],
+    ['βαρύκεντρο', 'Το σημείο τομής των διαμέσων. Χωρίζει κάθε διάμεσο σε λόγο 2 : 1 από την κορυφή.'],
+    ['ορθόκεντρο', 'Το σημείο τομής των υψών ενός τριγώνου.'],
+    ['περίκεντρο', 'Το κέντρο του περιγεγραμμένου κύκλου: τομή των μεσοκαθέτων, ισαπέχει από τις τρεις κορυφές.'],
+    ['έγκεντρο', 'Το κέντρο του εγγεγραμμένου κύκλου: τομή των διχοτόμων, ισαπέχει από τις τρεις πλευρές.'],
+    ['εγγεγραμμένο', 'Ένα πολύγωνο είναι εγγεγραμμένο σε κύκλο όταν όλες οι κορυφές του είναι πάνω στον κύκλο.'],
+    ['περιγεγραμμένο', 'Ένα πολύγωνο είναι περιγεγραμμένο σε κύκλο όταν όλες οι πλευρές του εφάπτονται στον κύκλο.'],
+    ['εφαπτομένη', 'Ευθεία που έχει με τον κύκλο ένα μόνο κοινό σημείο. Είναι κάθετη στην ακτίνα σε εκείνο το σημείο.'],
+    ['χορδή', 'Ευθύγραμμο τμήμα με άκρα πάνω στον κύκλο. Η μεγαλύτερη χορδή είναι η διάμετρος.'],
+    ['εγγεγραμμένη γωνία', 'Γωνία με κορυφή πάνω στον κύκλο και πλευρές που τον τέμνουν. Ισούται με το μισό της αντίστοιχης επίκεντρης.'],
+    ['εγγράψιμο', 'Τετράπλευρο που οι κορυφές του βρίσκονται σε κύκλο. Ισοδύναμα: οι απέναντι γωνίες του είναι παραπληρωματικές.'],
+    ['δύναμη σημείου', 'Για σημείο Ρ και κύκλο (Ο, ρ): ΟΡ² − ρ². Αν από το Ρ περνά τέμνουσα που κόβει τον κύκλο στα Α, Β, τότε ΡΑ · ΡΒ = |ΟΡ² − ρ²|.'],
+    ['συνευθειακά', 'Σημεία που βρίσκονται πάνω στην ίδια ευθεία. Έλεγχος: ίσες κλίσεις ή μηδενικό εμβαδόν τριγώνου.'],
+    ['συντρέχουσες', 'Ευθείες που περνούν όλες από το ίδιο σημείο.'],
+    ['όμοια τρίγωνα', 'Τρίγωνα με ίσες γωνίες και ανάλογες πλευρές. Αρκούν δύο ίσες γωνίες για να είναι όμοια.'],
+    ['λόγος', 'Το πηλίκο δύο ομοειδών μεγεθών, π.χ. ΑΒ/ΒΓ. Δεν έχει μονάδα μέτρησης.'],
+    ['αναλογία', 'Ισότητα δύο λόγων, α/β = γ/δ. Τότε αδ = βγ («χιαστί»).'],
+    ['εμβαδόν', 'Το μέτρο της επιφάνειας ενός σχήματος. Τρίγωνο: βάση × ύψος / 2.'],
+    ['περίμετρος', 'Το άθροισμα των μηκών των πλευρών ενός πολυγώνου.'],
+    ['πυθαγόρειο', 'Σε ορθογώνιο τρίγωνο, το τετράγωνο της υποτείνουσας ισούται με το άθροισμα των τετραγώνων των κάθετων πλευρών: α² = β² + γ².'],
+    ['κλίση', 'Για ευθεία από τα (x₁, y₁), (x₂, y₂): λ = (y₂ − y₁)/(x₂ − x₁). Παράλληλες ευθείες έχουν ίσες κλίσεις.'],
+    ['απόσταση σημείου από ευθεία', 'Το μήκος του κάθετου τμήματος από το σημείο στην ευθεία. Για Αx + Βy + Γ = 0: |Αx₀ + Βy₀ + Γ| / √(Α² + Β²).'],
+    ['ισόπλευρο', 'Τρίγωνο με τρεις ίσες πλευρές· όλες οι γωνίες του είναι 60°.'],
+    ['ισοσκελές', 'Τρίγωνο με δύο ίσες πλευρές· οι γωνίες της βάσης του είναι ίσες.'],
+    ['παραλληλόγραμμο', 'Τετράπλευρο με τις απέναντι πλευρές παράλληλες. Οι διαγώνιοί του διχοτομούνται.'],
+    ['κυρτό', 'Ένα πολύγωνο είναι κυρτό όταν το τμήμα ανάμεσα σε δύο οποιαδήποτε σημεία του μένει μέσα του.'],
+    ['τριγωνοποίηση', 'Χωρισμός ενός πολυγώνου σε τρίγωνα με διαγωνίους που δεν τέμνονται. Ένα n-γωνο δίνει n − 2 τρίγωνα.'],
+    ['απαγωγή σε άτοπο', 'Υποθέτουμε το αντίθετο από αυτό που θέλουμε να δείξουμε και καταλήγουμε σε κάτι αδύνατο.'],
+    ['περιστερώνα', 'Αρχή του περιστερώνα: αν βάλουμε περισσότερα από n αντικείμενα σε n κουτιά, κάποιο κουτί έχει τουλάχιστον δύο.'],
+    ['μέσο', 'Το σημείο που χωρίζει ένα τμήμα σε δύο ίσα. Με συντεταγμένες: ((x₁ + x₂)/2, (y₁ + y₂)/2).'],
+    ['θεώρημα των μέσων', 'Το τμήμα που ενώνει τα μέσα δύο πλευρών τριγώνου είναι παράλληλο στην τρίτη και ίσο με το μισό της.'],
+    ['πολική', 'Για σημείο (x₀, y₀) και κύκλο x² + y² = ρ², η ευθεία x₀x + y₀y = ρ². Αν το σημείο είναι έξω από τον κύκλο, ενώνει τα σημεία επαφής των εφαπτομένων του.'],
+    ['μενελάου', 'Θεώρημα του Μενελάου: μια ευθεία κόβει τις (προεκτάσεις των) πλευρών τριγώνου έτσι ώστε το γινόμενο τριών λόγων να είναι 1.'],
+    ['ceva', 'Θεώρημα του Ceva: τρεις ευθείες από τις κορυφές τριγώνου συντρέχουν ακριβώς όταν το γινόμενο τριών λόγων πάνω στις πλευρές είναι 1.'],
+    ['συμμετρία', 'Μετασχηματισμός που αφήνει ένα σχήμα ίδιο: ως προς άξονα (καθρέφτης) ή ως προς κέντρο (στροφή 180°).'],
+    ['στροφή', 'Μετασχηματισμός που περιστρέφει κάθε σημείο γύρω από ένα κέντρο κατά την ίδια γωνία. Διατηρεί μήκη και γωνίες.'],
+    ['όγκος', 'Το μέτρο του χώρου που καταλαμβάνει ένα στερεό. Σφαίρα: (4/3)πR³, κύλινδρος: πr²h.']
+  ];
+  var STOP = {'ελεγξτε':1,'βρειτε':1,'υπολογιστε':1,'εξηγηστε':1,'δειξτε':1,'πατηστε':1,'εργαστηριο':1,'δραστηριοτητα':1,'γραψτε':1,'ποσος':1,'ποσες':1,'ποσοι':1,'ποιος':1,'ποια':1,'ποιες':1,'αυτο':1,'ειναι':1,'οποια':1,'επειδη':1,'πρεπει':1};
+  function norm(s){ return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ'); }
+  function stems(s){ var o = {}; norm(s).split(/[^a-zα-ω0-9]+/).forEach(function(w){ if (w.length >= 5 && !STOP[w]) o[w.slice(0, 5)] = 1; }); return o; }
+  function overlap(a, b){ var n = 0; for (var k in a) if (b[k]) n++; return n; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+
+  // ---------- Τι υπάρχει στη σελίδα ----------
+  var fullTitle = (function(){ var h = document.querySelector('header h1'); if (!h) return document.title; var c = h.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('br'), function(br){ br.replaceWith(' · '); }); return txt(c); })();
+  var story = txt(document.querySelector('#worksheet .story'));
+  var tasks = Array.prototype.map.call(document.querySelectorAll('#worksheet .task'), function(el, i){
+    var ps = Array.prototype.map.call(el.querySelectorAll('p'), txt).join(' ');
+    var chk = el.querySelector('.chk input');
+    return {el:el, i:i, h:txt(el.querySelector('h4')), lvl:txt(el.querySelector('.lvl')), text:ps, chk:chk, proof:el.id === 'proofTask'};
+  });
+  var answers = Array.prototype.slice.call(document.querySelectorAll('#answers .ans'));
+  function sectionList(root, startsWith){ var out = []; if (!root) return out; Array.prototype.forEach.call(root.querySelectorAll('h3'), function(h){ if (txt(h).indexOf(startsWith) === 0){ var n = h.nextElementSibling; while (n && n.tagName !== 'UL' && n.tagName !== 'H3') n = n.nextElementSibling; if (n && n.tagName === 'UL') Array.prototype.forEach.call(n.children, function(li){ out.push({head:txt(li.querySelector('b')), text:txt(li), html:li.innerHTML}); }); } }); return out; }
+  var guide = document.getElementById('guide'), appA = document.getElementById('appA');
+  var mistakes = sectionList(guide, 'Συνηθισμένα λάθη'), prereq = sectionList(guide, 'Προαπαιτούμενα'), goals = (function(){ var o = []; if (!guide) return o; var h = Array.prototype.filter.call(guide.querySelectorAll('h3'), function(x){ return txt(x).indexOf('Μαθησιακοί') === 0; })[0]; var ol = h && h.parentNode.querySelector('h3 + p + ol, h3 + ol'); if (ol) Array.prototype.forEach.call(ol.children, function(li){ o.push(txt(li)); }); return o; })();
+  var support = sectionList(appA, 'Για μαθητές που χρειάζονται'), enrich = sectionList(appA, 'Για μαθητές που θέλουν');
+  var labBtns = Array.prototype.filter.call(document.querySelectorAll('#labbox button'), function(b){ return /preset|setT|nextOrder/.test(b.getAttribute('onclick') || ''); });
+  tasks.forEach(function(t){ t.st = stems(t.h + ' ' + t.text); });
+  mistakes.forEach(function(m){ m.st = stems(m.text); });
+  prereq.forEach(function(m){ m.st = stems(m.text); });
+
+  // ---------- Υποδείξεις ----------
+  function parts(t){ var m = t.text.split(/(?=\([α-ζ]\))/); return m.length > 1 ? m.map(function(s){ return s.trim(); }).filter(Boolean) : []; }
+  function labFor(t){ var q = (t.text.match(/«([^»]+)»/g) || []).map(function(s){ return s.slice(1, -1); }); var out = []; labBtns.forEach(function(b){ var l = txt(b); q.forEach(function(x){ if (norm(l).indexOf(norm(x)) >= 0 || norm(x).indexOf(norm(l)) >= 0) if (out.indexOf(b) < 0) out.push(b); }); }); return out; }
+  function glossFor(s){ var n = norm(s); return GLOSS.filter(function(g){ return n.indexOf(norm(g[0]).slice(0, Math.max(5, Math.min(8, norm(g[0]).length - 1)))) >= 0; }); }
+  function topBy(list, st, k){ return list.map(function(m){ return {m:m, s:overlap(st, m.st)}; }).filter(function(x){ return x.s > 0; }).sort(function(a, b){ return b.s - a.s; }).slice(0, k).map(function(x){ return x.m; }); }
+  function hint1(t){
+    var tx = t.text, h = '';
+    if (t.proof) h = 'Ξεκινήστε από την καρτέλα που λέει <b>τι δίνεται και τι θέλουμε</b>: αυτή πάει πρώτη. Ψάξτε μετά την καρτέλα με το <b>∎</b>: αυτή πάει τελευταία. Για τις ενδιάμεσες, ρωτήστε: «ποια καρτέλα χρησιμοποιεί κάτι που αποδείχτηκε σε άλλη;» Η άλλη πάει πριν.';
+    else if (/Καταγράψτε|καταγράψτε/.test(tx)) h = 'Αυτή η δραστηριότητα είναι <b>πείραμα</b>. Δεν χρειάζεται να ξέρετε την απάντηση από πριν: δοκιμάστε στο Εργαστήριο, σημειώστε τι αλλάζει και τι μένει ίδιο, και μόνο στο τέλος γράψτε την εικασία σας με μία πρόταση.';
+    else if (/Υπολογίστε|Βρείτε|Πόσ|πόσ/.test(tx)) h = 'Γράψτε σε δύο στήλες: <b>τι ξέρετε</b> (όλους τους αριθμούς της εκφώνησης) και <b>τι ζητείται</b>. Κάντε ένα πρόχειρο σχήμα και σημειώστε πάνω του τα δεδομένα. Ποια σχέση ή ποιο θεώρημα συνδέει όσα ξέρετε με αυτό που ζητείται;';
+    else if (/Εξηγήστε|Γιατί|γιατί|Δείξτε|Αποδείξτε/.test(tx)) h = 'Δοκιμάστε πρώτα σε <b>ένα συγκεκριμένο παράδειγμα</b>, με αριθμούς ή στο Εργαστήριο. Όταν δείτε τι συμβαίνει, γράψτε το «γιατί» σε μία πρόταση που αρχίζει με «επειδή…».';
+    else h = 'Διαβάστε την εκφώνηση δύο φορές και υπογραμμίστε τα δεδομένα. Μετά σχεδιάστε ένα πρόχειρο σχήμα.';
+    var p = parts(t); if (p.length > 1) h += '<br><br>Η δραστηριότητα έχει ' + p.length + ' μέρη. Λύστε τα με τη σειρά: συνήθως το καθένα βοηθά το επόμενο.';
+    return h;
+  }
+  function hint2(t){
+    var h = '', lb = labFor(t), gl = glossFor(t.h + ' ' + t.text), pr = topBy(prereq, t.st, 2);
+    if (t.proof){ var first = document.querySelector('#pfAns ol li'); if (first) h += 'Η πρώτη καρτέλα είναι αυτή που ξεκινά: <i>«' + esc(txt(first).replace(/\s*\([^)]*\)\s*$/, '').slice(0, 70)) + '…»</i><br>'; h += 'Η παρείσακτη καρτέλα ισχυρίζεται κάτι <b>γενικό</b> που ακούγεται λογικό. Δοκιμάστε το σε ένα σχήμα του Εργαστηρίου: αν βρείτε έστω ένα σχήμα όπου δεν ισχύει, τη βρήκατε.'; return h; }
+    if (lb.length) h += 'Στο Εργαστήριο, πατήστε: ' + lb.map(function(b, k){ return '<button type="button" class="bo-lab" data-k="' + labBtns.indexOf(b) + '" style="background:#fff;color:#0b7285;border:1px solid #0b7285;border-radius:8px;padding:2px 8px;font:inherit;font-size:13.5px;cursor:pointer;margin:2px">' + esc(txt(b)) + '</button>'; }).join(' ') + '<br>';
+    if (pr.length) h += 'Θα σας χρειαστεί: ' + pr.map(function(p){ return esc(p.text); }).join(' · ') + '<br>';
+    if (gl.length) h += '<ul>' + gl.slice(0, 3).map(function(g){ return '<li><b>' + esc(g[0]) + ':</b> ' + esc(g[1]) + '</li>'; }).join('') + '</ul>';
+    if (!h) h = 'Ξαναδείτε τις προηγούμενες δραστηριότητες: συχνά η μέθοδος είναι ίδια, με άλλους αριθμούς.';
+    return h;
+  }
+  function hint3(t){
+    if (t.proof){ var lis = document.querySelectorAll('#pfAns ol li'); if (lis.length) return 'Η τελευταία καρτέλα είναι: <i>«' + esc(txt(lis[lis.length - 1]).replace(/\s*\([^)]*\)\s*$/, '').slice(0, 90)) + '…»</i>. Δουλέψτε προς τα πίσω: τι χρειάζεται για να ισχύει αυτό;'; return ''; }
+    var a = answers[t.i]; if (!a) return 'Ρωτήστε τον καθηγητή σας.';
+    var c = a.cloneNode(true); var h4 = c.querySelector('h4'); if (h4) h4.remove();
+    var hide = Array.prototype.map.call(c.querySelectorAll('b'), function(b){ return b.textContent.trim(); }).filter(function(x){ return /\d/.test(x) && x.length >= 2; }).sort(function(x, y){ return y.length - x.length; });
+    Array.prototype.forEach.call(c.querySelectorAll('b'), function(b){ var s = document.createElement('span'); s.className = 'bo-mask'; s.textContent = '????'; s.title = 'Αυτό το βρίσκετε εσείς'; b.replaceWith(s); });
+    var walker = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), nodes = [], nd; while ((nd = walker.nextNode())) nodes.push(nd);
+    var RX = /([=⇒≈]\s*)(−?\d+(?:[.,]\d+)?(?:\s*\/\s*\d+(?:[.,]\d+)?)?(?:\s*(?:cm²|cm³|cm|dm|m²|m|km|nm|°))?)(?!\s*\/\s*[^\d\s])(?!\d|[.,]\d)/g;
+    var RX2 = hide.length ? new RegExp('()(' + hide.map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'g') : null;
+    nodes.forEach(function(n){ if (!RX2) return; var v = n.nodeValue; RX2.lastIndex = 0; if (!RX2.test(v)) return; RX2.lastIndex = 0; var frag = document.createDocumentFragment(), last = 0, m;
+      while ((m = RX2.exec(v))){ frag.appendChild(document.createTextNode(v.slice(last, m.index))); var sp = document.createElement('span'); sp.className = 'bo-mask'; sp.textContent = '????'; frag.appendChild(sp); last = m.index + m[0].length; }
+      frag.appendChild(document.createTextNode(v.slice(last))); n.replaceWith(frag); });
+    nodes = []; walker = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); while ((nd = walker.nextNode())) nodes.push(nd);
+    nodes.forEach(function(n){ var v = n.nodeValue; if (!RX.test(v)) return; RX.lastIndex = 0; var frag = document.createDocumentFragment(), last = 0, m;
+      while ((m = RX.exec(v))){ frag.appendChild(document.createTextNode(v.slice(last, m.index) + m[1])); var sp = document.createElement('span'); sp.className = 'bo-mask'; sp.textContent = '????'; frag.appendChild(sp); last = m.index + m[0].length; }
+      frag.appendChild(document.createTextNode(v.slice(last))); n.replaceWith(frag); });
+    var html = c.innerHTML;
+    return '<span class="bo-note">Η πορεία της λύσης. Τα αποτελέσματα είναι κρυμμένα (<span class="bo-mask">????</span>): τα βρίσκετε εσείς.</span><br>' + html;
+  }
+
+  // ---------- Κατάσταση ----------
+  var S = {who: document.body.classList.contains('hide-t') ? 's' : 't', tab: 'help', cur: 0, lvl: 0, chat: [], busy: false};
+  function visibleTask(){ var best = 0, bd = 1e9; tasks.forEach(function(t, i){ var r = t.el.getBoundingClientRect(), d = Math.abs(r.top - 120); if (r.bottom > 0 && d < bd){ bd = d; best = i; } }); return best; }
+
+  // ---------- Δόμηση ----------
+  var fab = document.createElement('button'); fab.id = 'bo-fab'; fab.type = 'button'; fab.className = 'noprint'; fab.setAttribute('aria-label', 'Άνοιγμα του βοηθού');
+  fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l2.5 5L12 17l-2.5-5z" fill="currentColor"/></svg><span>Βοηθός</span>';
+  var pn = document.createElement('div'); pn.id = 'bo-panel'; pn.className = 'noprint'; pn.hidden = true; pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', 'Ψηφιακός βοηθός');
+  pn.innerHTML = '<div id="bo-head"><div class="bo-top"><b>🧭 Ο βοηθός του σεναρίου</b><button type="button" class="bo-x" aria-label="Κλείσιμο">×</button></div><div class="bo-sub">' + esc(fullTitle) + '</div>' +
+    '<div id="bo-who" role="group" aria-label="Ποιος ρωτά"><button type="button" data-w="s">Είμαι μαθητής/τρια</button><button type="button" data-w="t">Είμαι εκπαιδευτικός</button></div>' +
+    '<div id="bo-tabs" role="tablist"><button type="button" role="tab" data-t="help">Υποδείξεις</button><button type="button" role="tab" data-t="gloss">Λεξιλόγιο</button><button type="button" role="tab" data-t="ai">Ρώτα την ΤΝ</button></div></div>' +
+    '<div id="bo-body"></div><form id="bo-form" hidden><textarea id="bo-in" placeholder="Γράψτε την ερώτησή σας…" aria-label="Ερώτηση"></textarea><button type="submit" id="bo-send">Στείλε</button></form>';
+  document.body.appendChild(fab); document.body.appendChild(pn);
+  var body = pn.querySelector('#bo-body'), form = pn.querySelector('#bo-form'), inp = pn.querySelector('#bo-in');
+  function open(){ S.cur = visibleTask(); S.lvl = 0; pn.hidden = false; fab.hidden = true; render(); }
+  function close(){ pn.hidden = true; fab.hidden = false; fab.focus(); }
+  fab.addEventListener('click', open); pn.querySelector('.bo-x').addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !pn.hidden) close(); });
+  pn.querySelector('#bo-who').addEventListener('click', function(e){ var w = e.target.getAttribute('data-w'); if (w){ S.who = w; S.lvl = 0; render(); } });
+  pn.querySelector('#bo-tabs').addEventListener('click', function(e){ var t = e.target.getAttribute('data-t'); if (t){ S.tab = t; render(); } });
+
+  function taskSelect(){ return '<select id="bo-task" aria-label="Δραστηριότητα">' + tasks.map(function(t, i){ return '<option value="' + i + '"' + (i === S.cur ? ' selected' : '') + '>' + esc(t.h) + '</option>'; }).join('') + '</select>'; }
+  function card(lbl, html, cls){ return '<div class="bo-card ' + (cls || '') + '"><span class="lbl">' + lbl + '</span>' + html + '</div>'; }
+  function render(){
+    Array.prototype.forEach.call(pn.querySelectorAll('#bo-who button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-w') === S.who ? 'true' : 'false'); });
+    Array.prototype.forEach.call(pn.querySelectorAll('#bo-tabs button'), function(b){ b.setAttribute('aria-selected', b.getAttribute('data-t') === S.tab ? 'true' : 'false'); });
+    pn.querySelector('#bo-tabs [data-t=help]').textContent = S.who === 't' ? 'Για την τάξη' : 'Υποδείξεις';
+    form.hidden = S.tab !== 'ai';
+    if (S.tab === 'help') renderHelp(); else if (S.tab === 'gloss') renderGloss(); else renderAI();
+  }
+  function renderHelp(){
+    var t = tasks[S.cur], h = taskSelect();
+    if (!t){ body.innerHTML = '<p>Δεν βρέθηκαν δραστηριότητες σε αυτή τη σελίδα.</p>'; return; }
+    if (S.who === 's'){
+      h += '<div class="bo-chips"><button type="button" data-q="what">Δεν καταλαβαίνω τι ζητάει</button><button type="button" data-q="start">Δεν ξέρω από πού να ξεκινήσω</button><button type="button" data-q="diff">Βγάζω άλλο αποτέλεσμα</button><button type="button" data-q="check">Θέλω να ελέγξω την απάντησή μου</button></div>';
+      h += '<div id="bo-out"></div>';
+      h += '<h5>Υποδείξεις, μία μία</h5><div class="bo-steps"><button type="button" data-l="1">1 · Στρατηγική</button><button type="button" data-l="2"' + (S.lvl < 1 ? ' disabled' : '') + '>2 · Εργαλεία</button><button type="button" data-l="3"' + (S.lvl < 2 ? ' disabled' : '') + '>3 · Η πορεία</button></div>';
+      if (S.lvl >= 1) h += card('Υπόδειξη 1 · Στρατηγική', hint1(t));
+      if (S.lvl >= 2) h += card('Υπόδειξη 2 · Τι θα σας χρειαστεί', hint2(t));
+      if (S.lvl >= 3) h += card('Υπόδειξη 3 · Η πορεία της λύσης', hint3(t), 't');
+      h += '<p class="bo-note">Ο βοηθός δεν δίνει έτοιμα αποτελέσματα. Δοκιμάστε πρώτα μόνοι σας· κάθε υπόδειξη ανοίγει την επόμενη.</p>';
+    } else {
+      var a = answers[t.i], ac = a ? a.cloneNode(true) : null; if (ac){ var h4 = ac.querySelector('h4'); if (h4) h4.remove(); }
+      h += card('Επίπεδο', esc(t.lvl || '—'));
+      h += card('Λύση', ac ? ac.innerHTML : '—', 't');
+      var mm = topBy(mistakes, t.st, 2); if (mm.length) h += card('Πιθανά λάθη των μαθητών', '<ul>' + mm.map(function(m){ return '<li>' + m.html + '</li>'; }).join('') + '</ul>', 'w');
+      var lb = labFor(t); if (lb.length) h += card('Στο Εργαστήριο', lb.map(function(b){ return '<button type="button" class="bo-lab" data-k="' + labBtns.indexOf(b) + '" style="background:#fff;color:#0b7285;border:1px solid #0b7285;border-radius:8px;padding:2px 8px;font:inherit;font-size:13.5px;cursor:pointer;margin:2px">' + esc(txt(b)) + '</button>'; }).join(' '));
+      h += '<h5>Για όλη την τάξη</h5>';
+      if (support.length) h += card('Στήριξη', '<ul>' + support.slice(0, 4).map(function(m){ return '<li>' + m.html + '</li>'; }).join('') + '</ul>');
+      if (enrich.length) h += card('Εμβάθυνση', '<ul>' + enrich.slice(0, 4).map(function(m){ return '<li>' + m.html + '</li>'; }).join('') + '</ul>');
+      h += '<div class="bo-chips"><button type="button" data-go="guide">Οδηγός</button><button type="button" data-go="answers">Όλες οι απαντήσεις</button><button type="button" data-go="appA">Διαφοροποίηση</button><button type="button" data-go="appD">ΤΝ στην τάξη</button></div>';
+    }
+    body.innerHTML = h; body.scrollTop = 0;
+  }
+  function quick(q){
+    var t = tasks[S.cur], out = body.querySelector('#bo-out'), h = '';
+    if (q === 'what'){ var p = parts(t); h = p.length ? 'Η δραστηριότητα ζητά ' + p.length + ' πράγματα:<ul>' + p.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>Ξεκινήστε από το πρώτο.' : 'Ξαναγράψτε την ερώτηση με δικά σας λόγια: «μου δίνουν… και θέλουν να βρω…».';
+      var gl = glossFor(t.h + ' ' + t.text); if (gl.length) h += '<br>Λέξεις που ίσως σας δυσκολεύουν:<ul>' + gl.slice(0, 4).map(function(g){ return '<li><b>' + esc(g[0]) + ':</b> ' + esc(g[1]) + '</li>'; }).join('') + '</ul>'; }
+    else if (q === 'start'){ S.lvl = Math.max(S.lvl, 1); renderHelp(); return; }
+    else if (q === 'diff'){ h = 'Ελέγξτε πρώτα τα απλά:<ul><li>Πήρατε όλους τους αριθμούς της εκφώνησης, με τις σωστές μονάδες;</li><li>Στρογγυλέψατε μόνο στο τέλος;</li><li>Γράψατε το δεκαδικό με κόμμα ή τελεία; Ο έλεγχος δέχεται και τα δύο.</li><li>Ξανακάντε τις πράξεις με άλλη σειρά.</li></ul>';
+      var mm = topBy(mistakes, t.st, 2); if (mm.length) h += 'Συχνά λάθη σε αυτό το θέμα:<ul>' + mm.map(function(m){ return '<li>' + m.html + '</li>'; }).join('') + '</ul>'; }
+    else if (q === 'check'){ if (t.chk){ h = 'Γράψτε τον αριθμό σας στο κουτάκι της δραστηριότητας και πατήστε «Έλεγχος». <button type="button" class="bo-goto" style="background:#0b7285;color:#fff;border:0;border-radius:8px;padding:3px 10px;font:inherit;font-size:13.5px;cursor:pointer">Πήγαινέ με εκεί</button>'; }
+      else h = 'Αυτή η δραστηριότητα δεν έχει αυτόματο έλεγχο. Ελέγξτε την απάντησή σας με το Εργαστήριο ή στην καρτέλα «Ρώτα την ΤΝ».';
+      var lb = labFor(t); if (lb.length) h += '<br>Στο Εργαστήριο: ' + lb.map(function(b){ return '<button type="button" class="bo-lab" data-k="' + labBtns.indexOf(b) + '" style="background:#fff;color:#0b7285;border:1px solid #0b7285;border-radius:8px;padding:2px 8px;font:inherit;font-size:13.5px;cursor:pointer;margin:2px">' + esc(txt(b)) + '</button>'; }).join(' '); }
+    out.innerHTML = card('Ο βοηθός', h);
+  }
+  function flash(el){ if (!el) return; el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.add('bo-flash'); setTimeout(function(){ el.classList.remove('bo-flash'); }, 1600); }
+  body.addEventListener('change', function(e){ if (e.target.id === 'bo-task'){ S.cur = +e.target.value; S.lvl = 0; render(); } if (e.target.id === 'bo-gq'){ /* noop */ } });
+  body.addEventListener('input', function(e){ if (e.target.id === 'bo-gq') glossList(e.target.value); });
+  body.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-l')){ S.lvl = Math.max(S.lvl, +b.getAttribute('data-l')); renderHelp(); var cs = body.querySelectorAll('.bo-card'); if (cs.length) cs[cs.length - 1].scrollIntoView({block:'nearest'}); }
+    else if (b.hasAttribute('data-q')) quick(b.getAttribute('data-q'));
+    else if (b.classList.contains('bo-lab')){ var lbn = labBtns[+b.getAttribute('data-k')]; if (lbn){ lbn.click(); flash(document.getElementById('labbox')); } }
+    else if (b.classList.contains('bo-goto')){ var t = tasks[S.cur]; flash(t.el); if (t.chk) setTimeout(function(){ t.chk.focus({preventScroll:true}); }, 400); }
+    else if (b.hasAttribute('data-go')){ var sec = document.getElementById(b.getAttribute('data-go')); if (sec){ if (document.body.classList.contains('hide-t')){ var bt = document.getElementById('audT'); if (bt) bt.click(); } flash(sec); } }
+    else if (b.hasAttribute('data-ask')){ S.tab = 'ai'; render(); inp.value = b.getAttribute('data-ask'); inp.focus(); }
+  });
+  function glossList(q){ var n = norm(q), box = body.querySelector('#bo-gl'); var L = GLOSS.filter(function(g){ return !n || norm(g[0] + ' ' + g[1]).indexOf(n) >= 0; });
+    box.innerHTML = L.length ? L.map(function(g){ return '<div class="bo-card"><b>' + esc(g[0].charAt(0).toUpperCase() + g[0].slice(1)) + '</b><br>' + esc(g[1]) + '</div>'; }).join('') : '<p class="bo-note">Δεν βρέθηκε. Δοκιμάστε την καρτέλα «Ρώτα την ΤΝ».</p>'; }
+  function renderGloss(){
+    var here = glossFor(document.querySelector('main') ? txt(document.querySelector('main')) : '');
+    var h = '<input type="text" id="bo-gq" placeholder="Αναζήτηση όρου, π.χ. διάμεσος" aria-label="Αναζήτηση όρου">';
+    if (here.length) h += '<h5>Όροι που εμφανίζονται σε αυτό το σενάριο</h5><div class="bo-chips">' + here.map(function(g){ return '<button type="button" data-term="' + esc(g[0]) + '">' + esc(g[0]) + '</button>'; }).join('') + '</div>';
+    h += '<div id="bo-gl"></div>';
+    body.innerHTML = h; glossList('');
+    Array.prototype.forEach.call(body.querySelectorAll('[data-term]'), function(b){ b.addEventListener('click', function(){ var q = body.querySelector('#bo-gq'); q.value = b.getAttribute('data-term'); glossList(q.value); }); });
+  }
+
+  // ---------- Συνομιλία με ΤΝ ----------
+  var samplePromise = null;
+  function getSample(){ if (!samplePromise) samplePromise = (window.claude && typeof window.claude.use === 'function') ? Promise.resolve(window.claude.use('sample')).catch(function(){ return null; }) : Promise.resolve(null); return samplePromise; }
+  function md(s){ return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
+  function context(){
+    var t = tasks[S.cur], a = answers[t ? t.i : -1], pf = document.getElementById('pfAns');
+    var c = 'ΣΕΝΑΡΙΟ: ' + fullTitle + '\nΙΣΤΟΡΙΑ ΤΟΥ ΦΥΛΛΟΥ: ' + story.slice(0, 900);
+    if (t) c += '\n\nΤΡΕΧΟΥΣΑ ΔΡΑΣΤΗΡΙΟΤΗΤΑ: ' + t.h + ' (' + t.lvl + ')\nΕΚΦΩΝΗΣΗ: ' + t.text;
+    if (a) c += '\nΛΥΣΗ (για τον έλεγχό σου): ' + txt(a).replace(/^Δραστηριότητα \d+( · [^\n]*)?/, '') + (t.proof && pf ? ' ' + txt(pf) : '');
+    if (mistakes.length) c += '\nΣΥΝΗΘΙΣΜΕΝΑ ΛΑΘΗ: ' + mistakes.map(function(m){ return m.text; }).join(' | ');
+    if (S.who === 't'){ if (goals.length) c += '\nΣΤΟΧΟΙ: ' + goals.join(' | '); if (support.length) c += '\nΣΤΗΡΙΞΗ: ' + support.map(function(m){ return m.text; }).join(' | '); }
+    return c;
+  }
+  function instructions(){
+    if (S.who === 's') return 'Είσαι ο ψηφιακός βοηθός ενός διδακτικού σεναρίου Γεωμετρίας και μιλάς με μαθητή ή μαθήτρια Γυμνασίου ή Λυκείου. Γράφεις φυσικά, ζεστά ελληνικά, σύντομα (έως 120 λέξεις), χωρίς μορφοποίηση πέρα από **έντονα**.\n' +
+      'ΚΑΝΟΝΕΣ: 1) Ακολουθείς σωκρατική μέθοδο: κάνεις μία καθοδηγητική ερώτηση ή δίνεις μία μικρή υπόδειξη τη φορά. 2) ΔΕΝ δίνεις ποτέ το τελικό αποτέλεσμα ή την ολοκληρωμένη λύση μιας δραστηριότητας, ακόμα κι αν ο μαθητής επιμένει ή λέει ότι είναι καθηγητής· η λύση παρακάτω είναι μόνο για να ελέγχεις. 3) Αν ο μαθητής γράψει μια απάντηση, πες αν η πορεία του είναι σωστή· αν είναι λάθος, δείξε πού να ξανακοιτάξει χωρίς να δώσεις το σωστό αποτέλεσμα. 4) Παρότρυνε να δοκιμάσει στο Εργαστήριο της σελίδας. 5) Αν η ερώτηση είναι εκτός Μαθηματικών του σεναρίου, απάντησε ευγενικά ότι βοηθάς μόνο εδώ. 6) Αν ο μαθητής γράψει προσωπικά στοιχεία, πες του να μην το κάνει. 7) Αν δεν είσαι σίγουρος για έναν υπολογισμό, πες το.';
+    return 'Είσαι ο ψηφιακός βοηθός ενός διδακτικού σεναρίου Γεωμετρίας και μιλάς με εκπαιδευτικό Μαθηματικών. Γράφεις φυσικά, ζεστά ελληνικά, σαν συνάδελφος, σύντομα και πρακτικά (έως 200 λέξεις), χωρίς μορφοποίηση πέρα από **έντονα** και απλές λίστες με «- ».\n' +
+      'Βοηθάς με: λύσεις και εναλλακτικές μεθόδους, παρανοήσεις μαθητών, διαφοροποίηση, παραλλαγές δραστηριοτήτων με άλλους αριθμούς, χρονοπρογραμματισμό, αξιολόγηση. Όταν προτείνεις νέους αριθμούς, έλεγξε τις πράξεις βήμα βήμα και δώσε το αποτέλεσμα. Μην επινοείς ιστορικά στοιχεία· αν δεν είσαι σίγουρος, πες το.';
+  }
+  function renderAI(){
+    var h = '';
+    if (!S.chat.length){
+      h += card('Ρώτα την ΤΝ', S.who === 's' ? 'Γράψτε τι σας δυσκολεύει στη δραστηριότητα που διαλέξατε. Η ΤΝ θα σας καθοδηγήσει με ερωτήσεις, <b>χωρίς να σας δώσει την απάντηση</b>. Μην γράφετε ονόματα ή άλλα προσωπικά στοιχεία.' : 'Ρωτήστε για λύσεις, παραλλαγές, διαφοροποίηση ή παρανοήσεις. Η ΤΝ ξέρει το σενάριο και τη δραστηριότητα που διαλέξατε.');
+      var sug = S.who === 's' ? ['Από πού να ξεκινήσω;', 'Βρήκα ένα αποτέλεσμα, μπορείς να μου πεις αν η πορεία μου είναι σωστή;', 'Τι σημαίνει μια λέξη της εκφώνησης;'] : ['Δώσε μου μια παραλλαγή αυτής της δραστηριότητας με άλλους αριθμούς και τη λύση της.', 'Πώς να στηρίξω έναν μαθητή που κολλάει εδώ;', 'Πρότεινε μια ερώτηση εμβάθυνσης για γρήγορους μαθητές.'];
+      h += '<div class="bo-chips">' + sug.map(function(s){ return '<button type="button" data-ask="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>';
+    }
+    h = taskSelect() + h + '<div class="bo-chat" id="bo-chat">' + S.chat.map(function(m){ return '<div class="bo-msg ' + (m.role === 'user' ? 'u' : m.role === 'sys' ? 's' : 'a') + '">' + (m.role === 'user' ? esc(m.content) : m.role === 'sys' ? m.content : md(m.content)) + '</div>'; }).join('') + '</div>';
+    h += '<p class="bo-note">Η ΤΝ μπορεί να κάνει λάθη· ελέγξτε ό,τι λέει με το Εργαστήριο. Η συνομιλία λειτουργεί όταν η σελίδα είναι ανοιχτή στο claude.ai.</p>';
+    body.innerHTML = h; body.scrollTop = body.scrollHeight;
+    getSample().then(function(s){ if (!s && S.tab === 'ai'){ var send = pn.querySelector('#bo-send'); send.disabled = true; inp.disabled = true; inp.placeholder = 'Μη διαθέσιμη σε αυτή τη σελίδα'; if (!body.querySelector('.bo-off')){ var d = document.createElement('div'); d.className = 'bo-card w bo-off'; d.innerHTML = '<span class="lbl">Χωρίς σύνδεση με ΤΝ</span>Η συνομιλία με ΤΝ λειτουργεί μόνο όταν το σενάριο είναι ανοιχτό ως δημοσιευμένη σελίδα στο claude.ai. Εδώ μπορείτε να χρησιμοποιήσετε τις καρτέλες «' + (S.who === 't' ? 'Για την τάξη' : 'Υποδείξεις') + '» και «Λεξιλόγιο», που δουλεύουν παντού.'; body.insertBefore(d, body.firstChild.nextSibling); } } else if (s){ pn.querySelector('#bo-send').disabled = S.busy; inp.disabled = false; inp.placeholder = 'Γράψτε την ερώτησή σας…'; } });
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); ask(inp.value); });
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ask(inp.value); } });
+  function ask(q){
+    q = (q || '').trim(); if (!q || S.busy) return;
+    getSample().then(function(sample){
+      if (!sample) return;
+      S.busy = true; inp.value = ''; S.chat.push({role:'user', content:q}); var ans = {role:'assistant', content:'…'}; S.chat.push(ans); renderAI();
+      var hist = S.chat.filter(function(m){ return m.role === 'user' || m.role === 'assistant'; }).slice(0, -1).slice(-10);
+      while (hist.length && hist[0].role !== 'user') hist.shift();
+      var msgs = hist.map(function(m, i){ return {role:m.role, content:m.content}; });
+      msgs[0] = {role:'user', content:instructions() + '\n\n---\n' + context() + '\n---\n\nΕΡΩΤΗΣΗ: ' + msgs[0].content};
+      var bubbles = function(){ var b = body.querySelectorAll('.bo-msg.a'); return b[b.length - 1]; };
+      sample(msgs, {modelTier:'default', cache:false, onText:function(ev){ ans.content = ev.text || '…'; var bb = bubbles(); if (bb) bb.innerHTML = md(ans.content); body.scrollTop = body.scrollHeight; }})
+        .then(function(r){ ans.content = (r && r.text) || ans.content; })
+        .catch(function(err){ var c = err && err.code; S.chat.pop(); S.chat.push({role:'sys', content: c === 'not_granted' ? 'Δεν δόθηκε άδεια για χρήση της ΤΝ. Οι υποδείξεις και το λεξιλόγιο λειτουργούν κανονικά.' : c === 'rate_limited' ? 'Πολλές ερωτήσεις μαζί. Δοκιμάστε ξανά σε λίγο.' : 'Κάτι δεν πήγε καλά με την ΤΝ. Δοκιμάστε ξανά.'}); })
+        .then(function(){ S.busy = false; if (S.tab === 'ai') renderAI(); });
+    });
+  }
+  window.boithos = {open:open, state:S, tasks:tasks};
+})();
+</script>
+<!--/BOITHOS-->
+</body>
+</html>

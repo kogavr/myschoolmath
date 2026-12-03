@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Επώνυμα Θεωρήματα Γεωμετρίας</title>
+<style>
+:root{color-scheme:light;--ink:#1d2330;--mut:#5e6678;--acc:#0b7285;--deep:#073d47;--line:#d9dee6;--soft:#e6f4f6;--bg:#f4f6f8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;overflow-x:clip}
+header{background:radial-gradient(circle at 18% 20%,#137d91,#052f38 75%);color:#fff;padding:40px max(5vw,16px) 34px;position:relative;overflow:hidden}
+header .in,main,footer .in{max-width:1080px;margin:0 auto}
+header h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,50px);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;max-width:640px;font-size:18px;opacity:.95}
+header svg{position:absolute;right:max(3vw,10px);top:50%;transform:translateY(-50%);width:min(34vw,260px);height:auto;opacity:.9}
+@media (max-width:700px){header svg{display:none}}
+main{padding:24px max(5vw,16px) 40px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar input,.bar select{font:inherit;font-size:16px;padding:8px 12px;border:1px solid #b7c0cc;border-radius:10px;background:#fff}
+.bar input{flex:1 1 240px}
+.count{color:var(--mut);font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22px rgba(7,61,71,.15);outline:none}
+.card .pic{height:150px;display:block}
+.card .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .area{font-size:13.5px;font-weight:700;color:var(--acc)}
+.card h2{font-family:Georgia,serif;font-size:23px;line-height:1.15;margin:0;color:var(--deep)}
+.card h3{margin:0;font-size:16px;font-weight:600;color:var(--mut)}
+.card p{margin:4px 0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px;margin-top:auto;padding-top:6px}
+.meta span{background:var(--soft);color:var(--deep);border-radius:999px;padding:2px 10px}
+.feat{font-size:13.5px;color:var(--mut)}
+.empty{color:var(--mut);padding:30px 0}
+.help{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.help h2{font-family:Georgia,serif;color:var(--deep);margin:0 0 8px;font-size:22px}
+pre{background:#11262b;color:#e6f6f8;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px}
+.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px 22px;margin-bottom:26px}
+.infohead{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.info h2{font-family:Georgia,serif;color:var(--deep);font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0;letter-spacing:-.01em}
+.info .lead{margin:4px 0 0;color:var(--mut);font-size:15.5px;max-width:560px}
+.stats{display:flex;gap:22px}
+.stats div{line-height:1.1}
+.stats b{display:block;font-family:Georgia,serif;font-size:34px;color:var(--acc)}
+.stats span{font-size:13.5px;color:var(--mut)}
+.tlwrap{overflow-x:auto;margin:6px -6px 0;padding:0 6px}
+#tl{display:block;min-width:860px;width:100%;height:auto}
+#tl a text{cursor:pointer}
+#tl a:hover .lbl,#tl a:focus .lbl{text-decoration:underline}
+@media (min-width:900px){.swipe{display:none}}
+.tlnote{font-size:13px;color:var(--mut);margin:2px 0 14px}
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.fam{border-radius:14px;padding:12px 14px 14px;border:1px solid var(--line);border-top:5px solid var(--c);background:#fcfdfd;display:flex;flex-direction:column;gap:6px}
+.fam svg{width:84px;height:66px}
+.fam h3{margin:0;font-size:15.5px;line-height:1.25;color:var(--ink)}
+.fam p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
+.chips a{font-size:13px;text-decoration:none;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px}
+.chips a:hover,.chips a:focus-visible{filter:brightness(1.15);outline:none}
+.chips a.nomatch{opacity:.25}
+footer{color:var(--mut);font-size:13.5px;padding:0 max(5vw,16px) 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <h1>Επώνυμα Θεωρήματα Γεωμετρίας</h1>
+    <p>Θεωρήματα που κουβαλούν ένα όνομα, συνήθως ενός ανθρώπου, από τον Θαλή ως το θεώρημα της γκαλερί τέχνης του 1975. Το καθένα είναι ένα διαδραστικό διδακτικό σενάριο με οδηγό εκπαιδευτικού, φύλλο εργασίας, απαντήσεις και παραρτήματα, που λειτουργεί χωρίς σύνδεση.</p>
+  </div>
+  <svg viewBox="0 0 260 230" aria-hidden="true">
+    <polygon points="20,215 245,215 70,20" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>
+    <g stroke="#9fe3ec" stroke-width="1.4" opacity=".7">
+      <line x1="20" y1="215" x2="150" y2="150"/><line x1="20" y1="215" x2="110" y2="100"/>
+      <line x1="245" y1="215" x2="90" y2="150"/><line x1="245" y1="215" x2="100" y2="110"/>
+      <line x1="70" y1="20" x2="92" y2="180"/><line x1="70" y1="20" x2="130" y2="170"/>
+    </g>
+    <polygon points="94,150 122,150 108,126" fill="#e8590c" opacity=".9"/>
+  </svg>
+</header>
+
+<main>
+  <section class="info" aria-labelledby="infoT">
+    <div class="infohead">
+      <div><h2 id="infoT">Δυόμισι χιλιάδες χρόνια μέσα σε ένα τρίγωνο</h2>
+      <p class="lead">Πότε γεννήθηκε κάθε θεώρημα και τι «κάνει». Πατήστε ένα όνομα για να ανοίξει το σενάριο.</p></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="tlwrap"><svg id="tl" viewBox="0 0 1060 470" role="img" aria-label="Χρονογραμμή των θεωρημάτων της συλλογής"></svg></div>
+    <p class="tlnote">Η χρονογραμμή είναι «σπασμένη»: η Αρχαιότητα και ο Μεσαίωνας χωράνε σε λίγο χώρο, για να ξεχωρίζουν τα θεωρήματα των τελευταίων τεσσάρων αιώνων. Όπου δεν ξέρουμε το έτος, μπαίνει ο αιώνας ή τα χρόνια ζωής. Θεωρήματα χωρίς γνωστό δημιουργό, όπως της βρετανικής σημαίας, εμφανίζονται μόνο στις ομάδες.<span class="swipe"> Σε μικρή οθόνη σύρετε τη χρονογραμμή δεξιά–αριστερά.</span></p>
+    <div class="fams" id="fams"></div>
+  </section>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Αναζήτηση (π.χ. τρίγωνο, απόδειξη, ΤΝ)" aria-label="Αναζήτηση σεναρίου">
+    <select id="fa" aria-label="Περιοχή"><option value="">Όλες οι περιοχές</option></select>
+    <select id="fg" aria-label="Τάξη"><option value="">Όλες οι τάξεις</option></select>
+    <span class="count" id="cnt"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <section class="help">
+    <h2>Πώς είναι οργανωμένη η συλλογή</h2>
+    <pre>Mathimatika_Senaria/
+├── index.html        ← αυτή η σελίδα
+├── senaria.js        ← ο κατάλογος των σεναρίων
+└── Senaria/
+    ├── morley.html      ← Το θεώρημα του Morley
+    ├── pythagoras.html  ← Το Πυθαγόρειο θεώρημα
+    ├── napoleon.html    ← Το θεώρημα του Ναπολέοντα
+    ├── vanaubel.html    ← Το θεώρημα του Van Aubel
+    ├── wittenbauer.html ← Το παραλληλόγραμμο του Wittenbauer
+    ├── varignon.html    ← Το θεώρημα του Varignon
+    ├── thebault.html    ← Το θεώρημα του Thébault (Πρόβλημα Ι)
+    ├── ena_evdomo.html  ← Το θεώρημα του 1/7
+    ├── viviani.html     ← Το θεώρημα του Viviani
+    ├── van_schooten.html ← Το θεώρημα του Van Schooten
+    ├── pompeiu.html     ← Το θεώρημα του Pompeiu
+    ├── ceva.html        ← Το θεώρημα του Ceva
+    ├── menelaos.html    ← Το θεώρημα του Μενελάου
+    ├── british_flag.html ← Το θεώρημα της βρετανικής σημαίας
+    ├── euler.html       ← Η ευθεία του Euler
+    ├── kyklos_9.html    ← Ο κύκλος των εννέα σημείων
+    ├── stewart.html     ← Το θεώρημα του Stewart
+    ├── routh.html       ← Το θεώρημα του Routh
+    ├── petalouda.html   ← Το θεώρημα της πεταλούδας
+    ├── ptolemaios.html  ← Το θεώρημα του Πτολεμαίου
+    ├── brahmagupta.html ← Το θεώρημα του Brahmagupta
+    ├── epta_kykloi.html ← Το θεώρημα των επτά κύκλων
+    ├── monge.html       ← Το θεώρημα του Monge
+    ├── casey.html       ← Το θεώρημα του Casey
+    ├── descartes.html   ← Το θεώρημα των εφαπτόμενων κύκλων του Descartes
+    ├── iaponiko.html    ← Το ιαπωνικό θεώρημα για εγγράψιμα πολύγωνα
+    ├── pitsa.html       ← Το θεώρημα της πίτσας
+    ├── sawayama_thebault.html ← Το θεώρημα Sawayama–Thébault
+    ├── ena_pempto.html  ← Το θεώρημα του 1/5 του τετραγώνου
+    ├── miniskoi.html    ← Οι μηνίσκοι του Ιπποκράτη
+    ├── pick.html        ← Το θεώρημα του Pick
+    ├── pente_kykloi.html ← Το θεώρημα των πέντε κύκλων
+    ├── miquel.html      ← Το θεώρημα του Miquel
+    ├── simson.html      ← Η ευθεία Simson
+    ├── desargues.html   ← Το θεώρημα του Desargues
+    ├── pascal.html      ← Το θεώρημα του Pascal
+    ├── brianchon.html   ← Το θεώρημα του Brianchon
+    ├── daktylios.html   ← Το πρόβλημα του δακτυλίου της πετσέτας
+    ├── thalis.html      ← Το θεώρημα του Θαλή
+    ├── wallace_bolyai.html ← Το θεώρημα Wallace–Bolyai–Gerwien
+    ├── sylvester_gallai.html ← Το θεώρημα Sylvester–Gallai
+    └── gkaleri.html     ← Το θεώρημα της γκαλερί τέχνης</pre>
+    <p>Για νέο σενάριο: βάλτε το αρχείο html στον φάκελο <b>Senaria</b> και προσθέστε μια εγγραφή στο <b>senaria.js</b> (τίτλος, περιοχή, τάξεις, διάρκεια, σύντομη περιγραφή). Η κάρτα εμφανίζεται εδώ αυτόματα.</p>
+  </section>
+</main>
+<footer><div class="in">Επώνυμα Θεωρήματα Γεωμετρίας · Ελεύθερο εκπαιδευτικό υλικό</div></footer>
+
+<script src="senaria.js"></script>
+<script>
+(function(){
+  'use strict';
+  var S = window.SENARIA || [];
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function norm(t){ return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  var areas = [], grades = [];
+  S.forEach(function(x){ if (areas.indexOf(x.area) < 0) areas.push(x.area); (x.grades || []).forEach(function(g){ if (grades.indexOf(g) < 0) grades.push(g); }); });
+  document.getElementById('fa').innerHTML += areas.map(function(a){ return '<option>' + esc(a) + '</option>'; }).join('');
+  document.getElementById('fg').innerHTML += grades.map(function(g){ return '<option>' + esc(g) + '</option>'; }).join('');
+  function pic(c){
+    return '<svg class="pic" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<rect width="400" height="150" fill="' + c + '"/><rect width="400" height="150" fill="url(#g)" opacity=".35"/>' +
+      '<polygon points="60,140 340,140 130,12" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/>' +
+      '<polygon points="160,104 196,104 178,74" fill="#ffd8a8"/></svg>';
+  }
+  function draw(){
+    var q = norm(document.getElementById('q').value.trim()), fa = document.getElementById('fa').value, fg = document.getElementById('fg').value;
+    var list = S.filter(function(x){
+      if (fa && x.area !== fa) return false;
+      if (fg && (x.grades || []).indexOf(fg) < 0) return false;
+      if (q && norm([x.title, x.subtitle, x.area, x.summary, (x.features || []).join(' ')].join(' ')).indexOf(q) < 0) return false;
+      return true;
+    });
+    document.getElementById('cnt').textContent = list.length + (list.length === 1 ? ' σενάριο' : ' σενάρια');
+    document.getElementById('grid').innerHTML = list.length ? list.map(function(x){
+      return '<a class="card" href="' + esc(x.file) + '">' + pic(x.color || '#0b7285') + '<div class="body">' +
+        '<div class="area">' + esc(x.area) + '</div><h2>' + esc(x.title) + '</h2><h3>' + esc(x.subtitle || '') + '</h3>' +
+        '<p>' + esc(x.summary) + '</p><div class="feat">' + (x.features || []).map(esc).join(' · ') + '</div>' +
+        '<div class="meta">' + (x.grades || []).map(function(g){ return '<span>' + esc(g) + '</span>'; }).join('') + '<span>' + esc(x.hours) + '</span></div></div></a>';
+    }).join('') : '<p class="empty">Κανένα σενάριο δεν ταιριάζει με την αναζήτηση.</p>';
+  }
+  // ---------- Infographic: χρονογραμμή και οικογένειες ----------
+  var FAM = {
+    iso:{t:'Ξεπετάγεται ένα ισόπλευρο', d:'Από ένα τυχαίο τρίγωνο προκύπτει πάντα ισόπλευρο.', c:'#e8590c',
+      g:'<polygon points="6,60 78,60 30,6" fill="none" stroke="#868e96" stroke-width="2"/><polygon points="34,46 50,46 42,32" fill="#e8590c"/>'},
+    para:{t:'Κρυμμένο παραλληλόγραμμο ή τετράγωνο', d:'Μέσα ή γύρω από ένα τετράπλευρο εμφανίζεται κανονικό σχήμα.', c:'#1971c2',
+      g:'<polygon points="8,52 30,8 74,16 66,60" fill="none" stroke="#868e96" stroke-width="2"/><polygon points="19,30 52,12 70,38 37,56" fill="#1971c2" fill-opacity=".85"/>'},
+    'const':{t:'Κάτι μένει πάντα ίδιο', d:'Ένα άθροισμα, ένας λόγος ή μια ισότητα που δεν αλλάζει, όπως κι αν κουνήσεις το σχήμα.', c:'#2b8a3e',
+      g:'<polygon points="6,60 78,60 42,6" fill="none" stroke="#868e96" stroke-width="2"/><circle cx="44" cy="40" r="4" fill="#2b8a3e"/><g stroke="#2b8a3e" stroke-width="2.5"><line x1="44" y1="40" x2="44" y2="60"/><line x1="44" y1="40" x2="30" y2="30"/><line x1="44" y1="40" x2="58" y2="31"/></g>'},
+    eqdist:{t:'Αποστάσεις από τις κορυφές ισοπλεύρου', d:'Ένα σημείο, τρεις αποστάσεις: πότε η μία ισούται με το άθροισμα των άλλων;', c:'#c2255c',
+      g:'<circle cx="42" cy="36" r="27" fill="none" stroke="#c2255c" stroke-width="1.5" stroke-dasharray="3 3"/><polygon points="42,9 65,49 19,49" fill="none" stroke="#868e96" stroke-width="2"/><g stroke="#c2255c" stroke-width="2.5"><line x1="64" y1="22" x2="42" y2="9"/><line x1="64" y1="22" x2="65" y2="49"/><line x1="64" y1="22" x2="19" y2="49"/></g><circle cx="64" cy="22" r="4" fill="#c2255c"/>'},
+    centers:{t:'Τα κέντρα του τριγώνου', d:'Βαρύκεντρο, ορθόκεντρο, περίκεντρο και οι κύκλοι τους: σημεία που ορίζονται χωριστά αλλά συνδέονται.', c:'#0b7285',
+      g:'<polygon points="6,60 78,60 28,8" fill="none" stroke="#868e96" stroke-width="2"/><line x1="10" y1="48" x2="80" y2="28" stroke="#0b7285" stroke-width="2" stroke-dasharray="5 3"/><circle cx="31" cy="42" r="4.5" fill="#c92a2a"/><circle cx="43" cy="38.5" r="4.5" fill="#2b8a3e"/><circle cx="49" cy="37" r="4.5" fill="#1864ab"/>'},
+    metric:{t:'Μετράμε χωρίς να μετράμε', d:'Ένα μήκος ή ένα εμβαδόν που δεν μετριέται βρίσκεται από άλλα μεγέθη που μετριούνται ή μετρώνται.', c:'#e8590c',
+      g:'<polygon points="6,60 78,60 34,8" fill="none" stroke="#868e96" stroke-width="2"/><line x1="34" y1="8" x2="30" y2="60" stroke="#e8590c" stroke-width="3.5"/><text x="40" y="44" font-size="16" font-weight="700" fill="#e8590c">?</text>'},
+    circle:{t:'Μέσα στον κύκλο', d:'Χορδές που τέμνονται, τόξα και σημεία που ισορροπούν μέσα σε έναν κύκλο.', c:'#f76707',
+      g:'<circle cx="42" cy="33" r="29" fill="none" stroke="#868e96" stroke-width="2"/><line x1="14" y1="40" x2="70" y2="40" stroke="#343a40" stroke-width="2"/><polygon points="42,40 20,14 24,58" fill="#f76707" fill-opacity=".7"/><polygon points="42,40 66,18 58,58" fill="#7048e8" fill-opacity=".6"/>'},
+    ratio:{t:'Λόγοι πάνω στις πλευρές', d:'Τρεις λόγοι πάνω στις πλευρές: ευθείες που συντρέχουν, σημεία στην ίδια ευθεία ή το εμβαδόν που κλείνουν.', c:'#5f3dc4',
+      g:'<polygon points="6,60 70,60 32,8" fill="none" stroke="#868e96" stroke-width="2"/><g stroke="#5f3dc4" stroke-width="2"><line x1="6" y1="60" x2="51" y2="34"/><line x1="70" y1="60" x2="19" y2="34"/><line x1="32" y1="8" x2="38" y2="60"/></g><line x1="2" y1="22" x2="82" y2="48" stroke="#5f3dc4" stroke-width="2" stroke-dasharray="4 3"/>'}
+  };
+  function infographic(){
+    var E = S.filter(function(x){ return typeof x.year === 'number'; }).slice().sort(function(a, b){ return a.year - b.year; });
+    if (!E.length) return;
+    var span = E[E.length-1].year - E[0].year;
+    document.getElementById('stats').innerHTML = '<div><b>' + S.length + '</b><span>θεωρήματα</span></div><div><b>' + (Math.floor(span/100)*100).toLocaleString('el-GR') + '+</b><span>χρόνια ανάμεσα<br>στο πρώτο και στο τελευταίο</span></div>';
+    // σπασμένος άξονας: Αρχαιότητα και Μεσαίωνας [-650, 750] → [40, 230], νεότεροι χρόνοι [1600, 1960] → [300, 1010]
+    function X(y){ return y < 1000 ? 40 + (y + 650)*190/1400 : 300 + (Math.max(1600, y) - 1600)*710/380; }
+    var AX = 228, h = '';
+    h += '<rect x="0" y="0" width="1060" height="470" fill="#fff"/>';
+    h += '<rect x="30" y="' + (AX-14) + '" width="210" height="28" rx="14" fill="#f1f3f5"/><rect x="290" y="' + (AX-14) + '" width="740" height="28" rx="14" fill="#e6f4f6"/>';
+    h += '<line x1="40" y1="' + AX + '" x2="230" y2="' + AX + '" stroke="#adb5bd" stroke-width="3"/><line x1="300" y1="' + AX + '" x2="1020" y2="' + AX + '" stroke="#0b7285" stroke-width="3"/>';
+    h += '<g stroke="#868e96" stroke-width="2"><line x1="254" y1="' + (AX+12) + '" x2="262" y2="' + (AX-12) + '"/><line x1="266" y1="' + (AX+12) + '" x2="274" y2="' + (AX-12) + '"/></g>';
+    [[-500,'500 π.Χ.'],[0,'0'],[600,'600 μ.Χ.']].concat([1600,1650,1700,1750,1800,1850,1900,1950].map(function(y){ return [y, String(y)]; })).forEach(function(t){
+      var x = X(t[0]); h += '<line x1="' + x + '" y1="' + (AX-5) + '" x2="' + x + '" y2="' + (AX+5) + '" stroke="#5e6678" stroke-width="1.5"/>';
+      h += '<text x="' + x + '" y="464" font-size="11.5" fill="#5e6678" text-anchor="middle">' + esc(t[1]) + '</text><line x1="' + x + '" y1="' + (AX+16) + '" x2="' + x + '" y2="450" stroke="#e9ecef" stroke-width="1"/>';
+    });
+    h += '<text x="135" y="14" font-size="12" font-weight="700" fill="#868e96" text-anchor="middle">ΑΡΧΑΙΟΤΗΤΑ – ΜΕΣΑΙΩΝΑΣ</text><text x="660" y="14" font-size="12" font-weight="700" fill="#0b7285" text-anchor="middle">ΝΕΟΤΕΡΟΙ ΧΡΟΝΟΙ</text>';
+    var lanes = {}, order = [-1, 1, -2, 2, -3, 3, -4, 4, -5, 5];
+    E.forEach(function(x){
+      var px = X(x.year), lane = null;
+      for (var i = 0; i < order.length; i++){ var L = order[i]; if (lanes[L] === undefined || px - lanes[L] >= 104){ lane = L; break; } }
+      if (lane === null){ lane = order[0]; order.forEach(function(L){ if (lanes[L] < lanes[lane]) lane = L; }); }
+      lanes[lane] = px;
+      var ly = AX + lane*36 + (lane < 0 ? -6 : 18), f = FAM[x.family] || {c:'#0b7285'}, lx = Math.max(56, Math.min(1004, px));
+      h += '<a href="' + esc(x.file) + '"><title>' + esc(x.subtitle || x.title) + '</title>';
+      h += '<line x1="' + px + '" y1="' + AX + '" x2="' + px + '" y2="' + (lane < 0 ? ly + 6 : ly - 14) + '" stroke="' + f.c + '" stroke-width="1.5" opacity=".7"/>';
+      h += '<circle cx="' + px + '" cy="' + AX + '" r="7" fill="' + f.c + '" stroke="#fff" stroke-width="2.5"/>';
+      h += '<text class="lbl" x="' + lx + '" y="' + ly + '" font-size="13.5" font-weight="700" fill="' + f.c + '" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:4px">' + esc(x.who) + '</text>';
+      h += '<text x="' + lx + '" y="' + (ly + 14) + '" font-size="11.5" fill="#5e6678" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:4px">' + esc(x.when) + '</text></a>';
+    });
+    document.getElementById('tl').innerHTML = h;
+    document.getElementById('fams').innerHTML = Object.keys(FAM).map(function(k){
+      var f = FAM[k], list = S.filter(function(x){ return x.family === k; });
+      if (!list.length) return '';
+      return '<div class="fam" style="--c:' + f.c + '"><svg viewBox="0 0 84 66" aria-hidden="true">' + f.g + '</svg><h3>' + esc(f.t) + '</h3><p>' + esc(f.d) + '</p><div class="chips">' +
+        list.map(function(x){ return '<a href="' + esc(x.file) + '" title="' + esc(x.subtitle || '') + '">' + esc(x.chip || (x.subtitle || x.title).replace(/^Το (θεώρημα|παραλληλόγραμμο) του /, '').replace(/^Το /, '')) + '</a>'; }).join('') + '</div></div>';
+    }).join('');
+  }
+  infographic();
+  ['q','fa','fg'].forEach(function(id){ document.getElementById(id).addEventListener('input', draw); });
+  draw();
+})();
+</script>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs></svg>
+<!--BOITHOS-->
+<style id="bo-css">
+#bo-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9000;display:flex;align-items:center;gap:8px;background:#073d47;color:#fff;border:0;border-radius:999px;padding:12px 18px 12px 14px;font:inherit;font-size:15.5px;font-weight:700;box-shadow:0 6px 22px rgba(7,61,71,.35);cursor:pointer}
+#bo-fab:hover{background:#0b5563}
+#bo-fab svg{width:22px;height:22px}
+#bo-panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9001;width:min(420px,calc(100vw - 32px));height:min(640px,calc(100vh - 32px));background:#fff;border:1px solid #cfd8dc;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;font-size:15px;line-height:1.5;color:#1d2330}
+#bo-panel[hidden]{display:none!important}
+#bo-head{background:#073d47;color:#fff;padding:12px 14px 0}
+#bo-head .bo-top{display:flex;align-items:center;gap:8px}
+#bo-head b{font-size:16.5px;flex:1;min-width:0}
+#bo-head .bo-x{background:transparent;border:0;color:#fff;font-size:22px;line-height:1;padding:2px 8px;cursor:pointer;border-radius:8px}
+#bo-head .bo-sub{font-size:12.5px;opacity:.85;margin:2px 0 8px}
+#bo-who{display:flex;gap:6px;margin:0 0 10px}
+#bo-who button{flex:1;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 8px;font:inherit;font-size:13.5px;cursor:pointer}
+#bo-who button[aria-pressed=true]{background:#fff;color:#073d47;font-weight:700}
+#bo-tabs{display:flex;gap:2px}
+#bo-tabs button{flex:1;background:transparent;color:#cde7eb;border:0;border-bottom:3px solid transparent;padding:8px 4px;font:inherit;font-size:14px;cursor:pointer;border-radius:0}
+#bo-tabs button[aria-selected=true]{color:#fff;border-bottom-color:#ffd43b;font-weight:700}
+#bo-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px}
+#bo-body h5{margin:12px 0 6px;font-size:14.5px;color:#073d47}
+#bo-body select,#bo-body input[type=text],#bo-body textarea{font:inherit;font-size:15px;width:100%;border:1px solid #b7c0cc;border-radius:10px;padding:7px 10px;background:#fff;color:#1d2330}
+.bo-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.bo-chips button{background:#e6f4f6;color:#073d47;border:1px solid #b6dde3;border-radius:999px;padding:6px 11px;font:inherit;font-size:13.5px;cursor:pointer}
+.bo-chips button:hover{background:#d0ebef}
+.bo-card{background:#f8fafb;border:1px solid #e1e7ea;border-left:4px solid #0b7285;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:14.5px}
+.bo-card.t{border-left-color:#e8590c}
+.bo-card.w{border-left-color:#f59f00;background:#fffaf0}
+.bo-card .lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5e6678;margin-bottom:3px}
+.bo-card ul{margin:4px 0;padding-left:18px}
+.bo-mask{display:inline-block;min-width:2.2em;border-bottom:2px dashed #e8590c;color:transparent;user-select:none}
+.bo-steps{display:flex;gap:6px;margin:8px 0}
+.bo-steps button{flex:1;background:#0b7285;color:#fff;border:0;border-radius:10px;padding:8px 6px;font:inherit;font-size:13.5px;cursor:pointer}
+.bo-steps button:disabled{background:#adb5bd;cursor:default}
+.bo-chat{display:flex;flex-direction:column;gap:8px}
+.bo-msg{max-width:92%;padding:8px 12px;border-radius:14px;font-size:14.5px;white-space:normal;overflow-wrap:anywhere}
+.bo-msg.u{align-self:flex-end;background:#073d47;color:#fff;border-bottom-right-radius:4px}
+.bo-msg.a{align-self:flex-start;background:#f1f3f5;border-bottom-left-radius:4px}
+.bo-msg.s{align-self:center;background:#fff4e6;color:#8a4b08;font-size:13px;text-align:center}
+#bo-form{display:flex;gap:6px;border-top:1px solid #e1e7ea;padding:10px 14px;background:#fff}
+#bo-form textarea{flex:1;min-width:0;resize:none;height:44px;font:inherit;font-size:15px;border:1px solid #b7c0cc;border-radius:10px;padding:8px 10px}
+#bo-form button{background:#e8590c;color:#fff;border:0;border-radius:10px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
+#bo-form button:disabled{background:#adb5bd}
+#bo-form[hidden]{display:none!important}
+.bo-note{font-size:12.5px;color:#5e6678;margin:6px 0}
+.bo-res a{color:#0b7285;font-weight:700;text-decoration:none}
+.bo-res .bo-card{border-left-color:var(--c,#0b7285)}
+.bo-flash{outline:3px solid #ffd43b;outline-offset:4px;transition:outline-color 1.2s}
+@media (max-width:520px){#bo-panel{right:0;bottom:0;width:100vw;height:100%;border-radius:0}#bo-fab span{display:none}#bo-fab{padding:13px}}
+@media print{#bo-fab,#bo-panel{display:none!important}}
+</style>
+<script>
+(function(){
+  'use strict';
+  if (document.getElementById('bo-fab')) return;
+  var D = (window.SENARIA || []).slice();
+  var FAM = {iso:'Ξεπετάγεται ένα ισόπλευρο', para:'Κρυμμένο παραλληλόγραμμο ή τετράγωνο', 'const':'Κάτι μένει πάντα ίδιο', eqdist:'Αποστάσεις από τις κορυφές ισοπλεύρου', ratio:'Λόγοι πάνω στις πλευρές', centers:'Τα κέντρα του τριγώνου', metric:'Μετράμε χωρίς να μετράμε', circle:'Μέσα στον κύκλο'};
+  function norm(s){ return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ'); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function words(s){ return norm(s).split(/[^a-zα-ω0-9]+/).filter(function(w){ return w.length >= 4; }).map(function(w){ return w.slice(0, 5); }); }
+  D.forEach(function(d){ d._t = norm([d.title, d.subtitle, d.summary, d.who, d.chip, d.area, (d.features || []).join(' '), (d.grades || []).join(' '), FAM[d.family] || ''].join(' ')); });
+  var GR = []; D.forEach(function(d){ (d.grades || []).forEach(function(g){ if (GR.indexOf(g) < 0) GR.push(g); }); });
+  var ORDER = ['Β΄ Γυμνασίου','Γ΄ Γυμνασίου','Α΄ Λυκείου','Β΄ Λυκείου','Γ΄ Λυκείου','Λύκειο']; GR.sort(function(a, b){ return (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99); });
+  var S = {tab:'find', grade:'', fam:'', q:'', chat:[], busy:false};
+  var fab = document.createElement('button'); fab.id = 'bo-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Άνοιγμα του βοηθού');
+  fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l2.5 5L12 17l-2.5-5z" fill="currentColor"/></svg><span>Βρες σενάριο</span>';
+  var pn = document.createElement('div'); pn.id = 'bo-panel'; pn.hidden = true; pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', 'Ψηφιακός βοηθός της συλλογής');
+  pn.innerHTML = '<div id="bo-head"><div class="bo-top"><b>🧭 Ο βοηθός της συλλογής</b><button type="button" class="bo-x" aria-label="Κλείσιμο">×</button></div><div class="bo-sub">' + D.length + ' σενάρια · Επώνυμα Θεωρήματα Γεωμετρίας</div>' +
+    '<div id="bo-tabs" role="tablist"><button type="button" role="tab" data-t="find">Βρες σενάριο</button><button type="button" role="tab" data-t="ai">Ρώτα την ΤΝ</button></div></div>' +
+    '<div id="bo-body"></div><form id="bo-form" hidden><textarea id="bo-in" placeholder="π.χ. Τι να κάνω με μια Γ΄ Γυμνασίου σε δύο ώρες;" aria-label="Ερώτηση"></textarea><button type="submit" id="bo-send">Στείλε</button></form>';
+  document.body.appendChild(fab); document.body.appendChild(pn);
+  var body = pn.querySelector('#bo-body'), form = pn.querySelector('#bo-form'), inp = pn.querySelector('#bo-in');
+  function open(){ pn.hidden = false; fab.hidden = true; render(); }
+  function close(){ pn.hidden = true; fab.hidden = false; fab.focus(); }
+  fab.addEventListener('click', open); pn.querySelector('.bo-x').addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !pn.hidden) close(); });
+  pn.querySelector('#bo-tabs').addEventListener('click', function(e){ var t = e.target.getAttribute('data-t'); if (t){ S.tab = t; render(); } });
+  function render(){
+    Array.prototype.forEach.call(pn.querySelectorAll('#bo-tabs button'), function(b){ b.setAttribute('aria-selected', b.getAttribute('data-t') === S.tab ? 'true' : 'false'); });
+    form.hidden = S.tab !== 'ai';
+    if (S.tab === 'find') renderFind(); else renderAI();
+  }
+  function card(d){ return '<div class="bo-card" style="--c:' + esc(d.color || '#0b7285') + '"><a href="' + esc(d.file) + '">' + esc(d.subtitle || d.title) + '</a><br><span style="font-size:13px;color:#5e6678">«' + esc(d.title) + '» · ' + esc((d.grades || []).join(', ')) + ' · ' + esc(d.hours || '') + '</span><br>' + esc((d.summary || '').slice(0, 170)) + ((d.summary || '').length > 170 ? '…' : '') + '</div>'; }
+  function results(){
+    var q = words(S.q), L = D.filter(function(d){ return (!S.grade || (d.grades || []).some(function(g){ return g === S.grade || (S.grade.indexOf('Λυκείου') >= 0 && g === 'Λύκειο'); })) && (!S.fam || d.family === S.fam); });
+    if (q.length) L = L.map(function(d){ var s = 0; q.forEach(function(w){ if (d._t.indexOf(w) >= 0) s++; }); return {d:d, s:s}; }).filter(function(x){ return x.s > 0; }).sort(function(a, b){ return b.s - a.s; }).map(function(x){ return x.d; });
+    return L;
+  }
+  function renderFind(){
+    var h = '<input type="text" id="bo-q" placeholder="Λέξη-κλειδί: κύκλος, εμβαδόν, Μενέλαος…" aria-label="Αναζήτηση" value="' + esc(S.q) + '">';
+    h += '<h5>Τάξη</h5><div class="bo-chips" id="bo-gr">' + ['', ].concat(GR).map(function(g){ return '<button type="button" data-g="' + esc(g) + '"' + (S.grade === g ? ' style="background:#073d47;color:#fff"' : '') + '>' + (g || 'Όλες') + '</button>'; }).join('') + '</div>';
+    h += '<h5>Τι «κάνει» το θεώρημα</h5><div class="bo-chips" id="bo-fm">' + [''].concat(Object.keys(FAM)).map(function(f){ return '<button type="button" data-f="' + f + '"' + (S.fam === f ? ' style="background:#073d47;color:#fff"' : '') + '>' + (f ? esc(FAM[f]) : 'Όλα') + '</button>'; }).join('') + '</div>';
+    h += '<div id="bo-res" class="bo-res"></div>';
+    body.innerHTML = h; list();
+    body.querySelector('#bo-q').addEventListener('input', function(e){ S.q = e.target.value; list(); });
+  }
+  function list(){ var L = results(), box = body.querySelector('#bo-res'); box.innerHTML = '<h5>' + (L.length ? L.length + ' σενάρια' : 'Κανένα σενάριο') + '</h5>' + (L.length ? L.slice(0, 12).map(card).join('') + (L.length > 12 ? '<p class="bo-note">…και ' + (L.length - 12) + ' ακόμα. Περιορίστε με τάξη ή λέξη.</p>' : '') : '<p class="bo-note">Δοκιμάστε άλλη λέξη ή την καρτέλα «Ρώτα την ΤΝ».</p>'); }
+  body.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-g')){ S.grade = b.getAttribute('data-g'); renderFind(); }
+    else if (b.hasAttribute('data-f')){ S.fam = b.getAttribute('data-f'); renderFind(); }
+    else if (b.hasAttribute('data-ask')){ inp.value = b.getAttribute('data-ask'); inp.focus(); } });
+  // ---------- ΤΝ ----------
+  var samplePromise = null;
+  function getSample(){ if (!samplePromise) samplePromise = (window.claude && typeof window.claude.use === 'function') ? Promise.resolve(window.claude.use('sample')).catch(function(){ return null; }) : Promise.resolve(null); return samplePromise; }
+  function md(s){ var h = esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+    D.forEach(function(d){ var f = esc(d.file); h = h.split(f).join('<a href="' + f + '" style="color:#0b7285;font-weight:700">' + f + '</a>'); }); return h; }
+  function catalog(){ return D.map(function(d){ return '- ' + d.file + ' | ' + d.subtitle + ' | «' + d.title + '» | ' + (d.grades || []).join(', ') + ' | ' + (d.hours || '') + ' | ' + (FAM[d.family] || '') + ' | ' + (d.summary || '').slice(0, 220); }).join('\n'); }
+  var INSTR = 'Είσαι ο ψηφιακός βοηθός της συλλογής διδακτικών σεναρίων «Επώνυμα Θεωρήματα Γεωμετρίας» και μιλάς κυρίως με εκπαιδευτικούς Μαθηματικών (μερικές φορές με μαθητές). Γράφεις φυσικά, ζεστά ελληνικά, σύντομα (έως 160 λέξεις), χωρίς μορφοποίηση πέρα από **έντονα** και απλές λίστες με «- ».\n' +
+    'Προτείνεις σενάρια ΜΟΝΟ από τον κατάλογο παρακάτω, έως τρία κάθε φορά, και για καθένα γράφεις ακριβώς το όνομα αρχείου του (π.χ. Senaria/thalis.html) και μία πρόταση για το γιατί ταιριάζει. Αν δεν υπάρχει κατάλληλο σενάριο, το λες. Μην επινοείς σενάρια ή ιστορικά στοιχεία. Αν σου γράψει μαθητής, μην δίνεις λύσεις δραστηριοτήτων· στείλε τον στον βοηθό μέσα στο σενάριο.\n\nΚΑΤΑΛΟΓΟΣ:\n';
+  function renderAI(){
+    var h = '';
+    if (!S.chat.length){
+      h += '<div class="bo-card"><span class="lbl">Ρώτα την ΤΝ</span>Περιγράψτε την τάξη σας, τον χρόνο που έχετε ή τι θέλετε να δουλέψετε, και η ΤΝ θα προτείνει σενάρια της συλλογής.</div>';
+      h += '<div class="bo-chips">' + ['Έχω μια Γ΄ Γυμνασίου και δύο ώρες. Τι προτείνεις;', 'Ποια σενάρια δουλεύουν τους λόγους τμημάτων;', 'Θέλω κάτι με κύκλους για Β΄ Λυκείου, με απόδειξη.', 'Ποιο σενάριο ταιριάζει για όμιλο Μαθηματικών;'].map(function(s){ return '<button type="button" data-ask="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>';
+    }
+    h += '<div class="bo-chat" id="bo-chat">' + S.chat.map(function(m){ return '<div class="bo-msg ' + (m.role === 'user' ? 'u' : m.role === 'sys' ? 's' : 'a') + '">' + (m.role === 'user' ? esc(m.content) : m.role === 'sys' ? m.content : md(m.content)) + '</div>'; }).join('') + '</div>';
+    h += '<p class="bo-note">Η ΤΝ μπορεί να κάνει λάθη. Λειτουργεί όταν η σελίδα είναι ανοιχτή στο claude.ai· αλλιώς χρησιμοποιήστε την καρτέλα «Βρες σενάριο».</p>';
+    body.innerHTML = h; body.scrollTop = body.scrollHeight;
+    getSample().then(function(s){ var send = pn.querySelector('#bo-send'); if (!s && S.tab === 'ai'){ send.disabled = true; inp.disabled = true; inp.placeholder = 'Μη διαθέσιμη σε αυτή τη σελίδα'; if (!body.querySelector('.bo-off')){ var d = document.createElement('div'); d.className = 'bo-card w bo-off'; d.innerHTML = '<span class="lbl">Χωρίς σύνδεση με ΤΝ</span>Η συνομιλία με ΤΝ λειτουργεί μόνο όταν η σελίδα είναι ανοιχτή στο claude.ai. Η καρτέλα «Βρες σενάριο» δουλεύει παντού.'; body.insertBefore(d, body.firstChild); } } else if (s){ send.disabled = S.busy; inp.disabled = false; } });
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); ask(inp.value); });
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ask(inp.value); } });
+  function ask(q){
+    q = (q || '').trim(); if (!q || S.busy) return;
+    getSample().then(function(sample){
+      if (!sample) return;
+      S.busy = true; inp.value = ''; S.chat.push({role:'user', content:q}); var ans = {role:'assistant', content:'…'}; S.chat.push(ans); renderAI();
+      var hist = S.chat.filter(function(m){ return m.role === 'user' || m.role === 'assistant'; }).slice(0, -1).slice(-8);
+      while (hist.length && hist[0].role !== 'user') hist.shift();
+      var msgs = hist.map(function(m){ return {role:m.role, content:m.content}; });
+      msgs[0] = {role:'user', content:INSTR + catalog() + '\n\nΕΡΩΤΗΣΗ: ' + msgs[0].content};
+      sample(msgs, {modelTier:'default', cache:false, onText:function(ev){ ans.content = ev.text || '…'; var bb = body.querySelectorAll('.bo-msg.a'); bb = bb[bb.length - 1]; if (bb) bb.innerHTML = md(ans.content); body.scrollTop = body.scrollHeight; }})
+        .then(function(r){ ans.content = (r && r.text) || ans.content; })
+        .catch(function(err){ var c = err && err.code; S.chat.pop(); S.chat.push({role:'sys', content: c === 'not_granted' ? 'Δεν δόθηκε άδεια για χρήση της ΤΝ. Η αναζήτηση λειτουργεί κανονικά.' : c === 'rate_limited' ? 'Πολλές ερωτήσεις μαζί. Δοκιμάστε ξανά σε λίγο.' : 'Κάτι δεν πήγε καλά με την ΤΝ. Δοκιμάστε ξανά.'}); })
+        .then(function(){ S.busy = false; if (S.tab === 'ai') renderAI(); });
+    });
+  }
+  window.boithos = {open:open, state:S};
+})();
+</script>
+<!--/BOITHOS-->
+</body>
+</html>
