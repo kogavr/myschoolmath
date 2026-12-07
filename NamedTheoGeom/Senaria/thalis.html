@@ -1174,5 +1174,19 @@ l2 = Distance(A', B') / Distance(B', C')</code></pre>
 })();
 </script>
 <!--/BOITHOS-->
+<script>
+(function () {
+  var seg = location.pathname.split('/'), names = ['Mathimatikes_Efarmoges', 'NamedTheoGeom', 'ergastirio_pi'], i = -1;
+  for (var k = 0; k < seg.length; k++) { if (names.indexOf(seg[k]) >= 0) { i = k; break; } }
+  if (i < 0 || document.getElementById('epistrofi')) return;
+  var st = document.createElement('style');
+  st.textContent = '#epistrofi{position:fixed;left:14px;bottom:14px;z-index:99999;background:#0f1b2d;color:#e9b949;border:1px solid rgba(233,185,73,.55);border-radius:99px;padding:8px 14px;font:600 14px/1 "Segoe UI",system-ui,Arial,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}#epistrofi:hover,#epistrofi:focus-visible{background:#e9b949;color:#0f1b2d;outline:none}@media print{#epistrofi{display:none}}';
+  document.head.appendChild(st);
+  var a = document.createElement('a');
+  a.id = 'epistrofi'; a.href = seg.slice(0, i).join('/') + '/index.html'; a.textContent = '← Οι εφαρμογές μου';
+  a.setAttribute('aria-label', 'Επιστροφή στην αρχική σελίδα «Οι Εφαρμογές μου»');
+  document.body.appendChild(a);
+})();
+</script>
 </body>
 </html>
