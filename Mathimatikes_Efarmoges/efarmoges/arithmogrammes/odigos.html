@@ -425,5 +425,6 @@ document.querySelectorAll('pre').forEach(p => { const b = document.createElement
   b.onclick = () => { const t = p.querySelector('code') ? p.querySelector('code').innerText : p.innerText; const ok = () => { b.textContent = '✓ Αντιγράφηκε'; setTimeout(() => b.textContent = '📋 Αντιγραφή', 1600); };
     try { navigator.clipboard.writeText(t).then(ok, () => prompt('Αντιγράψτε:', t)); } catch (e) { prompt('Αντιγράψτε:', t); } }; p.appendChild(b); });
 </script>
+<!-- κουμπί επιστροφής --><script src="../../epistrofi.js" data-root="../../" defer></script>
 </body>
 </html>

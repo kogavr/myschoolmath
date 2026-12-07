@@ -24,6 +24,9 @@
   .hero .in { max-width:1180px; margin:0 auto; position:relative; z-index:1; }
   .hero h1 { font-family:"Noto Serif", Georgia, serif; font-size:clamp(30px, 4.4vw, 46px); margin:0 0 6px; letter-spacing:.3px; }
   .hero p { margin:0; max-width:760px; opacity:.92; font-size:17px; }
+  .hero .back { display:inline-block; margin:0 0 14px; color:#fff; text-decoration:none; font-weight:600; font-size:14.5px; border:1px solid rgba(255,255,255,.6); border-radius:99px; padding:5px 14px; }
+  .hero .back:hover, .hero .back:focus-visible { background:#fff; color:#17463f; outline:none; }
+  @media print { .hero .back { display:none; } }
   .hero .deco { position:absolute; right:-30px; top:-20px; width:320px; opacity:.16; pointer-events:none; }
   .hero .stats { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; }
   .hero .stats span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:4px 12px; font-size:14px; }
@@ -148,6 +151,7 @@
 <header class="hero">
   <svg class="deco" viewBox="0 0 34 21" aria-hidden="true"><rect x="0.5" y="0.5" width="13" height="13" fill="none" stroke="#fff"/><rect x="13.5" y="0.5" width="20" height="20" fill="none" stroke="#fff"/><rect x="0.5" y="13.5" width="13" height="7" fill="none" stroke="#fff"/><path d="M33.5 20.5 A20 20 0 0 0 13.5 0.5 A13 13 0 0 0 0.5 13.5 A7 7 0 0 0 7.5 20.5" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
   <div class="in">
+    <a class="back" href="../index.html">← Οι εφαρμογές μου</a><br>
     <h1>Μαθηματικές εφαρμογές</h1>
     <p>Ψηφιακά διαδραστικά αντικείμενα για τη μάθηση και τη διδασκαλία των Μαθηματικών, με οδηγίες χρήσης και οδηγό αξιοποίησης για τον εκπαιδευτικό.</p>
     <div class="stats" id="stats"></div>
@@ -215,6 +219,7 @@
 <pre class="out">Mathimatikes_Efarmoges/
 ├── index.html            ← η αρχική σελίδα (αυτή)
 ├── apps.js               ← ο κατάλογος των εφαρμογών
+├── epistrofi.js          ← το κουμπί ⌂ επιστροφής στις σελίδες των εφαρμογών
 ├── ODIGIES_PROSTHIKIS.txt
 ├── ODIGIES_DIADIKTYO.txt
 ├── sw.js, manifest.webmanifest  ← για χρήση online και χωρίς σύνδεση
