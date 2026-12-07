@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ο αριθμός π: εργαστήριο υπολογισμού</title>
+<style>
+:root{
+  --ink:#14262b; --mut:#57696e; --line:#d3dfdf; --bg:#f2f6f5; --card:#ffffff; --nav:#0f5e63; --ok:#2b8a4e; --bad:#b3372f; --acc:#e0a526; --soft:#e4f0ee;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,serif;
+  --sans:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+body{ margin:0; font:16px/1.55 var(--sans); color:var(--ink); background:var(--bg); }
+button,input,select{ font:inherit; color:inherit; }
+button{ cursor:pointer; }
+:focus-visible{ outline:3px solid var(--acc); outline-offset:2px; }
+h1,h2,h3{ margin:0; }
+
+header{ background:var(--nav); color:#fff; display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.2rem; padding:.6rem 1rem; border-bottom:4px solid var(--acc); }
+.logo{ display:flex; align-items:center; gap:.7rem; margin-right:auto; min-width:0; }
+.badge{ width:2.7rem; height:2.7rem; flex:none; border-radius:50%; background:#fff; color:var(--nav); display:grid; place-items:center; font:700 1.8rem/1 var(--serif); }
+h1{ font:italic 600 1.25rem/1.2 var(--serif); }
+.sub{ font-size:.8rem; opacity:.85; }
+.seg{ display:inline-flex; border:1px solid rgba(255,255,255,.45); border-radius:10px; overflow:hidden; }
+.seg button{ background:transparent; border:0; border-right:1px solid rgba(255,255,255,.25); color:#fff; padding:.35rem .8rem; font-size:.9rem; }
+.seg button:last-child{ border-right:0; }
+.seg button[aria-pressed=true]{ background:var(--acc); color:#1b1400; font-weight:600; }
+.hbtn{ background:transparent; border:1px solid rgba(255,255,255,.45); color:#fff; border-radius:10px; padding:.35rem .8rem; font-size:.9rem; }
+.hbtn:hover, .seg button:hover:not([aria-pressed=true]){ background:rgba(255,255,255,.14); }
+#prog{ font-size:.85rem; }
+
+.wrap{ display:grid; grid-template-columns:290px minmax(0,1fr); gap:1rem; max-width:1240px; margin:0 auto; padding:1rem; align-items:start; }
+#list{ display:flex; flex-direction:column; gap:.4rem; position:sticky; top:.6rem; }
+.appbtn{ display:flex; align-items:center; gap:.65rem; width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-left:6px solid var(--line); border-radius:10px; padding:.55rem .7rem; }
+.appbtn:hover{ border-color:var(--nav); }
+.appbtn[aria-current=true]{ border-color:var(--nav); border-left-color:var(--acc); background:var(--soft); }
+.appbtn .ic{ font-size:1.5rem; line-height:1; }
+.appbtn .tt{ flex:1; min-width:0; }
+.appbtn .tt b{ display:block; font-weight:600; }
+.appbtn .tt small{ color:var(--mut); font-size:.78rem; }
+.appbtn .ck{ color:var(--ok); font-weight:700; }
+
+.panel{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.1rem 1.3rem 1.4rem; }
+.panel h2{ font:600 1.55rem/1.25 var(--serif); }
+.chips{ display:flex; gap:.35rem; margin:.4rem 0 .6rem; flex-wrap:wrap; }
+.chip{ background:var(--soft); color:var(--nav); border-radius:99px; padding:.05rem .65rem; font-size:.8rem; }
+.intro{ max-width:46rem; margin:.3rem 0 .9rem; }
+.stage{ background:#fbfdfc; border:1px solid var(--line); border-radius:10px; padding:.7rem; }
+.stage canvas{ margin:0 auto; }
+.ctl{ display:flex; flex-wrap:wrap; gap:.5rem .8rem; align-items:center; margin:.7rem 0 .2rem; }
+.ctl label{ font-size:.9rem; }
+.btn{ background:var(--card); border:1px solid var(--line); border-radius:9px; padding:.35rem .8rem; }
+.btn:hover:not(:disabled){ border-color:var(--nav); }
+.btn:disabled{ opacity:.45; cursor:not-allowed; }
+.btn.pri{ background:var(--nav); border-color:var(--nav); color:#fff; font-weight:600; }
+input[type=range]{ accent-color:var(--nav); min-width:10rem; }
+input[type=text], input[type=number], select{ border:1px solid var(--line); border-radius:8px; padding:.35rem .55rem; background:#fff; }
+.read{ margin:.5rem 0 0; padding:.6rem .8rem; background:var(--soft); border-radius:10px; font-size:.95rem; font-variant-numeric:tabular-nums; }
+.read b{ color:var(--nav); }
+.objs{ display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.5rem; }
+.objs button{ background:#fff; border:1px solid var(--line); border-radius:9px; padding:.25rem .6rem; font-size:.88rem; }
+.objs button[aria-pressed=true]{ background:var(--nav); color:#fff; border-color:var(--nav); }
+#main,.panel,.stage{ min-width:0; }
+table.t{ border-collapse:collapse; margin:.6rem 0 0; font-variant-numeric:tabular-nums; font-size:.9rem; width:100%; }
+table.t th, table.t td{ border-bottom:1px solid var(--line); padding:.28rem .6rem; text-align:right; }
+table.t th{ color:var(--mut); font-weight:600; }
+table.t th:first-child, table.t td:first-child{ text-align:left; }
+table.t tr.hl td{ background:#fff5d6; }
+details.teach{ margin:1rem 0 0; border:1px dashed var(--line); border-radius:10px; padding:.5rem .8rem; }
+details.teach summary{ cursor:pointer; color:var(--nav); font-weight:600; }
+details.teach p{ margin:.5rem 0 0; }
+
+#tasks h3{ font:600 1.2rem/1.3 var(--serif); margin:1.4rem 0 .5rem; }
+.task{ border:1px solid var(--line); border-left:6px solid var(--line); border-radius:10px; padding:.7rem .9rem; margin:.6rem 0; }
+.task.done{ border-left-color:var(--ok); }
+.task.help{ border-left-color:var(--acc); }
+.task .q{ margin:0 0 .5rem; }
+.task .opts{ display:flex; flex-direction:column; gap:.3rem; margin-bottom:.5rem; }
+.task .opts label{ display:flex; gap:.5rem; align-items:flex-start; padding:.3rem .5rem; border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+.task .opts label:has(input:checked){ border-color:var(--nav); background:var(--soft); }
+.task .row{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.task input[type=text]{ width:9rem; }
+.fb{ margin:.55rem 0 0; padding:.45rem .7rem; border-radius:8px; font-size:.95rem; }
+.fb.ok{ background:#e3f4e8; border:1px solid var(--ok); }
+.fb.no{ background:#fbe9e7; border:1px solid var(--bad); }
+.fb.tip{ background:#fff5d6; border:1px solid var(--acc); }
+
+.modal-back{ position:fixed; inset:0; background:rgba(6,20,24,.6); display:grid; place-items:center; padding:1rem; z-index:50; }
+.modal{ background:var(--card); width:min(40rem,100%); max-height:92vh; overflow:auto; border-radius:12px; border-top:6px solid var(--acc); padding:1.1rem 1.4rem 1.2rem; }
+.modal h2{ font:600 1.4rem/1.3 var(--serif); margin-bottom:.4rem; }
+.modal h3{ font:600 1.05rem/1.3 var(--serif); margin:.9rem 0 .2rem; }
+.modal p, .modal li{ margin:.3rem 0; }
+.modal .row{ display:flex; gap:.5rem; justify-content:flex-end; margin-top:1rem; flex-wrap:wrap; }
+#toast{ position:fixed; left:50%; bottom:1.2rem; transform:translateX(-50%); background:var(--nav); color:#fff; padding:.5rem 1rem; border-radius:10px; z-index:80; display:none; max-width:90vw; }
+
+.digits{ font-size:1.02rem; line-height:1.9; letter-spacing:.02em; max-height:19rem; overflow:auto; padding:.4rem .6rem; background:#fff; border:1px solid var(--line); border-radius:8px; font-variant-numeric:tabular-nums; }
+.digits .g{ display:inline-block; margin-right:.55rem; }
+.digits mark{ background:var(--acc); color:#1b1400; border-radius:3px; padding:0 1px; }
+.digits .ix{ color:var(--mut); font-size:.75rem; margin-right:.3rem; user-select:none; }
+.digits .bad{ background:#fbe9e7; color:var(--bad); border-radius:3px; }
+
+@media (max-width:900px){
+  .wrap{ grid-template-columns:minmax(0,1fr); padding:.6rem; }
+  #list{ position:static; flex-direction:row; overflow-x:auto; padding-bottom:.3rem; }
+  .appbtn{ flex:none; width:auto; min-width:11.5rem; }
+  .sub{ display:none; }
+  .panel{ padding:.9rem .9rem 1.1rem; }
+}
+@media print{ header,#list,.ctl,.modal-back,#toast{ display:none !important; } .wrap{ display:block; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="badge" aria-hidden="true">π</div><div><h1>Ο αριθμός π: εργαστήριο υπολογισμού</h1><div class="sub">Δώδεκα τρόποι να πιάσουμε το π, από το κορδόνι ως τον ηλίανθο</div></div></div>
+  <div class="seg" id="lv" role="group" aria-label="Βαθμίδα"></div>
+  <span id="prog" aria-live="polite"></span>
+  <a class="hbtn" href="../index.html" style="text-decoration:none">← Οι εφαρμογές μου</a>
+  <button class="hbtn" id="bHelp">❓ Οδηγίες</button>
+</header>
+<div class="wrap"><nav id="list" aria-label="Εργαστήρια"></nav><main id="main"></main></div>
+<div id="toast" role="status"></div>
+<div id="mod" hidden></div>
+<script>
+'use strict';
+/* ===== Βοηθητικά ===== */
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (x, d) => Number(x).toFixed(d).replace('.', ',');
+const COL = {ink:'#14262b', nav:'#0f5e63', acc:'#e0a526', ok:'#2b8a4e', bad:'#b3372f', soft:'#cfe3e1', mut:'#57696e', blue:'#2f6fa8', rose:'#c4553d', paper:'#ffffff'};
+
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+function mkCanvas(parent, w, h){
+  const c = document.createElement('canvas');
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  c.style.width = '100%'; c.style.maxWidth = w + 'px'; c.style.height = 'auto'; c.style.aspectRatio = w + ' / ' + h; c.style.display = 'block';
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  parent.appendChild(c);
+  return {c:c, g:g, w:w, h:h};
+}
+
+/* ===== Μαθηματικά ===== */
+const MT = {
+  /* Αρχιμήδης: A = περιγεγραμμένο, B = εγγεγραμμένο, ως περίμετρος ÷ διάμετρο. Δεν χρησιμοποιείται το π. */
+  archimedes(maxK){
+    let A = 2 * Math.sqrt(3), B = 3, n = 6;
+    const rows = [{n:n, A:A, B:B}];
+    for(let k = 1; k <= maxK; k++){ A = 2 * A * B / (A + B); B = Math.sqrt(A * B); n *= 2; rows.push({n:n, A:A, B:B}); }
+    return rows;
+  },
+  /* Κύκλος ακτίνας r (σε τετράγωνα), με το κέντρο σε κορυφή του πλέγματος */
+  grid(r){
+    let inside = 0, touch = 0;
+    for(let i = 0; i < r; i++) for(let j = 0; j < r; j++){
+      if((i + 1) * (i + 1) + (j + 1) * (j + 1) <= r * r) inside++;
+      if(i * i + j * j < r * r) touch++;
+    }
+    return {inside:4 * inside, touch:4 * touch, lo:4 * inside / (r * r), hi:4 * touch / (r * r)};
+  },
+  leibniz(n){ let s = 0; for(let k = 0; k < n; k++) s += (k % 2 ? -1 : 1) / (2 * k + 1); return 4 * s; },
+  nila(n){ let s = 3; for(let k = 1; k < n; k++){ const a = 2 * k; s += (k % 2 ? 1 : -1) * 4 / (a * (a + 1) * (a + 2)); } return s; },
+  basel(n){ let s = 0; for(let k = 1; k <= n; k++) s += 1 / (k * k); return Math.sqrt(6 * s); },
+  wallis(n){ let p = 1; for(let k = 1; k <= n; k++) p *= 4 * k * k / (4 * k * k - 1); return 2 * p; },
+  atanInvSeries(x, n){ let s = 0, p = 1 / x; const x2 = x * x; for(let k = 0; k < n; k++){ s += (k % 2 ? -1 : 1) * p / (2 * k + 1); p /= x2; } return s; },
+  machin(n){ return 16 * MT.atanInvSeries(5, n) - 4 * MT.atanInvSeries(239, n); },
+  /* πόσα δεκαδικά ψηφία ταιριάζουν με το π (περίπου) */
+  decimals(x){ const d = Math.abs(x - Math.PI); if(d < 1e-15) return 15; return Math.max(0, Math.floor(-Math.log10(d))); },
+  /* ψηφία του π με ακέραιους BigInt (τύπος του Machin): επιστρέφει "3" + n δεκαδικά */
+  digits(n){
+    const scale = 10n ** BigInt(n + 10);
+    const atanInv = x => { const X = BigInt(x), X2 = X * X; let term = scale / X, sum = term, k = 1n, sign = -1n;
+      while(term > 0n){ term /= X2; k += 2n; sum += sign * (term / k); sign = -sign; } return sum; };
+    const pi = 4n * (4n * atanInv(5) - atanInv(239));
+    return pi.toString().slice(0, n + 1);
+  }
+};
+/* ===== Τα οκτώ εργαστήρια ===== */
+const APPS = [];
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sup = {0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵'};
+let _digitsCache = null;
+const digits1000 = () => _digitsCache || (_digitsCache = MT.digits(1000).slice(1));
+
+/* ---------- 1. Το κορδόνι ---------- */
+APPS.push({
+  id:'kordoni', icon:'🧵', title:'Το κορδόνι', levels:['Δημοτικό','Γυμνάσιο'],
+  intro:'Τύλιξε ένα κορδόνι γύρω από ένα στρογγυλό αντικείμενο και ξετύλιξέ το δίπλα στη διάμετρο. Πόσες διαμέτρους χωράει; Δοκίμασε πολλά αντικείμενα και σύγκρινε τους αριθμούς. (Οι μετρήσεις είναι προσομοιωμένες, με μικρά σφάλματα όπως σε πραγματική μέτρηση.)',
+  teach:'Δουλεύει καλά ως προετοιμασία πριν από πραγματική μέτρηση στην τάξη: κάθε ομάδα μετρά 3 αντικείμενα με κορδόνι και χάρακα και συγκρίνει με τον πίνακα της εφαρμογής. Ρωτήστε γιατί τα μικρά αντικείμενα (κέρματα) δίνουν πιο «ακατάστατα» αποτελέσματα από τα μεγάλα: το σφάλμα του 1 mm μετράει πολύ περισσότερο όταν το μήκος είναι 8 cm παρά όταν είναι 2 m.',
+  render(root){
+    const OBJ = [
+      {n:'Κέρμα 50 λεπτών', d:2.425, i:'🪙'}, {n:'Κέρμα 2 €', d:2.575, i:'🪙'}, {n:'Καπάκι βάζου', d:8, i:'🫙'}, {n:'CD', d:12, i:'💿'},
+      {n:'Πιάτο', d:26, i:'🍽️'}, {n:'Ρολόι τοίχου', d:30, i:'🕰️'}, {n:'Τροχός ποδηλάτου', d:66, i:'🚲'}, {n:'Στρογγυλό τραπέζι', d:80, i:'🪑'}
+    ];
+    OBJ.forEach((o, i) => {
+      const r = mulberry32(900 + i * 31), u1 = r() || 1e-9, u2 = r();
+      const e = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2) * 0.006;
+      o.dm = Math.round(o.d * 10) / 10; o.cm = Math.round(Math.PI * o.d * (1 + e) * 10) / 10; o.ratio = o.cm / o.dm;
+    });
+    let cur = 0, t = 0, anim = 0; const rows = [];
+    root.innerHTML = '<div class="stage"><div class="objs" id="ko" role="group" aria-label="Αντικείμενα"></div><div id="kc"></div></div>' +
+      '<div class="ctl"><button class="btn pri" id="kgo">🧵 Ξετύλιξε το κορδόνι</button><span id="kq" hidden><label for="kr">C ÷ d =</label> <input type="text" id="kr" inputmode="decimal" size="6" autocomplete="off"> <button class="btn" id="kchk">Έλεγξε</button></span></div>' +
+      '<div class="read" id="krd" role="status">Διάλεξε ένα αντικείμενο και πάτα «Ξετύλιξε το κορδόνι».</div><div id="ktb"></div>';
+    const cv = mkCanvas($('#kc', root), 640, 290);
+    function draw(){
+      const g = cv.g, o = OBJ[cur]; g.clearRect(0, 0, 640, 290);
+      const D = 150, R = D / 2, cx = 40 + R, cy = 88;
+      g.lineCap = 'butt'; g.lineWidth = 3; g.strokeStyle = COL.ink; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
+      g.fillStyle = 'rgba(15,94,99,.08)'; g.fill();
+      g.strokeStyle = COL.nav; g.beginPath(); g.moveTo(cx - R, cy); g.lineTo(cx + R, cy); g.stroke();
+      g.fillStyle = COL.nav; g.font = '600 15px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('d', cx, cy - 8);
+      if(t > 0){ g.strokeStyle = COL.acc; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * t); g.stroke(); g.lineCap = 'butt'; }
+      const x0 = 40, y = 215, L = D * o.ratio, len = L * t;
+      g.strokeStyle = '#d8dfde'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + L, y); g.stroke();
+      if(len > 0){ g.strokeStyle = COL.acc; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + len, y); g.stroke(); g.lineCap = 'butt'; }
+      for(let i = 0; i < 3; i++){
+        const a = x0 + i * D, b = Math.min(x0 + (i + 1) * D, x0 + len);
+        if(b > a){ g.fillStyle = i % 2 ? 'rgba(47,111,168,.6)' : 'rgba(15,94,99,.7)'; g.fillRect(a, y + 14, b - a, 24);
+          if(b - a >= D - 1){ g.fillStyle = '#fff'; g.font = '600 15px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('d', a + D / 2, y + 31); } }
+      }
+      if(len > 3 * D){ g.fillStyle = 'rgba(224,165,38,.8)'; g.fillRect(x0 + 3 * D, y + 14, len - 3 * D, 24); }
+      g.textAlign = 'left'; g.fillStyle = COL.ink; g.font = '600 17px system-ui,sans-serif'; g.fillText(o.i + ' ' + o.n, 260, 62);
+      g.font = '15px system-ui,sans-serif'; g.fillStyle = COL.mut; g.fillText('d = ' + fmt(o.dm, 1) + ' cm', 260, 92);
+      if(t >= 1){ g.fillText('C = ' + fmt(o.cm, 1) + ' cm', 260, 116); g.fillStyle = COL.ink; g.fillText('3 διάμετροι και ακόμα ' + fmt(o.ratio - 3, 2) + ' d', x0, y + 62); }
+    }
+    function pick(i){ cancelAnimationFrame(anim); cur = i; t = 0; $('#kq', root).hidden = true; buttons(); draw();
+      $('#krd', root).textContent = 'Πάτα «Ξετύλιξε το κορδόνι» για να δεις πόσες διαμέτρους χωράει η περιφέρεια.'; }
+    function buttons(){
+      const b = $('#ko', root); b.innerHTML = '';
+      OBJ.forEach((o, i) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = o.i + ' ' + o.n; x.setAttribute('aria-pressed', String(i === cur)); x.addEventListener('click', () => pick(i)); b.appendChild(x); });
+    }
+    function play(){
+      cancelAnimationFrame(anim); t = 0; $('#kq', root).hidden = true;
+      const T0 = performance.now(), dur = REDUCED ? 1 : 2400;
+      const step = now => { if(!root.isConnected) return; t = Math.min(1, (now - T0) / dur); draw(); if(t < 1) anim = requestAnimationFrame(step); else finished(); };
+      anim = requestAnimationFrame(step);
+    }
+    function finished(){
+      const o = OBJ[cur];
+      $('#krd', root).innerHTML = '<b>' + esc(o.n) + '</b>: διάμετρος d = <b>' + fmt(o.dm, 1) + ' cm</b>, περιφέρεια C = <b>' + fmt(o.cm, 1) + ' cm</b>. Το κορδόνι χωράει 3 διαμέτρους και ακόμα λίγο. Πόσο κάνει C ÷ d;';
+      $('#kq', root).hidden = false; const inp = $('#kr', root); inp.value = ''; inp.focus();
+    }
+    function table(){
+      if(!rows.length){ $('#ktb', root).innerHTML = ''; return; }
+      let h = '<table class="t"><tr><th>Αντικείμενο</th><th>d (cm)</th><th>C (cm)</th><th>C ÷ d</th></tr>';
+      rows.forEach(o => { h += '<tr><td>' + esc(o.n) + '</td><td>' + fmt(o.dm, 1) + '</td><td>' + fmt(o.cm, 1) + '</td><td>' + fmt(o.ratio, 2) + '</td></tr>'; });
+      if(rows.length >= 3){ const m = rows.reduce((s, o) => s + o.ratio, 0) / rows.length; h += '<tr class="hl"><td><b>Μέσος όρος</b></td><td></td><td></td><td><b>' + fmt(m, 2) + '</b></td></tr>'; }
+      $('#ktb', root).innerHTML = h + '</table>';
+    }
+    function check(){
+      const o = OBJ[cur], raw = $('#kr', root).value.replace(',', '.'), x = parseFloat(raw), rd = $('#krd', root);
+      if(isNaN(x)){ rd.textContent = 'Γράψε έναν αριθμό, π.χ. 3,1.'; return; }
+      if(Math.abs(x - o.ratio) <= 0.06){
+        if(rows.indexOf(o) < 0) rows.push(o);
+        rd.innerHTML = 'Σωστά: ' + fmt(o.cm, 1) + ' ÷ ' + fmt(o.dm, 1) + ' ≈ <b>' + fmt(o.ratio, 2) + '</b>.' + (rows.length >= 3 ? ' Κοίτα τον μέσο όρο στον πίνακα: πλησιάζει το 3,14, το π.' : ' Δοκίμασε και άλλο αντικείμενο.');
+        table(); $('#kq', root).hidden = true;
+      } else {
+        rd.innerHTML = (Math.abs(x - o.ratio) <= 0.5 ? 'Κοντά. ' : 'Όχι ακόμα. ') + 'Διαίρεσε την περιφέρεια ' + fmt(o.cm, 1) + ' με τη διάμετρο ' + fmt(o.dm, 1) + ' και γράψε το αποτέλεσμα με δύο δεκαδικά.';
+      }
+    }
+    $('#kgo', root).addEventListener('click', play); $('#kchk', root).addEventListener('click', check);
+    $('#kr', root).addEventListener('keydown', e => { if(e.key === 'Enter') check(); });
+    buttons(); draw();
+  },
+  tasks:[
+    {type:'choice', q:'Όταν ξετυλίγεις το κορδόνι, πόσες διαμέτρους χωράει περίπου;', options:['Ακριβώς 3','Λίγο περισσότερο από 3','Περίπου 6','Περίπου 2'], correct:1,
+     hint:'Κοίτα τις τρεις χρωματιστές διαμέτρους και το κομμάτι που περισσεύει.',
+     why:'Μετά τις τρεις διαμέτρους περισσεύει ένα κομμάτι, γύρω στο ένα έβδομο της διαμέτρου. Ο λόγος περιφέρεια ÷ διάμετρος βγαίνει περίπου 3,14 και ονομάζεται π.'},
+    {type:'num', q:'Ένας τροχός έχει διάμετρο 70 cm. Πόσα cm περίπου είναι η περιφέρειά του;', answer:220, tol:5,
+     hint:'Πολλαπλασίασε τη διάμετρο επί 3,14.', why:'70 × 3,14 = 219,8 cm, δηλαδή περίπου 220 cm.'},
+    {type:'num', q:'Μια κυκλική πίστα έχει περιφέρεια 314 m. Πόση είναι περίπου η διάμετρός της, σε μέτρα;', answer:100, tol:2,
+     hint:'Εδώ χρειάζεται η αντίστροφη πράξη: διαίρεσε με 3,14.', why:'314 ÷ 3,14 = 100 m.'}
+  ]
+});
+
+/* ---------- 2. Ο κύκλος σε λωρίδες ---------- */
+APPS.push({
+  id:'sectors', icon:'🍕', title:'Ο κύκλος σε κομμάτια', levels:['Δημοτικό','Γυμνάσιο'],
+  intro:'Κόψε έναν κύκλο σε ίσα κομμάτια, σαν πίτσα, και βάλε τα κομμάτια δίπλα δίπλα, το ένα ανάποδα από το άλλο. Αύξησε τα κομμάτια και δες σε ποιο σχήμα καταλήγει ο κύκλος.',
+  teach:'Η δραστηριότητα δένει τον τύπο της περιφέρειας με τον τύπο του εμβαδού. Η βάση του «σχεδόν ορθογωνίου» είναι η μισή περιφέρεια, δηλαδή π·r, και το ύψος είναι r. Αν έχετε χαρτί, ζητήστε από τους μαθητές να κόψουν και να τοποθετήσουν 8 και 16 κομμάτια πριν δουν την εφαρμογή.',
+  render(root){
+    const NS = [4, 6, 8, 12, 16, 24, 32, 48, 64, 96]; let ni = 3;
+    root.innerHTML = '<div class="stage" id="sc"></div><div class="ctl"><label for="sn">Κομμάτια:</label><input type="range" id="sn" min="0" max="9" value="3"><b id="snv"></b></div><div class="read" id="srd" role="status"></div>';
+    const cv = mkCanvas($('#sc', root), 640, 300);
+    function draw(){
+      const n = NS[ni], g = cv.g; g.clearRect(0, 0, 640, 300);
+      const R = 88, cx = 108, cy = 150, a = 2 * Math.PI / n;
+      for(let i = 0; i < n; i++){
+        const a0 = -Math.PI / 2 + i * a; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R, a0, a0 + a); g.closePath();
+        g.fillStyle = i % 2 ? COL.blue : COL.nav; g.globalAlpha = .88; g.fill(); g.globalAlpha = 1;
+        if(n <= 32){ g.strokeStyle = '#fff'; g.lineWidth = 1.4; g.stroke(); }
+      }
+      g.fillStyle = COL.mut; g.font = '14px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('ο κύκλος με ακτίνα r', cx, cy + R + 28);
+      const hs = R * Math.sin(a / 2), h = R * Math.cos(a / 2), x0 = 262 + hs, yt = 96;
+      for(let i = 0; i < n; i++){
+        const down = i % 2 === 0, ax = x0 + i * hs, ay = down ? yt : yt + h, S = 8;
+        g.beginPath(); g.moveTo(ax, ay);
+        for(let k = 0; k <= S; k++){ const p = -a / 2 + a * k / S; g.lineTo(ax + R * Math.sin(p), ay + (down ? 1 : -1) * R * Math.cos(p)); }
+        g.closePath(); g.fillStyle = i % 2 ? COL.blue : COL.nav; g.globalAlpha = .88; g.fill(); g.globalAlpha = 1;
+        if(n <= 32){ g.strokeStyle = '#fff'; g.lineWidth = 1.4; g.stroke(); }
+      }
+      const bx0 = x0 - hs / 2, bx1 = bx0 + n * hs, by = yt + R + 26;
+      g.strokeStyle = COL.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(bx0, by); g.lineTo(bx1, by); g.moveTo(bx0, by - 5); g.lineTo(bx0, by + 5); g.moveTo(bx1, by - 5); g.lineTo(bx1, by + 5); g.stroke();
+      g.fillStyle = COL.ink; g.font = '600 14px system-ui,sans-serif'; g.fillText('βάση', (bx0 + bx1) / 2, by + 20);
+      const vx = bx1 + 18; g.beginPath(); g.moveTo(vx, yt); g.lineTo(vx, yt + R); g.moveTo(vx - 5, yt); g.lineTo(vx + 5, yt); g.moveTo(vx - 5, yt + R); g.lineTo(vx + 5, yt + R); g.stroke();
+      g.textAlign = 'left'; g.fillText('r', vx + 8, yt + R / 2 + 5);
+      $('#snv', root).textContent = n;
+      $('#srd', root).innerHTML = 'Με <b>' + n + '</b> κομμάτια η βάση είναι <b>' + fmt(n * Math.sin(Math.PI / n), 4) + ' · r</b>. Όσο αυξάνονται τα κομμάτια, αυτός ο αριθμός πλησιάζει τη μισή περιφέρεια ενός κύκλου με r = 1, δηλαδή το π.';
+    }
+    $('#sn', root).addEventListener('input', e => { ni = +e.target.value; draw(); });
+    draw();
+  },
+  tasks:[
+    {type:'choice', q:'Με πάρα πολλά κομμάτια, το σχήμα στα δεξιά μοιάζει με:', options:['Τρίγωνο','Ορθογώνιο','Κύκλο','Ρόμβο'], correct:1,
+     hint:'Αύξησε τα κομμάτια ως το 96 και δες τις ακμές πάνω και κάτω.', why:'Οι ακμές γίνονται όλο και πιο ίσιες, και το σχήμα γίνεται σχεδόν ορθογώνιο.'},
+    {type:'choice', q:'Το μήκος της βάσης του ορθογωνίου είναι ίσο με:', options:['Ολόκληρη την περιφέρεια του κύκλου','Τη μισή περιφέρεια του κύκλου','Τη διάμετρο','Την ακτίνα'], correct:1,
+     hint:'Μέτρα πόσα κομμάτια βρίσκονται πάνω και πόσα κάτω.', why:'Τα μισά κομμάτια είναι «πάνω» και τα μισά «κάτω». Η βάση φέρνει μόνο το μισό από τα τόξα, δηλαδή τη μισή περιφέρεια.'},
+    {type:'num', q:'Έστω r = 5 cm. Η βάση είναι η μισή περιφέρεια, 3,14 × 5, και το ύψος είναι 5. Πόσο είναι περίπου το εμβαδόν του κύκλου, σε τ.cm;', answer:78.5, tol:1,
+     hint:'Εμβαδόν ορθογωνίου = βάση × ύψος.', why:'(3,14 × 5) × 5 = 78,5 τ.cm.'},
+    {type:'choice', q:'Η βάση είναι π·r και το ύψος είναι r. Άρα το εμβαδόν του κύκλου είναι:', options:['π·r','π·r²','2·π·r','π·r²/2'], correct:1,
+     hint:'Πολλαπλασίασε βάση × ύψος: (π·r) · r.', why:'Βάση × ύψος = (π·r) · r = π·r².'}
+  ]
+});
+
+/* ---------- 3. Το πλέγμα ---------- */
+APPS.push({
+  id:'grid', icon:'🔲', title:'Το πλέγμα από τετράγωνα', levels:['Δημοτικό','Γυμνάσιο'],
+  intro:'Μέτρα τα τετράγωνα που χωράνε ολόκληρα μέσα στον κύκλο (πράσινα) και όσα ακουμπούν το όριό του (κίτρινα). Το εμβαδόν του κύκλου είναι π · r² τετράγωνα, άρα το π βρίσκεται ανάμεσα σε δύο αριθμούς.',
+  teach:'Ξεκινήστε με r = 5 και ζητήστε να μετρηθούν τα τετράγωνα σε ένα τεταρτημόριο και να πολλαπλασιαστούν επί 4. Μετά αυξήστε το r και συζητήστε γιατί το διάστημα στενεύει αλλά δεν γίνεται ποτέ μηδέν. Στο Γυμνάσιο: δείξτε ότι κάτω και άνω φράγμα είναι προσεγγίσεις του εμβαδού με αριθμό και ξεκινήστε από εκεί τη συζήτηση για όρια.',
+  render(root){
+    const RS = [3, 5, 8, 10, 15, 20, 30, 40]; let ri = 1;
+    root.innerHTML = '<div class="stage" id="gc"></div><div class="ctl"><label for="gr">Ακτίνα r (σε τετράγωνα):</label><input type="range" id="gr" min="0" max="7" value="1"><b id="grv"></b></div><div class="read" id="grd" role="status"></div>';
+    const cv = mkCanvas($('#gc', root), 340, 330);
+    function draw(){
+      const r = RS[ri], g = cv.g, cell = Math.floor(300 / (2 * r)), cx = 170, cy = 165; g.clearRect(0, 0, 340, 330);
+      for(let i = -r; i < r; i++) for(let j = -r; j < r; j++){
+        const ax = Math.max(Math.abs(i), Math.abs(i + 1)), ay = Math.max(Math.abs(j), Math.abs(j + 1));
+        const nx = (i <= 0 && i + 1 >= 0) ? 0 : Math.min(Math.abs(i), Math.abs(i + 1)), ny = (j <= 0 && j + 1 >= 0) ? 0 : Math.min(Math.abs(j), Math.abs(j + 1));
+        const inside = ax * ax + ay * ay <= r * r, touch = nx * nx + ny * ny < r * r;
+        if(inside) g.fillStyle = 'rgba(43,138,78,.6)'; else if(touch) g.fillStyle = 'rgba(224,165,38,.7)'; else continue;
+        g.fillRect(cx + i * cell, cy + j * cell, cell, cell);
+      }
+      if(cell >= 6){ g.strokeStyle = 'rgba(20,38,43,.16)'; g.lineWidth = 1; g.beginPath();
+        for(let k = -r; k <= r; k++){ g.moveTo(cx + k * cell, cy - r * cell); g.lineTo(cx + k * cell, cy + r * cell); g.moveTo(cx - r * cell, cy + k * cell); g.lineTo(cx + r * cell, cy + k * cell); } g.stroke(); }
+      g.strokeStyle = COL.ink; g.lineWidth = 2.2; g.beginPath(); g.arc(cx, cy, r * cell, 0, 2 * Math.PI); g.stroke();
+      const m = MT.grid(r);
+      $('#grv', root).textContent = r;
+      $('#grd', root).innerHTML = 'r = <b>' + r + '</b>. Ολόκληρα μέσα στον κύκλο: <b>' + m.inside + '</b> τετράγωνα. Στο όριο: <b>' + (m.touch - m.inside) + '</b>. Μαζί: <b>' + m.touch + '</b>.<br>π = εμβαδόν ÷ r², άρα <b>' + fmt(m.lo, 2) + ' &lt; π &lt; ' + fmt(m.hi, 2) + '</b> (εύρος ' + fmt(m.hi - m.lo, 2) + ').';
+    }
+    $('#gr', root).addEventListener('input', e => { ri = +e.target.value; draw(); });
+    draw();
+  },
+  tasks:[
+    {type:'num', q:'Βάλε r = 5. Πόσα τετράγωνα είναι ολόκληρα μέσα στον κύκλο;', answer:()=>MT.grid(5).inside, tol:0,
+     hint:'Διάβασε τον αριθμό «Ολόκληρα μέσα στον κύκλο» κάτω από το σχήμα.', why:'Με r = 5 ολόκληρα μέσα χωράνε 60 τετράγωνα (15 σε κάθε τεταρτημόριο).'},
+    {type:'num', q:'Με r = 5, ποιο είναι το άνω φράγμα για το π; Γράψε το με δύο δεκαδικά.', answer:()=>MT.grid(5).hi, tol:0.005,
+     hint:'Άνω φράγμα = (τετράγωνα που ακουμπούν) ÷ r², δηλαδή 88 ÷ 25.', why:'88 ÷ 25 = 3,52. Άνω φράγμα σημαίνει ότι το π σίγουρα δεν είναι μεγαλύτερο.'},
+    {type:'choice', q:'Όταν τα τετράγωνα μικραίνουν (το r μεγαλώνει), το εύρος ανάμεσα στο κάτω και στο άνω φράγμα:', options:['Μεγαλώνει','Μένει το ίδιο','Μικραίνει'], correct:2,
+     hint:'Σύγκρινε το εύρος για r = 5 και για r = 40.', why:'Τα κίτρινα τετράγωνα είναι μια λεπτή λωρίδα γύρω από το όριο, και όσο μικρότερα είναι τα τετράγωνα, τόσο στενότερη γίνεται.'},
+    {type:'num', q:'Βάλε r = 40. Ποιο είναι το κάτω φράγμα για το π, με δύο δεκαδικά;', answer:()=>MT.grid(40).lo, tol:0.01,
+     hint:'Κάτω φράγμα = (πράσινα τετράγωνα) ÷ r². Διάβασέ το από το σχόλιο κάτω από το σχήμα.', why:'4864 ÷ 1600 = 3,04. Το π είναι πιο κοντά στο 3,04 από ό,τι ήταν στο 2,4 του r = 5, αλλά ακόμα όχι αρκετά κοντά.'}
+  ]
+});
+
+/* ---------- 4. Τα βελάκια ---------- */
+APPS.push({
+  id:'darts', icon:'🎯', title:'Ρίξε βελάκια', levels:['Γυμνάσιο','Λύκειο'],
+  intro:'Ρίχνουμε βελάκια στην τύχη μέσα σε ένα τετράγωνο πλευράς 1. Όσα πέφτουν μέσα στο τεταρτοκύκλιο είναι πράσινα. Το ποσοστό τους, επί 4, δίνει μια εκτίμηση για το π.',
+  teach:'Πείραμα με τάξη: κάθε ομάδα ρίχνει 100 βελάκια και γράφει την εκτίμησή της στον πίνακα. Οι εκτιμήσεις θα διαφέρουν. Μετά ενώστε τα αποτελέσματα όλων σε μία: η ένωση πλησιάζει περισσότερο το π. Στο Λύκειο συζητήστε το σφάλμα ανάλογο του 1/√N και τον λόγο που οι μέθοδοι Monte Carlo αργούν.',
+  render(root){
+    let N = 0, ins = 0, hist = [];
+    root.innerHTML = '<div class="stage" style="display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center"><div id="dq"></div><div id="dh"></div></div>' +
+      '<div class="ctl"><b>Ρίξε:</b> <button class="btn" data-n="1">1</button><button class="btn" data-n="10">10</button><button class="btn" data-n="100">100</button><button class="btn" data-n="1000">1.000</button><button class="btn" data-n="10000">10.000</button><button class="btn" id="dr">Ξανά από την αρχή</button></div>' +
+      '<div class="read" id="drd" role="status"></div>';
+    const sq = mkCanvas($('#dq', root), 300, 300), ch = mkCanvas($('#dh', root), 330, 300);
+    const rnd = Math.random;
+    function bg(){
+      const g = sq.g; g.clearRect(0, 0, 300, 300); g.fillStyle = '#fff'; g.fillRect(10, 10, 280, 280);
+      g.fillStyle = 'rgba(43,138,78,.09)'; g.beginPath(); g.moveTo(10, 290); g.arc(10, 290, 280, -Math.PI / 2, 0); g.closePath(); g.fill();
+      g.strokeStyle = COL.ink; g.lineWidth = 2; g.strokeRect(10, 10, 280, 280);
+      g.strokeStyle = COL.ok; g.beginPath(); g.arc(10, 290, 280, -Math.PI / 2, 0); g.stroke();
+    }
+    function chart(){
+      const g = ch.g, X0 = 44, X1 = 316, Y0 = 20, Y1 = 262, ylo = 2.4, yhi = 3.9; g.clearRect(0, 0, 330, 300);
+      const px = n => X0 + (X1 - X0) * Math.log10(Math.max(1, n)) / 5, py = v => Y1 - (Y1 - Y0) * (Math.min(yhi, Math.max(ylo, v)) - ylo) / (yhi - ylo);
+      g.font = '12px system-ui,sans-serif'; g.fillStyle = COL.mut; g.strokeStyle = '#dfe8e7'; g.lineWidth = 1; g.textAlign = 'right';
+      [2.5, 3, 3.5].forEach(v => { g.beginPath(); g.moveTo(X0, py(v)); g.lineTo(X1, py(v)); g.stroke(); g.fillText(String(v).replace('.', ','), X0 - 6, py(v) + 4); });
+      g.textAlign = 'center'; ['1', '10', '10²', '10³', '10⁴', '10⁵'].forEach((s, k) => { g.fillText(s, px(Math.pow(10, k)), Y1 + 18); });
+      g.fillText('βελάκια', (X0 + X1) / 2, Y1 + 36);
+      g.strokeStyle = COL.ok; g.setLineDash([6, 4]); g.lineWidth = 2; g.beginPath(); g.moveTo(X0, py(Math.PI)); g.lineTo(X1, py(Math.PI)); g.stroke(); g.setLineDash([]);
+      g.fillStyle = COL.ok; g.textAlign = 'left'; g.fillText('π', X1 - 12, py(Math.PI) - 6);
+      if(hist.length){ g.strokeStyle = COL.nav; g.lineWidth = 2; g.beginPath(); hist.forEach((p, i) => { const x = px(p[0]), y = py(p[1]); if(i) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke();
+        const l = hist[hist.length - 1]; g.fillStyle = COL.acc; g.beginPath(); g.arc(px(l[0]), py(l[1]), 4.5, 0, 2 * Math.PI); g.fill(); }
+    }
+    function readout(){
+      const rd = $('#drd', root);
+      if(!N){ rd.textContent = 'Πάτα ένα από τα κουμπιά για να ρίξεις βελάκια.'; return; }
+      const est = 4 * ins / N;
+      rd.innerHTML = 'Βελάκια: <b>' + N + '</b> · μέσα στο τεταρτοκύκλιο: <b>' + ins + '</b> · εκτίμηση π ≈ 4 · ' + ins + ' ÷ ' + N + ' = <b>' + fmt(est, 4) + '</b> · απόκλιση από το π: ' + fmt(Math.abs(est - Math.PI), 4);
+    }
+    function sample(n){ if(n < 10) return true; const p = Math.pow(10, Math.floor(Math.log10(n))); return n % p === 0; }
+    function throwN(m){
+      if(N >= 100000){ toast('Φτάσαμε στα 100.000 βελάκια. Πάτα «Ξανά από την αρχή».'); return; }
+      m = Math.min(m, 100000 - N); const g = sq.g;
+      for(let i = 0; i < m; i++){
+        const x = rnd(), y = rnd(), inside = x * x + y * y <= 1; N++; if(inside) ins++;
+        g.fillStyle = inside ? 'rgba(43,138,78,.85)' : 'rgba(196,85,61,.8)'; g.fillRect(10 + x * 280 - 1, 10 + (1 - y) * 280 - 1, N > 2000 ? 1.6 : 3, N > 2000 ? 1.6 : 3);
+        if(sample(N)) hist.push([N, 4 * ins / N]);
+      }
+      if(!hist.length || hist[hist.length - 1][0] !== N) hist.push([N, 4 * ins / N]);
+      chart(); readout();
+    }
+    root.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => throwN(+b.dataset.n)));
+    $('#dr', root).addEventListener('click', () => { N = 0; ins = 0; hist = []; bg(); chart(); readout(); });
+    bg(); chart(); readout();
+  },
+  tasks:[
+    {type:'choice', q:'Ρίξε 100 βελάκια πέντε φορές (πατώντας «Ξανά» ανάμεσα). Οι πέντε εκτιμήσεις βγαίνουν:', options:['Όλες ίδιες','Διαφορετικές, αλλά κοντά στο 3 με 3,3','Εντελώς τυχαίες, από 0 ως 10'], correct:1,
+     hint:'Δοκίμασε το πείραμα και σύγκρινε τους αριθμούς.', why:'Η τύχη αλλάζει το αποτέλεσμα κάθε φορά, αλλά με 100 βελάκια οι τιμές μένουν συνήθως κάπου ανάμεσα στο 2,9 και στο 3,4.'},
+    {type:'num', q:'Από 1000 βελάκια, τα 786 έπεσαν μέσα στο τεταρτοκύκλιο. Ποια είναι η εκτίμηση για το π;', answer:3.144, tol:0.002,
+     hint:'Το π είναι περίπου 4 φορές το ποσοστό των βελών που έπεσαν μέσα.', why:'4 × 786 ÷ 1000 = 3,144.'},
+    {type:'choice', q:'Γιατί το 4 · (βελάκια μέσα ÷ όλα τα βελάκια) πλησιάζει το π;', options:['Το τεταρτοκύκλιο έχει εμβαδόν π/4 και το τετράγωνο 1, άρα το ποσοστό είναι περίπου π/4','Επειδή το τετράγωνο έχει 4 πλευρές','Επειδή ρίχνουμε πολλά βελάκια, όποιο κι αν είναι το σχήμα'], correct:0,
+     hint:'Σκέψου ποιο κομμάτι του τετραγώνου καλύπτει το τεταρτοκύκλιο, όταν η ακτίνα είναι 1.', why:'Το εμβαδόν του τεταρτοκυκλίου με r = 1 είναι π·1²/4 = π/4. Το τετράγωνο έχει εμβαδόν 1, άρα το ποσοστό των βελών που πέφτουν μέσα είναι περίπου π/4, και επί 4 βγαίνει π.'},
+    {type:'choice', q:'Για να γίνει η εκτίμηση περίπου 10 φορές πιο ακριβής, χρειάζονται περίπου:', options:['10 φορές περισσότερα βελάκια','100 φορές περισσότερα βελάκια','1000 φορές περισσότερα βελάκια'], correct:1,
+     hint:'Το σφάλμα μικραίνει ανάλογα με το 1/√N. Πόσο πρέπει να μεγαλώσει το N ώστε η √N να γίνει 10 φορές μεγαλύτερη;', why:'Το τυπικό σφάλμα είναι ανάλογο του 1/√N. Για να γίνει 10 φορές μικρότερο, η √N πρέπει να γίνει 10 φορές μεγαλύτερη, άρα το N 100 φορές μεγαλύτερο. Γι’ αυτό η μέθοδος αργεί πολύ.'}
+  ]
+});
+
+/* ---------- 5. Η βελόνα του Μπυφόν ---------- */
+APPS.push({
+  id:'buffon', icon:'🪡', title:'Η βελόνα του Μπυφόν', levels:['Λύκειο'],
+  intro:'Σε χαρτί με παράλληλες γραμμές, που απέχουν όσο το μήκος μιας βελόνας, ρίχνουμε βελόνες στην τύχη. Το ποσοστό των βελονών που τέμνουν γραμμή είναι περίπου 2/π, άρα το π ≈ 2·N ÷ H (N ρίψεις, H τομές).',
+  teach:'Εξαιρετικό για συζήτηση περί πιθανοτήτων και ολοκληρωμάτων: η πιθανότητα προκύπτει ως μέσος όρος του |ημθ| πάνω στις γωνίες. Η προσομοίωση δεν χρησιμοποιεί το π για να διαλέξει τη γωνία. Διαλέγει τυχαίο σημείο μέσα στον μοναδιαίο κύκλο και παίρνει την κατεύθυνσή του. Αν δοκιμάσετε με πραγματική βελόνα ή σπίρτα, οι μαθητές βλέπουν πόσο αργά πλησιάζει το αποτέλεσμα.',
+  render(root){
+    let N = 0, H = 0; const log = [];
+    root.innerHTML = '<div class="stage"><div id="bc"></div></div><div class="ctl"><b>Ρίξε:</b> <button class="btn" data-n="1">1</button><button class="btn" data-n="10">10</button><button class="btn" data-n="100">100</button><button class="btn" data-n="1000">1.000</button><button class="btn" id="br">Ξανά από την αρχή</button></div><div class="read" id="brd" role="status"></div>';
+    const cv = mkCanvas($('#bc', root), 420, 340);
+    function bg(){
+      const g = cv.g; g.clearRect(0, 0, 420, 340); g.fillStyle = '#fffdf4'; g.fillRect(10, 10, 400, 320);
+      g.strokeStyle = '#3d5a80'; g.lineWidth = 1.6; for(let k = 0; k < 6; k++){ g.beginPath(); g.moveTo(10, 20 + 60 * k); g.lineTo(410, 20 + 60 * k); g.stroke(); }
+      g.fillStyle = COL.mut; g.font = '12px system-ui,sans-serif'; g.textAlign = 'left'; g.fillText('απόσταση γραμμών = μήκος βελόνας', 16, 336);
+    }
+    function readout(){
+      const rd = $('#brd', root);
+      if(!N){ rd.textContent = 'Ρίξε βελόνες. Οι κόκκινες τέμνουν γραμμή, οι μπλε όχι.'; return; }
+      rd.innerHTML = 'Ρίψεις N = <b>' + N + '</b> · τομές H = <b>' + H + '</b> · π ≈ 2 · ' + N + ' ÷ ' + (H || '…') + ' = <b>' + (H ? fmt(2 * N / H, 4) : '—') + '</b>' +
+        (log.length > 1 ? '<br>Τελευταίες εκτιμήσεις: ' + log.slice(-5).map(v => fmt(v, 3)).join(' · ') : '');
+    }
+    function throwN(m){
+      if(N >= 20000){ toast('Φτάσαμε στις 20.000 βελόνες. Πάτα «Ξανά από την αρχή».'); return; }
+      m = Math.min(m, 20000 - N); const g = cv.g; g.lineWidth = 1.4;
+      for(let i = 0; i < m; i++){
+        const cx = 50 + Math.random() * 320, cy = 50 + Math.random() * 240; let u, v, s;
+        do { u = 2 * Math.random() - 1; v = 2 * Math.random() - 1; s = u * u + v * v; } while(s > 1 || s === 0);
+        const nr = Math.sqrt(s), dx = u / nr, dy = v / nr, mm = ((cy - 20) % 60 + 60) % 60, d = Math.min(mm, 60 - mm), cross = d <= 30 * Math.abs(dy);
+        N++; if(cross) H++;
+        g.strokeStyle = cross ? 'rgba(196,85,61,.75)' : 'rgba(47,111,168,.55)'; g.beginPath(); g.moveTo(cx - 30 * dx, cy - 30 * dy); g.lineTo(cx + 30 * dx, cy + 30 * dy); g.stroke();
+      }
+      if(H) log.push(2 * N / H); readout();
+    }
+    root.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => throwN(+b.dataset.n)));
+    $('#br', root).addEventListener('click', () => { N = 0; H = 0; log.length = 0; bg(); readout(); });
+    bg(); readout();
+  },
+  tasks:[
+    {type:'choice', q:'Αν η βελόνα έχει μήκος ίσο με την απόσταση των γραμμών, η πιθανότητα να τέμνει γραμμή είναι:', options:['1/2','2/π ≈ 0,64','π/4 ≈ 0,79','1/π ≈ 0,32'], correct:1,
+     hint:'Ρίξε 1000 βελόνες και δες το ποσοστό των κόκκινων.', why:'Με L = ℓ η πιθανότητα είναι 2/π ≈ 0,637, δηλαδή κάπου 64 τομές στις 100 βελόνες.'},
+    {type:'num', q:'Ρίχνουμε 500 βελόνες και οι 318 τέμνουν γραμμή. Ποια είναι η εκτίμηση π ≈ 2·N ÷ H;', answer:3.145, tol:0.005,
+     hint:'Αντικατέστησε N = 500 και H = 318.', why:'2 · 500 ÷ 318 = 1000 ÷ 318 ≈ 3,145.'},
+    {type:'choice', q:'Γιατί η μέθοδος του Μπυφόν πλησιάζει το π πολύ πιο αργά από το πολύγωνο του Αρχιμήδη;', options:['Επειδή στηρίζεται στην τύχη και το σφάλμα μικραίνει πολύ αργά','Επειδή η βελόνα είναι λεπτή','Επειδή οι γραμμές είναι παράλληλες'], correct:0,
+     hint:'Σκέψου αν δύο διαφορετικές προσπάθειες δίνουν ίδιο αποτέλεσμα.', why:'Κάθε προσπάθεια έχει τύχη, και το σφάλμα μικραίνει όπως το 1/√N. Ο Αρχιμήδης έχει καθορισμένο αποτέλεσμα, που βελτιώνεται σε κάθε διπλασιασμό των πλευρών.'}
+  ]
+});
+
+/* ---------- 6. Τα πολύγωνα του Αρχιμήδη ---------- */
+APPS.push({
+  id:'archimedes', icon:'🔺', title:'Τα πολύγωνα του Αρχιμήδη', levels:['Γυμνάσιο','Λύκειο'],
+  intro:'Ο Αρχιμήδης έκλεισε τον κύκλο ανάμεσα σε δύο πολύγωνα: ένα εγγεγραμμένο και ένα περιγεγραμμένο. Η περίμετρος και των δύο, διά τη διάμετρο, δίνει ένα κάτω και ένα άνω φράγμα για το π. Διπλασίασε τις πλευρές και δες τα φράγματα να στενεύουν.',
+  teach:'Οι υπολογισμοί του πίνακα δεν χρησιμοποιούν το π ούτε τριγωνομετρία: ξεκινούν από το εξάγωνο (A = 2√3, B = 3) και χρησιμοποιούν δύο τύπους, τον αρμονικό και τον γεωμετρικό μέσο. Στο Λύκειο μπορεί να αποδειχθεί η αναδρομή με τριγωνομετρία. Το σχήμα ζωγραφίζεται με τριγωνομετρία, αλλά μόνο για να το δούμε.',
+  render(root){
+    const ROWS = MT.archimedes(7); let k = 0;
+    root.innerHTML = '<div class="stage" style="display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;align-items:flex-start"><div id="ac"></div><div id="at" style="flex:1;min-width:15rem"></div></div><div class="ctl"><label for="ak">Πλευρές:</label><input type="range" id="ak" min="0" max="7" value="0"><b id="akv"></b></div><div class="read" id="ard" role="status"></div>';
+    const cv = mkCanvas($('#ac', root), 340, 340);
+    const agree = r => { let d = 0; for(let e = 0; e <= 10; e++){ if(Math.floor(r.B * Math.pow(10, e)) === Math.floor(r.A * Math.pow(10, e))) d = e; else break; } return d; };
+    function draw(){
+      const g = cv.g, r = ROWS[k], n = r.n; g.clearRect(0, 0, 340, 340);
+      const cx = 170, cy = 172, R = 130, Rc = R / Math.cos(Math.PI / n);
+      const poly = (rad, col, w, fill) => { g.beginPath(); for(let i = 0; i < n; i++){ const a = -Math.PI / 2 + 2 * Math.PI * i / n; const x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a); if(i) g.lineTo(x, y); else g.moveTo(x, y); } g.closePath(); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.stroke(); };
+      poly(Rc * (n > 1 ? 1 : 1), COL.acc, 2.2, 'rgba(224,165,38,.10)');
+      g.strokeStyle = COL.ink; g.lineWidth = 2.4; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
+      poly(R, COL.nav, 2.2, 'rgba(15,94,99,.14)');
+      $('#akv', root).textContent = n;
+      let h = '<table class="t"><tr><th>Πλευρές</th><th>Κάτω φράγμα</th><th>Άνω φράγμα</th><th>Κοινά δεκαδικά</th></tr>';
+      for(let i = 0; i <= k; i++){ const q = ROWS[i]; h += '<tr' + (i === k ? ' class="hl"' : '') + '><td>' + q.n + '</td><td>' + fmt(q.B, 5) + '</td><td>' + fmt(q.A, 5) + '</td><td>' + agree(q) + '</td></tr>'; }
+      $('#at', root).innerHTML = h + '</table>';
+      const rd = $('#ard', root);
+      if(k === 0) rd.innerHTML = 'Εξάγωνο. Εγγεγραμμένο: περίμετρος 6, διάμετρος 2, άρα B = 6 ÷ 2 = <b>3</b>. Περιγεγραμμένο: A = <b>2√3 ≈ 3,4641</b>. Το π είναι ανάμεσα: 3 &lt; π &lt; 3,4641.';
+      else { const p = ROWS[k - 1]; rd.innerHTML = 'Από ' + p.n + ' σε ' + n + ' πλευρές: A₍₂ₙ₎ = 2·A·B ÷ (A + B) = 2 · ' + fmt(p.A, 5) + ' · ' + fmt(p.B, 5) + ' ÷ (' + fmt(p.A, 5) + ' + ' + fmt(p.B, 5) + ') = <b>' + fmt(r.A, 5) + '</b> και B₍₂ₙ₎ = √(A₍₂ₙ₎ · B) = <b>' + fmt(r.B, 5) + '</b>.'; }
+    }
+    $('#ak', root).addEventListener('input', e => { k = +e.target.value; draw(); });
+    draw();
+  },
+  tasks:[
+    {type:'num', q:'Σε κύκλο με διάμετρο 2, ποια είναι η περίμετρος του εγγεγραμμένου κανονικού εξαγώνου; (Η πλευρά του είναι ίση με την ακτίνα.)', answer:6, tol:0,
+     hint:'Έξι πλευρές, καθεμία ίση με την ακτίνα 1.', why:'6 · 1 = 6. Διαιρούμε με τη διάμετρο 2 και βρίσκουμε το κάτω φράγμα 3.'},
+    {type:'num', q:'Με πολύγωνο 96 πλευρών, ποιο είναι το άνω φράγμα για το π, με τρία δεκαδικά;', answer:()=>MT.archimedes(4)[4].A, tol:0.001,
+     hint:'Βάλε το ρυθμιστικό στο 96 και διάβασε τη στήλη «Άνω φράγμα».', why:'Με 96 πλευρές 3,14103 < π < 3,14271. Ο Αρχιμήδης χρησιμοποίησε ακριβώς το 96-γωνο και βρήκε ότι το π είναι ανάμεσα στο 3 10/71 και στο 3 1/7.'},
+    {type:'num', q:'Με πόσες πλευρές συμφωνούν για πρώτη φορά τα τρία πρώτα δεκαδικά του κάτω και του άνω φράγματος;', answer:()=>MT.archimedes(7).find(r => Math.floor(r.A * 1000) === Math.floor(r.B * 1000)).n, tol:0,
+     hint:'Ψάξε στον πίνακα τη γραμμή όπου και τα δύο φράγματα αρχίζουν από 3,141 (στήλη «Κοινά δεκαδικά» = 3).', why:'Με 192 πλευρές το κάτω φράγμα είναι 3,14145 και το άνω 3,14187. Και τα δύο ξεκινούν με 3,141: τα τρία πρώτα δεκαδικά τους συμφωνούν.'}
+  ]
+});
+
+/* ---------- 7. Σειρές ---------- */
+const SER = [
+  {id:'leib', name:'Leibniz', f:'4·(1 − 1/3 + 1/5 − 1/7 + …)', col:COL.rose},
+  {id:'nila', name:'Nilakantha', f:'3 + 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − …', col:COL.blue},
+  {id:'basel', name:'Euler (Basel)', f:'√(6·(1 + 1/4 + 1/9 + 1/16 + …))', col:'#b8860b'},
+  {id:'wal', name:'Wallis', f:'2·(2/1)·(2/3)·(4/3)·(4/5)·(6/5)·…', col:'#7a4fa0'},
+  {id:'mach', name:'Machin', f:'16·arctan(1/5) − 4·arctan(1/239)', col:COL.ok}
+];
+APPS.push({
+  id:'series', icon:'∑', title:'Σειρές και γινόμενα', levels:['Λύκειο'],
+  intro:'Το π εμφανίζεται σε άπειρα αθροίσματα και γινόμενα. Διάλεξε σε πόσους όρους θα σταματήσεις και δες ποιος τύπος πλησιάζει πιο γρήγορα.',
+  teach:'Αντιπαραβάλετε την ταχύτητα: ο Leibniz χρειάζεται 1000 όρους για 3 δεκαδικά, ο Machin δέκα όρους για 15. Ζητήστε από τους μαθητές να γράψουν τους 3-4 πρώτους όρους με το χέρι πριν χρησιμοποιήσουν την εφαρμογή. Στο γράφημα ο άξονας των όρων είναι λογαριθμικός.',
+  render(root){
+    const NMAX = 100000, samples = []; for(let i = 0; i <= 100; i++){ const n = Math.max(1, Math.round(Math.pow(10, i * 5 / 100))); if(!samples.length || samples[samples.length - 1] !== n) samples.push(n); }
+    const data = SER.map(() => []); let si = 0;
+    let sl = 0, sn = 3, sb = 0, p = 1, a5 = 0, a239 = 0, p5 = 1 / 5, p239 = 1 / 239;
+    for(let n = 1; n <= NMAX; n++){
+      const kk = n - 1;
+      sl += (kk % 2 ? -1 : 1) / (2 * kk + 1);
+      if(kk >= 1){ const a = 2 * kk; sn += (kk % 2 ? 1 : -1) * 4 / (a * (a + 1) * (a + 2)); }
+      sb += 1 / (n * n); p *= 4 * n * n / (4 * n * n - 1);
+      a5 += (kk % 2 ? -1 : 1) * p5 / (2 * kk + 1); p5 /= 25; a239 += (kk % 2 ? -1 : 1) * p239 / (2 * kk + 1); p239 /= 239 * 239;
+      if(n === samples[si]){ data[0].push(4 * sl); data[1].push(sn); data[2].push(Math.sqrt(6 * sb)); data[3].push(2 * p); data[4].push(16 * a5 - 4 * a239); si++; }
+    }
+    const on = {leib:true, nila:true, basel:true, wal:true, mach:true}; let pos = 40;
+    root.innerHTML = '<div class="stage"><div id="sc"></div><div class="ctl" id="sl"></div></div><div class="ctl"><label for="sp">Όροι:</label><input type="range" id="sp" min="0" max="100" value="40" style="min-width:14rem"><b id="spv"></b></div><div id="stb"></div>';
+    const lg = $('#sl', root); SER.forEach(s => { const l = document.createElement('label'); l.style.cssText = 'display:inline-flex;gap:.3rem;align-items:center'; l.innerHTML = '<input type="checkbox" checked> <span style="color:' + s.col + ';font-weight:600">' + esc(s.name) + '</span>'; l.querySelector('input').addEventListener('change', e => { on[s.id] = e.target.checked; draw(); }); lg.appendChild(l); });
+    const cv = mkCanvas($('#sc', root), 640, 320);
+    const nAt = () => Math.max(1, Math.round(Math.pow(10, pos * 5 / 100)));
+    function draw(){
+      const g = cv.g, X0 = 56, X1 = 624, Y0 = 16, Y1 = 270, ylo = 2.6, yhi = 3.8; g.clearRect(0, 0, 640, 320);
+      const px = n => X0 + (X1 - X0) * Math.log10(n) / 5, py = v => Y1 - (Y1 - Y0) * (Math.min(yhi, Math.max(ylo, v)) - ylo) / (yhi - ylo);
+      g.font = '12px system-ui,sans-serif'; g.fillStyle = COL.mut; g.strokeStyle = '#dfe8e7'; g.lineWidth = 1; g.textAlign = 'right';
+      [2.8, 3.0, 3.2, 3.4, 3.6].forEach(v => { g.beginPath(); g.moveTo(X0, py(v)); g.lineTo(X1, py(v)); g.stroke(); g.fillText(fmt(v, 1), X0 - 6, py(v) + 4); });
+      g.textAlign = 'center'; ['1', '10', '10²', '10³', '10⁴', '10⁵'].forEach((s, i) => g.fillText(s, px(Math.pow(10, i)), Y1 + 18));
+      g.fillText('αριθμός όρων', (X0 + X1) / 2, Y1 + 38);
+      g.strokeStyle = COL.ink; g.setLineDash([6, 4]); g.lineWidth = 1.6; g.beginPath(); g.moveTo(X0, py(Math.PI)); g.lineTo(X1, py(Math.PI)); g.stroke(); g.setLineDash([]);
+      g.fillStyle = COL.ink; g.textAlign = 'left'; g.fillText('π', X1 - 10, py(Math.PI) - 5);
+      SER.forEach((s, si2) => { if(!on[s.id]) return; g.strokeStyle = s.col; g.lineWidth = 2; g.beginPath(); samples.forEach((n, i) => { const x = px(n), y = py(data[si2][i]); if(i) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke(); });
+      const n = nAt(); g.strokeStyle = COL.acc; g.lineWidth = 2; g.beginPath(); g.moveTo(px(n), Y0); g.lineTo(px(n), Y1); g.stroke();
+      $('#spv', root).textContent = n;
+      let h = '<table class="t"><tr><th>Τύπος (' + n + ' όροι)</th><th>Άθροισμα</th><th>Σωστά δεκαδικά</th></tr>';
+      SER.forEach(s => { const v = MT[s.id === 'leib' ? 'leibniz' : s.id === 'nila' ? 'nila' : s.id === 'basel' ? 'basel' : s.id === 'wal' ? 'wallis' : 'machin'](n); h += '<tr><td><span style="color:' + s.col + ';font-weight:700">' + esc(s.name) + '</span> <small style="color:var(--mut);display:block;word-break:break-word">' + esc(s.f) + '</small></td><td>' + fmt(v, 8) + '</td><td>' + MT.decimals(v) + '</td></tr>'; });
+      $('#stb', root).innerHTML = '<div style="overflow-x:auto">' + h + '</table></div>';
+    }
+    $('#sp', root).addEventListener('input', e => { pos = +e.target.value; draw(); });
+    draw();
+  },
+  tasks:[
+    {type:'num', q:'Υπολόγισε το 4·(1 − 1/3 + 1/5 − 1/7), δηλαδή τα 4 πρώτα κλάσματα της σειράς του Leibniz. Γράψε με τρία δεκαδικά.', answer:2.895, tol:0.002,
+     hint:'1 − 1/3 + 1/5 − 1/7 ≈ 0,7238. Μετά επί 4.', why:'4 · 0,72381 ≈ 2,895. Με 4 όρους είμαστε ακόμα μακριά από το 3,14.'},
+    {type:'num', q:'Υπολόγισε το 3 + 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) της σειράς Nilakantha, με τρία δεκαδικά.', answer:3.145, tol:0.002,
+     hint:'4/24 ≈ 0,1667, 4/120 ≈ 0,0333, 4/336 ≈ 0,0119.', why:'3 + 0,1667 − 0,0333 + 0,0119 ≈ 3,145. Με τέσσερις όρους είναι ήδη κοντά στο π.'},
+    {type:'choice', q:'Ποιος τύπος φτάνει πιο γρήγορα στο π;', options:['Leibniz','Euler (Basel)','Wallis','Machin'], correct:3,
+     hint:'Βάλε 10 όρους και δες τη στήλη «Σωστά δεκαδικά».', why:'Με 10 όρους ο τύπος του Machin δίνει ήδη 15 σωστά δεκαδικά, ενώ οι άλλοι δίνουν 0 έως 2. Γι’ αυτό χρησιμοποιήθηκε για να υπολογιστούν χιλιάδες ψηφία του π.'},
+    {type:'choice', q:'Με 1000 όρους της σειράς Leibniz, το άθροισμα απέχει από το π περίπου:', options:['0,1','0,01','0,001','0,000001'], correct:2,
+     hint:'Βάλε 1000 όρους στο ρυθμιστικό και σύγκρινε με το 3,14159…', why:'Το σφάλμα της σειράς Leibniz είναι περίπου 1/n. Με n = 1000 απέχει κάπου 0,001: δίνει 3,1406.'}
+  ]
+});
+
+/* ---------- 8. Τα ψηφία του π ---------- */
+APPS.push({
+  id:'digits', icon:'🔢', title:'Τα ψηφία του π', levels:['Δημοτικό','Γυμνάσιο','Λύκειο'],
+  intro:'Η εφαρμογή υπολογίζει ζωντανά τα δεκαδικά ψηφία του π: ξεκινά με 1.000 και με το κουμπί «×2» τα διπλασιάζεις, ως 160.000. Ψάξε μέσα τους μια ημερομηνία ή έναν αριθμό, και δοκίμασε πόσα ψηφία θυμάσαι. Όσα γράφεις μένουν στη συσκευή σου και δεν στέλνονται πουθενά.',
+  teach:'Ο υπολογισμός γίνεται με ακέραιους μεγάλου μεγέθους και με τον τύπο του Machin. Τα 10.000 ψηφία βγαίνουν σε κλάσμα του δευτερολέπτου, ενώ τα 160.000 θέλουν μερικά δευτερόλεπτα: κάθε διπλασιασμός κοστίζει περίπου τέσσερις φορές περισσότερο χρόνο, και αυτό είναι καλό θέμα συζήτησης. Συζητήστε γιατί δεν υπάρχει μέσα «το τέλος» και γιατί δεν βρίσκουμε κάθε αριθμό στα πρώτα 10.000 ψηφία. Ένας διαγωνισμός «ποιος θυμάται περισσότερα ψηφία» δουλεύει καλά στο Δημοτικό.',
+  render(root){
+    const MAXD = 160000; let NDIG = 1000, pat = '', full = MT.digits(1000).slice(1), tms = 0;
+    root.innerHTML = '<div class="stage"><div class="ctl" style="margin-top:0"><label for="dn">Ψηφία:</label><select id="dn"><option value="100">100</option><option value="1000" selected>1.000</option><option value="10000">10.000</option></select> <button class="btn" id="dx2">×2 ψηφία</button> <label for="dp">Ψάξε αριθμό:</label><input type="text" id="dp" inputmode="numeric" maxlength="12" size="12" placeholder="π.χ. 2026" autocomplete="off"> <button class="btn" id="dq1">999999</button> <button class="btn" id="dq2">Η ημερομηνία μου</button></div><div class="digits" id="dg" aria-label="Δεκαδικά ψηφία του π"></div></div>' +
+      '<div class="read" id="dd" role="status"></div>' +
+      '<div class="stage" style="margin-top:.8rem"><b>Θυμάσαι το π;</b> Γράψε τα δεκαδικά ψηφία που θυμάσαι, μετά το «3,».<div class="ctl"><input type="text" id="dm" inputmode="numeric" size="26" placeholder="14159265…" autocomplete="off"></div><div class="read" id="dme">Γράψε ό,τι θυμάσαι και θα σου πω πόσα ψηφία είναι σωστά στη σειρά.</div></div>';
+    function setN(n, cb){
+      NDIG = n; const sel = $('#dn', root);
+      if(![...sel.options].some(o => +o.value === n)){ const o = document.createElement('option'); o.value = n; o.textContent = n.toLocaleString('el-GR'); let k = 0; while(k < sel.options.length && +sel.options[k].value < n) k++; sel.add(o, sel.options[k] || null); }
+      sel.value = String(n);
+      if(full.length >= n){ show(); return; }
+      $('#dd', root).textContent = 'Υπολογίζω ' + n.toLocaleString('el-GR') + ' ψηφία…'; $('#dx2', root).disabled = true;
+      setTimeout(() => { const t = performance.now(); full = MT.digits(n).slice(1); tms = Math.round(performance.now() - t); $('#dx2', root).disabled = false; show(); }, 30);
+    }
+    function show(){
+      const dec = full.slice(0, NDIG), hit = new Uint8Array(dec.length); let count = 0, first = -1;
+      if(pat){ let i = dec.indexOf(pat); first = i; while(i >= 0 && count < 3000){ count++; for(let j = 0; j < pat.length; j++) hit[i + j] = 1; i = dec.indexOf(pat, i + 1); } }
+      let h = '<span class="g">3,</span>';
+      for(let gI = 0; gI * 10 < dec.length; gI++){
+        if(gI % 5 === 0 && gI > 0) h += '<br>';
+        if(gI % 5 === 0) h += '<span class="ix">' + (gI * 10 + 1) + '.</span>';
+        let s = '<span class="g">', open = false;
+        for(let q = gI * 10; q < Math.min(dec.length, gI * 10 + 10); q++){ if(hit[q] && !open){ s += '<mark>'; open = true; } if(!hit[q] && open){ s += '</mark>'; open = false; } s += dec[q]; }
+        h += s + (open ? '</mark>' : '') + '</span>';
+      }
+      $('#dg', root).innerHTML = h;
+      const rd = $('#dd', root);
+      if(!pat) rd.textContent = 'Δεκαδικά ψηφία που φαίνονται: ' + NDIG.toLocaleString('el-GR') + (tms ? ' (υπολογίστηκαν σε ' + (tms >= 1000 ? fmt(tms / 1000, 1) + ' s' : tms + ' ms') + ')' : '') + '. Οι αριθμοί στην αρχή κάθε γραμμής δείχνουν τη θέση του πρώτου ψηφίου.';
+      else if(!count) rd.innerHTML = 'Το <b>' + esc(pat) + '</b> δεν βρέθηκε στα πρώτα ' + NDIG.toLocaleString('el-GR') + ' δεκαδικά.' + (NDIG < MAXD ? ' Δοκίμασε περισσότερα ψηφία.' : ' Ένας αριθμός με 6 ψηφία εμφανίζεται συνήθως μέσα στα πρώτα εκατομμύρια ψηφία.');
+      else { const sc = $('#dg', root).querySelector('mark'); rd.innerHTML = 'Το <b>' + esc(pat) + '</b> βρέθηκε <b>' + count + '</b> ' + (count === 1 ? 'φορά' : 'φορές') + ' στα πρώτα ' + NDIG.toLocaleString('el-GR') + ' δεκαδικά. Πρώτη φορά στη θέση <b>' + (first + 1) + '</b>.'; if(sc) sc.scrollIntoView({block:'nearest'}); }
+    }
+    function memo(){
+      const v = $('#dm', root).value.replace(/[^0-9]/g, ''), out = $('#dme', root);
+      if(!v){ out.textContent = 'Γράψε ό,τι θυμάσαι και θα σου πω πόσα ψηφία είναι σωστά στη σειρά.'; return; }
+      let k = 0; while(k < v.length && v[k] === full[k]) k++;
+      out.innerHTML = k === v.length ? 'Σωστά και τα ' + k + ' ψηφία. ' + (k >= 20 ? 'Εντυπωσιακό.' : 'Συνέχισε.') : 'Σωστά τα πρώτα <b>' + k + '</b> ψηφία. Το ψηφίο ' + (k + 1) + ' δεν είναι σωστό: δες πάνω τη θέση ' + (k + 1) + '.';
+    }
+    $('#dn', root).addEventListener('change', e => setN(+e.target.value));
+    $('#dx2', root).addEventListener('click', () => { if(NDIG >= MAXD){ toast('Έφτασες στο όριο των 160.000 ψηφίων.'); return; } setN(Math.min(MAXD, NDIG * 2)); });
+    $('#dp', root).addEventListener('input', e => { pat = e.target.value.replace(/[^0-9]/g, ''); show(); });
+    $('#dq1', root).addEventListener('click', () => { $('#dp', root).value = '999999'; pat = '999999'; setN(Math.max(NDIG, 1000)); });
+    $('#dq2', root).addEventListener('click', () => { const i = $('#dp', root); i.value = ''; i.placeholder = 'π.χ. 150510'; i.focus(); pat = ''; setN(Math.max(NDIG, 10000)); toast('Γράψε την ημερομηνία σου ως ηημμεε, π.χ. 150510.'); });
+    $('#dm', root).addEventListener('input', memo);
+    show();
+  },
+  tasks:[
+    {type:'num', q:'Στα πρώτα 100 δεκαδικά ψηφία του π, πόσες φορές εμφανίζεται το ψηφίο 7;', answer:()=>[...digits1000().slice(0, 100)].filter(c => c === '7').length, tol:0,
+     hint:'Διάλεξε 100 ψηφία, γράψε 7 στο πεδίο αναζήτησης και διάβασε πόσες φορές βρέθηκε.', why:'Το 7 εμφανίζεται 8 φορές στα πρώτα 100 δεκαδικά.'},
+    {type:'num', q:'Σε ποια θέση (δεκαδικό ψηφίο) ξεκινά για πρώτη φορά η ακολουθία 999999;', answer:()=>digits1000().indexOf('999999') + 1, tol:0,
+     hint:'Πάτα το κουμπί «999999». Η θέση γράφεται στο μήνυμα κάτω από τα ψηφία.', why:'Η ακολουθία 999999 ξεκινά στο 762ο δεκαδικό ψηφίο. Λέγεται «σημείο του Φάινμαν».'},
+    {type:'choice', q:'Τι ισχύει για τα δεκαδικά ψηφία του π;', options:['Κάποτε τελειώνουν','Επαναλαμβάνονται περιοδικά, όπως στο 1/3','Δεν τελειώνουν και δεν επαναλαμβάνονται περιοδικά'], correct:2,
+     hint:'Ψάξε στα 10.000 ψηφία για μια επανάληψη που να συνεχίζεται ίδια.', why:'Το π είναι άρρητος αριθμός: δεν γράφεται ως κλάσμα, και τα δεκαδικά του δεν τελειώνουν ούτε επαναλαμβάνονται σε κύκλο. Η απόδειξη βρέθηκε το 1761 από τον Λάμπερτ.'}
+  ]
+});
+/* ===== Η ιστορία του π ===== */
+const PI15 = '14159265358979';
+function matchDec(v){ const s = v.toFixed(13).split('.')[1]; let k = 0; while(k < s.length && s[k] === PI15[k]) k++; return k; }
+
+const HIST = [
+  {y:'Μεταξύ 1900 και 1600 π.Χ.', t:'Βαβυλώνα και Αίγυπτος', x:'Οι Βαβυλώνιοι χάραζαν σε πηλό ότι η περιφέρεια είναι τρεις φορές η διάμετρος και ένα όγδοο ακόμα: 3 1/8, δηλαδή 3,125. Στην Αίγυπτο, ο πάπυρος του Ράιντ έδινε το εμβαδόν του κύκλου αν πάρεις τα 8/9 της διαμέτρου και τα υψώσεις στο τετράγωνο. Αυτό ισοδυναμεί με π ≈ 3,16.'},
+  {y:'Περίπου 250 π.Χ.', t:'Αρχιμήδης', x:'Με πολύγωνα 96 πλευρών, μέσα και έξω από τον κύκλο, ο Αρχιμήδης έδειξε ότι το π βρίσκεται ανάμεσα στο 3 10/71 και στο 3 1/7. Δεν είπε «το π είναι 3,14». Είπε «είναι κάπου εδώ, και μπορώ να στενέψω το διάστημα». Το 22/7 ζει ακόμα στα σχολικά τετράδια.'},
+  {y:'263 μ.Χ. και περίπου 480', t:'Κίνα', x:'Ο Λιου Χουί, με πολύγωνο 3.072 πλευρών, έφτασε στο 3,1416. Δύο αιώνες αργότερα ο Τσου Τσονγκτσί έκλεισε το π ανάμεσα στο 3,1415926 και στο 3,1415927, και έδωσε το κλάσμα 355/113. Τόση ακρίβεια δεν ξαναβρέθηκε για πάνω από 900 χρόνια.'},
+  {y:'499 και περίπου 1400', t:'Ινδία', x:'Ο Αρυαμπάτα έγραψε το π ως 62832/20000, δηλαδή 3,1416. Γύρω στο 1400 ο Μαντάβα, από τη σχολή της Κεράλα, βρήκε την άπειρη σειρά 1 − 1/3 + 1/5 − 1/7 + … Την ξέρουμε ως σειρά του Leibniz, αλλά ο Μαντάβα την είχε γράψει αιώνες νωρίτερα, και έβγαλε με αυτήν 11 σωστά δεκαδικά.'},
+  {y:'1424', t:'Αλ Κασί, στη Σαμαρκάνδη', x:'Ο Τζαμσίντ αλ Κασί υπολόγισε 16 δεκαδικά ψηφία. Δούλεψε με πολύγωνο που είχε πάνω από 800 εκατομμύρια πλευρές, με τα χέρια του και με δεκαεξαδικούς αριθμούς, χωρίς υπολογιστή.'},
+  {y:'1610', t:'Λούντολφ φαν Κέυλεν', x:'Ο Ολλανδός Λούντολφ πέρασε μεγάλο μέρος της ζωής του μετρώντας πολύγωνα με 2⁶² πλευρές, και έφτασε τα 35 ψηφία. Στη Γερμανία το π λεγόταν για αιώνες «αριθμός του Λούντολφ». Λέγεται ότι τα ψηφία χαράχτηκαν στον τάφο του.'},
+  {y:'1706', t:'Το γράμμα π και ο Machin', x:'Ο Ουίλιαμ Τζόουνς χρησιμοποίησε πρώτος το γράμμα π για τον λόγο περιφέρειας προς διάμετρο, και ο Όιλερ το καθιέρωσε. Πιθανότατα είναι το αρχικό της λέξης «περιφέρεια» ή «περίμετρος». Την ίδια χρονιά ο Τζον Μάτσιν υπολόγισε 100 ψηφία με τον τύπο 16·arctan(1/5) − 4·arctan(1/239), τον ίδιο που χρησιμοποιεί το εργαστήριο «Τα ψηφία του π».'},
+  {y:'1761 και 1882', t:'Τι είδους αριθμός είναι;', x:'Το 1761 ο Λάμπερτ απέδειξε ότι το π είναι άρρητο: δεν γράφεται ως κλάσμα. Το 1882 ο Λίντεμαν απέδειξε ότι είναι και υπερβατικό. Άρα δεν μπορεί να κατασκευαστεί με κανόνα και διαβήτη ένα τετράγωνο με το ίδιο εμβαδόν με κύκλο. Το πρόβλημα του τετραγωνισμού του κύκλου, που απασχολούσε τους αρχαίους Έλληνες, δεν έχει λύση.'},
+  {y:'1873', t:'Ένα λάθος που κρύφτηκε 70 χρόνια', x:'Ο Ουίλιαμ Σανκς δημοσίευσε 707 ψηφία, μετά από χρόνια υπολογισμών με το χέρι. Μόνο τα πρώτα 527 ήταν σωστά. Το λάθος βρέθηκε το 1944, όταν κάποιος αποφάσισε να ελέγξει τα ψηφία.'},
+  {y:'1897', t:'Νόμος για το π;', x:'Στην πολιτεία Ιντιάνα των ΗΠΑ προτάθηκε νομοσχέδιο που θα όριζε με νόμο μια τιμή του π, και μάλιστα λανθασμένη. Η πολιτειακή Βουλή το ψήφισε. Η Γερουσία το άφησε στο συρτάρι και δεν το ψήφισε ποτέ.'},
+  {y:'1949', t:'Ο ENIAC', x:'Ο πρώτος ηλεκτρονικός υπολογιστής που έβγαλε ψηφία του π, ο ENIAC, έδωσε 2.037 ψηφία σε 70 ώρες. Ο Αλ Κασί θα είχε ζηλέψει.'},
+  {y:'2025', t:'Σήμερα', x:'Το ρεκόρ που ξέρουμε είναι 314 τρισεκατομμύρια ψηφία, υπολογισμένα το 2025 σε έναν μόνο διακομιστή σε 110 ημέρες. Μπορεί να έχει σπάσει ξανά όσο διαβάζεις. Για τις διαπλανητικές πλοηγήσεις της NASA αρκούν γύρω στα 15 δεκαδικά, όσα δίνει ο τύπος του Machin με 10 όρους στο εργαστήριο των σειρών.'},
+  {y:'14 Μαρτίου', t:'Η μέρα του π', x:'Το 1988 ο Λάρι Σω οργάνωσε στο Εξπλορατόριουμ του Σαν Φρανσίσκο την πρώτη γιορτή του π, γιατί η ημερομηνία 3/14 μοιάζει με το 3,14. Το 2019 η UNESCO όρισε την 14η Μαρτίου Διεθνή Ημέρα των Μαθηματικών.'}
+];
+
+const OLD = [
+  {y:'~1800 π.Χ.', w:'Βαβυλώνιοι', f:'3 1/8', v:3.125},
+  {y:'~1650 π.Χ.', w:'Αιγύπτιοι', f:'(16/9)²', v:256 / 81},
+  {y:'~250 π.Χ.', w:'Αρχιμήδης, άνω φράγμα', f:'22/7', v:22 / 7},
+  {y:'~250 π.Χ.', w:'Αρχιμήδης, κάτω φράγμα', f:'223/71', v:223 / 71},
+  {y:'~150', w:'Πτολεμαίος', f:'377/120', v:377 / 120},
+  {y:'263', w:'Λιου Χουί', f:'3,1416', v:3.1416},
+  {y:'~480', w:'Τσου Τσονγκτσί', f:'355/113', v:355 / 113},
+  {y:'499', w:'Αρυαμπάτα', f:'62832/20000', v:62832 / 20000}
+];
+const LATER = [
+  {y:'~1400', w:'Μαντάβα', n:'11'}, {y:'1424', w:'Αλ Κασί', n:'16'}, {y:'1610', w:'Λούντολφ φαν Κέυλεν', n:'35'}, {y:'1706', w:'Μάτσιν', n:'100'},
+  {y:'1873', w:'Σανκς (σωστά μόνο τα πρώτα)', n:'527'}, {y:'1949', w:'ENIAC', n:'2.037'}, {y:'2025', w:'StorageReview', n:'314 τρισεκατομμύρια'}
+];
+
+APPS.push({
+  id:'history', group:'history', icon:'📜', title:'Η ιστορία του π', levels:['Δημοτικό','Γυμνάσιο','Λύκειο'],
+  intro:'Οι άνθρωποι κυνηγούν το π εδώ και τέσσερις χιλιάδες χρόνια. Διάβασε τη διαδρομή, από τον πηλό των Βαβυλωνίων ως τους υπολογιστές του σήμερα, και δες στον πίνακα πόσο κοντά έφτανε κάθε εποχή.',
+  teach:'Οι χρονολογίες των αρχαίων πηγών είναι κατά προσέγγιση, και οι ιστορικοί διαφωνούν για κάποιες από αυτές· γι’ αυτό ορισμένες γράφονται με «περίπου». Ο πίνακας υπολογίζει ζωντανά πόσα δεκαδικά ταιριάζουν με το π, χωρίς στρογγυλοποίηση. Ζητήστε από τους μαθητές να διαιρέσουν 355 ÷ 113 με αριθμομηχανή και να δουν ότι ένα κλάσμα με μικρούς αριθμούς δίνει 6 σωστά δεκαδικά. Στο Γυμνάσιο μπορεί να ακολουθήσει συζήτηση για τα κλάσματα που προσεγγίζουν το π (κλασματικά συνεχή κλάσματα, σε επίπεδο Λυκείου). Για μια διαθεματική ώρα, κάθε ομάδα διαλέγει μια εποχή και την παρουσιάζει σε δύο λεπτά.',
+  render(root){
+    let h = '<div class="stage" style="padding:.9rem 1rem"><div class="hist">';
+    HIST.forEach(e => { h += '<article style="border-left:4px solid var(--acc);padding:.1rem 0 .1rem .8rem;margin:.1rem 0 .9rem"><div style="color:var(--mut);font-size:.85rem">' + esc(e.y) + '</div><h3 style="font:600 1.1rem/1.3 var(--serif);margin:.05rem 0 .25rem">' + esc(e.t) + '</h3><p style="margin:0;max-width:46rem">' + esc(e.x) + '</p></article>'; });
+    h += '</div></div><h3 style="font:600 1.15rem/1.3 var(--serif);margin:1.1rem 0 .3rem">Πόσο κοντά έφτανε κάθε εποχή;</h3><div style="overflow-x:auto"><table class="t"><tr><th>Πότε</th><th style="text-align:left">Ποιος</th><th>Τιμή</th><th>Δεκαδικό ισοδύναμο</th><th>Δεκαδικά που ταιριάζουν με το π</th></tr>';
+    OLD.forEach(o => { h += '<tr><td>' + esc(o.y) + '</td><td style="text-align:left">' + esc(o.w) + '</td><td>' + esc(o.f) + '</td><td>' + fmt(o.v, 6) + '</td><td><b>' + matchDec(o.v) + '</b></td></tr>'; });
+    LATER.forEach(o => { h += '<tr><td>' + esc(o.y) + '</td><td style="text-align:left">' + esc(o.w) + '</td><td>—</td><td>—</td><td><b>' + esc(o.n) + '</b></td></tr>'; });
+    h += '</table></div><p style="color:var(--mut);font-size:.88rem;margin:.5rem 0 0">Στις τελευταίες γραμμές τα δεκαδικά είναι όσα δηλώνονται στις πηγές, όχι κάτι που υπολογίζει η εφαρμογή. Στις πρώτες οκτώ γραμμές το υπολογίζει η εφαρμογή από την τιμή.</p>';
+    root.innerHTML = h;
+  },
+  tasks:[
+    {type:'choice', q:'Ποιος έκλεισε πρώτος το π ανάμεσα σε δύο τιμές, με πολύγωνα μέσα και έξω από τον κύκλο;', options:['Ο Αρχιμήδης','Ο Πτολεμαίος','Ο Λάμπερτ','Ο Λίντεμαν'], correct:0,
+     hint:'Ψάξε ποιος χρησιμοποίησε πολύγωνο 96 πλευρών.', why:'Ο Αρχιμήδης έδειξε ότι 3 10/71 < π < 3 1/7, με πολύγωνα 96 πλευρών.'},
+    {type:'num', q:'Ο Τσου Τσονγκτσί έδωσε το κλάσμα 355/113. Πόσο κάνει 355 ÷ 113, με πέντε δεκαδικά;', answer:()=>355 / 113, tol:0.00001,
+     hint:'Χρησιμοποίησε αριθμομηχανή και γράψε τα πρώτα πέντε δεκαδικά.', why:'355 ÷ 113 = 3,14159292… Συμφωνεί με το π στα πρώτα έξι δεκαδικά, και χρειάζεται μόνο τρία ψηφία πάνω και τρία κάτω.'},
+    {type:'choice', q:'Ποια από αυτές τις παλιές τιμές συμφωνεί με το π στα περισσότερα δεκαδικά;', options:['22/7 (Αρχιμήδης)','377/120 (Πτολεμαίος)','355/113 (Τσου Τσονγκτσί)','3 1/8 (Βαβυλώνιοι)'], correct:2,
+     hint:'Κοίτα την τελευταία στήλη του πίνακα.', why:'Το 355/113 συμφωνεί σε 6 δεκαδικά. Το 22/7 σε 2, το 377/120 σε 3 και το 3 1/8 σε 1.'},
+    {type:'choice', q:'Το 1882 ο Λίντεμαν απέδειξε ότι το π είναι υπερβατικό. Τι συνέπεια έχει αυτό;', options:['Δεν μπορεί να κατασκευαστεί με κανόνα και διαβήτη τετράγωνο με εμβαδόν ίσο με κύκλου','Το π γίνεται ακέραιος','Το π γράφεται ως κλάσμα','Τα ψηφία του π επαναλαμβάνονται'], correct:0,
+     hint:'Σκέψου το αρχαίο πρόβλημα του τετραγωνισμού του κύκλου.', why:'Αν το π ήταν κατασκευάσιμο, θα λυνόταν ο τετραγωνισμός του κύκλου. Επειδή είναι υπερβατικό, δεν είναι, και το πρόβλημα δεν έχει λύση.'},
+    {type:'num', q:'Ο ENIAC υπολόγισε 2.037 ψηφία σε 70 ώρες. Πόσα ψηφία περίπου βγήκαν κάθε ώρα;', answer:29.1, tol:0.3,
+     hint:'Διαίρεσε 2.037 με 70.', why:'2.037 ÷ 70 ≈ 29 ψηφία την ώρα. Το εργαστήριο των ψηφίων βγάζει τόσα σε κλάσμα χιλιοστού του δευτερολέπτου.'}
+  ]
+});
+/* ===== Το π στη φύση ===== */
+
+/* ---------- 9. Ο κορμός του δέντρου ---------- */
+APPS.push({
+  id:'trunk', group:'nature', icon:'🌳', title:'Ο κορμός του δέντρου', levels:['Δημοτικό','Γυμνάσιο'],
+  intro:'Οι δασολόγοι δεν μετρούν το πάχος ενός κορμού από τη μια άκρη στην άλλη. Τυλίγουν μια μετροταινία γύρω του και βρίσκουν τη διάμετρο από την περιφέρεια. Διάλεξε ένα δέντρο, διάβασε την περιφέρεια και υπολόγισε τη διάμετρο. (Τα δέντρα είναι παραδείγματα, όχι μετρήσεις από συγκεκριμένα δέντρα.)',
+  teach:'Στην πράξη η περιφέρεια μετριέται σε ύψος περίπου 1,30 μ. από το έδαφος. Δουλέψτε πρώτα με σχολικό χάρτινο μέτρο σε έναν κορμό της αυλής ή σε κυλινδρικό αντικείμενο της τάξης, και μετά ελέγξτε με την εφαρμογή. Ρωτήστε: γιατί η μετροταινία είναι πιο εύκολη από τον χάρακα; Οι δακτύλιοι στο σχήμα είναι διακοσμητικοί και δεν δείχνουν ηλικία.',
+  render(root){
+    const T = [{n:'Πεύκο', c:94, i:'🌲'}, {n:'Ελιά', c:157, i:'🫒'}, {n:'Πλάτανος', c:220, i:'🌳'}, {n:'Μεγάλος πλάτανος', c:628, i:'🌳'}];
+    let cur = 1, solved = {};
+    root.innerHTML = '<div class="stage"><div class="objs" id="to" role="group" aria-label="Δέντρα"></div><div id="tc"></div></div>' +
+      '<div class="ctl"><label for="td">Διάμετρος d (cm):</label><input type="text" id="td" inputmode="decimal" size="7" autocomplete="off"> <button class="btn pri" id="tchk">Έλεγξε</button></div><div class="read" id="trd" role="status"></div>';
+    const cv = mkCanvas($('#tc', root), 560, 300);
+    const d0 = o => o.c / Math.PI;
+    function draw(){
+      const o = T[cur], g = cv.g; g.clearRect(0, 0, 560, 300);
+      const cx = 150, cy = 150, R = 88 + Math.min(40, o.c / 12);
+      g.fillStyle = '#e8d3a8'; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.fill();
+      g.strokeStyle = 'rgba(120,80,30,.45)'; g.lineWidth = 1.4; for(let k = 1; k <= 6; k++){ g.beginPath(); g.arc(cx, cy, R * k / 7, 0, 2 * Math.PI); g.stroke(); }
+      g.strokeStyle = '#6b4a1f'; g.lineWidth = 5; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
+      g.strokeStyle = COL.acc; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, R + 7, 0, 2 * Math.PI); g.stroke();
+      g.setLineDash([6, 5]); g.strokeStyle = COL.nav; g.lineWidth = 2.2; g.beginPath(); g.moveTo(cx - R, cy); g.lineTo(cx + R, cy); g.stroke(); g.setLineDash([]);
+      g.fillStyle = COL.nav; g.font = '600 16px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(solved[cur] ? 'd = ' + fmt(d0(o), 1) + ' cm' : 'd = ;', cx, cy - 8);
+      g.textAlign = 'left'; g.fillStyle = COL.ink; g.font = '600 18px system-ui,sans-serif'; g.fillText(o.i + ' ' + o.n, 330, 110);
+      g.font = '16px system-ui,sans-serif'; g.fillStyle = COL.mut; g.fillText('Η μετροταινία (κίτρινη) δείχνει', 330, 142); g.fillText('περιφέρεια C = ' + o.c + ' cm', 330, 166);
+      g.fillStyle = COL.ink; g.fillText('Βρες τη διάμετρο d.', 330, 202);
+    }
+    function btns(){ const b = $('#to', root); b.innerHTML = ''; T.forEach((o, i) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = o.i + ' ' + o.n; x.setAttribute('aria-pressed', String(i === cur)); x.addEventListener('click', () => { cur = i; $('#td', root).value = ''; btns(); draw(); say(); }); b.appendChild(x); }); }
+    function say(){ $('#trd', root).textContent = solved[cur] ? 'Σωστά: d = C ÷ π = ' + T[cur].c + ' ÷ 3,14 ≈ ' + fmt(d0(T[cur]), 1) + ' cm.' : 'Η περιφέρεια ενός κύκλου είναι C = π · d. Άρα d = C ÷ π.'; }
+    function check(){
+      const o = T[cur], x = parseNum($('#td', root).value), rd = $('#trd', root);
+      if(isNaN(x)){ rd.textContent = 'Γράψε έναν αριθμό, π.χ. 30.'; return; }
+      if(Math.abs(x - d0(o)) <= 0.03 * d0(o) + 0.5){ solved[cur] = true; draw(); say(); }
+      else rd.innerHTML = (x > o.c / 2 ? 'Η διάμετρος δεν μπορεί να είναι τόσο μεγάλη: είναι περίπου το ένα τρίτο της περιφέρειας. ' : 'Όχι ακόμα. ') + 'Διαίρεσε ' + o.c + ' με 3,14.';
+    }
+    $('#tchk', root).addEventListener('click', check); $('#td', root).addEventListener('keydown', e => { if(e.key === 'Enter') check(); });
+    btns(); draw(); say();
+  },
+  tasks:[
+    {type:'num', q:'Ένας κορμός έχει περιφέρεια 157 cm. Πόση περίπου είναι η διάμετρός του, σε cm;', answer:50, tol:1,
+     hint:'Διαίρεσε την περιφέρεια με 3,14.', why:'157 ÷ 3,14 = 50 cm.'},
+    {type:'num', q:'Ένας κορμός έχει διάμετρο 60 cm. Πόση περίπου είναι η περιφέρειά του, σε cm;', answer:188, tol:2,
+     hint:'Τώρα πολλαπλασιάζεις: C = 3,14 · d.', why:'3,14 · 60 = 188,4 cm.'},
+    {type:'choice', q:'Η περιφέρεια ενός κορμού είναι 3,14 μ. Η διάμετρός του είναι:', options:['0,5 μ.','1 μ.','2 μ.','3,14 μ.'], correct:1,
+     hint:'Πόσες φορές χωράει το π στην περιφέρεια;', why:'3,14 ÷ 3,14 = 1 μ.'},
+    {type:'choice', q:'Γιατί οι δασολόγοι μετρούν την περιφέρεια και όχι τη διάμετρο;', options:['Επειδή είναι πιο εύκολο να τυλίξεις μια ταινία γύρω από τον κορμό παρά να μετρήσεις πάνω από το κέντρο του','Επειδή η περιφέρεια είναι πάντα ακριβέστερη','Επειδή η διάμετρος δεν υπάρχει στους κορμούς'], correct:0,
+     hint:'Σκέψου πώς θα μετρούσες τη διάμετρο ενός χοντρού δέντρου.', why:'Το κέντρο του κορμού δεν φαίνεται, ενώ η ταινία τυλίγεται εύκολα. Μετά η διάμετρος βγαίνει από το d = C ÷ π.'}
+  ]
+});
+
+/* ---------- 10. Το εκκρεμές ---------- */
+APPS.push({
+  id:'pendulum', group:'nature', icon:'🕰️', title:'Το εκκρεμές', levels:['Γυμνάσιο','Λύκειο'],
+  intro:'Ένα βαράκι κρέμεται από νήμα και ταλαντώνεται. Η περίοδος T, ο χρόνος μιας πλήρους ταλάντωσης, ικανοποιεί τον τύπο T = 2π·√(L ÷ g). Άφησε το εκκρεμές να ταλαντωθεί, διάβασε την περίοδο και λύσε ως προς π.',
+  teach:'Η εφαρμογή λύνει την εξίσωση της κίνησης αριθμητικά (βήματα των 0,002 s) και μετρά την περίοδο, χωρίς να χρησιμοποιεί τον τύπο με το π. Για μικρές γωνίες το π βγαίνει σωστό. Για μεγάλες γωνίες βγαίνει μεγαλύτερο, επειδή ο τύπος ισχύει μόνο κατά προσέγγιση. Είναι μια καλή ευκαιρία να συζητήσετε τι σημαίνει «μικρή γωνία». Με πραγματικό εκκρεμές και χρονόμετρο, μετρήστε 10 ταλαντώσεις μαζί και διαιρέστε με το 10.',
+  render(root){
+    const G = 9.81; let L = 1, th0 = 0.1, T = 0, arr = null, playing = false, anim = 0, t0 = 0;
+    const DT = 0.002, TMAX = 14;
+    root.innerHTML = '<div class="stage" id="pc"></div><div class="ctl"><label for="pl">Μήκος νήματος L:</label><input type="range" id="pl" min="5" max="50" value="20"><b id="plv"></b> <span id="pa" class="objs" style="margin:0" role="group" aria-label="Αρχική γωνία"></span></div><div class="ctl"><button class="btn pri" id="pgo">▶ Άφησέ το</button></div><div class="read" id="prd" role="status"></div>';
+    const cv = mkCanvas($('#pc', root), 640, 340);
+    const ANG = [[0.1, '≈ 6°'], [0.25, '≈ 14°'], [0.5, '≈ 29°'], [1, '≈ 57°']];
+    function simulate(){
+      const w2 = G / L, N = Math.round(TMAX / DT); arr = new Float32Array(N + 1); let th = th0, om = 0; arr[0] = th;
+      const f = (a) => -w2 * Math.sin(a), cr = []; let prev = th;
+      for(let i = 1; i <= N; i++){
+        const k1t = om, k1o = f(th), k2t = om + DT / 2 * k1o, k2o = f(th + DT / 2 * k1t), k3t = om + DT / 2 * k2o, k3o = f(th + DT / 2 * k2t), k4t = om + DT * k3o, k4o = f(th + DT * k3t);
+        th += DT / 6 * (k1t + 2 * k2t + 2 * k3t + k4t); om += DT / 6 * (k1o + 2 * k2o + 2 * k3o + k4o); arr[i] = th;
+        if(prev > 0 && th <= 0) cr.push((i - 1 + prev / (prev - th)) * DT); prev = th;
+      }
+      T = cr.length >= 2 ? cr[1] - cr[0] : NaN;
+    }
+    function draw(t){
+      const g = cv.g; g.clearRect(0, 0, 640, 340);
+      const idx = Math.min(arr.length - 1, Math.floor((t % TMAX) / DT)), th = arr[idx], px = 115 * L, ox = 320, oy = 28;
+      const bx = ox + px * Math.sin(th), by = oy + px * Math.cos(th);
+      g.strokeStyle = COL.mut; g.lineWidth = 2; g.setLineDash([4, 5]); g.beginPath(); g.moveTo(ox, oy); g.lineTo(ox, oy + px + 14); g.stroke(); g.setLineDash([]);
+      g.fillStyle = COL.ink; g.fillRect(ox - 60, oy - 12, 120, 8);
+      g.strokeStyle = COL.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(ox, oy); g.lineTo(bx, by); g.stroke();
+      g.fillStyle = COL.nav; g.beginPath(); g.arc(bx, by, 13, 0, 2 * Math.PI); g.fill();
+      g.fillStyle = COL.mut; g.font = '14px system-ui,sans-serif'; g.textAlign = 'left'; g.fillText('L = ' + fmt(L, 2) + ' m', ox + 14, oy + px / 2);
+    }
+    function readout(){
+      const est = (T / 2) * Math.sqrt(G / L);
+      $('#plv', root).textContent = fmt(L, 2) + ' m';
+      $('#prd', root).innerHTML = 'L = <b>' + fmt(L, 2) + ' m</b> · αρχική γωνία ' + ANG.find(a => a[0] === th0)[1] + ' · περίοδος T = <b>' + fmt(T, 3) + ' s</b> · g = 9,81 m/s²<br>π ≈ (T ÷ 2) · √(g ÷ L) = <b>' + fmt(est, 4) + '</b>' + (th0 >= 0.5 ? '<br>Με μεγάλη γωνία ο τύπος δεν είναι ακριβής, γι’ αυτό το π βγαίνει μεγαλύτερο.' : '');
+    }
+    function update(){ simulate(); readout(); t0 = performance.now(); draw(0); }
+    function loop(now){ if(!root.isConnected) return; if(playing){ draw((now - t0) / 1000); anim = requestAnimationFrame(loop); } }
+    const pa = $('#pa', root);
+    function angBtns(){ pa.innerHTML = ''; ANG.forEach(a => { const b = document.createElement('button'); b.type = 'button'; b.textContent = a[1]; b.setAttribute('aria-pressed', String(a[0] === th0)); b.addEventListener('click', () => { th0 = a[0]; angBtns(); update(); }); pa.appendChild(b); }); }
+    $('#pl', root).addEventListener('input', e => { L = +e.target.value * 0.05; update(); });
+    $('#pgo', root).addEventListener('click', e => {
+      if(REDUCED){ toast('Η κίνηση είναι κλειστή στις ρυθμίσεις του συστήματός σου. Δες τα αποτελέσματα από τους αριθμούς.'); return; }
+      playing = !playing; e.target.textContent = playing ? '⏸ Σταμάτα' : '▶ Άφησέ το'; if(playing){ t0 = performance.now(); anim = requestAnimationFrame(loop); } else cancelAnimationFrame(anim);
+    });
+    angBtns(); update();
+  },
+  tasks:[
+    {type:'num', q:'Με L = 1 m και μικρή γωνία, η περίοδος βγαίνει T = 2,006 s. Υπολόγισε π ≈ (T ÷ 2) · √(g ÷ L), με g = 9,81 (δύο δεκαδικά).', answer:3.14, tol:0.01,
+     hint:'T ÷ 2 = 1,003 και √(9,81 ÷ 1) ≈ 3,132.', why:'1,003 · 3,132 ≈ 3,14.'},
+    {type:'choice', q:'Αν κρεμάσεις βαρύτερο βαράκι από το ίδιο νήμα (ίδιο L), η περίοδος:', options:['Μεγαλώνει πολύ','Μικραίνει πολύ','Μένει περίπου ίδια'], correct:2,
+     hint:'Στον τύπο T = 2π√(L ÷ g) υπάρχει η μάζα;', why:'Στον τύπο δεν εμφανίζεται η μάζα. Το βάρος επηρεάζει τη δύναμη, αλλά και την αδράνεια, και τα δύο αλληλοεξουδετερώνονται.'},
+    {type:'choice', q:'Δοκίμασε L = 1 m και αρχική γωνία ≈ 57°. Το π που βγαίνει είναι:', options:['Μικρότερο από 3,14','Περίπου 3,14','Μεγαλύτερο από 3,14'], correct:2,
+     hint:'Πάτα «≈ 57°» και διάβασε το π κάτω από το σχήμα.', why:'Για μεγάλη γωνία η περίοδος είναι μεγαλύτερη από αυτή που δίνει ο τύπος, άρα το π που βγαίνει είναι μεγαλύτερο (περίπου 3,35). Ο τύπος ισχύει για μικρές γωνίες.'},
+    {type:'num', q:'Ποιο μήκος νήματος δίνει περίοδο T = 2 s; Λύσε τον τύπο ως προς L: L = g · (T ÷ 2π)². Γράψε σε μέτρα με δύο δεκαδικά.', answer:()=>9.81 / (Math.PI * Math.PI), tol:0.02,
+     hint:'T ÷ 2π = 2 ÷ 6,28 ≈ 0,318. Υψώνεις στο τετράγωνο και πολλαπλασιάζεις με 9,81.', why:'0,318² ≈ 0,1013 και 9,81 · 0,1013 ≈ 0,99 m. Το «εκκρεμές των δευτερολέπτων» έχει μήκος περίπου ένα μέτρο.'}
+  ]
+});
+
+/* ---------- 11. Ο ηλίανθος ---------- */
+APPS.push({
+  id:'sunflower', group:'nature', icon:'🌻', title:'Ο ηλίανθος', levels:['Γυμνάσιο','Λύκειο'],
+  intro:'Σε έναν ηλίανθο κάθε νέος σπόρος φυτρώνει λίγο πιο έξω και με μια σταθερή στροφή σε σχέση με τον προηγούμενο. Άλλαξε τη γωνία στροφής και δες πότε οι σπόροι γεμίζουν τον δίσκο χωρίς κενά.',
+  teach:'Για να δείξει η εφαρμογή τη θέση κάθε σπόρου, μετατρέπει τη γωνία από μοίρες σε ακτίνια (μοίρες ÷ 180 · π). Οι 137,5° είναι η «χρυσή γωνία» 360°·(1 − 1/φ). Ζητήστε από τους μαθητές να δοκιμάσουν 137,5° και 137,6°: μια διαφορά ενός δέκατου της μοίρας αλλάζει το σχέδιο. Η εφαρμογή ζωγραφίζει ένα μοντέλο, δεν μετρά πραγματικό ηλίανθο.',
+  render(root){
+    const N = 800; let a10 = 1375;
+    root.innerHTML = '<div class="stage" style="display:flex;justify-content:center"><div id="fc"></div></div><div class="ctl"><label for="fa">Γωνία στροφής:</label><input type="range" id="fa" min="900" max="1800" value="1375" style="min-width:14rem"><b id="fav"></b></div><div class="objs" id="fp" role="group" aria-label="Έτοιμες γωνίες"></div><div class="read" id="frd" role="status"></div>';
+    const cv = mkCanvas($('#fc', root), 400, 400);
+    function draw(){
+      const g = cv.g, a = a10 / 10, ar = a / 180 * Math.PI, c = 188 / Math.sqrt(N); g.clearRect(0, 0, 400, 400);
+      g.fillStyle = '#3a2a14'; g.beginPath(); g.arc(200, 200, 196, 0, 2 * Math.PI); g.fill();
+      for(let k = 1; k <= N; k++){ const r = c * Math.sqrt(k), th = k * ar; g.fillStyle = 'hsl(' + (48 - 30 * k / N) + ',85%,' + (50 + 12 * (1 - k / N)) + '%)'; g.beginPath(); g.arc(200 + r * Math.cos(th), 200 + r * Math.sin(th), 2.3, 0, 2 * Math.PI); g.fill(); }
+      $('#fav', root).textContent = fmt(a, 1) + '°';
+      $('#frd', root).innerHTML = 'Γωνία <b>' + fmt(a, 1) + '°</b> = ' + fmt(a, 1) + ' ÷ 180 · π ≈ <b>' + fmt(ar, 3) + ' ακτίνια</b>. ' + (a10 === 1375 ? 'Αυτή είναι η χρυσή γωνία: οι σπόροι γεμίζουν τον δίσκο χωρίς καθαρά κενά.' : 'Δες τις ακτίνες και τα κενά ανάμεσά τους.');
+    }
+    const fp = $('#fp', root); [900, 1200, 1375, 1376, 1440].forEach(v => { const b = document.createElement('button'); b.type = 'button'; b.textContent = fmt(v / 10, 1) + '°'; b.addEventListener('click', () => { a10 = v; $('#fa', root).value = v; draw(); }); fp.appendChild(b); });
+    $('#fa', root).addEventListener('input', e => { a10 = +e.target.value; draw(); });
+    draw();
+  },
+  tasks:[
+    {type:'choice', q:'Βάλε 90°. Οι σπόροι στοιβάζονται:', options:['Σε τέσσερις ακτίνες, με κενά ανάμεσά τους','Ομοιόμορφα, χωρίς κενά','Όλοι πάνω στην ίδια θέση'], correct:0,
+     hint:'Πάτα το κουμπί «90,0°» και μέτρα τις ακτίνες.', why:'Με 90° μετά από 4 σπόρους γυρίζουμε στην ίδια διεύθυνση, άρα οι σπόροι πέφτουν σε 4 ακτίνες.'},
+    {type:'choice', q:'Ποια από αυτές τις γωνίες γεμίζει τον δίσκο πιο ομοιόμορφα;', options:['90°','120°','137,5°','144°'], correct:2,
+     hint:'Δοκίμασε όλες. Ψάξε τη γωνία που δεν σχηματίζει καθαρές ακτίνες.', why:'Οι 90°, 120° και 144° επαναλαμβάνονται μετά από λίγους σπόρους και αφήνουν κενά. Η 137,5° ποτέ δεν επαναλαμβάνεται ακριβώς.'},
+    {type:'num', q:'Η χρυσή γωνία είναι 360° · (1 − 1/φ), με φ = 1,618. Πόσες μοίρες βγαίνει;', answer:137.5, tol:0.1,
+     hint:'1 ÷ 1,618 ≈ 0,618. Μετά 1 − 0,618 και επί 360.', why:'360 · (1 − 0,618) = 360 · 0,382 ≈ 137,5°.'},
+    {type:'num', q:'Πόσα ακτίνια είναι οι 137,5°; Χρησιμοποίησε: ακτίνια = μοίρες ÷ 180 · π. Δύο δεκαδικά.', answer:2.4, tol:0.01,
+     hint:'137,5 ÷ 180 ≈ 0,764. Μετά επί 3,14.', why:'0,764 · 3,14 ≈ 2,40 ακτίνια.'}
+  ]
+});
+
+/* ---------- 12. Η Γη ---------- */
+APPS.push({
+  id:'earth', group:'nature', icon:'🌍', title:'Η Γη και ο Ερατοσθένης', levels:['Γυμνάσιο','Λύκειο'],
+  intro:'Γύρω στο 240 π.Χ. ο Ερατοσθένης υπολόγισε την περιφέρεια της Γης από μια σκιά. Στη Συήνη ο Ήλιος έπεφτε κατακόρυφα, ενώ στην Αλεξάνδρεια ένα ραβδί έκανε σκιά. Η γωνία της σκιάς είναι ίση με τη γωνία των δύο πόλεων στο κέντρο της Γης. Άλλαξε τα δεδομένα και δες τι βγαίνει. Πιο κάτω θα βρεις και πόσο γρήγορα γυρνάς με τη Γη.',
+  teach:'Η απόσταση Αλεξάνδρειας–Συήνης, 5000 στάδια, και η γωνία 7,2° (το 1/50 του κύκλου) είναι τα δεδομένα που παραδίδονται για τον Ερατοσθένη. Το μήκος του σταδίου δεν είναι βέβαιο, γι’ αυτό η εφαρμογή γράφει «περίπου» στα χιλιόμετρα. Στη δεύτερη ενότητα η ταχύτητα προκύπτει από την περιφέρεια του παραλλήλου διά 24 ώρες. Είναι προσέγγιση, γιατί μια πλήρης στροφή της Γης διαρκεί 23 ώρες και 56 λεπτά. Το σχήμα ζωγραφίζεται με υπολογιστή, με γωνίες σε ακτίνια.',
+  render(root){
+    let ang = 7.2, dist = 5000, city = 2;
+    const CITIES = [['Ισημερινός', 0], ['Θεσσαλονίκη', 40.6], ['Αθήνα', 38], ['Λονδίνο', 51.5], ['Ρέικιαβικ', 64.1], ['Βόρειος Πόλος', 90]];
+    root.innerHTML = '<div class="stage"><div id="ec"></div></div>' +
+      '<div class="ctl"><label for="ea">Γωνία σκιάς:</label><input type="range" id="ea" min="30" max="140" value="72"><b id="eav"></b> <label for="ed">Απόσταση πόλεων (στάδια):</label><input type="range" id="ed" min="2000" max="8000" step="100" value="5000"><b id="edv"></b></div>' +
+      '<div class="read" id="erd" role="status"></div>' +
+      '<h3 style="font:600 1.15rem/1.3 var(--serif);margin:1.1rem 0 .4rem">Πόσο γρήγορα γυρνάς με τη Γη;</h3><div class="objs" id="ec2" role="group" aria-label="Πόλη"></div><div class="read" id="esp" role="status"></div>';
+    const cv = mkCanvas($('#ec', root), 560, 300);
+    function draw(){
+      const g = cv.g; g.clearRect(0, 0, 560, 300);
+      const cx = 200, cy = 165, R = 105, a = ang / 180 * Math.PI;
+      g.fillStyle = '#cfe6f1'; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.fill(); g.strokeStyle = COL.ink; g.lineWidth = 2.4; g.stroke();
+      const sx = cx, sy = cy - R, ax = cx + R * Math.sin(a), ay = cy - R * Math.cos(a);
+      g.strokeStyle = COL.acc; g.lineWidth = 2; [sx, ax].forEach(x => { for(let k = 0; k < 3; k++){ g.beginPath(); g.moveTo(x - 14 + k * 3, 10); g.lineTo(x - 14 + k * 3, (x === sx ? sy : ay) - 2); g.stroke(); } });
+      g.strokeStyle = COL.nav; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, cy); g.lineTo(sx, sy); g.moveTo(cx, cy); g.lineTo(ax, ay); g.stroke();
+      g.strokeStyle = COL.rose; g.lineWidth = 2.4; g.beginPath(); g.arc(cx, cy, 34, -Math.PI / 2, -Math.PI / 2 + a); g.stroke();
+      g.fillStyle = COL.ink; g.beginPath(); g.arc(sx, sy, 4.5, 0, 2 * Math.PI); g.arc(ax, ay, 4.5, 0, 2 * Math.PI); g.fill();
+      g.font = '600 14px system-ui,sans-serif'; g.textAlign = 'right'; g.fillText('Συήνη', sx - 10, sy + 16); g.textAlign = 'left'; g.fillText('Αλεξάνδρεια', ax + 10, ay + 14);
+      g.fillStyle = COL.rose; g.fillText('γωνία ' + fmt(ang, 1) + '°', cx + 38, cy - 22);
+      g.fillStyle = COL.mut; g.font = '14px system-ui,sans-serif'; g.fillText('Οι ακτίνες του Ήλιου', 360, 70); g.fillText('είναι παράλληλες.', 360, 90);
+    }
+    function readout(){
+      const C = 360 / ang * dist, km = C * 0.1575, dkm = km / Math.PI;
+      $('#eav', root).textContent = fmt(ang, 1) + '°'; $('#edv', root).textContent = dist;
+      $('#erd', root).innerHTML = 'Η γωνία ' + fmt(ang, 1) + '° είναι το 1/' + fmt(360 / ang, 1).replace(',0', '') + ' του κύκλου. Άρα η περιφέρεια είναι 360 ÷ ' + fmt(ang, 1) + ' · ' + dist + ' = <b>' + Math.round(C).toLocaleString('el-GR') + ' στάδια</b>, δηλαδή περίπου <b>' + Math.round(km / 100) * 100 + ' km</b> (με στάδιο περίπου 157,5 m, τιμή που δεν είναι βέβαιη). Η διάμετρος της Γης βγαίνει περίπου <b>' + Math.round(dkm / 10) * 10 + ' km</b>.';
+    }
+    function speed(){
+      const R = 6371, c = CITIES[city], v = 2 * Math.PI * R * Math.cos(c[1] / 180 * Math.PI) / 24;
+      $('#esp', root).innerHTML = '<b>' + esc(c[0]) + '</b>, γεωγραφικό πλάτος ' + fmt(c[1], 1) + '°: ο παράλληλος έχει μήκος 2π · ' + R + ' · cos(' + fmt(c[1], 1) + '°) ≈ ' + Math.round(2 * Math.PI * R * Math.cos(c[1] / 180 * Math.PI)).toLocaleString('el-GR') + ' km. Σε 24 ώρες αυτό σημαίνει ταχύτητα περίπου <b>' + Math.round(v).toLocaleString('el-GR') + ' km/h</b>.';
+      const b = $('#ec2', root); b.innerHTML = ''; CITIES.forEach((o, i) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = o[0]; x.setAttribute('aria-pressed', String(i === city)); x.addEventListener('click', () => { city = i; speed(); }); b.appendChild(x); });
+    }
+    $('#ea', root).addEventListener('input', e => { ang = +e.target.value / 10; draw(); readout(); });
+    $('#ed', root).addEventListener('input', e => { dist = +e.target.value; readout(); });
+    draw(); readout(); speed();
+  },
+  tasks:[
+    {type:'num', q:'Γωνία σκιάς 7,2° και απόσταση 5000 στάδια. Πόσα στάδια είναι η περιφέρεια της Γης; (360 ÷ 7,2 = 50 φορές η απόσταση)', answer:250000, tol:0,
+     hint:'Ο πλήρης κύκλος είναι 360°. Πόσες φορές χωράει το 7,2 στο 360;', why:'360 ÷ 7,2 = 50, άρα 50 · 5000 = 250.000 στάδια.'},
+    {type:'num', q:'Αν η γωνία ήταν διπλάσια, 14,4°, με την ίδια απόσταση 5000 στάδια, πόσα στάδια θα ήταν η περιφέρεια;', answer:125000, tol:0,
+     hint:'Τώρα το 14,4 χωράει 25 φορές στο 360.', why:'360 ÷ 14,4 = 25, άρα 25 · 5000 = 125.000 στάδια. Μεγαλύτερη γωνία για την ίδια απόσταση σημαίνει μικρότερη Γη.'},
+    {type:'num', q:'Η περιφέρεια της Γης είναι περίπου 40.000 km. Πόση είναι η διάμετρός της, σε km; (στρογγυλοποίησε στα 10 km)', answer:12730, tol:30,
+     hint:'d = C ÷ π, με π ≈ 3,14.', why:'40.000 ÷ 3,14 ≈ 12.740 km. Με το πλήρες π βγαίνει 12.732 km.'},
+    {type:'num', q:'Η ακτίνα της Γης είναι 6371 km. Με ποια ταχύτητα κινείσαι στον Ισημερινό, σε km/h; (περιφέρεια 2π · 6371, σε 24 ώρες)', answer:1668, tol:6,
+     hint:'Περιφέρεια ≈ 2 · 3,14 · 6371 ≈ 40.000 km. Διαίρεσε με 24.', why:'40.030 ÷ 24 ≈ 1668 km/h.'},
+    {type:'num', q:'Στην Αθήνα (γεωγραφικό πλάτος 38°) ο παράλληλος είναι μικρότερος, κατά τον παράγοντα cos 38° ≈ 0,79. Με ποια ταχύτητα κινείσαι εκεί, σε km/h;', answer:()=>2 * Math.PI * 6371 / 24 * Math.cos(38 / 180 * Math.PI), tol:6,
+     hint:'Πολλαπλασίασε την ταχύτητα του Ισημερινού, 1668, με 0,79.', why:'1668 · 0,79 ≈ 1318 km/h. Με το ακριβές συνημίτονο βγαίνει 1314 km/h.'}
+  ]
+});
+/* ===== Κέλυφος: λίστα, φίλτρο βαθμίδας, δραστηριότητες, πρόοδος ===== */
+const LEVELS = ['Όλες', 'Δημοτικό', 'Γυμνάσιο', 'Λύκειο'];
+let LV = 'Όλες', CUR = null;
+let done = {};
+try { done = JSON.parse(localStorage.getItem('pi.done') || '{}') || {}; } catch(e) { done = {}; }
+const saveDone = () => { try { localStorage.setItem('pi.done', JSON.stringify(done)); } catch(e) {} };
+let toastT = 0;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => { t.style.display = 'none'; }, 2800); }
+
+const visible = () => APPS.filter(a => LV === 'Όλες' || a.levels.indexOf(LV) >= 0);
+const appDone = a => a.tasks.every((t, i) => done[a.id + ':' + i]);
+
+function renderHeader(){
+  const lv = $('#lv'); lv.innerHTML = '';
+  LEVELS.forEach(l => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.setAttribute('aria-pressed', String(l === LV));
+    b.addEventListener('click', () => { LV = l; renderHeader(); renderList(); const v = visible(); if(CUR && v.indexOf(CUR) < 0) { CUR = null; showWelcome(); } }); lv.appendChild(b); });
+  const total = APPS.reduce((s, a) => s + a.tasks.length, 0), n = Object.keys(done).length;
+  $('#prog').textContent = 'Δραστηριότητες: ' + n + ' από ' + total;
+}
+function renderList(){
+  const nav = $('#list'); nav.innerHTML = '';
+  visible().forEach((a, ix, arr) => {
+    const GL = {nature:'🌿 Το π στη φύση', history:'📜 Ιστορία'};
+    if(a.group && (ix === 0 || arr[ix - 1].group !== a.group)){ const h = document.createElement('div'); h.textContent = GL[a.group]; h.style.cssText = 'font:600 .85rem var(--sans);color:var(--nav);margin:.5rem .2rem .1rem'; nav.appendChild(h); }
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'appbtn'; if(a === CUR) b.setAttribute('aria-current', 'true');
+    const k = a.tasks.filter((t, i) => done[a.id + ':' + i]).length;
+    b.innerHTML = '<span class="ic" aria-hidden="true">' + a.icon + '</span><span class="tt"><b>' + esc(a.title) + '</b><small>' + esc(a.levels.join(' · ')) + ' · ' + k + '/' + a.tasks.length + '</small></span>' + (appDone(a) ? '<span class="ck" aria-label="ολοκληρώθηκε">✓</span>' : '');
+    b.addEventListener('click', () => openApp(a)); nav.appendChild(b);
+  });
+}
+function showWelcome(){
+  const m = $('#main');
+  m.innerHTML = '<div class="panel"><h2>Καλώς ήρθες στο εργαστήριο του π</h2><p class="intro">Το π είναι ο λόγος της περιφέρειας ενός κύκλου προς τη διάμετρό του, και είναι περίπου 3,14159. Εδώ θα το πιάσεις με δώδεκα τρόπους: με κορδόνι, με κομμάτια πίτσας, με τετράγωνα, με βελάκια, με βελόνες, με πολύγωνα, με άπειρα αθροίσματα και με τα ίδια του τα ψηφία. Στο τέλος της λίστας θα βρεις μια ενότητα με την ιστορία του π και τέσσερα εργαστήρια για το π στη φύση: σε έναν κορμό δέντρου, σε ένα εκκρεμές, σε έναν ηλίανθο και στη Γη.</p><p class="intro">Διάλεξε ένα εργαστήριο από τη λίστα. Κάθε εργαστήριο έχει ένα πείραμα και μερικές δραστηριότητες στο τέλος. Οι βαθμίδες πάνω δείχνουν ποια εργαστήρια ταιριάζουν στην τάξη σου.</p><p><button class="btn pri" id="wgo">Ξεκίνα με ' + esc(visible()[0].title) + '</button></p></div>';
+  $('#wgo').addEventListener('click', () => openApp(visible()[0]));
+}
+
+/* ---------- Δραστηριότητες ---------- */
+function parseNum(s){ const x = parseFloat(String(s).trim().replace(/\s/g, '').replace(',', '.')); return isNaN(x) || !/^[-+]?[0-9.,\s]+$/.test(String(s).trim()) ? NaN : x; }
+function ansOf(t){ return typeof t.answer === 'function' ? t.answer() : t.answer; }
+function fmtAns(t){ const a = ansOf(t); return Number.isInteger(a) ? String(a) : fmt(a, Math.abs(a) < 10 ? 3 : 2).replace(/0+$/, '').replace(/,$/, ''); }
+
+function renderTask(a, t, i, box){
+  const key = a.id + ':' + i; let wrong = 0, hinted = false;
+  const el = document.createElement('div'); el.className = 'task' + (done[key] ? ' done' : ''); box.appendChild(el);
+  let body = '<p class="q"><b>' + (i + 1) + '.</b> ' + esc(t.q) + '</p>';
+  if(t.type === 'choice'){
+    body += '<div class="opts" role="radiogroup">' + t.options.map((o, k) => '<label><input type="radio" name="' + key + '" value="' + k + '"> <span>' + esc(o) + '</span></label>').join('') + '</div>';
+  } else {
+    body += '<div class="row"><label for="in' + i + '" class="sr" style="position:absolute;left:-9999px">Απάντηση</label><input type="text" id="in' + i + '" inputmode="decimal" autocomplete="off" placeholder="η απάντησή σου"></div>';
+  }
+  body += '<div class="row" style="margin-top:.5rem"><button class="btn pri" data-a="chk">Έλεγξε</button><button class="btn" data-a="hint">💡 Βοήθεια</button></div><div class="fbs"></div>';
+  el.innerHTML = body;
+  const fb = $('.fbs', el);
+  const show = (cls, html) => { fb.innerHTML = '<div class="fb ' + cls + '" role="status">' + html + '</div>'; };
+  const finish = () => { done[key] = true; saveDone(); el.classList.add('done'); el.classList.remove('help'); renderHeader(); renderList(); };
+  const reveal = () => {
+    if(t.type === 'choice') show('tip', 'Η σωστή απάντηση: <b>' + esc(t.options[t.correct]) + '</b>. ' + esc(t.why));
+    else show('tip', 'Η σωστή απάντηση: <b>' + esc(fmtAns(t)) + '</b>. ' + esc(t.why));
+  };
+  $('[data-a=hint]', el).addEventListener('click', () => { hinted = true; el.classList.add('help'); show('tip', esc(t.hint)); });
+  $('[data-a=chk]', el).addEventListener('click', () => {
+    let ok = false;
+    if(t.type === 'choice'){
+      const c = el.querySelector('input:checked'); if(!c){ show('tip', 'Διάλεξε μία απάντηση πρώτα.'); return; }
+      ok = +c.value === t.correct;
+    } else {
+      const x = parseNum($('input[type=text]', el).value); if(isNaN(x)){ show('tip', 'Γράψε έναν αριθμό, π.χ. 3,14.'); return; }
+      ok = Math.abs(x - ansOf(t)) <= t.tol + 1e-9;
+    }
+    if(ok){ show('ok', 'Σωστά. ' + esc(t.why)); finish(); }
+    else {
+      wrong++; el.classList.add('help');
+      if(wrong >= 2){ show('no', 'Όχι ακόμα. ' + (hinted ? '' : '') + 'Αν θέλεις, δες την απάντηση: <button class="btn" data-a="rev">Δείξε την απάντηση</button>');
+        const r = $('[data-a=rev]', fb); if(r) r.addEventListener('click', reveal); }
+      else show('no', 'Όχι ακόμα. Δοκίμασε ξανά, ή πάτα «Βοήθεια».');
+    }
+  });
+  const inp = $('input[type=text]', el); if(inp) inp.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', el).click(); });
+}
+
+let activeRoot = null;
+function openApp(a){
+  CUR = a; renderList();
+  const m = $('#main'); m.innerHTML = '';
+  const p = document.createElement('div'); p.className = 'panel'; m.appendChild(p);
+  p.innerHTML = '<h2>' + a.icon + ' ' + esc(a.title) + '</h2><div class="chips">' + a.levels.map(l => '<span class="chip">' + esc(l) + '</span>').join('') + '</div><p class="intro">' + esc(a.intro) + '</p><div id="lab"></div><details class="teach"><summary>Για τον εκπαιδευτικό</summary><p>' + esc(a.teach) + '</p></details><section id="tasks"><h3>Δραστηριότητες</h3></section>';
+  activeRoot = $('#lab', p); a.render(activeRoot);
+  const tb = $('#tasks', p); a.tasks.forEach((t, i) => renderTask(a, t, i, tb));
+  window.scrollTo({top:0});
+  if(window.innerWidth <= 900) p.scrollIntoView({block:'start'});
+}
+
+/* ---------- Παράθυρα ---------- */
+function openModal(html){
+  const mod = $('#mod'); mod.hidden = false;
+  mod.innerHTML = '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" aria-label="Οδηγίες">' + html + '</div></div>';
+  const box = $('.modal', mod); box.scrollTop = 0;
+  const close = () => { mod.hidden = true; mod.innerHTML = ''; document.removeEventListener('keydown', esc1); };
+  const esc1 = e => { if(e.key === 'Escape') close(); };
+  document.addEventListener('keydown', esc1);
+  $('.modal-back', mod).addEventListener('click', e => { if(e.target.classList.contains('modal-back')) close(); });
+  mod.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
+  const f = $('[data-close]', mod); if(f) f.focus({preventScroll:true});
+  return close;
+}
+function help(){
+  openModal('<h2>Οδηγίες</h2><h3>Τι είναι</h3><p>Δώδεκα μικρά εργαστήρια για το π, τα τέσσερα τελευταία για το π στη φύση, και μια ενότητα με την ιστορία του. Λειτουργούν χωρίς σύνδεση στο διαδίκτυο και χωρίς εγκατάσταση.</p>' +
+    '<h3>Πώς δουλεύω</h3><ul><li>Διάλεξε βαθμίδα πάνω δεξιά, για να δεις τα εργαστήρια που της ταιριάζουν.</li><li>Δοκίμασε πρώτα το πείραμα και μετά λύσε τις δραστηριότητες από κάτω.</li><li>Στις δραστηριότητες με αριθμό, κόμμα ή τελεία δουλεύουν το ίδιο. Το «Βοήθεια» δίνει υπόδειξη, και μετά από δύο λάθη μπορείς να δεις την απάντηση.</li></ul>' +
+    '<h3>Τι ελέγχει η εφαρμογή</h3><p>Ελέγχει μόνο αριθμούς (με μικρή ανοχή, ανάλογα με την ερώτηση) και ερωτήσεις πολλαπλής επιλογής. Δεν κρίνει εξηγήσεις που θα γράψεις με δικά σου λόγια. Αυτό είναι δουλειά της τάξης.</p>' +
+    '<h3>Τι είναι προσομοίωση</h3><p>Στο «κορδόνι» οι μετρήσεις είναι προσομοιωμένες και έχουν μικρό σφάλμα, για να μοιάζουν με πραγματικές. Στα «βελάκια» και στις «βελόνες» η τύχη προέρχεται από τη γεννήτρια τυχαίων αριθμών του προγράμματος περιήγησης. Το σχήμα του κύκλου ζωγραφίζεται με υπολογιστή που ξέρει το π, αλλά οι αριθμοί των εργαστηρίων «Αρχιμήδης», «Βελόνα του Μπυφόν» και «Πλέγμα» δεν το χρησιμοποιούν για να βγάλουν το αποτέλεσμα. Στα εργαστήρια της φύσης, τα δέντρα και οι πόλεις είναι απλά παραδείγματα, και στο «εκκρεμές» η περίοδος μετριέται από προσομοίωση της κίνησης.</p>' +
+    '<h3>Πρόοδος</h3><p>Οι δραστηριότητες που λύνεις αποθηκεύονται στη συσκευή και στο πρόγραμμα περιήγησης που χρησιμοποιείς. Δεν στέλνονται πουθενά.</p>' +
+    '<div class="row"><button class="btn" id="rst">Μηδένισε την πρόοδό μου</button><button class="btn pri" data-close>Κλείσε</button></div>');
+  $('#rst').addEventListener('click', () => {
+    if($('#rst').dataset.sure){ done = {}; saveDone(); renderHeader(); renderList(); if(CUR) openApp(CUR); $('#mod').hidden = true; $('#mod').innerHTML = ''; toast('Η πρόοδος μηδενίστηκε.'); }
+    else { $('#rst').dataset.sure = '1'; $('#rst').textContent = 'Σίγουρα; Πάτα ξανά για μηδενισμό'; }
+  });
+}
+
+$('#bHelp').addEventListener('click', help);
+renderHeader(); renderList(); showWelcome();
+</script>
+</body>
+</html>
