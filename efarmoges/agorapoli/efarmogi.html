@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αγοράπολη — Οικονομικά Μαθηματικά και θεωρία παιγνίων</title>
+<style>
+:root{--ink:#1c2233;--mut:#667085;--line:#e3e1ea;--bg:#f2f4fa;--nav:#1e40af;--gold:#e07a1f;--acc:#1b6ca8;--ok:#1f8a4c;--bad:#c0392b;--warm:#fff8ea;--mono:'Consolas','Menlo',monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.45 'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+#app{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto 1fr;height:100vh}
+header{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--nav);color:#fff;flex-wrap:wrap}
+header h1{margin:0;font:700 19px/1 Georgia,serif;white-space:nowrap}header h1 small{font:400 12px 'Segoe UI';opacity:.75;display:block;margin-top:3px}
+.seg{display:flex;background:rgba(255,255,255,.1);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;color:#dfe6ff;padding:6px 12px;border-radius:8px;font-weight:600;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--nav)}
+header .sp{flex:1}
+.hb{border:0;background:rgba(255,255,255,.13);color:#fff;padding:7px 12px;border-radius:9px;font-weight:600}
+.hb:hover{background:rgba(255,255,255,.24)}
+#list{overflow-y:auto;padding:10px;border-right:1px solid var(--line);background:#fbfaf7}
+#list h3{margin:4px 2px 8px;font:700 15px Georgia,serif;color:var(--nav)}
+.lvf{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.lvf button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 9px;font-size:12.5px}
+.lvf button.on{background:var(--nav);color:#fff;border-color:var(--nav)}
+.it{display:flex;gap:9px;align-items:flex-start;padding:8px 9px;border:1px solid var(--line);background:#fff;border-radius:10px;margin-bottom:6px;cursor:pointer}
+.it:hover{border-color:#b9c3e0}.it.on{border-color:var(--acc);box-shadow:0 0 0 2px #d6e0fb}
+.it .nm{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;background:#eef0f6;font-size:12px;font-weight:700;color:var(--nav)}
+.it.done .nm{background:var(--ok);color:#fff}.it b{font-size:13.5px;font-weight:600;display:block}
+.lv{font-size:10.5px;font-weight:700;border-radius:6px;padding:0 6px}.lv-D{background:#e2f5e9;color:#17663a}.lv-G{background:#e2ebff;color:#2348a8}.lv-L{background:#fde6e6;color:#a32020}
+.mine{background:#fff1d0;color:#8a5a00;border-radius:6px;padding:0 5px;font-size:10.5px;font-weight:600}
+.mybar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.mybar .btn{flex:1;font-size:12.5px;padding:6px 8px}
+#main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+#task{padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);max-height:45%;overflow-y:auto}
+#task.authoring{max-height:62%}
+#task h2{margin:0 0 4px;font:700 19px Georgia,serif;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#work{flex:1;overflow:auto;padding:14px 16px 40px;min-height:0}
+.claim{display:flex;gap:12px;align-items:flex-start;background:var(--warm);border:1px solid #f0dfb8;border-radius:14px;padding:10px 14px;margin:6px 0}
+.claim .who{font-size:30px;line-height:1}.claim q{font:italic 600 16.5px/1.4 Georgia,serif;quotes:'«' '»'}
+.claim small{display:block;color:var(--mut);font-weight:600;margin-bottom:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{border:1px solid #cfd4e2;background:#fff;color:var(--ink);border-radius:9px;padding:6px 12px;font-weight:600}
+.btn:hover{border-color:var(--acc)}.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.big{padding:9px 16px;font-size:15.5px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.panel h4{margin:0 0 8px;font:700 15.5px Georgia,serif;color:var(--nav);display:flex;gap:8px;align-items:center}
+.panel h4 .st{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--nav);color:#fff;font:700 13px 'Segoe UI'}
+.panel.ok h4 .st{background:var(--ok)}
+.muted{color:var(--mut)}
+.verd{display:flex;gap:8px;flex-wrap:wrap}.verd button{flex:1;min-width:130px;border:2px solid #d8dbe6;background:#fff;border-radius:12px;padding:10px;font-weight:700;font-size:15px}
+.verd button small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.verd button.on{border-color:var(--gold);background:#fff5df}
+.vars{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.vars label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);font-weight:600}
+.vars input{width:92px;padding:6px 8px;border:1px solid #cfd4e2;border-radius:8px;font:600 16px var(--mono)}
+table.tr{border-collapse:collapse;width:100%;margin-top:8px;font-size:14px}
+table.tr th,table.tr td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:center}
+table.tr th{background:#f4f5f9;font-size:12.5px;color:var(--mut)}
+table.tr td.y{color:var(--ok);font-weight:700}table.tr td.n{color:var(--bad);font-weight:700}
+table.tr td{font-family:var(--mono)}table.tr.help td,table.tr.help th{text-align:left}table.tr.help td:first-child{font-family:inherit;font-weight:600}table.tr tr.pin td{background:#fff5df}
+.pinb{border:1px solid #e8d3a5;background:#fffaf0;border-radius:7px;padding:1px 7px;font-size:12px;cursor:pointer;font-family:'Segoe UI'}
+.evid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.evid>div{border:2px dashed #d6d9e4;border-radius:12px;padding:8px 12px;min-height:62px}
+.evid>div.f{border-style:solid;border-color:#9fd5b3;background:#f2fbf5}
+.evid b{display:block;font-size:13px;color:var(--mut)}.evid code{font:600 14px var(--mono)}
+.pars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pars .col{border:1px dashed #cfd4e2;border-radius:12px;padding:8px;min-height:120px;background:#fafbfd}
+.pars .col h5{margin:0 0 6px;font-size:12.5px;color:var(--mut)}
+.step{border:1px solid #d5daea;background:#fff;border-radius:9px;padding:7px 10px;margin-bottom:6px;cursor:pointer;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.step:hover{border-color:var(--acc)}.step .n{font:700 12px var(--mono);color:var(--acc);flex:none;margin-top:2px}
+.step.bad{border-color:var(--bad);background:#fdeeee}.step.good{border-color:var(--ok);background:#effaf3}
+.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid #d5daea;border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer;background:#fff}
+.opt.on{border-color:var(--acc);background:#f2f5ff}.opt.good{border-color:var(--ok);background:#effaf3}.opt.bad{border-color:var(--bad);background:#fdeeee}
+.opt .why{display:block;font-size:13px;color:var(--bad);margin-top:4px}
+
+.cards{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.cards button{width:56px;height:76px;border-radius:10px;border:2px solid #a9bcea;background:#fff;font:700 24px 'Segoe UI';color:#1e2f6b;cursor:pointer}.cards button.sel{border-color:#e08a1f;background:#fff4e2}.cards button.ok{background:#e7f6ea;border-color:#5cb377}
+.ordl{list-style:none;padding:0;margin:6px 0}.ordl li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #c7d4f3;border-radius:10px;padding:6px 10px;margin:4px 0}.ordl li span{flex:1}.ordl li button{border:1px solid #c3d0ef;background:#eef2fc;border-radius:7px;cursor:pointer;width:30px;height:28px}
+.gbtn{display:flex;flex-wrap:wrap;gap:4px}.gbtn button{min-width:38px}
+.robot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.robot .grp{background:#fff;border:2px solid #c7d4f3;border-radius:14px;padding:8px 10px}.robot .grp h4{margin:0 0 6px;color:#1e40af}
+.part{}.pt{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:9px;margin:3px 0;font-size:13.5px}.pt.on{background:#e6edfb}.pt.off{color:#a99aa9}.pt i{font-style:normal;font-size:20px}
+.amat td{cursor:pointer;text-align:center;font-weight:700;min-width:70px}.amat td.sel{background:#1e40af;color:#fff}.citymap{background:#eef2fb;border-radius:14px}
+.pmat{border-collapse:collapse;margin:6px 0}.pmat th,.pmat td{border:1.5px solid #c3d0ef;padding:8px 12px;text-align:center}.pmat td{font-weight:700;font-size:16px;min-width:92px}.pmat td.ck{cursor:pointer}.pmat td.sel{background:#1e40af;color:#fff}.pmat td.ne{outline:3px solid #e08a1f;outline-offset:-3px}.pmat .ra{color:#1e40af}.pmat .ca{color:#b45309}.pmat td.sel .ra,.pmat td.sel .ca{color:#fff}
+.tbin{width:96px;padding:5px;border:1.5px solid #c3d0ef;border-radius:6px;font-size:15px;text-align:right}.tbin.ok{border-color:#16a34a;background:#ecfdf3}.tbin.no{border-color:#e11d48;background:#fff1f2}
+.sticks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:60px;align-items:flex-end}.stk{width:10px;height:56px;border-radius:3px;background:linear-gradient(#e11d48 0 10px,#d6b37a 10px)}.stk.gone{opacity:.15}
+.bigch{font-size:34px;padding:8px 16px}.plog{font-size:13.5px;max-height:180px;overflow:auto;background:#f2f5fc;border-radius:8px;padding:6px 10px}.scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.mail{display:grid;grid-template-columns:1fr 1fr;gap:10px}.meter{height:16px;background:#eee;border-radius:9px;overflow:hidden}.meter div{height:16px;background:linear-gradient(90deg,#5cb377,#e0b020,#c0392b)}
+.wtag{display:inline-block;border-radius:8px;padding:1px 7px;margin:2px;font-weight:600;font-size:13px}
+@media(max-width:800px){.robot,.amat td{cursor:pointer;text-align:center;font-weight:700;min-width:70px}.amat td.sel{background:#1e40af;color:#fff}.citymap{background:#eef2fb;border-radius:14px}
+.pmat{border-collapse:collapse;margin:6px 0}.pmat th,.pmat td{border:1.5px solid #c3d0ef;padding:8px 12px;text-align:center}.pmat td{font-weight:700;font-size:16px;min-width:92px}.pmat td.ck{cursor:pointer}.pmat td.sel{background:#1e40af;color:#fff}.pmat td.ne{outline:3px solid #e08a1f;outline-offset:-3px}.pmat .ra{color:#1e40af}.pmat .ca{color:#b45309}.pmat td.sel .ra,.pmat td.sel .ca{color:#fff}
+.tbin{width:96px;padding:5px;border:1.5px solid #c3d0ef;border-radius:6px;font-size:15px;text-align:right}.tbin.ok{border-color:#16a34a;background:#ecfdf3}.tbin.no{border-color:#e11d48;background:#fff1f2}
+.sticks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:60px;align-items:flex-end}.stk{width:10px;height:56px;border-radius:3px;background:linear-gradient(#e11d48 0 10px,#d6b37a 10px)}.stk.gone{opacity:.15}
+.bigch{font-size:34px;padding:8px 16px}.plog{font-size:13.5px;max-height:180px;overflow:auto;background:#f2f5fc;border-radius:8px;padding:6px 10px}.scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.mail{grid-template-columns:1fr}}
+
+textarea.arg{width:100%;min-height:64px;border:1px solid #cfd4e2;border-radius:10px;padding:8px;font:14px 'Segoe UI'}
+.res{margin-top:6px}.res div{font-size:14px}.res .y{color:var(--ok)}.res .n{color:var(--bad)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:170px;padding:6px 4px 0;border-bottom:2px solid #444}
+.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars .b{width:100%;background:linear-gradient(#5b7fe0,#2f5bd3);border-radius:5px 5px 0 0;min-height:1px;transition:height .25s}
+.bars .b.hi{background:linear-gradient(#e8b45a,#c8932f)}
+.bars small{font:600 11px var(--mono);color:var(--mut);margin-bottom:2px}
+.blab{display:flex;gap:4px;padding:0 4px}.blab>div{flex:1;text-align:center;font:700 12px var(--mono)}
+.doors{display:flex;gap:14px;justify-content:center;margin:8px 0}
+.door{width:92px;height:130px;border-radius:10px 10px 4px 4px;background:linear-gradient(#a86b3c,#7c4a24);color:#fff;font:800 26px Georgia;display:grid;place-items:center;cursor:pointer;border:4px solid transparent;position:relative}
+.door.sel{border-color:var(--gold)}.door.open{background:#f6efe3;color:#333;font-size:46px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.stat>div{background:#f4f6fb;border-radius:10px;padding:8px 10px}.stat b{font:700 20px var(--mono);display:block}
+.stat small{color:var(--mut);font-size:12px}
+.game{display:flex;flex-direction:column;align-items:center;gap:10px}
+.streak{display:flex;gap:6px;font-size:22px}
+.log{font-size:13px;color:var(--mut);max-height:120px;overflow:auto;width:100%;background:#fafbfd;border-radius:8px;padding:6px 10px}
+.nl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:720px}
+.nl span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mono);background:#eef0f6;color:#667}
+.nl span.me{background:var(--acc);color:#fff}.nl span.pc{background:#e4572e;color:#fff}.nl span.goal{outline:3px solid var(--gold)}
+.choc{display:grid;width:max-content;gap:3px;background:#efe6da;padding:6px;border-radius:10px;border:2px solid #c9b49a}
+.choc div{width:50px;height:44px;background:linear-gradient(135deg,#8b5a32,#6b4226);border-radius:4px;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:20px}
+.choc div:hover{outline:3px solid var(--gold)}.choc div.gone{background:transparent;border:1px dashed #d2bfa6;cursor:default;outline:0!important}.choc div.hov{filter:brightness(1.4)}
+.piles{display:flex;gap:26px;align-items:flex-end;justify-content:center;min-height:160px}
+.pile{display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.pile i{width:64px;height:9px;border-radius:5px;background:linear-gradient(90deg,#f2d39b,#d7a85b);display:block;cursor:pointer;position:relative}
+.pile i::before{content:'';position:absolute;right:-3px;top:-1px;width:12px;height:11px;border-radius:50%;background:#c0392b}
+.pile i:hover,.pile i.hov{filter:brightness(1.25);outline:2px solid var(--acc)}
+.pile b{font:700 14px var(--mono);margin-top:6px}.pile code{font:600 13px var(--mono);color:var(--acc)}
+.cyc{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.cyc span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:#e8f1f4;color:#0f4c5c}.cyc span.on{background:#0f4c5c;color:#fff}.cyc span.ok{background:#1f8a4c;color:#fff}
+.lab2{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:14px;align-items:start}
+@media (max-width:1000px){.lab2{grid-template-columns:1fr}}
+.scene{background:linear-gradient(#eaf6fb,#fff);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.xsl{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.xsl input[type=range]{flex:1;min-width:160px}
+.reading{font:700 18px var(--mono);color:var(--nav)}
+table.dt{border-collapse:collapse;width:100%;font:13.5px var(--mono)}table.dt th,table.dt td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:right}table.dt th{background:#f2f6f8;color:var(--mut);font:600 12px 'Segoe UI'}
+table.dt td.df{color:#8a5a00}table.dt td.rt{color:#7a3db8}
+.fams{display:flex;flex-wrap:wrap;gap:6px}.fams button{border:2px solid #d5dde3;background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;text-align:left}.fams button b{display:block;font:700 13px var(--mono);color:var(--nav)}.fams button.on{border-color:var(--gold);background:#fff4ec}
+.prm{display:grid;grid-template-columns:auto 1fr 90px;gap:6px 10px;align-items:center;margin-top:8px}.prm input[type=number]{width:90px;padding:4px 6px;border:1px solid #cfd4e2;border-radius:7px;font:600 14px var(--mono)}
+.errbar{height:10px;background:#eceef4;border-radius:6px;overflow:hidden}.errbar div{height:10px;border-radius:6px}
+.formula{font:700 18px var(--mono);color:var(--nav);background:#f4f8fa;border-radius:10px;padding:6px 12px;display:inline-block}
+.calc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#f7f7fb;border-radius:10px;padding:6px 10px;margin-top:8px}.calc input{width:90px;padding:4px 6px;border:1px solid #cfd4e2;border-radius:7px;font:600 14px var(--mono)}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ans input{width:130px;padding:8px;font:700 18px var(--mono);border:1px solid #cfd4e2;border-radius:10px}
+@keyframes swing{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--nav);color:#fff;padding:9px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw}
+#toast.show{opacity:1}
+#mod{position:fixed;inset:0;background:rgba(20,24,40,.5);display:none;place-items:center;z-index:40;padding:16px}#mod.show{display:grid}
+#modBody{background:#fff;border-radius:16px;padding:18px 22px;max-width:760px;width:100%;max-height:88vh;overflow:auto}
+#modBody h2{margin:0 0 8px;font:700 21px Georgia,serif}
+#modBody table{border-collapse:collapse;width:100%}#modBody td,#modBody th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;font-size:14px}
+.author{display:flex;flex-direction:column;gap:8px}.author label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.author input,.author textarea,.author select{font:14px 'Segoe UI',sans-serif;padding:6px 8px;border:1px solid #cfd4e2;border-radius:8px;color:var(--ink)}
+.author .af{display:flex;gap:8px;flex-wrap:wrap}.author .af>label{flex:1;min-width:140px}
+.author fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fbfbfd}
+.author legend{font-weight:700;color:var(--nav);padding:0 4px}
+.author .sv{position:sticky;bottom:-10px;background:#fff;padding:8px 0;border-top:1px solid var(--line);z-index:3}
+.author code{font:13px var(--mono);background:#f1f2f6;padding:0 4px;border-radius:4px}
+.vrow{display:flex;gap:6px;align-items:center;margin-bottom:4px}.vrow input{width:70px}.vrow input.nm{width:52px}
+.ck{flex-direction:row!important;align-items:center;gap:6px!important;font-weight:500!important;color:var(--ink)!important}
+#list .close{display:none}
+@media (max-width:860px){#app{grid-template-columns:1fr}#list{display:none;position:fixed;inset:0;z-index:30}#app.showlist #list{display:block}header h1 small{display:none}.pars{grid-template-columns:1fr}#list .close{display:block}}
+@media print{header,#list,.btn{display:none!important}#app{display:block}}
+
+.ptext{font-size:16.5px;line-height:1.75;background:var(--warm);border:1px solid #f0dfb8;border-radius:14px;padding:10px 14px;margin:6px 0}
+.tk{cursor:pointer;border-radius:6px;padding:1px 3px;border-bottom:2px dashed #b9a57a;transition:background .15s}
+.tk:hover{background:#fff1c4}.tk.d{background:#dbe8ff;border-bottom:2px solid #2f5bd3}.tk.z{background:#d9f3e3;border-bottom:2px solid #1f8a4c}.tk.s{background:#ffe9c2;border-bottom:2px solid #c8932f}.tk.p{background:#eceef2;color:#8a8f9c;text-decoration:line-through;border-bottom:2px solid #999}
+.tk.wrong{outline:2px solid var(--bad);outline-offset:1px}
+.tkl{display:inline-block;font:700 10px 'Segoe UI';border-radius:5px;padding:0 4px;margin-left:3px;vertical-align:2px;color:#fff}
+.tkl.d{background:#2f5bd3}.tkl.z{background:#1f8a4c}.tkl.s{background:#c8932f}.tkl.p{background:#8a8f9c}
+.legend{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px}.legend span{padding:2px 9px;border-radius:12px;font-weight:600}
+.phases{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}.phases span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:20px;background:#eee9f6;color:#5a3e8c}.phases span.on{background:#5a3e8c;color:#fff}.phases span.ok{background:#1f8a4c;color:#fff}
+.panel.lock{opacity:.5;pointer-events:none}.panel.past{background:#fbfdfb}
+.panel .sum{font-size:13.5px;color:var(--mut)}
+.strats{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
+.sc{border:2px solid #d8dbe6;border-radius:12px;background:#fff;padding:8px 10px;text-align:left;display:flex;gap:8px;align-items:flex-start}
+.sc .i{font-size:22px;line-height:1;width:26px;text-align:center;flex:none;font-family:Georgia,serif}.sc b{display:block;font-size:13.5px}.sc small{color:var(--mut);font-size:11.5px;line-height:1.3;display:block}
+.sc:hover{border-color:var(--acc)}.sc.on{border-color:var(--gold);background:#fff5df}.sc.no{opacity:.55}.sc.used{background:#effaf3;border-color:#9fd5b3}
+.cmt{border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px}.cmt.good{background:#effaf3;border:1px solid #9fd5b3}.cmt.ok{background:#fff7e6;border:1px solid #f0d49a}.cmt.no{background:#fdeeee;border:1px solid #f0b4b4}
+.chain{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:8px 0}
+.chain .bx{display:flex;flex-direction:column;align-items:center;gap:3px}.chain .bx input{width:74px;text-align:center;padding:7px 4px;font:700 17px var(--mono);border:2px solid #cfd4e2;border-radius:10px}
+.chain .bx input.y{border-color:var(--ok);background:#effaf3}.chain .bx input.n{border-color:var(--bad);background:#fdeeee}.chain .bx input:disabled{color:var(--ink);background:#f3f0fa}
+.chain .op{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mut);min-width:84px;text-align:center}.chain .op b{font:700 15px var(--mono);color:var(--nav)}.chain .op select{font:12px 'Segoe UI';border-radius:6px;border:1px solid #cfd4e2;margin-top:3px}
+.chain .op .ar{font-size:18px;line-height:1}
+.cells input{width:64px;padding:4px;text-align:center;font:600 14px var(--mono);border:1px solid #cfd4e2;border-radius:7px}.cells input.y{border-color:var(--ok);background:#effaf3}.cells input.n{border-color:var(--bad);background:#fdeeee}
+.pg{display:inline-grid;gap:0;position:relative;margin:6px 0}
+.pg input{width:46px;height:30px;text-align:center;font:700 13px var(--mono);border:2px solid #b9b1cf;border-radius:8px;background:#fff;z-index:1}
+.pg input.y{border-color:var(--ok);background:#effaf3}.pg input.n{border-color:var(--bad);background:#fdeeee}.pg input:disabled{background:#5a3e8c;color:#fff;border-color:#5a3e8c}
+.gl{font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;background:#f6f4fb;border-radius:8px;padding:4px 8px;margin:2px;display:inline-block}
+.stars{color:#e3a008;letter-spacing:1px;font-size:13px}.stars i{color:#d5d7de;font-style:normal}
+table.mx{border-collapse:collapse;width:100%;font-size:13px}table.mx th,table.mx td{border:1px solid var(--line);padding:4px;text-align:center}table.mx th{background:#f3f0fa;font-size:11.5px}table.mx td:first-child{text-align:left;font-weight:600}
+table.mx td.c{cursor:pointer;font-size:16px}table.mx td.c:hover{background:#fff5df}table.mx td.g{color:var(--ok);font-weight:800}table.mx td.o{color:#b9a57a}table.mx td.x{color:#d7d9e0}
+.calc2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#f6f4fb;border-radius:10px;padding:6px 10px;margin-top:8px}.calc2 input{flex:1;min-width:160px;padding:5px 8px;border:1px solid #cfd4e2;border-radius:7px;font:600 14px var(--mono)}
+.story{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(90deg,#f3eefc,#fff);border:1px solid #ddd2f2;border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.6}.story .ic{font-size:38px;line-height:1}
+.mcq{display:flex;flex-direction:column;gap:5px}
+.leaf{cursor:pointer}.leaf:hover rect{stroke:var(--gold);stroke-width:2.5}
+.statbig{font:800 26px var(--mono);color:var(--nav)}
+
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-bottom:10px}
+.view{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;position:relative}
+.view h5{margin:0 0 6px;font:700 13px 'Segoe UI';color:var(--nav);display:flex;gap:6px;align-items:center;text-transform:uppercase;letter-spacing:.4px}
+.view .vb{min-height:60px}
+.view .vb svg{display:block;margin:auto}
+.fx{font:600 17px 'Segoe UI',system-ui,sans-serif;line-height:1.8;text-align:center;padding:8px 4px}.fx b{color:var(--gold)}.fx .k{color:#0b5563}
+.ctrl{background:#f3f8f9;border:1px solid #cfe3e7;border-radius:14px;padding:6px 12px;margin-bottom:10px}
+.ctrl .xsl b{min-width:170px;font-size:14px}
+.bridgebar{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.cc{display:inline-flex;align-items:center;gap:4px;border-radius:14px;padding:2px 10px;font-size:12.5px;font-weight:600;border:1px solid transparent}
+.cc.N{background:#fff1d6;color:#8a5200;border-color:#f2d39a}.cc.A{background:#e6efff;color:#1f4fae;border-color:#b9cdf5}.cc.G{background:#e3f6ea;color:#17663a;border-color:#a9dcbc}.cc.P{background:#f6e7fb;color:#7b2b94;border-color:#ddb8ea}.cc.F{background:#ffe5e5;color:#a32424;border-color:#f2b4b4}.cc.S{background:#e2f4f6;color:#0b5563;border-color:#a8d7dd}
+.story{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(90deg,#e6f4f6,#fff);border:1px solid #c5e2e6;border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.6;margin:6px 0}.story .ic{font-size:36px;line-height:1}
+.steps .stp{border-left:4px solid #cfe3e7;padding:6px 10px 8px 12px;margin-bottom:8px;background:#fff;border-radius:0 10px 10px 0}
+.steps .stp.cur{border-left-color:var(--gold);background:#fffaf2}.steps .stp.done{border-left-color:var(--ok)}.steps .stp.lock{opacity:.45}
+.steps .q{font-weight:600;margin-bottom:6px}
+.keyidea{background:linear-gradient(90deg,#fff4e3,#fff);border:1px solid #f2d39a;border-radius:14px;padding:10px 14px;margin-top:8px}
+.mapw{background:radial-gradient(circle at 50% 50%,#fbfeff,#eef6f7);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mapw svg{display:block;width:100%;height:auto}
+.mn{cursor:pointer}.mn:hover circle{stroke-width:4}
+.statbig{font:800 26px var(--mono);color:var(--nav)}
+.gl{font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;background:#eef6f7;border-radius:8px;padding:3px 8px;margin:2px;display:inline-block}
+.mcq{display:flex;flex-direction:column;gap:2px}
+table.tv{border-collapse:collapse;margin:auto;font:600 13.5px var(--mono)}table.tv td,table.tv th{border:1px solid var(--line);padding:3px 8px;text-align:center}table.tv th{background:#eef6f7;font:700 12px 'Segoe UI'}table.tv tr.hl td{background:#fff1d6}
+
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.item.cur{border-color:var(--gold);box-shadow:0 0 0 3px #fde3c6}.item.done{border-color:#9fd5b3;background:#fbfffc}.item.lock{opacity:.45;pointer-events:none}
+.item .q{font-weight:600;margin-bottom:8px;font-size:15.5px}.item .ty{font:700 11px 'Segoe UI';text-transform:uppercase;letter-spacing:.5px;color:#7a2e4f;margin-bottom:4px}
+.symbox{font:700 22px 'Cambria Math','Cambria',serif;text-align:center;background:#fbf4f7;border-radius:10px;padding:8px;margin:6px 0}
+.mathin{width:100%;max-width:420px;padding:8px 10px;border:2px solid #d9c3cf;border-radius:10px;font:600 18px 'Cambria Math',Cambria,serif}
+.kbd{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.kbd button{min-width:36px;padding:4px 8px;border:1px solid #d9c3cf;border-radius:8px;background:#fff;font:600 15px 'Cambria Math',Cambria,serif;cursor:pointer}.kbd button:hover{background:#fbf4f7}
+.prev{font:600 17px 'Cambria Math',Cambria,serif;color:#555;margin-top:4px;min-height:24px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tile{padding:5px 11px;border-radius:18px;border:1.5px solid #c9b1bf;background:#fff;cursor:pointer;font-size:14.5px}.tile:hover{border-color:var(--gold)}.tile.used{opacity:.3;pointer-events:none}
+.sent{min-height:42px;border:2px dashed #d9c3cf;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;background:#fdf9fb}.sent .tile{background:#f3e3eb;border-color:#b98aa2}
+.phr{border-radius:5px;padding:1px 2px;cursor:pointer;border-bottom:2px dotted #c9b1bf}.phr:hover{background:#fff1c4}.phr.badf{background:#fde2e2;text-decoration:line-through;color:#a33}.phr.fixd{background:#dff5e7;color:#17663a;border-bottom-color:transparent;cursor:default}.phr.okk{background:#eef1f5}
+.teacher{display:flex;gap:10px;align-items:flex-start;background:#fff8f0;border:1px solid #f2d39a;border-radius:14px;padding:10px 12px;font-size:15.5px;line-height:1.7}.teacher .ic{font-size:34px}
+.cards .crd{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #d9c3cf;border-radius:10px;padding:6px 10px;margin:3px 0}.cards .crd .tx{flex:1}.cards .crd button{padding:2px 7px}
+.cards .conn{margin:2px 0 2px 40px}.cards .conn select{font:600 13px 'Segoe UI';border-radius:8px;padding:2px 6px;border:1px solid #d9c3cf;background:#fdf9fb}
+textarea.wr{width:100%;min-height:100px;border:2px solid #d9c3cf;border-radius:12px;padding:8px 10px;font:15px/1.6 'Segoe UI',system-ui;resize:vertical}
+.hl-t{background:#dff5e7;border-radius:4px;padding:0 2px;font-weight:600;color:#17663a}.hl-i{background:#fff1c4;border-radius:4px;padding:0 2px;border-bottom:2px solid #e0a800}
+.anal{background:#fbf9fc;border:1px solid #eadbe3;border-radius:10px;padding:8px 12px;line-height:1.8;margin-top:6px}
+.chk{display:flex;flex-direction:column;gap:4px}.chk label{display:flex;gap:6px;align-items:center}
+.lexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.lc{border-radius:12px;padding:8px 10px;border:2px solid #e5d7df;background:#fff;cursor:pointer;min-height:70px;position:relative}.lc b{display:block;font-size:14px}.lc .sy{font:700 20px 'Cambria Math',Cambria,serif;color:#7a2e4f}.lc small{color:var(--mut);font-size:11px}
+.lc.lock{background:repeating-linear-gradient(45deg,#f5f1f3,#f5f1f3 6px,#efe8ec 6px,#efe8ec 12px);color:#aaa;cursor:default}.lc.new::after{content:'ΝΕΟ';position:absolute;top:6px;right:6px;background:var(--gold);color:#fff;font:700 9px 'Segoe UI';border-radius:6px;padding:1px 5px}
+.figs{display:flex;gap:10px;flex-wrap:wrap}.figs .opt{flex:0 0 auto}
+
+.story{background:linear-gradient(90deg,#e8eef6,#fff);border:1px solid #c9d6e6}
+.ctb{font:600 18px/1.9 'Segoe UI',system-ui,sans-serif;letter-spacing:2.5px;background:#10233a;color:#e9f1fb;border-radius:12px;padding:10px 14px;margin:6px 0;word-break:break-word}
+.ctb small{display:block;letter-spacing:0;font:600 11.5px 'Segoe UI';color:#9fb6d1;text-transform:uppercase;margin-bottom:2px}
+.ptb{font:600 18px/1.8 'Segoe UI',system-ui,sans-serif;letter-spacing:2px;background:#fff8ea;border:1px solid #f0dfb8;border-radius:12px;padding:8px 14px;margin:6px 0}
+.ptb small{display:block;letter-spacing:0;font:600 11.5px 'Segoe UI';color:#8a6d2f;text-transform:uppercase}
+.keyb{display:inline-block;background:#e3ecf7;color:#1d3a5c;border-radius:8px;padding:2px 10px;font-weight:700;margin-left:6px}
+.tool{background:#f6f9fc;border:1px solid #d3dfec;border-radius:12px;padding:8px 12px;margin:8px 0}
+.tool h5{margin:0 0 6px;font:700 12.5px 'Segoe UI';color:#1d3a5c;text-transform:uppercase;letter-spacing:.4px}
+.lgrid{display:grid;gap:2px;font:700 14px 'Segoe UI',sans-serif;text-align:center}
+.lgrid div{background:#fff;border:1px solid #d6e0ec;border-radius:5px;padding:3px 0;min-width:0}
+.lgrid div.c{background:#1d3a5c;color:#fff;border-color:#1d3a5c}
+.lgrid div.h{background:#e3ecf7;color:#1d3a5c}.lgrid div.bad{background:#fde2e2;color:#a32020;border-color:#f0a8a8}.lgrid div.e{background:transparent;border-color:transparent}
+.lgrid small{display:block;font:600 10px 'Segoe UI';color:#7d8ea3}
+.lgrid div.c small{color:#b9cbe0}
+.ans input.wide,input.wide{width:100%;max-width:620px;font:600 17px 'Segoe UI',system-ui,sans-serif;letter-spacing:1px}
+.scy{display:inline-grid;gap:3px;margin:6px 0}.scy div{width:30px;height:30px;display:grid;place-items:center;background:#f5e9d6;border:1px solid #d9bf96;border-radius:5px;font:700 15px 'Segoe UI'}
+.bt{width:100%;border-collapse:collapse;font:600 14px 'Segoe UI',sans-serif;letter-spacing:1.5px}.bt td{padding:2px 6px;border-bottom:1px solid #e3e9f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px}.bt td:first-child{letter-spacing:0;color:#7d8ea3;width:42px;text-align:right}.bt tr:hover td{background:#fff5df;cursor:pointer}.bt tr.sel td{background:#ffe7b8}
+.fq{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:2px solid #556;padding-top:4px}.fq div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.fq i{display:block;width:100%;background:#2f6db5;border-radius:3px 3px 0 0}.fq i.top{background:#e07a1f}.fq b{position:absolute;bottom:0;width:60%;border-top:2px dashed #c0392b}
+.fql{display:flex;gap:2px}.fql div{flex:1;text-align:center;font:700 11.5px 'Segoe UI'}
+.subg{display:grid;grid-template-columns:repeat(12,minmax(38px,1fr));gap:4px;margin:6px 0}.subg label{display:flex;flex-direction:column;align-items:center;font:700 13px 'Segoe UI';color:#1d3a5c;background:#e3ecf7;border-radius:7px;padding:2px}
+.subg input{width:100%;text-align:center;font:700 15px 'Segoe UI';border:1px solid #c7d4e4;border-radius:5px;padding:2px 0;text-transform:uppercase}.subg input.g{background:#dff5e7;border-color:#7fc59a;color:#17663a}.subg label.z{opacity:.35}
+.dec{font:600 17px/2 'Segoe UI',sans-serif;letter-spacing:2px;background:#fff;border:1px dashed #c7d4e4;border-radius:10px;padding:6px 12px}.dec span.u{color:#b0bccb}.dec span.k{color:#17663a}
+.vk{display:flex;flex-wrap:wrap;gap:2px 0;font:700 15px 'Segoe UI'}.vk span{display:inline-flex;flex-direction:column;align-items:center;min-width:20px}.vk span i{font-style:normal;font-size:11.5px;color:#e07a1f}
+.cardg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.kc{border:2px solid #c9d6e6;border-radius:14px;background:#fff;padding:10px 12px;cursor:pointer;min-height:120px}.kc:hover{border-color:var(--gold)}
+.kc .i{font-size:30px}.kc b{display:block;font:700 15px Georgia,serif;color:#1d3a5c}.kc small{color:var(--mut);font-size:12px;display:block}
+.kc.lock{background:repeating-linear-gradient(45deg,#f2f4f7,#f2f4f7 7px,#eaedf2 7px,#eaedf2 14px);color:#9aa3b0;cursor:default}.kc.lock b{color:#9aa3b0}
+.rank{background:linear-gradient(90deg,#10233a,#1d3a5c);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:10px}.rank .bar{height:9px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin-top:6px}.rank .bar div{height:9px;background:#e9b949}
+.kcd dt{font-weight:700;color:#1d3a5c;margin-top:8px}.kcd dd{margin:2px 0 0}
+.paint{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}.sw{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:600;color:#444;width:96px;text-align:center}.sw i{width:54px;height:54px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb;display:block;margin-bottom:3px}
+.wk textarea{width:100%;min-height:90px;border:1px solid #c7d4e4;border-radius:10px;padding:8px;font:16px/1.6 'Segoe UI',system-ui}
+.wk .out{min-height:60px}
+.ans input{font:600 17px 'Segoe UI',system-ui,sans-serif;width:210px}
+.calc input{font:600 14px 'Segoe UI',system-ui,sans-serif}
+
+.story{background:linear-gradient(90deg,#e6edfb,#fff);border:1px solid #c7d4f3}
+.part{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font:700 14px 'Segoe UI';color:#1e40af;text-transform:uppercase;letter-spacing:.5px}.part:after{content:'';flex:1;height:2px;background:#d6e1f8}.part.k{color:#b45309}.part.k:after{background:#f3dcc0}
+.view{background:#fafbfe;border:1px solid #dbe3f6;border-radius:12px;padding:8px 10px;margin:8px 0}
+.news{background:#fffdf7;border:1px solid #e9dcc0;border-left:6px solid #b45309;border-radius:0;padding:10px 14px;margin:6px 0}.news b{display:block;font:700 21px/1.25 Georgia,'Times New Roman',serif;color:#2a1b07}.news small{color:#7a6440;font-style:italic}
+.raw{display:flex;flex-wrap:wrap;gap:5px}.raw span{background:#e6edfb;color:#1e40af;border-radius:12px;padding:2px 9px;font-size:13.5px;font-weight:600}
+.dtab{border-collapse:collapse;font-size:14px;width:auto;min-width:300px}.dtab th{background:#e6edfb;color:#1e40af;padding:4px 10px;text-align:left}.dtab td{padding:3px 10px;border-bottom:1px solid #e5ebf8}
+.dtab tr.ck{cursor:pointer}.dtab tr.ck:hover td{background:#fff6e5}.dtab tr.sel td{background:#fde2e2;text-decoration:line-through;color:#a32020}.dtab tr.hid{display:none}
+.vbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px;margin:6px 0}.vbar label{display:flex;align-items:center;gap:6px;font-weight:600}
+.vbar select,.vbar input[type=number]{padding:4px 6px;border:1px solid #c3d0ef;border-radius:7px;font:600 14px 'Segoe UI'}
+.live{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:4px}.live b{color:#1e40af}
+.sbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:6px 0}.sbox div{background:#e6edfb;border-radius:9px;padding:6px 8px;font-size:12px;color:#456}.sbox div b{display:block;font-size:17px;color:#1e40af}
+svg .bh{cursor:pointer}svg .bh:hover{fill:rgba(224,138,31,.12)}svg .dd{cursor:grab}
+.pict{display:flex;gap:30px;align-items:flex-end;justify-content:center;min-height:150px}.pict div{text-align:center;font-weight:600}.pict .ic{line-height:1}.pict .rep{display:grid;grid-template-columns:repeat(4,28px);gap:2px;font-size:24px;justify-content:center}
+.pagecard{border:2px solid #c7d4f3;border-radius:14px;background:#fff;padding:10px 14px;margin-bottom:12px}.pagecard h3{margin:0 0 2px;font:700 17px Georgia,serif;color:#1e40af}.pagecard .qn{font-style:italic;color:#456;margin-bottom:6px}.pagecard .concl{background:#fffbea;border-radius:8px;padding:6px 10px;margin-top:6px}
+.cardg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.kc{border:2px solid #c7d4f3;border-radius:14px;background:#fff;padding:10px 12px;cursor:pointer;min-height:110px}.kc:hover{border-color:var(--gold)}
+.kc .i{font-size:28px}.kc b{display:block;font:700 15px Georgia,serif;color:#1e40af}.kc small{color:var(--mut);font-size:12px;display:block}
+.kc.lock{background:repeating-linear-gradient(45deg,#f2f5fc,#f2f5fc 7px,#e6ecf8 7px,#e6ecf8 14px);color:#9aa3b0;cursor:default}.kc.lock b{color:#9aa3b0}
+.rank{background:linear-gradient(90deg,#1e2f6b,#1e40af);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:10px}.rank .bar{height:9px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin-top:6px}.rank .bar div{height:9px;background:#e9b949}
+.kcd dt{font-weight:700;color:#1e40af;margin-top:8px}.kcd dd{margin:2px 0 0}
+.tabs2{display:flex;gap:6px;margin-bottom:10px}.tabs2 button{border:1px solid #c7d4f3;background:#fff;border-radius:20px;padding:5px 14px;font:600 14px 'Segoe UI';cursor:pointer}.tabs2 button.on{background:#1e40af;color:#fff;border-color:#1e40af}
+.wk textarea{width:100%;min-height:90px;border:1px solid #c3d0ef;border-radius:10px;padding:8px;font:14px/1.5 'Segoe UI',system-ui}
+.ans input{font:600 17px 'Segoe UI',system-ui,sans-serif;width:210px}
+
+.cards{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.cards button{width:56px;height:76px;border-radius:10px;border:2px solid #a9bcea;background:#fff;font:700 24px 'Segoe UI';color:#1e2f6b;cursor:pointer}.cards button.sel{border-color:#e08a1f;background:#fff4e2}.cards button.ok{background:#e7f6ea;border-color:#5cb377}
+.ordl{list-style:none;padding:0;margin:6px 0}.ordl li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #c7d4f3;border-radius:10px;padding:6px 10px;margin:4px 0}.ordl li span{flex:1}.ordl li button{border:1px solid #c3d0ef;background:#eef2fc;border-radius:7px;cursor:pointer;width:30px;height:28px}
+.gbtn{display:flex;flex-wrap:wrap;gap:4px}.gbtn button{min-width:38px}
+.robot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.robot .grp{background:#fff;border:2px solid #c7d4f3;border-radius:14px;padding:8px 10px}.robot .grp h4{margin:0 0 6px;color:#1e40af}
+.part{}.pt{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:9px;margin:3px 0;font-size:13.5px}.pt.on{background:#e6edfb}.pt.off{color:#a99aa9}.pt i{font-style:normal;font-size:20px}
+.amat td{cursor:pointer;text-align:center;font-weight:700;min-width:70px}.amat td.sel{background:#1e40af;color:#fff}.citymap{background:#eef2fb;border-radius:14px}
+.pmat{border-collapse:collapse;margin:6px 0}.pmat th,.pmat td{border:1.5px solid #c3d0ef;padding:8px 12px;text-align:center}.pmat td{font-weight:700;font-size:16px;min-width:92px}.pmat td.ck{cursor:pointer}.pmat td.sel{background:#1e40af;color:#fff}.pmat td.ne{outline:3px solid #e08a1f;outline-offset:-3px}.pmat .ra{color:#1e40af}.pmat .ca{color:#b45309}.pmat td.sel .ra,.pmat td.sel .ca{color:#fff}
+.tbin{width:96px;padding:5px;border:1.5px solid #c3d0ef;border-radius:6px;font-size:15px;text-align:right}.tbin.ok{border-color:#16a34a;background:#ecfdf3}.tbin.no{border-color:#e11d48;background:#fff1f2}
+.sticks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:60px;align-items:flex-end}.stk{width:10px;height:56px;border-radius:3px;background:linear-gradient(#e11d48 0 10px,#d6b37a 10px)}.stk.gone{opacity:.15}
+.bigch{font-size:34px;padding:8px 16px}.plog{font-size:13.5px;max-height:180px;overflow:auto;background:#f2f5fc;border-radius:8px;padding:6px 10px}.scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.mail{display:grid;grid-template-columns:1fr 1fr;gap:10px}.meter{height:16px;background:#eee;border-radius:9px;overflow:hidden}.meter div{height:16px;background:linear-gradient(90deg,#5cb377,#e0b020,#c0392b)}
+.wtag{display:inline-block;border-radius:8px;padding:1px 7px;margin:2px;font-weight:600;font-size:13px}
+@media(max-width:800px){.robot,.amat td{cursor:pointer;text-align:center;font-weight:700;min-width:70px}.amat td.sel{background:#1e40af;color:#fff}.citymap{background:#eef2fb;border-radius:14px}
+.pmat{border-collapse:collapse;margin:6px 0}.pmat th,.pmat td{border:1.5px solid #c3d0ef;padding:8px 12px;text-align:center}.pmat td{font-weight:700;font-size:16px;min-width:92px}.pmat td.ck{cursor:pointer}.pmat td.sel{background:#1e40af;color:#fff}.pmat td.ne{outline:3px solid #e08a1f;outline-offset:-3px}.pmat .ra{color:#1e40af}.pmat .ca{color:#b45309}.pmat td.sel .ra,.pmat td.sel .ca{color:#fff}
+.tbin{width:96px;padding:5px;border:1.5px solid #c3d0ef;border-radius:6px;font-size:15px;text-align:right}.tbin.ok{border-color:#16a34a;background:#ecfdf3}.tbin.no{border-color:#e11d48;background:#fff1f2}
+.sticks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:60px;align-items:flex-end}.stk{width:10px;height:56px;border-radius:3px;background:linear-gradient(#e11d48 0 10px,#d6b37a 10px)}.stk.gone{opacity:.15}
+.bigch{font-size:34px;padding:8px 16px}.plog{font-size:13.5px;max-height:180px;overflow:auto;background:#f2f5fc;border-radius:8px;padding:6px 10px}.scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.mail{grid-template-columns:1fr}}
+
+textarea.arg{font:16px/1.6 'Segoe UI',system-ui,sans-serif}
+</style></head>
+<body>
+<div id="app">
+<header><h1>🏪 Αγοράπολη<small>Τόκοι · δάνεια · στρατηγικές · ρίσκο</small></h1>
+ <div class="seg" id="secSeg"></div><div class="sp"></div>
+ <button class="hb" id="hList">📚 Λίστα</button><button class="hb" id="hHelp">❓ Οδηγίες</button></header>
+<aside id="list"></aside>
+<main id="main"><section id="task"></section><section id="work"></section></main>
+</div>
+<div id="toast"></div><div id="mod"><div id="modBody"></div></div>
+<script>
+
+/* ======================= ΒΑΣΙΚΑ ======================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+let toastT; function toast(m, ms = 3200) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+const LVN = { D: 'Δημοτικό', G: 'Γυμνάσιο', L: 'Λύκειο' }, LVO = { D: 0, G: 1, L: 2 };
+const DC = o => JSON.parse(JSON.stringify(o));
+const eur = v => Number.isFinite(v) ? v.toFixed(2).replace('.', ',') : '—';
+const fmt = (v, d = 2) => { if (v === null || v === undefined || !Number.isFinite(v)) return '—'; const r = +v.toFixed(d); return String(r).replace('.', ','); };
+const parseNum = s => { s = String(s).trim().replace(',', '.').replace(/−/g, '-'); if (!s) return null; const m = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/); if (m) return +m[2] ? +m[1] / +m[2] : null; const v = Number(s); return Number.isFinite(v) ? v : null; };
+const hashS = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 2147483647; return h || 1; };
+
+
+/* ======================= ΜΗΧΑΝΗ ΕΚΦΡΑΣΕΩΝ ======================= */
+const EPS = 1e-9;
+function gcd(a, b) { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); while (b) [a, b] = [b, a % b]; return a; }
+function lcm(a, b) { return a && b ? Math.abs(Math.round(a * b)) / gcd(a, b) : 0; }
+function isPrime(n) { if (!Number.isInteger(n) || n < 2) return false; if (n < 4) return true; if (n % 2 === 0) return false; for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false; return true; }
+const FUNCS = {
+  abs: Math.abs, sqrt: x => { if (x < 0) throw new Error('Ρίζα αρνητικού αριθμού'); return Math.sqrt(x); }, floor: Math.floor, ceil: Math.ceil, round: Math.round,
+  min: Math.min, max: Math.max, gcd, lcm, 'μκδ': gcd, 'εκπ': lcm,
+  prime: isPrime, isprime: isPrime, 'πρώτος': isPrime, even: n => Number.isInteger(n) && n % 2 === 0, 'άρτιος': n => Number.isInteger(n) && n % 2 === 0,
+  odd: n => Number.isInteger(n) && Math.abs(n % 2) === 1, 'περιττός': n => Number.isInteger(n) && Math.abs(n % 2) === 1,
+  divides: (a, b) => a !== 0 && Math.abs(b % a) < EPS, 'διαιρεί': (a, b) => a !== 0 && Math.abs(b % a) < EPS,
+  mod: (a, b) => ((a % b) + b) % b, sum: n => n * (n + 1) / 2, sumto: n => { let s = 0; for (let i = 1; i <= n; i++) s += i; return s; },
+  fact: n => { let p = 1; for (let i = 2; i <= n; i++) p *= i; return p; }, digits: n => String(Math.abs(Math.round(n))).split('').reduce((s, d) => s + +d, 0),
+  pow: Math.pow
+};
+const KW = { and: '&&', 'και': '&&', or: '||', 'ή': '||', not: '!', 'όχι': '!' };
+function tokenize(src) {
+  const T = [], s = src.replace(/[·×]/g, '*').replace(/÷/g, '/').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/≠/g, '!=').replace(/⇒/g, '=>').replace(/−/g, '-').replace(/√/g, 'sqrt').replace(/(\d),(\d)/g, '$1.$2').replace(/:/g, '/');
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; T.push({ t: 'num', v: parseFloat(s.slice(i, j)) }); i = j; continue; }
+    if (/[A-Za-zΑ-Ωα-ωάέήίόύώϊϋΐΰ_]/.test(c)) { let j = i; while (j < s.length && /[A-Za-zΑ-Ωα-ωάέήίόύώϊϋΐΰ_0-9]/.test(s[j])) j++; const w = s.slice(i, j), lw = w.toLowerCase(); if (KW[lw]) T.push({ t: 'op', v: KW[lw] }); else T.push({ t: 'id', v: w }); i = j; continue; }
+    const two = s.slice(i, i + 2);
+    if (['==', '!=', '<=', '>=', '&&', '||', '=>'].includes(two)) { T.push({ t: 'op', v: two }); i += 2; continue; }
+    if ('+-*/^%()<>,!='.includes(c)) { T.push({ t: 'op', v: c === '=' ? '==' : c }); i++; continue; }
+    throw new Error(`Άγνωστο σύμβολο «${c}»`);
+  }
+  return T;
+}
+function compile(src) {
+  const T = tokenize(String(src)); let p = 0;
+  const peek = () => T[p], eat = v => { const t = T[p]; if (!t || (v && t.v !== v)) throw new Error(v ? `Περίμενα «${v}»` : 'Η έκφραση τελειώνει απότομα'); p++; return t; };
+  const isOp = v => T[p] && T[p].t === 'op' && T[p].v === v;
+  function imp() { const l = or(); if (isOp('=>')) { p++; const r = imp(); return e => !l(e) || !!r(e); } return l; }
+  function or() { let l = and(); while (isOp('||')) { p++; const a = l, b = and(); l = e => !!a(e) || !!b(e); } return l; }
+  function and() { let l = not(); while (isOp('&&')) { p++; const a = l, b = not(); l = e => !!a(e) && !!b(e); } return l; }
+  function not() { if (isOp('!')) { p++; const a = not(); return e => !a(e); } return cmp(); }
+  function cmp() {
+    let l = add(); const ops = ['==', '!=', '<', '<=', '>', '>='];
+    while (T[p] && T[p].t === 'op' && ops.includes(T[p].v)) { const o = T[p++].v, a = l, b = add(), prev = l;
+      const tol = (x, y) => Math.abs(x - y) <= EPS * Math.max(1, Math.abs(x), Math.abs(y));
+      const f = { '==': (x, y) => tol(x, y), '!=': (x, y) => !tol(x, y), '<': (x, y) => x < y && !tol(x, y), '<=': (x, y) => x < y || tol(x, y), '>': (x, y) => x > y && !tol(x, y), '>=': (x, y) => x > y || tol(x, y) }[o];
+      l = e => f(+a(e), +b(e)); }
+    return l;
+  }
+  function add() { let l = mul(); while (isOp('+') || isOp('-')) { const o = T[p++].v, a = l, b = mul(); l = o === '+' ? e => a(e) + b(e) : e => a(e) - b(e); } return l; }
+  function mul() { let l = un(); for (;;) { if (isOp('*') || isOp('/') || isOp('%')) { const o = T[p++].v, a = l, b = un(); l = o === '*' ? e => a(e) * b(e) : o === '/' ? e => { const d = b(e); if (d === 0) throw new Error('Διαίρεση με το 0'); return a(e) / d; } : e => { const d = b(e); if (d === 0) throw new Error('Διαίρεση με το 0'); return a(e) % d; }; }
+      else if (T[p] && (T[p].t === 'id' || T[p].t === 'num' || isOp('('))) { const a = l, b = un(); l = e => a(e) * b(e); } /* σιωπηρός πολλαπλασιασμός: 2n, 2(n+1) */
+      else break; } return l; }
+  function un() { if (isOp('-')) { p++; const a = un(); return e => -a(e); } if (isOp('+')) { p++; return un(); } return pw(); }
+  function pw() { const b = prim(); if (isOp('^')) { p++; const x = un(); return e => Math.pow(b(e), x(e)); } return b; }
+  function prim() {
+    const t = peek(); if (!t) throw new Error('Η έκφραση τελειώνει απότομα');
+    if (t.t === 'num') { p++; const v = t.v; return () => v; }
+    if (isOp('(')) { p++; const a = imp(); eat(')'); return a; }
+    if (t.t === 'id') { p++; const name = t.v, fn = FUNCS[name.toLowerCase()];
+      if (isOp('(') && (fn || name.length > 1)) { if (!fn) throw new Error(`Άγνωστη συνάρτηση «${name}»`); p++; const args = []; if (!isOp(')')) { args.push(imp()); while (isOp(',')) { p++; args.push(imp()); } } eat(')'); return e => fn(...args.map(a => +a(e))); }
+      if (name === 'pi' || name === 'π') return () => Math.PI;
+      return e => { if (!(name in e)) throw new Error(`Άγνωστη μεταβλητή «${name}»`); return e[name]; }; }
+    throw new Error(`Μη αναμενόμενο «${t.v}»`);
+  }
+  const f = imp(); if (p < T.length) throw new Error(`Περίσσευμα στο «${T[p].v}»`);
+  return f;
+}
+const CACHE = {};
+function ev(src, env) { const f = CACHE[src] || (CACHE[src] = compile(src)); return f(env); }
+function tryEv(src, env) { try { return { v: ev(src, env) }; } catch (e) { return { err: e.message }; } }
+Object.assign(FUNCS, { ln: Math.log, log: Math.log10, exp: Math.exp, sin: Math.sin, cos: Math.cos, tan: Math.tan, 'ρίζα': FUNCS.sqrt });
+
+/* ======================= ΒΟΗΘΗΤΙΚΑ ======================= */
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = L => L[Math.floor(Math.random() * L.length)];
+const near = (a, b, t) => Math.abs(a - b) <= (t == null ? 1e-6 : t) + 1e-9;
+const sum = L => L.reduce((s, x) => s + x, 0);
+const shuffleSeed = (L, seed) => { const o = L.slice(); let h = hashS(seed); for (let i = o.length - 1; i > 0; i--) { h = h * 16807 % 2147483647; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+const sv = (w, h, inner, st = '') => `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${w * 1.3}px;${st}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const tx = (x, y, s, o = '') => `<text x="${x}" y="${y}" ${o}>${s}</text>`;
+const mins = m => { m = Math.round(m); const h = Math.floor(m / 60) % 24, mm = ((m % 60) + 60) % 60; return `${h}:${String(mm).padStart(2, '0')}`; };
+
+
+/* ======================= ΣΤΑΤΙΣΤΙΚΑ ======================= */
+const NT = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ς/g, 'σ');
+const nums = L => L.filter(v => typeof v === 'number' && Number.isFinite(v));
+const sumv = L => nums(L).reduce((a, b) => a + b, 0);
+const mean = L => { const v = nums(L); return v.length ? sumv(v) / v.length : NaN; };
+const median = L => { const v = nums(L).slice().sort((a, b) => a - b), n = v.length; return n ? (n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2) : NaN; };
+const modes = L => { const c = {}; L.forEach(v => c[v] = (c[v] || 0) + 1); const m = Math.max(...Object.values(c)); return Object.keys(c).filter(k => c[k] === m); };
+const rangeOf = L => { const v = nums(L); return Math.max(...v) - Math.min(...v); };
+const sdev = L => { const v = nums(L), m = mean(v); return Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length); };
+const counts = (L, order) => { const c = {}; (order || []).forEach(k => c[k] = 0); L.forEach(v => c[v] = (c[v] || 0) + 1); return c; };
+function linreg(xs, ys) { const mx = mean(xs), my = mean(ys); let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; syy += (ys[i] - my) ** 2; }); const a = sxy / sxx; return { a, b: my - a * mx, r: sxy / Math.sqrt(sxx * syy) }; }
+const sse = (xs, ys, a, b) => xs.reduce((s, x, i) => s + (ys[i] - (a * x + b)) ** 2, 0);
+const f1 = v => fmt(v, 1), f2 = v => fmt(v, 2);
+const col = (ds, c) => ds.rows.map(r => r[ds.cols.indexOf(c)]);
+/* μια σειρά ψευδοτυχαίων αριθμών με σπόρο, για δεδομένα που μένουν ίδια */
+function rng(seed) { let h = hashS(String(seed)); return () => { h = h * 16807 % 2147483647; return (h - 1) / 2147483646; }; }
+
+/* ======================= CSV ======================= */
+function parseCSV(txt) { const lines = String(txt).replace(/\r/g, '').split('\n').filter(l => l.trim()); if (lines.length < 2) return { err: 'Χρειάζονται μια γραμμή με τίτλους στηλών και τουλάχιστον μία γραμμή δεδομένων.' };
+  const h = lines[0], d = h.includes('\t') ? '\t' : h.includes(';') ? ';' : ',';
+  const cols = h.split(d).map(s => s.trim().replace(/^"|"$/g, '')); if (cols.some(c => !c)) return { err: 'Κάθε στήλη χρειάζεται τίτλο.' };
+  const rows = lines.slice(1).map(l => { const p = l.split(d).map(s => s.trim().replace(/^"|"$/g, '')); while (p.length < cols.length) p.push(''); return p.slice(0, cols.length).map(v => { if (v === '') return ''; const n = Number(d === ',' ? v : v.replace(',', '.')); return Number.isFinite(n) && /^-?[\d.,]+$/.test(v) ? n : v; }); });
+  if (rows.length > 2000) return { err: 'Το πολύ 2000 γραμμές.' }; return { cols, rows }; }
+const isNumCol = (ds, c) => { const v = col(ds, c).filter(x => x !== ''); return v.length > 0 && v.every(x => typeof x === 'number'); };
+
+/* ======================= ΓΡΑΦΗΜΑΤΑ (SVG) ======================= */
+const FONT = 'font-family="Segoe UI,system-ui,sans-serif"', C1 = '#0b6b5a', C2 = '#e08a1f', CG = '#c9d6d2';
+const niceStep = (mx, n = 5) => { const raw = mx / n, p = 10 ** Math.floor(Math.log10(raw || 1)), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+function axisY(x0, y0, h, ymin, ymax, step, W) { let s = ''; for (let v = ymin; v <= ymax + 1e-9; v += step) { const y = y0 - (v - ymin) / (ymax - ymin) * h; s += `<line x1="${x0}" y1="${y}" x2="${W}" y2="${y}" stroke="#e6ecea"/>${tx(x0 - 6, y + 4, fmt(v, 2), `text-anchor="end" font-size="12" fill="#556" ${FONT}`)}`; } return s; }
+/* ραβδόγραμμα: labels, values, επιλογές {y0: αρχή άξονα, ymax, hl: δείκτης, build} */
+function barSVG(labels, vals, o = {}) { const W = 640, H = 270, L = 52, B = 222, T = 30, n = labels.length, bw = Math.min(70, (W - L - 20) / n * .62), gap = (W - L - 20) / n;
+  const y0 = o.y0 || 0, ymax = o.ymax || Math.max(...vals, 1) * 1.1, st = o.step || niceStep(ymax - y0), top = Math.ceil(ymax / st) * st;
+  let s = axisY(L, B, B - T, y0, top, st, W - 10);
+  labels.forEach((lb, i) => { const x = L + gap * i + (gap - bw) / 2, v = vals[i], hh = Math.max(0, (v - y0) / (top - y0) * (B - T)); const fill = o.color ? o.color(i) : (o.hl === i ? C2 : C1);
+    s += `<rect class="${o.build ? 'bb' : ''}" data-i="${i}" x="${x}" y="${B - hh}" width="${bw}" height="${hh}" fill="${fill}" rx="3"/>`;
+    if (o.values !== false) s += tx(x + bw / 2, B - hh - 5, fmt(v, 2), `text-anchor="middle" font-size="12.5" font-weight="700" fill="#233" ${FONT}`);
+    s += tx(x + bw / 2, B + 17, esc(lb), `text-anchor="middle" font-size="12.5" fill="#233" ${FONT}`); });
+  s += `<line x1="${L}" y1="${B}" x2="${W - 10}" y2="${B}" stroke="#233" stroke-width="1.5"/><line x1="${L}" y1="${T - 6}" x2="${L}" y2="${B}" stroke="#233" stroke-width="1.5"/>`;
+  if (o.yl) s += tx(L - 44, 13, esc(o.yl), `font-size="12" fill="#556" ${FONT}`);
+  if (o.build) for (let v = 0; v <= top; v += 1) { const y = B - v / top * (B - T); labels.forEach((_, i) => { const x = L + gap * i; s += `<rect class="bh" data-i="${i}" data-v="${v}" x="${x}" y="${y - (B - T) / top / 2}" width="${gap}" height="${(B - T) / top}" fill="transparent"/>`; }); }
+  return sv(W, H, s); }
+/* διάγραμμα κουκκίδων */
+function dotSVG(vals, o = {}) { const W = 640, H = o.h || 200, L = 30, R = W - 30, mn = o.min != null ? o.min : Math.min(...vals) - 1, mx = o.max != null ? o.max : Math.max(...vals) + 1, st = o.step || 1, B = H - 42;
+  const X = v => L + (v - mn) / (mx - mn) * (R - L), cnt = {}; let s = `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#233" stroke-width="1.5"/>`;
+  const lab = o.lstep || (mx - mn > 30 ? 5 : st); for (let v = mn; v <= mx + 1e-9; v += st) s += `<line x1="${X(v)}" y1="${B}" x2="${X(v)}" y2="${B + 5}" stroke="#233"/>` + (Math.abs((v - mn) / lab - Math.round((v - mn) / lab)) < 1e-9 ? tx(X(v), B + 20, fmt(v, 2), `text-anchor="middle" font-size="12" fill="#233" ${FONT}`) : '');
+  const unit = (R - L) / (mx - mn) * st, rr = unit < 14 ? 5 : 7.5, gap = rr * 2 + 2;
+  vals.forEach((v, i) => { const k = cnt[v] = (cnt[v] || 0) + 1; s += `<circle class="${o.drag ? 'dd' : ''}" data-i="${i}" cx="${X(v)}" cy="${B - rr - 3 - (k - 1) * gap}" r="${rr}" fill="${o.hl && o.hl.includes(i) ? C2 : C1}" stroke="#fff" stroke-width="1.5"/>`; });
+  if (o.stats !== false) { const m = mean(vals), md = median(vals); s += `<line x1="${X(m)}" y1="16" x2="${X(m)}" y2="${B}" stroke="${C2}" stroke-width="2" stroke-dasharray="5 4"/>${tx(Math.min(Math.max(X(m), 70), W - 70), 14, 'μέση τιμή ' + fmt(m, 2), `text-anchor="middle" font-size="12.5" font-weight="700" fill="${C2}" ${FONT}`)}`;
+    s += `<line x1="${X(md)}" y1="30" x2="${X(md)}" y2="${B}" stroke="#7c3aed" stroke-width="2"/>${tx(Math.min(Math.max(X(md), 60), W - 60), 42 + (Math.abs(X(md) - X(m)) < 90 ? 14 : 0), 'διάμεσος ' + fmt(md, 2), `text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed" ${FONT}`)}`; }
+  if (o.xl) s += tx(R, H - 4, esc(o.xl), `text-anchor="end" font-size="12" fill="#556" ${FONT}`);
+  return { svg: sv(W, H, s), X, B, mn, mx, L, R }; }
+/* ιστόγραμμα */
+function histSVG(vals, w, start, o = {}) { const mx = Math.max(...vals), bins = []; for (let a = start; a <= mx; a += w) bins.push([a, a + w, vals.filter(v => v >= a && v < a + w).length]);
+  const W = 640, H = 270, L = 46, B = 222, T = 18, top = Math.max(...bins.map(b => b[2])) * 1.15 || 1, st = niceStep(top), tp = Math.ceil(top / st) * st, bw = (W - L - 20) / bins.length;
+  let s = axisY(L, B, B - T, 0, tp, st, W - 10); bins.forEach((b, i) => { const h = b[2] / tp * (B - T), x = L + i * bw; s += `<rect x="${x}" y="${B - h}" width="${bw}" height="${h}" fill="${C1}" stroke="#fff" stroke-width="1.5"/>${b[2] ? tx(x + bw / 2, B - h - 4, b[2], `text-anchor="middle" font-size="12" font-weight="700" fill="#233" ${FONT}`) : ''}`;
+    if (bins.length <= 14 || i % 2 === 0) s += tx(x, B + 16, b[0], `text-anchor="middle" font-size="11.5" fill="#233" ${FONT}`); });
+  s += tx(L + bins.length * bw, B + 16, start + bins.length * w, `text-anchor="middle" font-size="11.5" fill="#233" ${FONT}`) + `<line x1="${L}" y1="${B}" x2="${W - 10}" y2="${B}" stroke="#233" stroke-width="1.5"/>`;
+  if (o.xl) s += tx(W - 10, H - 6, esc(o.xl), `text-anchor="end" font-size="12" fill="#556" ${FONT}`);
+  return sv(W, H, s); }
+/* κυκλικό διάγραμμα (με ποσοστά, ακόμη κι αν δεν κάνουν 100) */
+const PAL = ['#0b6b5a', '#e08a1f', '#2f6fd6', '#c2410c', '#7c3aed', '#16a34a', '#db2777', '#64748b'];
+function pieSVG(labels, pcts, o = {}) { const W = 640, H = 260, cx = 150, cy = 130, r = 105; let a = -Math.PI / 2, s = '';
+  pcts.forEach((p, i) => { const da = p / 100 * 2 * Math.PI, a2 = a + da, big = da > Math.PI ? 1 : 0; s += `<path d="M${cx},${cy} L${cx + r * Math.cos(a)},${cy + r * Math.sin(a)} A${r},${r} 0 ${big} 1 ${cx + r * Math.cos(a2)},${cy + r * Math.sin(a2)} Z" fill="${PAL[i % 8]}" fill-opacity="${o.over ? .78 : 1}" stroke="#fff" stroke-width="2"/>`; a = a2; });
+  labels.forEach((lb, i) => { const y = 40 + i * 28; s += `<rect x="300" y="${y - 12}" width="16" height="16" rx="3" fill="${PAL[i % 8]}"/>${tx(324, y + 1, `${esc(lb)}: ${fmt(pcts[i], 1)}%`, `font-size="14" fill="#233" ${FONT}`)}`; });
+  return sv(W, H, s); }
+/* διάγραμμα διασποράς */
+function scatSVG(xs, ys, o = {}) { const W = 640, H = 300, L = 54, R = W - 16, T = 14, B = H - 44;
+  const xmn = o.xmin != null ? o.xmin : Math.min(...xs), xmx = o.xmax != null ? o.xmax : Math.max(...xs), ymn = o.ymin != null ? o.ymin : Math.min(...ys), ymx = o.ymax != null ? o.ymax : Math.max(...ys);
+  const px = (xmx - xmn) * .06 || 1, py = (ymx - ymn) * .08 || 1, x0 = xmn - px, x1 = xmx + px, y0 = ymn - py, y1 = ymx + py, X = x => L + (x - x0) / (x1 - x0) * (R - L), Y = y => B - (y - y0) / (y1 - y0) * (B - T);
+  let s = ''; const sx = niceStep(x1 - x0, 7), sy = niceStep(y1 - y0, 5);
+  for (let v = Math.ceil(x0 / sx) * sx; v <= x1; v += sx) s += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" stroke="#eef2f1"/>${tx(X(v), B + 17, fmt(v, 2), `text-anchor="middle" font-size="12" fill="#233" ${FONT}`)}`;
+  for (let v = Math.ceil(y0 / sy) * sy; v <= y1; v += sy) s += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="#eef2f1"/>${tx(L - 6, Y(v) + 4, fmt(v, 2), `text-anchor="end" font-size="12" fill="#233" ${FONT}`)}`;
+  s += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#233" stroke-width="1.5"/><line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#233" stroke-width="1.5"/>`;
+  if (o.line) { const [a, b] = o.line, xa = x0, xb = x1; s += `<clipPath id="cp${o.id || ''}"><rect x="${L}" y="${T}" width="${R - L}" height="${B - T}"/></clipPath><line clip-path="url(#cp${o.id || ''})" x1="${X(xa)}" y1="${Y(a * xa + b)}" x2="${X(xb)}" y2="${Y(a * xb + b)}" stroke="${C2}" stroke-width="2.5"/>`;
+    if (o.res) xs.forEach((x, i) => { s += `<line x1="${X(x)}" y1="${Y(ys[i])}" x2="${X(x)}" y2="${Y(a * x + b)}" stroke="${C2}" stroke-dasharray="3 3"/>`; }); }
+  xs.forEach((x, i) => { s += `<circle cx="${X(x)}" cy="${Y(ys[i])}" r="${o.r || 6}" fill="${o.colors ? o.colors[i] : o.cls ? PAL[o.cls[i] % 8] : C1}" stroke="#fff" stroke-width="1.5"/>`; });
+  if (o.extra) s += o.extra(X, Y);
+  if (o.xl) s += tx(R, H - 6, esc(o.xl), `text-anchor="end" font-size="12" fill="#556" ${FONT}`); if (o.yl) s += tx(L + 6, T + 12, esc(o.yl), `font-size="12" fill="#556" ${FONT}`);
+  return { svg: sv(W, H, s), X, Y }; }
+
+/* ======================= ΟΙΚΟΝΟΜΙΚΑ ΜΑΘΗΜΑΤΙΚΑ ======================= */
+const r2 = x => Math.round(x * 100) / 100;
+const simpleI = (P, r, n) => P * (1 + r * n);
+const fv = (P, r, n) => P * Math.pow(1 + r, n);
+const pmt = (P, r, n) => r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+const fvAnn = (A, r, n) => r === 0 ? A * n : A * (Math.pow(1 + r, n) - 1) / r;
+const pmtFor = (T, r, n) => r === 0 ? T / n : T * r / (Math.pow(1 + r, n) - 1);
+function amort(P, r, n) { const A = r2(pmt(P, r, n)); let B = P; const rows = []; for (let k = 1; k <= n; k++) { const I = r2(B * r); let Pr = r2(A - I); if (k === n) Pr = r2(B); B = r2(B - Pr); rows.push({ k, A: k === n ? r2(Pr + I) : A, I, Pr, B }); } return { A, rows, total: r2(rows.reduce((s, x) => s + x.A, 0)) }; }
+/* κάρτα: κάθε μήνα τόκος, μετά πληρωμή = max(pct·υπόλοιπο, abs) ή σταθερή */
+function cardSim(B0, r, o) { let B = B0, m = 0, paid = 0; const hist = [B]; while (B > 0.005 && m < 1200) { B = r2(B * (1 + r)); let p = o.fixed ? o.fixed : Math.max(r2(B * o.pct), o.min); p = Math.min(p, B); B = r2(B - p); paid = r2(paid + p); m++; hist.push(B); } return { months: m, paid, hist }; }
+
+/* ======================= ΘΕΩΡΙΑ ΠΑΙΓΝΙΩΝ ======================= */
+const PDP = { CC: [3, 3], CD: [0, 5], DC: [5, 0], DD: [1, 1] };
+const STRATS = {
+  allc: { n: 'Ο καλόβολος', d: 'Συνεργάζεται πάντα.', f: () => 'C' },
+  alld: { n: 'Ο πονηρός', d: 'Προδίδει πάντα.', f: () => 'D' },
+  tft: { n: 'Μιλώ όπως μου μιλάς', d: 'Ξεκινά με συνεργασία και μετά κάνει ό,τι έκανε ο αντίπαλος στον προηγούμενο γύρο (Tit-for-Tat).', f: (m, o) => o.length ? o[o.length - 1] : 'C' },
+  grudge: { n: 'Ο μνησίκακος', d: 'Συνεργάζεται, μέχρι να τον προδώσεις μία φορά. Μετά προδίδει για πάντα.', f: (m, o) => o.includes('D') ? 'D' : 'C' },
+  alt: { n: 'Ο αλλοπρόσαλλος', d: 'Εναλλάσσει: συνεργασία, προδοσία, συνεργασία…', f: m => m.length % 2 ? 'D' : 'C' },
+  rand: { n: 'Ο τυχαίος', d: 'Ρίχνει κορόνα-γράμματα σε κάθε γύρο.', f: (m, o, R) => R() < .5 ? 'C' : 'D' },
+  pav: { n: 'Κερδίζω-μένω', d: 'Αν πήρε 3 ή 5 πόντους, ξανακάνει το ίδιο· αλλιώς αλλάζει (Pavlov).', f: (m, o) => { if (!m.length) return 'C'; const p = PDP[m[m.length - 1] + o[o.length - 1]][0]; return p >= 3 ? m[m.length - 1] : (m[m.length - 1] === 'C' ? 'D' : 'C'); } }
+};
+function playMatch(a, b, rounds, seed) { const R = rng(seed || a + b), ma = [], mb = []; let sa = 0, sb = 0;
+  for (let i = 0; i < rounds; i++) { const x = STRATS[a].f(ma, mb, R), y = STRATS[b].f(mb, ma, R); ma.push(x); mb.push(y); const p = PDP[x + y]; sa += p[0]; sb += p[1]; } return { sa, sb, ma, mb }; }
+function tournament(list, rounds) { const S = Object.fromEntries(list.map(k => [k, 0])); list.forEach((a, i) => list.forEach((b, j) => { if (j <= i) return; const r = playMatch(a, b, rounds, 'τ' + a + b); S[a] += r.sa; S[b] += r.sb; })); return list.slice().sort((x, y) => S[y] - S[x]).map(k => ({ k, s: S[k] })); }
+/* A: κέρδη γραμμών, B: κέρδη στηλών */
+function nashPure(A, B) { const out = []; A.forEach((row, i) => row.forEach((_, j) => { const br = A.every(r => r[j] <= A[i][j]), bc = B[i].every(v => v <= B[i][j]); if (br && bc) out.push(i + ',' + j); })); return out; }
+function dominantRow(A) { for (let i = 0; i < A.length; i++) if (A.every((r, k) => k === i || r.every((v, j) => A[i][j] > v))) return i; return -1; }
+function dominantCol(B) { const T = B[0].map((_, j) => B.map(r => r[j])); return dominantRow(T); }
+/* Νικ: n σπιρτόξυλα, παίρνεις 1..k, κερδίζει όποιος πάρει το τελευταίο */
+const nimBest = (n, k) => n % (k + 1);
+/* μίγμα 2x2 για τον γραμμοπαίκτη: κάνει τον αντίπαλο αδιάφορο. M[i][j] = πιθανότητα γκολ */
+function mixP(M) { const [[a, b], [c, d]] = M; return (d - c) / ((a - c) - (b - d)); }
+
+/* ======================= ΔΕΔΟΜΕΝΑ ΔΡΑΣΤΗΡΙΟΤΗΤΩΝ ======================= */
+const LOAN = amort(10000, .005, 24);
+const CARD_MIN = cardSim(1000, .015, { pct: .03, min: 20 }), CARD_FIX = cardSim(1000, .015, { fixed: 100 });
+const SAVE_FV = fvAnn(100, .0025, 60), SAVE_NEED = pmtFor(10000, .0025, 60);
+const TOUR_ALL = ['allc', 'alld', 'tft', 'grudge', 'alt', 'rand', 'pav'], TOUR_B = ['alld', 'tft', 'grudge', 'rand', 'pav'];
+const T1 = tournament(TOUR_ALL, 10), T2 = tournament(TOUR_B, 20);
+const SHOPS = { A: [[30, 10], [35, 20]], B: [[30, 35], [10, 20]] }; // κέρδη σε δεκάδες ευρώ, ψηλή/χαμηλή τιμή
+const CHK = { A: [[0, -1], [1, -10]], B: [[0, 1], [-1, -10]] };
+const CAFE = { A: [[4, 3, 6], [5, 4, 7], [3, 2, 5]], B: [[4, 5, 3], [3, 4, 2], [6, 7, 5]] };
+const PEN = [[.6, .95], [.9, .5]], PENP = mixP(PEN);
+const FISH = x => (tot) => x * (10 - tot);
+const VOL = { up: 1.5, dn: .6 };
+
+/* ======================= Η ΑΓΟΡΑ ======================= */
+const SHOPL = [
+  ['koumparas', '🐷', 'Ο κουμπαράς'], ['prosfores', '🏷', 'Οι προσφορές'], ['trapeza', '🏦', 'Η τράπεζα'], ['laiki', '🥕', 'Η λαϊκή αγορά'], ['autokinita', '🚗', 'Η αντιπροσωπεία'], ['kartes', '💳', 'Το γραφείο καρτών'],
+  ['spoudes', '🎓', 'Το ταμείο σπουδών'], ['kafeneio', '🔥', 'Το καφενείο'], ['paixnidia', '🎲', 'Το παιχνιδάδικο'], ['pagota', '🍦', 'Τα παγωτατζίδικα'], ['tournoua', '🏆', 'Η αίθουσα τουρνουά'], ['taxi', '🚕', 'Η πιάτσα ταξί'],
+  ['kafe', '☕', 'Η πλατεία με τα καφέ'], ['gipedo', '⚽', 'Το γήπεδο'], ['dimoprasies', '🔨', 'Ο οίκος δημοπρασιών'], ['limani', '🎣', 'Το λιμάνι'], ['praktoreio', '🎟', 'Το πρακτορείο'], ['gaming', '🎮', 'Το gaming café'],
+  ['asfaleies', '☂️', 'Οι ασφάλειες'], ['xrimatistirio', '📈', 'Το χρηματιστήριο'], ['grigora', '💸', 'Τα «γρήγορα δάνεια»'], ['krypto', '🪙', 'Το ανταλλακτήριο']];
+const CITY = Object.fromEntries(SHOPL.map(([k, ico, n], i) => [k, { ico, n, x: 60 + (i % 6) * 108, y: 58 + Math.floor(i / 6) * 108 }]));
+const CARDS = {
+  nim: { ico: '🔥', n: 'Η νικητήρια θέση', d: 'Σε ένα παιχνίδι χωρίς τύχη, κερδίζει όποιος αφήνει πάντα τον αντίπαλο σε «χαμένη» θέση. Στο Νικ: πολλαπλάσιο του 4.' },
+  pattern: { ico: '🔍', n: 'Διάβασε τον αντίπαλο', d: 'Αν ο αντίπαλος έχει μοτίβο, το εκμεταλλεύεσαι. Γι\' αυτό η καλύτερη άμυνα είναι να μην έχεις μοτίβο.' },
+  dom: { ico: '👑', n: 'Κυρίαρχη στρατηγική', d: 'Μια επιλογή που σε συμφέρει ό,τι κι αν κάνει ο άλλος. Αν υπάρχει, τη διαλέγεις χωρίς δεύτερη σκέψη.' },
+  tft: { ico: '🤝', n: 'Μιλώ όπως μου μιλάς', d: 'Ξεκινάς καλά, ανταποδίδεις την προδοσία, συγχωρείς αμέσως. Στα επαναλαμβανόμενα παιχνίδια η συνεργασία μπορεί να κερδίσει.' },
+  chicken: { ico: '🐔', n: 'Το κοτόπουλο', d: 'Δύο ισορροπίες: κάποιος πρέπει να υποχωρήσει. Το ποιος, κρίνεται από απειλές, φήμη και δεσμεύσεις.' },
+  nash: { ico: '⚖️', n: 'Ισορροπία Nash', d: 'Ένας συνδυασμός επιλογών όπου κανείς δεν κερδίζει αν αλλάξει μόνος του.' },
+  mix: { ico: '🎯', n: 'Μικτή στρατηγική', d: 'Όταν κάθε μοτίβο τιμωρείται, επιλέγεις στην τύχη, με σωστά υπολογισμένες πιθανότητες.' },
+  vickrey: { ico: '🔨', n: 'Δημοπρασία Vickrey', d: 'Κερδίζει η μεγαλύτερη προσφορά, αλλά πληρώνει τη δεύτερη. Η καλύτερη στρατηγική: πρόσφερε όσο πραγματικά αξίζει για σένα.' },
+  commons: { ico: '🐟', n: 'Η τραγωδία των κοινών', d: 'Ό,τι συμφέρει τον καθένα χωριστά μπορεί να καταστρέψει ό,τι ανήκει σε όλους. Λύσεις: κανόνες, συμφωνίες, εμπιστοσύνη.' }
+};
+const RANKS = [[0, 'Πελάτης'], [15, 'Μικροπωλητής'], [45, 'Έμπορος'], [90, 'Σύμβουλος επενδύσεων'], [150, 'Δήμαρχος της Αγοράπολης']];
+
+/* ======================= ΔΡΑΣΤΗΡΙΟΤΗΤΕΣ ======================= */
+const ACTS = [
+/* ---------------- ΤΟ ΠΟΡΤΟΦΟΛΙ ΜΟΥ ---------------- */
+{ id: 'ad1', sec: 'a', lv: 'D', card: 'koumparas', title: 'Ο κουμπαράς', intro: 'Η Δανάη θέλει ένα πατίνι που κοστίζει 60 €. Κάθε Σάββατο ρίχνει στον κουμπαρά της ένα σταθερό ποσό. Πόσο γρήγορα θα το αγοράσει;', items: [
+  { t: 'num', ans: 36, q: 'Αν βάζει 3 € κάθε εβδομάδα, πόσα θα έχει μαζέψει σε 12 εβδομάδες;', h: ['12 φορές από 3 €.'] },
+  { t: 'num', ans: 20, q: 'Πόσες εβδομάδες χρειάζεται για τα 60 €, αν βάζει 3 € την εβδομάδα;', h: ['60 : 3'] },
+  { t: 'goal', g: { min: 1, max: 15, step: 1, unit: '€ την εβδομάδα', lab: 'Πόσα βάζει κάθε εβδομάδα', show: v => `Σε 10 εβδομάδες: <b>${v * 10} €</b>`, ok: v => v === 6, low: v => v * 10 < 60 }, q: 'Η Δανάη θέλει το πατίνι σε 10 εβδομάδες, για τα γενέθλιά της. Ποιο είναι το μικρότερο ποσό που πρέπει να βάζει κάθε εβδομάδα; Ρύθμισέ το.', h: ['Μοίρασε τα 60 € σε 10 εβδομάδες.'] } ] },
+{ id: 'ad2', sec: 'a', lv: 'D', card: 'prosfores', title: 'Προσφορές και παγίδες', intro: 'Οι βιτρίνες γράφουν μεγάλα ποσοστά και «δώρα». Με λίγη αριθμητική βλέπεις ποια προσφορά αξίζει.', items: [
+  { t: 'num', ans: 30, q: 'Ένα μπουφάν κοστίζει 40 € και έχει έκπτωση 25%. Πόσο θα το πληρώσεις;', h: ['Το 25% είναι το ένα τέταρτο.', 'Το ένα τέταρτο του 40 είναι 10.'] },
+  { t: 'num', ans: 4, q: 'Ένα μαγαζί έχει «2+1 δώρο» σε τετράδια των 6 €. Παίρνεις 3 και πληρώνεις τα 2. Πόσο σου κοστίζει τελικά κάθε τετράδιο;', h: ['Πληρώνεις 2 · 6 = 12 € για 3 τετράδια.'] },
+  { t: 'mcq', q: 'Τι συμφέρει: «2+1 δώρο» ή «έκπτωση 30%» στα ίδια τετράδια;', o: ['Το «2+1» είναι σαν έκπτωση 33%, άρα συμφέρει λίγο περισσότερο, αν χρειάζεσαι και τα τρία τετράδια.', 'Η έκπτωση 30%, γιατί είναι μεγαλύτερος αριθμός.', 'Είναι ακριβώς το ίδιο.'], why: ['', 'Υπολόγισε την τιμή ανά τετράδιο: 4 € με το «2+1», 4,20 € με την έκπτωση.', 'Βγαίνει 4 € και 4,20 €: δεν είναι ίδια.'] },
+  { t: 'mcq', q: 'Ένα παιχνίδι ακρίβυνε 50% και μετά έγινε έκπτωση 50%. Η τιμή του;', o: ['Είναι μικρότερη από την αρχική.', 'Γύρισε στην αρχική.', 'Είναι μεγαλύτερη από την αρχική.'], why: ['', 'Δοκίμασε με 20 €: γίνεται 30 €, και το μισό του 30 είναι 15 €.', 'Δοκίμασε με 20 €: 20 → 30 → 15.'] } ] },
+{ id: 'ag1', sec: 'a', lv: 'G', card: 'trapeza', title: 'Απλός και σύνθετος τόκος', intro: 'Βάζεις 1.000 € στην τράπεζα με επιτόκιο 5% τον χρόνο. Με απλό τόκο, ο τόκος υπολογίζεται κάθε χρόνο μόνο στο αρχικό ποσό. Με σύνθετο τόκο (ανατοκισμό), υπολογίζεται και στους τόκους που έχουν ήδη μαζευτεί.', items: [
+  { t: 'num', ans: 1150, view: { k: 'growth' }, q: 'Πόσα χρήματα θα έχεις μετά από 3 χρόνια με απλό τόκο;', h: ['Κάθε χρόνο παίρνεις 50 € τόκο.'] },
+  { t: 'num', ans: r2(fv(1000, .05, 3)), tol: .011, view: { k: 'growth' }, q: 'Και με ανατοκισμό; (σε ευρώ, με δύο δεκαδικά)', h: ['Κάθε χρόνο το ποσό πολλαπλασιάζεται με 1,05.', '1000 · 1,05³'] },
+  { t: 'mcq', view: { k: 'growth' }, q: 'Μετακίνησε τα χρόνια στο 30. Τι παρατηρείς στις δύο καμπύλες;', o: ['Ο απλός τόκος δίνει ευθεία· ο ανατοκισμός καμπύλη που ανεβαίνει όλο και πιο απότομα.', 'Και οι δύο είναι ευθείες.', 'Ο απλός τόκος κερδίζει όσο περνούν τα χρόνια.'], why: ['', 'Κοίτα την πορτοκαλί γραμμή στα τελευταία χρόνια.', 'Μετά από 30 χρόνια ο ανατοκισμός δίνει 4.322 € και ο απλός 2.500 €.'] },
+  { t: 'num', ans: 12, q: 'Ο «κανόνας του 72» λέει ότι με ανατοκισμό τα χρήματα διπλασιάζονται σε περίπου 72 / (επιτόκιο) χρόνια. Σε πόσα χρόνια διπλασιάζονται με επιτόκιο 6%;', h: ['72 : 6'] } ] },
+{ id: 'ag2', sec: 'a', lv: 'G', card: 'laiki', title: 'Ο πληθωρισμός τρώει τα λεφτά', intro: 'Πληθωρισμός σημαίνει ότι οι τιμές ανεβαίνουν. Αν ο πληθωρισμός είναι 3% τον χρόνο, ένα καλάθι από τη λαϊκή που σήμερα κοστίζει 100 € θα κοστίζει 103 € σε έναν χρόνο.', items: [
+  { t: 'num', ans: r2(fv(100, .03, 10)), tol: .5, view: { k: 'infl' }, q: 'Πόσο θα κοστίζει το ίδιο καλάθι σε 10 χρόνια; (σε ευρώ)', h: ['Κάθε χρόνο η τιμή πολλαπλασιάζεται με 1,03.', '100 · 1,03¹⁰'] },
+  { t: 'num', ans: r2(100 / fv(1, .03, 10)), tol: .5, view: { k: 'infl' }, q: 'Έχεις 100 € κρυμμένα σε ένα συρτάρι. Σε 10 χρόνια, πόσο «αξίζουν» σε σημερινά ευρώ; (Δηλαδή, τι θα αγοράζουν σε σημερινές τιμές.)', h: ['100 : 1,03¹⁰'] },
+  { t: 'mcq', q: 'Η τράπεζα δίνει επιτόκιο 2% και ο πληθωρισμός είναι 3%. Τι γίνεται με τα χρήματα στον λογαριασμό;', o: ['Αυξάνονται σε ευρώ, αλλά αγοράζουν λιγότερα: το πραγματικό επιτόκιο είναι περίπου −1%.', 'Πλουτίζεις κατά 2% τον χρόνο.', 'Δεν αλλάζει τίποτα.'], why: ['', 'Τα ευρώ αυξάνονται 2%, οι τιμές 3%.', 'Οι τιμές ανεβαίνουν πιο γρήγορα από τα ευρώ σου.'] } ] },
+{ id: 'al1', sec: 'a', lv: 'L', card: 'autokinita', title: 'Ένα δάνειο για αυτοκίνητο', intro: 'Ο Στέφανος δανείζεται 10.000 € για ένα μεταχειρισμένο αυτοκίνητο, με ετήσιο επιτόκιο 6% (0,5% τον μήνα), για 24 μήνες. Πληρώνει κάθε μήνα την ίδια δόση. Κάθε δόση έχει δύο κομμάτια: τον τόκο του μήνα και ένα μέρος του κεφαλαίου.', items: [
+  { t: 'num', ans: LOAN.A, tol: .011, q: 'Η δόση ενός δανείου είναι Δ = Κ · ε / (1 − (1 + ε)⁻ⁿ), με Κ το κεφάλαιο, ε το μηνιαίο επιτόκιο και n τους μήνες. Πόση είναι η μηνιαία δόση; (με δύο δεκαδικά)', h: ['Κ = 10000, ε = 0,005, n = 24.', '10000 · 0,005 / (1 − 1,005^(−24))'] },
+  { t: 'table', cols: ['Μήνας', 'Δόση', 'Τόκος', 'Κεφάλαιο', 'Υπόλοιπο'], rows: LOAN.rows.slice(0, 2).map(r => [r.k, r.A, r.I, r.Pr, r.B]), give: [0, 1], q: 'Συμπλήρωσε τον πίνακα εξόφλησης για τους δύο πρώτους μήνες. Τόκος = 0,5% του υπολοίπου. Κεφάλαιο = δόση − τόκος. Νέο υπόλοιπο = παλιό υπόλοιπο − κεφάλαιο.', h: ['Μήνας 1: τόκος = 0,005 · 10000 = 50.', 'Κεφάλαιο = 443,21 − 50 = 393,21· υπόλοιπο = 10000 − 393,21.'] },
+  { t: 'num', ans: r2(LOAN.total - 10000), tol: .5, view: { k: 'amort' }, q: 'Πόσους τόκους πληρώνει συνολικά ο Στέφανος στα 24 μήνες;', h: ['Το σύνολο των δόσεων φαίνεται στο κάτω μέρος του πίνακα.', 'Συνολικοί τόκοι = σύνολο δόσεων − 10000.'] },
+  { t: 'mcq', view: { k: 'amort' }, q: 'Κοίτα τις στήλες «τόκος» και «κεφάλαιο» στον πίνακα. Τι αλλάζει από μήνα σε μήνα;', o: ['Ο τόκος μικραίνει και το κεφάλαιο μεγαλώνει, γιατί ο τόκος υπολογίζεται σε όλο και μικρότερο υπόλοιπο.', 'Μένουν ίδια κάθε μήνα.', 'Ο τόκος μεγαλώνει.'], why: ['', 'Η δόση μένει ίδια, όχι τα κομμάτια της.', 'Ανάποδα: κοίτα τον πρώτο και τον τελευταίο μήνα.'] } ] },
+{ id: 'al2', sec: 'a', lv: 'L', card: 'kartes', title: 'Η παγίδα της ελάχιστης καταβολής', intro: 'Η Ιωάννα χρωστά 1.000 € στην πιστωτική της κάρτα, με επιτόκιο 1,5% τον μήνα (18% τον χρόνο). Η τράπεζα της ζητά κάθε μήνα μόνο την «ελάχιστη καταβολή»: 3% του υπολοίπου, τουλάχιστον 20 €. Δεν ξαναχρησιμοποιεί την κάρτα.', items: [
+  { t: 'num', ans: r2(1000 * 1.015 * .03), tol: .011, q: 'Μετά τον πρώτο μήνα το υπόλοιπο γίνεται 1.000 · 1,015 = 1.015 €. Πόση είναι η πρώτη ελάχιστη καταβολή;', h: ['3% του 1015'] },
+  { t: 'num', ans: CARD_MIN.months, tol: 1, view: { k: 'card' }, q: 'Αν πληρώνει πάντα μόνο την ελάχιστη καταβολή, σε πόσους μήνες θα ξεχρεώσει;', h: ['Η κόκκινη καμπύλη φτάνει στο μηδέν στο τέλος· δες τον αριθμό των μηνών κάτω από το γράφημα.'] },
+  { t: 'num', ans: CARD_FIX.months, view: { k: 'card' }, q: 'Αν πληρώνει σταθερά 100 € τον μήνα, σε πόσους μήνες ξεχρεώνει;', h: ['Δες τη μπλε καμπύλη.'] },
+  { t: 'mcq', view: { k: 'card' }, q: 'Πόσα πληρώνει συνολικά σε κάθε περίπτωση;', o: [`Με την ελάχιστη καταβολή περίπου ${eur(CARD_MIN.paid)} €, με τα 100 € τον μήνα περίπου ${eur(CARD_FIX.paid)} €.`, 'Το ίδιο και στις δύο: 1.000 €.', 'Η ελάχιστη καταβολή βγαίνει φθηνότερη, γιατί είναι μικρότερη.'], why: ['', 'Όσο κρατάς το χρέος, πληρώνεις τόκο κάθε μήνα.', 'Η δόση είναι μικρότερη, αλλά πληρώνεις για πολλά περισσότερα χρόνια.'] } ] },
+{ id: 'al3', sec: 'a', lv: 'L', card: 'spoudes', title: 'Αποταμίευση για σπουδές', intro: 'Οι γονείς της Μυρτώς καταθέτουν 100 € στο τέλος κάθε μήνα σε λογαριασμό με επιτόκιο 0,25% τον μήνα, για 5 χρόνια. Κάθε κατάθεση ανατοκίζεται για όσους μήνες απομένουν. Το σύνολο είναι άθροισμα γεωμετρικής προόδου.', items: [
+  { t: 'num', ans: 6000, q: 'Πόσα χρήματα καταθέτουν συνολικά σε 5 χρόνια;', h: ['60 μήνες · 100 €'] },
+  { t: 'num', ans: r2(SAVE_FV), tol: 1, q: 'Το ποσό στο τέλος είναι 100 · (1,0025⁶⁰ − 1) / 0,0025. Πόσο είναι; (σε ευρώ)', h: ['Είναι το άθροισμα 100 + 100 · 1,0025 + … + 100 · 1,0025⁵⁹.', 'Υπολόγισε πρώτα το 1,0025⁶⁰ ≈ 1,1616.'] },
+  { t: 'goal', g: { min: 100, max: 200, step: 1, unit: '€ τον μήνα', lab: 'Μηνιαία κατάθεση', show: v => `Σε 5 χρόνια: <b>${eur(fvAnn(v, .0025, 60))} €</b>`, ok: v => fvAnn(v, .0025, 60) >= 10000 && fvAnn(v - 1, .0025, 60) < 10000, low: v => fvAnn(v, .0025, 60) < 10000 }, q: 'Η Μυρτώ θα χρειαστεί 10.000 €. Ποια είναι η μικρότερη μηνιαία κατάθεση (σε ακέραια ευρώ) που φτάνει; Ρύθμισέ την.', h: ['Με 100 € φτάνουν στα 6.465 €. Χρειάζονται περίπου 1,5 φορές περισσότερα.'] } ] },
+
+/* ---------------- ΣΤΡΑΤΗΓΙΚΕΣ ---------------- */
+{ id: 'bd1', sec: 'b', lv: 'D', card: 'kafeneio', strat: 'nim', title: 'Το παιχνίδι με τα σπίρτα', intro: 'Στο καφενείο της αγοράς ο κυρ Νίκος παίζει πάντα το ίδιο παιχνίδι. Στο τραπέζι υπάρχουν 15 σπίρτα. Με τη σειρά, ο καθένας παίρνει 1, 2 ή 3 σπίρτα. Κερδίζει όποιος πάρει το τελευταίο.', items: [
+  { t: 'nim', n: 15, k: 3, q: 'Παίξε με τον κυρ Νίκο. Ξεκινάς εσύ. Νίκησέ τον!', h: ['Αν αφήσεις 4 σπίρτα, ό,τι κι αν πάρει, παίρνεις εσύ τα υπόλοιπα.', 'Προσπάθησε να αφήνεις πάντα 12, 8 ή 4 σπίρτα.'] },
+  { t: 'num', ans: nimBest(15, 3), q: 'Πόσα σπίρτα πρέπει να πάρεις στην πρώτη κίνηση για να είσαι σίγουρος ότι θα κερδίσεις;', h: ['Θέλεις να αφήσεις 12.'] },
+  { t: 'mcq', q: 'Αν στο τραπέζι υπήρχαν 16 σπίρτα και ξεκινούσες εσύ, τι θα γινόταν;', o: ['Αν ο κυρ Νίκος παίζει σωστά, κερδίζει εκείνος: όσα κι αν πάρεις, σου αφήνει πάντα πολλαπλάσιο του 4.', 'Θα κέρδιζες εσύ με τον ίδιο τρόπο.', 'Θα ήταν θέμα τύχης.'], why: ['', 'Το 16 είναι ήδη πολλαπλάσιο του 4: δεν μπορείς να το αφήσεις εσύ.', 'Στο παιχνίδι αυτό δεν υπάρχει τύχη.'] } ] },
+{ id: 'bd2', sec: 'b', lv: 'D', card: 'paixnidia', strat: 'pattern', title: 'Πέτρα, ψαλίδι, χαρτί', intro: 'Στο παιχνιδάδικο ένα ρομπότ παίζει πέτρα-ψαλίδι-χαρτί. Η πέτρα σπάει το ψαλίδι, το ψαλίδι κόβει το χαρτί, το χαρτί τυλίγει την πέτρα. Το ρομπότ δεν παίζει στην τύχη.', items: [
+  { t: 'rps', rounds: 10, need: 7, q: 'Παίξε 10 γύρους. Κέρδισε τουλάχιστον 7! Πρόσεξε τι παίζει το ρομπότ κάθε φορά.', h: ['Γράψε σε ένα χαρτί τι έπαιξε το ρομπότ στους πρώτους γύρους.', 'Το ρομπότ παίζει πάντα με τη σειρά: πέτρα, ψαλίδι, χαρτί, πέτρα…'] },
+  { t: 'num', ans: 3, q: 'Αν το ρομπότ έπαιζε εντελώς στην τύχη, σε πόσους από 9 γύρους θα περίμενες να κερδίσεις;', h: ['Σε κάθε γύρο έχεις μία στις τρεις πιθανότητες να κερδίσεις.'] },
+  { t: 'mcq', q: 'Ποια είναι η καλύτερη στρατηγική απέναντι σε έναν έξυπνο αντίπαλο;', o: ['Να παίζεις στην τύχη, κάθε επιλογή με πιθανότητα 1/3, ώστε να μην έχεις μοτίβο.', 'Να παίζεις πάντα πέτρα.', 'Να αλλάζεις με τη σειρά.'], why: ['', 'Θα το καταλάβει και θα παίζει πάντα χαρτί.', 'Μόλις είδες πώς νικιέται κάποιος που έχει σειρά.'] } ] },
+{ id: 'bg1', sec: 'b', lv: 'G', card: 'pagota', strat: 'dom', title: 'Ο πόλεμος των παγωτατζίδικων', intro: 'Δύο παγωτατζίδικα, η «Άλφα» και η «Βήτα», είναι στην ίδια πλατεία. Το καθένα διαλέγει τιμή: ψηλή ή χαμηλή. Ο πίνακας δείχνει τα κέρδη τους (σε δεκάδες ευρώ τη μέρα): πρώτα της Άλφα, μετά της Βήτα.', items: [
+  { t: 'num', ans: SHOPS.A[1][0], view: { k: 'pay', m: 'SHOPS' }, q: 'Η Βήτα κρατά ψηλή τιμή. Πόσα κερδίζει η Άλφα αν ρίξει την τιμή;', h: ['Γραμμή «χαμηλή» της Άλφα, στήλη «ψηλή» της Βήτα: ο πρώτος αριθμός.'] },
+  { t: 'mcq', view: { k: 'pay', m: 'SHOPS' }, q: 'Τι συμφέρει την Άλφα, ό,τι κι αν κάνει η Βήτα;', o: ['Η χαμηλή τιμή: δίνει περισσότερα και όταν η Βήτα έχει ψηλή (35 > 30) και όταν έχει χαμηλή (20 > 10).', 'Η ψηλή τιμή.', 'Εξαρτάται από τη Βήτα.'], why: ['', 'Σύγκρινε τους πρώτους αριθμούς σε κάθε στήλη.', 'Σε κάθε στήλη η χαμηλή κερδίζει: δεν εξαρτάται.'] },
+  { t: 'nash', m: 'SHOPS', q: 'Και οι δύο σκέφτονται έτσι. Πάτα το κελί όπου θα καταλήξουν: εκεί όπου καμία δεν κερδίζει αν αλλάξει μόνη της τιμή.', h: ['Και για τη Βήτα, η χαμηλή τιμή είναι πάντα καλύτερη.'] },
+  { t: 'mcq', q: 'Και οι δύο καταλήγουν με 20 αντί για 30. Γιατί δεν συμφωνούν να κρατήσουν ψηλές τιμές;', o: ['Γιατί η καθεμιά έχει κίνητρο να «κλέψει» τη συμφωνία· γι\' αυτό τέτοιες συμφωνίες (καρτέλ) είναι και παράνομες.', 'Γιατί δεν τους αρέσουν τα κέρδη.', 'Γιατί δεν μπορούν να μιλήσουν.'], why: ['', 'Θέλουν τα κέρδη: αυτό είναι το πρόβλημα.', 'Ακόμα κι αν μιλήσουν, η καθεμιά κερδίζει αν αθετήσει τη συμφωνία.'] } ] },
+{ id: 'bg2', sec: 'b', lv: 'G', card: 'tournoua', strat: 'tft', title: 'Το τουρνουά της εμπιστοσύνης', intro: 'Δύο έμποροι κάνουν συναλλαγές ξανά και ξανά. Κάθε φορά ο καθένας διαλέγει: «συνεργάζομαι» (στέλνω καλό εμπόρευμα) ή «προδίδω». Αν συνεργαστούν και οι δύο, παίρνουν 3 πόντους ο καθένας. Αν προδώσουν και οι δύο, 1. Αν ο ένας προδώσει και ο άλλος όχι, ο προδότης παίρνει 5 και ο άλλος 0. Αυτό είναι το επαναλαμβανόμενο δίλημμα του φυλακισμένου.', items: [
+  { t: 'pd', opp: 'tft', rounds: 10, need: 27, q: 'Παίξε 10 γύρους με τον έμπορο «Μιλώ όπως μου μιλάς». Μάζεψε τουλάχιστον 27 πόντους.', h: ['Αυτός ο έμπορος ξεκινά με συνεργασία και μετά αντιγράφει την προηγούμενη κίνησή σου.', 'Αν τον προδώσεις, θα σε προδώσει στον επόμενο γύρο.'] },
+  { t: 'mcq', view: { k: 'tourn' }, q: `Στο τουρνουά παίζουν όλοι με όλους 10 γύρους. Πάτα «Τρέξε» με όλους τους εμπόρους. Ποιος βγαίνει πρώτος;`, o: [STRATS[T1[0].k].n, STRATS[T1[1].k].n, STRATS[T1[T1.length - 1].k].n], why: ['', 'Κοίτα ξανά την πρώτη γραμμή της κατάταξης.', 'Αυτός είναι τελευταίος.'] },
+  { t: 'mcq', view: { k: 'tourn' }, q: `Τώρα βγάλε από το τουρνουά τον «${STRATS.allc.n}» και τον «${STRATS.alt.n}» και βάλε 20 γύρους. Ποιος βγαίνει πρώτος;`, o: [STRATS[T2[0].k].n, STRATS.alld.n, STRATS[T2[T2.length - 1].k].n], why: ['', 'Χωρίς εύκολα θύματα, ο πονηρός δεν έχει από πού να κερδίσει.', 'Αυτός είναι τελευταίος.'] },
+  { t: 'mcq', q: 'Τι δείχνει το τουρνουά;', o: ['Ποια στρατηγική κερδίζει εξαρτάται από το ποιοι άλλοι παίζουν. Όταν υπάρχουν πολλοί που ανταποδίδουν, η προδοσία δεν πληρώνει.', 'Ότι η προδοσία κερδίζει πάντα.', 'Ότι η καλοσύνη κερδίζει πάντα.'], why: ['', 'Στο δεύτερο τουρνουά ο πονηρός δεν βγήκε πρώτος.', 'Ο καλόβολος ήταν τελευταίος στο πρώτο τουρνουά.'] } ] },
+{ id: 'bg3', sec: 'b', lv: 'G', card: 'taxi', strat: 'chicken', title: 'Ποιος θα κάνει πίσω;', intro: 'Δύο ταξί φτάνουν ταυτόχρονα σε ένα στενό σοκάκι, το καθένα από την άλλη άκρη. Ο καθένας διαλέγει: «περνάω» ή «κάνω πίσω». Αν κάνουν και οι δύο πίσω, κανείς δεν κερδίζει τίποτα. Αν περάσει μόνο ο ένας, κερδίζει 1 και ο άλλος χάνει 1. Αν πάνε και οι δύο να περάσουν, τρακάρουν: −10 ο καθένας.', items: [
+  { t: 'nash', m: 'CHK', q: 'Βρες όλα τα κελιά όπου κανένας οδηγός δεν κερδίζει αν αλλάξει μόνος του. Πάτα όσα είναι.', h: ['Δοκίμασε κάθε κελί: αν ο ένας αλλάξει γνώμη, βγαίνει κερδισμένος;', 'Υπάρχουν δύο τέτοια κελιά.'] },
+  { t: 'mcq', view: { k: 'pay', m: 'CHK' }, q: 'Ο ένας οδηγός πετάει επιδεικτικά το τιμόνι του από το παράθυρο. Τι κάνει ο άλλος;', o: ['Κάνει πίσω: αφού ο πρώτος δεν μπορεί πια να κάνει πίσω, το −1 είναι καλύτερο από το −10.', 'Περνάει κι αυτός.', 'Τίποτα δεν αλλάζει.'], why: ['', 'Θα τρακάρουν: −10.', 'Η δέσμευση του πρώτου αλλάζει τι συμφέρει τον δεύτερο.'] },
+  { t: 'mcq', q: 'Πού αλλού συναντάμε το «κοτόπουλο»;', o: ['Σε απεργίες, διαπραγματεύσεις και κρίσεις ανάμεσα σε χώρες: κανείς δεν θέλει να υποχωρήσει, αλλά η σύγκρουση είναι το χειρότερο για όλους.', 'Μόνο στα αυτοκίνητα.', 'Στα παιχνίδια τύχης.'], why: ['', 'Η ίδια δομή υπάρχει σε πολλές καταστάσεις.', 'Εδώ δεν υπάρχει τύχη, μόνο επιλογές.'] } ] },
+{ id: 'bl1', sec: 'b', lv: 'L', card: 'kafe', strat: 'nash', title: 'Τα καφέ της πλατείας', intro: 'Δύο καφέ διαλέγουν πού θα στήσουν τα τραπέζια τους: στη σκιά, στη μέση ή στον ήλιο. Ο πίνακας δείχνει τα κέρδη τους (σε εκατοντάδες ευρώ τη βδομάδα): πρώτα του «Ροφήματος», μετά της «Κούπας».', items: [
+  { t: 'mcq', view: { k: 'pay', m: 'CAFE' }, q: 'Ποια θέση συμφέρει το «Ρόφημα», ό,τι κι αν κάνει η «Κούπα»;', o: ['Η μέση: σε κάθε στήλη δίνει περισσότερα από τη σκιά και από τον ήλιο.', 'Η σκιά.', 'Ο ήλιος.'], why: ['', 'Σύγκρινε σε κάθε στήλη τη σκιά με τη μέση: η μέση δίνει πάντα 1 παραπάνω.', 'Ο ήλιος δίνει σε κάθε στήλη τα λιγότερα.'] },
+  { t: 'nash', m: 'CAFE', q: 'Βρες την ισορροπία Nash: το κελί όπου κανένα καφέ δεν κερδίζει αν αλλάξει μόνο του θέση.', h: ['Για το «Ρόφημα» η μέση είναι πάντα καλύτερη. Για την «Κούπα»;', 'Για την «Κούπα» η μέση στήλη δίνει πάντα περισσότερα.'] },
+  { t: 'num', ans: CAFE.A[1][1] + CAFE.B[1][1], view: { k: 'pay', m: 'CAFE' }, q: 'Πόσα κερδίζουν μαζί τα δύο καφέ στην ισορροπία;', h: ['Πρόσθεσε τους δύο αριθμούς του κελιού.'] },
+  { t: 'mcq', view: { k: 'pay', m: 'CAFE' }, q: 'Υπάρχει κελί όπου κερδίζουν και τα δύο περισσότερα από την ισορροπία;', o: ['Όχι εδώ: στην ισορροπία κανείς δεν μπορεί να βελτιωθεί χωρίς να χειροτερέψει ο άλλος.', 'Ναι, πάντα υπάρχει.', 'Ναι, η σκιά–σκιά.'], why: ['', 'Στο δίλημμα των παγωτατζίδικων υπήρχε· εδώ έλεγξε κάθε κελί.', 'Στη σκιά–σκιά παίρνουν 4 και 4, ενώ η ισορροπία δίνει 4 και 4. Δεν είναι καλύτερη και για τους δύο.'] } ] },
+{ id: 'bl2', sec: 'b', lv: 'L', card: 'gipedo', strat: 'mix', title: 'Το πέναλτι', intro: 'Ένας παίκτης σουτάρει πέναλτι αριστερά ή δεξιά. Ο τερματοφύλακας βουτά αριστερά ή δεξιά. Αν σουτάρει αριστερά, γκολ μπαίνει με πιθανότητα 0,6 όταν ο τερματοφύλακας βουτά αριστερά και 0,95 όταν βουτά δεξιά. Αν σουτάρει δεξιά: 0,9 όταν εκείνος βουτά αριστερά, 0,5 όταν βουτά δεξιά. Αν ο παίκτης σουτάρει πάντα στην ίδια μεριά, ο τερματοφύλακας θα το μάθει.', items: [
+  { t: 'mix', M: PEN, q: `Ο παίκτης σουτάρει αριστερά με πιθανότητα p. Βρες το p για το οποίο δεν έχει σημασία πού θα βουτήξει ο τερματοφύλακας: οι δύο γραμμές συναντιούνται. (με ακρίβεια 0,02)`, h: ['Αν βουτήξει αριστερά: γκολ με πιθανότητα 0,6p + 0,9(1 − p).', 'Αν βουτήξει δεξιά: 0,95p + 0,5(1 − p). Λύσε την εξίσωση.'] },
+  { t: 'num', ans: +(PEN[0][0] * PENP + PEN[1][0] * (1 - PENP)).toFixed(2), tol: .011, view: { k: 'mixv', M: PEN }, q: 'Με αυτό το p, ποια είναι η πιθανότητα να μπει γκολ; (με δύο δεκαδικά)', h: ['Βάλε p = 8/15 σε μία από τις δύο εκφράσεις.'] },
+  { t: 'mcq', q: 'Αν σουτάρει αριστερά και ο τερματοφύλακας πάει δεξιά, το γκολ είναι σχεδόν σίγουρο (0,95). Γιατί τότε δεν σουτάρει πάντα αριστερά;', o: ['Γιατί τότε ο τερματοφύλακας θα βουτά πάντα αριστερά και η πιθανότητα γκολ θα πέσει στο 0,6. Η σωστή ανάμειξη (περίπου 53% αριστερά) δίνει 0,74 όπου κι αν βουτήξει.', 'Από λάθος.', 'Γιατί φοβάται.'], why: ['', 'Είναι ακριβώς ο υπολογισμός που έκανες.', 'Τα μαθηματικά, όχι ο φόβος, δίνουν το 53%.'] } ] },
+{ id: 'bl3', sec: 'b', lv: 'L', card: 'dimoprasies', strat: 'vickrey', title: 'Ο οίκος δημοπρασιών', intro: 'Σε μια δημοπρασία με κλειστούς φακέλους, ο καθένας γράφει μια προσφορά. Κερδίζει η μεγαλύτερη. Στη δημοπρασία «δεύτερης τιμής» (Vickrey) ο νικητής πληρώνει τη δεύτερη μεγαλύτερη προσφορά. Έτσι πουλάνε διαφημίσεις οι μηχανές αναζήτησης.', items: [
+  { t: 'num', ans: 65, q: 'Οι προσφορές για μια παλιά κιθάρα είναι 50 €, 70 € και 65 €. Σε δημοπρασία δεύτερης τιμής, πόσα πληρώνει ο νικητής;', h: ['Κερδίζει το 70, πληρώνει τη δεύτερη μεγαλύτερη.'] },
+  { t: 'num', ans: 10, q: 'Η κιθάρα αξίζει για τον νικητή 75 €. Πόσο «κερδίζει» (αξία μείον τιμή);', h: ['75 − 65'] },
+  { t: 'mcq', q: 'Η κιθάρα αξίζει για σένα 80 €. Σε δημοπρασία δεύτερης τιμής, τι προσφορά συμφέρει να γράψεις;', o: ['Ακριβώς 80 €: αν γράψεις λιγότερα, ρισκάρεις να χάσεις μια καλή αγορά· αν γράψεις περισσότερα, ρισκάρεις να πληρώσεις πάνω από όσο αξίζει.', 'Λιγότερα, π.χ. 60 €, για να πληρώσεις λιγότερα.', 'Περισσότερα, π.χ. 100 €, για να είσαι σίγουρος.'], why: ['', 'Την τιμή την ορίζει η δεύτερη προσφορά, όχι η δική σου. Αν η δεύτερη είναι 70, με 60 χάνεις μια αγορά που θα σου έδινε 10.', 'Αν η δεύτερη είναι 90, θα πληρώσεις 90 για κάτι που αξίζει 80.'] },
+  { t: 'mcq', q: '«Εγώ κόβω, εσύ διαλέγεις»: η Άννα κόβει μια πίτα στα δύο και ο Βασίλης διαλέγει πρώτος κομμάτι. Πώς συμφέρει την Άννα να την κόψει;', o: ['Σε δύο κομμάτια που για εκείνη αξίζουν το ίδιο: όποιο κι αν πάρει ο Βασίλης, της μένει το μισό.', 'Ένα μεγάλο κι ένα μικρό, για να πάρει το μεγάλο.', 'Δεν έχει σημασία.'], why: ['', 'Το μεγάλο θα το πάρει ο Βασίλης.', 'Έχει: αν κόψει άνισα, χάνει.'] } ] },
+{ id: 'bl4', sec: 'b', lv: 'L', card: 'limani', strat: 'commons', title: 'Τα ψάρια του κόλπου', intro: 'Τέσσερις ψαράδες ψαρεύουν στον ίδιο κόλπο. Ο καθένας βγάζει 1 ή 2 βάρκες. Όσο περισσότερες βάρκες συνολικά, τόσο λιγότερα ψάρια πιάνει η καθεμία. Το κέρδος κάθε ψαρά είναι (οι βάρκες του) · (10 − σύνολο βαρκών), σε εκατοντάδες ευρώ.', items: [
+  { t: 'num', ans: FISH(1)(4), q: 'Αν όλοι βγάλουν 1 βάρκα, πόσο κερδίζει ο καθένας;', h: ['Σύνολο βαρκών 4: 1 · (10 − 4).'] },
+  { t: 'num', ans: FISH(2)(5), q: 'Οι άλλοι τρεις βγάζουν 1 βάρκα. Ο Λευτέρης βγάζει 2. Πόσο κερδίζει ο Λευτέρης;', h: ['Σύνολο βαρκών 5: 2 · (10 − 5).'] },
+  { t: 'num', ans: FISH(2)(8), q: 'Όλοι σκέφτονται σαν τον Λευτέρη και βγάζουν από 2 βάρκες. Πόσο κερδίζει ο καθένας;', h: ['Σύνολο βαρκών 8: 2 · (10 − 8).'] },
+  { t: 'mcq', q: 'Πώς μπορούν οι ψαράδες να μείνουν όλοι στα 6;', o: ['Με κανόνες που τηρούνται: ποσοστώσεις, άδειες, συμφωνία με έλεγχο. Έτσι ρυθμίζεται στην πραγματικότητα η αλιεία.', 'Αν ο καθένας κοιτάξει το συμφέρον του.', 'Δεν γίνεται.'], why: ['', 'Αυτό τους έφερε στα 4.', 'Γίνεται, αν αλλάξουν οι κανόνες του παιχνιδιού.'] } ] },
+
+/* ---------------- ΣΗΜΕΡΑ: ΡΙΣΚΟ ---------------- */
+{ id: 'sg1', sec: 's', lv: 'G', card: 'praktoreio', title: 'Γιατί κερδίζει πάντα το πρακτορείο;', intro: 'Ένα λαχείο κοστίζει 2 €. Σε κάθε 1.000 λαχεία, 1 κερδίζει 500 € και 10 κερδίζουν 20 €. Τα υπόλοιπα δεν κερδίζουν τίποτα. Η αναμενόμενη τιμή είναι το μέσο κέρδος ανά λαχείο, αν αγόραζες πάρα πολλά.', items: [
+  { t: 'num', ans: .7, view: { k: 'ev' }, q: 'Πόσα «αναμένεται» να κερδίσει κάθε λαχείο; (500 · 1/1000 + 20 · 10/1000)', h: ['0,5 + 0,2'] },
+  { t: 'num', ans: -1.3, view: { k: 'ev' }, q: 'Αν αφαιρέσεις το κόστος του λαχείου, ποιο είναι το αναμενόμενο κέρδος ανά λαχείο; (μπορεί να είναι αρνητικό)', h: ['0,7 − 2'] },
+  { t: 'mcq', view: { k: 'ev' }, q: 'Αγόρασε 10.000 λαχεία στην προσομοίωση. Τι βλέπεις;', o: ['Η μέση απώλεια ανά λαχείο πλησιάζει το 1,30 €: λίγοι κερδίζουν πολλά, αλλά συνολικά οι παίκτες χάνουν.', 'Κερδίζεις αν αγοράσεις πολλά.', 'Κάθε φορά βγαίνει εντελώς διαφορετικό.'], why: ['', 'Όσο περισσότερα αγοράζεις, τόσο πιο σίγουρη η απώλεια.', 'Με λίγα λαχεία ναι· με πολλά σταθεροποιείται.'] } ] },
+{ id: 'sg2', sec: 's', lv: 'G', card: 'gaming', title: 'Loot boxes και η πλάνη του τζογαδόρου', intro: 'Σε ένα παιχνίδι κάθε κουτί (loot box) κοστίζει 1 € και κρύβει ένα σπάνιο σκιν με πιθανότητα 2%. Κάθε κουτί είναι ανεξάρτητο από τα προηγούμενα.', items: [
+  { t: 'num', ans: 50, q: 'Πόσα κουτιά χρειάζεσαι κατά μέσο όρο για να πάρεις το σκιν;', h: ['Αν η πιθανότητα είναι 1/50…'] },
+  { t: 'num', ans: +((1 - Math.pow(.98, 50)) * 100).toFixed(1), tol: .2, view: { k: 'boxes' }, q: 'Ποια είναι η πιθανότητα να το πάρεις μέσα στα πρώτα 50 κουτιά; (ποσοστό με ένα δεκαδικό: 1 − 0,98⁵⁰)', h: ['Πιθανότητα να μην το πάρεις σε κανένα από τα 50: 0,98⁵⁰ ≈ 0,364.'] },
+  { t: 'mcq', q: 'Ο Άρης άνοιξε 80 κουτιά χωρίς σκιν και λέει «τώρα πρέπει να έρθει». Έχει δίκιο;', o: ['Όχι: το επόμενο κουτί έχει πάλι 2%. Τα κουτιά δεν «θυμούνται» τα προηγούμενα. Αυτή είναι η πλάνη του τζογαδόρου.', 'Ναι, η πιθανότητα έχει ανέβει.', 'Ναι, γιατί ο μέσος όρος είναι 50.'], why: ['', 'Κάθε κουτί είναι ανεξάρτητο.', 'Ο μέσος όρος δεν είναι υπόσχεση.'] } ] },
+{ id: 'sl1', sec: 's', lv: 'L', card: 'asfaleies', title: 'Αξίζει η ασφάλεια;', intro: 'Ένα κινητό κοστίζει 600 €. Η πιθανότητα να σπάσει μέσα σε έναν χρόνο είναι 5%. Η ασφάλεια κοστίζει 45 € τον χρόνο και καλύπτει όλη τη ζημιά.', items: [
+  { t: 'num', ans: 30, q: 'Χωρίς ασφάλεια, ποια είναι η αναμενόμενη ζημιά τον χρόνο;', h: ['600 · 0,05'] },
+  { t: 'num', ans: 15, q: 'Πόσα κερδίζει κατά μέσο όρο η ασφαλιστική εταιρεία από κάθε πελάτη τον χρόνο;', h: ['45 − 30'] },
+  { t: 'mcq', q: 'Αφού κατά μέσο όρο χάνεις, γιατί κάποιος λογικός άνθρωπος ασφαλίζεται;', o: ['Γιατί πληρώνει λίγα σίγουρα για να μην κινδυνέψει να χάσει πολλά μαζεμένα. Η ασφάλεια αξίζει όταν η ζημιά θα ήταν δύσκολο να την αντέξεις.', 'Γιατί κερδίζει κατά μέσο όρο.', 'Δεν υπάρχει λογικός λόγος.'], why: ['', 'Ο υπολογισμός έδειξε ότι κατά μέσο όρο χάνει 15 €.', 'Υπάρχει: ο κίνδυνος μιας μεγάλης ζημιάς.'] },
+  { t: 'mcq', q: 'Ποια ασφάλεια έχει περισσότερο νόημα για μια οικογένεια;', o: ['Η ασφάλεια του σπιτιού για φωτιά: σπάνια, αλλά καταστροφική ζημιά.', 'Μια ασφάλεια 10 € για ακουστικά των 30 €.', 'Καμία.'], why: ['', 'Τα 30 € τα αντέχεις· πληρώνεις ασφάλιστρο για μικρό κίνδυνο.', 'Μια φωτιά χωρίς ασφάλεια μπορεί να καταστρέψει οικονομικά μια οικογένεια.'] } ] },
+{ id: 'sl2', sec: 's', lv: 'L', card: 'xrimatistirio', title: 'Μην βάζεις όλα τα αυγά στο ίδιο καλάθι', intro: 'Μια μετοχή σε έναν χρόνο ανεβαίνει 20% ή πέφτει 10%, με πιθανότητα 50% το καθένα. Το ρίσκο μετριέται με την τυπική απόκλιση της απόδοσης: πόσο απλώνονται τα πιθανά αποτελέσματα γύρω από τον μέσο όρο.', items: [
+  { t: 'num', ans: 5, q: 'Ποια είναι η μέση (αναμενόμενη) απόδοση; (σε %)', h: ['(20 + (−10)) / 2'] },
+  { t: 'num', ans: 15, q: 'Ποια είναι η τυπική απόκλιση της απόδοσης; (σε %)', h: ['Τα δύο αποτελέσματα απέχουν 15 μονάδες από τον μέσο όρο 5.'] },
+  { t: 'num', ans: +(15 / Math.SQRT2).toFixed(1), tol: .15, view: { k: 'port' }, q: 'Βάζεις τα μισά χρήματα σε αυτή τη μετοχή και τα μισά σε μια άλλη, ίδια αλλά ανεξάρτητη. Η μέση απόδοση μένει 5%. Η τυπική απόκλιση γίνεται 15/√2. Πόση είναι; (σε %, με ένα δεκαδικό)', h: ['15 / 1,414'] },
+  { t: 'mcq', view: { k: 'port' }, q: 'Τρέξε την προσομοίωση με 1 και με 10 μετοχές. Τι αλλάζει;', o: ['Ο μέσος όρος μένει ίδιος, αλλά τα αποτελέσματα μαζεύονται γύρω του: λιγότερο ρίσκο για το ίδιο αναμενόμενο κέρδος.', 'Με 10 μετοχές κερδίζεις περισσότερα κατά μέσο όρο.', 'Τίποτα.'], why: ['', 'Ο μέσος όρος είναι 5% και στις δύο περιπτώσεις.', 'Δες πόσο στενεύει το ιστόγραμμα.'] } ] },
+{ id: 'sl3', sec: 's', lv: 'L', card: 'grigora', title: '«Πάρε 300 € τώρα!»', intro: 'Μια διαφήμιση στο κινητό: «Δανείσου 300 € σε 5 λεπτά, επιστρέφεις 345 € σε έναν μήνα». Ακούγεται μικρό ποσό. Τι επιτόκιο είναι;', items: [
+  { t: 'num', ans: 15, q: 'Τι ποσοστό του δανείου είναι η χρέωση για έναν μήνα;', h: ['45 / 300'] },
+  { t: 'num', ans: +((Math.pow(1.15, 12) - 1) * 100).toFixed(0), tol: 2, q: 'Αν κάποιος ανανεώνει το δάνειο κάθε μήνα για έναν χρόνο, το χρέος πολλαπλασιάζεται με 1,15¹². Ποιο είναι το ετήσιο πραγματικό επιτόκιο; (σε %, στρογγυλεμένο σε ακέραιο)', h: ['1,15¹² ≈ 5,35', '(5,35 − 1) · 100'] },
+  { t: 'mcq', q: 'Ένα «αγόρασε τώρα, πλήρωσε σε 4 άτοκες δόσεις» έχει 10 € πρόστιμο για κάθε καθυστέρηση. Ποιος είναι ο μεγαλύτερος κίνδυνος;', o: ['Να αγοράσεις πράγματα που δεν θα αγόραζες, γιατί «δεν πονάει» τώρα, και να μαζευτούν δόσεις και πρόστιμα από πολλές αγορές.', 'Κανένας, αφού είναι άτοκο.', 'Ότι θα πληρώσεις λιγότερα.'], why: ['', 'Άτοκο είναι μόνο όσο πληρώνεις στην ώρα σου.', 'Πληρώνεις το ίδιο ή περισσότερα.'] } ] },
+{ id: 'sl4', sec: 's', lv: 'L', card: 'krypto', title: 'Το «σίγουρο» νόμισμα', intro: 'Ένα κρυπτονόμισμα κάθε χρόνο ανεβαίνει 50% ή πέφτει 40%, με πιθανότητα 50% το καθένα. Η μέση απόδοση ενός χρόνου είναι (50 − 40) / 2 = +5%. Ακούγεται καλή επένδυση.', items: [
+  { t: 'num', ans: 900, q: 'Βάζεις 1.000 €. Τον πρώτο χρόνο ανεβαίνει 50%, τον δεύτερο πέφτει 40%. Πόσα έχεις;', h: ['1000 · 1,5 · 0,6'] },
+  { t: 'num', ans: +(1000 * Math.pow(1.5 * .6, 5)).toFixed(0), tol: 1, view: { k: 'mc' }, q: 'Σε 10 χρόνια, τα «τυπικά» χρόνια είναι 5 ανόδου και 5 πτώσης. Πόσα έχεις τότε; (στρογγυλεμένο σε ευρώ)', h: ['1000 · (1,5 · 0,6)⁵ = 1000 · 0,9⁵'] },
+  { t: 'mcq', view: { k: 'mc' }, q: 'Τρέξε την προσομοίωση με 1.000 επενδυτές. Η μέση περιουσία ανεβαίνει, αλλά τι παθαίνουν οι περισσότεροι;', o: ['Οι περισσότεροι χάνουν: λίγοι τυχεροί κερδίζουν τεράστια ποσά και ανεβάζουν τον μέσο όρο, ενώ η διάμεσος πέφτει.', 'Όλοι κερδίζουν 5% τον χρόνο.', 'Όλοι χάνουν τα ίδια.'], why: ['', 'Δες τη διάμεσο κάτω από το γράφημα.', 'Οι διαδρομές απλώνονται πολύ.'] } ] }
+];
+const MATS = {
+  SHOPS: { A: SHOPS.A, B: SHOPS.B, R: ['ψηλή', 'χαμηλή'], C: ['ψηλή', 'χαμηλή'], rn: 'Άλφα', cn: 'Βήτα' },
+  CHK: { A: CHK.A, B: CHK.B, R: ['κάνω πίσω', 'περνάω'], C: ['κάνω πίσω', 'περνάω'], rn: 'Ταξί 1', cn: 'Ταξί 2' },
+  CAFE: { A: CAFE.A, B: CAFE.B, R: ['σκιά', 'μέση', 'ήλιος'], C: ['σκιά', 'μέση', 'ήλιος'], rn: 'Ρόφημα', cn: 'Κούπα' }
+};
+
+/* ======================= ΚΑΤΑΣΤΑΣΗ ======================= */
+const S = { sec: store.get('ag.sec', 'a'), lvf: store.get('ag.lvf', 'all'), done: store.get('ag.done', {}), pts: store.get('ag.pts', 0), city: store.get('ag.city', {}), album: store.get('ag.album', {}), act: null, ii: 0, hint: 0, wrong: 0, ist: {}, ct: 'c', lt: 'calc' };
+const SECS = [['a', '💶 Το πορτοφόλι μου'], ['b', '♟️ Στρατηγικές'], ['s', '📡 Σήμερα'], ['l', '🧪 Εργαστήριο'], ['c', '🏪 Η αγορά μου']];
+const SECN = { a: '💶 Το πορτοφόλι μου', b: '♟️ Στρατηγικές', s: '📡 Σήμερα: ρίσκο' };
+const saveAll = () => { ['done', 'pts', 'city', 'album'].forEach(k => store.put('ag.' + k, S[k])); };
+const actsHere = () => ACTS.filter(a => a.sec === S.sec && (S.lvf === 'all' || a.lv === S.lvf)).sort((a, b) => (a.mine ? 1 : 0) - (b.mine ? 1 : 0) || LVO[a.lv] - LVO[b.lv]);
+const isDone = a => { const d = S.done[a.id]; return d && d.n >= a.items.length; };
+const close = () => $('mod').classList.remove('show'), openMod = h => { $('modBody').innerHTML = h; $('mod').classList.add('show'); };
+const TYN = { num: '🔢 Υπολόγισε', mcq: '☑️ Διάλεξε', word: '🔤 Απάντησε', goal: '🎚 Ρύθμισε', table: '📋 Συμπλήρωσε τον πίνακα', nim: '🔥 Παίξε', rps: '✊ Παίξε', pd: '🤝 Παίξε', nash: '⚖️ Βρες την ισορροπία', mix: '🎯 Βρες το μίγμα' };
+const rankOf = p => { let r = RANKS[0], nx = null; RANKS.forEach((x, i) => { if (p >= x[0]) { r = x; nx = RANKS[i + 1] || null; } }); return { r, nx }; };
+const numNorm = v => String(v).replace(/[×·]/g, '*').replace(/−/g, '-').replace(/€/g, '').replace(/%/g, '').replace(/\b(\d{1,3})((?:\.\d{3})+)\b/g, (m, a, b) => a + b.replace(/\./g, '')).replace(/(\d),(\d)/g, '$1.$2').trim();
+const MM = k => typeof k === 'object' ? k : (MATS[k] || (S.act && S.act.mats && S.act.mats[k]));
+const money = (x, d = 2) => { const s = Math.abs(x).toFixed(d).split('.'); return (x < 0 ? '−' : '') + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (s[1] ? ',' + s[1] : '') + ' €'; };
+
+function renderSeg() { $('secSeg').innerHTML = SECS.map(([k, n]) => `<button data-s="${k}" class="${S.sec === k ? 'on' : ''}">${n}${k === 'c' ? ` <small style="font-size:11px;opacity:.8">${Object.keys(S.city).length}/${Object.keys(CITY).length}</small>` : ''}</button>`).join('');
+  $('secSeg').querySelectorAll('button').forEach(b => b.onclick = () => { S.sec = b.dataset.s; store.put('ag.sec', S.sec); S.act = null; go(); }); }
+function go() { renderSeg(); if (S.sec === 'c') { renderCList(); renderCity(); return; } if (S.sec === 'l') { renderLList(); renderLab(); return; }
+  renderList(); const L = actsHere(); if (!S.act || S.act.sec !== S.sec) loadAct(L.find(a => !isDone(a)) || L[0]); else { renderTask(); renderItems(); } }
+
+/* ======================= ΓΡΑΦΗΜΑ ΓΡΑΜΜΩΝ ======================= */
+function lineChart(series, o = {}) { const W = 640, H = o.h || 260, L = 64, R = 18, T = 16, B = 38, xs = series.flatMap(s => s.pts.map(p => p[0])), ys = series.flatMap(s => s.pts.map(p => p[1]));
+  const x0 = o.xmin != null ? o.xmin : Math.min(...xs), x1 = o.xmax != null ? o.xmax : Math.max(...xs), y0 = o.ymin != null ? o.ymin : Math.min(0, ...ys), y1raw = o.ymax != null ? o.ymax : Math.max(...ys), st = niceStep(y1raw - y0), y1 = Math.ceil(y1raw / st) * st;
+  const X = x => L + (x - x0) / ((x1 - x0) || 1) * (W - L - R), Y = y => H - B - (y - y0) / ((y1 - y0) || 1) * (H - T - B); let s = '';
+  for (let y = Math.ceil(y0 / st) * st; y <= y1 + 1e-9; y += st) s += `<line x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#e5ebf8"/>${tx(L - 6, Y(y) + 4, o.yf ? o.yf(y) : fmt(y, 2), `text-anchor="end" font-size="11.5" fill="#556" ${FONT}`)}`;
+  const xst = o.xstep || niceStep(x1 - x0, 8); for (let x = Math.ceil(x0 / xst) * xst; x <= x1 + 1e-9; x += xst) s += tx(X(x), H - B + 16, fmt(x, 2), `text-anchor="middle" font-size="11.5" fill="#556" ${FONT}`);
+  s += `<line x1="${L}" x2="${W - R}" y1="${Y(y0)}" y2="${Y(y0)}" stroke="#233"/><line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="#233"/>${o.xl ? tx(W - R, H - 4, o.xl, `text-anchor="end" font-size="12" fill="#556" ${FONT}`) : ''}`;
+  (o.vlines || []).forEach(v => { s += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${T}" y2="${H - B}" stroke="${v.c}" stroke-dasharray="5 4"/>`; });
+  series.forEach(se => { s += se.dots ? se.pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="${se.c}"/>`).join('') : `<polyline fill="none" stroke="${se.c}" stroke-width="${se.w || 2.6}" ${se.op ? `opacity="${se.op}"` : ''} points="${se.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`; });
+  const leg = series.filter(se => se.n).map(se => `<span><span style="color:${se.c}">■</span> ${se.n}</span>`).join('');
+  return sv(W, H, s) + (leg ? `<div class="live">${leg}</div>` : ''); }
+function histBars(vals, bins, o = {}) { const W = 640, H = 200, L = 40, B = 34, mn = o.min, mx = o.max, bw = (mx - mn) / bins, cnt = Array(bins).fill(0); vals.forEach(v => { let i = Math.floor((v - mn) / bw); i = Math.max(0, Math.min(bins - 1, i)); cnt[i]++; });
+  const cm = Math.max(...cnt, 1), X = x => L + (x - mn) / (mx - mn) * (W - L - 12); let s = '';
+  cnt.forEach((c, i) => { const h = c / cm * (H - B - 12); s += `<rect x="${X(mn + i * bw) + 1}" y="${H - B - h}" width="${X(mn + bw) - X(mn) - 2}" height="${h}" fill="${o.c || '#1e40af'}" opacity=".8"/>`; });
+  const st = o.xstep || niceStep(mx - mn, 8); for (let x = Math.ceil(mn / st) * st; x <= mx + 1e-9; x += st) s += tx(X(x), H - B + 16, (o.xf || (v => fmt(v, 1)))(x), `text-anchor="middle" font-size="11" fill="#556" ${FONT}`);
+  (o.marks || []).forEach(m => { s += `<line x1="${X(m.x)}" x2="${X(m.x)}" y1="6" y2="${H - B}" stroke="${m.c}" stroke-width="2.5"/>${tx(X(m.x) + 4, 16, m.t, `font-size="11.5" font-weight="700" fill="${m.c}" ${FONT}`)}`; });
+  return sv(W, H, s + `<line x1="${L}" x2="${W - 12}" y1="${H - B}" y2="${H - B}" stroke="#233"/>`); }
+
+/* ======================= ΛΙΣΤΑ ======================= */
+function renderList() { const L = actsHere(), { r } = rankOf(S.pts);
+  $('list').innerHTML = `<button class="btn close" onclick="document.getElementById('app').classList.remove('showlist')">✕ Κλείσιμο</button><h3>${SECN[S.sec]}</h3>
+   <div class="lvf">${[['all', 'Όλα'], ['D', 'Δημοτικό'], ['G', 'Γυμνάσιο'], ['L', 'Λύκειο']].map(([k, v]) => `<button data-l="${k}" class="${S.lvf === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+   ${L.map((a, i) => { const d = S.done[a.id] || { n: 0 }, c = CITY[a.card]; return `<div class="it${S.act === a ? ' on' : ''}${isDone(a) ? ' done' : ''}" data-id="${a.id}"><span class="nm">${isDone(a) ? '✓' : (c ? c.ico : i + 1)}</span><div><b>${esc(a.title)}</b><small><span class="lv lv-${a.lv}">${LVN[a.lv]}</span> ${Math.min(d.n, a.items.length)}/${a.items.length} ${a.mine ? '<span class="mine">✏️ δική μου</span>' : ''}</small></div></div>`; }).join('') || '<p class="muted">Δεν υπάρχουν δραστηριότητες εδώ.</p>'}
+   <div class="mybar"><button class="btn" id="bNew">➕ Νέα δραστηριότητα</button><button class="btn" id="bMine">📁 Οι δικές μου (${ACTS.filter(x => x.mine).length})</button></div>
+   <p class="muted" style="font-size:12px">🎖 ${r[1]} · ${S.pts} νομίσματα · <a href="#" id="bResetAll">μηδενισμός προόδου</a></p>`;
+  bindListCommon();
+  $('list').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { S.lvf = b.dataset.l; store.put('ag.lvf', S.lvf); S.act = null; go(); });
+  $('list').querySelectorAll('[data-id]').forEach(d => d.onclick = () => { loadAct(ACTS.find(a => a.id === d.dataset.id)); $('app').classList.remove('showlist'); }); }
+function bindListCommon() {
+  if ($('bNew')) $('bNew').onclick = () => { startAuthor(null); $('app').classList.remove('showlist'); }; if ($('bMine')) $('bMine').onclick = myModal;
+  if ($('bResetAll')) $('bResetAll').onclick = e => { e.preventDefault(); if (confirm('Να μηδενιστούν η πρόοδος, τα νομίσματα, η αγορά και το άλμπουμ σου;')) { S.done = {}; S.pts = 0; S.city = {}; S.album = {}; saveAll(); S.act = null; go(); } }; }
+
+/* ======================= ΔΡΑΣΤΗΡΙΟΤΗΤΑ ======================= */
+function loadAct(a) { S.act = a; if (!a) { $('task').innerHTML = ''; $('work').innerHTML = '<p class="muted">Δεν υπάρχει δραστηριότητα εδώ. Άλλαξε φίλτρο βαθμίδας.</p>'; return; }
+  const d = S.done[a.id] || { n: 0 }; S.ii = Math.min(d.n, a.items.length); resetItemState(); renderList(); renderTask(); renderItems(); $('work').scrollTop = 0; }
+function resetItemState() { S.hint = 0; S.wrong = 0; S.ist = {}; }
+function renderTask() { const a = S.act, c = CITY[a.card], st = a.strat && CARDS[a.strat];
+  $('task').innerHTML = `<h2>${c ? c.ico : '🏪'} ${esc(a.title)} <span class="lv lv-${a.lv}">${LVN[a.lv]}</span> ${a.mine ? '<span class="mine">✏️ δική μου</span>' : ''}</h2>
+   <div class="story"><span class="ic">${{ a: '💶', b: '♟️', s: '📡' }[a.sec]}</span><div>${esc(a.intro)}</div></div>
+   <div class="row" style="margin-top:6px;font-size:13px">${c ? `<span class="gl">🏪 Για την αγορά σου: ${S.city[a.card] ? '✓ ' : '🔒 '}${esc(c.n)}</span>` : ''}${st ? `<span class="gl">🃏 Κάρτα: ${S.album[a.strat] ? '✓ ' : '🔒 '}${esc(st.n)}</span>` : ''}<button class="btn" id="bReset">↺ Από την αρχή</button>${a.mine ? '<button class="btn" id="bEdit">✏️ Επεξεργασία</button>' : ''}</div>`;
+  $('bReset').onclick = () => { delete S.done[a.id]; saveAll(); loadAct(a); }; if ($('bEdit')) $('bEdit').onclick = () => startAuthor(a.def); }
+function renderItems() { const a = S.act, W = $('work'); let h = '';
+  a.items.forEach((it, j) => { const cls = j < S.ii ? 'done' : j === S.ii ? 'cur' : 'lock';
+    h += `<div class="item ${cls}" id="it${j}"><div class="ty">${j + 1}. ${TYN[it.t] || ''}</div><div class="q">${esc(it.q)}</div>${j < S.ii ? `<div class="muted" style="font-size:14px">✓ ${esc(answerText(it))}</div>` : j === S.ii ? '<div id="cur"></div>' : ''}</div>`; });
+  if (S.ii >= a.items.length) { const c = CITY[a.card], st = a.strat && CARDS[a.strat];
+    h += `<div class="keyidea"><b>🎉 Τα κατάφερες.</b> ${c ? `Στην αγορά σου άνοιξε: <b>${c.ico} ${esc(c.n)}</b>.` : ''}${st ? ` Νέα κάρτα στο άλμπουμ: <b>${st.ico} ${esc(st.n)}</b>.` : ''}
+     <div class="row" style="margin-top:8px">${c ? '<button class="btn pri" id="toCity">🏪 Δες την αγορά σου</button>' : ''}<button class="btn" id="toNext">➡ Επόμενη</button></div></div>`; }
+  W.innerHTML = h; if (S.ii < a.items.length) renderItem(a.items[S.ii]);
+  if ($('toCity')) $('toCity').onclick = () => { S.sec = 'c'; S.ct = a.strat ? 'a' : 'c'; store.put('ag.sec', 'c'); go(); };
+  if ($('toNext')) $('toNext').onclick = () => { const L = actsHere(), i = L.indexOf(a); loadAct(L.slice(i + 1).find(x => !isDone(x)) || L[(i + 1) % L.length]); }; }
+function answerText(it) { if (it.t === 'mcq') return it.o[0]; if (it.t === 'num') return fmt(it.ans, 2); if (it.t === 'word') return it.ans;
+  if (it.t === 'nash') { const M = MM(it.m); return nashPure(M.A, M.B).map(k => { const [i, j] = k.split(',').map(Number); return `${M.R[i]} – ${M.C[j]}`; }).join(' και '); }
+  if (it.t === 'mix') return `p ≈ ${fmt(mixP(it.M), 2)}`; if (it.t === 'goal') return 'ο στόχος βρέθηκε';
+  return { table: 'ο πίνακας είναι σωστός', nim: 'νίκησες', rps: 'νίκησες το ρομπότ', pd: 'ο στόχος πόντων πιάστηκε' }[it.t] || ''; }
+function itemDone() { const a = S.act; const p = S.hint === 0 && S.wrong === 0 ? 3 : S.hint === 0 ? 2 : 1; const before = rankOf(S.pts).r; S.pts += p;
+  const d = S.done[a.id] = S.done[a.id] || { n: 0 }; S.ii++; d.n = Math.max(d.n, S.ii);
+  if (S.ii >= a.items.length) { const today = new Date().toLocaleDateString('el-GR');
+    if (a.card && CITY[a.card] && !S.city[a.card]) { S.city[a.card] = today; setTimeout(() => toast(`🏪 Στην αγορά σου άνοιξε: ${CITY[a.card].n}`, 4200), 400); }
+    if (a.strat && CARDS[a.strat] && !S.album[a.strat]) { S.album[a.strat] = today; setTimeout(() => toast(`🃏 Νέα κάρτα: ${CARDS[a.strat].n}`, 4200), 2400); } }
+  saveAll(); const after = rankOf(S.pts).r; if (after !== before) setTimeout(() => toast(`🎖 Νέος τίτλος: ${after[1]}`, 4200), 1400); else toast(`✓ +${p} ${p === 1 ? 'νόμισμα' : 'νομίσματα'}`, 1600);
+  resetItemState(); renderSeg(); renderList(); renderTask(); renderItems(); const el = $('it' + Math.min(S.ii, a.items.length - 1)); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+const fb = (html, cls) => { const e = $('fbk'); if (e) { e.className = 'cmt ' + (cls || 'no'); e.innerHTML = html; e.style.display = 'block'; } };
+const win = (m, ms) => { fb('✓ ' + (m || 'Σωστά.'), 'good'); setTimeout(itemDone, ms || 600); };
+
+/* ======================= ΣΤΟΙΧΕΙΟ ======================= */
+const AUTO = ['nim', 'rps', 'pd'];
+function renderItem(it) { const C = $('cur'); let h = '';
+  if (it.view) h += `<div class="view" id="v0"></div>`; if (INTER[it.t]) h += `<div class="view" id="vi"></div>`;
+  if (it.t === 'mcq') { const ord = shuffleSeed(it.o.map((_, k) => k), (S.act.id || '') + it.q); h += `<div class="mcq">${ord.map(k => `<div class="opt" data-k="${k}">${esc(it.o[k])}<span class="why" style="display:none"></span></div>`).join('')}</div>`; }
+  else { if (it.t === 'num' || it.t === 'word') h += `<div class="ans" style="margin-top:8px"><input id="ans" autocomplete="off" placeholder="${it.t === 'num' ? 'αριθμός ή πράξη' : 'η απάντησή σου'}"></div>`;
+    h += `<div class="row" style="margin-top:8px">${AUTO.includes(it.t) ? '' : '<button class="btn pri big" id="bChk">✔ Έλεγχος</button>'}<button class="btn" id="bHint">💡 Βοήθεια</button></div>`; }
+  h += `<div id="hints"></div><div id="fbk" class="cmt" style="display:none"></div>`; C.innerHTML = h;
+  if (it.view) renderView(it.view, $('v0'), it); if ($('vi')) INTER[it.t]($('vi'), it);
+  if (it.t === 'mcq') { C.querySelectorAll('.opt').forEach(o => o.onclick = () => { const k = +o.dataset.k; if (k === 0) { o.classList.add('good'); setTimeout(itemDone, 500); } else { S.wrong++; o.classList.add('bad'); const w = o.querySelector('.why'); w.textContent = it.why[k] || 'Όχι αυτό. Ξανασκέψου.'; w.style.display = 'block'; } }); return; }
+  $('bHint').onclick = () => { const H = it.h || []; if (S.hint < H.length) S.hint++; $('hints').innerHTML = H.length ? H.slice(0, S.hint).map(x => `<div class="cmt ok">💡 ${esc(x)}</div>`).join('') : '<div class="cmt ok">💡 Δεν υπάρχει βοήθεια εδώ.</div>'; };
+  if ($('bChk')) $('bChk').onclick = () => checkItem(it); if ($('ans')) { $('ans').onkeydown = e => { if (e.key === 'Enter') checkItem(it); }; $('ans').focus({ preventScroll: true }); } }
+const parseAmt = v => { const x = tryEv(numNorm(v), {}); return x.err || !Number.isFinite(+x.v) ? null : +x.v; };
+function checkItem(it) { const no = m => { S.wrong++; fb(m || 'Όχι ακόμα. Δοκίμασε ξανά ή πάρε μια βοήθεια.'); };
+  if (it.t === 'num') { const v = $('ans').value.trim(); if (!v) return fb('Γράψε πρώτα την απάντησή σου.', 'ok'); const x = parseAmt(v); if (x === null) return fb('Γράψε έναν αριθμό ή μια πράξη.', 'ok');
+    const tol = it.tol != null ? it.tol : Number.isInteger(it.ans) ? 1e-9 : .051; if (near(x, it.ans, tol)) return win();
+    if (Math.abs(it.ans) > 1 && Math.abs(x) <= 1 && near(x * 100, it.ans, tol)) return no('Σχεδόν. Η ερώτηση θέλει ποσοστό: πολλαπλασίασε με 100.');
+    if (it.ans < 0 && near(-x, it.ans, tol)) return no('Το μέγεθος είναι σωστό. Το πρόσημο; Κέρδος ή απώλεια;'); return no(); }
+  if (it.t === 'word') { const v = $('ans').value.trim(); if (!v) return fb('Γράψε πρώτα την απάντησή σου.', 'ok'); return NT(v).replace(/[^α-ωa-z0-9]/g, '') === NT(it.ans).replace(/[^α-ωa-z0-9]/g, '') ? win() : no(); }
+  if (it.t === 'goal') { const v = S.ist.gv; if (it.g.ok(v)) return win('Ακριβώς: αυτό είναι το μικρότερο που φτάνει.', 1100); return no(it.g.low(v) ? 'Δεν φτάνει για τον στόχο. Ανέβασέ το.' : 'Φτάνει, αλλά υπάρχει και μικρότερο που φτάνει. Κατέβασέ το λίγο.'); }
+  if (it.t === 'table') { let bad = 0, empty = 0; $('vi').querySelectorAll('input[data-r]').forEach(inp => { const want = it.rows[+inp.dataset.r][+inp.dataset.c], x = parseAmt(inp.value || ''); inp.classList.remove('ok', 'no'); if (!inp.value.trim()) { empty++; return; } if (x !== null && near(x, want, .011)) inp.classList.add('ok'); else { inp.classList.add('no'); bad++; } });
+    if (empty) return fb(`Συμπλήρωσε όλα τα κελιά (λείπ${empty === 1 ? 'ει ένα' : 'ουν ' + empty}).`, 'ok'); return bad ? no(`${bad === 1 ? 'Ένα κελί δεν είναι σωστό' : bad + ' κελιά δεν είναι σωστά'} (με κόκκινο). Στρογγύλευε τον τόκο σε λεπτά του ευρώ.`) : win('Ο πίνακας είναι σωστός.', 1100); }
+  if (it.t === 'nash') { const M = MM(it.m), want = nashPure(M.A, M.B).sort().join('|'), have = (S.ist.sel || []).slice().sort().join('|'); if (!have) return fb('Πάτα πρώτα ένα κελί.', 'ok');
+    if (have === want) return win(want.includes('|') ? 'Σωστά: υπάρχουν δύο ισορροπίες.' : 'Σωστά: εδώ κανείς δεν κερδίζει αν αλλάξει μόνος του.', 1100);
+    const sel = S.ist.sel, wrongCell = sel.find(k => !want.split('|').includes(k)); if (wrongCell) { const [i, j] = wrongCell.split(',').map(Number), bi = M.A.findIndex(r => r[j] > M.A[i][j]), bj = M.B[i].findIndex(v => v > M.B[i][j]);
+      return no(bi >= 0 ? `Στο «${M.R[i]} – ${M.C[j]}» ο παίκτης «${M.rn}» κερδίζει περισσότερα αν αλλάξει σε «${M.R[bi]}» (${fmt(M.A[bi][j], 2)} αντί για ${fmt(M.A[i][j], 2)}).` : `Στο «${M.R[i]} – ${M.C[j]}» ο παίκτης «${M.cn}» κερδίζει περισσότερα αν αλλάξει σε «${M.C[bj]}» (${fmt(M.B[i][bj], 2)} αντί για ${fmt(M.B[i][j], 2)}).`); }
+    return no('Αυτό είναι ισορροπία, αλλά υπάρχει κι άλλη. Βρες τη.'); }
+  if (it.t === 'mix') { const p = S.ist.mp, w = mixP(it.M); return Math.abs(p - w) <= .02 ? win(`Με p ≈ ${fmt(p, 2)} ο τερματοφύλακας δεν κερδίζει τίποτα όπου κι αν βουτήξει.`, 1300) : no(p < w ? 'Οι γραμμές δεν έχουν συναντηθεί ακόμα. Δες ποια είναι ψηλότερα και μετακίνησε τον ρυθμιστή.' : 'Πέρασες το σημείο όπου συναντιούνται.'); } }
+
+/* ======================= ΔΙΑΔΡΑΣΤΙΚΑ ======================= */
+const RPS = ['✊ Πέτρα', '✌️ Ψαλίδι', '✋ Χαρτί'], BEATS = (a, b) => (a === 0 && b === 1) || (a === 1 && b === 2) || (a === 2 && b === 0);
+function payTable(M, o = {}) { const ne = o.ne ? nashPure(M.A, M.B) : [];
+  return `<table class="pmat"><tr><th>${esc(M.rn)} ↓ · ${esc(M.cn)} →</th>${M.C.map(c => `<th class="ca">${esc(c)}</th>`).join('')}</tr>${M.A.map((r, i) => `<tr><th class="ra">${esc(M.R[i])}</th>${r.map((v, j) => { const k = i + ',' + j; return `<td data-k="${k}" class="${o.ck ? 'ck' : ''} ${(o.sel || []).includes(k) ? 'sel' : ''} ${ne.includes(k) ? 'ne' : ''}"><span class="ra">${fmt(v, 2)}</span> , <span class="ca">${fmt(M.B[i][j], 2)}</span></td>`; }).join('')}</tr>`).join('')}</table><p class="muted" style="font-size:12.5px;margin:0">Σε κάθε κελί: <span style="color:#1e40af">πρώτα το κέρδος για «${esc(M.rn)}»</span>, <span style="color:#b45309">μετά για «${esc(M.cn)}»</span>.</p>`; }
+const INTER = {
+  goal: (el, it) => { const g = it.g; if (S.ist.gv == null) S.ist.gv = g.min; const draw = () => { el.innerHTML = `<div class="vbar"><label>${esc(g.lab)} <input type="range" id="gr" min="${g.min}" max="${g.max}" step="${g.step}" value="${S.ist.gv}" style="width:220px"> <b>${S.ist.gv}</b> ${esc(g.unit)}</label></div><div class="live" id="gs">${g.show(S.ist.gv)}</div>`;
+      el.querySelector('#gr').oninput = e => { S.ist.gv = +e.target.value; e.target.nextElementSibling.textContent = S.ist.gv; el.querySelector('#gs').innerHTML = g.show(S.ist.gv); }; }; draw(); },
+  table: (el, it) => { el.innerHTML = `<table class="dtab"><tr>${it.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${it.rows.map((r, i) => `<tr>${r.map((v, j) => `<td>${it.give.includes(j) ? (j === 0 ? v : fmt(v, 2)) : `<input class="tbin" data-r="${i}" data-c="${j}" inputmode="decimal">`}</td>`).join('')}</tr>`).join('')}</table>`;
+    el.querySelectorAll('input').forEach(inp => inp.onkeydown = e => { if (e.key === 'Enter') checkItem(it); }); },
+  nash: (el, it) => { const M = MM(it.m), sel = S.ist.sel = S.ist.sel || []; const draw = () => { el.innerHTML = payTable(M, { ck: true, sel }) + '<p class="muted" style="font-size:12.5px;margin:4px 0 0">Πάτα ένα κελί για να το επιλέξεις· ξαναπάτα για να το αφήσεις.</p>';
+      el.querySelectorAll('td[data-k]').forEach(td => td.onclick = () => { const k = td.dataset.k, i = sel.indexOf(k); if (i >= 0) sel.splice(i, 1); else sel.push(k); draw(); }); }; draw(); },
+  mix: (el, it) => { if (S.ist.mp == null) S.ist.mp = .2; const draw = () => { el.innerHTML = mixChart(it.M, S.ist.mp) + `<div class="vbar"><label>p (πιθανότητα να σουτάρει αριστερά) <input type="range" id="mp" min="0" max="1" step="0.01" value="${S.ist.mp}" style="width:240px"> <b>${fmt(S.ist.mp, 2)}</b></label></div>`;
+      el.querySelector('#mp').oninput = e => { S.ist.mp = +e.target.value; draw(); }; }; draw(); },
+  nim: (el, it) => { const st = S.ist.nim = S.ist.nim || { n: it.n, log: [], over: false, R: rng('νικ' + Date.now()) };
+    const draw = () => { el.innerHTML = `<div class="sticks">${Array.from({ length: it.n }, (_, i) => `<div class="stk${i >= st.n ? ' gone' : ''}"></div>`).join('')}</div><div class="live"><span>Στο τραπέζι: <b>${st.n}</b> σπίρτα</span></div>
+      <div class="row">${st.over ? '<button class="btn" id="nr">↺ Ξανά</button>' : Array.from({ length: it.k }, (_, i) => i + 1).filter(x => x <= st.n).map(x => `<button class="btn pri" data-t="${x}">Παίρνω ${x}</button>`).join('')}</div><div class="plog">${st.log.join('<br>') || 'Η σειρά σου.'}</div>`;
+      el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const x = +b.dataset.t; st.n -= x; st.log.push(`Εσύ: ${x} → μένουν ${st.n}`);
+        if (st.n === 0) { st.over = true; draw(); return win('Πήρες το τελευταίο σπίρτο. Ο κυρ Νίκος σού σφίγγει το χέρι.', 1200); }
+        let y = st.n % (it.k + 1); if (!y) y = 1 + Math.floor(st.R() * Math.min(it.k, st.n)); y = Math.min(y, st.n); st.n -= y; st.log.push(`Κυρ Νίκος: ${y} → μένουν ${st.n}`);
+        if (st.n === 0) { st.over = true; S.wrong++; fb('Ο κυρ Νίκος πήρε το τελευταίο. Πάτα «Ξανά» και σκέψου τι αφήνεις στο τραπέζι.'); } draw(); });
+      if (el.querySelector('#nr')) el.querySelector('#nr').onclick = () => { S.ist.nim = null; INTER.nim(el, it); $('fbk').style.display = 'none'; }; }; draw(); },
+  rps: (el, it) => { const st = S.ist.rps = S.ist.rps || { r: 0, w: 0, l: 0, log: [], start: Math.floor(Math.random() * 3) };
+    const draw = () => { el.innerHTML = `<div class="live"><span>Γύρος <b>${Math.min(st.r + 1, it.rounds)}</b> / ${it.rounds}</span><span>Νίκες: <b>${st.w}</b></span><span>Ήττες: <b>${st.l}</b></span></div>
+      <div class="row">${st.r < it.rounds ? RPS.map((n, i) => `<button class="btn bigch" data-m="${i}" title="${n}">${n}</button>`).join('') : '<button class="btn" id="rr">↺ Ξανά</button>'}</div><div class="plog">${st.log.join('<br>') || 'Διάλεξε την κίνησή σου.'}</div>`;
+      el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const me = +b.dataset.m, bot = (st.start + st.r) % 3; st.r++; const res = BEATS(me, bot) ? 'νίκη' : BEATS(bot, me) ? 'ήττα' : 'ισοπαλία'; if (res === 'νίκη') st.w++; if (res === 'ήττα') st.l++;
+        st.log.unshift(`${st.r}. Εσύ ${RPS[me]} · ρομπότ ${RPS[bot]} → <b>${res}</b>`);
+        if (st.r >= it.rounds) { if (st.w >= it.need) { draw(); return win(`${st.w} νίκες στους ${it.rounds}. Βρήκες το μοτίβο του ρομπότ.`, 1200); } S.wrong++; fb(`${st.w} νίκες. Χρειάζονται ${it.need}. Πάτα «Ξανά».`); } draw(); });
+      if (el.querySelector('#rr')) el.querySelector('#rr').onclick = () => { S.ist.rps = null; INTER.rps(el, it); $('fbk').style.display = 'none'; }; }; draw(); },
+  pd: (el, it) => { const st = S.ist.pd = S.ist.pd || { me: [], op: [], s: 0, so: 0 }, R = rng('pd' + st.me.length);
+    const draw = () => { el.innerHTML = `<div class="live"><span>Αντίπαλος: <b>${esc(STRATS[it.opp].n)}</b></span><span>Γύρος <b>${Math.min(st.me.length + 1, it.rounds)}</b> / ${it.rounds}</span><span>Οι πόντοι σου: <b>${st.s}</b></span><span>Του αντιπάλου: <b>${st.so}</b></span></div>
+      <div class="row">${st.me.length < it.rounds ? '<button class="btn pri" data-m="C">🤝 Συνεργάζομαι</button><button class="btn" data-m="D">🗡 Προδίδω</button>' : '<button class="btn" id="pr0">↺ Ξανά</button>'}</div>
+      <div class="plog">${st.me.map((m, i) => `${i + 1}. Εσύ ${m === 'C' ? '🤝' : '🗡'} · αντίπαλος ${st.op[i] === 'C' ? '🤝' : '🗡'} → ${PDP[m + st.op[i]][0]} – ${PDP[m + st.op[i]][1]}`).reverse().join('<br>') || 'Διάλεξε την πρώτη σου κίνηση.'}</div>`;
+      el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const m = b.dataset.m, o = STRATS[it.opp].f(st.op, st.me, R); st.me.push(m); st.op.push(o); const p = PDP[m + o]; st.s += p[0]; st.so += p[1];
+        if (st.me.length >= it.rounds) { if (st.s >= it.need) { draw(); return win(`${st.s} πόντοι. Η εμπιστοσύνη πλήρωσε.`, 1200); } S.wrong++; fb(`${st.s} πόντοι· χρειάζονται ${it.need}. Τι έκανε ο αντίπαλος μετά από κάθε προδοσία σου;`); } draw(); });
+      if (el.querySelector('#pr0')) el.querySelector('#pr0').onclick = () => { S.ist.pd = null; INTER.pd(el, it); $('fbk').style.display = 'none'; }; }; draw(); }
+};
+function mixChart(M, p) { const f0 = q => M[0][0] * q + M[1][0] * (1 - q), f1 = q => M[0][1] * q + M[1][1] * (1 - q), P = n => Array.from({ length: 51 }, (_, i) => [i / 50, n(i / 50)]);
+  return lineChart([{ n: 'ο τερματοφύλακας βουτά αριστερά', c: '#1e40af', pts: P(f0) }, { n: 'ο τερματοφύλακας βουτά δεξιά', c: '#e08a1f', pts: P(f1) }], { ymin: .4, ymax: 1, xmin: 0, xmax: 1, xstep: .1, h: 230, xl: 'p', yf: y => fmt(y, 2), vlines: p != null ? [{ x: p, c: '#e11d48' }] : [] }) + (p != null ? `<div class="live"><span>γκολ αν βουτήξει αριστερά: <b>${fmt(f0(p), 3)}</b></span><span>αν βουτήξει δεξιά: <b>${fmt(f1(p), 3)}</b></span></div>` : ''); }
+
+/* ======================= ΠΡΟΒΟΛΕΣ ======================= */
+function renderView(v, el, it) { const V = VIEWS[v.k]; if (!V) { el.remove(); return; } V(v, el, it || {}); }
+const VIEWS = {
+  growth: (v, el) => { const st = S.ist.gw = S.ist.gw || { P: 1000, r: 5, n: 10 }; const draw = () => { const P = n => Array.from({ length: st.n + 1 }, (_, k) => k);
+      el.innerHTML = `<div class="vbar"><label>κεφάλαιο <input type="range" id="g1" min="100" max="5000" step="100" value="${st.P}"> <b>${money(st.P, 0)}</b></label><label>επιτόκιο <input type="range" id="g2" min="1" max="12" step="0.5" value="${st.r}"> <b>${fmt(st.r, 1)}%</b></label><label>χρόνια <input type="range" id="g3" min="1" max="40" step="1" value="${st.n}"> <b>${st.n}</b></label></div>` +
+        lineChart([{ n: 'απλός τόκος', c: '#1e40af', pts: P().map(k => [k, simpleI(st.P, st.r / 100, k)]) }, { n: 'ανατοκισμός', c: '#e08a1f', pts: P().map(k => [k, fv(st.P, st.r / 100, k)]) }], { xl: 'χρόνια', yf: y => fmt(y, 0) }) +
+        `<div class="live"><span>απλός: <b>${money(simpleI(st.P, st.r / 100, st.n))}</b></span><span>ανατοκισμός: <b>${money(fv(st.P, st.r / 100, st.n))}</b></span></div>`;
+      [['g1', 'P'], ['g2', 'r'], ['g3', 'n']].forEach(([id, k]) => el.querySelector('#' + id).onchange = el.querySelector('#' + id).oninput = e => { st[k] = +e.target.value; draw(); }); }; draw(); },
+  infl: (v, el) => { const st = S.ist.inf = S.ist.inf || { r: 3 }; const draw = () => { const pts = f => Array.from({ length: 21 }, (_, k) => [k, f(k)]);
+      el.innerHTML = `<div class="vbar"><label>πληθωρισμός <input type="range" id="i1" min="0" max="10" step="0.5" value="${st.r}"> <b>${fmt(st.r, 1)}%</b></label></div>` + lineChart([{ n: 'τιμή του καλαθιού', c: '#e11d48', pts: pts(k => fv(100, st.r / 100, k)) }, { n: 'τι αγοράζουν 100 € (σε σημερινά ευρώ)', c: '#1e40af', pts: pts(k => 100 / fv(1, st.r / 100, k)) }], { xl: 'χρόνια', yf: y => fmt(y, 0) });
+      el.querySelector('#i1').oninput = e => { st.r = +e.target.value; draw(); }; }; draw(); },
+  amort: (v, el) => { el.innerHTML = `<div style="max-height:300px;overflow:auto"><table class="dtab"><tr><th>Μήνας</th><th>Δόση</th><th>Τόκος</th><th>Κεφάλαιο</th><th>Υπόλοιπο</th></tr>${LOAN.rows.map(r => `<tr><td>${r.k}</td><td>${fmt(r.A, 2)}</td><td>${fmt(r.I, 2)}</td><td>${fmt(r.Pr, 2)}</td><td>${fmt(r.B, 2)}</td></tr>`).join('')}<tr><th>Σύνολο</th><th>${fmt(LOAN.total, 2)}</th><th>${fmt(r2(LOAN.rows.reduce((s, r) => s + r.I, 0)), 2)}</th><th>10.000</th><th></th></tr></table></div>`; },
+  card: (v, el) => { const pts = h => h.map((b, k) => [k, b]); el.innerHTML = lineChart([{ n: 'μόνο η ελάχιστη καταβολή', c: '#e11d48', pts: pts(CARD_MIN.hist) }, { n: '100 € τον μήνα', c: '#1e40af', pts: pts(CARD_FIX.hist) }], { xl: 'μήνες', yf: y => fmt(y, 0) }) +
+      `<table class="dtab"><tr><th></th><th>μήνες</th><th>σύνολο πληρωμών</th></tr><tr><td>ελάχιστη καταβολή</td><td>${CARD_MIN.months}</td><td>${money(CARD_MIN.paid)}</td></tr><tr><td>100 € τον μήνα</td><td>${CARD_FIX.months}</td><td>${money(CARD_FIX.paid)}</td></tr></table>`; },
+  pay: (v, el) => { el.innerHTML = payTable(MM(v.m)); },
+  mixv: (v, el) => { el.innerHTML = mixChart(v.M, mixP(v.M)); },
+  tourn: (v, el) => { const st = S.ist.tn = S.ist.tn || { on: TOUR_ALL.slice(), r: 10, res: null }; const draw = () => {
+      el.innerHTML = `<div class="vbar">${TOUR_ALL.map(k => `<label title="${esc(STRATS[k].d)}"><input type="checkbox" data-s="${k}" ${st.on.includes(k) ? 'checked' : ''}> ${esc(STRATS[k].n)}</label>`).join('')}</div><div class="vbar"><label>γύροι ανά αγώνα <select id="tr"><option ${st.r === 10 ? 'selected' : ''}>10</option><option ${st.r === 20 ? 'selected' : ''}>20</option><option ${st.r === 50 ? 'selected' : ''}>50</option></select></label><button class="btn pri" id="tgo">▶ Τρέξε το τουρνουά</button></div>` +
+        (st.res ? `<table class="dtab"><tr><th>θέση</th><th>έμπορος</th><th>πόντοι</th><th>πώς παίζει</th></tr>${st.res.map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(STRATS[x.k].n)}</b></td><td>${x.s}</td><td style="font-size:13px">${esc(STRATS[x.k].d)}</td></tr>`).join('')}</table>` : '<p class="muted" style="font-size:13px">Διάλεξε εμπόρους και πάτα «Τρέξε». Κάθε έμπορος παίζει έναν αγώνα με κάθε άλλον.</p>');
+      el.querySelectorAll('[data-s]').forEach(c => c.onchange = () => { const k = c.dataset.s; st.on = c.checked ? TOUR_ALL.filter(x => st.on.includes(x) || x === k) : st.on.filter(x => x !== k); st.res = null; draw(); });
+      el.querySelector('#tr').onchange = e => { st.r = +e.target.value; st.res = null; draw(); };
+      el.querySelector('#tgo').onclick = () => { if (st.on.length < 2) { toast('Χρειάζονται τουλάχιστον δύο έμποροι.'); return; } st.res = tournament(st.on, st.r); draw(); }; }; draw(); },
+  ev: (v, el) => { const st = S.ist.ev = S.ist.ev || { n: 0, won: 0 }; const draw = () => { el.innerHTML = `<div class="vbar">${[10, 100, 10000].map(k => `<button class="btn pri" data-k="${k}">Αγόρασε ${k.toLocaleString('el-GR')}</button>`).join('')}<button class="btn" id="e0">↺</button></div>` +
+        `<div class="live"><span>λαχεία: <b>${st.n.toLocaleString('el-GR')}</b></span><span>κόστος: <b>${money(st.n * 2, 0)}</b></span><span>κέρδη: <b>${money(st.won, 0)}</b></span>${st.n ? `<span>μέσο αποτέλεσμα ανά λαχείο: <b>${money((st.won - 2 * st.n) / st.n)}</b></span>` : ''}</div>`;
+      el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { for (let i = 0; i < +b.dataset.k; i++) { const u = Math.random(); st.won += u < .001 ? 500 : u < .011 ? 20 : 0; st.n++; } draw(); }); el.querySelector('#e0').onclick = () => { st.n = 0; st.won = 0; draw(); }; }; draw(); },
+  boxes: (v, el) => { const st = S.ist.bx = S.ist.bx || { res: null }; const draw = () => { el.innerHTML = `<div class="vbar"><button class="btn pri" id="b1">▶ 1.000 παίκτες ανοίγουν κουτιά μέχρι να βρουν το σκιν</button></div>` + (st.res ? histBars(st.res, 20, { min: 0, max: 200, xstep: 25, xf: v => fmt(v, 0), marks: [{ x: 50, c: '#e11d48', t: 'μέσος όρος 50' }] }) + `<div class="live"><span>το βρήκαν μέσα σε 50 κουτιά: <b>${fmt(st.res.filter(x => x <= 50).length / 10, 1)}%</b></span><span>χρειάστηκαν πάνω από 100: <b>${fmt(st.res.filter(x => x > 100).length / 10, 1)}%</b></span></div>` : '');
+      el.querySelector('#b1').onclick = () => { st.res = Array.from({ length: 1000 }, () => { let k = 1; while (Math.random() >= .02) k++; return k; }); draw(); }; }; draw(); },
+  port: (v, el) => { const st = S.ist.pt = S.ist.pt || { k: 1, res: null }; const draw = () => { el.innerHTML = `<div class="vbar"><label>σε πόσες ανεξάρτητες μετοχές μοιράζεις τα χρήματα <select id="pk">${[1, 2, 10].map(k => `<option ${st.k === k ? 'selected' : ''}>${k}</option>`).join('')}</select></label><button class="btn pri" id="p1">▶ 1.000 επενδυτές, ένας χρόνος</button></div>` +
+        (st.res ? histBars(st.res, 30, { min: -10, max: 20, xstep: 5, xf: v => fmt(v, 0) + '%', marks: [{ x: 5, c: '#e11d48', t: 'μέσος 5%' }] }) + `<div class="live"><span>μέση απόδοση: <b>${fmt(st.res.reduce((a, b) => a + b, 0) / st.res.length, 1)}%</b></span><span>τυπική απόκλιση: <b>${fmt(sdev(st.res), 1)}%</b></span><span>έχασαν χρήματα: <b>${fmt(st.res.filter(x => x < 0).length / 10, 1)}%</b></span></div>` : '');
+      el.querySelector('#pk').onchange = e => { st.k = +e.target.value; st.res = null; draw(); };
+      el.querySelector('#p1').onclick = () => { st.res = Array.from({ length: 1000 }, () => { let s = 0; for (let i = 0; i < st.k; i++) s += Math.random() < .5 ? 20 : -10; return s / st.k; }); draw(); }; }; draw(); },
+  mc: (v, el) => { const st = S.ist.mc = S.ist.mc || { res: null }; const draw = () => { let h = '<div class="vbar"><button class="btn pri" id="m1">▶ 1.000 επενδυτές, 10 χρόνια</button></div>';
+      if (st.res) { const fin = st.res.map(p => p[10]).sort((a, b) => a - b), mean = fin.reduce((a, b) => a + b, 0) / fin.length, med = (fin[499] + fin[500]) / 2;
+        h += lineChart(st.res.slice(0, 40).map(p => ({ c: '#1e40af', w: 1.2, op: .35, pts: p.map((x, k) => [k, Math.min(x, 6000)]) })), { xl: 'χρόνια', ymax: 6000, yf: y => fmt(y, 0) }) + `<div class="live"><span>μέση περιουσία: <b>${money(mean, 0)}</b></span><span>διάμεσος: <b>${money(med, 0)}</b></span><span>έχασαν χρήματα: <b>${fmt(fin.filter(x => x < 1000).length / 10, 1)}%</b></span></div><p class="muted" style="font-size:12.5px;margin:0">Φαίνονται οι πρώτες 40 διαδρομές· όσες ξεφεύγουν πάνω από τα 6.000 € κόβονται.</p>`; }
+      el.innerHTML = h; el.querySelector('#m1').onclick = () => { st.res = Array.from({ length: 1000 }, () => { const p = [1000]; for (let k = 0; k < 10; k++) p.push(Math.min(p[k] * (Math.random() < .5 ? VOL.up : VOL.dn), 1e9)); return p; }); draw(); }; }; draw(); }
+};
+
+/* ======================= ΕΡΓΑΣΤΗΡΙΟ ======================= */
+const LABT = [['calc', '💶 Αποταμίευση και ανατοκισμός'], ['loan', '🚗 Δάνειο'], ['game', '⚖️ Αναλυτής παιγνίων'], ['tour', '🏆 Τουρνουά']];
+function renderLList() { $('list').innerHTML = `<button class="btn close" onclick="document.getElementById('app').classList.remove('showlist')">✕ Κλείσιμο</button><h3>🧪 Εργαστήριο</h3><p class="muted" style="font-size:13px">Εργαλεία για δικούς σου υπολογισμούς: δικοί σου αριθμοί, δικά σου παιχνίδια.</p>
+  ${LABT.map(([k, n]) => `<div class="it${S.lt === k ? ' on' : ''}" data-t="${k}"><span class="nm">${n.split(' ')[0]}</span><div><b>${n.split(' ').slice(1).join(' ')}</b></div></div>`).join('')}`;
+  $('list').querySelectorAll('[data-t]').forEach(d => d.onclick = () => { S.lt = d.dataset.t; S.ist = {}; renderLList(); renderLab(); $('app').classList.remove('showlist'); }); }
+function renderLab() { const W = $('work'); $('task').innerHTML = `<h2>🧪 ${LABT.find(x => x[0] === S.lt)[1]}</h2>`;
+  if (S.lt === 'calc') { const st = S.ist.lc = S.ist.lc || { P: 1000, A: 50, r: 4, n: 10, f: 12 };
+    const draw = () => { const rp = st.r / 100 / st.f, N = st.n * st.f, pts = Array.from({ length: st.n + 1 }, (_, y) => { const m = y * st.f; return [y, st.P * Math.pow(1 + rp, m) + fvAnn(st.A, rp, m)]; }), dep = Array.from({ length: st.n + 1 }, (_, y) => [y, st.P + st.A * y * st.f]), F = pts[st.n][1], D = dep[st.n][1];
+      W.innerHTML = `<div class="panel"><div class="vbar"><label>αρχικό ποσό <input type="number" id="c1" value="${st.P}" min="0" style="width:90px"> €</label><label>κατάθεση κάθε περιόδου <input type="number" id="c2" value="${st.A}" min="0" style="width:80px"> €</label><label>ετήσιο επιτόκιο <input type="number" id="c3" value="${st.r}" step="0.1" style="width:70px"> %</label><label>χρόνια <input type="number" id="c4" value="${st.n}" min="1" max="60" style="width:60px"></label>
+        <label>ανατοκισμός <select id="c5">${[[1, 'ετήσιος'], [4, 'ανά τρίμηνο'], [12, 'μηνιαίος'], [365, 'ημερήσιος']].map(([v, t]) => `<option value="${v}" ${st.f === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+        ${lineChart([{ n: 'λογαριασμός', c: '#e08a1f', pts }, { n: 'ό,τι κατέθεσες', c: '#1e40af', pts: dep }], { xl: 'χρόνια', yf: y => fmt(y, 0) })}
+        <div class="live"><span>τελικό ποσό: <b>${money(F)}</b></span><span>καταθέσεις: <b>${money(D)}</b></span><span>τόκοι: <b>${money(F - D)}</b></span><span>διπλασιασμός αρχικού (αν δεν καταθέτεις): <b>${st.r > 0 ? fmt(Math.log(2) / Math.log(1 + st.r / 100), 1) + ' χρόνια' : '—'}</b></span></div></div>`;
+      [['c1', 'P'], ['c2', 'A'], ['c3', 'r'], ['c4', 'n'], ['c5', 'f']].forEach(([id, k]) => $(id).onchange = e => { const x = +e.target.value; if (Number.isFinite(x) && x >= 0) { st[k] = k === 'n' ? Math.max(1, Math.min(60, Math.round(x))) : x; } setTimeout(draw, 0); }); }; draw(); return; }
+  if (S.lt === 'loan') { const st = S.ist.ll = S.ist.ll || { P: 10000, r: 6, n: 24 };
+    const draw = () => { const L = amort(st.P, st.r / 1200, st.n), I = r2(L.total - st.P);
+      W.innerHTML = `<div class="panel"><div class="vbar"><label>ποσό <input type="number" id="l1" value="${st.P}" min="100" style="width:100px"> €</label><label>ετήσιο επιτόκιο <input type="number" id="l2" value="${st.r}" step="0.1" min="0" style="width:70px"> %</label><label>μήνες <input type="number" id="l3" value="${st.n}" min="1" max="480" style="width:70px"></label></div>
+        <div class="live"><span>μηνιαία δόση: <b>${money(L.A)}</b></span><span>σύνολο πληρωμών: <b>${money(L.total)}</b></span><span>τόκοι: <b>${money(I)}</b> (${fmt(I / st.P * 100, 1)}% του δανείου)</span></div>
+        ${lineChart([{ n: 'τόκος της δόσης', c: '#e11d48', pts: L.rows.map(r => [r.k, r.I]) }, { n: 'κεφάλαιο της δόσης', c: '#1e40af', pts: L.rows.map(r => [r.k, r.Pr]) }], { xl: 'μήνας', h: 220, yf: y => fmt(y, 0) })}
+        <div style="max-height:280px;overflow:auto"><table class="dtab"><tr><th>Μήνας</th><th>Δόση</th><th>Τόκος</th><th>Κεφάλαιο</th><th>Υπόλοιπο</th></tr>${L.rows.map(r => `<tr><td>${r.k}</td><td>${fmt(r.A, 2)}</td><td>${fmt(r.I, 2)}</td><td>${fmt(r.Pr, 2)}</td><td>${fmt(r.B, 2)}</td></tr>`).join('')}</table></div></div>`;
+      [['l1', 'P'], ['l2', 'r'], ['l3', 'n']].forEach(([id, k]) => $(id).onchange = e => { const x = +e.target.value; if (Number.isFinite(x) && x >= 0) st[k] = k === 'n' ? Math.max(1, Math.min(480, Math.round(x))) : k === 'P' ? Math.max(100, x) : x; setTimeout(draw, 0); }); }; draw(); return; }
+  if (S.lt === 'game') { const st = S.ist.lg = S.ist.lg || DC(store.get('ag.labgame', MATS.SHOPS));
+    const draw = () => { const n = st.A.length, m = st.A[0].length, ne = nashPure(st.A, st.B), dr = dominantRow(st.A), dc = dominantCol(st.B);
+      W.innerHTML = `<div class="panel"><div class="vbar"><label>παίκτης γραμμών <input id="gn1" value="${esc(st.rn)}" style="width:110px"></label><label>παίκτης στηλών <input id="gn2" value="${esc(st.cn)}" style="width:110px"></label><label>μέγεθος <select id="gsz">${['2×2', '2×3', '3×2', '3×3'].map(z => `<option ${z === n + '×' + m ? 'selected' : ''}>${z}</option>`).join('')}</select></label>
+        <label>έτοιμο <select id="gpre"><option value="">—</option>${Object.keys(MATS).map(k => `<option value="${k}">${esc(MATS[k].rn)} / ${esc(MATS[k].cn)}</option>`).join('')}<option value="PD">Δίλημμα του φυλακισμένου</option></select></label></div>
+        <table class="pmat"><tr><th></th>${st.C.map((c, j) => `<th><input data-cl="${j}" value="${esc(c)}" style="width:90px"></th>`).join('')}</tr>${st.A.map((r, i) => `<tr><th><input data-rl="${i}" value="${esc(st.R[i])}" style="width:90px"></th>${r.map((v, j) => `<td><input class="tbin" style="width:52px" data-a="${i},${j}" value="${fmt(v, 2)}"> , <input class="tbin" style="width:52px" data-b="${i},${j}" value="${fmt(st.B[i][j], 2)}"></td>`).join('')}</tr>`).join('')}</table>
+        <h4 style="margin:10px 0 4px">Ανάλυση</h4>${payTable(st, { ne: true })}
+        <ul style="font-size:14.5px"><li>Κυρίαρχη στρατηγική για ${esc(st.rn)}: <b>${dr >= 0 ? esc(st.R[dr]) : 'καμία'}</b></li><li>Κυρίαρχη στρατηγική για ${esc(st.cn)}: <b>${dc >= 0 ? esc(st.C[dc]) : 'καμία'}</b></li>
+        <li>Ισορροπίες Nash (καθαρές), με πορτοκαλί περίγραμμα: <b>${ne.length ? ne.map(k => { const [i, j] = k.split(',').map(Number); return esc(st.R[i] + ' – ' + st.C[j]); }).join(', ') : 'καμία· δοκίμασε μικτές στρατηγικές'}</b></li>
+        ${n === 2 && m === 2 && !ne.length ? (() => { const p = (st.B[1][1] - st.B[1][0]) / ((st.B[0][0] - st.B[1][0]) - (st.B[0][1] - st.B[1][1])), q = (st.A[1][1] - st.A[0][1]) / ((st.A[0][0] - st.A[0][1]) - (st.A[1][0] - st.A[1][1])); return Number.isFinite(p) && Number.isFinite(q) && p >= 0 && p <= 1 && q >= 0 && q <= 1 ? `<li>Μικτή ισορροπία: ${esc(st.rn)} παίζει «${esc(st.R[0])}» με πιθανότητα <b>${fmt(p, 3)}</b>, ${esc(st.cn)} παίζει «${esc(st.C[0])}» με πιθανότητα <b>${fmt(q, 3)}</b>.</li>` : ''; })() : ''}</ul></div>`;
+      const save = () => { store.put('ag.labgame', st); setTimeout(draw, 0); };
+      $('gn1').onchange = e => { st.rn = e.target.value || 'Γραμμές'; save(); }; $('gn2').onchange = e => { st.cn = e.target.value || 'Στήλες'; save(); };
+      W.querySelectorAll('[data-rl]').forEach(x => x.onchange = () => { st.R[+x.dataset.rl] = x.value || '?'; save(); }); W.querySelectorAll('[data-cl]').forEach(x => x.onchange = () => { st.C[+x.dataset.cl] = x.value || '?'; save(); });
+      W.querySelectorAll('[data-a],[data-b]').forEach(x => x.onchange = () => { const v = parseAmt(x.value); if (v === null) { x.classList.add('no'); return; } const [i, j] = (x.dataset.a || x.dataset.b).split(',').map(Number); (x.dataset.a ? st.A : st.B)[i][j] = v; save(); });
+      $('gsz').onchange = e => { const [a, b] = e.target.value.split('×').map(Number), mk = (M) => Array.from({ length: a }, (_, i) => Array.from({ length: b }, (_, j) => (M[i] && M[i][j] != null) ? M[i][j] : 0)); st.A = mk(st.A); st.B = mk(st.B); st.R = Array.from({ length: a }, (_, i) => st.R[i] || 'Γ' + (i + 1)); st.C = Array.from({ length: b }, (_, j) => st.C[j] || 'Σ' + (j + 1)); save(); };
+      $('gpre').onchange = e => { const k = e.target.value; if (!k) return; Object.assign(st, DC(k === 'PD' ? { A: [[3, 0], [5, 1]], B: [[3, 5], [0, 1]], R: ['συνεργάζομαι', 'προδίδω'], C: ['συνεργάζομαι', 'προδίδω'], rn: 'Παίκτης 1', cn: 'Παίκτης 2' } : MATS[k])); save(); }; }; draw(); return; }
+  if (S.lt === 'tour') { W.innerHTML = '<div class="panel" id="ltv"></div>'; VIEWS.tourn({}, $('ltv')); } }
+
+/* ======================= Η ΑΓΟΡΑ ΜΟΥ & ΤΟ ΑΛΜΠΟΥΜ ======================= */
+function renderCList() { const { r, nx } = rankOf(S.pts);
+  $('list').innerHTML = `<button class="btn close" onclick="document.getElementById('app').classList.remove('showlist')">✕ Κλείσιμο</button><h3>🏪 Η αγορά μου</h3>
+   <div class="rank"><b>🎖 ${r[1]}</b><div style="font-size:13px;opacity:.85">${S.pts} νομίσματα${nx ? ` · επόμενος τίτλος «${nx[1]}» στα ${nx[0]}` : ' · ο ανώτερος τίτλος'}</div><div class="bar"><div style="width:${nx ? Math.round((S.pts - r[0]) / (nx[0] - r[0]) * 100) : 100}%"></div></div></div>
+   <p style="font-size:13.5px">Μαγαζιά: <b>${Object.keys(S.city).length}</b> / ${Object.keys(CITY).length}<br>Κάρτες στρατηγικής: <b>${Object.keys(S.album).length}</b> / ${Object.keys(CARDS).length}</p>
+   <p class="muted" style="font-size:12.5px">Κάθε δραστηριότητα ανοίγει ένα μαγαζί στην αγορά σου. Οι στρατηγικές δίνουν και μια κάρτα στο άλμπουμ.</p>
+   <div class="mybar"><button class="btn" id="bPr">🖨 Εκτύπωση</button></div><p class="muted" style="font-size:12px"><a href="#" id="bResetAll">μηδενισμός προόδου</a></p>`;
+  bindListCommon(); $('bPr').onclick = () => window.print(); }
+function renderCity() { $('task').innerHTML = `<h2>🏪 Η Αγοράπολη μου</h2><div class="tabs2"><button data-t="c" class="${S.ct === 'c' ? 'on' : ''}">🏪 Η αγορά</button><button data-t="a" class="${S.ct === 'a' ? 'on' : ''}">🃏 Άλμπουμ στρατηγικών</button></div>`;
+  $('task').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.ct = b.dataset.t; renderCity(); });
+  if (S.ct === 'a') { $('work').innerHTML = `<p class="muted">Κάθε κάρτα είναι μια ιδέα της θεωρίας παιγνίων. Την κερδίζεις όταν ολοκληρώσεις τη δραστηριότητα στρατηγικής.</p><div class="scards">${Object.entries(CARDS).map(([k, c]) => { const a = ACTS.find(x => x.strat === k && !x.mine);
+      return S.album[k] ? `<div class="kc"><span class="i">${c.ico}</span><b>${esc(c.n)}</b><small style="display:block;margin-top:4px">${esc(c.d)}</small><small class="muted">από «${esc(a ? a.title : '')}» · ${S.album[k]}</small></div>` : `<div class="kc lock"><span class="i">🔒</span><b>${esc(c.n)}</b><small>Κερδίζεται με: ${esc(a ? a.title : '—')}</small></div>`; }).join('')}</div>`; return; }
+  let s = `<rect x="0" y="0" width="660" height="460" rx="14" fill="#eef2fb"/>`;
+  for (let r = 0; r < 4; r++) s += `<rect x="10" y="${100 + r * 108}" width="640" height="14" rx="7" fill="#d9deea"/>`; for (let c = 0; c < 6; c++) s += `<rect x="${106 + c * 108}" y="10" width="10" height="440" rx="5" fill="#e2e6f0"/>`;
+  Object.entries(CITY).forEach(([k, c]) => { const on = S.city[k], x = c.x, y = c.y; s += on ? `<path d="M${x - 34},${y - 10} L${x},${y - 34} L${x + 34},${y - 10} Z" fill="#1e40af"/><rect x="${x - 30}" y="${y - 10}" width="60" height="38" rx="4" fill="#fff" stroke="#1e40af" stroke-width="2"/>${tx(x, y + 18, c.ico, 'text-anchor="middle" font-size="22"')}${tx(x, y + 44, esc(c.n), `text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e2f6b" stroke="#eef2fb" stroke-width="3" paint-order="stroke" ${FONT}`)}`
+      : `<rect x="${x - 30}" y="${y - 10}" width="60" height="38" rx="4" fill="none" stroke="#a9bcea" stroke-dasharray="4 3"/>${tx(x, y + 14, '🔒', 'text-anchor="middle" font-size="14" opacity=".5"')}`; });
+  $('work').innerHTML = `<div class="panel citymap">${sv(660, 460, s)}</div><div class="live"><span>μαγαζιά: <b>${Object.keys(S.city).length}</b> / ${Object.keys(CITY).length}</span><span>νομίσματα: <b>${S.pts}</b></span><span>κάρτες: <b>${Object.keys(S.album).length}</b> / ${Object.keys(CARDS).length}</span></div>
+   <div class="cardg" style="margin-top:10px">${Object.entries(CITY).map(([k, c]) => { const a = ACTS.find(x => x.card === k && !x.mine); return S.city[k] ? `<div class="kc"><span class="i">${c.ico}</span><b>${esc(c.n)}</b><small>από «${esc(a ? a.title : '')}» · ${S.city[k]}</small></div>` : `<div class="kc lock"><span class="i">🔒</span><b>${esc(c.n)}</b><small>Ανοίγει με: ${esc(a ? a.title : '—')}</small></div>`; }).join('')}</div>`; }
+
+/* ======================= ΟΙ ΔΙΚΕΣ ΜΟΥ ΔΡΑΣΤΗΡΙΟΤΗΤΕΣ ======================= */
+const myDefs = () => store.get('ag.mine', []), saveDefs = L => store.put('ag.mine', L);
+const MT = ['num', 'mcq', 'word', 'nash'];
+/* πίνακας: μία γραμμή ανά στρατηγική γραμμών, κελιά με «;», σε κάθε κελί «κέρδος γραμμών / κέρδος στηλών» */
+function parseMat(d) { const t = String(d.mat || '').trim(); if (!t) return null; const rows = t.split('\n').map(r => r.trim()).filter(Boolean); if (rows.length < 2 || rows.length > 3) return { err: 'Ο πίνακας θέλει 2 ή 3 γραμμές.' };
+  const A = [], B = []; for (const r of rows) { const cells = r.split(';').map(c => c.trim()).filter(Boolean); if (cells.length < 2 || cells.length > 3) return { err: 'Κάθε γραμμή θέλει 2 ή 3 κελιά χωρισμένα με «;».' }; const ra = [], rb = [];
+    for (const c of cells) { const p = c.split('/'); if (p.length !== 2) return { err: `Το κελί «${c}» πρέπει να είναι της μορφής «3 / 5».` }; const x = parseAmt(p[0]), y = parseAmt(p[1]); if (x === null || y === null) return { err: `Το κελί «${c}» δεν έχει αριθμούς.` }; ra.push(x); rb.push(y); } A.push(ra); B.push(rb); }
+  if (A.some(r => r.length !== A[0].length)) return { err: 'Όλες οι γραμμές πρέπει να έχουν τον ίδιο αριθμό κελιών.' };
+  const lab = (s, n, p) => { const L = String(s || '').split(',').map(x => x.trim()).filter(Boolean); return Array.from({ length: n }, (_, i) => L[i] || p + (i + 1)); };
+  return { A, B, R: lab(d.rl, A.length, 'Γ'), C: lab(d.cl, A[0].length, 'Σ'), rn: (d.rn || 'Παίκτης 1').trim(), cn: (d.cn || 'Παίκτης 2').trim() }; }
+const myGraph = parseMat;
+function toItem(it, G) { const o = { t: it.t, q: it.q, h: (it.h || []).filter(Boolean) };
+  if (G && it.t !== 'nash') o.view = { k: 'pay', m: 'my' }; if (it.t === 'nash') o.m = 'my';
+  if (it.t === 'num') { o.ans = +tryEv(numNorm(it.ans), {}).v; const tl = parseFloat(String(it.tol || '').replace(',', '.')); if (Number.isFinite(tl)) o.tol = tl; }
+  if (it.t === 'word') o.ans = it.ans; if (it.t === 'mcq') { o.o = it.o; o.why = it.o.map(() => ''); } return o; }
+function installMine() { for (let i = ACTS.length - 1; i >= 0; i--) if (ACTS[i].mine) ACTS.splice(i, 1);
+  myDefs().forEach(d => { try { const G = myGraph(d), g = G && !G.err ? G : null; ACTS.push({ id: d.id, sec: d.sec, lv: d.lv, card: '', title: d.title, intro: d.intro || '', mine: true, def: d, mats: g ? { my: g } : {}, items: d.items.map(it => toItem(it, g)) }); } catch (e) { } }); }
+function validItem(it, n, G) { const p = `Στοιχείο ${n}: `; if (!MT.includes(it.t)) return p + 'άγνωστο είδος.'; if (!String(it.q || '').trim()) return p + 'γράψε την εκφώνηση.';
+  if (it.t === 'num') { const r = tryEv(numNorm(it.ans || ''), {}); if (r.err || !Number.isFinite(+r.v)) return p + 'η σωστή απάντηση πρέπει να είναι αριθμός ή πράξη.'; }
+  if (it.t === 'word' && !String(it.ans || '').trim()) return p + 'γράψε τη σωστή απάντηση.';
+  if (it.t === 'mcq' && (it.o || []).filter(Boolean).length < 2) return p + 'χρειάζονται τουλάχιστον δύο επιλογές.';
+  if (it.t === 'nash') { if (!G || G.err) return p + 'η ερώτηση «βρες την ισορροπία» θέλει πίνακα κερδών: γράψε τον πρώτα.'; if (!nashPure(G.A, G.B).length) return p + 'ο πίνακας δεν έχει καθαρή ισορροπία Nash, άρα η ερώτηση δεν έχει απάντηση. Άλλαξε κάποιο κέρδος.'; }
+  return true; }
+function validDef(d) { if (!d || !d.title) return 'Γράψε τίτλο.'; if (!SECN[d.sec]) return 'Άγνωστη ενότητα.'; if (!Array.isArray(d.items) || !d.items.length) return 'Χρειάζεται τουλάχιστον ένα στοιχείο.';
+  const G = myGraph(d); if (G && G.err) return 'Πίνακας: ' + G.err; for (let j = 0; j < d.items.length; j++) { const r = validItem(d.items[j], j + 1, G); if (r !== true) return r; } return true; }
+function startAuthor(def) { const d = def ? DC(def) : { id: 'my' + Date.now().toString(36), title: '', lv: 'G', sec: SECN[S.sec] ? S.sec : 'a', intro: '', mat: '', rn: '', cn: '', rl: '', cl: '', items: [{ t: 'num', q: '', ans: '', h: [] }] };
+  const itemHTML = (it, j) => `<fieldset data-j="${j}"><legend>Στοιχείο ${j + 1}</legend><div class="af"><label>Είδος <select data-f="t">${MT.map(k => `<option value="${k}" ${it.t === k ? 'selected' : ''}>${TYN[k]}</option>`).join('')}</select></label><button class="btn" data-del="${j}" type="button" style="align-self:flex-end">🗑</button></div>
+    <label>Εκφώνηση <input data-f="q" value="${esc(it.q || '')}"></label>
+    ${it.t === 'num' ? `<div class="af"><label>Σωστή απάντηση <input data-f="ans" value="${esc(it.ans == null ? '' : it.ans)}"></label><label>Ανοχή (π.χ. 0,05) <input data-f="tol" value="${esc(it.tol || '')}" style="width:90px"></label></div>` : ''}
+    ${it.t === 'word' ? `<label>Σωστή απάντηση (λέξη) <input data-f="ans" value="${esc(it.ans || '')}"></label>` : ''}
+    ${it.t === 'nash' ? '<p class="muted" style="font-size:13px;margin:4px 0">Η σωστή απάντηση (οι ισορροπίες Nash) βγαίνει αυτόματα από τον πίνακα.</p>' : ''}
+    ${it.t === 'mcq' ? `<label>Επιλογές, μία ανά γραμμή· η πρώτη είναι η σωστή <textarea data-f="o" rows="3">${esc((it.o || []).join('\n'))}</textarea></label>` : ''}
+    ${it.t !== 'mcq' ? `<label>Βοήθειες, μία ανά γραμμή <textarea data-f="h" rows="2">${esc((it.h || []).join('\n'))}</textarea></label>` : ''}</fieldset>`;
+  const rd = () => ({ mat: $('aE').value, rn: $('aRn').value, cn: $('aCn').value, rl: $('aRl').value, cl: $('aCl').value });
+  const pv = () => { const G = myGraph(rd()); $('aPv').innerHTML = !G ? '<span class="muted">Χωρίς πίνακα: οι ερωτήσεις θα εμφανίζονται μόνο με κείμενο.</span>' : G.err ? `<div class="cmt no">${esc(G.err)}</div>` : payTable(G, { ne: true }) + `<span class="muted" style="font-size:12.5px">Ισορροπίες Nash (πορτοκαλί περίγραμμα): ${nashPure(G.A, G.B).length}</span>`; };
+  const draw = () => { openMod(`<h2>✏️ ${def ? 'Επεξεργασία' : 'Νέα'} δραστηριότητα</h2><div class="author">
+    <div class="af"><label>Τίτλος <input id="aT" value="${esc(d.title)}"></label><label>Βαθμίδα <select id="aL">${Object.entries(LVN).map(([k, v]) => `<option value="${k}" ${d.lv === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label><label>Ενότητα <select id="aS">${Object.entries(SECN).map(([k, v]) => `<option value="${k}" ${d.sec === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>
+    <label>Εισαγωγή <textarea id="aI" rows="2">${esc(d.intro)}</textarea></label>
+    <label>Πίνακας κερδών (προαιρετικά): μία γραμμή για κάθε επιλογή του πρώτου παίκτη, κελιά χωρισμένα με «;», σε κάθε κελί «κέρδος πρώτου / κέρδος δεύτερου». Π.χ.<br><code>3 / 3 ; 0 / 5</code><br><code>5 / 0 ; 1 / 1</code> <textarea id="aE" rows="3">${esc(d.mat || '')}</textarea></label>
+    <div class="af"><label>Πρώτος παίκτης <input id="aRn" value="${esc(d.rn || '')}" placeholder="π.χ. Άλφα"></label><label>Οι επιλογές του (με κόμμα) <input id="aRl" value="${esc(d.rl || '')}" placeholder="π.χ. ψηλή, χαμηλή"></label></div>
+    <div class="af"><label>Δεύτερος παίκτης <input id="aCn" value="${esc(d.cn || '')}" placeholder="π.χ. Βήτα"></label><label>Οι επιλογές του (με κόμμα) <input id="aCl" value="${esc(d.cl || '')}" placeholder="π.χ. ψηλή, χαμηλή"></label></div><div id="aPv"></div>
+    <div id="aItems">${d.items.map(itemHTML).join('')}</div>
+    <div class="row"><button class="btn" id="aAdd" type="button">➕ Στοιχείο</button></div><div id="aErr"></div>
+    <div class="row sv"><button class="btn pri" id="aSave">💾 Αποθήκευση</button>${def ? '<button class="btn" id="aDel">🗑 Διαγραφή</button>' : ''}<button class="btn" id="aX">Άκυρο</button></div></div>`);
+    pv(); ['aE', 'aRn', 'aCn', 'aRl', 'aCl'].forEach(id => $(id).oninput = pv);
+    const collect = () => { d.title = $('aT').value.trim(); d.lv = $('aL').value; d.sec = $('aS').value; d.intro = $('aI').value.trim(); Object.assign(d, rd()); d.mat = d.mat.trim();
+      $('aItems').querySelectorAll('fieldset').forEach(fs => { const it = d.items[+fs.dataset.j]; fs.querySelectorAll('[data-f]').forEach(el => { const f = el.dataset.f; it[f] = (f === 'h' || f === 'o') ? el.value.split('\n').map(s => s.trim()).filter(Boolean) : el.value; }); }); };
+    $('aItems').querySelectorAll('[data-f="t"]').forEach(s => s.onchange = () => { collect(); draw(); });
+    $('aItems').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { collect(); d.items.splice(+b.dataset.del, 1); draw(); });
+    $('aAdd').onclick = () => { collect(); d.items.push({ t: 'mcq', q: '', o: [], h: [] }); draw(); }; $('aX').onclick = close; if ($('aDel')) $('aDel').onclick = () => deleteMine(d.id);
+    $('aSave').onclick = () => { collect(); const err = validDef(d); if (err !== true) { $('aErr').innerHTML = `<div class="cmt no">${esc(err)}</div>`; return; }
+      const L = myDefs(), i = L.findIndex(x => x.id === d.id); if (i >= 0) L[i] = d; else L.push(d); saveDefs(L); installMine(); delete S.done[d.id]; saveAll(); close(); toast('💾 Αποθηκεύτηκε.'); S.sec = d.sec; store.put('ag.sec', S.sec); S.act = null; go(); loadAct(ACTS.find(a => a.id === d.id)); }; };
+  draw(); }
+function deleteMine(id) { if (!confirm('Να διαγραφεί οριστικά;')) return; saveDefs(myDefs().filter(d => d.id !== id)); installMine(); delete S.done[id]; saveAll(); S.act = null; close(); go(); }
+function exportDefs(A, name) { const blob = new Blob([JSON.stringify({ efarmogi: 'agorapoli', ekdosi: 1, drastiriotites: A }, null, 1)], { type: 'application/json' }); const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast(`⬇ Εξήχθησαν ${A.length}.`); }
+function importDefs(txt) { let o; try { o = JSON.parse(txt); } catch (e) { toast('Το αρχείο δεν είναι έγκυρο .json.'); return; }
+  if (!o || o.efarmogi !== 'agorapoli' || !Array.isArray(o.drastiriotites)) { toast('Αυτό το αρχείο δεν είναι από τη «Αγοράπολη».'); return; }
+  const L = myDefs(); let n = 0, bad = 0; o.drastiriotites.forEach(d => { if (validDef(d) !== true) { bad++; return; } if (L.some(x => x.id === d.id)) d.id = 'my' + Date.now().toString(36) + n; L.push(d); n++; });
+  saveDefs(L); installMine(); close(); toast(`⬆ Εισήχθησαν ${n}${bad ? ` · ${bad} απορρίφθηκαν γιατί είχαν λάθη` : ''}.`); go(); }
+function myModal() { const L = myDefs();
+  openMod(`<h2>📁 Οι δικές μου δραστηριότητες</h2>${L.length ? `<table><tr><th>Τίτλος</th><th>Βαθμίδα</th><th>Ενότητα</th><th></th></tr>${L.map(d => `<tr><td>${esc(d.title)}</td><td>${LVN[d.lv]}</td><td>${SECN[d.sec]}</td><td style="white-space:nowrap"><button class="btn" data-ed="${d.id}">✏️</button> <button class="btn" data-ex1="${d.id}">⬇</button> <button class="btn" data-del="${d.id}">🗑</button></td></tr>`).join('')}</table>` : '<p class="muted">Δεν έχεις φτιάξει ακόμα. Γράψε ένα πρόβλημα με τόκους από την καθημερινότητα, ή ένα παιχνίδι με πίνακα κερδών.</p>'}
+   <div class="row" style="margin-top:10px"><button class="btn pri" id="mNew">➕ Νέα</button>${L.length ? '<button class="btn" id="mExp">⬇ Εξαγωγή όλων</button>' : ''}<label class="btn" style="display:inline-block">⬆ Εισαγωγή .json<input type="file" id="mImp" accept=".json,application/json" style="display:none"></label><button class="btn" id="mX">Κλείσιμο</button></div>`);
+  $('mX').onclick = close; $('mNew').onclick = () => startAuthor(null); if ($('mExp')) $('mExp').onclick = () => exportDefs(L, 'agorapoli_oles');
+  $('modBody').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => startAuthor(L.find(d => d.id === b.dataset.ed)));
+  $('modBody').querySelectorAll('[data-ex1]').forEach(b => b.onclick = () => exportDefs([L.find(x => x.id === b.dataset.ex1)], 'agorapoli_' + b.dataset.ex1));
+  $('modBody').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { deleteMine(b.dataset.del); myModal(); });
+  $('mImp').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => importDefs(r.result); r.readAsText(f); }; }
+
+/* ======================= ΟΔΗΓΙΕΣ & ΕΚΚΙΝΗΣΗ ======================= */
+function helpModal() {
+  openMod(`<h2>🏪 Αγοράπολη: πώς δουλεύει</h2>
+  <p>Η Αγοράπολη είναι μια αγορά που μεγαλώνει με τις αποφάσεις σου. Στο «Πορτοφόλι» αποφασίζεις μόνος σου: αποταμίευση, τόκοι, δάνεια, κάρτες. Στις «Στρατηγικές» αποφασίζεις απέναντι σε άλλους: ανταγωνισμός, διαπραγμάτευση, εμπιστοσύνη. Κάθε δραστηριότητα ανοίγει ένα μαγαζί στην αγορά σου.</p>
+  <ul><li><b>💶 Το πορτοφόλι μου:</b> κουμπαράς, προσφορές, απλός και σύνθετος τόκος, πληθωρισμός, δάνειο, πιστωτική κάρτα, αποταμίευση για στόχο.</li>
+  <li><b>♟️ Στρατηγικές:</b> παιχνίδια που παίζεις και μετά αναλύεις: Νικ, πέτρα-ψαλίδι-χαρτί, ανταγωνισμός τιμών, δίλημμα του φυλακισμένου, κοτόπουλο, ισορροπία Nash, πέναλτι, δημοπρασίες, τραγωδία των κοινών. Κάθε μία δίνει μια κάρτα στο άλμπουμ.</li>
+  <li><b>📡 Σήμερα:</b> ρίσκο και αβεβαιότητα: λαχεία, loot boxes, ασφάλειες, διαφοροποίηση, «γρήγορα δάνεια», κρυπτονομίσματα.</li>
+  <li><b>🧪 Εργαστήριο:</b> αριθμομηχανή αποταμίευσης, δάνειο με πίνακα εξόφλησης, αναλυτής παιγνίων, τουρνουά στρατηγικών.</li>
+  <li><b>🏪 Η αγορά μου:</b> τα μαγαζιά που άνοιξες και το άλμπουμ με τις κάρτες στρατηγικής.</li></ul>
+  <p>Νομίσματα: 3 αν τα καταφέρεις χωρίς βοήθεια και χωρίς λάθος, 2 χωρίς βοήθεια, 1 με βοήθεια.</p>
+  <p class="muted" style="font-size:13px">Όλα τα ποσά, τα επιτόκια και οι εταιρείες στις δραστηριότητες είναι παραδείγματα για να μάθουμε τα μαθηματικά, όχι συμβουλές για επενδύσεις.</p>
+  <p>📄 <a href="odigies.html" target="_blank">Αναλυτικές οδηγίες</a> · 📘 <a href="odigos.html" target="_blank">Οδηγός για το σχολείο (με λύσεις)</a></p>
+  <div class="row"><button class="btn pri" id="mX">Εντάξει</button></div>`); $('mX').onclick = close; }
+$('hHelp').onclick = helpModal; $('hList').onclick = () => $('app').classList.toggle('showlist');
+$('mod').onclick = e => { if (e.target === $('mod')) close(); };
+installMine();
+(function init() { go(); if (!store.get('ag.seen', false)) { store.put('ag.seen', true); helpModal(); } })();
+</script>
+<!-- ψηφιακός βοηθός --><script src="../../voithos/voithos.js" data-root="../../" data-app="agorapoli" defer></script>
+<!-- κουμπί επιστροφής --><script src="../../epistrofi.js" data-root="../../" defer></script>
+</body></html>

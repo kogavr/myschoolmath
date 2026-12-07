@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Γρίφοι με σπιρτόξυλα: Οδηγίες χρήσης</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2a2a; --muted:#5d6666; --line:#dfe4e4; --accent:#2a8a7a; --accent-soft:#dcefeb; --gold:#e0a93a; --gold-soft:#fbeed3; --bg:#f3f5f5; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans',system-ui,Arial,sans-serif; font-size:17px; line-height:1.6; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); max-width:1240px; margin:0 auto; gap:28px; padding:28px 24px 60px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } nav.toc { position:static !important; } }
+  nav.toc { position:sticky; top:20px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; font-size:15px; }
+  nav.toc b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.1em; color:var(--accent); }
+  nav.toc ol { margin:0; padding-left:20px; } nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--ink); text-decoration:none; } nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+  nav.toc .print { margin-top:14px; width:100%; padding:8px; border-radius:10px; border:1.5px solid #cfd5d5; background:#fff; cursor:pointer; font:500 14px 'Noto Sans',sans-serif; }
+  main { background:#fff; border:1px solid var(--line); border-radius:18px; padding:36px 44px 48px; }
+  @media (max-width:600px) { main { padding:24px 18px; } }
+  header.title { display:flex; gap:18px; align-items:center; margin-bottom:8px; }
+  h1 { font-family:'Noto Serif',Georgia,serif; font-size:clamp(26px,3.4vw,38px); line-height:1.2; margin:0; }
+  .byline { color:var(--muted); font-size:14.5px; margin:6px 0 22px; }
+  .lead p { font-size:18.5px; }
+  h2 { font-size:25px; margin:44px 0 12px; padding-top:8px; border-top:2px solid var(--accent-soft); display:flex; gap:12px; align-items:baseline; }
+  h2 .n { flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-size:17px; display:inline-flex; align-items:center; justify-content:center; transform:translateY(-2px); }
+  p { margin:10px 0; } ul,ol { padding-left:24px; } li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:15.5px; display:block; overflow-x:auto; }
+  th,td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--accent-soft); color:#1e5c52; }
+  tr:nth-child(even) td { background:#fafbfb; }
+  td:first-child { font-weight:600; }
+  code { background:#f1f4f4; border-radius:5px; padding:0 5px; }
+  .back { display:inline-block; margin-top:30px; font-size:14px; color:var(--accent); }
+  @media print { body { background:#fff; font-size:11.5pt; } .layout { display:block; padding:0; } nav.toc,.back { display:none; } main { border:none; padding:0; } h2 { break-after:avoid; } table { break-inside:avoid; display:table; } }
+  h3 { font-size:19px; margin:26px 0 6px; color:#1e5c52; }
+  .lead2 { background:#dcefea; border:1px solid #b6dcd4; border-radius:12px; padding:10px 14px; margin:12px 0 18px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Περιεχόμενα">
+    <b>ΠΕΡΙΕΧΟΜΕΝΑ</b>
+    <ol>
+<li><a href="#s1">Γρήγορο ξεκίνημα</a></li>
+<li><a href="#s2">Το σπιρτόξυλο</a></li>
+<li><a href="#s3">Μετακίνηση, περιστροφή, μαγνήτης</a></li>
+<li><a href="#s4">Ένωση σπίρτων και γωνία</a></li>
+<li><a href="#s5">Σχήματα και ιδιότητες</a></li>
+<li><a href="#s6">Έτοιμοι γρίφοι</a></li>
+<li><a href="#s7">Δικοί μου γρίφοι</a></li>
+<li><a href="#s8">Συμβουλές και περιορισμοί</a></li>
+    </ol>
+    <button class="print" onclick="window.print()">🖨 Εκτύπωση / PDF</button>
+  </nav>
+  <main id="top">
+    <header class="title">
+      <span style="font-size:44px" aria-hidden="true">🪵</span>
+      <h1>Γρίφοι με σπιρτόξυλα: Οδηγίες χρήσης</h1>
+    </header>
+    <p class="lead">Οι «Γρίφοι με σπιρτόξυλα» είναι ένα διαδραστικό ψηφιακό αντικείμενο για το Δημοτικό, το Γυμνάσιο και το Λύκειο. Ανοίγει σε οποιονδήποτε φυλλομετρητή, σε υπολογιστή, διαδραστικό πίνακα, tablet ή κινητό, χωρίς εγκατάσταση και χωρίς σύνδεση στο διαδίκτυο. Οι ιδέες για τη διδασκαλία βρίσκονται στον <a href="odigos.html"><strong>Οδηγό αξιοποίησης</strong></a>.</p>
+    
+
+<h2 id="s1"><span class="n">1</span>Γρήγορο ξεκίνημα</h2>
+<ol>
+<li>Ανοίξτε το αρχείο <a href="efarmogi.html"><strong>spirtoxyla.html</strong></a>. Εμφανίζεται ένα τετράγωνο από ενωμένα σπίρτα και δύο ελεύθερα σπίρτα. Το τετράγωνο είναι γκρι και η καρτέλα <strong>📐 Σχήμα</strong> δείχνει τις ιδιότητές του.</li>
+<li>Σύρετε ένα σπίρτο με το ποντίκι ή με το δάχτυλο. Πάρτε νέα σπίρτα από το <strong>κουτί</strong> κάτω αριστερά.</li>
+<li>Πατήστε <strong>🧩 Γρίφοι</strong>, διαλέξτε κατηγορία και γρίφο, και ακολουθήστε τα 4 βήματα στην καρτέλα <strong>📋 Γρίφος</strong>.</li>
+</ol>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s2"><span class="n">2</span>Το σπιρτόξυλο</h2>
+<ul>
+<li>Όλα τα σπίρτα έχουν <strong>το ίδιο μήκος</strong>. Το μήκος ενός σπίρτου είναι η μονάδα μέτρησης και γράφεται <strong>σ</strong>. Στην καρτέλα 📐 Σχήμα μπορείτε να ορίσετε πόσα εκατοστά είναι ένα σπίρτο (προεπιλογή: 5 cm).</li>
+<li>Το <strong>κόκκινο άκρο</strong> είναι το <strong>κεφάλι</strong> και το ξύλινο άκρο είναι το <strong>πόδι</strong>.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s3"><span class="n">3</span>Μετακίνηση, περιστροφή, μαγνήτης</h2>
+<table>
+<thead>
+<tr>
+<th>Ενέργεια</th>
+<th>Πώς γίνεται</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Νέο σπίρτο</td>
+<td>Σύρετε από το <strong>κουτί</strong> ή πατήστε <strong>➕ Σπίρτο</strong></td>
+</tr>
+<tr>
+<td>Μετακίνηση</td>
+<td>Σύρετε το σπίρτο. Αν είναι ενωμένο με άλλα, μετακινείται όλη η ομάδα</td>
+</tr>
+<tr>
+<td>Επιλογή</td>
+<td>Ένα πάτημα πάνω στο σπίρτο. Γύρω του εμφανίζεται μπλε περίγραμμα</td>
+</tr>
+<tr>
+<td>Περιστροφή</td>
+<td>Σύρετε τον μπλε <strong>κύκλο ⟳</strong> δίπλα στο επιλεγμένο σπίρτο, ή πατήστε <strong>⟲ / ⟳</strong>. Από το πληκτρολόγιο: <strong>Q / E</strong>. Κατά την περιστροφή φαίνεται η <strong>γωνία περιστροφής</strong> (δείτε παρακάτω)</td>
+</tr>
+<tr>
+<td>Αναποδογύρισμα</td>
+<td><strong>⇄</strong>: το κεφάλι και το πόδι αλλάζουν θέση</td>
+</tr>
+<tr>
+<td>Διαγραφή</td>
+<td>Σύρετε το σπίρτο στο <strong>κουτί</strong>, ή πατήστε <strong>🗑</strong> ή Delete</td>
+</tr>
+<tr>
+<td>Αναίρεση</td>
+<td><strong>↶</strong> ή Ctrl+Z</td>
+</tr>
+<tr>
+<td>Προβολή</td>
+<td>Σύρετε το κενό φόντο για μετακίνηση, <strong>− / +</strong> ή ροδέλα για ζουμ, <strong>⤢</strong> για να φανούν όλα</td>
+</tr>
+<tr>
+<td>Καθαρισμός</td>
+<td><strong>🧹</strong> (αναιρείται με ↶)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>🧲 Μαγνήτης:</strong> όταν το άκρο ενός σπίρτου πλησιάσει το άκρο άλλου, κουμπώνει πάνω του. Ένας πράσινος κύκλος δείχνει πού θα κουμπώσει. Χωρίς πλέγμα, η περιστροφή γίνεται ανά 15°.</li>
+<li><strong>Γωνία περιστροφής:</strong> όσο περιστρέφετε, η αρχική θέση του σπίρτου μένει αχνή με διακεκομμένη γραμμή. Ένας μωβ κυκλικός τομέας με βέλος δείχνει την <strong>κυρτή γωνία</strong> (έως 180°) ανάμεσα στην αρχική και στη νέα θέση, μαζί με τη φορά: <strong>↻</strong> δεξιόστροφα, <strong>↺</strong> αριστερόστροφα. Με τα κουμπιά ⟲ / ⟳ η γωνία αθροίζεται, π.χ. δύο πατήματα στο τετράγωνο πλέγμα δείχνουν 180°. Η ένδειξη σβήνει λίγο μετά το τέλος της περιστροφής.</li>
+<li><strong>Πλέγμα:</strong> στο <strong>τετράγωνο</strong> και στο <strong>τριγωνικό</strong> πλέγμα κάθε σπίρτο κουμπώνει στην πλησιέστερη θέση του πλέγματος. Οι γωνίες είναι τότε 90° ή 60° και 120°. Η περιστροφή στο πλέγμα γίνεται γύρω από το πόδι του σπίρτου.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s4"><span class="n">4</span>Ένωση σπίρτων και γωνία</h2>
+<ul>
+<li>Όταν η <strong>🔗 Ένωση</strong> είναι ενεργή και το <strong>κεφάλι</strong> ενός σπίρτου ακουμπήσει το <strong>πόδι</strong> ενός άλλου, τα δύο σπίρτα <strong>ενώνονται</strong>. Η ένωση φαίνεται με έναν μικρό κύκλο, και τα ενωμένα σπίρτα κινούνται μαζί.</li>
+<li>Πατήστε τον κύκλο μιας ένωσης για να ανοίξει το παράθυρο <strong>Γωνία ένωσης</strong>:<ul>
+<li>ορίστε τη γωνία με τον ολισθητή, γράφοντας τιμή (π.χ. 108 ή 36,87) ή με τα έτοιμα κουμπιά (30°, 45°, 60°, 90°, 108°, 120°, 135°, 150°, 180°)·</li>
+<li>η γωνία μετριέται ανάμεσα στα δύο σπίρτα, μέσα στο μπλε τόξο. Τα 180° σημαίνουν ότι τα σπίρτα είναι στην ίδια ευθεία·</li>
+<li><strong>✂ Αποσύνδεση</strong> χωρίζει τα δύο σπίρτα.</li>
+</ul>
+</li>
+<li>Όταν αλλάζει η γωνία, στρίβει το σπίρτο μετά την ένωση μαζί με όλα τα σπίρτα που ακολουθούν. Αν μετά την αλλαγή το τελευταίο κεφάλι συναντήσει το πρώτο πόδι, το σχήμα <strong>κλείνει αυτόματα</strong>.</li>
+<li>Αν τα σπίρτα σχηματίζουν ήδη κλειστό σχήμα, η αλλαγή γωνίας «ανοίγει» το σχήμα σε εκείνο το σημείο.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s5"><span class="n">5</span>Σχήματα και ιδιότητες</h2>
+<ul>
+<li>Πατήστε <strong>📐 Σχήματα</strong>. Κάθε κλειστό σχήμα που σχηματίζουν τα σπίρτα γεμίζει με <strong>ανοιχτό γκρι</strong>.</li>
+<li>Πατήστε ένα γκρι σχήμα. Γίνεται πιο σκούρο και πάνω του εμφανίζονται τα <strong>μήκη των πλευρών</strong> και οι <strong>γωνίες</strong>.</li>
+<li>Η καρτέλα <strong>📐 Σχήμα</strong> δείχνει:<ul>
+<li>το <strong>είδος</strong> του σχήματος, π.χ. τετράγωνο, ορθογώνιο, ρόμβος, παραλληλόγραμμο, τραπέζιο, ισοσκελές τραπέζιο, χαρταετός, ισόπλευρο, ισοσκελές, ορθογώνιο ή σκαληνό τρίγωνο, κανονικό πεντάγωνο ή εξάγωνο·</li>
+<li>τις πλευρές και τις κορυφές, τα μήκη των πλευρών (σε σ και cm) και τις γωνίες·</li>
+<li>το <strong>άθροισμα των γωνιών</strong>, αν είναι κυρτό, ποιες πλευρές είναι παράλληλες·</li>
+<li>την <strong>περίμετρο</strong> και το <strong>εμβαδόν</strong> (σε σ², με ακριβή γραφή όπως 3√3/4, και σε cm²). Στο τετράγωνο πλέγμα το εμβαδόν φαίνεται και σε «τετραγωνάκια», στο τριγωνικό σε «τριγωνάκια».</li>
+</ul>
+</li>
+<li>Με το <strong>Επόμενο σχήμα ▶</strong> περνάτε από το ένα σχήμα στο άλλο. Με το <strong>⬚ Όλο το σχήμα</strong> βλέπετε το περίγραμμα ολόκληρου του σχηματισμού, π.χ. το ορθογώνιο που σχηματίζουν δύο τετράγωνα μαζί.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s6"><span class="n">6</span>Έτοιμοι γρίφοι</h2>
+<p>Υπάρχουν <strong>61 έτοιμοι γρίφοι</strong>, χωρισμένοι σε <strong>δύο είδη</strong> και <strong>τέσσερις τάξεις</strong> (Α΄–Γ΄ Δημοτικού, Δ΄–ΣΤ΄ Δημοτικού, Γυμνάσιο, Λύκειο). Στην καρτέλα 🧩 Γρίφοι επιλέγετε πρώτα το είδος και μετά την τάξη. Δίπλα σε κάθε τάξη φαίνεται πόσοι γρίφοι υπάρχουν.</p>
+<table>
+<thead>
+<tr>
+<th>Είδος</th>
+<th>Τι περιλαμβάνει</th>
+<th>Α΄–Γ΄</th>
+<th>Δ΄–ΣΤ΄</th>
+<th>Γυμν.</th>
+<th>Λύκ.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>📐 Γεωμετρικοί γρίφοι</strong></td>
+<td>Σχήματα και ιδιότητές τους, περίμετρος, εμβαδόν, γωνίες, προσανατολισμός και συμμετρία</td>
+<td>15</td>
+<td>13</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>🔢 Άλλοι γρίφοι</strong></td>
+<td>Αριθμοί και ισότητες με σπίρτα, μοτίβα και κανόνες (αριθμητικές και αλγεβρικές σχέσεις)</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Είδος</th>
+<th>Τι κάνει ο μαθητής</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Μετακίνησε <em>ν</em> σπίρτα</td>
+<td>Μετακινεί έως <em>ν</em> σπίρτα. Το πλήθος μένει ίδιο</td>
+</tr>
+<tr>
+<td>Αφαίρεσε <em>ν</em> σπίρτα</td>
+<td>Σύρει <em>ν</em> σπίρτα στο <strong>κουτί</strong>. Τα υπόλοιπα μένουν στη θέση τους</td>
+</tr>
+<tr>
+<td>Πρόσθεσε <em>ν</em> σπίρτα</td>
+<td>Παίρνει <em>ν</em> σπίρτα από το <strong>κουτί</strong>. Τα αρχικά δεν μετακινούνται</td>
+</tr>
+<tr>
+<td>Φτιάξε με σπίρτα από το κουτί</td>
+<td>Κατασκευάζει μόνος του το σχήμα. Παίρνει όσα σπίρτα θέλει και μπορεί να σβήσει ή να επιστρέψει σπίρτα στο κουτί</td>
+</tr>
+<tr>
+<td>Όσες κινήσεις θέλεις</td>
+<td>Χρησιμοποιεί όλα τα σπίρτα για να φτιάξει το ζητούμενο σχήμα</td>
+</tr>
+</tbody>
+</table>
+<p>Οι γρίφοι του Γυμνασίου και του Λυκείου με την ένδειξη <strong>🔗 ενώσεις και γωνίες</strong> ξεκινούν από μια ευθεία αλυσίδα ενωμένων σπίρτων. Ο μαθητής ρυθμίζει τις γωνίες στις ενώσεις για να σχηματίσει π.χ. κανονικό πεντάγωνο ή πυθαγόρειο τρίγωνο 3-4-5.</p>
+<h3>🔢 Άλλοι γρίφοι</h3>
+<ul>
+<li><strong>Α΄–Γ΄:</strong> 6 − 4 = 9 (μετακίνησε 1) · Ο μεγαλύτερος αριθμός από το 508 · 7 − 2 = 8 (αφαίρεσε 2).</li>
+<li><strong>Δ΄–ΣΤ΄:</strong> Αλυσίδες τετραγώνων (3ν + 1) · Αλυσίδες τριγώνων (2ν + 1) · Ο μεγαλύτερος τριψήφιος από το 308.</li>
+<li><strong>Γυμνάσιο:</strong> Διπλή αλυσίδα τετραγώνων (5ν + 2) · 37 − 26 = 17 · 39 + 45 = 104 (μετακίνησε 1).</li>
+<li><strong>Λύκειο:</strong> Τρίγωνο από τρίγωνα (3ν(ν+1)/2) · Τετραγωνικό πλέγμα ν × ν (2ν(ν+1)) · 3 + 9 = 18 και 4 + 7 = 8 (μετακίνησε 2).</li>
+</ul>
+<p>Οι γρίφοι που προέρχονται από τα φύλλα εργασίας «Μαθηματικά με σπίρτα» και «Μαθηματικά με σπίρτα και ξυλάκια» έχουν μπει στο είδος τους και φέρουν την ένδειξη <strong>📄 φύλλο εργασίας</strong> στην καρτέλα του γρίφου.</p>
+<p>Στο <strong>➕ Δικός μου γρίφος</strong> επιλέγετε, εκτός από την τάξη, και το <strong>είδος</strong> του γρίφου (Γεωμετρικός ή Άλλος).</p>
+<p><strong>Αριθμοί με σπίρτα (🔢):</strong> τα ψηφία και τα σύμβολα +, −, = σχηματίζονται όπως σε ψηφιακό ρολόι. Με ενεργό τον <strong>🧲 Μαγνήτη</strong>, ένα σπίρτο που αφήνεται κοντά σε θέση «κουμπώνει» σε αυτήν. Το + γίνεται προσθέτοντας ένα κάθετο σπίρτο στο −.</p>
+<p><strong>Συμμετρικά σχήματα (ψάρι, σπίτι):</strong> ο στόχος είναι το ίδιο σχήμα να κοιτάζει προς την αντίθετη πλευρά. Δεν χρειάζεται να μείνει στην ίδια θέση.</p>
+<p><strong>Μοτίβα:</strong> στις αλυσίδες ο μαθητής γράφει και τον κανόνα, π.χ. <code>3ν+1</code>. Γίνεται δεκτή κάθε ισοδύναμη γραφή (<code>1+3ν</code>, <code>3(ν−1)+4</code>). Για τετράγωνα γράφεται <code>ν²</code> ή <code>ν^2</code>, π.χ. <code>2ν²+2ν</code>.</p>
+<p><strong>Τα 4 βήματα κάθε γρίφου</strong> (καρτέλα 📋 Γρίφος):</p>
+<ol>
+<li><strong>Παρατήρησε το αρχικό σχήμα:</strong> ερωτήσεις για το είδος, την περίμετρο, το εμβαδόν, τις γωνίες ή το πλήθος των σχημάτων. Πατήστε <strong>Έλεγχος απαντήσεων</strong>. Μετά από 3 λάθη φαίνεται η σωστή απάντηση. Το <strong>Συνέχεια στον γρίφο ▶</strong> προχωρά χωρίς απαντήσεις.</li>
+<li><strong>Λύσε τον γρίφο:</strong> πατήστε <strong>✔ Έλεγχος</strong>. Εμφανίζεται λίστα με τους στόχους (✔ / ✖), που ενημερώνεται σε κάθε κίνηση. Το <strong>💡 Βοήθεια</strong> δίνει υποδείξεις τη μία μετά την άλλη. Το <strong>↺ Από την αρχή</strong> επαναφέρει τον γρίφο. Το <strong>👁 Λύση</strong> δείχνει μια λύση με κίνηση, αφού ζητήσει επιβεβαίωση.</li>
+<li><strong>Παρατήρησε το τελικό σχήμα:</strong> ερωτήσεις για το σχήμα που έφτιαξε ο μαθητής.</li>
+<li><strong>Σκέψου πώς το έλυσες:</strong> σύντομος αναστοχασμός, και μετά <strong>Επόμενος γρίφος ▶</strong>.</li>
+</ol>
+<p>Οι απαντήσεις γράφονται ως αριθμοί (6, 2,5, 3/4) ή με ρίζες (√3, 3√3/4, 2(1+√2)). Στις γωνίες γίνεται δεκτή προσέγγιση δεκάτου. Οι λυμένοι γρίφοι σημειώνονται με ✓ στη λίστα. Αν ο μαθητής είδε τη λύση ή πολλές βοήθειες, ο γρίφος σημειώνεται «με βοήθεια».</p>
+<p>Πολλοί γρίφοι έχουν <strong>περισσότερες από μία λύσεις</strong>. Η εφαρμογή ελέγχει τις ιδιότητες του σχήματος (πλήθος και είδος σχημάτων, εμβαδόν, περίμετρος) και όχι μια συγκεκριμένη θέση. Έτσι κάθε σωστή λύση γίνεται δεκτή.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s7"><span class="n">7</span>Δικοί μου γρίφοι</h2>
+<p>Πατήστε <strong>➕ Δικός μου γρίφος</strong> (ή την καρτέλα <strong>✏️ Δικοί μου</strong> → <strong>➕ Νέος γρίφος</strong>):</p>
+<ol>
+<li>Διαλέξτε <strong>πλέγμα</strong>: τετράγωνο, τριγωνικό ή χωρίς πλέγμα με ενώσεις. Φτιάξτε την <strong>αρχική διάταξη</strong> και πατήστε <strong>📸 Κράτα την αρχική διάταξη</strong>.</li>
+<li>Αλλάξτε τη διάταξη ώστε να δείχνει τη <strong>λύση</strong>: μετακινήστε, αφαιρέστε (στο κουτί) ή προσθέστε σπίρτα. Πατήστε <strong>🎯 Κράτα τη λύση</strong>.</li>
+<li>Η εφαρμογή προτείνει το <strong>είδος κίνησης</strong> (μετακίνηση, αφαίρεση, προσθήκη, ελεύθερες κινήσεις) και το <strong>πλήθος</strong> των σπίρτων. Προτείνει επίσης τους <strong>στόχους</strong> που θα ελέγχονται, π.χ. «Τετράγωνο: 3», «Κάθε σπίρτο είναι πλευρά κλειστού σχήματος», «Εμβαδόν», «Περίμετρος». Διαλέξτε τους στόχους και τις <strong>ερωτήσεις</strong> για το αρχικό και το τελικό σχήμα· δίπλα σε κάθε ερώτηση φαίνεται η σωστή απάντηση. Γράψτε <strong>τίτλο</strong>, <strong>εκφώνηση</strong>, <strong>βοήθειες</strong> και επιλέξτε <strong>κατηγορία</strong>.</li>
+<li>Πατήστε <strong>💾 Αποθήκευση γρίφου</strong>. Η εφαρμογή ελέγχει ότι η λύση ικανοποιεί τους στόχους και ότι η αρχική διάταξη δεν τους ικανοποιεί ήδη.</li>
+</ol>
+<p>Οι δικοί σας γρίφοι εμφανίζονται στην κατηγορία τους, κάτω από τους έτοιμους. Με <strong>⬇ Εξαγωγή σε αρχείο</strong> τους αποθηκεύετε σε αρχείο <code>.json</code> και τους δίνετε σε μαθητές ή συναδέλφους. Εκείνοι τους ανοίγουν με <strong>📂 Εισαγωγή</strong>.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s8"><span class="n">8</span>Συμβουλές και περιορισμοί</h2>
+<ul>
+<li><strong>Διαδραστικός πίνακας:</strong> χρησιμοποιήστε <strong>⛶</strong> (πλήρης οθόνη) και <strong>+</strong> για μεγαλύτερα σπίρτα.</li>
+<li><strong>Κινητό:</strong> ο χώρος εργασίας είναι πάνω και οι καρτέλες κάτω. Για τις αλυσίδες με πολλές ενώσεις μεγεθύνετε με το <strong>+</strong> πριν πατήσετε μια ένωση.</li>
+<li><strong>Αποθήκευση:</strong> η πρόοδος στους γρίφους και οι δικοί σας γρίφοι αποθηκεύονται στον φυλλομετρητή της συσκευής. Η διάταξη στην οθόνη δεν αποθηκεύεται.</li>
+<li><strong>Γεωμετρία:</strong> η εφαρμογή αναγνωρίζει κλειστά σχήματα όταν τα άκρα των σπίρτων ακουμπούν. Σπίρτα που διασταυρώνονται στη μέση τους δεν δημιουργούν κορυφή. Δύο σπίρτα στην ίδια ακριβώς θέση επισημαίνονται.</li>
+</ul>
+  </main>
+</div>
+<!-- κουμπί επιστροφής --><script src="../../epistrofi.js" data-root="../../" defer></script>
+</body>
+</html>

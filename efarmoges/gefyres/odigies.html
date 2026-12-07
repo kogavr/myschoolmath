@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Γέφυρες: Οδηγίες χρήσης</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2a2a; --muted:#5d6666; --line:#dfe4e4; --accent:#2a8a7a; --accent-soft:#dcefeb; --gold:#e0a93a; --gold-soft:#fbeed3; --bg:#f3f5f5; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans',system-ui,Arial,sans-serif; font-size:17px; line-height:1.6; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); max-width:1240px; margin:0 auto; gap:28px; padding:28px 24px 60px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } nav.toc { position:static !important; } }
+  nav.toc { position:sticky; top:20px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; font-size:15px; }
+  nav.toc b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.1em; color:var(--accent); }
+  nav.toc ol { margin:0; padding-left:20px; } nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--ink); text-decoration:none; } nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+  nav.toc .print { margin-top:14px; width:100%; padding:8px; border-radius:10px; border:1.5px solid #cfd5d5; background:#fff; cursor:pointer; font:500 14px 'Noto Sans',sans-serif; }
+  main { background:#fff; border:1px solid var(--line); border-radius:18px; padding:36px 44px 48px; }
+  @media (max-width:600px) { main { padding:24px 18px; } }
+  header.title { display:flex; gap:18px; align-items:center; margin-bottom:8px; }
+  h1 { font-family:'Noto Serif',Georgia,serif; font-size:clamp(26px,3.4vw,38px); line-height:1.2; margin:0; }
+  .byline { color:var(--muted); font-size:14.5px; margin:6px 0 22px; }
+  .lead p { font-size:18.5px; }
+  h2 { font-size:25px; margin:44px 0 12px; padding-top:8px; border-top:2px solid var(--accent-soft); display:flex; gap:12px; align-items:baseline; }
+  h2 .n { flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-size:17px; display:inline-flex; align-items:center; justify-content:center; transform:translateY(-2px); }
+  p { margin:10px 0; } ul,ol { padding-left:24px; } li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:15.5px; display:block; overflow-x:auto; }
+  th,td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--accent-soft); color:#1e5c52; }
+  tr:nth-child(even) td { background:#fafbfb; }
+  td:first-child { font-weight:600; }
+  code { background:#f1f4f4; border-radius:5px; padding:0 5px; }
+  .back { display:inline-block; margin-top:30px; font-size:14px; color:var(--accent); }
+  @media print { body { background:#fff; font-size:11.5pt; } .layout { display:block; padding:0; } nav.toc,.back { display:none; } main { border:none; padding:0; } h2 { break-after:avoid; } table { break-inside:avoid; display:table; } }
+  h3 { font-size:19px; margin:26px 0 6px; color:#1e5c52; }
+  .lead2 { background:#dcefea; border:1px solid #b6dcd4; border-radius:12px; padding:10px 14px; margin:12px 0 18px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Περιεχόμενα">
+    <b>ΠΕΡΙΕΧΟΜΕΝΑ</b>
+    <ol>
+<li><a href="#s1">Οι τρεις ενότητες</a></li>
+<li><a href="#s2">Μια δραστηριότητα βήμα βήμα</a></li>
+<li><a href="#s3">🕸️ Ο χάρτης εννοιών</a></li>
+<li><a href="#s4">✏️ Δικές μου δραστηριότητες</a></li>
+<li><a href="#s5">Γράφοντας εκφράσεις</a></li>
+<li><a href="#s6">Τεχνικά</a></li>
+    </ol>
+    <button class="print" onclick="window.print()">🖨 Εκτύπωση / PDF</button>
+  </nav>
+  <main id="top">
+    <header class="title">
+      <span style="font-size:44px" aria-hidden="true">🌉</span>
+      <h1>Γέφυρες: Οδηγίες χρήσης</h1>
+    </header>
+    <p class="lead">Οι <strong>Γέφυρες</strong> είναι μια διαδραστική εφαρμογή για μαθητές Δημοτικού, Γυμνασίου και Λυκείου. Ενισχύει τη <strong>σύνδεση εννοιών</strong> (connections): πώς συνδέονται οι κλάδοι των Μαθηματικών μεταξύ τους (π.χ. άλγεβρα με γεωμετρία) και πώς τα Μαθηματικά συνδέονται με τη Φυσική, τη Χημεία, τη Βιολογία, τη Γεωγραφία, τη Μουσική και την Τέχνη (STEAM).</p>
+    
+
+<p>Είναι ένα αρχείο html που ανοίγει σε κάθε σύγχρονο φυλλομετρητή, σε υπολογιστή ή tablet, και λειτουργεί <strong>χωρίς σύνδεση στο διαδίκτυο</strong>.</p>
+<h2 id="s1"><span class="n">1</span>Οι τρεις ενότητες</h2>
+<table>
+<thead>
+<tr>
+<th>Ενότητα</th>
+<th>Τι περιέχει</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🌉 <strong>Γέφυρες</strong></td>
+<td>12 δραστηριότητες που συνδέουν κλάδους των Μαθηματικών: αριθμούς με γεωμετρία, άλγεβρα με εμβαδά, εξισώσεις με γραφήματα, πιθανότητες με εμβαδόν, τριγωνομετρία με κύκλο, παράγωγο με ταχύτητα…</td>
+</tr>
+<tr>
+<td>🔬 <strong>Μαθηματικά παντού</strong></td>
+<td>12 δραστηριότητες από άλλες επιστήμες και τέχνες: τραμπάλα, χάρτης, μουσική, σφυγμός, ελατήριο, χορδή, πυκνότητα, ενέργεια, άνθρακας-14, βολή, ηλιοτρόπιο, διάρκεια ημέρας</td>
+</tr>
+<tr>
+<td>🕸️ <strong>Χάρτης εννοιών</strong></td>
+<td>Ο χάρτης με 23 μαθηματικές έννοιες και 5 επιστήμες. Κάθε ολοκληρωμένη δραστηριότητα «φωτίζει» γέφυρες.</td>
+</tr>
+</tbody>
+</table>
+<p>Κάθε ενότητα έχει 4 δραστηριότητες ανά βαθμίδα (Δημοτικό, Γυμνάσιο, Λύκειο). Το φίλτρο βαθμίδας είναι πάνω από τη λίστα.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s2"><span class="n">2</span>Μια δραστηριότητα βήμα βήμα</h2>
+<ol>
+<li><strong>Η ιστορία.</strong> Κάθε δραστηριότητα ξεκινά με ένα πρόβλημα ή φαινόμενο. Κάτω από την ιστορία φαίνονται οι <strong>γέφυρες</strong> που θα ανακαλύψει ο μαθητής, π.χ. «Ταυτότητες ⟷ Εμβαδόν».</li>
+<li><strong>Οι ολισθητές.</strong> Αλλάζουν τις ποσότητες του προβλήματος (π.χ. α και β, ή μάζα και απόσταση).</li>
+<li><strong>Οι συνδεδεμένες όψεις.</strong> Δύο ή τρεις «κόσμοι» δείχνουν το ίδιο πράγμα: σχήμα, πίνακας, γράφημα, τύπος, προσομοίωση. <strong>Κάθε αλλαγή φαίνεται ταυτόχρονα σε όλες.</strong> Αυτή είναι η καρδιά της εφαρμογής: ο μαθητής βλέπει ότι το εμβαδόν του τετραγώνου και ο τύπος (α + β)² είναι το ίδιο πράγμα.</li>
+<li><strong>Τα βήματα.</strong> Τρία είδη, με αυτόματο έλεγχο:</li>
+<li>🔢 <strong>αριθμητική απάντηση</strong> (δεκτά δεκαδικά με κόμμα και κλάσματα, π.χ. <code>3/4</code>)·</li>
+<li>☑️ <strong>πολλαπλή επιλογή</strong>·</li>
+<li>🎚️ <strong>ρύθμιση</strong>: ο μαθητής μετακινεί τους ολισθητές μέχρι να πετύχει έναν στόχο, και το βήμα ολοκληρώνεται αυτόματα.
+   Σε γνωστά λάθη δίνεται στοχευμένο σχόλιο. Υπάρχουν και 3 <strong>💡 βοήθειες</strong> που ανοίγουν σταδιακά.</li>
+<li><strong>🔗 Πού αλλού;</strong> Στο τέλος ο μαθητής διαλέγει πού αλλού εμφανίζεται η ίδια ιδέα, σε άλλα κεφάλαια ή σε άλλες επιστήμες. Πρέπει να βρει <strong>όλες</strong> τις σωστές επιλογές και καμία λάθος. Κάθε σωστή επιλογή δείχνει τη γέφυρα που αντιστοιχεί.</li>
+<li><strong>🌉 Η γέφυρα.</strong> Εμφανίζεται η μεγάλη ιδέα της δραστηριότητας και οι νέες συνδέσεις που φωτίστηκαν στον χάρτη.</li>
+</ol>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s3"><span class="n">3</span>🕸️ Ο χάρτης εννοιών</h2>
+<ul>
+<li>Οι έννοιες είναι ομαδοποιημένες ανά κλάδο (Αριθμοί, Άλγεβρα &amp; συναρτήσεις, Γεωμετρία &amp; μέτρηση, Πιθανότητες &amp; στατιστική, Ανάλυση). Γύρω τους είναι οι επιστήμες.</li>
+<li>Οι <strong>πορτοκαλί</strong> γραμμές είναι γέφυρες μέσα στα Μαθηματικά. Οι <strong>πετρόλ</strong> είναι γέφυρες με άλλες επιστήμες. Όσο πιο παχιά η γραμμή, τόσο περισσότερες δραστηριότητες τη στηρίζουν.</li>
+<li>Μια έννοια που πατάτε δείχνει όλες τις συνδέσεις της και τις δραστηριότητες που τις χτίζουν (με σύνδεσμο για να ανοίξουν).</li>
+<li>Μια γραμμή που πατάτε δείχνει τις δραστηριότητες της γέφυρας και τη μεγάλη ιδέα της καθεμιάς.</li>
+<li>Με την επιλογή <strong>«δείξε και τις γέφυρες που δεν ανακάλυψα»</strong> εμφανίζονται με διακεκομμένες γραμμές όσες απομένουν.</li>
+<li><strong>✍️ Πρότεινε δική σου σύνδεση:</strong> ο μαθητής πατά δύο έννοιες και γράφει πώς συνδέονται. Η πρόταση εμφανίζεται με μωβ διακεκομμένη γραμμή.</li>
+<li><strong>📓 Οι συνδέσεις μου:</strong> συγκεντρώνει τις δραστηριότητες, τις γέφυρες και τις προτάσεις του μαθητή, και μπορεί να εκτυπωθεί.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s4"><span class="n">4</span>✏️ Δικές μου δραστηριότητες</h2>
+<p>Από το <strong>➕ Νέα δραστηριότητα</strong> φτιάχνετε δραστηριότητες με τα παρακάτω στοιχεία:</p>
+<table>
+<thead>
+<tr>
+<th>Πεδίο</th>
+<th>Τι γράφετε</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Τίτλος, βαθμίδα, ενότητα, εικονίδιο</td>
+<td>Ενότητα 🌉 ή 🔬</td>
+</tr>
+<tr>
+<td>Ιστορία, η γέφυρα</td>
+<td>Το πρόβλημα και η μεγάλη ιδέα που φαίνεται στο τέλος</td>
+</tr>
+<tr>
+<td>Γέφυρες στον χάρτη</td>
+<td>Ζευγάρια εννοιών από τον κατάλογο</td>
+</tr>
+<tr>
+<td>Ολισθητές</td>
+<td>Έως 4, με όνομα ενός γράμματος (a, b, h…), όρια, βήμα, αρχική τιμή</td>
+</tr>
+<tr>
+<td>Όψεις</td>
+<td>🔤 κείμενο ή τύπος (το <code>{a}</code> δείχνει την τιμή, το <code>{=a*b}</code> υπολογίζει), 📈 γράφημα y = f(x) με έως δύο συναρτήσεις, 📋 πίνακας τιμών με στήλες-εκφράσεις</td>
+</tr>
+<tr>
+<td>Βήματα</td>
+<td>Αριθμητική απάντηση (με ανοχή), πολλαπλή επιλογή (η πρώτη επιλογή είναι η σωστή· η σειρά ανακατεύεται), ρύθμιση με συνθήκη, π.χ. <code>a*b == 24 και 2*(a+b) == 20</code></td>
+</tr>
+<tr>
+<td>Πού αλλού;</td>
+<td>Επιλογές σωστές ή λάθος· σε κάθε σωστή επιλογή διαλέγετε τη γέφυρα που φωτίζει</td>
+</tr>
+</tbody>
+</table>
+<p>Η <strong>προεπισκόπηση</strong> δείχνει τις όψεις με τις αρχικές τιμές και ελέγχει τις εκφράσεις. Προειδοποιεί, για παράδειγμα, αν μια συνθήκη ρύθμισης ισχύει ήδη από την αρχή.</p>
+<p>Από το <strong>📁 Οι δικές μου</strong> οι δραστηριότητες <strong>εξάγονται</strong> σε αρχείο <code>.json</code> και <strong>εισάγονται</strong> σε άλλον υπολογιστή.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s5"><span class="n">5</span>Γράφοντας εκφράσεις</h2>
+<table>
+<thead>
+<tr>
+<th>Θέλω</th>
+<th>Γράφω</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>επί, διά, δύναμη</td>
+<td><code>*</code>, <code>/</code>, <code>^</code> (και <code>2x</code>, <code>3(a+b)</code>)</td>
+</tr>
+<tr>
+<td>ρίζα, ημίτονο, λογάριθμος</td>
+<td><code>sqrt(x)</code>, <code>sin(x)</code> (σε ακτίνια), <code>ln(x)</code>, <code>log(x)</code></td>
+</tr>
+<tr>
+<td>π</td>
+<td><code>pi</code></td>
+</tr>
+<tr>
+<td>σύγκριση</td>
+<td><code>==</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td>
+</tr>
+<tr>
+<td>και / ή</td>
+<td><code>και</code>, <code>ή</code> (ή <code>and</code>, <code>or</code>)</td>
+</tr>
+</tbody>
+</table>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s6"><span class="n">6</span>Τεχνικά</h2>
+<ul>
+<li>Ένα αρχείο, χωρίς εγκατάσταση και χωρίς σύνδεση στο διαδίκτυο. Ο ήχος στη «χορδή του Πυθαγόρα» παράγεται από τον φυλλομετρητή.</li>
+<li>Η πρόοδος, ο χάρτης, οι προτάσεις και οι δικές σας δραστηριότητες αποθηκεύονται στον φυλλομετρητή της συσκευής. Μηδενισμός: «μηδενισμός προόδου» κάτω από τη λίστα.</li>
+</ul>
+  </main>
+</div>
+<!-- κουμπί επιστροφής --><script src="../../epistrofi.js" data-root="../../" defer></script>
+</body>
+</html>

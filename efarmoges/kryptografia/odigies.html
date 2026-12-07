@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Μυστικοί κώδικες: Οδηγίες χρήσης</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2a2a; --muted:#5d6666; --line:#dfe4e4; --accent:#2a8a7a; --accent-soft:#dcefeb; --gold:#e0a93a; --gold-soft:#fbeed3; --bg:#f3f5f5; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans',system-ui,Arial,sans-serif; font-size:17px; line-height:1.6; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); max-width:1240px; margin:0 auto; gap:28px; padding:28px 24px 60px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } nav.toc { position:static !important; } }
+  nav.toc { position:sticky; top:20px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; font-size:15px; }
+  nav.toc b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.1em; color:var(--accent); }
+  nav.toc ol { margin:0; padding-left:20px; } nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--ink); text-decoration:none; } nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+  nav.toc .print { margin-top:14px; width:100%; padding:8px; border-radius:10px; border:1.5px solid #cfd5d5; background:#fff; cursor:pointer; font:500 14px 'Noto Sans',sans-serif; }
+  main { background:#fff; border:1px solid var(--line); border-radius:18px; padding:36px 44px 48px; }
+  @media (max-width:600px) { main { padding:24px 18px; } }
+  header.title { display:flex; gap:18px; align-items:center; margin-bottom:8px; }
+  h1 { font-family:'Noto Serif',Georgia,serif; font-size:clamp(26px,3.4vw,38px); line-height:1.2; margin:0; }
+  .byline { color:var(--muted); font-size:14.5px; margin:6px 0 22px; }
+  .lead p { font-size:18.5px; }
+  h2 { font-size:25px; margin:44px 0 12px; padding-top:8px; border-top:2px solid var(--accent-soft); display:flex; gap:12px; align-items:baseline; }
+  h2 .n { flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-size:17px; display:inline-flex; align-items:center; justify-content:center; transform:translateY(-2px); }
+  p { margin:10px 0; } ul,ol { padding-left:24px; } li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:15.5px; display:block; overflow-x:auto; }
+  th,td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--accent-soft); color:#1e5c52; }
+  tr:nth-child(even) td { background:#fafbfb; }
+  td:first-child { font-weight:600; }
+  code { background:#f1f4f4; border-radius:5px; padding:0 5px; }
+  .back { display:inline-block; margin-top:30px; font-size:14px; color:var(--accent); }
+  @media print { body { background:#fff; font-size:11.5pt; } .layout { display:block; padding:0; } nav.toc,.back { display:none; } main { border:none; padding:0; } h2 { break-after:avoid; } table { break-inside:avoid; display:table; } }
+  h3 { font-size:19px; margin:26px 0 6px; color:#1e5c52; }
+  .lead2 { background:#dcefea; border:1px solid #b6dcd4; border-radius:12px; padding:10px 14px; margin:12px 0 18px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Περιεχόμενα">
+    <b>ΠΕΡΙΕΧΟΜΕΝΑ</b>
+    <ol>
+<li><a href="#s1">Οι τέσσερις ενότητες</a></li>
+<li><a href="#s2">Τα είδη των στοιχείων</a></li>
+<li><a href="#s3">Τα εργαλεία</a></li>
+<li><a href="#s4">📒 Σημειωματάριο, βαθμοί και ημερολόγιο</a></li>
+<li><a href="#s5">🧪 Το εργαστήριο</a></li>
+<li><a href="#s6">✏️ Δικές μου δραστηριότητες</a></li>
+<li><a href="#s7">Αποθήκευση</a></li>
+    </ol>
+    <button class="print" onclick="window.print()">🖨 Εκτύπωση / PDF</button>
+  </nav>
+  <main id="top">
+    <header class="title">
+      <span style="font-size:44px" aria-hidden="true">🔐</span>
+      <h1>Μυστικοί κώδικες: Οδηγίες χρήσης</h1>
+    </header>
+<p class="lead2">📘 Για ιδέες αξιοποίησης στη διδασκαλία, δείτε τον <a href="odigos.html"><b>Οδηγό αξιοποίησης</b></a>.</p>
+    <p class="lead">Οι <strong>Μυστικοί κώδικες</strong> είναι μια εφαρμογή κρυπτογραφίας για μαθητές Δημοτικού, Γυμνασίου και Λυκείου. Ο μαθητής κλειδώνει μηνύματα, σπάει τα μηνύματα των άλλων και βλέπει τα μαθηματικά που κρύβει κάθε κώδικας: διαιρέτες, υπόλοιπα, συναρτήσεις, συχνότητες, πρώτους αριθμούς. Είναι ένα αρχείο html που ανοίγει σε κάθε σύγχρονο φυλλομετρητή, σε υπολογιστή, διαδραστικό πίνακα ή tablet, και δουλεύει <strong>χωρίς σύνδεση στο διαδίκτυο</strong>.</p>
+    
+
+<h2 id="s1"><span class="n">1</span>Οι τέσσερις ενότητες</h2>
+<table>
+<thead>
+<tr>
+<th>Ενότητα</th>
+<th>Τι περιέχει</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🏛 <strong>Μουσείο</strong></td>
+<td>15 δραστηριότητες, από τη σκυτάλη των Σπαρτιατών ως τον Vigenère. Σε κάθε κώδικα ο μαθητής πρώτα μαθαίνει να τον χρησιμοποιεί και μετά τον σπάει.</td>
+</tr>
+<tr>
+<td>📡 <strong>Σήμερα</strong></td>
+<td>14 δραστηριότητες για την κρυπτογραφία που χρησιμοποιούμε σήμερα: ψηφία ελέγχου (barcode, ISBN, κάρτες, ΑΦΜ), Diffie–Hellman, RSA, κωδικοί πρόσβασης.</td>
+</tr>
+<tr>
+<td>🧪 <strong>Εργαστήριο</strong></td>
+<td>Ελεύθερο κλείδωμα και ξεκλείδωμα με 7 κώδικες, για την ανταλλαγή μηνυμάτων στην τάξη.</td>
+</tr>
+<tr>
+<td>📒 <strong>Σημειωματάριο</strong></td>
+<td>Οι κάρτες των κωδίκων που κατέκτησε ο μαθητής, ο βαθμός του και το ημερολόγιό του.</td>
+</tr>
+</tbody>
+</table>
+<p>Στο Μουσείο και στο Σήμερα, η αριστερή στήλη δείχνει τις δραστηριότητες. Το φίλτρο στην κορυφή της κρατά μόνο μία βαθμίδα. Κάθε δραστηριότητα έχει 3 έως 5 στοιχεία, που λύνονται με τη σειρά.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s2"><span class="n">2</span>Τα είδη των στοιχείων</h2>
+<table>
+<thead>
+<tr>
+<th>Είδος</th>
+<th>Τι κάνει ο μαθητής</th>
+<th>Πώς ελέγχεται</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔓 <strong>Ξεκλείδωσε</strong></td>
+<td>Παίρνει κρυπτοκείμενο και κλειδί και γράφει το αρχικό μήνυμα.</td>
+<td>Μετράνε μόνο τα γράμματα: κενά, τόνοι και σημεία στίξης αγνοούνται. Αν κάτι δεν ταιριάζει, η εφαρμογή λέει πόσα πρώτα γράμματα είναι σωστά.</td>
+</tr>
+<tr>
+<td>🔒 <strong>Κλείδωσε</strong></td>
+<td>Παίρνει μήνυμα και κλειδί και γράφει το κρυπτοκείμενο.</td>
+<td>Όπως παραπάνω. Στους κώδικες με αριθμούς (Αριθμοί, Πολύβιος) μετράει η σειρά των αριθμών, όχι τα κενά ή οι παύλες.</td>
+</tr>
+<tr>
+<td>🕵️ <strong>Σπάσε τον κώδικα</strong></td>
+<td>Παίρνει κρυπτοκείμενο χωρίς κλειδί και βρίσκει είτε το κλειδί είτε το μήνυμα.</td>
+<td>Ελέγχεται το κλειδί ή το μήνυμα. Σε μεγάλα μηνύματα αρκεί η αρχή, όσο ζητά η εκφώνηση.</td>
+</tr>
+<tr>
+<td>🧩 <strong>Σπάσε την αντικατάσταση</strong></td>
+<td>Συμπληρώνει έναν πίνακα αντιστοιχίας γράμμα προς γράμμα και βλέπει το μήνυμα να ξεκαθαρίζει. Μερικά γράμματα δίνονται.</td>
+<td>Ο έλεγχος λέει πόσα γράμματα είναι σωστά και αν κάποιο μπήκε σε δύο θέσεις.</td>
+</tr>
+<tr>
+<td>🔢 <strong>Υπολόγισε</strong></td>
+<td>Γράφει έναν αριθμό ή μια πράξη, π.χ. <code>24^3</code>, <code>5*7+2</code> ή <code>100 mod 24</code>. Οι χιλιάδες γράφονται με ή χωρίς τελεία (<code>13.824</code> ή <code>13824</code>).</td>
+<td>Η πράξη υπολογίζεται και συγκρίνεται με τη σωστή τιμή. Αν η απάντηση είναι σωστή «χωρίς το mod», η εφαρμογή το επισημαίνει.</td>
+</tr>
+<tr>
+<td>🔤 <strong>Απάντησε</strong></td>
+<td>Γράφει ένα γράμμα ή μια λέξη (π.χ. τη λέξη-κλειδί).</td>
+<td>Χωρίς τόνους και κενά.</td>
+</tr>
+<tr>
+<td>☑️ <strong>Διάλεξε</strong></td>
+<td>Διαλέγει μία από τις επιλογές.</td>
+<td>Κάθε λάθος επιλογή εξηγείται.</td>
+</tr>
+</tbody>
+</table>
+<p>Οι μαθητές μπορούν να γράφουν τα κεφαλαία με λατινικό πληκτρολόγιο: το A, B, E, H, I, K, M, N, O, P, T, Y, X διαβάζονται ως τα αντίστοιχα ελληνικά.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s3"><span class="n">3</span>Τα εργαλεία</h2>
+<p>Κάτω από κάθε κρυπτοκείμενο υπάρχει το εργαλείο που ταιριάζει. Είναι μέρος της δουλειάς, όχι ζαβολιά: η κρυπτανάλυση γίνεται πάντα με εργαλεία.</p>
+<table>
+<thead>
+<tr>
+<th>Εργαλείο</th>
+<th>Τι δείχνει</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔢 Αριθμοί και γράμματα</td>
+<td>Το αλφάβητο με τη θέση κάθε γράμματος (Α = 1, …, Ω = 24).</td>
+</tr>
+<tr>
+<td>🔲 Τετράγωνο του Πολύβιου</td>
+<td>Το πλέγμα 5 × 5 με αριθμημένες γραμμές και στήλες.</td>
+</tr>
+<tr>
+<td>🎞 Λωρίδα του Καίσαρα</td>
+<td>Δύο σειρές αλφάβητου· ο μετρητής μετατοπίζει την κάτω σειρά.</td>
+</tr>
+<tr>
+<td>🕐 Ρολόι των 24 θέσεων</td>
+<td>Τα γράμματα σε κύκλο, με τις θέσεις 0–23.</td>
+</tr>
+<tr>
+<td>📈 Πίνακας του αφινικού</td>
+<td>Η εικόνα κάθε γράμματος για τα α και β που διαλέγεις. Αν το α έχει κοινό διαιρέτη με το 24, τα γράμματα που «συγκρούονται» βάφονται κόκκινα.</td>
+</tr>
+<tr>
+<td>🪵 Η ράβδος</td>
+<td>Το κρυπτοκείμενο τυλιγμένο σε ράβδο με πάχος που διαλέγεις· ή, στο κλείδωμα, το μήνυμα γραμμένο σε γραμμές.</td>
+</tr>
+<tr>
+<td>🧪 Όλες οι μετατοπίσεις</td>
+<td>Το μήνυμα ξεκλειδωμένο με κάθε κλειδί του Καίσαρα.</td>
+</tr>
+<tr>
+<td>📊 Συχνότητες</td>
+<td>Ραβδόγραμμα με το πλήθος κάθε γράμματος και, με κόκκινη γραμμή, τη συχνότητά του στα ελληνικά. Οι τιμές αναφοράς είναι ενδεικτικές.</td>
+</tr>
+<tr>
+<td>🔑 Το κλειδί κάτω από το μήνυμα</td>
+<td>Για τον Vigenère: ποιο γράμμα του κλειδιού πέφτει κάτω από κάθε γράμμα.</td>
+</tr>
+<tr>
+<td>🔁 Επαναλήψεις και αποστάσεις</td>
+<td>Για τη μέθοδο Kasiski: οι τριάδες που επαναλαμβάνονται, οι αποστάσεις τους και πόσες αποστάσεις διαιρεί κάθε αριθμός από 2 έως 12.</td>
+</tr>
+<tr>
+<td>🧮 Στήλες του κρυπτοκειμένου</td>
+<td>Για τον Vigenère: το πιο συχνό γράμμα κάθε στήλης, για μήκος κλειδιού που διαλέγεις.</td>
+</tr>
+<tr>
+<td>🏷 Ψηφία και βάρη</td>
+<td>Τα ψηφία ενός κωδικού και το βάρος κάθε ψηφίου.</td>
+</tr>
+<tr>
+<td>🎨 Μπογιές</td>
+<td>Η ιδέα του Diffie–Hellman με χρώματα.</td>
+</tr>
+<tr>
+<td>🧮 Αριθμομηχανή υπολοίπων</td>
+<td>aᵉ mod n (και βήμα βήμα για μικρούς εκθέτες), a · b mod n, αντίστροφος κατά μέτρο.</td>
+</tr>
+</tbody>
+</table>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s4"><span class="n">4</span>📒 Σημειωματάριο, βαθμοί και ημερολόγιο</h2>
+<ul>
+<li>Κάθε δραστηριότητα ανήκει σε έναν κώδικα. Όταν ολοκληρωθεί, η <strong>κάρτα</strong> του κώδικα μπαίνει στο σημειωματάριο, με την ιστορία του, τα κλειδιά του, την αδυναμία του και τα μαθηματικά από πίσω. Υπάρχουν 13 κάρτες.</li>
+<li>Κάθε στοιχείο δίνει <strong>βαθμούς</strong>: 3 αν λυθεί με την πρώτη και χωρίς βοήθεια, 2 αν χρειαστεί δεύτερη προσπάθεια, 1 αν ο μαθητής πάρει βοήθεια. Οι βαθμοί ανεβάζουν τον μαθητή: Δόκιμος → Κρυπτογράφος (15) → Κρυπταναλυτής (45) → Πράκτορας (90) → Αρχικρυπταναλυτής (160).</li>
+<li>Στο τέλος κάθε δραστηριότητας ο μαθητής μπορεί να γράψει <strong>πώς το σκέφτηκε</strong>. Τα κείμενα αυτά μαζεύονται στο <strong>ημερολόγιο</strong>, που εκτυπώνεται.</li>
+</ul>
+<p>Η εφαρμογή δεν «διαβάζει» το ημερολόγιο· απλώς το κρατά. Είναι υλικό για συζήτηση στην τάξη και για τον φάκελο του μαθητή.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s5"><span class="n">5</span>🧪 Το εργαστήριο</h2>
+<ol>
+<li>Διάλεξε κώδικα από την αριστερή στήλη.</li>
+<li>Γράψε το μήνυμα και το κλειδί (ή πάτησε 🎲 για τυχαίο κλειδί).</li>
+<li>Πάτησε <strong>🔒 Κλείδωσε</strong>. Με το <strong>📋 Αντιγραφή</strong> ή το <strong>🕵️ Πρόκληση για συμμαθητή</strong> το κρυπτοκείμενο πηγαίνει στο πρόχειρο, για να το στείλεις.</li>
+<li>Ο συμμαθητής το επικολλά στο δικό του εργαστήριο και πατά <strong>🔓 Ξεκλείδωσε</strong> με το κλειδί, ή προσπαθεί να το σπάσει με τα εργαλεία κρυπτανάλυσης (συχνότητες, όλες οι μετατοπίσεις, Kasiski).</li>
+</ol>
+<p>Το <strong>↕ Το αποτέλεσμα γίνεται μήνυμα</strong> μεταφέρει το αποτέλεσμα στο πλαίσιο του μηνύματος. Έτσι μπορείς να κλειδώσεις δύο φορές ή να ξεκλειδώσεις αμέσως αυτό που μόλις κλείδωσες.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s6"><span class="n">6</span>✏️ Δικές μου δραστηριότητες</h2>
+<ul>
+<li><strong>➕ Νέα δραστηριότητα:</strong> τίτλος, βαθμίδα, ενότητα (Μουσείο ή Σήμερα), κάρτα σημειωματαρίου, εισαγωγή, και όσα στοιχεία θέλετε από τα 7 είδη.</li>
+<li>Για τα είδη με κώδικα γράφετε <strong>το αρχικό μήνυμα και το κλειδί</strong>. Το κρυπτοκείμενο το φτιάχνει η εφαρμογή και το βλέπετε ζωντανά στον επεξεργαστή.</li>
+<li>Η εφαρμογή ελέγχει ότι το κλειδί είναι έγκυρο, ότι αλλάζει πράγματι το μήνυμα και ότι η σωστή απάντηση περνά τον έλεγχό της.</li>
+<li>Τα κλειδιά γράφονται: Καίσαρας και σκυτάλη με έναν αριθμό, αφινικός με δύο αριθμούς (π.χ. <code>5, 2</code>), Vigenère και αντικατάσταση με μια λέξη.</li>
+<li>Το «βρες το κλειδί» γίνεται σε Καίσαρα, σκυτάλη και Vigenère.</li>
+<li><strong>📁 Οι δικές μου:</strong> επεξεργασία, διαγραφή, εξαγωγή και εισαγωγή σε αρχείο <code>.json</code>. Έτσι μοιράζεστε δραστηριότητες με συναδέλφους ή τις στέλνετε στους μαθητές.</li>
+</ul>
+<a class="back" href="#top">↑ Αρχή</a>
+<h2 id="s7"><span class="n">7</span>Αποθήκευση</h2>
+<p>Η πρόοδος, οι βαθμοί, οι κάρτες, το ημερολόγιο και οι δικές σας δραστηριότητες αποθηκεύονται στον φυλλομετρητή της συσκευής (localStorage). Σε άλλη συσκευή ή σε άλλον φυλλομετρητή η εφαρμογή ξεκινά από την αρχή. Για να μεταφέρετε δραστηριότητες, χρησιμοποιήστε την εξαγωγή σε <code>.json</code>. Ο σύνδεσμος «μηδενισμός προόδου» στην αριστερή στήλη σβήνει την πρόοδο του μαθητή, αλλά όχι τις δικές σας δραστηριότητες.</p>
+  </main>
+</div>
+<!-- κουμπί επιστροφής --><script src="../../epistrofi.js" data-root="../../" defer></script>
+</body>
+</html>

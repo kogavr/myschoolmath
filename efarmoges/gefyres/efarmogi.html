@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Γέφυρες — Συνδέσεις στα Μαθηματικά και τις επιστήμες</title>
+<style>
+:root{--ink:#1c2233;--mut:#667085;--line:#e3e1ea;--bg:#f6f4ef;--nav:#0b5563;--gold:#e07a1f;--acc:#1b6ca8;--ok:#1f8a4c;--bad:#c0392b;--warm:#fff8ea;--mono:'Consolas','Menlo',monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.45 'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+#app{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto 1fr;height:100vh}
+header{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--nav);color:#fff;flex-wrap:wrap}
+header h1{margin:0;font:700 19px/1 Georgia,serif;white-space:nowrap}header h1 small{font:400 12px 'Segoe UI';opacity:.75;display:block;margin-top:3px}
+.seg{display:flex;background:rgba(255,255,255,.1);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;color:#dfe6ff;padding:6px 12px;border-radius:8px;font-weight:600;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--nav)}
+header .sp{flex:1}
+.hb{border:0;background:rgba(255,255,255,.13);color:#fff;padding:7px 12px;border-radius:9px;font-weight:600}
+.hb:hover{background:rgba(255,255,255,.24)}
+#list{overflow-y:auto;padding:10px;border-right:1px solid var(--line);background:#fbfaf7}
+#list h3{margin:4px 2px 8px;font:700 15px Georgia,serif;color:var(--nav)}
+.lvf{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.lvf button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 9px;font-size:12.5px}
+.lvf button.on{background:var(--nav);color:#fff;border-color:var(--nav)}
+.it{display:flex;gap:9px;align-items:flex-start;padding:8px 9px;border:1px solid var(--line);background:#fff;border-radius:10px;margin-bottom:6px;cursor:pointer}
+.it:hover{border-color:#b9c3e0}.it.on{border-color:var(--acc);box-shadow:0 0 0 2px #d6e0fb}
+.it .nm{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;background:#eef0f6;font-size:12px;font-weight:700;color:var(--nav)}
+.it.done .nm{background:var(--ok);color:#fff}.it b{font-size:13.5px;font-weight:600;display:block}
+.lv{font-size:10.5px;font-weight:700;border-radius:6px;padding:0 6px}.lv-D{background:#e2f5e9;color:#17663a}.lv-G{background:#e2ebff;color:#2348a8}.lv-L{background:#fde6e6;color:#a32020}
+.mine{background:#fff1d0;color:#8a5a00;border-radius:6px;padding:0 5px;font-size:10.5px;font-weight:600}
+.mybar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.mybar .btn{flex:1;font-size:12.5px;padding:6px 8px}
+#main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+#task{padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);max-height:45%;overflow-y:auto}
+#task.authoring{max-height:62%}
+#task h2{margin:0 0 4px;font:700 19px Georgia,serif;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#work{flex:1;overflow:auto;padding:14px 16px 40px;min-height:0}
+.claim{display:flex;gap:12px;align-items:flex-start;background:var(--warm);border:1px solid #f0dfb8;border-radius:14px;padding:10px 14px;margin:6px 0}
+.claim .who{font-size:30px;line-height:1}.claim q{font:italic 600 16.5px/1.4 Georgia,serif;quotes:'«' '»'}
+.claim small{display:block;color:var(--mut);font-weight:600;margin-bottom:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{border:1px solid #cfd4e2;background:#fff;color:var(--ink);border-radius:9px;padding:6px 12px;font-weight:600}
+.btn:hover{border-color:var(--acc)}.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.big{padding:9px 16px;font-size:15.5px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.panel h4{margin:0 0 8px;font:700 15.5px Georgia,serif;color:var(--nav);display:flex;gap:8px;align-items:center}
+.panel h4 .st{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--nav);color:#fff;font:700 13px 'Segoe UI'}
+.panel.ok h4 .st{background:var(--ok)}
+.muted{color:var(--mut)}
+.verd{display:flex;gap:8px;flex-wrap:wrap}.verd button{flex:1;min-width:130px;border:2px solid #d8dbe6;background:#fff;border-radius:12px;padding:10px;font-weight:700;font-size:15px}
+.verd button small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.verd button.on{border-color:var(--gold);background:#fff5df}
+.vars{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.vars label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);font-weight:600}
+.vars input{width:92px;padding:6px 8px;border:1px solid #cfd4e2;border-radius:8px;font:600 16px var(--mono)}
+table.tr{border-collapse:collapse;width:100%;margin-top:8px;font-size:14px}
+table.tr th,table.tr td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:center}
+table.tr th{background:#f4f5f9;font-size:12.5px;color:var(--mut)}
+table.tr td.y{color:var(--ok);font-weight:700}table.tr td.n{color:var(--bad);font-weight:700}
+table.tr td{font-family:var(--mono)}table.tr.help td,table.tr.help th{text-align:left}table.tr.help td:first-child{font-family:inherit;font-weight:600}table.tr tr.pin td{background:#fff5df}
+.pinb{border:1px solid #e8d3a5;background:#fffaf0;border-radius:7px;padding:1px 7px;font-size:12px;cursor:pointer;font-family:'Segoe UI'}
+.evid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.evid>div{border:2px dashed #d6d9e4;border-radius:12px;padding:8px 12px;min-height:62px}
+.evid>div.f{border-style:solid;border-color:#9fd5b3;background:#f2fbf5}
+.evid b{display:block;font-size:13px;color:var(--mut)}.evid code{font:600 14px var(--mono)}
+.pars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pars .col{border:1px dashed #cfd4e2;border-radius:12px;padding:8px;min-height:120px;background:#fafbfd}
+.pars .col h5{margin:0 0 6px;font-size:12.5px;color:var(--mut)}
+.step{border:1px solid #d5daea;background:#fff;border-radius:9px;padding:7px 10px;margin-bottom:6px;cursor:pointer;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.step:hover{border-color:var(--acc)}.step .n{font:700 12px var(--mono);color:var(--acc);flex:none;margin-top:2px}
+.step.bad{border-color:var(--bad);background:#fdeeee}.step.good{border-color:var(--ok);background:#effaf3}
+.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid #d5daea;border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer;background:#fff}
+.opt.on{border-color:var(--acc);background:#f2f5ff}.opt.good{border-color:var(--ok);background:#effaf3}.opt.bad{border-color:var(--bad);background:#fdeeee}
+.opt .why{display:block;font-size:13px;color:var(--bad);margin-top:4px}
+textarea.arg{width:100%;min-height:64px;border:1px solid #cfd4e2;border-radius:10px;padding:8px;font:14px 'Segoe UI'}
+.res{margin-top:6px}.res div{font-size:14px}.res .y{color:var(--ok)}.res .n{color:var(--bad)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:170px;padding:6px 4px 0;border-bottom:2px solid #444}
+.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars .b{width:100%;background:linear-gradient(#5b7fe0,#2f5bd3);border-radius:5px 5px 0 0;min-height:1px;transition:height .25s}
+.bars .b.hi{background:linear-gradient(#e8b45a,#c8932f)}
+.bars small{font:600 11px var(--mono);color:var(--mut);margin-bottom:2px}
+.blab{display:flex;gap:4px;padding:0 4px}.blab>div{flex:1;text-align:center;font:700 12px var(--mono)}
+.doors{display:flex;gap:14px;justify-content:center;margin:8px 0}
+.door{width:92px;height:130px;border-radius:10px 10px 4px 4px;background:linear-gradient(#a86b3c,#7c4a24);color:#fff;font:800 26px Georgia;display:grid;place-items:center;cursor:pointer;border:4px solid transparent;position:relative}
+.door.sel{border-color:var(--gold)}.door.open{background:#f6efe3;color:#333;font-size:46px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.stat>div{background:#f4f6fb;border-radius:10px;padding:8px 10px}.stat b{font:700 20px var(--mono);display:block}
+.stat small{color:var(--mut);font-size:12px}
+.game{display:flex;flex-direction:column;align-items:center;gap:10px}
+.streak{display:flex;gap:6px;font-size:22px}
+.log{font-size:13px;color:var(--mut);max-height:120px;overflow:auto;width:100%;background:#fafbfd;border-radius:8px;padding:6px 10px}
+.nl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:720px}
+.nl span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mono);background:#eef0f6;color:#667}
+.nl span.me{background:var(--acc);color:#fff}.nl span.pc{background:#e4572e;color:#fff}.nl span.goal{outline:3px solid var(--gold)}
+.choc{display:grid;width:max-content;gap:3px;background:#efe6da;padding:6px;border-radius:10px;border:2px solid #c9b49a}
+.choc div{width:50px;height:44px;background:linear-gradient(135deg,#8b5a32,#6b4226);border-radius:4px;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:20px}
+.choc div:hover{outline:3px solid var(--gold)}.choc div.gone{background:transparent;border:1px dashed #d2bfa6;cursor:default;outline:0!important}.choc div.hov{filter:brightness(1.4)}
+.piles{display:flex;gap:26px;align-items:flex-end;justify-content:center;min-height:160px}
+.pile{display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.pile i{width:64px;height:9px;border-radius:5px;background:linear-gradient(90deg,#f2d39b,#d7a85b);display:block;cursor:pointer;position:relative}
+.pile i::before{content:'';position:absolute;right:-3px;top:-1px;width:12px;height:11px;border-radius:50%;background:#c0392b}
+.pile i:hover,.pile i.hov{filter:brightness(1.25);outline:2px solid var(--acc)}
+.pile b{font:700 14px var(--mono);margin-top:6px}.pile code{font:600 13px var(--mono);color:var(--acc)}
+.cyc{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.cyc span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:#e8f1f4;color:#0f4c5c}.cyc span.on{background:#0f4c5c;color:#fff}.cyc span.ok{background:#1f8a4c;color:#fff}
+.lab2{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:14px;align-items:start}
+@media (max-width:1000px){.lab2{grid-template-columns:1fr}}
+.scene{background:linear-gradient(#eaf6fb,#fff);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.xsl{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.xsl input[type=range]{flex:1;min-width:160px}
+.reading{font:700 18px var(--mono);color:var(--nav)}
+table.dt{border-collapse:collapse;width:100%;font:13.5px var(--mono)}table.dt th,table.dt td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:right}table.dt th{background:#f2f6f8;color:var(--mut);font:600 12px 'Segoe UI'}
+table.dt td.df{color:#8a5a00}table.dt td.rt{color:#7a3db8}
+.fams{display:flex;flex-wrap:wrap;gap:6px}.fams button{border:2px solid #d5dde3;background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;text-align:left}.fams button b{display:block;font:700 13px var(--mono);color:var(--nav)}.fams button.on{border-color:var(--gold);background:#fff4ec}
+.prm{display:grid;grid-template-columns:auto 1fr 90px;gap:6px 10px;align-items:center;margin-top:8px}.prm input[type=number]{width:90px;padding:4px 6px;border:1px solid #cfd4e2;border-radius:7px;font:600 14px var(--mono)}
+.errbar{height:10px;background:#eceef4;border-radius:6px;overflow:hidden}.errbar div{height:10px;border-radius:6px}
+.formula{font:700 18px var(--mono);color:var(--nav);background:#f4f8fa;border-radius:10px;padding:6px 12px;display:inline-block}
+.calc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#f7f7fb;border-radius:10px;padding:6px 10px;margin-top:8px}.calc input{width:90px;padding:4px 6px;border:1px solid #cfd4e2;border-radius:7px;font:600 14px var(--mono)}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ans input{width:130px;padding:8px;font:700 18px var(--mono);border:1px solid #cfd4e2;border-radius:10px}
+@keyframes swing{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--nav);color:#fff;padding:9px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw}
+#toast.show{opacity:1}
+#mod{position:fixed;inset:0;background:rgba(20,24,40,.5);display:none;place-items:center;z-index:40;padding:16px}#mod.show{display:grid}
+#modBody{background:#fff;border-radius:16px;padding:18px 22px;max-width:760px;width:100%;max-height:88vh;overflow:auto}
+#modBody h2{margin:0 0 8px;font:700 21px Georgia,serif}
+#modBody table{border-collapse:collapse;width:100%}#modBody td,#modBody th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;font-size:14px}
+.author{display:flex;flex-direction:column;gap:8px}.author label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.author input,.author textarea,.author select{font:14px 'Segoe UI',sans-serif;padding:6px 8px;border:1px solid #cfd4e2;border-radius:8px;color:var(--ink)}
+.author .af{display:flex;gap:8px;flex-wrap:wrap}.author .af>label{flex:1;min-width:140px}
+.author fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fbfbfd}
+.author legend{font-weight:700;color:var(--nav);padding:0 4px}
+.author .sv{position:sticky;bottom:-10px;background:#fff;padding:8px 0;border-top:1px solid var(--line);z-index:3}
+.author code{font:13px var(--mono);background:#f1f2f6;padding:0 4px;border-radius:4px}
+.vrow{display:flex;gap:6px;align-items:center;margin-bottom:4px}.vrow input{width:70px}.vrow input.nm{width:52px}
+.ck{flex-direction:row!important;align-items:center;gap:6px!important;font-weight:500!important;color:var(--ink)!important}
+#list .close{display:none}
+@media (max-width:860px){#app{grid-template-columns:1fr}#list{display:none;position:fixed;inset:0;z-index:30}#app.showlist #list{display:block}header h1 small{display:none}.pars{grid-template-columns:1fr}#list .close{display:block}}
+@media print{header,#list,.btn{display:none!important}#app{display:block}}
+
+.ptext{font-size:16.5px;line-height:1.75;background:var(--warm);border:1px solid #f0dfb8;border-radius:14px;padding:10px 14px;margin:6px 0}
+.tk{cursor:pointer;border-radius:6px;padding:1px 3px;border-bottom:2px dashed #b9a57a;transition:background .15s}
+.tk:hover{background:#fff1c4}.tk.d{background:#dbe8ff;border-bottom:2px solid #2f5bd3}.tk.z{background:#d9f3e3;border-bottom:2px solid #1f8a4c}.tk.s{background:#ffe9c2;border-bottom:2px solid #c8932f}.tk.p{background:#eceef2;color:#8a8f9c;text-decoration:line-through;border-bottom:2px solid #999}
+.tk.wrong{outline:2px solid var(--bad);outline-offset:1px}
+.tkl{display:inline-block;font:700 10px 'Segoe UI';border-radius:5px;padding:0 4px;margin-left:3px;vertical-align:2px;color:#fff}
+.tkl.d{background:#2f5bd3}.tkl.z{background:#1f8a4c}.tkl.s{background:#c8932f}.tkl.p{background:#8a8f9c}
+.legend{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px}.legend span{padding:2px 9px;border-radius:12px;font-weight:600}
+.phases{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}.phases span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:20px;background:#eee9f6;color:#5a3e8c}.phases span.on{background:#5a3e8c;color:#fff}.phases span.ok{background:#1f8a4c;color:#fff}
+.panel.lock{opacity:.5;pointer-events:none}.panel.past{background:#fbfdfb}
+.panel .sum{font-size:13.5px;color:var(--mut)}
+.strats{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
+.sc{border:2px solid #d8dbe6;border-radius:12px;background:#fff;padding:8px 10px;text-align:left;display:flex;gap:8px;align-items:flex-start}
+.sc .i{font-size:22px;line-height:1;width:26px;text-align:center;flex:none;font-family:Georgia,serif}.sc b{display:block;font-size:13.5px}.sc small{color:var(--mut);font-size:11.5px;line-height:1.3;display:block}
+.sc:hover{border-color:var(--acc)}.sc.on{border-color:var(--gold);background:#fff5df}.sc.no{opacity:.55}.sc.used{background:#effaf3;border-color:#9fd5b3}
+.cmt{border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px}.cmt.good{background:#effaf3;border:1px solid #9fd5b3}.cmt.ok{background:#fff7e6;border:1px solid #f0d49a}.cmt.no{background:#fdeeee;border:1px solid #f0b4b4}
+.chain{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:8px 0}
+.chain .bx{display:flex;flex-direction:column;align-items:center;gap:3px}.chain .bx input{width:74px;text-align:center;padding:7px 4px;font:700 17px var(--mono);border:2px solid #cfd4e2;border-radius:10px}
+.chain .bx input.y{border-color:var(--ok);background:#effaf3}.chain .bx input.n{border-color:var(--bad);background:#fdeeee}.chain .bx input:disabled{color:var(--ink);background:#f3f0fa}
+.chain .op{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mut);min-width:84px;text-align:center}.chain .op b{font:700 15px var(--mono);color:var(--nav)}.chain .op select{font:12px 'Segoe UI';border-radius:6px;border:1px solid #cfd4e2;margin-top:3px}
+.chain .op .ar{font-size:18px;line-height:1}
+.cells input{width:64px;padding:4px;text-align:center;font:600 14px var(--mono);border:1px solid #cfd4e2;border-radius:7px}.cells input.y{border-color:var(--ok);background:#effaf3}.cells input.n{border-color:var(--bad);background:#fdeeee}
+.pg{display:inline-grid;gap:0;position:relative;margin:6px 0}
+.pg input{width:46px;height:30px;text-align:center;font:700 13px var(--mono);border:2px solid #b9b1cf;border-radius:8px;background:#fff;z-index:1}
+.pg input.y{border-color:var(--ok);background:#effaf3}.pg input.n{border-color:var(--bad);background:#fdeeee}.pg input:disabled{background:#5a3e8c;color:#fff;border-color:#5a3e8c}
+.gl{font-family:var(--mono);font-size:13px;background:#f6f4fb;border-radius:8px;padding:4px 8px;margin:2px;display:inline-block}
+.stars{color:#e3a008;letter-spacing:1px;font-size:13px}.stars i{color:#d5d7de;font-style:normal}
+table.mx{border-collapse:collapse;width:100%;font-size:13px}table.mx th,table.mx td{border:1px solid var(--line);padding:4px;text-align:center}table.mx th{background:#f3f0fa;font-size:11.5px}table.mx td:first-child{text-align:left;font-weight:600}
+table.mx td.c{cursor:pointer;font-size:16px}table.mx td.c:hover{background:#fff5df}table.mx td.g{color:var(--ok);font-weight:800}table.mx td.o{color:#b9a57a}table.mx td.x{color:#d7d9e0}
+.calc2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#f6f4fb;border-radius:10px;padding:6px 10px;margin-top:8px}.calc2 input{flex:1;min-width:160px;padding:5px 8px;border:1px solid #cfd4e2;border-radius:7px;font:600 14px var(--mono)}
+.story{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(90deg,#f3eefc,#fff);border:1px solid #ddd2f2;border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.6}.story .ic{font-size:38px;line-height:1}
+.mcq{display:flex;flex-direction:column;gap:5px}
+.leaf{cursor:pointer}.leaf:hover rect{stroke:var(--gold);stroke-width:2.5}
+.big{font:800 26px var(--mono);color:var(--nav)}
+
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-bottom:10px}
+.view{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;position:relative}
+.view h5{margin:0 0 6px;font:700 13px 'Segoe UI';color:var(--nav);display:flex;gap:6px;align-items:center;text-transform:uppercase;letter-spacing:.4px}
+.view .vb{min-height:60px}
+.view .vb svg{display:block;margin:auto}
+.fx{font:600 17px 'Segoe UI',system-ui,sans-serif;line-height:1.8;text-align:center;padding:8px 4px}.fx b{color:var(--gold)}.fx .k{color:#0b5563}
+.ctrl{background:#f3f8f9;border:1px solid #cfe3e7;border-radius:14px;padding:6px 12px;margin-bottom:10px}
+.ctrl .xsl b{min-width:170px;font-size:14px}
+.bridgebar{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.cc{display:inline-flex;align-items:center;gap:4px;border-radius:14px;padding:2px 10px;font-size:12.5px;font-weight:600;border:1px solid transparent}
+.cc.N{background:#fff1d6;color:#8a5200;border-color:#f2d39a}.cc.A{background:#e6efff;color:#1f4fae;border-color:#b9cdf5}.cc.G{background:#e3f6ea;color:#17663a;border-color:#a9dcbc}.cc.P{background:#f6e7fb;color:#7b2b94;border-color:#ddb8ea}.cc.F{background:#ffe5e5;color:#a32424;border-color:#f2b4b4}.cc.S{background:#e2f4f6;color:#0b5563;border-color:#a8d7dd}
+.story{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(90deg,#e6f4f6,#fff);border:1px solid #c5e2e6;border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.6;margin:6px 0}.story .ic{font-size:36px;line-height:1}
+.steps .stp{border-left:4px solid #cfe3e7;padding:6px 10px 8px 12px;margin-bottom:8px;background:#fff;border-radius:0 10px 10px 0}
+.steps .stp.cur{border-left-color:var(--gold);background:#fffaf2}.steps .stp.done{border-left-color:var(--ok)}.steps .stp.lock{opacity:.45}
+.steps .q{font-weight:600;margin-bottom:6px}
+.keyidea{background:linear-gradient(90deg,#fff4e3,#fff);border:1px solid #f2d39a;border-radius:14px;padding:10px 14px;margin-top:8px}
+.mapw{background:radial-gradient(circle at 50% 50%,#fbfeff,#eef6f7);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mapw svg{display:block;width:100%;height:auto}
+.mn{cursor:pointer}.mn:hover circle{stroke-width:4}
+.big{font:800 26px var(--mono);color:var(--nav)}
+.gl{font-family:var(--mono);font-size:13px;background:#eef6f7;border-radius:8px;padding:3px 8px;margin:2px;display:inline-block}
+.mcq{display:flex;flex-direction:column;gap:2px}
+table.tv{border-collapse:collapse;margin:auto;font:600 13.5px var(--mono)}table.tv td,table.tv th{border:1px solid var(--line);padding:3px 8px;text-align:center}table.tv th{background:#eef6f7;font:700 12px 'Segoe UI'}table.tv tr.hl td{background:#fff1d6}
+</style></head>
+<body>
+<div id="app">
+<header><h1>🌉 Γέφυρες<small>Μαθηματικά που συνδέονται · STEAM</small></h1>
+ <div class="seg" id="secSeg"></div><div class="sp"></div>
+ <button class="hb" id="hList">📚 Λίστα</button><button class="hb" id="hHelp">❓ Οδηγίες</button></header>
+<aside id="list"></aside>
+<main id="main"><section id="task"></section><section id="work"></section></main>
+</div>
+<div id="toast"></div><div id="mod"><div id="modBody"></div></div>
+<script>
+
+/* ======================= ΒΑΣΙΚΑ ======================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+let toastT; function toast(m, ms = 3200) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+const LVN = { D: 'Δημοτικό', G: 'Γυμνάσιο', L: 'Λύκειο' }, LVO = { D: 0, G: 1, L: 2 };
+const DC = o => JSON.parse(JSON.stringify(o));
+const eur = v => Number.isFinite(v) ? v.toFixed(2).replace('.', ',') : '—';
+const fmt = (v, d = 2) => { if (v === null || v === undefined || !Number.isFinite(v)) return '—'; const r = +v.toFixed(d); return String(r).replace('.', ','); };
+const parseNum = s => { s = String(s).trim().replace(',', '.').replace(/−/g, '-'); if (!s) return null; const m = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/); if (m) return +m[2] ? +m[1] / +m[2] : null; const v = Number(s); return Number.isFinite(v) ? v : null; };
+const hashS = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 2147483647; return h || 1; };
+
+
+/* ======================= ΜΗΧΑΝΗ ΕΚΦΡΑΣΕΩΝ ======================= */
+const EPS = 1e-9;
+function gcd(a, b) { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); while (b) [a, b] = [b, a % b]; return a; }
+function lcm(a, b) { return a && b ? Math.abs(Math.round(a * b)) / gcd(a, b) : 0; }
+function isPrime(n) { if (!Number.isInteger(n) || n < 2) return false; if (n < 4) return true; if (n % 2 === 0) return false; for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false; return true; }
+const FUNCS = {
+  abs: Math.abs, sqrt: x => { if (x < 0) throw new Error('Ρίζα αρνητικού αριθμού'); return Math.sqrt(x); }, floor: Math.floor, ceil: Math.ceil, round: Math.round,
+  min: Math.min, max: Math.max, gcd, lcm, 'μκδ': gcd, 'εκπ': lcm,
+  prime: isPrime, isprime: isPrime, 'πρώτος': isPrime, even: n => Number.isInteger(n) && n % 2 === 0, 'άρτιος': n => Number.isInteger(n) && n % 2 === 0,
+  odd: n => Number.isInteger(n) && Math.abs(n % 2) === 1, 'περιττός': n => Number.isInteger(n) && Math.abs(n % 2) === 1,
+  divides: (a, b) => a !== 0 && Math.abs(b % a) < EPS, 'διαιρεί': (a, b) => a !== 0 && Math.abs(b % a) < EPS,
+  mod: (a, b) => ((a % b) + b) % b, sum: n => n * (n + 1) / 2, sumto: n => { let s = 0; for (let i = 1; i <= n; i++) s += i; return s; },
+  fact: n => { let p = 1; for (let i = 2; i <= n; i++) p *= i; return p; }, digits: n => String(Math.abs(Math.round(n))).split('').reduce((s, d) => s + +d, 0),
+  pow: Math.pow
+};
+const KW = { and: '&&', 'και': '&&', or: '||', 'ή': '||', not: '!', 'όχι': '!' };
+function tokenize(src) {
+  const T = [], s = src.replace(/[·×]/g, '*').replace(/÷/g, '/').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/≠/g, '!=').replace(/⇒/g, '=>').replace(/−/g, '-').replace(/√/g, 'sqrt').replace(/(\d),(\d)/g, '$1.$2').replace(/:/g, '/');
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; T.push({ t: 'num', v: parseFloat(s.slice(i, j)) }); i = j; continue; }
+    if (/[A-Za-zΑ-Ωα-ωάέήίόύώϊϋΐΰ_]/.test(c)) { let j = i; while (j < s.length && /[A-Za-zΑ-Ωα-ωάέήίόύώϊϋΐΰ_0-9]/.test(s[j])) j++; const w = s.slice(i, j), lw = w.toLowerCase(); if (KW[lw]) T.push({ t: 'op', v: KW[lw] }); else T.push({ t: 'id', v: w }); i = j; continue; }
+    const two = s.slice(i, i + 2);
+    if (['==', '!=', '<=', '>=', '&&', '||', '=>'].includes(two)) { T.push({ t: 'op', v: two }); i += 2; continue; }
+    if ('+-*/^%()<>,!='.includes(c)) { T.push({ t: 'op', v: c === '=' ? '==' : c }); i++; continue; }
+    throw new Error(`Άγνωστο σύμβολο «${c}»`);
+  }
+  return T;
+}
+function compile(src) {
+  const T = tokenize(String(src)); let p = 0;
+  const peek = () => T[p], eat = v => { const t = T[p]; if (!t || (v && t.v !== v)) throw new Error(v ? `Περίμενα «${v}»` : 'Η έκφραση τελειώνει απότομα'); p++; return t; };
+  const isOp = v => T[p] && T[p].t === 'op' && T[p].v === v;
+  function imp() { const l = or(); if (isOp('=>')) { p++; const r = imp(); return e => !l(e) || !!r(e); } return l; }
+  function or() { let l = and(); while (isOp('||')) { p++; const a = l, b = and(); l = e => !!a(e) || !!b(e); } return l; }
+  function and() { let l = not(); while (isOp('&&')) { p++; const a = l, b = not(); l = e => !!a(e) && !!b(e); } return l; }
+  function not() { if (isOp('!')) { p++; const a = not(); return e => !a(e); } return cmp(); }
+  function cmp() {
+    let l = add(); const ops = ['==', '!=', '<', '<=', '>', '>='];
+    while (T[p] && T[p].t === 'op' && ops.includes(T[p].v)) { const o = T[p++].v, a = l, b = add(), prev = l;
+      const tol = (x, y) => Math.abs(x - y) <= EPS * Math.max(1, Math.abs(x), Math.abs(y));
+      const f = { '==': (x, y) => tol(x, y), '!=': (x, y) => !tol(x, y), '<': (x, y) => x < y && !tol(x, y), '<=': (x, y) => x < y || tol(x, y), '>': (x, y) => x > y && !tol(x, y), '>=': (x, y) => x > y || tol(x, y) }[o];
+      l = e => f(+a(e), +b(e)); }
+    return l;
+  }
+  function add() { let l = mul(); while (isOp('+') || isOp('-')) { const o = T[p++].v, a = l, b = mul(); l = o === '+' ? e => a(e) + b(e) : e => a(e) - b(e); } return l; }
+  function mul() { let l = un(); for (;;) { if (isOp('*') || isOp('/') || isOp('%')) { const o = T[p++].v, a = l, b = un(); l = o === '*' ? e => a(e) * b(e) : o === '/' ? e => { const d = b(e); if (d === 0) throw new Error('Διαίρεση με το 0'); return a(e) / d; } : e => { const d = b(e); if (d === 0) throw new Error('Διαίρεση με το 0'); return a(e) % d; }; }
+      else if (T[p] && (T[p].t === 'id' || T[p].t === 'num' || isOp('('))) { const a = l, b = un(); l = e => a(e) * b(e); } /* σιωπηρός πολλαπλασιασμός: 2n, 2(n+1) */
+      else break; } return l; }
+  function un() { if (isOp('-')) { p++; const a = un(); return e => -a(e); } if (isOp('+')) { p++; return un(); } return pw(); }
+  function pw() { const b = prim(); if (isOp('^')) { p++; const x = un(); return e => Math.pow(b(e), x(e)); } return b; }
+  function prim() {
+    const t = peek(); if (!t) throw new Error('Η έκφραση τελειώνει απότομα');
+    if (t.t === 'num') { p++; const v = t.v; return () => v; }
+    if (isOp('(')) { p++; const a = imp(); eat(')'); return a; }
+    if (t.t === 'id') { p++; const name = t.v, fn = FUNCS[name.toLowerCase()];
+      if (isOp('(') && (fn || name.length > 1)) { if (!fn) throw new Error(`Άγνωστη συνάρτηση «${name}»`); p++; const args = []; if (!isOp(')')) { args.push(imp()); while (isOp(',')) { p++; args.push(imp()); } } eat(')'); return e => fn(...args.map(a => +a(e))); }
+      if (name === 'pi' || name === 'π') return () => Math.PI;
+      return e => { if (!(name in e)) throw new Error(`Άγνωστη μεταβλητή «${name}»`); return e[name]; }; }
+    throw new Error(`Μη αναμενόμενο «${t.v}»`);
+  }
+  const f = imp(); if (p < T.length) throw new Error(`Περίσσευμα στο «${T[p].v}»`);
+  return f;
+}
+const CACHE = {};
+function ev(src, env) { const f = CACHE[src] || (CACHE[src] = compile(src)); return f(env); }
+function tryEv(src, env) { try { return { v: ev(src, env) }; } catch (e) { return { err: e.message }; } }
+Object.assign(FUNCS, { ln: Math.log, log: Math.log10, exp: Math.exp, sin: Math.sin, cos: Math.cos, tan: Math.tan, 'ρίζα': FUNCS.sqrt });
+
+/* ======================= ΒΟΗΘΗΤΙΚΑ ======================= */
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = L => L[Math.floor(Math.random() * L.length)];
+const near = (a, b, t) => Math.abs(a - b) <= (t == null ? 1e-6 : t) + 1e-9;
+const sum = L => L.reduce((s, x) => s + x, 0);
+const shuffleSeed = (L, seed) => { const o = L.slice(); let h = hashS(seed); for (let i = o.length - 1; i > 0; i--) { h = h * 16807 % 2147483647; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+const sv = (w, h, inner, st = '') => `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${w * 1.3}px;${st}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const tx = (x, y, s, o = '') => `<text x="${x}" y="${y}" ${o}>${s}</text>`;
+const mins = m => { m = Math.round(m); const h = Math.floor(m / 60) % 24, mm = ((m % 60) + 60) % 60; return `${h}:${String(mm).padStart(2, '0')}`; };
+
+
+/* ======================= ΧΑΡΤΗΣ ΕΝΝΟΙΩΝ ======================= */
+const CLN = { N: 'Αριθμοί', A: 'Άλγεβρα & συναρτήσεις', G: 'Γεωμετρία & μέτρηση', P: 'Πιθανότητες & στατιστική', F: 'Ανάλυση', S: 'Επιστήμες & Τέχνες' };
+const CLC = { N: '#d98a00', A: '#2f62c9', G: '#1f8a4c', P: '#9a3fb8', F: '#c0392b', S: '#0b7285' };
+const CONC = {
+  arith: ['Πράξεις', 'N'], frac: ['Κλάσματα', 'N'], pct: ['Ποσοστά', 'N'], ratio: ['Λόγοι & αναλογίες', 'N'], seq: ['Μοτίβα & ακολουθίες', 'N'], pow: ['Τετράγωνα & δυνάμεις', 'N'],
+  expr: ['Ταυτότητες & παραστάσεις', 'A'], eq: ['Εξισώσεις', 'A'], lin: ['Γραμμική συνάρτηση', 'A'], quad: ['Τριώνυμο & παραβολή', 'A'], expo: ['Εκθετική & λογάριθμος', 'A'],
+  area: ['Εμβαδόν', 'G'], angle: ['Γωνίες & κύκλος', 'G'], sim: ['Ομοιότητα & κλίμακα', 'G'], pyth: ['Πυθαγόρειο θεώρημα', 'G'], coord: ['Συντεταγμένες & γραφήματα', 'G'], meas: ['Μέτρηση & μονάδες', 'G'], trig: ['Τριγωνομετρία', 'G'],
+  prob: ['Πιθανότητες', 'P'], stat: ['Στατιστική & διαγράμματα', 'P'],
+  deriv: ['Ρυθμός μεταβολής & παράγωγος', 'F'], limit: ['Όριο & άπειρο', 'F'], period: ['Περιοδικότητα', 'F'],
+  phys: ['⚛️ Φυσική', 'S'], chem: ['🧪 Χημεία', 'S'], bio: ['🌿 Βιολογία', 'S'], geo: ['🌍 Γεωγραφία & Αστρονομία', 'S'], art: ['🎵 Μουσική & Τέχνη', 'S']
+};
+const POS = { arith: [230, 125], frac: [390, 100], pct: [150, 190], ratio: [330, 178], seq: [240, 255], pow: [420, 252],
+  expr: [600, 112], eq: [790, 100], lin: [690, 185], quad: [870, 185], expo: [760, 260],
+  area: [190, 375], angle: [360, 348], sim: [130, 455], pyth: [300, 440], coord: [420, 472], meas: [210, 530], trig: [390, 515],
+  prob: [660, 515], stat: [840, 515], deriv: [640, 350], limit: [860, 350], period: [770, 400],
+  phys: [500, 30], chem: [920, 40], bio: [900, 605], geo: [115, 605], art: [95, 40] };
+Object.entries(POS).forEach(([k, p]) => { CONC[k][2] = p[0]; CONC[k][3] = p[1]; });
+const CLBOX = { N: [120, 75, 380, 210], A: [500, 75, 470, 215], G: [50, 320, 460, 240], P: [560, 470, 400, 80], F: [530, 318, 430, 125] };
+const ek = (a, b) => [a, b].sort().join('|');
+
+/* ======================= ΒΟΗΘΗΤΙΚΑ ΣΧΕΔΙΑΣΗΣ ======================= */
+const C1 = '#0b7285', C2 = '#e07a1f', C3 = '#2f62c9', C4 = '#1f8a4c', CR = '#c0392b';
+/* γενικό γράφημα: o = {x0,x1,y0,y1,W,H,fns:[{f,c,d,w}],pts:[{x,y,c,r,l}],segs:[[x1,y1,x2,y2,c,d]],xl,yl,xt,yt} */
+function plot(o) { const W = o.W || 400, H = o.H || 250, L = 40, R = 12, T = 12, B = 30, X = x => L + (x - o.x0) / (o.x1 - o.x0) * (W - L - R), Y = y => T + (o.y1 - y) / (o.y1 - o.y0) * (H - T - B);
+  let s = `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="#fbfeff" stroke="#d5e3e6"/>`;
+  const tk = (a, b) => { const r = (b - a) / 5, p = 10 ** Math.floor(Math.log10(r)), st = [1, 2, 2.5, 5, 10].map(m => m * p).find(m => m >= r); return st; };
+  const sx = o.xt || tk(o.x0, o.x1), sy = o.yt || tk(o.y0, o.y1);
+  for (let x = Math.ceil(o.x0 / sx) * sx; x <= o.x1 + 1e-9; x += sx) s += `<line x1="${X(x)}" x2="${X(x)}" y1="${T}" y2="${H - B}" stroke="#e8f0f2"/>` + tx(X(x), H - B + 14, fmt(x, 2), 'font-size="10" text-anchor="middle" fill="#567"');
+  for (let y = Math.ceil(o.y0 / sy) * sy; y <= o.y1 + 1e-9; y += sy) s += `<line x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#e8f0f2"/>` + tx(L - 4, Y(y) + 3, fmt(y, 2), 'font-size="10" text-anchor="end" fill="#567"');
+  if (o.y0 < 0 && o.y1 > 0) s += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9ab"/>`; if (o.x0 < 0 && o.x1 > 0) s += `<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H - B}" stroke="#9ab"/>`;
+  s += `<clipPath id="cp${W}${H}"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/></clipPath><g clip-path="url(#cp${W}${H})">`;
+  (o.fns || []).forEach(F => { const N = 160, P = []; for (let i = 0; i <= N; i++) { const x = (F.a ?? o.x0) + ((F.b ?? o.x1) - (F.a ?? o.x0)) * i / N, y = F.f(x); if (Number.isFinite(y) && Math.abs(y) < 1e6) P.push(X(x).toFixed(1) + ',' + Y(y).toFixed(1)); else if (P.length) P.push('M'); } const d = P.join(' ').split(' M ').map(q => q.replace(/ M$/, '')).filter(Boolean).map(q => 'M' + q.split(' ').join(' L')).join(' '); s += `<path d="${d}" fill="none" stroke="${F.c || C1}" stroke-width="${F.w || 2.5}" ${F.d ? 'stroke-dasharray="6 4"' : ''}/>`; });
+  (o.segs || []).forEach(([a, b, c, d, col, da]) => s += `<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}" stroke="${col || C2}" stroke-width="2" ${da ? 'stroke-dasharray="5 4"' : ''}/>`);
+  (o.pts || []).forEach(p => s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r || 5}" fill="${p.c || C2}" stroke="#fff" stroke-width="1.5"/>` + (p.l ? tx(X(p.x) + 7, Y(p.y) - 7, p.l, 'font-size="11" font-weight="700" fill="#333"') : ''));
+  s += '</g>' + (o.xl ? tx(W - R, H - 4, o.xl, 'font-size="11" text-anchor="end" fill="#345" font-weight="600"') : '') + (o.yl ? tx(L + 4, T + 12, o.yl, 'font-size="11" fill="#345" font-weight="600"') : '');
+  return sv(W, H, s); }
+const fx = h => `<div class="fx">${h}</div>`;
+const tbl = (head, rows, hl) => `<table class="tv"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map((r, i) => `<tr class="${hl && hl(r, i) ? 'hl' : ''}">${r.map(c => `<td>${typeof c === 'number' ? fmt(c, 3) : c}</td>`).join('')}</tr>`).join('')}</table>`;
+const Y_ = true, N_ = false;
+
+/* ======================= ΟΙ ΔΡΑΣΤΗΡΙΟΤΗΤΕΣ ======================= */
+/* sec: 'b' = γέφυρα μέσα στα Μαθηματικά, 's' = Μαθηματικά σε άλλες επιστήμες
+   P: ολισθητές · V: συνδεδεμένες όψεις · steps: num / mcq / set · where: «Πού αλλού;» [κείμενο, σωστό, ακμή] */
+const ACTS = [
+/* ---------------------------------- ΔΗΜΟΤΙΚΟ ---------------------------------- */
+{ id: 'd1', lv: 'D', sec: 'b', ico: '🔵', title: 'Τετράγωνοι αριθμοί και «γωνίες»',
+  story: 'Οι Πυθαγόρειοι έφτιαχναν σχήματα με βότσαλα. Βάζοντας γύρω γύρω «γωνίες» από βότσαλα, ένα τετράγωνο μεγαλώνει. Τι αριθμούς προσθέτουμε κάθε φορά;',
+  key: 'Το άθροισμα των πρώτων n μονών αριθμών είναι n²: ένα αριθμητικό μοτίβο που «φαίνεται» με μια ματιά στο σχήμα.',
+  links: [['pow', 'seq'], ['pow', 'area'], ['seq', 'arith']],
+  P: [{ k: 'n', lbl: 'πλευρά τετραγώνου', min: 1, max: 10, step: 1, v: 3 }],
+  V: [{ n: 'Σχήμα', ic: '🔷', f: ({ n }) => { const c = Math.min(26, 230 / n), cols = ['#e07a1f', '#0b7285', '#2f62c9', '#1f8a4c', '#9a3fb8']; let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s += `<circle cx="${14 + j * c + c / 2}" cy="${14 + (n - 1 - i) * c + c / 2}" r="${c * 0.36}" fill="${cols[Math.max(i, j) % 5]}"/>`; return sv(n * c + 28, n * c + 28, s, 'max-width:260px'); } },
+    { n: 'Αριθμοί', ic: '🔢', f: ({ n }) => { const cols = ['#e07a1f', '#0b7285', '#2f62c9', '#1f8a4c', '#9a3fb8']; return fx(Array.from({ length: n }, (_, i) => `<span style="color:${cols[i % 5]}">${2 * i + 1}</span>`).join(' + ') + ` = <b>${n * n}</b> = ${n}²`); } },
+    { n: 'Πίνακας', ic: '📋', f: ({ n }) => tbl(['πλευρά', 'νέα «γωνία»', 'σύνολο'], Array.from({ length: Math.min(10, n + 1) }, (_, i) => [i + 1, 2 * i + 1, (i + 1) ** 2]), r => r[0] === n) }],
+  steps: [{ t: 'num', q: 'Πόσα βότσαλα προσθέτουμε για να γίνει το τετράγωνο 4×4 → 5×5;', a: 9, at: { n: 4 } },
+    { t: 'set', q: 'Ρύθμισε τον ολισθητή ώστε το άθροισμα των μονών αριθμών να είναι 49.', c: P => P.n === 7 },
+    { t: 'num', q: 'Πόσο κάνει 1 + 3 + 5 + … + 19 (χωρίς να τα προσθέσεις ένα ένα);', a: 100, w: v => v === 19 ? 'Το 19 είναι ο τελευταίος όρος· πόσοι μονοί υπάρχουν από το 1 ως το 19;' : null },
+    { t: 'mcq', q: 'Γιατί κάθε νέα «γωνία» έχει πάντα μονό αριθμό βότσαλα;', o: ['Έχει δύο ίσες πλευρές συν ένα βότσαλο στη γωνία (2n − 1)', 'Γιατί οι τετράγωνοι αριθμοί είναι πάντα μονοί', 'Τυχαία'], ok: 0 }],
+  where: { q: 'Πού αλλού εμφανίζονται οι αριθμοί 1, 4, 9, 16, …;', o: [['Στο εμβαδόν τετραγώνων με πλευρά 1, 2, 3, 4, … m', Y_, ['pow', 'meas']], ['Στην ελεύθερη πτώση: σε 1, 2, 3 δευτερόλεπτα τα διαστήματα είναι ανάλογα του 1, 4, 9', Y_, ['pow', 'phys']], ['Στα τετράγωνα του Πυθαγορείου θεωρήματος', Y_, ['pow', 'pyth']], ['Στους μήνες του χρόνου', N_]] },
+  hints: ['Μέτρησε τα βότσαλα κάθε χρώματος.', 'Κάθε «γωνία» έχει 2 φορές την πλευρά, μείον 1.', 'Οι μονοί από το 1 ως το 19 είναι 10· άρα το άθροισμα είναι 10².'] },
+
+{ id: 'd2', lv: 'D', sec: 'b', ico: '🟩', title: 'Ο πολλαπλασιασμός είναι εμβαδόν',
+  story: 'Πώς υπολογίζεις νοερά το 13 × 7; Φαντάσου ένα ορθογώνιο 13 × 7 τετραγωνάκια και κόψε το σε δύο κομμάτια που υπολογίζονται εύκολα.',
+  key: 'Η επιμεριστική ιδιότητα α·(β + γ) = α·β + α·γ είναι το κόψιμο ενός ορθογωνίου σε δύο ορθογώνια.',
+  links: [['arith', 'area'], ['arith', 'expr']],
+  P: [{ k: 'a', lbl: 'μήκος', min: 2, max: 25, step: 1, v: 8 }, { k: 'b', lbl: 'πλάτος', min: 2, max: 12, step: 1, v: 5 }, { k: 'c', lbl: 'σημείο κοψίματος', min: 0, max: 25, step: 1, v: 5 }],
+  V: [{ n: 'Ορθογώνιο', ic: '🟩', f: ({ a, b, c }) => { c = Math.min(c, a); const u = Math.min(16, 360 / a, 200 / b); let s = ''; for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) s += `<rect x="${10 + i * u}" y="${10 + j * u}" width="${u}" height="${u}" fill="${i < c ? '#ffd8a8' : '#b9e3c6'}" stroke="#fff"/>`; s += `<line x1="${10 + c * u}" x2="${10 + c * u}" y1="4" y2="${16 + b * u}" stroke="${CR}" stroke-width="3" stroke-dasharray="5 3"/>` + tx(10 + c * u / 2, 22 + b * u + 6, c, 'font-size="13" font-weight="700" text-anchor="middle"') + tx(10 + c * u + (a - c) * u / 2, 22 + b * u + 6, a - c, 'font-size="13" font-weight="700" text-anchor="middle"'); return sv(a * u + 20, b * u + 36, s); } },
+    { n: 'Πράξη', ic: '✖️', f: ({ a, b, c }) => { c = Math.min(c, a); return fx(`${a} × ${b}<br>= <span style="color:#c06000">${c} × ${b}</span> + <span style="color:#17663a">${a - c} × ${b}</span><br>= ${c * b} + ${(a - c) * b} = <b>${a * b}</b>`); } }],
+  steps: [{ t: 'set', q: 'Φτιάξε ορθογώνιο 13 × 7 και κόψε το σε 10 + 3.', c: P => P.a === 13 && P.b === 7 && (P.c === 10 || P.c === 3) },
+    { t: 'num', q: 'Πόσο κάνει 13 × 7;', a: 91 },
+    { t: 'num', q: 'Υπολόγισε 24 × 6 με τον ίδιο τρόπο (20 × 6 + 4 × 6).', a: 144 },
+    { t: 'mcq', q: 'Πώς λέγεται η ιδιότητα που χρησιμοποιήσαμε;', o: ['Επιμεριστική', 'Αντιμεταθετική', 'Προσεταιριστική'], ok: 0 }],
+  where: { q: 'Πού αλλού χρησιμοποιείται η ίδια ιδέα;', o: [['Στην άλγεβρα: α·(β + γ) = α·β + α·γ', Y_, ['expr', 'area']], ['Στο εμβαδόν ενός δωματίου σε σχήμα Γ', Y_, ['area', 'meas']], ['Στον κάθετο πολλαπλασιασμό (μερικά γινόμενα)', Y_, null], ['Στη σύγκριση κλασμάτων', N_]] },
+  hints: ['Βάλε μήκος 13, πλάτος 7 και κόψε στο 10.', 'Το ορθογώνιο 10 × 7 και το 3 × 7 υπολογίζονται εύκολα.', '70 + 21 = 91.'] },
+
+{ id: 'd3', lv: 'D', sec: 'b', ico: '🍕', title: 'Κλάσματα στην πίτσα, στο ρολόι, στο μέτρο',
+  story: 'Το «τρία τέταρτα» το λέμε για την πίτσα, για την ώρα και για το μήκος. Είναι το ίδιο κλάσμα σε τρεις διαφορετικούς κόσμους!',
+  key: 'Ένα κλάσμα είναι ένα μέρος ενός όλου, όποιο κι αν είναι το όλο: πίτσα (εμβαδόν), ώρα (χρόνος), μέτρο (μήκος).',
+  links: [['frac', 'meas'], ['frac', 'angle'], ['frac', 'area']],
+  P: [{ k: 'k', lbl: 'αριθμητής', min: 0, max: 12, step: 1, v: 1 }, { k: 'd', lbl: 'παρονομαστής', min: 2, max: 12, step: 1, v: 2 }],
+  V: [{ n: 'Πίτσα', ic: '🍕', f: ({ k, d }) => { k = Math.min(k, d); let s = ''; for (let i = 0; i < d; i++) { const a1 = 2 * Math.PI * i / d - Math.PI / 2, a2 = 2 * Math.PI * (i + 1) / d - Math.PI / 2; s += `<path d="M90 90 L${90 + 75 * Math.cos(a1)} ${90 + 75 * Math.sin(a1)} A75 75 0 0 1 ${90 + 75 * Math.cos(a2)} ${90 + 75 * Math.sin(a2)} Z" fill="${i < k ? '#f4a340' : '#fdf0d8'}" stroke="#b5651d" stroke-width="2"/>`; } return sv(180, 180, s, 'max-width:180px') + fx(`<b>${k}/${d}</b> της πίτσας`); } },
+    { n: 'Ρολόι', ic: '🕒', f: ({ k, d }) => { k = Math.min(k, d); const m = 60 * k / d, a = 2 * Math.PI * k / d - Math.PI / 2; let s = `<circle cx="90" cy="90" r="78" fill="#fff" stroke="#333" stroke-width="3"/>`; if (k) s += k === d ? `<circle cx="90" cy="90" r="70" fill="#cfe7ff"/>` : `<path d="M90 90 L90 20 A70 70 0 ${k / d > 0.5 ? 1 : 0} 1 ${90 + 70 * Math.cos(a)} ${90 + 70 * Math.sin(a)} Z" fill="#cfe7ff"/>`; for (let i = 0; i < 12; i++) { const b = Math.PI * i / 6 - Math.PI / 2; s += tx(90 + 62 * Math.cos(b), 94 + 62 * Math.sin(b), i || 12, 'font-size="11" text-anchor="middle"'); } s += `<line x1="90" y1="90" x2="${90 + 60 * Math.cos(a)}" y2="${90 + 60 * Math.sin(a)}" stroke="${CR}" stroke-width="3"/><line x1="90" y1="90" x2="90" y2="45" stroke="#333" stroke-width="4"/>`; return sv(180, 180, s, 'max-width:180px') + fx(`${k}/${d} ώρας = <b>${fmt(m)}</b> λεπτά`); } },
+    { n: 'Μέτρο', ic: '📏', f: ({ k, d }) => { k = Math.min(k, d); const cm = 100 * k / d; let s = `<rect x="10" y="20" width="300" height="30" fill="#fff3c4" stroke="#b08a2a"/>`; for (let i = 0; i <= 100; i += 10) s += `<line x1="${10 + 3 * i}" x2="${10 + 3 * i}" y1="20" y2="${i % 50 ? 32 : 40}" stroke="#555"/>` + (i % 50 === 0 ? tx(10 + 3 * i, 64, i, 'font-size="10" text-anchor="middle"') : ''); for (let i = 1; i < d; i++) s += `<line x1="${10 + 300 * i / d}" x2="${10 + 300 * i / d}" y1="14" y2="56" stroke="${C3}" stroke-dasharray="3 2"/>`; s += `<rect x="10" y="20" width="${3 * cm}" height="30" fill="${C2}" fill-opacity=".45"/>`; return sv(320, 70, s) + fx(`${k}/${d} του μέτρου = <b>${fmt(cm)}</b> cm`); } }],
+  steps: [{ t: 'num', q: 'Τα 3/4 της ώρας είναι πόσα λεπτά;', a: 45, at: { k: 3, d: 4 } },
+    { t: 'set', q: 'Δείξε τα 2/3 με τους ολισθητές.', c: P => P.k === 2 && P.d === 3 },
+    { t: 'num', q: 'Πόσα λεπτά είναι τα 2/3 της ώρας;', a: 40 },
+    { t: 'num', q: 'Πόσα εκατοστά είναι το 1/4 του μέτρου;', a: 25 },
+    { t: 'set', q: 'Βρες άλλο κλάσμα που δείχνει το ίδιο κομμάτι με το 1/2 (εκτός από 1/2).', c: P => P.d !== 2 && P.k * 2 === P.d },
+    { t: 'mcq', q: 'Ποιο κλάσμα δείχνει το ίδιο κομμάτι με τα 6/12;', o: ['1/2', '6/6', '1/6'], ok: 0 }],
+  where: { q: 'Πού αλλού συναντάμε τα ίδια κλάσματα;', o: [['Στη μουσική: μισό, τέταρτο, όγδοο της νότας', Y_, ['frac', 'art']], ['Στα ποσοστά: 1/4 = 25%', Y_, ['frac', 'pct']], ['Στις γωνίες: το 1/4 του κύκλου είναι 90°', Y_, ['frac', 'angle']], ['Στους πρώτους αριθμούς', N_]] },
+  hints: ['Μια ώρα έχει 60 λεπτά.', 'Χώρισε τα 60 σε 3 ίσα μέρη και πάρε τα 2.', 'Το μέτρο έχει 100 cm.'] },
+
+{ id: 'd4', lv: 'D', sec: 'b', ico: '🔥', title: 'Μοτίβα με σπιρτόξυλα',
+  story: 'Φτιάχνουμε τετράγωνα στη σειρά με σπιρτόξυλα. Πόσα σπίρτα χρειάζονται για 10 τετράγωνα; Για 100; Το ίδιο μοτίβο φαίνεται στο σχήμα, στον πίνακα και στο γράφημα.',
+  key: 'Ένα μοτίβο με σταθερή αύξηση (+3 κάθε φορά) γράφεται ως κανόνας 3·n + 1 και στο γράφημα δίνει σημεία πάνω σε ευθεία.',
+  links: [['seq', 'lin'], ['seq', 'arith'], ['lin', 'coord']],
+  P: [{ k: 'n', lbl: 'τετράγωνα', min: 1, max: 15, step: 1, v: 3 }],
+  V: [{ n: 'Σχήμα', ic: '🔥', f: ({ n }) => { const u = Math.min(40, 380 / n); let s = ''; const st = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0a85c" stroke-width="5" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="${CR}"/>`; for (let i = 0; i < n; i++) { const x = 10 + i * u; s += st(x, 10, x + u - 3, 10) + st(x, 10 + u, x + u - 3, 10 + u); if (i === 0) s += st(x, 12, x, 8 + u); s += st(x + u, 12, x + u, 8 + u); } return sv(n * u + 24, u + 24, s); } },
+    { n: 'Πίνακας', ic: '📋', f: ({ n }) => tbl(['τετράγωνα', 'σπίρτα'], Array.from({ length: Math.min(15, n + 2) }, (_, i) => [i + 1, 3 * (i + 1) + 1]), r => r[0] === n) },
+    { n: 'Γράφημα & κανόνας', ic: '📈', f: ({ n }) => plot({ x0: 0, x1: 16, y0: 0, y1: 50, W: 340, H: 200, pts: Array.from({ length: 15 }, (_, i) => ({ x: i + 1, y: 3 * i + 4, c: i + 1 === n ? C2 : '#9cc7ce', r: i + 1 === n ? 6 : 4 })), xl: 'τετράγωνα', yl: 'σπίρτα' }) + fx(`σπίρτα = 3 × ${n} + 1 = <b>${3 * n + 1}</b>`) }],
+  steps: [{ t: 'num', q: 'Πόσα σπίρτα χρειάζονται για 10 τετράγωνα;', a: 31, w: v => v === 40 ? 'Τα διπλανά τετράγωνα μοιράζονται ένα σπίρτο!' : null },
+    { t: 'set', q: 'Έχεις 25 σπίρτα. Πόσα τετράγωνα φτιάχνεις; Ρύθμισε τον ολισθητή.', c: P => P.n === 8 },
+    { t: 'mcq', q: 'Γιατί ο κανόνας έχει «+1»;', o: ['Το πρώτο τετράγωνο θέλει 4 σπίρτα, κάθε επόμενο μόνο 3', 'Για να βγαίνει μονός αριθμός', 'Για το τελευταίο τετράγωνο'], ok: 0 },
+    { t: 'mcq', q: 'Τι σχηματίζουν τα σημεία στο γράφημα;', o: ['Ευθεία γραμμή', 'Καμπύλη που ανεβαίνει όλο και πιο απότομα', 'Κύκλο'], ok: 0 },
+    { t: 'num', q: 'Πόσα σπίρτα για 100 τετράγωνα;', a: 301 }],
+  where: { q: 'Πού αλλού υπάρχει «σταθερή αύξηση» σαν αυτή;', o: [['Στο ταξί: σημαία + σταθερή χρέωση ανά χιλιόμετρο', Y_, ['lin', 'arith']], ['Στο ελατήριο που τεντώνεται όσο βάζουμε βαρίδια', Y_, ['lin', 'phys']], ['Στο νερό που γεμίζει μια μπανιέρα από βρύση', Y_, ['lin', 'meas']], ['Στα βακτήρια που διπλασιάζονται', N_]] },
+  hints: ['Μέτρησε: 1 τετράγωνο → 4, 2 → 7, 3 → 10.', 'Κάθε νέο τετράγωνο προσθέτει 3 σπίρτα.', '3 × 10 + 1.'] },
+
+{ id: 'd5', lv: 'D', sec: 's', ico: '⚖️', title: 'Η τραμπάλα του Αρχιμήδη', sci: ['phys'],
+  story: '«Δώστε μου ένα σημείο να σταθώ και θα κινήσω τη Γη», είπε ο Αρχιμήδης. Στην τραμπάλα ένα παιδί μπορεί να ισορροπήσει έναν μεγάλο, αν καθίσει στη σωστή θέση. Πού;',
+  key: 'Ισορροπία: μάζα × απόσταση αριστερά = μάζα × απόσταση δεξιά. Μάζα και απόσταση είναι αντιστρόφως ανάλογα ποσά.',
+  links: [['ratio', 'phys'], ['arith', 'phys']],
+  P: [{ k: 'm1', lbl: 'μάζα αριστερά (kg)', min: 10, max: 80, step: 5, v: 30 }, { k: 'd1', lbl: 'απόσταση αριστερά (m)', min: 0.25, max: 3, step: 0.25, v: 2 }, { k: 'm2', lbl: 'μάζα δεξιά (kg)', min: 10, max: 80, step: 5, v: 40 }, { k: 'd2', lbl: 'απόσταση δεξιά (m)', min: 0.25, max: 3, step: 0.25, v: 1 }],
+  V: [{ n: 'Τραμπάλα', ic: '⚖️', f: ({ m1, d1, m2, d2 }) => { const T1 = m1 * d1, T2 = m2 * d2, ang = Math.max(-12, Math.min(12, (T2 - T1) / 6)), r = ang * Math.PI / 180, cx = 200, cy = 120, sc = 55, P = d => [cx + d * sc * Math.cos(r), cy + d * sc * Math.sin(r)]; const [lx, ly] = P(-d1), [rx, ry] = P(d2), [ex1, ey1] = P(-3.2), [ex2, ey2] = P(3.2);
+      let s = `<polygon points="${cx - 18},150 ${cx + 18},150 ${cx},${cy}" fill="#7a5c3e"/><line x1="${ex1}" y1="${ey1}" x2="${ex2}" y2="${ey2}" stroke="#b5651d" stroke-width="8" stroke-linecap="round"/>`; for (let d = -3; d <= 3; d++) if (d) { const [x, y] = P(d); s += `<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`; }
+      const bx = (x, y, m, c) => `<rect x="${x - 6 - m / 6}" y="${y - 10 - m / 2.2}" width="${12 + m / 3}" height="${m / 2.2 + 6}" rx="5" fill="${c}"/>` + tx(x, y - 14 - m / 2.2, m + ' kg', 'font-size="11" font-weight="700" text-anchor="middle"');
+      s += bx(lx, ly, m1, C3) + bx(rx, ry, m2, C2) + tx(cx, 172, Math.abs(T1 - T2) < 1e-9 ? '⚖️ ΙΣΟΡΡΟΠΙΑ' : T1 > T2 ? 'γέρνει αριστερά' : 'γέρνει δεξιά', `font-size="13" font-weight="700" text-anchor="middle" fill="${Math.abs(T1 - T2) < 1e-9 ? C4 : CR}"`); return sv(400, 180, s); } },
+    { n: 'Ζυγαριά αριθμών', ic: '🧮', f: ({ m1, d1, m2, d2 }) => fx(`<span style="color:${C3}">${m1} × ${fmt(d1)} = ${fmt(m1 * d1)}</span><br>${near(m1 * d1, m2 * d2) ? '=' : m1 * d1 > m2 * d2 ? '&gt;' : '&lt;'}<br><span style="color:${C2}">${m2} × ${fmt(d2)} = ${fmt(m2 * d2)}</span>`) },
+    { n: 'Γράφημα ισορροπίας', ic: '📈', f: ({ m1, d1, m2, d2 }) => plot({ x0: 0, x1: 3.2, y0: 0, y1: 100, W: 330, H: 200, fns: [{ f: d => m1 * d1 / d, a: 0.1 }], pts: [{ x: d2, y: m2, c: near(m1 * d1, m2 * d2) ? C4 : C2, l: 'δεξιά' }], xl: 'απόσταση (m)', yl: 'μάζα ισορροπίας (kg)' }) }],
+  steps: [{ t: 'set', q: 'Η Μαρία (30 kg) κάθεται 2 m αριστερά. Ο Νίκος ζυγίζει 40 kg. Βάλε τον Νίκο δεξιά εκεί που ισορροπεί η τραμπάλα.', c: P => P.m1 === 30 && P.d1 === 2 && P.m2 === 40 && near(P.d2, 1.5) },
+    { t: 'num', q: 'Ο μπαμπάς (80 kg) θέλει να ισορροπήσει τη Μαρία (30 kg, στα 2 m). Πόσα μέτρα από το κέντρο πρέπει να καθίσει;', a: 0.75, tol: 0.01, u: 'm' },
+    { t: 'mcq', q: 'Όταν η μάζα δεξιά διπλασιάζεται, η απόσταση ισορροπίας…', o: ['υποδιπλασιάζεται (αντιστρόφως ανάλογα ποσά)', 'διπλασιάζεται', 'μένει ίδια'], ok: 0 },
+    { t: 'mcq', q: 'Τι σχήμα έχει το γράφημα «απόσταση → μάζα ισορροπίας»;', o: ['Καμπύλη που κατεβαίνει (υπερβολή)', 'Ευθεία που ανεβαίνει', 'Οριζόντια γραμμή'], ok: 0 }],
+  where: { q: 'Πού αλλού δουλεύει ο ίδιος κανόνας;', o: [['Στο ψαλίδι, στην τανάλια και στον λοστό', Y_, ['ratio', 'phys']], ['Στους εργάτες: περισσότεροι εργάτες, λιγότερες μέρες', Y_, ['ratio', 'arith']], ['Στη ζυγαριά με τα σταθμά του μανάβη', Y_, ['meas', 'phys']], ['Στο ελατήριο που τεντώνεται', N_]] },
+  hints: ['Υπολόγισε 30 × 2 = 60 αριστερά.', 'Δεξιά πρέπει επίσης μάζα × απόσταση = 60.', '60 : 40 = 1,5 m.'] },
+
+{ id: 'd6', lv: 'D', sec: 's', ico: '🗺️', title: 'Η κλίμακα του χάρτη', sci: ['geo'],
+  story: 'Ετοιμάζουμε πεζοπορία. Στον χάρτη η απόσταση είναι λίγα εκατοστά, αλλά στην πραγματικότητα είναι χιλιόμετρα. Πώς «μεταφράζουμε» από τον χάρτη στον πραγματικό κόσμο;',
+  key: 'Η κλίμακα 1 : 25 000 είναι λόγος: κάθε απόσταση στον χάρτη πολλαπλασιάζεται επί 25 000. Χάρτης και πραγματικότητα είναι όμοια σχήματα.',
+  links: [['ratio', 'geo'], ['meas', 'geo'], ['sim', 'ratio']],
+  P: [{ k: 's', lbl: 'κλίμακα (1, 2, 3, 4)', min: 1, max: 4, step: 1, v: 2 }, { k: 'c', lbl: 'απόσταση στον χάρτη (cm)', min: 0.5, max: 20, step: 0.5, v: 4 }],
+  V: [{ n: 'Χάρτης', ic: '🗺️', f: ({ s, c }) => { const S = [10000, 25000, 50000, 100000][s - 1]; let h = `<rect width="400" height="150" fill="#eaf4dc"/><path d="M0 110 Q100 70 200 95 T400 60" stroke="#8cc3e8" stroke-width="12" fill="none"/><path d="M20 30 Q60 60 110 40 T200 30" stroke="#c9b28a" stroke-width="4" fill="none" stroke-dasharray="6 4"/>` + tx(330, 30, '⛰️', 'font-size="26"') + tx(40, 140, '🏘️', 'font-size="20"'); const w = Math.min(360, c * 18); h += `<rect x="20" y="125" width="${w}" height="10" fill="${C2}"/><line x1="20" x2="20" y1="120" y2="140" stroke="#333"/><line x1="${20 + w}" x2="${20 + w}" y1="120" y2="140" stroke="#333"/>` + tx(20 + w / 2, 118, fmt(c) + ' cm', 'font-size="12" font-weight="700" text-anchor="middle"') + tx(392, 146, '1 : ' + S.toLocaleString('el-GR'), 'font-size="12" text-anchor="end" font-weight="700"'); return sv(400, 150, h); } },
+    { n: 'Πραγματικότητα', ic: '🥾', f: ({ s, c }) => { const S = [10000, 25000, 50000, 100000][s - 1], r = c * S; return fx(`${fmt(c)} cm × ${S.toLocaleString('el-GR')}<br>= ${fmt(r, 0).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} cm<br>= ${fmt(r / 100, 2)} m = <b>${fmt(r / 100000, 3)} km</b>`); } },
+    { n: 'Πίνακας αναλογίας', ic: '📋', f: ({ s, c }) => { const S = [10000, 25000, 50000, 100000][s - 1]; return tbl(['χάρτης (cm)', 'πραγματικά (km)'], [1, 2, 4, 5, 10, c].filter((x, i, A) => A.indexOf(x) === i).sort((a, b) => a - b).map(x => [fmt(x), S * x / 100000]), r => r[0] === fmt(c)); } }],
+  steps: [{ t: 'num', q: 'Σε χάρτη 1 : 25 000 η διαδρομή είναι 8 cm. Πόσα km είναι στην πραγματικότητα;', a: 2, tol: 0.001, u: 'km', at: { s: 2, c: 8 } },
+    { t: 'set', q: 'Βρες σε ποιον χάρτη τα 4 cm αντιστοιχούν σε 2 km.', c: P => P.s === 3 && P.c === 4 },
+    { t: 'num', q: 'Σε χάρτη 1 : 100 000 μια απόσταση 35 km πόσα εκατοστά είναι;', a: 35, u: 'cm' },
+    { t: 'mcq', q: 'Ο χάρτης 1 : 10 000 σε σύγκριση με τον 1 : 100 000 δείχνει…', o: ['περισσότερες λεπτομέρειες, μικρότερη περιοχή', 'μεγαλύτερη περιοχή', 'ακριβώς τα ίδια'], ok: 0 }],
+  where: { q: 'Πού αλλού χρησιμοποιούμε κλίμακα (λόγο σμίκρυνσης ή μεγέθυνσης);', o: [['Στις μακέτες και τα μοντέλα αυτοκινήτων 1 : 43', Y_, ['sim', 'art']], ['Στο μικροσκόπιο: μεγέθυνση × 400', Y_, ['ratio', 'bio']], ['Στα αρχιτεκτονικά σχέδια ενός σπιτιού', Y_, ['sim', 'meas']], ['Στην πρόσθεση κλασμάτων', N_]] },
+  hints: ['1 cm στον χάρτη = 25 000 cm στην πραγματικότητα.', '25 000 cm = 250 m.', '8 × 250 m = 2000 m = 2 km.'] },
+
+{ id: 'd7', lv: 'D', sec: 's', ico: '🎵', title: 'Κλάσματα στη μουσική', sci: ['art'],
+  story: 'Ένα μέτρο 4/4 χωράει ακριβώς μία ολόκληρη νότα. Μπορούμε να το γεμίσουμε με μισά, τέταρτα και όγδοα, αρκεί το άθροισμα να κάνει 1!',
+  key: 'Η αξία των νοτών είναι κλάσματα: ½, ¼, ⅛. Ένα μέτρο είναι μια πρόσθεση κλασμάτων που πρέπει να κάνει ακριβώς 1.',
+  links: [['frac', 'art'], ['arith', 'art'], ['frac', 'arith']],
+  P: [{ k: 'h', lbl: 'μισά 𝅗𝅥', min: 0, max: 2, step: 1, v: 1 }, { k: 'q', lbl: 'τέταρτα ♩', min: 0, max: 4, step: 1, v: 1 }, { k: 'e', lbl: 'όγδοα ♪', min: 0, max: 8, step: 1, v: 0 }],
+  V: [{ n: 'Πεντάγραμμο', ic: '🎼', f: ({ h, q, e }) => { const T = h / 2 + q / 4 + e / 8, notes = [...Array(h).fill(2), ...Array(q).fill(4), ...Array(e).fill(8)], W = 420; let s = ''; for (let i = 0; i < 5; i++) s += `<line x1="10" x2="${W - 10}" y1="${30 + i * 10}" y2="${30 + i * 10}" stroke="#555"/>`; s += tx(14, 62, '𝄞', 'font-size="44"') + tx(46, 48, '4', 'font-size="17" font-weight="700"') + tx(46, 66, '4', 'font-size="17" font-weight="700"'); let x = 70, acc = 0; notes.forEach(v => { const w = 320 / v, over = acc + 1 / v > 1 + 1e-9; acc += 1 / v; const cx = x + 10, col = over ? CR : '#222'; s += `<ellipse cx="${cx}" cy="55" rx="7" ry="5" fill="${v === 2 ? '#fff' : col}" stroke="${col}" stroke-width="2" transform="rotate(-20 ${cx} 55)"/><line x1="${cx + 6}" x2="${cx + 6}" y1="55" y2="22" stroke="${col}" stroke-width="2"/>` + (v === 8 ? `<path d="M${cx + 6} 22 q10 6 6 16" stroke="${col}" fill="none" stroke-width="2"/>` : ''); x += Math.max(w, 26); }); s += `<line x1="390" x2="390" y1="30" y2="70" stroke="#222" stroke-width="2"/>` + tx(W / 2, 95, near(T, 1) ? '✓ το μέτρο γέμισε ακριβώς' : T > 1 ? '✗ περισσεύουν νότες (κόκκινες)' : 'λείπουν ' + fmtFrac(1 - T), `font-size="13" font-weight="700" text-anchor="middle" fill="${near(T, 1) ? C4 : CR}"`); return sv(W, 102, s); } },
+    { n: 'Λωρίδα κλασμάτων', ic: '▭', f: ({ h, q, e }) => { let s = '', x = 10; const seg = (v, c, l) => { const w = 360 / v; s += `<rect x="${x}" y="10" width="${w}" height="34" fill="${c}" stroke="#fff" stroke-width="2"/>` + tx(x + w / 2, 32, l, 'font-size="12" font-weight="700" text-anchor="middle" fill="#fff"'); x += w; }; for (let i = 0; i < h; i++) seg(2, C3, '½'); for (let i = 0; i < q; i++) seg(4, C1, '¼'); for (let i = 0; i < e; i++) seg(8, C2, '⅛'); s = `<rect x="10" y="10" width="360" height="34" fill="#eee"/>` + s + `<line x1="370" x2="370" y1="4" y2="50" stroke="${CR}" stroke-width="3"/>` + tx(370, 62, '1 ολόκληρο', 'font-size="11" text-anchor="middle"'); return sv(Math.max(390, x + 10), 66, s); } },
+    { n: 'Πράξη', ic: '➕', f: ({ h, q, e }) => fx(`${h}·½ + ${q}·¼ + ${e}·⅛<br>= ${h * 4}/8 + ${q * 2}/8 + ${e}/8 = <b>${h * 4 + q * 2 + e}/8</b>`) }],
+  steps: [{ t: 'set', q: 'Γέμισε ακριβώς ένα μέτρο με 1 μισό και μόνο όγδοα.', c: P => P.h === 1 && P.q === 0 && P.e === 4 },
+    { t: 'set', q: 'Γέμισε ακριβώς ένα μέτρο με 6 νότες συνολικά.', c: P => P.h / 2 + P.q / 4 + P.e / 8 === 1 && P.h + P.q + P.e === 6 },
+    { t: 'num', q: 'Πόσα όγδοα χωράνε σε ένα μισό;', a: 4 },
+    { t: 'mcq', q: 'Στο βαλς το μέτρο είναι 3/4. Τι χωράει σε ένα μέτρο;', o: ['3 τέταρτα', '4 τέταρτα', '3 μισά'], ok: 0 }],
+  where: { q: 'Πού αλλού «προσθέτουμε κομμάτια ώστε να γίνει 1 ολόκληρο»;', o: [['Στην πίτσα που μοιράζουμε σε φέτες', Y_, ['frac', 'area']], ['Στη χορδή της κιθάρας: η μισή χορδή δίνει την οκτάβα', Y_, ['ratio', 'art']], ['Στα λεπτά μιας ώρας (¼ ώρας = 15 λεπτά)', Y_, ['frac', 'meas']], ['Στους πρώτους αριθμούς', N_]] },
+  hints: ['Ένα μισό = 4 όγδοα.', 'Το μέτρο χωράει 8 όγδοα συνολικά.', 'Για 6 νότες: δοκίμασε τέταρτα και όγδοα μαζί.'] },
+
+{ id: 'd8', lv: 'D', sec: 's', ico: '❤️', title: 'Ο σφυγμός μου', sci: ['bio'],
+  story: 'Ο γιατρός μετρά τους χτύπους της καρδιάς για 15 δευτερόλεπτα και βρίσκει τους χτύπους ενός λεπτού. Πώς; Και πόσες φορές χτυπά η καρδιά σε μια μέρα;',
+  key: 'Ο ρυθμός (χτύποι ανά λεπτό) είναι λόγος. Με την αναλογία περνάμε από 15 δευτερόλεπτα σε λεπτό, σε ώρα, σε μέρα.',
+  links: [['ratio', 'bio'], ['arith', 'bio'], ['meas', 'bio']],
+  P: [{ k: 'b', lbl: 'χτύποι σε 15 δευτερόλεπτα', min: 10, max: 45, step: 1, v: 20 }, { k: 'm', lbl: 'λεπτά', min: 1, max: 60, step: 1, v: 1 }],
+  V: [{ n: 'Καρδιογράφημα (15 s)', ic: '📈', f: ({ b }) => { let d = 'M5 60'; for (let i = 0; i < b; i++) { const x = 5 + (i + 0.5) * 410 / b; d += ` L${x - 6} 60 L${x - 3} 52 L${x} 15 L${x + 3} 75 L${x + 6} 60`; } d += ' L415 60'; return sv(420, 90, `<rect width="420" height="90" fill="#fff5f5"/>${Array.from({ length: 16 }, (_, i) => `<line x1="${5 + i * 410 / 15}" x2="${5 + i * 410 / 15}" y1="0" y2="90" stroke="#f6d3d3"/>`).join('')}<path d="${d}" fill="none" stroke="${CR}" stroke-width="2"/>`) + fx(`${b} χτύποι σε 15 s`); } },
+    { n: 'Υπολογισμός', ic: '🧮', f: ({ b, m }) => fx(`1 λεπτό = 4 × 15 s<br>${b} × 4 = <b>${4 * b}</b> χτύποι/λεπτό<br>σε ${m} λεπτά: ${4 * b} × ${m} = <b>${4 * b * m}</b>`) },
+    { n: 'Πίνακας', ic: '📋', f: ({ b, m }) => tbl(['χρόνος', 'χτύποι'], [['15 s', b], ['30 s', 2 * b], ['1 λεπτό', 4 * b], ['10 λεπτά', 40 * b], [m + ' λεπτά', 4 * b * m], ['1 ώρα', 240 * b]], (r, i) => i === 4) }],
+  steps: [{ t: 'num', q: 'Μέτρησες 18 χτύπους σε 15 s. Πόσοι είναι οι χτύποι σε 1 λεπτό;', a: 72, at: { b: 18, m: 1 } },
+    { t: 'num', q: 'Με 72 χτύπους το λεπτό, πόσοι χτύποι σε μία ώρα;', a: 4320 },
+    { t: 'set', q: 'Μετά από τρέξιμο ο σφυγμός είναι 120 χτύποι το λεπτό. Ρύθμισε τους χτύπους των 15 s.', c: P => P.b === 30 },
+    { t: 'num', q: 'Αν η καρδιά χτυπά 70 φορές το λεπτό, πόσες φορές χτυπά σε μία μέρα (24 ώρες);', a: 100800 }],
+  where: { q: 'Πού αλλού μετράμε «κάτι ανά μονάδα χρόνου»;', o: [['Στην ταχύτητα: χιλιόμετρα ανά ώρα', Y_, ['ratio', 'phys']], ['Στις αναπνοές ανά λεπτό', Y_, ['meas', 'bio']], ['Στη βρύση: λίτρα ανά λεπτό', Y_, ['ratio', 'meas']], ['Στο εμβαδόν του κύκλου', N_]] },
+  hints: ['Πόσα 15-δευτερόλεπτα έχει ένα λεπτό;', '18 × 4.', 'Μια μέρα έχει 24 × 60 = 1440 λεπτά.'] },
+
+/* ---------------------------------- ΓΥΜΝΑΣΙΟ ---------------------------------- */
+{ id: 'g1', lv: 'G', sec: 'b', ico: '🟧', title: '(α + β)²: άλγεβρα με κομμάτια',
+  story: 'Ένα τετράγωνο κήπο πλευράς α τον μεγαλώνουμε κατά β σε κάθε διάσταση. Πόσο είναι το νέο εμβαδόν; Η απάντηση είναι μια από τις πιο γνωστές ταυτότητες.',
+  key: 'Η ταυτότητα (α + β)² = α² + 2αβ + β² είναι ένα τετράγωνο κομμένο σε 4 κομμάτια: δύο τετράγωνα και δύο ίσα ορθογώνια.',
+  links: [['expr', 'area'], ['expr', 'pow']],
+  P: [{ k: 'a', lbl: 'α', min: 1, max: 10, step: 1, v: 5 }, { k: 'b', lbl: 'β', min: 1, max: 10, step: 1, v: 2 }],
+  V: [{ n: 'Γεωμετρία', ic: '🟧', f: ({ a, b }) => { const u = 220 / (a + b), A = a * u, B = b * u; const r = (x, y, w, h, c, l) => `<rect x="${10 + x}" y="${10 + y}" width="${w}" height="${h}" fill="${c}" stroke="#fff" stroke-width="2"/>` + tx(10 + x + w / 2, 14 + y + h / 2, l, `font-size="${Math.max(10, Math.min(15, w / 3, h / 1.5))}" font-weight="700" text-anchor="middle" fill="#fff"`); return sv(240, 240, r(0, 0, A, A, C3, `α²=${a * a}`) + r(A, 0, B, A, C2, `αβ=${a * b}`) + r(0, A, A, B, C2, `αβ=${a * b}`) + r(A, A, B, B, C4, `β²=${b * b}`), 'max-width:260px'); } },
+    { n: 'Άλγεβρα', ic: '🔤', f: ({ a, b }) => fx(`(α + β)² = α² + 2αβ + β²<br>(${a} + ${b})² = ${a * a} + ${2 * a * b} + ${b * b}<br>${(a + b) ** 2} = <b>${a * a + 2 * a * b + b * b}</b> ✓`) },
+    { n: 'Η παγίδα', ic: '⚠️', f: ({ a, b }) => fx(`α² + β² = ${a * a} + ${b * b} = ${a * a + b * b}<br>≠ ${(a + b) ** 2}<br>λείπουν τα δύο ορθογώνια: <b>2αβ = ${2 * a * b}</b>`) }],
+  steps: [{ t: 'num', q: 'Για α = 7 και β = 3, πόσο κάνει (α + β)²;', a: 100, at: { a: 7, b: 3 } },
+    { t: 'num', q: 'Πόσο «λείπει» αν κάποιος γράψει λάθος 7² + 3²;', a: 42 },
+    { t: 'set', q: 'Βρες α και β με α + β = 7 και τα δύο ορθογώνια μαζί (2αβ) ίσα με 24.', c: P => P.a + P.b === 7 && P.a * P.b === 12 },
+    { t: 'num', q: 'Υπολόγισε νοερά: 21² = 20² + 2·20·1 + 1² = ;', a: 441 },
+    { t: 'mcq', q: 'Γιατί (α + β)² ≠ α² + β²;', o: ['Ξεχνάμε τα δύο ορθογώνια α·β', 'Γιατί το τετράγωνο δεν κόβεται σε κομμάτια', 'Είναι πάντα ίσα'], ok: 0 }],
+  where: { q: 'Πού αλλού εμφανίζεται η ίδια ταυτότητα;', o: [['Στον νοερό υπολογισμό: 21² = 400 + 40 + 1', Y_, ['expr', 'arith']], ['Στη γενετική: (p + q)² = p² + 2pq + q² για τους γονότυπους (Hardy–Weinberg)', Y_, ['expr', 'bio']], ['Στις πιθανότητες: δύο ρίψεις νομίσματος δίνουν ¼ + 2·¼ + ¼', Y_, ['expr', 'prob']], ['Στη διαίρεση κλασμάτων', N_]] },
+  hints: ['(7 + 3)² = 10².', 'Λείπει 2·7·3.', 'αβ = 12 και α + β = 7: σκέψου ποιοι δύο αριθμοί.'] },
+
+{ id: 'g2', lv: 'G', sec: 'b', ico: '📱', title: 'Η εξίσωση είναι τομή ευθειών',
+  story: 'Δύο προγράμματα κινητής: το Α έχει πάγιο 10 € και 0,20 € το λεπτό, το Β πάγιο 4 € και 0,50 € το λεπτό. Πότε κοστίζουν το ίδιο; Η απάντηση είναι ταυτόχρονα λύση εξίσωσης και σημείο τομής.',
+  key: 'Η λύση της εξίσωσης α₁x + β₁ = α₂x + β₂ είναι η τετμημένη του σημείου όπου τέμνονται οι ευθείες y = α₁x + β₁ και y = α₂x + β₂.',
+  links: [['eq', 'lin'], ['eq', 'coord'], ['lin', 'coord']],
+  P: [{ k: 'a1', lbl: 'Α: € ανά λεπτό', min: 0, max: 1, step: 0.05, v: 0.1 }, { k: 'b1', lbl: 'Α: πάγιο (€)', min: 0, max: 20, step: 1, v: 15 }, { k: 'a2', lbl: 'Β: € ανά λεπτό', min: 0, max: 1, step: 0.05, v: 0.6 }, { k: 'b2', lbl: 'Β: πάγιο (€)', min: 0, max: 20, step: 1, v: 2 }],
+  V: [{ n: 'Γράφημα', ic: '📈', f: ({ a1, b1, a2, b2 }) => { const x = near(a1, a2) ? null : (b2 - b1) / (a1 - a2); return plot({ x0: 0, x1: 60, y0: 0, y1: 40, W: 360, H: 230, fns: [{ f: t => a1 * t + b1, c: C3 }, { f: t => a2 * t + b2, c: C2 }], pts: x !== null && x >= 0 && x <= 60 ? [{ x, y: a1 * x + b1, c: CR, l: `(${fmt(x, 1)}, ${fmt(a1 * x + b1, 1)})` }] : [], xl: 'λεπτά', yl: 'κόστος (€)' }); } },
+    { n: 'Πίνακας', ic: '📋', f: ({ a1, b1, a2, b2 }) => tbl(['λεπτά', 'Α (€)', 'Β (€)'], [0, 10, 20, 30, 40, 50, 60].map(t => [t, a1 * t + b1, a2 * t + b2]), r => near(r[1], r[2])) },
+    { n: 'Εξίσωση', ic: '⚖️', f: ({ a1, b1, a2, b2 }) => fx(`${fmt(a1)}·x + ${b1} = ${fmt(a2)}·x + ${b2}<br>${near(a1, a2) ? (b1 === b2 ? 'ίδιες ευθείες: άπειρες λύσεις' : 'παράλληλες ευθείες: <b>καμία λύση</b>') : `x = (${b2} − ${b1}) : (${fmt(a1)} − ${fmt(a2)}) = <b>${fmt((b2 - b1) / (a1 - a2), 2)}</b>`}`) }],
+  steps: [{ t: 'set', q: 'Ρύθμισε: Α = 10 € πάγιο + 0,20 €/λεπτό, Β = 4 € πάγιο + 0,50 €/λεπτό.', c: P => near(P.a1, 0.2) && P.b1 === 10 && near(P.a2, 0.5) && P.b2 === 4 },
+    { t: 'num', q: 'Για πόσα λεπτά τα δύο προγράμματα κοστίζουν το ίδιο;', a: 20, u: 'λεπτά' },
+    { t: 'mcq', q: 'Για 30 λεπτά τον μήνα ποιο πρόγραμμα συμφέρει;', o: ['Το Α', 'Το Β', 'Κοστίζουν το ίδιο'], ok: 0 },
+    { t: 'set', q: 'Κάνε τις ευθείες παράλληλες (ίδια χρέωση ανά λεπτό, διαφορετικό πάγιο).', c: P => near(P.a1, P.a2) && P.b1 !== P.b2 },
+    { t: 'mcq', q: 'Όταν οι ευθείες είναι παράλληλες, η εξίσωση…', o: ['δεν έχει λύση', 'έχει λύση x = 0', 'έχει πάντα άπειρες λύσεις'], ok: 0 }],
+  where: { q: 'Πού αλλού μια «τομή» δίνει τη λύση;', o: [['Δύο δρομείς με διαφορετική ταχύτητα: πότε ο ένας φτάνει τον άλλον', Y_, ['eq', 'phys']], ['Θερμοκρασία σε °C και °F: σε ποια τιμή συμπίπτουν (−40);', Y_, ['lin', 'meas']], ['Δύο πληθυσμοί ζώων: πότε γίνονται ίσοι', Y_, ['eq', 'bio']], ['Στο εμβαδόν του κύκλου', N_]] },
+  hints: ['Στο γράφημα, ψάξε πού τέμνονται οι δύο ευθείες.', '0,2x + 10 = 0,5x + 4.', '6 = 0,3x.'] },
+
+{ id: 'g3', lv: 'G', sec: 'b', ico: '🎯', title: 'Πιθανότητα ως εμβαδόν',
+  story: 'Ρίχνουμε στην τύχη βελάκια σε έναν τετράγωνο στόχο πλευράς 2 που έχει μέσα έναν κύκλο. Ποια η πιθανότητα να πέσει ένα βελάκι μέσα στον κύκλο; Και πώς προκύπτει από αυτό ο αριθμός π;',
+  key: 'Η πιθανότητα να πέσει ένα σημείο σε μια περιοχή είναι λόγος εμβαδών. Με πολλές ρίψεις η συχνότητα πλησιάζει την πιθανότητα, κι έτσι «μετράμε» το π.',
+  links: [['prob', 'area'], ['prob', 'stat'], ['area', 'angle']],
+  P: [{ k: 'r', lbl: 'ακτίνα κύκλου', min: 0.1, max: 1, step: 0.01, v: 0.6 }, { k: 'N', lbl: 'ρίψεις', min: 0, max: 3000, step: 50, v: 200 }],
+  V: [{ n: 'Στόχος', ic: '🎯', f: ({ r, N }) => { let s = `<rect x="10" y="10" width="200" height="200" fill="#f6fbff" stroke="#333"/><circle cx="110" cy="110" r="${r * 100}" fill="#ffe0b5" stroke="${C2}" stroke-width="2"/>`, h = 0; const R = darts(N); R.forEach(([x, y], i) => { const in_ = x * x + y * y <= r * r; if (in_) h++; if (i < 1200) s += `<circle cx="${110 + x * 100}" cy="${110 + y * 100}" r="1.8" fill="${in_ ? CR : '#567'}"/>`; }); return sv(220, 220, s, 'max-width:240px'); } },
+    { n: 'Γεωμετρία', ic: '📐', f: ({ r }) => fx(`P = εμβ. κύκλου / εμβ. τετραγώνου<br>= π·${fmt(r)}² / 4<br>= <b>${fmt(Math.PI * r * r / 4, 4)}</b>`) },
+    { n: 'Πείραμα', ic: '🧪', f: ({ r, N }) => { const h = darts(N).filter(([x, y]) => x * x + y * y <= r * r).length; return fx(`εύστοχες: ${h} / ${N}<br>συχνότητα = <b>${N ? fmt(h / N, 4) : '—'}</b><br>4 × συχνότητα = ${N ? fmt(4 * h / N, 3) : '—'}${near(r, 1) ? ' ≈ π;' : ''}`); } }],
+  steps: [{ t: 'num', q: 'Με ακτίνα 1, ποια είναι η πιθανότητα να πέσει το βελάκι μέσα στον κύκλο; (4 δεκαδικά)', a: Math.PI / 4, tol: 0.002, at: { r: 1, N: 200 } },
+    { t: 'set', q: 'Ρύθμισε την ακτίνα ώστε η πιθανότητα να είναι περίπου 50% (±1%).', c: P => near(Math.PI * P.r * P.r / 4, 0.5, 0.01) },
+    { t: 'set', q: 'Με ακτίνα 1, κάνε τουλάχιστον 2000 ρίψεις.', c: P => near(P.r, 1) && P.N >= 2000 },
+    { t: 'mcq', q: 'Με όλο και περισσότερες ρίψεις (r = 1), το «4 × συχνότητα» πλησιάζει…', o: ['τον αριθμό π', 'το 1', 'το 4'], ok: 0 }],
+  where: { q: 'Πού αλλού χρησιμοποιείται η ιδέα «πιθανότητα = λόγος εμβαδών» ή η προσομοίωση;', o: [['Στις προσομοιώσεις Monte Carlo στη Φυσική και τη μετεωρολογία', Y_, ['prob', 'phys']], ['Στην εκτίμηση πληθυσμού ψαριών σε μια λίμνη με δείγματα', Y_, ['stat', 'bio']], ['Στα κυκλικά διαγράμματα: μέρος του κύκλου = ποσοστό', Y_, ['pct', 'angle']], ['Στην επίλυση της εξίσωσης 2x = 4', N_]] },
+  hints: ['Εμβαδόν τετραγώνου: 2 × 2 = 4.', 'Εμβαδόν κύκλου: π·r².', 'Για 50%: π·r² = 2, r = √(2/π).'] },
+
+{ id: 'g4', lv: 'G', sec: 'b', ico: '📐', title: 'Πυθαγόρειο: εμβαδά, αριθμοί, αποστάσεις',
+  story: 'Οι Αιγύπτιοι έφτιαχναν ορθές γωνίες με ένα σχοινί 12 κόμβων (3 + 4 + 5). Το Πυθαγόρειο θεώρημα συνδέει εμβαδά τετραγώνων, αριθμούς και αποστάσεις στο επίπεδο.',
+  key: 'α² + β² = γ²: γεωμετρικά είναι εμβαδά τετραγώνων, αριθμητικά δίνει τις πυθαγόρειες τριάδες, και στις συντεταγμένες δίνει την απόσταση δύο σημείων.',
+  links: [['pyth', 'area'], ['pyth', 'pow'], ['pyth', 'coord']],
+  P: [{ k: 'a', lbl: 'κάθετη α', min: 1, max: 20, step: 1, v: 3 }, { k: 'b', lbl: 'κάθετη β', min: 1, max: 20, step: 1, v: 4 }],
+  V: [{ n: 'Εμβαδά', ic: '🟪', f: ({ a, b }) => { const c = Math.hypot(a, b), u = 90 / Math.max(a, b), O = [120, 150], A = [O[0] + b * u, O[1]], B = [O[0], O[1] - a * u]; const sq = (P, Q, col) => { const dx = Q[0] - P[0], dy = Q[1] - P[1]; return `<polygon points="${P.join(',')} ${Q.join(',')} ${Q[0] + dy},${Q[1] - dx} ${P[0] + dy},${P[1] - dx}" fill="${col}" fill-opacity=".55" stroke="${col}"/>`; }; return sv(330, 260, sq(O, B, C3) + sq(A, O, C4) + sq(B, A, C2) + `<polygon points="${O.join(',')} ${A.join(',')} ${B.join(',')}" fill="#fff" stroke="#333" stroke-width="2"/>` + tx(O[0] - 50, O[1] - a * u / 2, 'α²=' + a * a, 'font-size="12" font-weight="700"') + tx(O[0] + b * u / 2 - 18, O[1] + 40, 'β²=' + b * b, 'font-size="12" font-weight="700"') + tx(O[0] + b * u / 2 + 34, O[1] - a * u / 2 - 26, 'γ²=' + fmt(c * c), 'font-size="12" font-weight="700"'), 'max-width:330px'); } },
+    { n: 'Αριθμοί', ic: '🔢', f: ({ a, b }) => { const c = Math.hypot(a, b); return fx(`${a}² + ${b}² = ${a * a} + ${b * b} = ${a * a + b * b}<br>γ = √${a * a + b * b} = <b>${fmt(c, 3)}</b><br>${Number.isInteger(+c.toFixed(9)) ? '✓ πυθαγόρεια τριάδα!' : 'όχι ακέραιο'}`); } },
+    { n: 'Συντεταγμένες', ic: '📍', f: ({ a, b }) => plot({ x0: 0, x1: 21, y0: 0, y1: 21, W: 260, H: 260, xt: 5, yt: 5, segs: [[0, 0, b, a, C2], [0, 0, b, 0, C4, 1], [b, 0, b, a, C3, 1]], pts: [{ x: 0, y: 0, c: '#333', l: 'Ο' }, { x: b, y: a, c: CR, l: `(${b}, ${a})` }] }) + fx(`απόσταση ΟΜ = <b>${fmt(Math.hypot(a, b), 3)}</b>`) }],
+  steps: [{ t: 'num', q: 'Οι κάθετες πλευρές είναι 6 και 8. Πόση είναι η υποτείνουσα;', a: 10, at: { a: 6, b: 8 } },
+    { t: 'set', q: 'Βρες ορθογώνιο τρίγωνο με ακέραιες πλευρές που ΔΕΝ είναι μεγέθυνση του 3-4-5.', c: P => { const c = Math.hypot(P.a, P.b), g = gcd(P.a, P.b); return Number.isInteger(+c.toFixed(9)) && !(P.a / g === 3 && P.b / g === 4) && !(P.a / g === 4 && P.b / g === 3); } },
+    { t: 'num', q: 'Πόση είναι η απόσταση των σημείων (1, 2) και (13, 7);', a: 13 },
+    { t: 'mcq', q: 'Τι λέει το θεώρημα με εμβαδά;', o: ['Το τετράγωνο της υποτείνουσας = άθροισμα των δύο άλλων τετραγώνων', 'Το μεγάλο τετράγωνο είναι διπλάσιο του μικρού', 'Τα τρία τετράγωνα είναι ίσα'], ok: 0 }],
+  where: { q: 'Πού αλλού χρησιμοποιείται το Πυθαγόρειο;', o: [['Στο GPS και στις αποστάσεις πάνω σε χάρτη με πλέγμα', Y_, ['pyth', 'geo']], ['Στη διαγώνιο μιας οθόνης («ίντσες» τηλεόρασης)', Y_, ['pyth', 'meas']], ['Στο σχοινί των 12 κόμβων για ορθές γωνίες στις οικοδομές', Y_, ['pyth', 'angle']], ['Στο άθροισμα γωνιών του τριγώνου', N_]] },
+  hints: ['6² + 8² = 36 + 64.', 'Γνωστές τριάδες: 5-12-13, 8-15-17, 7-24-25.', 'Διαφορές: 13 − 1 = 12, 7 − 2 = 5.'] },
+
+{ id: 'g5', lv: 'G', sec: 's', ico: '🌀', title: 'Ελατήριο και νόμος του Hooke', sci: ['phys'],
+  story: 'Κρεμάμε βαρίδια σε ένα ελατήριο. Πόσο τεντώνεται; Ο Robert Hooke ανακάλυψε ότι η επιμήκυνση είναι ανάλογη της δύναμης. Αυτό είναι η συνάρτηση y = αx!',
+  key: 'Δύναμη και επιμήκυνση είναι ανάλογα ποσά (F = k·x). Το γράφημά τους είναι ευθεία από την αρχή, με κλίση τη σκληρότητα k.',
+  links: [['lin', 'phys'], ['ratio', 'lin']],
+  P: [{ k: 'm', lbl: 'μάζα βαριδιών (g)', min: 0, max: 500, step: 50, v: 100 }, { k: 'k', lbl: 'σκληρότητα k (N/m)', min: 10, max: 60, step: 5, v: 20 }],
+  V: [{ n: 'Ελατήριο', ic: '🌀', f: ({ m, k }) => { const F = m / 100, x = F / k * 100, L = 60 + x * 3.5; let d = 'M60 20 L60 30', n = 14; for (let i = 0; i < n; i++) d += ` L${i % 2 ? 45 : 75} ${30 + (i + 0.5) * (L - 20) / n}`; d += ` L60 ${L + 10}`; return sv(220, 290, `<rect x="20" y="10" width="80" height="10" fill="#777"/><path d="${d}" fill="none" stroke="#444" stroke-width="2.5"/><rect x="40" y="${L + 10}" width="40" height="${10 + m / 25}" rx="4" fill="${C2}"/>` + tx(110, L + 25, m + ' g', 'font-size="12" font-weight="700"') + `<line x1="140" x2="140" y1="${60 + 10}" y2="${L + 10}" stroke="${CR}" stroke-width="2"/>` + tx(146, (70 + L + 10) / 2, fmt(x, 1) + ' cm', `font-size="12" fill="${CR}" font-weight="700"`), 'max-width:220px'); } },
+    { n: 'Γράφημα F – x', ic: '📈', f: ({ m, k }) => { const F = m / 100, x = F / k * 100; return plot({ x0: 0, x1: 50, y0: 0, y1: 5, W: 330, H: 220, fns: [{ f: X => k * X / 100, c: C1 }], pts: [{ x, y: F, l: `(${fmt(x, 1)}, ${fmt(F, 1)})` }], xl: 'επιμήκυνση (cm)', yl: 'δύναμη (N)' }); } },
+    { n: 'Τύπος', ic: '🔤', f: ({ m, k }) => { const F = m / 100; return fx(`F = ${m} g × 10 N/kg = ${fmt(F)} N<br>x = F / k = ${fmt(F)} / ${k}<br>= ${fmt(F / k, 4)} m = <b>${fmt(F / k * 100, 2)} cm</b>`); } }],
+  steps: [{ t: 'num', q: 'Με k = 20 N/m και 200 g, πόσα εκατοστά τεντώνεται το ελατήριο;', a: 10, tol: 0.01, u: 'cm', at: { m: 200, k: 20 } },
+    { t: 'set', q: 'Ρύθμισε το k ώστε 300 g να τεντώνουν το ελατήριο ακριβώς 6 cm.', c: P => P.m === 300 && P.k === 50 },
+    { t: 'mcq', q: 'Αν διπλασιάσουμε τη μάζα, η επιμήκυνση…', o: ['διπλασιάζεται', 'τετραπλασιάζεται', 'μένει ίδια'], ok: 0 },
+    { t: 'mcq', q: 'Στο γράφημα F – x, τι δείχνει η κλίση της ευθείας;', o: ['Πόσο σκληρό είναι το ελατήριο (k)', 'Τη μάζα των βαριδιών', 'Τον χρόνο'], ok: 0 }],
+  where: { q: 'Πού αλλού έχουμε ανάλογα ποσά με ευθεία από την αρχή;', o: [['Στη ζυγαριά κουζίνας με ελατήριο', Y_, ['lin', 'meas']], ['Στην τιμή που πληρώνουμε για κιλά φρούτων', Y_, ['ratio', 'arith']], ['Στον νόμο του Ohm: τάση = αντίσταση × ένταση', Y_, ['ratio', 'phys']], ['Στη ραδιενεργό διάσπαση', N_]] },
+  hints: ['200 g ασκούν δύναμη 2 N.', 'x = 2 / 20 m.', 'Για 300 g: F = 3 N, x = 0,06 m, άρα k = 3 / 0,06.'] },
+
+{ id: 'g6', lv: 'G', sec: 's', ico: '🎸', title: 'Η χορδή του Πυθαγόρα', sci: ['art', 'phys'],
+  story: 'Ο Πυθαγόρας παρατήρησε ότι όταν πατάμε μια χορδή στη μέση, ακούγεται η ίδια νότα πιο ψηλά (οκτάβα). Ποια σχέση έχει το μήκος της χορδής με τη συχνότητα;',
+  key: 'Η συχνότητα είναι αντιστρόφως ανάλογη του μήκους της χορδής. Οι «ωραίες» συγχορδίες αντιστοιχούν σε απλούς λόγους: 1/2 (οκτάβα), 2/3 (πέμπτη), 3/4 (τέταρτη).',
+  links: [['frac', 'art'], ['ratio', 'art'], ['ratio', 'phys']],
+  P: [{ k: 'L', lbl: 'μήκος (κλάσμα της χορδής)', min: 0.25, max: 1, step: 0.01, v: 1 }],
+  V: [{ n: 'Χορδή', ic: '🎸', f: ({ L }) => { let d = ''; for (let i = 0; i <= 60; i++) { const x = 20 + i * 360 * L / 60; d += (i ? ' L' : 'M') + x + ' ' + (60 + 14 * Math.sin(Math.PI * i / 60)); } return sv(400, 110, `<rect x="14" y="40" width="372" height="40" rx="6" fill="#f6e3c8"/><line x1="20" x2="380" y1="60" y2="60" stroke="#bbb" stroke-width="1.5"/><path d="${d}" fill="none" stroke="${C2}" stroke-width="2.5"/><rect x="${18 + 360 * L}" y="34" width="6" height="52" fill="#333"/>` + tx(200, 104, `ταλαντώνεται το ${fmt(L, 2)} της χορδής`, 'font-size="12" text-anchor="middle"')) + `<div style="text-align:center"><button class="btn" data-tone="${220 / L}">🔊 Άκου</button> <button class="btn" data-tone="220">🔊 Ανοιχτή χορδή</button></div>`; } },
+    { n: 'Λόγοι', ic: '➗', f: ({ L }) => fx(`f = 220 Hz / ${fmt(L, 2)}<br>= <b>${fmt(220 / L, 1)} Hz</b><br>λόγος με την ανοιχτή χορδή: ${fmt(1 / L, 3)}`) },
+    { n: 'Διάστημα', ic: '🎼', f: ({ L }) => { const iv = [[1, 'ταυτοφωνία'], [1 / 2, 'οκτάβα (2/1)'], [2 / 3, 'πέμπτη (3/2)'], [3 / 4, 'τέταρτη (4/3)'], [4 / 5, 'μεγάλη τρίτη (5/4)'], [1 / 4, 'δύο οκτάβες']].find(([v]) => near(v, L, 0.006)); return fx(iv ? `🎶 <b>${iv[1]}</b>` : '<span style="color:#888">όχι «καθαρό» διάστημα</span>'); } }],
+  steps: [{ t: 'set', q: 'Βρες το μήκος που δίνει την οκτάβα (διπλάσια συχνότητα).', c: P => near(P.L, 0.5) },
+    { t: 'num', q: 'Αν πατήσουμε ώστε να ταλαντώνονται τα 2/3 της χορδής, πόση είναι η συχνότητα;', a: 330, tol: 0.5, u: 'Hz' },
+    { t: 'set', q: 'Βρες την «τέταρτη» (λόγος συχνοτήτων 4/3).', c: P => near(P.L, 0.75) },
+    { t: 'mcq', q: 'Μήκος χορδής και συχνότητα είναι ποσά…', o: ['αντιστρόφως ανάλογα', 'ανάλογα', 'άσχετα μεταξύ τους'], ok: 0 }],
+  where: { q: 'Πού αλλού εμφανίζονται οι ίδιοι λόγοι ή η ίδια αντίστροφη αναλογία;', o: [['Στα σωληνωτά όργανα (φλογέρα, εκκλησιαστικό όργανο)', Y_, ['ratio', 'art']], ['Στην τραμπάλα: μάζα × απόσταση σταθερό', Y_, ['ratio', 'phys']], ['Στις οκτάβες του πιάνου: κάθε οκτάβα διπλασιάζει τη συχνότητα (δυνάμεις του 2)', Y_, ['expo', 'art']], ['Στο Πυθαγόρειο θεώρημα', N_]] },
+  hints: ['Οκτάβα = διπλάσια συχνότητα.', 'Η μισή χορδή δίνει διπλάσια συχνότητα.', '220 : (2/3) = 330.'] },
+
+{ id: 'g7', lv: 'G', sec: 's', ico: '🧊', title: 'Επιπλέει ή βουλιάζει;', sci: ['chem', 'phys'],
+  story: 'Γιατί ένα τεράστιο πλοίο επιπλέει και ένα μικρό καρφί βουλιάζει; Δεν μετράει μόνο η μάζα αλλά ο λόγος μάζας προς όγκο: η πυκνότητα.',
+  key: 'Η πυκνότητα ρ = m/V είναι λόγος. Στο γράφημα μάζας–όγκου, κάθε υλικό είναι μια ευθεία με κλίση ρ. Ό,τι βρίσκεται πάνω από την ευθεία του νερού βουλιάζει.',
+  links: [['ratio', 'chem'], ['lin', 'chem'], ['pct', 'chem']],
+  P: [{ k: 'm', lbl: 'μάζα (g)', min: 10, max: 600, step: 10, v: 300 }, { k: 'V', lbl: 'όγκος (cm³)', min: 10, max: 500, step: 10, v: 400 }],
+  V: [{ n: 'Δοχείο', ic: '🪣', f: ({ m, V }) => { const r = m / V, sd = Math.cbrt(V) * 6.5, fl = r < 1, sub = fl ? r : 1, y = fl ? 100 - sd * (1 - sub) : 220 - sd; return sv(260, 240, `<rect x="20" y="40" width="220" height="190" fill="none" stroke="#555" stroke-width="2"/><rect x="22" y="100" width="216" height="128" fill="#a9d6f5" fill-opacity=".7"/><rect x="${130 - sd / 2}" y="${y}" width="${sd}" height="${sd}" fill="${r > 2 ? '#8a8f9c' : r > 1 ? '#c9a46b' : '#e8c48e'}" stroke="#555"/>` + tx(130, 30, fl ? `επιπλέει · κάτω από το νερό: ${fmt(100 * r, 0)}%` : r === 1 ? 'αιωρείται' : 'βουλιάζει', `font-size="13" font-weight="700" text-anchor="middle" fill="${fl ? C4 : CR}"`), 'max-width:260px'); } },
+    { n: 'Γράφημα μάζας – όγκου', ic: '📈', f: ({ m, V }) => plot({ x0: 0, x1: 500, y0: 0, y1: 600, W: 330, H: 230, fns: [{ f: v => v, c: '#5aa9e6' }, { f: v => 0.6 * v, c: '#c9a46b', d: 1 }, { f: v => 2.7 * v, c: '#8a8f9c', d: 1 }], pts: [{ x: V, y: m, c: m / V > 1 ? CR : C4, l: `ρ = ${fmt(m / V, 2)}` }], xl: 'όγκος (cm³)', yl: 'μάζα (g)' }) + '<div class="muted" style="font-size:12px;text-align:center">μπλε: νερό (1) · διακεκομμένες: ξύλο (0,6), αλουμίνιο (2,7)</div>' },
+    { n: 'Υλικά', ic: '🧪', f: ({ m, V }) => { const r = m / V; return fx(`ρ = ${m} / ${V} = <b>${fmt(r, 2)}</b> g/cm³`) + tbl(['υλικό', 'ρ (g/cm³)'], [['φελλός', 0.24], ['ξύλο', 0.6], ['πάγος', 0.92], ['νερό', 1], ['αλουμίνιο', 2.7], ['σίδηρος', 7.9]], R => near(R[1], r, 0.03)); } }],
+  steps: [{ t: 'num', q: 'Ένα κομμάτι ξύλου έχει μάζα 120 g και όγκο 200 cm³. Πόση είναι η πυκνότητά του;', a: 0.6, tol: 0.001, u: 'g/cm³', at: { m: 120, V: 200 } },
+    { t: 'mcq', q: 'Επιπλέει ή βουλιάζει στο νερό;', o: ['Επιπλέει', 'Βουλιάζει'], ok: 0 },
+    { t: 'set', q: 'Φτιάξε έναν κύβο αλουμινίου όγκου 100 cm³: ρύθμισε τη μάζα του.', c: P => P.V === 100 && P.m === 270 },
+    { t: 'mcq', q: 'Στο γράφημα μάζας–όγκου, τα σώματα που βουλιάζουν βρίσκονται…', o: ['πάνω από την ευθεία του νερού', 'κάτω από την ευθεία του νερού', 'πάνω στον οριζόντιο άξονα'], ok: 0 },
+    { t: 'num', q: 'Ο πάγος έχει ρ = 0,92. Τι ποσοστό ενός παγόβουνου βρίσκεται κάτω από την επιφάνεια; (%)', a: 92, tol: 0.5, u: '%' }],
+  where: { q: 'Πού αλλού έχουμε έναν λόγο «κάτι ανά μονάδα»;', o: [['Ταχύτητα: διάστημα / χρόνος', Y_, ['ratio', 'phys']], ['Πυκνότητα πληθυσμού: κάτοικοι / km²', Y_, ['ratio', 'geo']], ['Κλίση ευθείας: ύψος / οριζόντια απόσταση', Y_, ['ratio', 'lin']], ['Το Πυθαγόρειο θεώρημα', N_]] },
+  hints: ['ρ = μάζα / όγκος.', 'Αν ρ < 1, επιπλέει.', 'Αλουμίνιο: 2,7 g σε κάθε cm³.'] },
+
+{ id: 'g8', lv: 'G', sec: 's', ico: '🌞', title: 'Η ενέργεια του νησιού', sci: ['geo'],
+  story: 'Ένα νησί θέλει να παίρνει περισσότερη ενέργεια από ήλιο, άνεμο και νερό. Τα ποσοστά φαίνονται σε κυκλικό διάγραμμα, όπου κάθε ποσοστό γίνεται γωνία.',
+  key: 'Σε ένα κυκλικό διάγραμμα το 100% είναι 360°: κάθε 1% είναι 3,6°. Ποσοστά, κλάσματα και γωνίες είναι τρεις γλώσσες για το ίδιο «μέρος του όλου».',
+  links: [['pct', 'angle'], ['pct', 'stat'], ['stat', 'geo']],
+  P: [{ k: 'a', lbl: '☀️ ήλιος (%)', min: 0, max: 60, step: 1, v: 15 }, { k: 'b', lbl: '💨 άνεμος (%)', min: 0, max: 60, step: 1, v: 20 }, { k: 'c', lbl: '💧 νερό (%)', min: 0, max: 40, step: 1, v: 5 }],
+  V: [{ n: 'Κυκλικό διάγραμμα', ic: '🥧', f: ({ a, b, c }) => { const d = 100 - a - b - c; if (d < 0) return fx('<span style="color:#c0392b">Το σύνολο ξεπερνά το 100%!</span>'); const parts = [[a, '#f2b705', '☀️'], [b, '#5aa9e6', '💨'], [c, '#2f62c9', '💧'], [d, '#7a7f87', '🛢️']]; let s = '', ang = -90; parts.forEach(([p, col, l]) => { if (!p) return; const a1 = ang * Math.PI / 180, a2 = (ang + 3.6 * p) * Math.PI / 180, mid = (a1 + a2) / 2; s += p === 100 ? `<circle cx="100" cy="100" r="85" fill="${col}"/>` : `<path d="M100 100 L${100 + 85 * Math.cos(a1)} ${100 + 85 * Math.sin(a1)} A85 85 0 ${p > 50 ? 1 : 0} 1 ${100 + 85 * Math.cos(a2)} ${100 + 85 * Math.sin(a2)} Z" fill="${col}" stroke="#fff" stroke-width="2"/>`; if (p >= 5) s += tx(100 + 58 * Math.cos(mid), 104 + 58 * Math.sin(mid), l, 'font-size="15" text-anchor="middle"'); ang += 3.6 * p; }); return sv(200, 200, s, 'max-width:220px'); } },
+    { n: 'Ραβδόγραμμα', ic: '📊', f: ({ a, b, c }) => { const d = Math.max(0, 100 - a - b - c), P = [['☀️', a, '#f2b705'], ['💨', b, '#5aa9e6'], ['💧', c, '#2f62c9'], ['🛢️', d, '#7a7f87']]; return sv(280, 190, P.map(([l, v, col], i) => `<rect x="${20 + i * 65}" y="${160 - v * 1.4}" width="45" height="${v * 1.4}" fill="${col}"/>` + tx(42 + i * 65, 178, l, 'font-size="15" text-anchor="middle"') + tx(42 + i * 65, 154 - v * 1.4, v + '%', 'font-size="11" font-weight="700" text-anchor="middle"')).join(''), 'max-width:300px'); } },
+    { n: 'Ποσοστό → γωνία', ic: '📋', f: ({ a, b, c }) => { const d = 100 - a - b - c; return tbl(['πηγή', '%', 'μοίρες', 'κλάσμα'], [['ήλιος', a, 3.6 * a, fmtFrac(a / 100)], ['άνεμος', b, 3.6 * b, fmtFrac(b / 100)], ['νερό', c, 3.6 * c, fmtFrac(c / 100)], ['ορυκτά', d, 3.6 * d, fmtFrac(d / 100)]]); } }],
+  steps: [{ t: 'num', q: 'Αν ο ήλιος δίνει 25%, πόσες μοίρες είναι το κομμάτι του στο κυκλικό διάγραμμα;', a: 90, u: '°', at: { a: 25, b: 20, c: 5 } },
+    { t: 'set', q: 'Στόχος: ανανεώσιμες (ήλιος + άνεμος + νερό) = 60%, με τον ήλιο να πιάνει 108°.', c: P => P.a === 30 && P.a + P.b + P.c === 60 },
+    { t: 'num', q: 'Αν το κομμάτι του ανέμου είναι 72°, τι ποσοστό είναι;', a: 20, u: '%' },
+    { t: 'mcq', q: 'Πότε ταιριάζει καλύτερα ένα κυκλικό διάγραμμα;', o: ['Όταν δείχνουμε μέρη ενός όλου', 'Όταν δείχνουμε αλλαγή στον χρόνο', 'Όταν δείχνουμε σχέση δύο μεταβλητών'], ok: 0 }],
+  where: { q: 'Πού αλλού μετατρέπουμε ποσοστά ή κλάσματα σε γωνίες ή «μέρη του όλου»;', o: [['Στα αποτελέσματα μιας δημοσκόπησης', Y_, ['pct', 'stat']], ['Στη διατροφή: ποσοστά υδατανθράκων, πρωτεϊνών, λιπαρών', Y_, ['pct', 'bio']], ['Στο ρολόι: κάθε ώρα είναι 30°, δηλαδή το 1/12 του κύκλου', Y_, ['frac', 'angle']], ['Στον υπολογισμό παραγώγων', N_]] },
+  hints: ['100% = 360°.', '1% = 3,6°.', '108° : 3,6 = 30%.'] },
+
+/* ---------------------------------- ΛΥΚΕΙΟ ---------------------------------- */
+{ id: 'l1', lv: 'L', sec: 'b', ico: '⭕', title: 'Ο κύκλος που ξετυλίγεται',
+  story: 'Ένα σημείο γυρίζει πάνω στον μοναδιαίο κύκλο. Το ύψος του, καθώς γυρίζει, «ξετυλίγεται» σε ένα κύμα. Έτσι γεννιέται η συνάρτηση ημίτονο.',
+  key: 'Το ημίτονο είναι ταυτόχρονα λόγος πλευρών τριγώνου, τεταγμένη σημείου του κύκλου και περιοδική συνάρτηση. Το ημ²θ + συν²θ = 1 είναι το Πυθαγόρειο θεώρημα στον κύκλο.',
+  links: [['trig', 'angle'], ['trig', 'period'], ['trig', 'pyth'], ['trig', 'coord']],
+  P: [{ k: 't', lbl: 'γωνία θ (°)', min: 0, max: 360, step: 5, v: 40 }],
+  V: [{ n: 'Μοναδιαίος κύκλος', ic: '⭕', f: ({ t }) => { const r = t * Math.PI / 180, c = 110, R = 85, X = c + R * Math.cos(r), Y = c - R * Math.sin(r); return sv(220, 220, `<line x1="10" x2="210" y1="${c}" y2="${c}" stroke="#9ab"/><line x1="${c}" x2="${c}" y1="10" y2="210" stroke="#9ab"/><circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#555" stroke-width="1.5"/><path d="M${c + 22} ${c} A22 22 0 ${t > 180 ? 1 : 0} 0 ${c + 22 * Math.cos(r)} ${c - 22 * Math.sin(r)}" fill="none" stroke="${C2}" stroke-width="2"/><line x1="${c}" y1="${c}" x2="${X}" y2="${Y}" stroke="#333" stroke-width="2"/><line x1="${c}" y1="${c}" x2="${X}" y2="${c}" stroke="${CR}" stroke-width="4"/><line x1="${X}" y1="${c}" x2="${X}" y2="${Y}" stroke="${C3}" stroke-width="4"/><circle cx="${X}" cy="${Y}" r="6" fill="${C2}"/>`, 'max-width:230px'); } },
+    { n: 'Γράφημα', ic: '〰️', f: ({ t }) => plot({ x0: 0, x1: 360, y0: -1.2, y1: 1.2, W: 360, H: 220, xt: 90, yt: 0.5, fns: [{ f: x => Math.sin(x * Math.PI / 180), c: '#c8d7f2', w: 1.5 }, { f: x => Math.sin(x * Math.PI / 180), c: C3, a: 0, b: Math.max(t, 0.01) }, { f: x => Math.cos(x * Math.PI / 180), c: '#f2c0bb', w: 1.2, d: 1 }], pts: [{ x: t, y: Math.sin(t * Math.PI / 180), c: C2 }], xl: 'θ (°)', yl: 'ημθ' }) },
+    { n: 'Τιμές', ic: '🔢', f: ({ t }) => { const r = t * Math.PI / 180, s = Math.sin(r), c = Math.cos(r); return fx(`<span style="color:${C3}">ημ${t}° = ${fmt(s, 4)}</span><br><span style="color:${CR}">συν${t}° = ${fmt(c, 4)}</span><br>ημ² + συν² = <b>${fmt(s * s + c * c, 4)}</b>`); } }],
+  steps: [{ t: 'set', q: 'Βρες γωνία, εκτός από 30°, όπου ημθ = 0,5.', c: P => P.t === 150 },
+    { t: 'set', q: 'Βρες τη γωνία όπου το ημίτονο παίρνει την ελάχιστη τιμή του.', c: P => P.t === 270 },
+    { t: 'num', q: 'Κάθε πόσες μοίρες επαναλαμβάνεται το γράφημα του ημιτόνου;', a: 360, u: '°' },
+    { t: 'mcq', q: 'Γιατί ισχύει πάντα ημ²θ + συν²θ = 1;', o: ['Είναι το Πυθαγόρειο θεώρημα στο τρίγωνο μέσα στον μοναδιαίο κύκλο', 'Είναι απλώς ένας ορισμός', 'Ισχύει μόνο για 45°'], ok: 0 }],
+  where: { q: 'Πού αλλού «ξετυλίγεται» ένας κύκλος σε κύμα;', o: [['Στο εναλλασσόμενο ρεύμα της πρίζας (50 Hz)', Y_, ['trig', 'phys']], ['Στη ρόδα του λούνα παρκ: το ύψος του καθίσματος', Y_, ['period', 'angle']], ['Στους ήχους: ένας καθαρός τόνος είναι ημιτονοειδές κύμα', Y_, ['period', 'art']], ['Στον ανατοκισμό', N_]] },
+  hints: ['Το ημίτονο είναι η κατακόρυφη (μπλε) προβολή.', 'Στο 2ο τεταρτημόριο: ημ(180° − θ) = ημθ.', 'Η ελάχιστη τιμή −1 είναι στο κατώτατο σημείο του κύκλου.'] },
+
+{ id: 'l2', lv: 'L', sec: 'b', ico: '🚀', title: 'Παράγωγος: κλίση και ταχύτητα',
+  story: 'Μια πέτρα πέφτει: σε t δευτερόλεπτα έχει διανύσει s(t) = 5t² μέτρα. Ποια είναι η ταχύτητά της ακριβώς στο t = 2; Η μέση ταχύτητα σε όλο και μικρότερο διάστημα πλησιάζει την απάντηση.',
+  key: 'Η παράγωγος s′(t₀) είναι ταυτόχρονα το όριο του λόγου μεταβολής (άλγεβρα), η κλίση της εφαπτομένης (γεωμετρία) και η στιγμιαία ταχύτητα (φυσική).',
+  links: [['deriv', 'phys'], ['deriv', 'lin'], ['deriv', 'limit'], ['deriv', 'quad']],
+  P: [{ k: 't0', lbl: 'στιγμή t₀ (s)', min: 0, max: 4, step: 0.1, v: 1 }, { k: 'h', lbl: 'διάστημα h (s)', min: 0.01, max: 2, step: 0.01, v: 1.5 }],
+  V: [{ n: 'Γράφημα θέσης', ic: '📈', f: ({ t0, h }) => { const s = t => 5 * t * t, m = (s(t0 + h) - s(t0)) / h; return plot({ x0: 0, x1: 6, y0: 0, y1: 160, W: 350, H: 230, fns: [{ f: s, c: C1 }, { f: t => s(t0) + m * (t - t0), c: C2, w: 1.8 }, { f: t => s(t0) + 10 * t0 * (t - t0), c: CR, d: 1, w: 1.5 }], pts: [{ x: t0, y: s(t0), c: CR }, { x: t0 + h, y: s(t0 + h), c: C2 }], xl: 't (s)', yl: 's (m)' }) + '<div class="muted" style="font-size:12px;text-align:center">πορτοκαλί: τέμνουσα · κόκκινη διακεκομμένη: εφαπτομένη</div>'; } },
+    { n: 'Ταχύμετρο', ic: '⏱️', f: ({ t0, h }) => { const v = (5 * (t0 + h) ** 2 - 5 * t0 * t0) / h, a = Math.PI * (1 - Math.min(v, 60) / 60); return sv(220, 130, `<path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#ddd" stroke-width="14"/><path d="M20 110 A90 90 0 0 1 ${110 + 90 * Math.cos(a)} ${110 - 90 * Math.sin(a)}" fill="none" stroke="${C2}" stroke-width="14"/><line x1="110" y1="110" x2="${110 + 75 * Math.cos(a)} " y2="${110 - 75 * Math.sin(a)}" stroke="#333" stroke-width="3"/>` + tx(110, 128, fmt(v, 3) + ' m/s', 'font-size="14" font-weight="700" text-anchor="middle"'), 'max-width:230px') + fx(`μέση ταχύτητα [${fmt(t0, 1)}, ${fmt(t0 + h, 2)}]<br>στιγμιαία στο t₀: <b>${fmt(10 * t0, 2)} m/s</b>`); } },
+    { n: 'Πίνακας ορίου', ic: '📋', f: ({ t0, h }) => tbl(['h', 'μέση ταχύτητα'], [1, 0.5, 0.1, 0.01, 0.001, h].map(H => [H, (5 * (t0 + H) ** 2 - 5 * t0 * t0) / H]), (r, i) => i === 5) }],
+  steps: [{ t: 'num', q: 'Ποια είναι η μέση ταχύτητα από t = 2 έως t = 3;', a: 25, tol: 0.01, u: 'm/s', at: { t0: 2, h: 1 } },
+    { t: 'set', q: 'Στο t₀ = 2, κάνε το διάστημα h μικρότερο από 0,05.', c: P => near(P.t0, 2) && P.h < 0.05 },
+    { t: 'num', q: 'Ποια είναι η στιγμιαία ταχύτητα στο t = 2;', a: 20, tol: 0.01, u: 'm/s' },
+    { t: 'mcq', q: 'Γεωμετρικά, η στιγμιαία ταχύτητα είναι…', o: ['η κλίση της εφαπτομένης στο γράφημα θέσης', 'το εμβαδόν κάτω από την καμπύλη', 'η τεταγμένη του σημείου'], ok: 0 },
+    { t: 'num', q: 'Αν s(t) = 5t², ποια είναι η s′(t) για t = 3,5;', a: 35, tol: 0.01 }],
+  where: { q: 'Πού αλλού χρησιμοποιείται ο «στιγμιαίος ρυθμός μεταβολής»;', o: [['Στον ρυθμό ανάπτυξης ενός πληθυσμού βακτηρίων', Y_, ['deriv', 'bio']], ['Στην ταχύτητα μιας χημικής αντίδρασης', Y_, ['deriv', 'chem']], ['Στην κλίση της ευθείας y = αx + β (σταθερός ρυθμός)', Y_, ['deriv', 'lin']], ['Στο ΕΚΠ δύο αριθμών', N_]] },
+  hints: ['Μέση ταχύτητα = (s(3) − s(2)) / 1.', 'Όσο μικραίνει το h, η μέση ταχύτητα πλησιάζει μια τιμή.', 's′(t) = 10t.'] },
+
+{ id: 'l3', lv: 'L', sec: 'b', ico: '♾️', title: 'Το άπειρο άθροισμα που τελειώνει',
+  story: 'Τρως τη μισή σοκολάτα, μετά τη μισή από ό,τι έμεινε, μετά πάλι τη μισή… Πόση σοκολάτα θα φας «στο άπειρο»; Ένα άθροισμα με άπειρους όρους μπορεί να έχει πεπερασμένο αποτέλεσμα!',
+  key: 'Η γεωμετρική σειρά r + r² + r³ + … (0 < r < 1) πλησιάζει το r / (1 − r). Ακολουθίες, εμβαδά που «γεμίζουν» και όρια είναι η ίδια ιδέα.',
+  links: [['seq', 'limit'], ['limit', 'area'], ['expo', 'seq']],
+  P: [{ k: 'r', lbl: 'λόγος r', min: 0.1, max: 0.9, step: 0.05, v: 0.5 }, { k: 'n', lbl: 'πλήθος όρων n', min: 1, max: 20, step: 1, v: 3 }],
+  V: [{ n: 'Λωρίδα', ic: '▭', f: ({ r, n }) => { const Lm = r / (1 - r), sc = 360 / Lm; let s = `<rect x="10" y="20" width="360" height="34" fill="#eef3f4" stroke="#9ab" stroke-dasharray="4 3"/>`, x = 10; const cols = [C1, C2, C3, C4, '#9a3fb8']; for (let k = 1; k <= n; k++) { const w = r ** k * sc; s += `<rect x="${x}" y="20" width="${w}" height="34" fill="${cols[k % 5]}" stroke="#fff"/>`; x += w; } s += `<line x1="370" x2="370" y1="12" y2="62" stroke="${CR}" stroke-width="3"/>` + tx(370, 76, 'όριο ' + fmt(Lm, 4), 'font-size="11" text-anchor="end" font-weight="700"'); return sv(380, 80, s); } },
+    { n: 'Αθροίσματα', ic: '📋', f: ({ r, n }) => { const Lm = r / (1 - r); return tbl(['n', 'Sₙ', 'απόσταση από το όριο'], Array.from({ length: Math.min(n, 12) }, (_, i) => i + 1).concat(n > 12 ? [n] : []).map(k => [k, r * (1 - r ** k) / (1 - r), Lm - r * (1 - r ** k) / (1 - r)]), R => R[0] === n); } },
+    { n: 'Τύπος', ic: '🔤', f: ({ r, n }) => fx(`Sₙ = r(1 − rⁿ) / (1 − r)<br>= ${fmt(r * (1 - r ** n) / (1 - r), 6)}<br>όταν n → ∞: <b>${fmt(r / (1 - r), 4)}</b>`) }],
+  steps: [{ t: 'num', q: 'Με r = 0,5: πόσο κάνει 1/2 + 1/4 + 1/8 + 1/16 + 1/32; (δεκαδικός)', a: 31 / 32, tol: 0.0001, at: { r: 0.5, n: 1 } },
+    { t: 'set', q: 'Με r = 0,5, βρες το μικρότερο n ώστε η απόσταση από το όριο να είναι μικρότερη από 0,01.', c: P => near(P.r, 0.5) && P.n === 7 },
+    { t: 'num', q: 'Σε ποιον αριθμό πλησιάζει το 1/3 + 1/9 + 1/27 + … ;', a: 0.5, tol: 0.001 },
+    { t: 'mcq', q: 'Ο Αχιλλέας τρέχει πίσω από τη χελώνα. Γιατί τελικά την προσπερνά, αν και πρέπει να περάσει άπειρα «διαστήματα»;', o: ['Το άπειρο άθροισμα των χρόνων έχει πεπερασμένο όριο', 'Γιατί τρέχει πιο γρήγορα από το φως', 'Δεν την προσπερνά ποτέ'], ok: 0 },
+    { t: 'num', q: 'Ο περιοδικός δεκαδικός 0,999… = 9/10 + 9/100 + … . Πόσο κάνει;', a: 1, tol: 1e-9 }],
+  where: { q: 'Πού αλλού εμφανίζεται γεωμετρική ακολουθία ή άπειρο άθροισμα;', o: [['Σε μια μπάλα που αναπηδά στο 60% του προηγούμενου ύψους', Y_, ['limit', 'phys']], ['Στη δόση ενός φαρμάκου που μειώνεται σε σταθερό ποσοστό κάθε μέρα', Y_, ['seq', 'bio']], ['Στους περιοδικούς δεκαδικούς: 0,333… = 1/3', Y_, ['limit', 'frac']], ['Στο Πυθαγόρειο θεώρημα', N_]] },
+  hints: ['Πρόσθεσε τους όρους ή χρησιμοποίησε τον τύπο.', 'Η απόσταση από το όριο, για r = 0,5, είναι 0,5ⁿ.', 'r / (1 − r) με r = 1/3.'] },
+
+{ id: 'l4', lv: 'L', sec: 'b', ico: '🪞', title: 'Εκθετική και λογάριθμος: καθρέφτες',
+  story: 'Ο λογάριθμος απαντά στην ερώτηση «σε ποια δύναμη;». Το γράφημά του είναι το είδωλο της εκθετικής σε έναν καθρέφτη: την ευθεία y = x.',
+  key: 'y = αˣ και y = log_α x είναι αντίστροφες συναρτήσεις. Τα γραφήματά τους είναι συμμετρικά ως προς την y = x, και ο λογάριθμος «μετατρέπει» τον πολλαπλασιασμό σε πρόσθεση.',
+  links: [['expo', 'coord'], ['expo', 'pow'], ['expo', 'lin']],
+  P: [{ k: 'a', lbl: 'βάση α', min: 1.2, max: 4, step: 0.1, v: 2 }, { k: 'x', lbl: 'σημείο x', min: -2, max: 3, step: 0.1, v: 1 }],
+  V: [{ n: 'Γράφημα', ic: '📈', f: ({ a, x }) => { const y = a ** x; return plot({ x0: -3, x1: 9, y0: -3, y1: 9, W: 330, H: 300, xt: 2, yt: 2, fns: [{ f: t => t, c: '#aaa', d: 1, w: 1.3 }, { f: t => a ** t, c: C3 }, { f: t => t > 0 ? Math.log(t) / Math.log(a) : NaN, c: C2, a: 0.001 }], pts: [{ x, y, c: C3, l: `(${fmt(x, 1)}, ${fmt(y, 2)})` }, { x: y, y: x, c: C2, l: `(${fmt(y, 2)}, ${fmt(x, 1)})` }], segs: [[x, y, y, x, '#999', 1]] }); } },
+    { n: 'Πίνακας', ic: '📋', f: ({ a }) => tbl(['x', 'αˣ', 'log_α(αˣ)'], [-1, 0, 1, 2, 3, 4].map(t => [t, a ** t, t])) },
+    { n: 'Ιδιότητα', ic: '🔁', f: ({ a, x }) => fx(`log_${fmt(a, 1)}(${fmt(a ** x, 3)}) = <b>${fmt(x, 2)}</b><br>log(Μ·Ν) = log Μ + log Ν<br>log₂(8·4) = 3 + 2 = 5`) }],
+  steps: [{ t: 'num', q: 'Πόσο κάνει log₂ 32;', a: 5 },
+    { t: 'set', q: 'Βρες τη βάση ώστε η εκθετική να περνά από το σημείο (2, 9).', c: P => near(P.a, 3) },
+    { t: 'mcq', q: 'Τα γραφήματα της y = αˣ και της y = log_α x είναι συμμετρικά ως προς…', o: ['την ευθεία y = x', 'τον άξονα x′x', 'την αρχή των αξόνων'], ok: 0 },
+    { t: 'num', q: 'Η κλίμακα Ρίχτερ είναι λογαριθμική (βάση 10). Πόσες φορές μεγαλύτερο πλάτος έχει ένας σεισμός 7 Ρίχτερ από έναν 5 Ρίχτερ;', a: 100 }],
+  where: { q: 'Πού αλλού χρησιμοποιούνται λογαριθμικές κλίμακες;', o: [['Στο pH στη Χημεία', Y_, ['expo', 'chem']], ['Στα ντεσιμπέλ του ήχου', Y_, ['expo', 'art']], ['Στην κλίμακα Ρίχτερ για τους σεισμούς', Y_, ['expo', 'geo']], ['Στον υπολογισμό περιμέτρου', N_]] },
+  hints: ['2 σε ποια δύναμη κάνει 32;', 'α² = 9.', 'Κάθε μονάδα Ρίχτερ = × 10 στο πλάτος.'] },
+
+{ id: 'l5', lv: 'L', sec: 's', ico: '🏺', title: 'Πόσο παλιό είναι; Άνθρακας-14', sci: ['chem', 'geo'],
+  story: 'Οι αρχαιολόγοι χρονολογούν ένα ξύλο από αρχαίο πλοίο μετρώντας πόσος άνθρακας-14 έχει μείνει. Ο C-14 υποδιπλασιάζεται κάθε 5730 χρόνια.',
+  key: 'Η ραδιενεργός διάσπαση είναι εκθετική: N = N₀·(½)^(t/5730). Για να βρούμε την ηλικία, λύνουμε με λογάριθμους. Πίσω της υπάρχουν πιθανότητες: κάθε άτομο διασπάται τυχαία.',
+  links: [['expo', 'chem'], ['expo', 'prob']],
+  P: [{ k: 't', lbl: 'χρόνια', min: 0, max: 30000, step: 100, v: 0 }],
+  V: [{ n: 'Άτομα', ic: '⚛️', f: ({ t }) => { const N = 200, left = Math.round(N * 0.5 ** (t / 5730)), ord = shuffleSeed(Array.from({ length: N }, (_, i) => i), 'c14'); const alive = new Set(ord.slice(0, left)); let s = ''; for (let i = 0; i < N; i++) s += `<circle cx="${12 + (i % 20) * 16}" cy="${12 + Math.floor(i / 20) * 16}" r="6" fill="${alive.has(i) ? C4 : '#dcdfe4'}"/>`; return sv(330, 170, s, 'max-width:330px') + fx(`C-14 που έμεινε: <b>${left}</b> / 200`); } },
+    { n: 'Γράφημα', ic: '📉', f: ({ t }) => plot({ x0: 0, x1: 30000, y0: 0, y1: 100, W: 340, H: 220, xt: 5730, fns: [{ f: x => 100 * 0.5 ** (x / 5730), c: C4 }], pts: [{ x: t, y: 100 * 0.5 ** (t / 5730), l: fmt(100 * 0.5 ** (t / 5730), 1) + '%' }], xl: 'χρόνια', yl: '% C-14' }) },
+    { n: 'Τύπος', ic: '🔤', f: ({ t }) => { const N = 100 * 0.5 ** (t / 5730); return fx(`N = 100 · (½)^(${t}/5730)<br>= <b>${fmt(N, 2)}%</b><br>αντίστροφα: t = 5730 · log₂(100/N)`); } }],
+  steps: [{ t: 'num', q: 'Μετά από 11 460 χρόνια, τι ποσοστό του C-14 έχει μείνει;', a: 25, tol: 0.1, u: '%' },
+    { t: 'set', q: 'Βρες πότε μένει περίπου 10% (±0,5%).', c: P => near(100 * 0.5 ** (P.t / 5730), 10, 0.5) },
+    { t: 'num', q: 'Ένα ξύλο έχει το 30% του αρχικού C-14. Πόσων χρόνων είναι; (±60)', a: 5730 * Math.log2(100 / 30), tol: 60, u: 'χρόνια' },
+    { t: 'mcq', q: 'Γιατί ο χρόνος υποδιπλασιασμού είναι ίδιος όσα άτομα κι αν έχουμε;', o: ['Κάθε άτομο διασπάται με την ίδια πιθανότητα, ανεξάρτητα από τα άλλα', 'Τα άτομα «συνεννοούνται» μεταξύ τους', 'Δεν είναι ίδιος'], ok: 0 }],
+  where: { q: 'Πού αλλού εμφανίζεται εκθετική μείωση ή αύξηση;', o: [['Στον ανατοκισμό (εκθετική αύξηση)', Y_, ['expo', 'pct']], ['Στο πόσο γρήγορα αποβάλλεται ένα φάρμακο από τον οργανισμό', Y_, ['expo', 'bio']], ['Στη θερμοκρασία ενός καφέ που κρυώνει', Y_, ['expo', 'phys']], ['Στο εμβαδόν τριγώνου', N_]] },
+  hints: ['11 460 = 2 × 5730: δύο υποδιπλασιασμοί.', '(½)^k = 0,1 ⇒ k = log₂ 10 ≈ 3,32.', 't = 5730 · log₂(100/30).'] },
+
+{ id: 'l6', lv: 'L', sec: 's', ico: '🏀', title: 'Η βολή και η παραβολή', sci: ['phys'],
+  story: 'Ένας αθλητής πετά μια μπάλα. Η τροχιά της είναι παραβολή. Με ποια γωνία φτάνει πιο μακριά; Τριώνυμο, τριγωνομετρία και Φυσική σε ένα πρόβλημα.',
+  key: 'Η τροχιά y = x·εφθ − g·x² / (2v²συν²θ) είναι παραβολή. Το βεληνεκές R = v²·ημ2θ / g γίνεται μέγιστο για θ = 45°, και οι συμπληρωματικές γωνίες δίνουν ίδιο βεληνεκές.',
+  links: [['quad', 'phys'], ['trig', 'phys'], ['quad', 'coord']],
+  P: [{ k: 'v', lbl: 'ταχύτητα v (m/s)', min: 5, max: 30, step: 1, v: 15 }, { k: 'th', lbl: 'γωνία θ (°)', min: 5, max: 85, step: 1, v: 30 }],
+  V: [{ n: 'Τροχιά', ic: '🏀', f: ({ v, th }) => { const g = 9.81, r = th * Math.PI / 180, R = v * v * Math.sin(2 * r) / g, Hm = (v * Math.sin(r)) ** 2 / (2 * g); return plot({ x0: 0, x1: 95, y0: 0, y1: 48, W: 360, H: 210, xt: 10, yt: 10, fns: [{ f: x => x * Math.tan(r) - g * x * x / (2 * v * v * Math.cos(r) ** 2), c: C2, a: 0, b: R }], pts: [{ x: R, y: 0, c: CR, l: 'R = ' + fmt(R, 1) + ' m' }, { x: R / 2, y: Hm, c: C3, l: 'H = ' + fmt(Hm, 1) }], xl: 'x (m)', yl: 'y (m)' }); } },
+    { n: 'Βεληνεκές και γωνία', ic: '📈', f: ({ v, th }) => plot({ x0: 0, x1: 90, y0: 0, y1: 95, W: 340, H: 200, xt: 15, yt: 20, fns: [{ f: t => v * v * Math.sin(2 * t * Math.PI / 180) / 9.81, c: C1 }], pts: [{ x: th, y: v * v * Math.sin(2 * th * Math.PI / 180) / 9.81, c: CR }], xl: 'θ (°)', yl: 'R (m)' }) },
+    { n: 'Τύποι', ic: '🔤', f: ({ v, th }) => { const r = th * Math.PI / 180; return fx(`y = ${fmt(Math.tan(r), 3)}·x − ${fmt(9.81 / (2 * v * v * Math.cos(r) ** 2), 4)}·x²<br>R = v²·ημ2θ / g = <b>${fmt(v * v * Math.sin(2 * r) / 9.81, 2)} m</b>`); } }],
+  steps: [{ t: 'num', q: 'Με v = 20 m/s και θ = 45°, πόσο μακριά φτάνει η μπάλα; (g = 9,81)', a: 400 / 9.81, tol: 0.3, u: 'm', at: { v: 20, th: 45 } },
+    { t: 'set', q: 'Με v = 20, βρες άλλη γωνία που δίνει το ίδιο βεληνεκές με τις 30°.', c: P => P.v === 20 && P.th === 60 },
+    { t: 'mcq', q: 'Γιατί οι 30° και οι 60° δίνουν το ίδιο βεληνεκές;', o: ['Επειδή ημ60° = ημ120° (2θ και 180° − 2θ)', 'Τυχαία σύμπτωση', 'Επειδή 30 + 60 = 90 είναι η μέγιστη γωνία'], ok: 0 },
+    { t: 'mcq', q: 'Τι σχήμα έχει η τροχιά, και γιατί;', o: ['Παραβολή, γιατί το y είναι τριώνυμο του x', 'Κύκλος, γιατί υπάρχει γωνία', 'Ευθεία, γιατί η ταχύτητα είναι σταθερή'], ok: 0 }],
+  where: { q: 'Πού αλλού συναντάμε την παραβολή;', o: [['Στο σουτ στο μπάσκετ και στο πίδακα ενός σιντριβανιού', Y_, ['quad', 'art']], ['Στα παραβολικά κάτοπτρα: δορυφορικά πιάτα, φανάρια αυτοκινήτου', Y_, ['quad', 'phys']], ['Στο μέγιστο εμβαδόν ορθογωνίου με δεδομένη περίμετρο', Y_, ['quad', 'area']], ['Στη ραδιενέργεια', N_]] },
+  hints: ['R = v²·ημ90° / g = 400 / 9,81.', 'ημ(2·30°) = ημ60° = ημ120° = ημ(2·60°).', 'Δοκίμασε θ = 60°.'] },
+
+{ id: 'l7', lv: 'L', sec: 's', ico: '🌻', title: 'Το ηλιοτρόπιο και η χρυσή γωνία', sci: ['bio', 'art'],
+  story: 'Οι σπόροι στο ηλιοτρόπιο φυτρώνουν από το κέντρο, ο καθένας στραμμένος κατά μια σταθερή γωνία από τον προηγούμενο. Ποια γωνία γεμίζει τον δίσκο χωρίς κενά; Η απάντηση κρύβεται στην ακολουθία Fibonacci.',
+  key: 'Η χρυσή γωνία 360°·(1 − 1/φ) ≈ 137,5° προκύπτει από τη χρυσή τομή φ, το όριο του λόγου διαδοχικών όρων Fibonacci. Το ίδιο μοτίβο εμφανίζεται στη Βιολογία και στην Τέχνη.',
+  links: [['seq', 'bio'], ['angle', 'bio'], ['ratio', 'art'], ['limit', 'seq']],
+  P: [{ k: 'g', lbl: 'γωνία ανάμεσα στους σπόρους (°)', min: 130, max: 145, step: 0.1, v: 135 }, { k: 'n', lbl: 'σπόροι', min: 50, max: 600, step: 10, v: 300 }],
+  V: [{ n: 'Ηλιοτρόπιο', ic: '🌻', f: ({ g, n }) => { const c = 130, k = 118 / Math.sqrt(n); let s = `<circle cx="${c}" cy="${c}" r="125" fill="#fff6d6"/>`; for (let i = 0; i < n; i++) { const r = k * Math.sqrt(i), a = i * g * Math.PI / 180; s += `<circle cx="${c + r * Math.cos(a)}" cy="${c + r * Math.sin(a)}" r="${Math.max(1.8, k * 0.42)}" fill="${i % 2 ? '#7a4a1f' : '#a9682c'}"/>`; } return sv(260, 260, s, 'max-width:270px'); } },
+    { n: 'Fibonacci', ic: '🔢', f: () => { const F = [1, 1]; while (F.length < 14) F.push(F[F.length - 1] + F[F.length - 2]); return tbl(['n', 'Fₙ', 'Fₙ₊₁ / Fₙ'], F.slice(0, 12).map((f, i) => [i + 1, f, F[i + 1] / f])); } },
+    { n: 'Χρυσή γωνία', ic: '✨', f: ({ g }) => { const phi = (1 + Math.sqrt(5)) / 2; return fx(`φ = (1 + √5)/2 = ${fmt(phi, 5)}<br>360° · (1 − 1/φ) = <b>${fmt(360 * (1 - 1 / phi), 3)}°</b><br>η γωνία σου: ${fmt(g, 1)}° ${near(g, 137.5, 0.15) ? '✓' : ''}`); } }],
+  steps: [{ t: 'set', q: 'Βρες τη γωνία που γεμίζει τον δίσκο χωρίς κενά και χωρίς «ακτίνες» (±0,1°).', c: P => near(P.g, 137.5, 0.15) },
+    { t: 'num', q: 'Πόσο κάνει ο λόγος 21/13; (3 δεκαδικά)', a: 21 / 13, tol: 0.002 },
+    { t: 'num', q: 'Ποια είναι η χρυσή γωνία σε μοίρες (1 δεκαδικό);', a: 137.5, tol: 0.06, u: '°' },
+    { t: 'mcq', q: 'Αν η γωνία ήταν 120° (= 1/3 του κύκλου), οι σπόροι θα σχημάτιζαν…', o: ['3 ευθείες ακτίνες με μεγάλα κενά', 'όμορφες σπείρες', 'έναν κύκλο'], ok: 0 }],
+  where: { q: 'Πού αλλού εμφανίζονται η ακολουθία Fibonacci ή η χρυσή τομή;', o: [['Στα κουκουνάρια και στους ανανάδες (πλήθος σπειρών)', Y_, ['seq', 'bio']], ['Σε έργα τέχνης και αρχιτεκτονικής', Y_, ['ratio', 'art']], ['Στο πλήθος των κουνελιών στο πρόβλημα του Fibonacci', Y_, ['seq', 'arith']], ['Στο Πυθαγόρειο θεώρημα', N_]] },
+  hints: ['Κινήσου αργά γύρω από τις 137°.', 'Fibonacci: 1, 1, 2, 3, 5, 8, 13, 21.', '360° − 360°/φ.'] },
+
+{ id: 'l8', lv: 'L', sec: 's', ico: '☀️', title: 'Η διάρκεια της ημέρας', sci: ['geo'],
+  story: 'Στην Αθήνα, τον Δεκέμβριο η μέρα διαρκεί λιγότερο από 10 ώρες και τον Ιούνιο σχεδόν 15. Μπορούμε να περιγράψουμε τη διάρκεια της ημέρας με ένα ημιτονοειδές μοντέλο;',
+  key: 'Τα περιοδικά φαινόμενα περιγράφονται με D(t) = Μ + Α·ημ(2π(t − s)/12): μέση τιμή, πλάτος, περίοδος και φάση έχουν η καθεμία νόημα στο φαινόμενο.',
+  links: [['trig', 'geo'], ['period', 'geo'], ['stat', 'geo']],
+  P: [{ k: 'M', lbl: 'μέση τιμή Μ (ώρες)', min: 8, max: 16, step: 0.1, v: 11 }, { k: 'A', lbl: 'πλάτος Α (ώρες)', min: 0, max: 5, step: 0.1, v: 1.5 }, { k: 's', lbl: 'μετατόπιση s (μήνες)', min: 0, max: 12, step: 0.1, v: 1 }, { k: 'mo', lbl: 'μήνας για ανάγνωση', min: 1, max: 12, step: 1, v: 6 }],
+  V: [{ n: 'Δεδομένα & μοντέλο', ic: '📈', f: ({ M, A, s }) => plot({ x0: 0.5, x1: 12.5, y0: 8, y1: 16, W: 360, H: 230, xt: 1, yt: 1, fns: [{ f: t => M + A * Math.sin(2 * Math.PI * (t - s) / 12), c: C2 }], pts: DAYL.map((d, i) => ({ x: i + 1, y: d, c: C1, r: 4 })), xl: 'μήνας', yl: 'ώρες ημέρας' }) + fx(`σφάλμα (RMSE): <b>${fmt(dayErr({ M, A, s }), 3)}</b> ώρες`) },
+    { n: 'Μια μέρα', ic: '🌅', f: ({ mo }) => { const D = DAYL[mo - 1], rise = 12 - D / 2, set = 12 + D / 2, X = h => 10 + h * 15; return sv(380, 90, `<rect x="10" y="30" width="360" height="26" fill="#1d2b53"/><rect x="${X(rise)}" y="30" width="${D * 15}" height="26" fill="#ffd166"/>` + [0, 6, 12, 18, 24].map(h => tx(X(h), 72, h + ':00', 'font-size="10" text-anchor="middle"')).join('') + tx(X(rise), 24, '🌅 ' + mins(rise * 60), 'font-size="11" text-anchor="middle"') + tx(X(set), 24, '🌇 ' + mins(set * 60), 'font-size="11" text-anchor="middle"')) + fx(`${['Ιανουάριος', 'Φεβρουάριος', 'Μάρτιος', 'Απρίλιος', 'Μάιος', 'Ιούνιος', 'Ιούλιος', 'Αύγουστος', 'Σεπτέμβριος', 'Οκτώβριος', 'Νοέμβριος', 'Δεκέμβριος'][mo - 1]}: <b>${fmt(D, 1)} ώρες</b>`); } },
+    { n: 'Τύπος', ic: '🔤', f: ({ M, A, s }) => fx(`D(t) = ${fmt(M, 1)} + ${fmt(A, 1)}·ημ(2π(t − ${fmt(s, 1)})/12)<br>περίοδος: 12 μήνες · μέγιστο: ${fmt(M + A, 1)} h`) }],
+  steps: [{ t: 'set', q: 'Ρύθμισε Μ, Α και s ώστε το σφάλμα του μοντέλου να γίνει μικρότερο από 0,3 ώρες.', c: P => dayErr(P) < 0.3 },
+    { t: 'num', q: 'Ποια είναι η περίοδος του φαινομένου σε μήνες;', a: 12, u: 'μήνες' },
+    { t: 'num', q: 'Σύμφωνα με τα δεδομένα, πόσες ώρες διαρκεί η μέρα στην Αθήνα τον Ιούνιο;', a: 14.7, tol: 0.05, u: 'ώρες' },
+    { t: 'mcq', q: 'Στο Όσλο (πολύ βορειότερα) το πλάτος Α του μοντέλου θα ήταν…', o: ['μεγαλύτερο', 'μικρότερο', 'ίδιο'], ok: 0 },
+    { t: 'mcq', q: 'Τι σημαίνει η μέση τιμή Μ ≈ 12 ώρες;', o: ['Στις ισημερίες μέρα και νύχτα διαρκούν περίπου το ίδιο', 'Ότι ο ήλιος ανατέλλει πάντα στις 12:00', 'Τίποτα'], ok: 0 }],
+  where: { q: 'Ποια άλλα φαινόμενα είναι περιοδικά;', o: [['Η μέση θερμοκρασία κάθε μήνα', Y_, ['period', 'geo']], ['Οι παλίρροιες', Y_, ['period', 'phys']], ['Ο κιρκάδιος ρυθμός (ύπνος–ξύπνιο) του οργανισμού', Y_, ['period', 'bio']], ['Η εκθετική αύξηση ενός πληθυσμού', N_]] },
+  hints: ['Μ = μέσος όρος μέγιστου και ελάχιστου ≈ 12.', 'Α = μισή διαφορά μέγιστου και ελάχιστου ≈ 2,6.', 'Το μέγιστο είναι τον Ιούνιο (t ≈ 6), άρα t − s = 3 ⇒ s ≈ 3.'] }
+];
+const DAYL = [9.8, 10.7, 11.9, 13.1, 14.2, 14.7, 14.5, 13.6, 12.4, 11.2, 10.1, 9.5];
+function dayErr({ M, A, s }) { return Math.sqrt(DAYL.reduce((q, d, i) => q + (M + A * Math.sin(2 * Math.PI * (i + 1 - s) / 12) - d) ** 2, 0) / 12); }
+const DARTS = []; let DSEED = 12345; function darts(N) { const rnd = () => (DSEED = DSEED * 16807 % 2147483647) / 2147483647; while (DARTS.length < N) DARTS.push([rnd() * 2 - 1, rnd() * 2 - 1]); return DARTS.slice(0, N); }
+function fmtFrac(v) { for (const d of [1, 2, 3, 4, 5, 6, 8, 10, 12, 20, 25, 50, 100]) { const n = Math.round(v * d); if (near(n / d, v, 1e-9)) { const g = gcd(n, d) || 1; return d / g === 1 ? String(n / g) : `${n / g}/${d / g}`; } } return fmt(v, 3); }
+
+/* ======================= ΚΑΤΑΣΤΑΣΗ ======================= */
+const S = { sec: store.get('gf.sec', 'b'), lvf: store.get('gf.lvf', 'all'), done: store.get('gf.done', {}), prop: store.get('gf.prop', []), act: null, P: {}, st: null, hint: 0, author: null, sel: null, propMode: false, mpick: null };
+const SECS = [['b', '🌉 Γέφυρες'], ['s', '🔬 Μαθηματικά παντού'], ['m', '🕸️ Χάρτης εννοιών']];
+const saveDone = () => store.put('gf.done', S.done), saveProp = () => store.put('gf.prop', S.prop);
+const actsHere = () => ACTS.filter(a => a.sec === S.sec && (S.lvf === 'all' || a.lv === S.lvf)).sort((a, b) => (a.mine ? 1 : 0) - (b.mine ? 1 : 0) || LVO[a.lv] - LVO[b.lv]);
+const cchip = k => CONC[k] ? `<span class="cc ${CONC[k][1]}">${esc(CONC[k][0])}</span>` : '';
+const linkH = ([a, b]) => `${cchip(a)} ⟷ ${cchip(b)}`;
+/* οι ακμές που φωτίζει μια ολοκληρωμένη δραστηριότητα */
+const actEdges = (a, w) => { const E = a.links.map(([x, y]) => ek(x, y)); (a.where ? a.where.o : []).forEach((o, i) => { if (o[1] && o[2] && (!w || w.includes(i))) E.push(ek(o[2][0], o[2][1])); }); return [...new Set(E)].filter(e => e.split('|').every(k => CONC[k])); };
+const litEdges = () => { const M = {}; ACTS.forEach(a => { const d = S.done[a.id]; if (d) actEdges(a, d.w).forEach(e => (M[e] = M[e] || []).push(a.id)); }); return M; };
+const allEdges = () => { const M = {}; ACTS.forEach(a => actEdges(a).forEach(e => (M[e] = M[e] || []).push(a.id))); return M; };
+
+function renderSeg() { $('secSeg').innerHTML = SECS.map(([k, n]) => `<button data-s="${k}" class="${S.sec === k ? 'on' : ''}"><span class="lg">${n}</span></button>`).join('');
+  $('secSeg').querySelectorAll('button').forEach(b => b.onclick = () => { S.sec = b.dataset.s; store.put('gf.sec', S.sec); S.author = null; S.act = null; go(); }); }
+function go() { renderSeg(); if (S.author) { renderList(); return; } if (S.sec === 'm') { renderMapList(); renderMap(); return; } renderList(); const L = actsHere(); if (!S.act || S.act.sec !== S.sec) loadAct(L.find(a => !S.done[a.id]) || L[0]); else { renderTask(); renderWork(); } }
+
+/* ======================= ΛΙΣΤΑ ======================= */
+function renderList() {
+  const L = actsHere(), lit = Object.keys(litEdges()).length, tot = Object.keys(allEdges()).length;
+  $('list').innerHTML = `<button class="btn close" onclick="document.getElementById('app').classList.remove('showlist')">✕ Κλείσιμο</button><h3>${S.sec === 'b' ? '🌉 Γέφυρες μέσα στα Μαθηματικά' : '🔬 Μαθηματικά παντού'}</h3>
+   <div class="lvf">${[['all', 'Όλα'], ['D', 'Δημοτικό'], ['G', 'Γυμνάσιο'], ['L', 'Λύκειο']].map(([k, v]) => `<button data-l="${k}" class="${S.lvf === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+   ${L.map((a, i) => `<div class="it${S.act === a ? ' on' : ''}${S.done[a.id] ? ' done' : ''}" data-id="${a.id}"><span class="nm">${S.done[a.id] ? '✓' : a.ico || i + 1}</span><div><b>${esc(a.title)}</b><small><span class="lv lv-${a.lv}">${LVN[a.lv]}</span> ${(a.sci || []).map(k => CONC[k][0].split(' ')[0]).join(' ')} ${a.mine ? '<span class="mine">✏️ δική μου</span>' : ''}</small></div></div>`).join('') || '<p class="muted">Δεν υπάρχουν δραστηριότητες.</p>'}
+   <div class="mybar"><button class="btn" id="bNew">➕ Νέα δραστηριότητα</button><button class="btn" id="bMine">📁 Οι δικές μου (${ACTS.filter(x => x.mine).length})</button></div>
+   <p class="muted" style="font-size:12px">🕸️ Γέφυρες που ανακάλυψες: <b>${lit}</b> από ${tot} · <a href="#" id="bResetAll">μηδενισμός προόδου</a></p>`;
+  $('list').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { S.lvf = b.dataset.l; store.put('gf.lvf', S.lvf); renderList(); });
+  $('list').querySelectorAll('[data-id]').forEach(d => d.onclick = () => { loadAct(ACTS.find(a => a.id === d.dataset.id)); $('app').classList.remove('showlist'); });
+  $('bNew').onclick = () => { startAuthor(null); $('app').classList.remove('showlist'); }; $('bMine').onclick = myModal;
+  $('bResetAll').onclick = e => { e.preventDefault(); if (confirm('Να μηδενιστεί η πρόοδος και οι προτάσεις συνδέσεων;')) { S.done = {}; S.prop = []; saveDone(); saveProp(); S.act = null; go(); } };
+}
+
+/* ======================= ΔΡΑΣΤΗΡΙΟΤΗΤΑ ======================= */
+function loadAct(a) { S.act = a; S.author = null; S.hint = 0; if (!a) { $('task').innerHTML = ''; $('work').innerHTML = '<p class="muted">Δεν υπάρχει δραστηριότητα.</p>'; return; }
+  S.P = Object.fromEntries(a.P.map(p => [p.k, p.v])); S.st = { i: 0, v: {}, fb: '', tries: 0, w: [], wfb: null, done: !!S.done[a.id] };
+  if (S.st.done) S.st.i = a.steps.length + 1; else applyAt();
+  renderList(); renderTask(); renderWork(); $('work').scrollTop = 0; }
+function applyAt() { const s = S.act.steps[S.st.i]; if (s && s.at) Object.assign(S.P, s.at); }
+function renderTask() {
+  const a = S.act, T = $('task'); T.classList.remove('authoring');
+  T.innerHTML = `<h2>${a.ico || '🌉'} ${esc(a.title)} <span class="lv lv-${a.lv}">${LVN[a.lv]}</span> ${a.mine ? '<span class="mine">✏️ δική μου</span>' : ''}</h2>
+   <div class="story"><span class="ic">${a.ico || '🌉'}</span><div>${esc(a.story)}</div></div>
+   <div class="bridgebar"><span class="muted" style="font-size:12.5px;font-weight:600">Γέφυρες:</span> ${a.links.map(l => `<span style="white-space:nowrap">${linkH(l)}</span>`).join('<span class="muted"> · </span>')}</div>
+   <div class="row"><button class="btn" id="bHint">💡 Βοήθεια ${S.hint}/${a.hints.length}</button><button class="btn" id="bReset">↺ Από την αρχή</button>${a.mine ? '<button class="btn" id="bEdit">✏️ Επεξεργασία</button>' : ''}</div>
+   <div>${a.hints.slice(0, S.hint).map((h, i) => `<p style="margin:6px 0;background:#e6f4f6;border-radius:8px;padding:6px 10px">💡 ${i + 1}. ${esc(h)}</p>`).join('')}</div>`;
+  $('bHint').onclick = () => { if (S.hint < a.hints.length) S.hint++; renderTask(); };
+  $('bReset').onclick = () => { delete S.done[a.id]; saveDone(); loadAct(a); };
+  if ($('bEdit')) $('bEdit').onclick = () => startAuthor(a.def);
+}
+function viewsHTML() { const a = S.act; return a.V.map((v, i) => { let h; try { h = v.f(S.P); } catch (e) { h = `<p class="muted">⚠ ${esc(e.message)}</p>`; } return `<div class="view"><h5>${v.ic || '◻️'} ${esc(v.n)}</h5><div class="vb" id="vb${i}">${h}</div></div>`; }).join(''); }
+function refreshViews() { const a = S.act; a.V.forEach((v, i) => { const el = $('vb' + i); if (el) { try { el.innerHTML = v.f(S.P); } catch (e) { el.innerHTML = `<p class="muted">⚠ ${esc(e.message)}</p>`; } } }); bindTones(); }
+function renderWork() {
+  const a = S.act, W = $('work');
+  W.innerHTML = `<div class="ctrl">${a.P.map(p => `<div class="xsl"><b>${esc(p.lbl)}</b><input type="range" data-k="${p.k}" min="${p.min}" max="${p.max}" step="${p.step}" value="${S.P[p.k]}"><span class="reading" id="pv_${p.k}">${fmt(S.P[p.k], 3)}</span></div>`).join('')}<p class="muted" style="font-size:12.5px;margin:4px 0 2px">🔗 Οι όψεις είναι συνδεδεμένες: κάθε αλλαγή φαίνεται ταυτόχρονα σε όλες.</p></div>
+   <div class="views">${viewsHTML()}</div><div class="panel steps" id="steps"></div>`;
+  W.querySelectorAll('.ctrl input[type=range]').forEach(r => r.oninput = () => { S.P[r.dataset.k] = +r.value; $('pv_' + r.dataset.k).textContent = fmt(+r.value, 3); refreshViews(); liveSet(); });
+  bindTones(); renderSteps();
+}
+function syncSliders() { S.act.P.forEach(p => { const r = document.querySelector(`.ctrl input[data-k="${p.k}"]`); if (r) { r.value = S.P[p.k]; $('pv_' + p.k).textContent = fmt(S.P[p.k], 3); } }); refreshViews(); }
+function liveSet() { const st = S.st, s = S.act.steps[st.i]; if (!s || s.t !== 'set') return; let ok = false; try { ok = s.c(S.P); } catch (e) { } if (ok) { toast('✓ Πέτυχε!'); nextStep(); } }
+function nextStep() { const st = S.st; st.i++; st.fb = ''; st.tries = 0; applyAt(); syncSliders(); renderSteps(); }
+
+/* ---------- βήματα ---------- */
+function renderSteps() {
+  const a = S.act, st = S.st, B = $('steps'), n = a.steps.length;
+  let h = `<h4>🧭 Βήματα (${Math.min(st.i, n)}/${n})</h4>`;
+  a.steps.forEach((s, j) => { const cls = j < st.i ? 'done' : j === st.i ? 'cur' : 'lock';
+    h += `<div class="stp ${cls}"><div class="q">${j < st.i ? '✓' : j + 1 + '.'} ${s.t === 'set' ? '🎚️ ' : ''}${esc(s.q)}</div>`;
+    if (j < st.i) h += s.t === 'num' ? `<div class="muted">απάντηση: <b>${fmt(s.a, 4)}</b> ${s.u || ''}</div>` : s.t === 'mcq' ? `<div class="muted">✓ ${esc(s.o[s.ok])}</div>` : '<div class="muted">✓ ρυθμίστηκε</div>';
+    else if (j === st.i) {
+      if (s.t === 'num') h += `<div class="row">${numIn('sAns', st.v[j] || '')} ${s.u || ''}<button class="btn pri" id="sChk">✔ Έλεγχος</button></div>`;
+      if (s.t === 'mcq') { const ord = shuffleSeed(s.o.map((_, k) => k), a.id + j); h += `<div class="mcq">${ord.map(k => `<label class="opt ${st.pick === k ? (k === s.ok ? 'good' : 'bad') : ''}"><input type="radio" name="sm" value="${k}" ${st.pick === k ? 'checked' : ''}> ${esc(s.o[k])}</label>`).join('')}</div>`; }
+      if (s.t === 'set') h += `<div class="muted" style="font-size:13px">Μετακίνησε τους ολισθητές πάνω· μόλις πετύχεις τον στόχο, το βήμα ολοκληρώνεται αυτόματα.</div>`;
+      h += `<div>${st.fb || ''}</div>`;
+    }
+    h += '</div>'; });
+  if (st.i >= n && a.where) { const W = a.where, ord = shuffleSeed(W.o.map((_, k) => k), a.id + 'w'), done = st.i > n;
+    h += `<div class="stp ${done ? 'done' : 'cur'}"><div class="q">🔗 ${esc(W.q)} <span class="muted" style="font-weight:400">(διάλεξε όσα ισχύουν)</span></div>${ord.map(k => { const o = W.o[k], on = (done ? (S.done[a.id] || {}).w || [] : st.w).includes(k), chk = st.wfb || done; return `<label class="opt ${chk ? (o[1] ? 'good' : on ? 'bad' : '') : on ? 'on' : ''}"><input type="checkbox" data-w="${k}" ${on ? 'checked' : ''} ${done ? 'disabled' : ''}> <span>${esc(o[0])}${chk && o[2] ? `<span style="display:block;margin-top:3px">${linkH(o[2])}</span>` : ''}${chk && !o[1] && on ? '<span class="why">Εδώ δεν εμφανίζεται η ίδια ιδέα.</span>' : ''}</span></label>`; }).join('')}
+     ${done ? '' : `<button class="btn pri" id="wChk">✔ Έλεγχος</button>`}<div>${st.wfb && !done ? st.wfb : ''}</div></div>`; }
+  if (st.i > n || (st.i >= n && !a.where)) h += `<div class="keyidea"><b>🌉 Η γέφυρα:</b> ${esc(a.key)}<div style="margin-top:6px">${actEdges(a, (S.done[a.id] || {}).w).map(e => `<span style="white-space:nowrap;margin-right:8px">${linkH(e.split('|'))}</span>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn pri" id="toMap">🕸️ Δες τον χάρτη</button><button class="btn" id="toNext">➡ Επόμενη δραστηριότητα</button></div></div>`;
+  B.innerHTML = h;
+  const s = a.steps[st.i];
+  if (s && s.t === 'num') { const go_ = () => { const v = parseNum($('sAns').value); st.v[st.i] = $('sAns').value; if (v === null) return toast('Γράψε έναν αριθμό.'); if (near(v, s.a, s.tol ?? 1e-6)) { toast('✓ Σωστά!'); nextStep(); } else { st.tries++; const w = s.w ? s.w(v) : null; st.fb = `<div class="cmt no">✗ Όχι ακόμη. ${w ? '<b>' + esc(w) + '</b> ' : ''}${st.tries >= 2 ? 'Κοίτα προσεκτικά τις όψεις ή ζήτα μια βοήθεια 💡.' : 'Χρησιμοποίησε τις όψεις για να ελέγξεις.'}</div>`; renderSteps(); } }; $('sChk').onclick = go_; onEnter($('sAns'), go_); }
+  if (s && s.t === 'mcq') B.querySelectorAll('input[name=sm]').forEach(r => r.onchange = () => { st.pick = +r.value; if (st.pick === s.ok) { st.pick = null; toast('✓ Σωστά!'); nextStep(); } else { st.fb = '<div class="cmt no">✗ Όχι αυτό. Ξανασκέψου τι δείχνουν οι όψεις.</div>'; renderSteps(); } });
+  B.querySelectorAll('[data-w]').forEach(c => c.onchange = () => { const k = +c.dataset.w; st.w = c.checked ? st.w.concat(k) : st.w.filter(x => x !== k); st.wfb = null; renderSteps(); });
+  if ($('wChk')) $('wChk').onclick = () => { const W = a.where, good = W.o.map((o, k) => o[1] ? k : -1).filter(k => k >= 0), sel = st.w; const miss = good.filter(k => !sel.includes(k)).length, wrong = sel.filter(k => !W.o[k][1]).length;
+    if (!miss && !wrong) return finishAct();
+    st.wfb = `<div class="cmt no">${wrong ? `✗ ${wrong} από τις επιλογές σου δεν ταιριάζουν. ` : ''}${miss ? `Υπάρχουν ακόμη ${miss} σωστές επιλογές.` : ''}</div>`; renderSteps(); };
+  if ($('toMap')) $('toMap').onclick = () => { S.sec = 'm'; store.put('gf.sec', 'm'); S.act = null; go(); };
+  if ($('toNext')) $('toNext').onclick = () => { const L = actsHere(), i = L.indexOf(a); loadAct(L.slice(i + 1).find(x => !S.done[x.id]) || L[(i + 1) % L.length]); };
+}
+function finishAct() { const a = S.act, before = litEdges(); S.done[a.id] = { w: S.st.w.slice(), when: new Date().toLocaleDateString('el-GR') }; saveDone(); S.st.i = a.steps.length + 1;
+  const now = litEdges(), nw = Object.keys(now).filter(e => !before[e]); renderList(); renderSteps();
+  $('modBody').innerHTML = `<h2>🌉 Νέες γέφυρες!</h2><p>${esc(a.key)}</p>${nw.length ? `<p><b>Στον χάρτη σου φωτίστηκαν ${nw.length} νέες συνδέσεις:</b></p><div>${nw.map(e => `<div style="margin:4px 0">${linkH(e.split('|'))}</div>`).join('')}</div>` : '<p class="muted">Αυτές οι γέφυρες ήταν ήδη στον χάρτη σου, τώρα όμως έχουν ακόμη ένα παράδειγμα.</p>'}
+   <div class="row" style="margin-top:12px"><button class="btn pri" id="fMap">🕸️ Δες τον χάρτη</button><button class="btn" id="fClose">Κλείσιμο</button></div>`;
+  $('mod').classList.add('show'); $('fClose').onclick = () => $('mod').classList.remove('show'); $('fMap').onclick = () => { $('mod').classList.remove('show'); S.sec = 'm'; store.put('gf.sec', 'm'); S.act = null; go(); }; }
+
+/* ---------- ήχος (χορδή) ---------- */
+let AC = null; function tone(f) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, AC.currentTime); g.gain.exponentialRampToValueAtTime(0.3, AC.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 1.4); o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + 1.5); } catch (e) { } }
+function bindTones() { document.querySelectorAll('[data-tone]').forEach(b => b.onclick = () => tone(+b.dataset.tone)); }
+const numIn = (id, v, w = 110) => `<input id="${id}" value="${esc(v)}" style="width:${w}px;padding:6px 8px;border:1px solid #cfd4e2;border-radius:8px;font:600 16px var(--mono)" inputmode="decimal">`;
+const onEnter = (el, f) => { if (el) el.onkeydown = e => { if (e.key === 'Enter') f(); }; };
+
+/* ======================= 🕸️ ΧΑΡΤΗΣ ΕΝΝΟΙΩΝ ======================= */
+function renderMapList() {
+  const lit = litEdges(), deg = k => Object.keys(lit).filter(e => e.split('|').includes(k)).length;
+  $('list').innerHTML = `<button class="btn close" onclick="document.getElementById('app').classList.remove('showlist')">✕ Κλείσιμο</button><h3>🕸️ Χάρτης εννοιών</h3>
+   <p class="muted" style="font-size:13px;margin-top:0">Κάθε δραστηριότητα που ολοκληρώνεις φωτίζει γέφυρες ανάμεσα σε έννοιες και επιστήμες.</p>
+   ${Object.entries(CLN).map(([c, n]) => `<div style="margin:8px 0 4px;font-weight:700;color:${CLC[c]};font-size:13px">${n}</div>${Object.keys(CONC).filter(k => CONC[k][1] === c).map(k => `<div class="it${S.sel === k ? ' on' : ''}" data-n="${k}" style="padding:4px 8px"><span class="nm" style="background:${CLC[c]};color:#fff">${deg(k)}</span><div><b style="font-size:13px">${esc(CONC[k][0])}</b></div></div>`).join('')}`).join('')}`;
+  $('list').querySelectorAll('[data-n]').forEach(d => d.onclick = () => { S.sel = d.dataset.n; renderMapList(); renderMap(); $('app').classList.remove('showlist'); });
+}
+function renderMap() {
+  S.act = null; const T = $('task'); T.classList.remove('authoring'); const lit = litEdges(), all = allEdges(), nl = Object.keys(lit).length, na = Object.keys(all).length;
+  const sciCnt = Object.keys(lit).filter(e => e.split('|').some(k => CONC[k][1] === 'S')).length, inCnt = nl - sciCnt;
+  T.innerHTML = `<h2>🕸️ Ο χάρτης των γεφυρών μου</h2><div class="stat"><div><b>${nl} / ${na}</b><small>γέφυρες που ανακάλυψες</small></div><div><b>${inCnt}</b><small>μέσα στα Μαθηματικά</small></div><div><b>${sciCnt}</b><small>με άλλες επιστήμες και τέχνες</small></div><div><b>${S.prop.length}</b><small>δικές μου προτάσεις ✍️</small></div></div>
+   <div class="row" style="margin-top:8px"><button class="btn ${S.propMode ? 'gold' : ''}" id="mProp">✍️ ${S.propMode ? 'Πάτησε δύο έννοιες στον χάρτη…' : 'Πρότεινε δική σου σύνδεση'}</button><label class="ck" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="mAll" ${S.showAll ? 'checked' : ''}> δείξε και τις γέφυρες που δεν ανακάλυψα ακόμη</label><button class="btn" id="mLog">📓 Οι συνδέσεις μου</button></div>`;
+  const P = k => [CONC[k][2], CONC[k][3]];
+  let s = Object.entries(CLBOX).map(([c, [x, y, w, h]]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="${CLC[c]}" fill-opacity=".06" stroke="${CLC[c]}" stroke-opacity=".25" stroke-dasharray="5 5"/>` + tx(x + 14, y + (c === 'F' ? h - 10 : 20), CLN[c], `font-size="12" font-weight="700" fill="${CLC[c]}" fill-opacity=".8"`)).join('');
+  if (S.showAll) Object.keys(all).forEach(e => { if (lit[e]) return; const [a, b] = e.split('|').map(P); s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#c9d6d9" stroke-width="1.2" stroke-dasharray="3 5"/>`; });
+  Object.entries(lit).forEach(([e, L]) => { const [ka, kb] = e.split('|'), [a, b] = [P(ka), P(kb)], sel = S.sel && (ka === S.sel || kb === S.sel), sci = CONC[ka][1] === 'S' || CONC[kb][1] === 'S'; s += `<line data-e="${e}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${sci ? '#0b7285' : '#e07a1f'}" stroke-opacity="${S.sel && !sel ? 0.15 : 0.75}" stroke-width="${Math.min(7, 1.8 + L.length * 1.3)}" style="cursor:pointer"/>`; });
+  S.prop.forEach(p => { const [a, b] = [P(p.a), P(p.b)]; s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#9a3fb8" stroke-width="2.5" stroke-dasharray="7 5"/>`; });
+  Object.keys(CONC).forEach(k => { const [n, c, x, y] = CONC[k], sci = c === 'S', on = S.sel === k || S.mpick === k, deg = Object.keys(lit).filter(e => e.split('|').includes(k)).length; const W = Math.max(70, n.length * 6.6 + 16);
+    s += `<g class="mn" data-n="${k}"><rect x="${x - W / 2}" y="${y - (sci ? 17 : 13)}" width="${W}" height="${sci ? 34 : 26}" rx="${sci ? 17 : 13}" fill="${deg ? CLC[c] : '#fff'}" stroke="${on ? '#111' : CLC[c]}" stroke-width="${on ? 3.5 : 2}"/>${tx(x, y + 4, esc(n), `font-size="${sci ? 13 : 11.5}" font-weight="700" text-anchor="middle" fill="${deg ? '#fff' : CLC[c]}"`)}</g>`; });
+  $('work').innerHTML = `<div class="mapw">${sv(1000, 640, s, 'max-width:none')}</div><div class="legend" style="margin:6px 0">${Object.entries(CLN).map(([c, n]) => `<span style="background:${CLC[c]};color:#fff">${n}</span>`).join('')}<span style="background:#fff;border:1px solid #e07a1f;color:#b85a00">── γέφυρα στα Μαθηματικά</span><span style="background:#fff;border:1px solid #0b7285;color:#0b5563">── γέφυρα με επιστήμες</span><span style="background:#fff;border:1px dashed #9a3fb8;color:#7b2b94">- - δική μου πρόταση</span></div><div id="mInfo"></div>`;
+  $('work').querySelectorAll('[data-n]').forEach(g => g.onclick = () => { const k = g.dataset.n; if (S.propMode) { if (!S.mpick) { S.mpick = k; renderMap(); return; } if (S.mpick === k) { S.mpick = null; renderMap(); return; } propModal(S.mpick, k); return; } S.sel = S.sel === k ? null : k; renderMapList(); renderMap(); });
+  $('work').querySelectorAll('[data-e]').forEach(l => l.onclick = () => edgeInfo(l.dataset.e));
+  $('mProp').onclick = () => { S.propMode = !S.propMode; S.mpick = null; renderMap(); }; $('mAll').onchange = () => { S.showAll = $('mAll').checked; renderMap(); }; $('mLog').onclick = logModal;
+  if (S.sel) nodeInfo(S.sel);
+}
+function nodeInfo(k) { const lit = litEdges(), all = allEdges(), E = Object.keys(all).filter(e => e.split('|').includes(k)), other = e => e.split('|').find(x => x !== k) || k;
+  $('mInfo').innerHTML = `<div class="panel"><h4>${cchip(k)}</h4>${E.length ? `<table class="tr"><tr><th>συνδέεται με</th><th>μέσα από</th></tr>${E.map(e => `<tr><td style="text-align:left">${cchip(other(e))} ${lit[e] ? '✓' : '<span class="muted">(δεν την ανακάλυψες ακόμη)</span>'}</td><td style="text-align:left;font-family:'Segoe UI'">${all[e].map(id => { const a = ACTS.find(x => x.id === id); return `<a href="#" data-go="${id}">${a.ico} ${esc(a.title)}</a>`; }).join('<br>')}</td></tr>`).join('')}</table>` : '<p class="muted">Καμία δραστηριότητα δεν συνδέει ακόμη αυτή την έννοια.</p>'}
+   ${S.prop.filter(p => p.a === k || p.b === k).map(p => `<div class="cmt ok">✍️ ${linkH([p.a, p.b])}: «${esc(p.t)}»</div>`).join('')}</div>`;
+  $('mInfo').querySelectorAll('[data-go]').forEach(x => x.onclick = e => { e.preventDefault(); const a = ACTS.find(q => q.id === x.dataset.go); S.sec = a.sec; store.put('gf.sec', a.sec); S.lvf = 'all'; renderSeg(); renderList(); loadAct(a); }); }
+function edgeInfo(e) { const L = allEdges()[e] || [], [a, b] = e.split('|');
+  $('mInfo').innerHTML = `<div class="panel"><h4>${linkH([a, b])}</h4><p>Αυτή η γέφυρα εμφανίζεται στις δραστηριότητες:</p><ul>${L.map(id => { const x = ACTS.find(q => q.id === id); return `<li><a href="#" data-go="${id}">${x.ico} ${esc(x.title)}</a> ${S.done[id] ? '✓' : ''}<div class="muted" style="font-size:13px">${esc(x.key)}</div></li>`; }).join('')}</ul></div>`;
+  $('mInfo').querySelectorAll('[data-go]').forEach(x => x.onclick = ev => { ev.preventDefault(); const q = ACTS.find(z => z.id === x.dataset.go); S.sec = q.sec; store.put('gf.sec', q.sec); S.lvf = 'all'; renderSeg(); renderList(); loadAct(q); }); }
+function propModal(a, b) { S.mpick = null;
+  $('modBody').innerHTML = `<h2>✍️ Η δική μου σύνδεση</h2><p>${linkH([a, b])}</p><p>Πώς συνδέονται αυτές οι δύο έννοιες; Γράψε ένα παράδειγμα ή ένα πρόβλημα που τις χρειάζεται και τις δύο.</p><textarea class="arg" id="pT" rows="4" placeholder="π.χ. Στην κλίμακα του χάρτη χρησιμοποιούμε λόγους, και ο χάρτης είναι όμοιος με την πραγματικότητα…"></textarea>
+   <div class="row" style="margin-top:10px"><button class="btn ok" id="pS">💾 Αποθήκευση</button><button class="btn" id="pC">Άκυρο</button></div>`;
+  $('mod').classList.add('show'); $('pC').onclick = () => { $('mod').classList.remove('show'); renderMap(); };
+  $('pS').onclick = () => { const t = $('pT').value.trim(); if (t.length < 10) return toast('Γράψε μια εξήγηση (τουλάχιστον μια πρόταση).'); S.prop.push({ a, b, t, when: new Date().toLocaleDateString('el-GR') }); saveProp(); S.propMode = false; $('mod').classList.remove('show'); toast('✍️ Η σύνδεση προστέθηκε στον χάρτη!'); renderMap(); }; }
+function logModal() { const D = ACTS.filter(a => S.done[a.id]);
+  $('modBody').innerHTML = `<h2>📓 Οι συνδέσεις μου</h2><p class="muted">Οι δραστηριότητες που ολοκλήρωσες, οι γέφυρες που ανακάλυψες και οι δικές σου προτάσεις. Μπορείς να τις εκτυπώσεις.</p>
+   ${D.length ? `<table><tr><th>Δραστηριότητα</th><th>Η γέφυρα</th></tr>${D.map(a => `<tr><td><b>${a.ico} ${esc(a.title)}</b><br><small>${S.done[a.id].when || ''}</small></td><td style="font-size:13px">${esc(a.key)}<br>${actEdges(a, S.done[a.id].w).map(e => linkH(e.split('|'))).join(' · ')}</td></tr>`).join('')}</table>` : '<p>Δεν έχεις ολοκληρώσει ακόμη δραστηριότητα.</p>'}
+   ${S.prop.length ? `<h3>✍️ Οι δικές μου προτάσεις</h3><table>${S.prop.map((p, i) => `<tr><td>${linkH([p.a, p.b])}</td><td>«${esc(p.t)}»</td><td><button class="btn" data-pd="${i}">🗑</button></td></tr>`).join('')}</table>` : ''}
+   <div class="row" style="margin-top:12px"><button class="btn" onclick="window.print()">🖨 Εκτύπωση</button><button class="btn" id="lgC" style="margin-left:auto">Κλείσιμο</button></div>`;
+  $('mod').classList.add('show'); $('lgC').onclick = () => $('mod').classList.remove('show');
+  $('modBody').querySelectorAll('[data-pd]').forEach(b => b.onclick = () => { S.prop.splice(+b.dataset.pd, 1); saveProp(); logModal(); if (S.sec === 'm') renderMap(); }); }
+
+/* ======================= ✏️ ΔΙΚΕΣ ΜΟΥ ΔΡΑΣΤΗΡΙΟΤΗΤΕΣ ======================= */
+const myDefs = () => store.get('gf.mine', []), saveDefs = L => store.put('gf.mine', L);
+const evs = (ex, env) => ev(String(ex), env);
+function fillText(t, P) { return esc(t).replace(/\{=([^}]+)\}/g, (m, e) => { try { const v = evs(e.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'), P); return typeof v === 'boolean' ? (v ? 'ναι' : 'όχι') : '<b>' + fmt(v, 4) + '</b>'; } catch (er) { return '⚠'; } }).replace(/\{([a-zA-Zα-ωΑ-Ω]\w*)\}/g, (m, k) => k in P ? fmt(P[k], 3) : m).replace(/\n/g, '<br>'); }
+function mkCustom(d) {
+  const V = [];
+  if (d.text && d.text.on) V.push({ n: d.text.n || 'Τύπος', ic: '🔤', f: P => fx(fillText(d.text.t, P)) });
+  if (d.graph && d.graph.on) V.push({ n: d.graph.n || 'Γράφημα', ic: '📈', f: P => plot({ x0: +d.graph.x0, x1: +d.graph.x1, y0: +d.graph.y0, y1: +d.graph.y1, W: 360, H: 230, fns: [d.graph.f1, d.graph.f2].filter(Boolean).map((e, i) => ({ f: x => evs(e, Object.assign({}, P, { x })), c: i ? C2 : C1 })), xl: d.graph.xl || 'x', yl: d.graph.yl || 'y' }) });
+  if (d.table && d.table.on) V.push({ n: d.table.n || 'Πίνακας', ic: '📋', f: P => { const xs = String(d.table.xs).split(/[,;\s]+/).map(Number).filter(Number.isFinite), C = d.table.cols.filter(c => c.ex); return tbl([d.table.xl || 'x'].concat(C.map(c => esc(c.lbl || c.ex))), xs.map(x => [x].concat(C.map(c => { try { return evs(c.ex, Object.assign({}, P, { x })); } catch (e) { return '—'; } })))); } });
+  return { id: d.id, lv: d.lv, sec: d.sec, ico: d.ico || '🌉', title: d.title, story: d.story, key: d.key || '', mine: true, def: d, sci: d.links.flat().filter(k => CONC[k] && CONC[k][1] === 'S'),
+    links: d.links.filter(l => CONC[l[0]] && CONC[l[1]] && l[0] !== l[1]), P: d.P.map(p => ({ k: p.k, lbl: p.lbl || p.k, min: +p.min, max: +p.max, step: +p.step || 1, v: +p.v })), V,
+    steps: d.steps.map(s => s.t === 'num' ? { t: 'num', q: s.q, a: +s.a, tol: +s.tol || 1e-6, u: s.u || '' } : s.t === 'mcq' ? { t: 'mcq', q: s.q, o: s.o.filter(Boolean), ok: 0 } : { t: 'set', q: s.q, c: P => { try { return !!evs(s.c, P); } catch (e) { return false; } } }),
+    where: d.where.filter(w => w.t).length ? { q: d.wq || 'Πού αλλού συναντάμε την ίδια ιδέα;', o: d.where.filter(w => w.t).map(w => [w.t, !!w.ok, w.ok && w.a && w.b && w.a !== w.b ? [w.a, w.b] : null]) } : null,
+    hints: d.hints.filter(h => h && h.trim()).length ? d.hints.filter(h => h && h.trim()) : ['Παρατήρησε τι αλλάζει σε κάθε όψη όταν μετακινείς τους ολισθητές.'] };
+}
+function installMine() { for (let i = ACTS.length - 1; i >= 0; i--) if (ACTS[i].mine) ACTS.splice(i, 1); myDefs().forEach(d => { try { ACTS.push(mkCustom(d)); } catch (e) { } }); }
+
+/* ---- επεξεργαστής ---- */
+const blankDef = () => ({ id: null, lv: 'D', sec: 'b', ico: '🌉', title: '', story: '', key: '', links: [['', '']], P: [{ k: 'a', lbl: '', min: 0, max: 10, step: 1, v: 1 }], text: { on: true, n: 'Τύπος', t: '' }, graph: { on: false, n: 'Γράφημα', f1: '', f2: '', x0: 0, x1: 10, y0: 0, y1: 10, xl: 'x', yl: 'y' }, table: { on: false, n: 'Πίνακας', xl: 'x', xs: '0, 1, 2, 3, 4', cols: [{ lbl: '', ex: '' }] }, steps: [{ t: 'num', q: '', a: '', tol: '', u: '', o: ['', '', ''], c: '' }], wq: '', where: [{ t: '', ok: true, a: '', b: '' }, { t: '', ok: false, a: '', b: '' }], hints: ['', '', ''] });
+function startAuthor(def) { if (S.sec === 'm') { S.sec = 'b'; store.put('gf.sec', 'b'); } S.act = null; S.author = def ? DC(def) : blankDef(); S.author.hints = (S.author.hints || []).concat(['', '', '']).slice(0, 3); renderSeg(); renderList(); renderAuthor(); }
+const concSel = (attr, v) => `<select ${attr}><option value="">—</option>${Object.entries(CLN).map(([c, n]) => `<optgroup label="${n}">${Object.keys(CONC).filter(k => CONC[k][1] === c).map(k => `<option value="${k}" ${v === k ? 'selected' : ''}>${esc(CONC[k][0])}</option>`).join('')}</optgroup>`).join('')}</select>`;
+function renderAuthor() {
+  const A = S.author, T = $('task'); T.classList.add('authoring');
+  const inp = (k, v, ph = '', st = '') => `<input data-f="${k}" value="${esc(v == null ? '' : v)}" placeholder="${esc(ph)}" ${st ? `style="${st}"` : ''}>`;
+  T.innerHTML = `<h2>✏️ ${A.id ? 'Επεξεργασία' : 'Νέα'} δραστηριότητα</h2><div class="author">
+   <div class="af"><label style="flex:3">Τίτλος${inp('title', A.title, 'π.χ. Η σκιά του δέντρου')}</label><label style="flex:0 0 70px">Εικονίδιο${inp('ico', A.ico)}</label><label>Βαθμίδα<select data-f="lv">${Object.entries(LVN).map(([k, v]) => `<option value="${k}" ${A.lv === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label><label>Ενότητα<select data-f="sec"><option value="b" ${A.sec === 'b' ? 'selected' : ''}>🌉 Γέφυρες</option><option value="s" ${A.sec === 's' ? 'selected' : ''}>🔬 Μαθηματικά παντού</option></select></label></div>
+   <label>Ιστορία / πρόβλημα<textarea data-f="story" rows="2">${esc(A.story)}</textarea></label>
+   <label>Η γέφυρα (η μεγάλη ιδέα που φαίνεται στο τέλος)<textarea data-f="key" rows="2">${esc(A.key)}</textarea></label>
+   <fieldset><legend>Γέφυρες στον χάρτη εννοιών</legend>${A.links.map((l, i) => `<div class="vrow">${concSel(`data-l="${i}.0"`, l[0])} ⟷ ${concSel(`data-l="${i}.1"`, l[1])}<button class="btn" data-ld="${i}" type="button">✕</button></div>`).join('')}<button class="btn" id="lAdd" type="button">➕ γέφυρα</button></fieldset>
+   <fieldset><legend>Ολισθητές (παράμετροι)</legend><p class="muted" style="margin:0 0 4px">Όνομα = ένα γράμμα (π.χ. a, b, h). Χρησιμοποιείται στις εκφράσεις των όψεων και των βημάτων.</p>${A.P.map((p, i) => `<div class="vrow"><input data-p="${i}.k" value="${esc(p.k)}" style="width:44px" placeholder="a"><input data-p="${i}.lbl" value="${esc(p.lbl)}" placeholder="ετικέτα" style="flex:1;width:auto"><input data-p="${i}.min" value="${esc(p.min)}" style="width:60px" title="ελάχιστο"><input data-p="${i}.max" value="${esc(p.max)}" style="width:60px" title="μέγιστο"><input data-p="${i}.step" value="${esc(p.step)}" style="width:54px" title="βήμα"><input data-p="${i}.v" value="${esc(p.v)}" style="width:54px" title="αρχική τιμή"><button class="btn" data-pd="${i}" type="button">✕</button></div>`).join('')}${A.P.length < 4 ? '<button class="btn" id="pAdd" type="button">➕ ολισθητής</button>' : ''}<p class="muted" style="font-size:12px;margin:4px 0 0">σειρά: όνομα · ετικέτα · ελάχιστο · μέγιστο · βήμα · αρχική τιμή</p></fieldset>
+   <fieldset><legend>Συνδεδεμένες όψεις</legend>
+    <label class="ck"><input type="checkbox" data-c="text.on" ${A.text.on ? 'checked' : ''}> 🔤 Κείμενο / τύπος</label>${A.text.on ? `<div class="af"><label style="flex:0 0 150px">Τίτλος${inp('text.n', A.text.n)}</label><label style="flex:3">Κείμενο (το {a} δείχνει την τιμή, το {=a*b} υπολογίζει)<textarea data-f="text.t" rows="2" placeholder="Εμβαδόν = {a} × {b} = {=a*b}">${esc(A.text.t)}</textarea></label></div>` : ''}
+    <label class="ck"><input type="checkbox" data-c="graph.on" ${A.graph.on ? 'checked' : ''}> 📈 Γράφημα y = f(x)</label>${A.graph.on ? `<div class="af"><label>1η συνάρτηση${inp('graph.f1', A.graph.f1, 'π.χ. a*x + b', 'font-family:var(--mono)')}</label><label>2η (προαιρ.)${inp('graph.f2', A.graph.f2, '', 'font-family:var(--mono)')}</label><label style="flex:0 0 60px">x από${inp('graph.x0', A.graph.x0)}</label><label style="flex:0 0 60px">έως${inp('graph.x1', A.graph.x1)}</label><label style="flex:0 0 60px">y από${inp('graph.y0', A.graph.y0)}</label><label style="flex:0 0 60px">έως${inp('graph.y1', A.graph.y1)}</label></div>` : ''}
+    <label class="ck"><input type="checkbox" data-c="table.on" ${A.table.on ? 'checked' : ''}> 📋 Πίνακας τιμών</label>${A.table.on ? `<div class="af"><label>Τιμές x${inp('table.xs', A.table.xs)}</label><label style="flex:0 0 120px">όνομα στήλης x${inp('table.xl', A.table.xl)}</label></div>${A.table.cols.map((c, i) => `<div class="vrow"><input data-tc="${i}.lbl" value="${esc(c.lbl)}" placeholder="τίτλος στήλης" style="width:160px"><input data-tc="${i}.ex" value="${esc(c.ex)}" placeholder="έκφραση με x και παραμέτρους" style="flex:1;width:auto;font-family:var(--mono)"><button class="btn" data-tcd="${i}" type="button">✕</button></div>`).join('')}<button class="btn" id="tcAdd" type="button">➕ στήλη</button>` : ''}</fieldset>
+   <fieldset><legend>Βήματα</legend>${A.steps.map((s, i) => `<div style="border-left:3px solid #cfe3e7;padding-left:8px;margin-bottom:8px"><div class="vrow"><b>${i + 1}.</b><select data-s="${i}.t"><option value="num" ${s.t === 'num' ? 'selected' : ''}>🔢 αριθμητική απάντηση</option><option value="mcq" ${s.t === 'mcq' ? 'selected' : ''}>☑️ πολλαπλή επιλογή</option><option value="set" ${s.t === 'set' ? 'selected' : ''}>🎚️ ρύθμισε ολισθητές</option></select><button class="btn" data-sd="${i}" type="button">✕</button></div>
+     <input data-s="${i}.q" value="${esc(s.q)}" placeholder="ερώτηση" style="width:100%;margin:4px 0">
+     ${s.t === 'num' ? `<div class="vrow">απάντηση <input data-s="${i}.a" value="${esc(s.a)}" style="width:90px"> ανοχή <input data-s="${i}.tol" value="${esc(s.tol)}" style="width:70px"> μονάδα <input data-s="${i}.u" value="${esc(s.u)}" style="width:70px"></div>` : s.t === 'mcq' ? `<div class="vrow"><input data-so="${i}.0" value="${esc(s.o[0])}" placeholder="✓ σωστή" style="flex:1;width:auto"><input data-so="${i}.1" value="${esc(s.o[1])}" placeholder="λάθος 1" style="flex:1;width:auto"><input data-so="${i}.2" value="${esc(s.o[2])}" placeholder="λάθος 2" style="flex:1;width:auto"></div>` : `<div class="vrow">συνθήκη <input data-s="${i}.c" value="${esc(s.c)}" placeholder="π.χ. a*b == 24 και a + b == 10" style="flex:1;width:auto;font-family:var(--mono)"></div>`}</div>`).join('')}<button class="btn" id="sAdd" type="button">➕ βήμα</button></fieldset>
+   <fieldset><legend>🔗 «Πού αλλού;»</legend><label>Ερώτηση${inp('wq', A.wq, 'Πού αλλού συναντάμε την ίδια ιδέα;')}</label>${A.where.map((w, i) => `<div class="vrow"><label class="ck"><input type="checkbox" data-wo="${i}" ${w.ok ? 'checked' : ''}> σωστό</label><input data-w="${i}.t" value="${esc(w.t)}" placeholder="παράδειγμα" style="flex:1;width:auto">${w.ok ? concSel(`data-w="${i}.a"`, w.a) + concSel(`data-w="${i}.b"`, w.b) : ''}<button class="btn" data-wd="${i}" type="button">✕</button></div>`).join('')}<button class="btn" id="wAdd" type="button">➕ επιλογή</button></fieldset>
+   <fieldset><legend>Βοήθειες</legend>${[0, 1, 2].map(i => `<input data-h="${i}" value="${esc(A.hints[i] || '')}" placeholder="Βοήθεια ${i + 1}" style="margin-bottom:4px">`).join('')}</fieldset>
+   <div id="aMsg"></div><div class="row sv"><button class="btn ok big" id="aSave">💾 Αποθήκευση</button><button class="btn" id="aCancel">✕ Άκυρο</button>${A.id ? '<button class="btn" id="aDel" style="margin-left:auto">🗑 Διαγραφή</button>' : ''}</div></div>`;
+  const setp = (o, path, v) => { const ks = path.split('.'); ks.slice(0, -1).forEach(k => o = o[k]); o[ks[ks.length - 1]] = v; };
+  const Q = (sel, f) => T.querySelectorAll(sel).forEach(f);
+  Q('[data-f]', e => e.oninput = e.onchange = () => { setp(A, e.dataset.f, e.value); preview(); });
+  Q('[data-c]', e => e.onchange = () => { setp(A, e.dataset.c, e.checked); renderAuthor(); });
+  Q('[data-l]', e => e.onchange = () => { const [i, j] = e.dataset.l.split('.'); A.links[+i][+j] = e.value; preview(); }); Q('[data-ld]', b => b.onclick = () => { A.links.splice(+b.dataset.ld, 1); renderAuthor(); }); $('lAdd').onclick = () => { A.links.push(['', '']); renderAuthor(); };
+  Q('[data-p]', e => e.oninput = () => { const [i, k] = e.dataset.p.split('.'); A.P[+i][k] = e.value; preview(); }); Q('[data-pd]', b => b.onclick = () => { A.P.splice(+b.dataset.pd, 1); renderAuthor(); }); if ($('pAdd')) $('pAdd').onclick = () => { A.P.push({ k: 'abcdh'[A.P.length], lbl: '', min: 0, max: 10, step: 1, v: 1 }); renderAuthor(); };
+  Q('[data-tc]', e => e.oninput = () => { const [i, k] = e.dataset.tc.split('.'); A.table.cols[+i][k] = e.value; preview(); }); Q('[data-tcd]', b => b.onclick = () => { A.table.cols.splice(+b.dataset.tcd, 1); renderAuthor(); }); if ($('tcAdd')) $('tcAdd').onclick = () => { A.table.cols.push({ lbl: '', ex: '' }); renderAuthor(); };
+  Q('[data-s]', e => e.oninput = e.onchange = () => { const [i, k] = e.dataset.s.split('.'); A.steps[+i][k] = e.value; if (k === 't') renderAuthor(); else preview(); }); Q('[data-so]', e => e.oninput = () => { const [i, j] = e.dataset.so.split('.'); A.steps[+i].o[+j] = e.value; }); Q('[data-sd]', b => b.onclick = () => { A.steps.splice(+b.dataset.sd, 1); renderAuthor(); }); $('sAdd').onclick = () => { A.steps.push({ t: 'num', q: '', a: '', tol: '', u: '', o: ['', '', ''], c: '' }); renderAuthor(); };
+  Q('[data-w]', e => e.oninput = e.onchange = () => { const [i, k] = e.dataset.w.split('.'); A.where[+i][k] = e.value; }); Q('[data-wo]', e => e.onchange = () => { A.where[+e.dataset.wo].ok = e.checked; renderAuthor(); }); Q('[data-wd]', b => b.onclick = () => { A.where.splice(+b.dataset.wd, 1); renderAuthor(); }); $('wAdd').onclick = () => { A.where.push({ t: '', ok: true, a: '', b: '' }); renderAuthor(); };
+  Q('[data-h]', e => e.oninput = () => A.hints[+e.dataset.h] = e.value);
+  $('aCancel').onclick = () => { S.author = null; go(); }; if ($('aDel')) $('aDel').onclick = () => deleteMine(A.id); $('aSave').onclick = saveAuthor;
+  preview();
+}
+function authorErrors(A, quick) { const E = [], P = {};
+  if (!quick && !A.title.trim()) E.push('Γράψε τίτλο.');
+  if (!A.links.some(l => l[0] && l[1] && l[0] !== l[1])) E.push('Δήλωσε τουλάχιστον μία γέφυρα ανάμεσα σε δύο διαφορετικές έννοιες.');
+  A.P.forEach((p, i) => { if (!/^[a-zA-Zα-ω]$/.test(p.k)) E.push(`Ολισθητής ${i + 1}: το όνομα πρέπει να είναι ένα γράμμα.`); const [mn, mx, st, v] = [p.min, p.max, p.step, p.v].map(parseNum); if ([mn, mx, st, v].some(x => x === null) || mx <= mn || st <= 0) E.push(`Ολισθητής ${i + 1}: έλεγξε ελάχιστο < μέγιστο και θετικό βήμα.`); else P[p.k] = v; });
+  if (!A.text.on && !A.graph.on && !A.table.on) E.push('Ενεργοποίησε τουλάχιστον μία όψη.');
+  if (A.graph.on) { if (!A.graph.f1) E.push('Το γράφημα χρειάζεται συνάρτηση.'); [A.graph.f1, A.graph.f2].filter(Boolean).forEach(f => { try { evs(f, Object.assign({}, P, { x: 1 })); } catch (e) { E.push('Γράφημα: ' + e.message); } }); }
+  if (A.table.on) A.table.cols.filter(c => c.ex).forEach(c => { try { evs(c.ex, Object.assign({}, P, { x: 1 })); } catch (e) { E.push('Πίνακας: ' + e.message); } });
+  if (!A.steps.length) E.push('Πρόσθεσε τουλάχιστον ένα βήμα.');
+  A.steps.forEach((s, i) => { if (!s.q.trim()) E.push(`Βήμα ${i + 1}: γράψε την ερώτηση.`); if (s.t === 'num' && parseNum(s.a) === null) E.push(`Βήμα ${i + 1}: η απάντηση πρέπει να είναι αριθμός.`); if (s.t === 'mcq' && s.o.filter(x => x && x.trim()).length < 2) E.push(`Βήμα ${i + 1}: χρειάζονται τουλάχιστον δύο επιλογές.`); if (s.t === 'set') { try { const r = evs(s.c, P); if (r === true) E.push(`Βήμα ${i + 1}: η συνθήκη ισχύει ήδη με τις αρχικές τιμές· άλλαξε τις αρχικές τιμές ή τη συνθήκη.`); } catch (e) { E.push(`Βήμα ${i + 1}: ${e.message}`); } } });
+  return E; }
+function preview() { const A = S.author, E = authorErrors(A, true); let pv = '';
+  if (!E.length) { try { const a = mkCustom(Object.assign({}, A, { id: 'tmp' })), P = Object.fromEntries(a.P.map(p => [p.k, p.v])); pv = `<div class="views">${a.V.map(v => `<div class="view"><h5>${v.ic} ${esc(v.n)}</h5><div class="vb">${v.f(P)}</div></div>`).join('')}</div>`; } catch (e) { E.push(e.message); } }
+  $('work').innerHTML = `<div class="panel"><h4>👁 Προεπισκόπηση (με τις αρχικές τιμές)</h4>${E.length ? `<div class="res">${E.map(e => `<div class="n">✗ ${esc(e)}</div>`).join('')}</div>` : '<div class="res"><div class="y">✓ Όλα είναι σωστά.</div></div>' + pv}</div>
+   <div class="panel"><h4>📖 Οδηγίες</h4><ul><li>Οι <b>ολισθητές</b> αλλάζουν ταυτόχρονα όλες τις όψεις: κείμενο/τύπο, γράφημα, πίνακα.</li><li>Στο κείμενο: <code>{a}</code> = η τιμή του a, <code>{=a*b}</code> = υπολογισμός.</li><li>Βήμα «ρύθμισε ολισθητές»: γράψε μια συνθήκη, π.χ. <code>a*b == 24 και a + b == 10</code>. Ολοκληρώνεται αυτόματα όταν ισχύσει.</li><li>Στο «Πού αλλού;», για κάθε σωστή επιλογή διάλεξε δύο έννοιες: αυτή η γέφυρα φωτίζεται στον χάρτη.</li></ul></div>`; }
+function saveAuthor() { const A = S.author, E = authorErrors(A, false); if (E.length) { $('aMsg').innerHTML = `<div class="res">${E.map(e => `<div class="n">✗ ${esc(e)}</div>`).join('')}</div>`; toast(E[0], 5000); return; }
+  const d = DC(A); d.links = d.links.filter(l => l[0] && l[1] && l[0] !== l[1]); const L = myDefs(); if (!d.id) d.id = 'u' + Date.now().toString(36); const i = L.findIndex(x => x.id === d.id); if (i >= 0) L[i] = d; else L.push(d);
+  saveDefs(L); installMine(); delete S.done[d.id]; saveDone(); S.author = null; S.sec = d.sec; store.put('gf.sec', d.sec); S.lvf = 'all'; renderSeg(); toast('💾 Η δραστηριότητα αποθηκεύτηκε. Δοκίμασέ τη!'); loadAct(ACTS.find(a => a.id === d.id)); }
+function deleteMine(id) { if (!confirm('Να διαγραφεί οριστικά αυτή η δραστηριότητα;')) return; saveDefs(myDefs().filter(d => d.id !== id)); installMine(); delete S.done[id]; saveDone(); S.author = null; S.act = null; $('mod').classList.remove('show'); go(); }
+const slug = s => (s || 'drastiriotita').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_|_$/g, '').slice(0, 40);
+function exportDefs(L, name) { const blob = new Blob([JSON.stringify({ efarmogi: 'gefyres', ekdosi: 1, drastiriotites: L }, null, 1)], { type: 'application/json' }); const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast(`⬇ Εξήχθησαν ${L.length} δραστηριότητες.`); }
+function importDefs(txt) { let J; try { J = JSON.parse(txt); } catch (e) { return toast('Το αρχείο δεν είναι έγκυρο.'); } const In = J && (J.drastiriotites || (Array.isArray(J) ? J : null)); if (!In) return toast('Το αρχείο δεν περιέχει δραστηριότητες των «Γεφυρών».');
+  const L = myDefs(); let n = 0; In.forEach(d => { if (!d || !d.title || !Array.isArray(d.steps) || !Array.isArray(d.P)) return; d = DC(d); const same = L.findIndex(x => x.id === d.id); if (same >= 0) { if (JSON.stringify(L[same]) === JSON.stringify(d)) return; d.id = 'u' + Date.now().toString(36) + n; } if (!d.id) d.id = 'u' + Date.now().toString(36) + n; L.push(d); n++; }); saveDefs(L); installMine(); toast(n ? `⬆ Εισήχθησαν ${n} δραστηριότητες.` : 'Δεν βρέθηκαν νέες δραστηριότητες.'); go(); myModal(); }
+function myModal() { const L = myDefs();
+  $('modBody').innerHTML = `<h2>📁 Οι δικές μου δραστηριότητες</h2><p class="muted">Αποθηκεύονται σε αυτόν τον φυλλομετρητή. Για μεταφορά ή διαμοιρασμό: <b>εξαγωγή</b> σε αρχείο και <b>εισαγωγή</b> σε άλλον υπολογιστή.</p>
+  ${L.length ? `<table><tr><th>Τίτλος</th><th>Ενότητα</th><th></th></tr>${L.map(d => `<tr><td><b>${esc(d.ico || '')} ${esc(d.title)}</b><br><small>${LVN[d.lv]}</small></td><td>${d.sec === 'b' ? '🌉 Γέφυρες' : '🔬 Μαθηματικά παντού'}</td><td style="white-space:nowrap"><button class="btn" data-open="${d.id}">▶</button><button class="btn" data-ed="${d.id}">✏️</button><button class="btn" data-ex1="${d.id}">⬇</button><button class="btn" data-del="${d.id}">🗑</button></td></tr>`).join('')}</table>` : '<p>Δεν υπάρχουν ακόμη δικές σας δραστηριότητες.</p>'}
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="mNew">➕ Νέα</button>${L.length ? '<button class="btn" id="mExp">⬇ Εξαγωγή όλων</button>' : ''}<label class="btn" style="cursor:pointer">⬆ Εισαγωγή από αρχείο<input type="file" id="mImp" accept=".json,application/json" style="display:none"></label><button class="btn" id="mClose" style="margin-left:auto">Κλείσιμο</button></div>`;
+  $('mod').classList.add('show'); const close = () => $('mod').classList.remove('show'); $('mClose').onclick = close;
+  $('modBody').querySelectorAll('[data-open]').forEach(b => b.onclick = () => { close(); const a = ACTS.find(x => x.id === b.dataset.open); S.sec = a.sec; store.put('gf.sec', a.sec); S.lvf = 'all'; renderSeg(); renderList(); loadAct(a); });
+  $('modBody').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { close(); startAuthor(myDefs().find(d => d.id === b.dataset.ed)); });
+  $('modBody').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { deleteMine(b.dataset.del); myModal(); });
+  $('modBody').querySelectorAll('[data-ex1]').forEach(b => b.onclick = () => { const d = myDefs().find(x => x.id === b.dataset.ex1); exportDefs([d], 'gefyres_' + slug(d.title)); });
+  $('mNew').onclick = () => { close(); startAuthor(null); }; if ($('mExp')) $('mExp').onclick = () => exportDefs(myDefs(), 'gefyres_oles');
+  $('mImp').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => importDefs(r.result); r.readAsText(f); }; }
+
+/* ======================= ΟΔΗΓΙΕΣ & ΕΚΚΙΝΗΣΗ ======================= */
+function helpModal() {
+  $('modBody').innerHTML = `<h2>🌉 Γέφυρες: πώς δουλεύει</h2>
+  <p>Τα Μαθηματικά δεν είναι χωριστά κουτιά. Η ίδια ιδέα εμφανίζεται στους αριθμούς, στη γεωμετρία, στην άλγεβρα, αλλά και στη Φυσική, τη Βιολογία, τη Γεωγραφία, τη Μουσική.</p>
+  <ul><li><b>🌉 Γέφυρες:</b> δραστηριότητες που συνδέουν κλάδους των Μαθηματικών (π.χ. άλγεβρα με γεωμετρία).</li>
+  <li><b>🔬 Μαθηματικά παντού:</b> φαινόμενα από άλλες επιστήμες και τέχνες (STEAM).</li>
+  <li><b>🕸️ Χάρτης εννοιών:</b> κάθε δραστηριότητα που ολοκληρώνεις φωτίζει γέφυρες. Μπορείς να προτείνεις και δικές σου.</li></ul>
+  <p>Σε κάθε δραστηριότητα:</p><ol><li>Μετακινείς τους <b>ολισθητές</b>. Όλες οι <b>όψεις</b> (σχήμα, πίνακας, γράφημα, τύπος) αλλάζουν μαζί.</li><li>Απαντάς στα <b>βήματα</b>: αριθμοί, επιλογές, ρυθμίσεις (🎚️).</li><li>Στο τέλος: <b>«Πού αλλού;»</b> Βρίσκεις πού αλλού εμφανίζεται η ίδια ιδέα.</li></ol>
+  <p>📄 <a href="odigies.html" target="_blank">Αναλυτικές οδηγίες</a> · 📘 <a href="odigos.html" target="_blank">Οδηγός για το σχολείο (με λύσεις)</a></p>
+  <div class="row"><button class="btn pri" onclick="document.getElementById('mod').classList.remove('show')">Εντάξει</button></div>`;
+  $('mod').classList.add('show'); }
+$('hHelp').onclick = helpModal; $('hList').onclick = () => $('app').classList.toggle('showlist');
+$('mod').onclick = e => { if (e.target === $('mod')) $('mod').classList.remove('show'); };
+installMine();
+(function init() { go(); if (!store.get('gf.seen', false)) { store.put('gf.seen', true); helpModal(); } })();
+</script>
+<!-- ψηφιακός βοηθός --><script src="../../voithos/voithos.js" data-root="../../" data-app="gefyres" defer></script>
+<!-- κουμπί επιστροφής --><script src="../../epistrofi.js" data-root="../../" defer></script>
+</body></html>

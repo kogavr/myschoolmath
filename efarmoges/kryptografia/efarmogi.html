@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μυστικοί κώδικες — Κρυπτογραφία με Μαθηματικά</title>
+<style>
+:root{--ink:#1c2233;--mut:#667085;--line:#e3e1ea;--bg:#f2f4f6;--nav:#1d3a5c;--gold:#e07a1f;--acc:#1b6ca8;--ok:#1f8a4c;--bad:#c0392b;--warm:#fff8ea;--mono:'Consolas','Menlo',monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.45 'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+#app{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto 1fr;height:100vh}
+header{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--nav);color:#fff;flex-wrap:wrap}
+header h1{margin:0;font:700 19px/1 Georgia,serif;white-space:nowrap}header h1 small{font:400 12px 'Segoe UI';opacity:.75;display:block;margin-top:3px}
+.seg{display:flex;background:rgba(255,255,255,.1);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;color:#dfe6ff;padding:6px 12px;border-radius:8px;font-weight:600;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--nav)}
+header .sp{flex:1}
+.hb{border:0;background:rgba(255,255,255,.13);color:#fff;padding:7px 12px;border-radius:9px;font-weight:600}
+.hb:hover{background:rgba(255,255,255,.24)}
+#list{overflow-y:auto;padding:10px;border-right:1px solid var(--line);background:#fbfaf7}
+#list h3{margin:4px 2px 8px;font:700 15px Georgia,serif;color:var(--nav)}
+.lvf{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.lvf button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 9px;font-size:12.5px}
+.lvf button.on{background:var(--nav);color:#fff;border-color:var(--nav)}
+.it{display:flex;gap:9px;align-items:flex-start;padding:8px 9px;border:1px solid var(--line);background:#fff;border-radius:10px;margin-bottom:6px;cursor:pointer}
+.it:hover{border-color:#b9c3e0}.it.on{border-color:var(--acc);box-shadow:0 0 0 2px #d6e0fb}
+.it .nm{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;background:#eef0f6;font-size:12px;font-weight:700;color:var(--nav)}
+.it.done .nm{background:var(--ok);color:#fff}.it b{font-size:13.5px;font-weight:600;display:block}
+.lv{font-size:10.5px;font-weight:700;border-radius:6px;padding:0 6px}.lv-D{background:#e2f5e9;color:#17663a}.lv-G{background:#e2ebff;color:#2348a8}.lv-L{background:#fde6e6;color:#a32020}
+.mine{background:#fff1d0;color:#8a5a00;border-radius:6px;padding:0 5px;font-size:10.5px;font-weight:600}
+.mybar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.mybar .btn{flex:1;font-size:12.5px;padding:6px 8px}
+#main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+#task{padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);max-height:45%;overflow-y:auto}
+#task.authoring{max-height:62%}
+#task h2{margin:0 0 4px;font:700 19px Georgia,serif;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#work{flex:1;overflow:auto;padding:14px 16px 40px;min-height:0}
+.claim{display:flex;gap:12px;align-items:flex-start;background:var(--warm);border:1px solid #f0dfb8;border-radius:14px;padding:10px 14px;margin:6px 0}
+.claim .who{font-size:30px;line-height:1}.claim q{font:italic 600 16.5px/1.4 Georgia,serif;quotes:'«' '»'}
+.claim small{display:block;color:var(--mut);font-weight:600;margin-bottom:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{border:1px solid #cfd4e2;background:#fff;color:var(--ink);border-radius:9px;padding:6px 12px;font-weight:600}
+.btn:hover{border-color:var(--acc)}.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.big{padding:9px 16px;font-size:15.5px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.panel h4{margin:0 0 8px;font:700 15.5px Georgia,serif;color:var(--nav);display:flex;gap:8px;align-items:center}
+.panel h4 .st{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--nav);color:#fff;font:700 13px 'Segoe UI'}
+.panel.ok h4 .st{background:var(--ok)}
+.muted{color:var(--mut)}
+.verd{display:flex;gap:8px;flex-wrap:wrap}.verd button{flex:1;min-width:130px;border:2px solid #d8dbe6;background:#fff;border-radius:12px;padding:10px;font-weight:700;font-size:15px}
+.verd button small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.verd button.on{border-color:var(--gold);background:#fff5df}
+.vars{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.vars label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);font-weight:600}
+.vars input{width:92px;padding:6px 8px;border:1px solid #cfd4e2;border-radius:8px;font:600 16px var(--mono)}
+table.tr{border-collapse:collapse;width:100%;margin-top:8px;font-size:14px}
+table.tr th,table.tr td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:center}
+table.tr th{background:#f4f5f9;font-size:12.5px;color:var(--mut)}
+table.tr td.y{color:var(--ok);font-weight:700}table.tr td.n{color:var(--bad);font-weight:700}
+table.tr td{font-family:var(--mono)}table.tr.help td,table.tr.help th{text-align:left}table.tr.help td:first-child{font-family:inherit;font-weight:600}table.tr tr.pin td{background:#fff5df}
+.pinb{border:1px solid #e8d3a5;background:#fffaf0;border-radius:7px;padding:1px 7px;font-size:12px;cursor:pointer;font-family:'Segoe UI'}
+.evid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.evid>div{border:2px dashed #d6d9e4;border-radius:12px;padding:8px 12px;min-height:62px}
+.evid>div.f{border-style:solid;border-color:#9fd5b3;background:#f2fbf5}
+.evid b{display:block;font-size:13px;color:var(--mut)}.evid code{font:600 14px var(--mono)}
+.pars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pars .col{border:1px dashed #cfd4e2;border-radius:12px;padding:8px;min-height:120px;background:#fafbfd}
+.pars .col h5{margin:0 0 6px;font-size:12.5px;color:var(--mut)}
+.step{border:1px solid #d5daea;background:#fff;border-radius:9px;padding:7px 10px;margin-bottom:6px;cursor:pointer;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.step:hover{border-color:var(--acc)}.step .n{font:700 12px var(--mono);color:var(--acc);flex:none;margin-top:2px}
+.step.bad{border-color:var(--bad);background:#fdeeee}.step.good{border-color:var(--ok);background:#effaf3}
+.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid #d5daea;border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer;background:#fff}
+.opt.on{border-color:var(--acc);background:#f2f5ff}.opt.good{border-color:var(--ok);background:#effaf3}.opt.bad{border-color:var(--bad);background:#fdeeee}
+.opt .why{display:block;font-size:13px;color:var(--bad);margin-top:4px}
+textarea.arg{width:100%;min-height:64px;border:1px solid #cfd4e2;border-radius:10px;padding:8px;font:14px 'Segoe UI'}
+.res{margin-top:6px}.res div{font-size:14px}.res .y{color:var(--ok)}.res .n{color:var(--bad)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:170px;padding:6px 4px 0;border-bottom:2px solid #444}
+.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars .b{width:100%;background:linear-gradient(#5b7fe0,#2f5bd3);border-radius:5px 5px 0 0;min-height:1px;transition:height .25s}
+.bars .b.hi{background:linear-gradient(#e8b45a,#c8932f)}
+.bars small{font:600 11px var(--mono);color:var(--mut);margin-bottom:2px}
+.blab{display:flex;gap:4px;padding:0 4px}.blab>div{flex:1;text-align:center;font:700 12px var(--mono)}
+.doors{display:flex;gap:14px;justify-content:center;margin:8px 0}
+.door{width:92px;height:130px;border-radius:10px 10px 4px 4px;background:linear-gradient(#a86b3c,#7c4a24);color:#fff;font:800 26px Georgia;display:grid;place-items:center;cursor:pointer;border:4px solid transparent;position:relative}
+.door.sel{border-color:var(--gold)}.door.open{background:#f6efe3;color:#333;font-size:46px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.stat>div{background:#f4f6fb;border-radius:10px;padding:8px 10px}.stat b{font:700 20px var(--mono);display:block}
+.stat small{color:var(--mut);font-size:12px}
+.game{display:flex;flex-direction:column;align-items:center;gap:10px}
+.streak{display:flex;gap:6px;font-size:22px}
+.log{font-size:13px;color:var(--mut);max-height:120px;overflow:auto;width:100%;background:#fafbfd;border-radius:8px;padding:6px 10px}
+.nl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:720px}
+.nl span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mono);background:#eef0f6;color:#667}
+.nl span.me{background:var(--acc);color:#fff}.nl span.pc{background:#e4572e;color:#fff}.nl span.goal{outline:3px solid var(--gold)}
+.choc{display:grid;width:max-content;gap:3px;background:#efe6da;padding:6px;border-radius:10px;border:2px solid #c9b49a}
+.choc div{width:50px;height:44px;background:linear-gradient(135deg,#8b5a32,#6b4226);border-radius:4px;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:20px}
+.choc div:hover{outline:3px solid var(--gold)}.choc div.gone{background:transparent;border:1px dashed #d2bfa6;cursor:default;outline:0!important}.choc div.hov{filter:brightness(1.4)}
+.piles{display:flex;gap:26px;align-items:flex-end;justify-content:center;min-height:160px}
+.pile{display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.pile i{width:64px;height:9px;border-radius:5px;background:linear-gradient(90deg,#f2d39b,#d7a85b);display:block;cursor:pointer;position:relative}
+.pile i::before{content:'';position:absolute;right:-3px;top:-1px;width:12px;height:11px;border-radius:50%;background:#c0392b}
+.pile i:hover,.pile i.hov{filter:brightness(1.25);outline:2px solid var(--acc)}
+.pile b{font:700 14px var(--mono);margin-top:6px}.pile code{font:600 13px var(--mono);color:var(--acc)}
+.cyc{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.cyc span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:#e8f1f4;color:#0f4c5c}.cyc span.on{background:#0f4c5c;color:#fff}.cyc span.ok{background:#1f8a4c;color:#fff}
+.lab2{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:14px;align-items:start}
+@media (max-width:1000px){.lab2{grid-template-columns:1fr}}
+.scene{background:linear-gradient(#eaf6fb,#fff);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.xsl{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.xsl input[type=range]{flex:1;min-width:160px}
+.reading{font:700 18px var(--mono);color:var(--nav)}
+table.dt{border-collapse:collapse;width:100%;font:13.5px var(--mono)}table.dt th,table.dt td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:right}table.dt th{background:#f2f6f8;color:var(--mut);font:600 12px 'Segoe UI'}
+table.dt td.df{color:#8a5a00}table.dt td.rt{color:#7a3db8}
+.fams{display:flex;flex-wrap:wrap;gap:6px}.fams button{border:2px solid #d5dde3;background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;text-align:left}.fams button b{display:block;font:700 13px var(--mono);color:var(--nav)}.fams button.on{border-color:var(--gold);background:#fff4ec}
+.prm{display:grid;grid-template-columns:auto 1fr 90px;gap:6px 10px;align-items:center;margin-top:8px}.prm input[type=number]{width:90px;padding:4px 6px;border:1px solid #cfd4e2;border-radius:7px;font:600 14px var(--mono)}
+.errbar{height:10px;background:#eceef4;border-radius:6px;overflow:hidden}.errbar div{height:10px;border-radius:6px}
+.formula{font:700 18px var(--mono);color:var(--nav);background:#f4f8fa;border-radius:10px;padding:6px 12px;display:inline-block}
+.calc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#f7f7fb;border-radius:10px;padding:6px 10px;margin-top:8px}.calc input{width:90px;padding:4px 6px;border:1px solid #cfd4e2;border-radius:7px;font:600 14px var(--mono)}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ans input{width:130px;padding:8px;font:700 18px var(--mono);border:1px solid #cfd4e2;border-radius:10px}
+@keyframes swing{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--nav);color:#fff;padding:9px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw}
+#toast.show{opacity:1}
+#mod{position:fixed;inset:0;background:rgba(20,24,40,.5);display:none;place-items:center;z-index:40;padding:16px}#mod.show{display:grid}
+#modBody{background:#fff;border-radius:16px;padding:18px 22px;max-width:760px;width:100%;max-height:88vh;overflow:auto}
+#modBody h2{margin:0 0 8px;font:700 21px Georgia,serif}
+#modBody table{border-collapse:collapse;width:100%}#modBody td,#modBody th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;font-size:14px}
+.author{display:flex;flex-direction:column;gap:8px}.author label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.author input,.author textarea,.author select{font:14px 'Segoe UI',sans-serif;padding:6px 8px;border:1px solid #cfd4e2;border-radius:8px;color:var(--ink)}
+.author .af{display:flex;gap:8px;flex-wrap:wrap}.author .af>label{flex:1;min-width:140px}
+.author fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fbfbfd}
+.author legend{font-weight:700;color:var(--nav);padding:0 4px}
+.author .sv{position:sticky;bottom:-10px;background:#fff;padding:8px 0;border-top:1px solid var(--line);z-index:3}
+.author code{font:13px var(--mono);background:#f1f2f6;padding:0 4px;border-radius:4px}
+.vrow{display:flex;gap:6px;align-items:center;margin-bottom:4px}.vrow input{width:70px}.vrow input.nm{width:52px}
+.ck{flex-direction:row!important;align-items:center;gap:6px!important;font-weight:500!important;color:var(--ink)!important}
+#list .close{display:none}
+@media (max-width:860px){#app{grid-template-columns:1fr}#list{display:none;position:fixed;inset:0;z-index:30}#app.showlist #list{display:block}header h1 small{display:none}.pars{grid-template-columns:1fr}#list .close{display:block}}
+@media print{header,#list,.btn{display:none!important}#app{display:block}}
+
+.ptext{font-size:16.5px;line-height:1.75;background:var(--warm);border:1px solid #f0dfb8;border-radius:14px;padding:10px 14px;margin:6px 0}
+.tk{cursor:pointer;border-radius:6px;padding:1px 3px;border-bottom:2px dashed #b9a57a;transition:background .15s}
+.tk:hover{background:#fff1c4}.tk.d{background:#dbe8ff;border-bottom:2px solid #2f5bd3}.tk.z{background:#d9f3e3;border-bottom:2px solid #1f8a4c}.tk.s{background:#ffe9c2;border-bottom:2px solid #c8932f}.tk.p{background:#eceef2;color:#8a8f9c;text-decoration:line-through;border-bottom:2px solid #999}
+.tk.wrong{outline:2px solid var(--bad);outline-offset:1px}
+.tkl{display:inline-block;font:700 10px 'Segoe UI';border-radius:5px;padding:0 4px;margin-left:3px;vertical-align:2px;color:#fff}
+.tkl.d{background:#2f5bd3}.tkl.z{background:#1f8a4c}.tkl.s{background:#c8932f}.tkl.p{background:#8a8f9c}
+.legend{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px}.legend span{padding:2px 9px;border-radius:12px;font-weight:600}
+.phases{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}.phases span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:20px;background:#eee9f6;color:#5a3e8c}.phases span.on{background:#5a3e8c;color:#fff}.phases span.ok{background:#1f8a4c;color:#fff}
+.panel.lock{opacity:.5;pointer-events:none}.panel.past{background:#fbfdfb}
+.panel .sum{font-size:13.5px;color:var(--mut)}
+.strats{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
+.sc{border:2px solid #d8dbe6;border-radius:12px;background:#fff;padding:8px 10px;text-align:left;display:flex;gap:8px;align-items:flex-start}
+.sc .i{font-size:22px;line-height:1;width:26px;text-align:center;flex:none;font-family:Georgia,serif}.sc b{display:block;font-size:13.5px}.sc small{color:var(--mut);font-size:11.5px;line-height:1.3;display:block}
+.sc:hover{border-color:var(--acc)}.sc.on{border-color:var(--gold);background:#fff5df}.sc.no{opacity:.55}.sc.used{background:#effaf3;border-color:#9fd5b3}
+.cmt{border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px}.cmt.good{background:#effaf3;border:1px solid #9fd5b3}.cmt.ok{background:#fff7e6;border:1px solid #f0d49a}.cmt.no{background:#fdeeee;border:1px solid #f0b4b4}
+.chain{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:8px 0}
+.chain .bx{display:flex;flex-direction:column;align-items:center;gap:3px}.chain .bx input{width:74px;text-align:center;padding:7px 4px;font:700 17px var(--mono);border:2px solid #cfd4e2;border-radius:10px}
+.chain .bx input.y{border-color:var(--ok);background:#effaf3}.chain .bx input.n{border-color:var(--bad);background:#fdeeee}.chain .bx input:disabled{color:var(--ink);background:#f3f0fa}
+.chain .op{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mut);min-width:84px;text-align:center}.chain .op b{font:700 15px var(--mono);color:var(--nav)}.chain .op select{font:12px 'Segoe UI';border-radius:6px;border:1px solid #cfd4e2;margin-top:3px}
+.chain .op .ar{font-size:18px;line-height:1}
+.cells input{width:64px;padding:4px;text-align:center;font:600 14px var(--mono);border:1px solid #cfd4e2;border-radius:7px}.cells input.y{border-color:var(--ok);background:#effaf3}.cells input.n{border-color:var(--bad);background:#fdeeee}
+.pg{display:inline-grid;gap:0;position:relative;margin:6px 0}
+.pg input{width:46px;height:30px;text-align:center;font:700 13px var(--mono);border:2px solid #b9b1cf;border-radius:8px;background:#fff;z-index:1}
+.pg input.y{border-color:var(--ok);background:#effaf3}.pg input.n{border-color:var(--bad);background:#fdeeee}.pg input:disabled{background:#5a3e8c;color:#fff;border-color:#5a3e8c}
+.gl{font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;background:#f6f4fb;border-radius:8px;padding:4px 8px;margin:2px;display:inline-block}
+.stars{color:#e3a008;letter-spacing:1px;font-size:13px}.stars i{color:#d5d7de;font-style:normal}
+table.mx{border-collapse:collapse;width:100%;font-size:13px}table.mx th,table.mx td{border:1px solid var(--line);padding:4px;text-align:center}table.mx th{background:#f3f0fa;font-size:11.5px}table.mx td:first-child{text-align:left;font-weight:600}
+table.mx td.c{cursor:pointer;font-size:16px}table.mx td.c:hover{background:#fff5df}table.mx td.g{color:var(--ok);font-weight:800}table.mx td.o{color:#b9a57a}table.mx td.x{color:#d7d9e0}
+.calc2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#f6f4fb;border-radius:10px;padding:6px 10px;margin-top:8px}.calc2 input{flex:1;min-width:160px;padding:5px 8px;border:1px solid #cfd4e2;border-radius:7px;font:600 14px var(--mono)}
+.story{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(90deg,#f3eefc,#fff);border:1px solid #ddd2f2;border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.6}.story .ic{font-size:38px;line-height:1}
+.mcq{display:flex;flex-direction:column;gap:5px}
+.leaf{cursor:pointer}.leaf:hover rect{stroke:var(--gold);stroke-width:2.5}
+.big{font:800 26px var(--mono);color:var(--nav)}
+
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-bottom:10px}
+.view{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;position:relative}
+.view h5{margin:0 0 6px;font:700 13px 'Segoe UI';color:var(--nav);display:flex;gap:6px;align-items:center;text-transform:uppercase;letter-spacing:.4px}
+.view .vb{min-height:60px}
+.view .vb svg{display:block;margin:auto}
+.fx{font:600 17px 'Segoe UI',system-ui,sans-serif;line-height:1.8;text-align:center;padding:8px 4px}.fx b{color:var(--gold)}.fx .k{color:#0b5563}
+.ctrl{background:#f3f8f9;border:1px solid #cfe3e7;border-radius:14px;padding:6px 12px;margin-bottom:10px}
+.ctrl .xsl b{min-width:170px;font-size:14px}
+.bridgebar{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.cc{display:inline-flex;align-items:center;gap:4px;border-radius:14px;padding:2px 10px;font-size:12.5px;font-weight:600;border:1px solid transparent}
+.cc.N{background:#fff1d6;color:#8a5200;border-color:#f2d39a}.cc.A{background:#e6efff;color:#1f4fae;border-color:#b9cdf5}.cc.G{background:#e3f6ea;color:#17663a;border-color:#a9dcbc}.cc.P{background:#f6e7fb;color:#7b2b94;border-color:#ddb8ea}.cc.F{background:#ffe5e5;color:#a32424;border-color:#f2b4b4}.cc.S{background:#e2f4f6;color:#0b5563;border-color:#a8d7dd}
+.story{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(90deg,#e6f4f6,#fff);border:1px solid #c5e2e6;border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.6;margin:6px 0}.story .ic{font-size:36px;line-height:1}
+.steps .stp{border-left:4px solid #cfe3e7;padding:6px 10px 8px 12px;margin-bottom:8px;background:#fff;border-radius:0 10px 10px 0}
+.steps .stp.cur{border-left-color:var(--gold);background:#fffaf2}.steps .stp.done{border-left-color:var(--ok)}.steps .stp.lock{opacity:.45}
+.steps .q{font-weight:600;margin-bottom:6px}
+.keyidea{background:linear-gradient(90deg,#fff4e3,#fff);border:1px solid #f2d39a;border-radius:14px;padding:10px 14px;margin-top:8px}
+.mapw{background:radial-gradient(circle at 50% 50%,#fbfeff,#eef6f7);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mapw svg{display:block;width:100%;height:auto}
+.mn{cursor:pointer}.mn:hover circle{stroke-width:4}
+.big{font:800 26px var(--mono);color:var(--nav)}
+.gl{font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;background:#eef6f7;border-radius:8px;padding:3px 8px;margin:2px;display:inline-block}
+.mcq{display:flex;flex-direction:column;gap:2px}
+table.tv{border-collapse:collapse;margin:auto;font:600 13.5px var(--mono)}table.tv td,table.tv th{border:1px solid var(--line);padding:3px 8px;text-align:center}table.tv th{background:#eef6f7;font:700 12px 'Segoe UI'}table.tv tr.hl td{background:#fff1d6}
+
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.item.cur{border-color:var(--gold);box-shadow:0 0 0 3px #fde3c6}.item.done{border-color:#9fd5b3;background:#fbfffc}.item.lock{opacity:.45;pointer-events:none}
+.item .q{font-weight:600;margin-bottom:8px;font-size:15.5px}.item .ty{font:700 11px 'Segoe UI';text-transform:uppercase;letter-spacing:.5px;color:#7a2e4f;margin-bottom:4px}
+.symbox{font:700 22px 'Cambria Math','Cambria',serif;text-align:center;background:#fbf4f7;border-radius:10px;padding:8px;margin:6px 0}
+.mathin{width:100%;max-width:420px;padding:8px 10px;border:2px solid #d9c3cf;border-radius:10px;font:600 18px 'Cambria Math',Cambria,serif}
+.kbd{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.kbd button{min-width:36px;padding:4px 8px;border:1px solid #d9c3cf;border-radius:8px;background:#fff;font:600 15px 'Cambria Math',Cambria,serif;cursor:pointer}.kbd button:hover{background:#fbf4f7}
+.prev{font:600 17px 'Cambria Math',Cambria,serif;color:#555;margin-top:4px;min-height:24px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tile{padding:5px 11px;border-radius:18px;border:1.5px solid #c9b1bf;background:#fff;cursor:pointer;font-size:14.5px}.tile:hover{border-color:var(--gold)}.tile.used{opacity:.3;pointer-events:none}
+.sent{min-height:42px;border:2px dashed #d9c3cf;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;background:#fdf9fb}.sent .tile{background:#f3e3eb;border-color:#b98aa2}
+.phr{border-radius:5px;padding:1px 2px;cursor:pointer;border-bottom:2px dotted #c9b1bf}.phr:hover{background:#fff1c4}.phr.badf{background:#fde2e2;text-decoration:line-through;color:#a33}.phr.fixd{background:#dff5e7;color:#17663a;border-bottom-color:transparent;cursor:default}.phr.okk{background:#eef1f5}
+.teacher{display:flex;gap:10px;align-items:flex-start;background:#fff8f0;border:1px solid #f2d39a;border-radius:14px;padding:10px 12px;font-size:15.5px;line-height:1.7}.teacher .ic{font-size:34px}
+.cards .crd{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #d9c3cf;border-radius:10px;padding:6px 10px;margin:3px 0}.cards .crd .tx{flex:1}.cards .crd button{padding:2px 7px}
+.cards .conn{margin:2px 0 2px 40px}.cards .conn select{font:600 13px 'Segoe UI';border-radius:8px;padding:2px 6px;border:1px solid #d9c3cf;background:#fdf9fb}
+textarea.wr{width:100%;min-height:100px;border:2px solid #d9c3cf;border-radius:12px;padding:8px 10px;font:15px/1.6 'Segoe UI',system-ui;resize:vertical}
+.hl-t{background:#dff5e7;border-radius:4px;padding:0 2px;font-weight:600;color:#17663a}.hl-i{background:#fff1c4;border-radius:4px;padding:0 2px;border-bottom:2px solid #e0a800}
+.anal{background:#fbf9fc;border:1px solid #eadbe3;border-radius:10px;padding:8px 12px;line-height:1.8;margin-top:6px}
+.chk{display:flex;flex-direction:column;gap:4px}.chk label{display:flex;gap:6px;align-items:center}
+.lexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.lc{border-radius:12px;padding:8px 10px;border:2px solid #e5d7df;background:#fff;cursor:pointer;min-height:70px;position:relative}.lc b{display:block;font-size:14px}.lc .sy{font:700 20px 'Cambria Math',Cambria,serif;color:#7a2e4f}.lc small{color:var(--mut);font-size:11px}
+.lc.lock{background:repeating-linear-gradient(45deg,#f5f1f3,#f5f1f3 6px,#efe8ec 6px,#efe8ec 12px);color:#aaa;cursor:default}.lc.new::after{content:'ΝΕΟ';position:absolute;top:6px;right:6px;background:var(--gold);color:#fff;font:700 9px 'Segoe UI';border-radius:6px;padding:1px 5px}
+.figs{display:flex;gap:10px;flex-wrap:wrap}.figs .opt{flex:0 0 auto}
+
+.story{background:linear-gradient(90deg,#e8eef6,#fff);border:1px solid #c9d6e6}
+.ctb{font:600 18px/1.9 'Segoe UI',system-ui,sans-serif;letter-spacing:2.5px;background:#10233a;color:#e9f1fb;border-radius:12px;padding:10px 14px;margin:6px 0;word-break:break-word}
+.ctb small{display:block;letter-spacing:0;font:600 11.5px 'Segoe UI';color:#9fb6d1;text-transform:uppercase;margin-bottom:2px}
+.ptb{font:600 18px/1.8 'Segoe UI',system-ui,sans-serif;letter-spacing:2px;background:#fff8ea;border:1px solid #f0dfb8;border-radius:12px;padding:8px 14px;margin:6px 0}
+.ptb small{display:block;letter-spacing:0;font:600 11.5px 'Segoe UI';color:#8a6d2f;text-transform:uppercase}
+.keyb{display:inline-block;background:#e3ecf7;color:#1d3a5c;border-radius:8px;padding:2px 10px;font-weight:700;margin-left:6px}
+.tool{background:#f6f9fc;border:1px solid #d3dfec;border-radius:12px;padding:8px 12px;margin:8px 0}
+.tool h5{margin:0 0 6px;font:700 12.5px 'Segoe UI';color:#1d3a5c;text-transform:uppercase;letter-spacing:.4px}
+.lgrid{display:grid;gap:2px;font:700 14px 'Segoe UI',sans-serif;text-align:center}
+.lgrid div{background:#fff;border:1px solid #d6e0ec;border-radius:5px;padding:3px 0;min-width:0}
+.lgrid div.c{background:#1d3a5c;color:#fff;border-color:#1d3a5c}
+.lgrid div.h{background:#e3ecf7;color:#1d3a5c}.lgrid div.bad{background:#fde2e2;color:#a32020;border-color:#f0a8a8}.lgrid div.e{background:transparent;border-color:transparent}
+.lgrid small{display:block;font:600 10px 'Segoe UI';color:#7d8ea3}
+.lgrid div.c small{color:#b9cbe0}
+.ans input.wide,input.wide{width:100%;max-width:620px;font:600 17px 'Segoe UI',system-ui,sans-serif;letter-spacing:1px}
+.scy{display:inline-grid;gap:3px;margin:6px 0}.scy div{width:30px;height:30px;display:grid;place-items:center;background:#f5e9d6;border:1px solid #d9bf96;border-radius:5px;font:700 15px 'Segoe UI'}
+.bt{width:100%;border-collapse:collapse;font:600 14px 'Segoe UI',sans-serif;letter-spacing:1.5px}.bt td{padding:2px 6px;border-bottom:1px solid #e3e9f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px}.bt td:first-child{letter-spacing:0;color:#7d8ea3;width:42px;text-align:right}.bt tr:hover td{background:#fff5df;cursor:pointer}.bt tr.sel td{background:#ffe7b8}
+.fq{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:2px solid #556;padding-top:4px}.fq div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.fq i{display:block;width:100%;background:#2f6db5;border-radius:3px 3px 0 0}.fq i.top{background:#e07a1f}.fq b{position:absolute;bottom:0;width:60%;border-top:2px dashed #c0392b}
+.fql{display:flex;gap:2px}.fql div{flex:1;text-align:center;font:700 11.5px 'Segoe UI'}
+.subg{display:grid;grid-template-columns:repeat(12,minmax(38px,1fr));gap:4px;margin:6px 0}.subg label{display:flex;flex-direction:column;align-items:center;font:700 13px 'Segoe UI';color:#1d3a5c;background:#e3ecf7;border-radius:7px;padding:2px}
+.subg input{width:100%;text-align:center;font:700 15px 'Segoe UI';border:1px solid #c7d4e4;border-radius:5px;padding:2px 0;text-transform:uppercase}.subg input.g{background:#dff5e7;border-color:#7fc59a;color:#17663a}.subg label.z{opacity:.35}
+.dec{font:600 17px/2 'Segoe UI',sans-serif;letter-spacing:2px;background:#fff;border:1px dashed #c7d4e4;border-radius:10px;padding:6px 12px}.dec span.u{color:#b0bccb}.dec span.k{color:#17663a}
+.vk{display:flex;flex-wrap:wrap;gap:2px 0;font:700 15px 'Segoe UI'}.vk span{display:inline-flex;flex-direction:column;align-items:center;min-width:20px}.vk span i{font-style:normal;font-size:11.5px;color:#e07a1f}
+.cardg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.kc{border:2px solid #c9d6e6;border-radius:14px;background:#fff;padding:10px 12px;cursor:pointer;min-height:120px}.kc:hover{border-color:var(--gold)}
+.kc .i{font-size:30px}.kc b{display:block;font:700 15px Georgia,serif;color:#1d3a5c}.kc small{color:var(--mut);font-size:12px;display:block}
+.kc.lock{background:repeating-linear-gradient(45deg,#f2f4f7,#f2f4f7 7px,#eaedf2 7px,#eaedf2 14px);color:#9aa3b0;cursor:default}.kc.lock b{color:#9aa3b0}
+.rank{background:linear-gradient(90deg,#10233a,#1d3a5c);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:10px}.rank .bar{height:9px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin-top:6px}.rank .bar div{height:9px;background:#e9b949}
+.kcd dt{font-weight:700;color:#1d3a5c;margin-top:8px}.kcd dd{margin:2px 0 0}
+.paint{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}.sw{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:600;color:#444;width:96px;text-align:center}.sw i{width:54px;height:54px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb;display:block;margin-bottom:3px}
+.wk textarea{width:100%;min-height:90px;border:1px solid #c7d4e4;border-radius:10px;padding:8px;font:16px/1.6 'Segoe UI',system-ui}
+.wk .out{min-height:60px}
+.ans input{font:600 17px 'Segoe UI',system-ui,sans-serif;width:210px}
+.calc input{font:600 14px 'Segoe UI',system-ui,sans-serif}
+</style></head>
+<body>
+<div id="app">
+<header><h1>🔐 Μυστικοί κώδικες<small>Κρυπτογράφηση · κρυπτανάλυση · ασφάλεια σήμερα</small></h1>
+ <div class="seg" id="secSeg"></div><div class="sp"></div>
+ <button class="hb" id="hList">📚 Λίστα</button><button class="hb" id="hHelp">❓ Οδηγίες</button></header>
+<aside id="list"></aside>
+<main id="main"><section id="task"></section><section id="work"></section></main>
+</div>
+<div id="toast"></div><div id="mod"><div id="modBody"></div></div>
+<script>
+
+/* ======================= ΒΑΣΙΚΑ ======================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+let toastT; function toast(m, ms = 3200) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+const LVN = { D: 'Δημοτικό', G: 'Γυμνάσιο', L: 'Λύκειο' }, LVO = { D: 0, G: 1, L: 2 };
+const DC = o => JSON.parse(JSON.stringify(o));
+const eur = v => Number.isFinite(v) ? v.toFixed(2).replace('.', ',') : '—';
+const fmt = (v, d = 2) => { if (v === null || v === undefined || !Number.isFinite(v)) return '—'; const r = +v.toFixed(d); return String(r).replace('.', ','); };
+const parseNum = s => { s = String(s).trim().replace(',', '.').replace(/−/g, '-'); if (!s) return null; const m = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/); if (m) return +m[2] ? +m[1] / +m[2] : null; const v = Number(s); return Number.isFinite(v) ? v : null; };
+const hashS = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 2147483647; return h || 1; };
+
+
+/* ======================= ΜΗΧΑΝΗ ΕΚΦΡΑΣΕΩΝ ======================= */
+const EPS = 1e-9;
+function gcd(a, b) { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); while (b) [a, b] = [b, a % b]; return a; }
+function lcm(a, b) { return a && b ? Math.abs(Math.round(a * b)) / gcd(a, b) : 0; }
+function isPrime(n) { if (!Number.isInteger(n) || n < 2) return false; if (n < 4) return true; if (n % 2 === 0) return false; for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false; return true; }
+const FUNCS = {
+  abs: Math.abs, sqrt: x => { if (x < 0) throw new Error('Ρίζα αρνητικού αριθμού'); return Math.sqrt(x); }, floor: Math.floor, ceil: Math.ceil, round: Math.round,
+  min: Math.min, max: Math.max, gcd, lcm, 'μκδ': gcd, 'εκπ': lcm,
+  prime: isPrime, isprime: isPrime, 'πρώτος': isPrime, even: n => Number.isInteger(n) && n % 2 === 0, 'άρτιος': n => Number.isInteger(n) && n % 2 === 0,
+  odd: n => Number.isInteger(n) && Math.abs(n % 2) === 1, 'περιττός': n => Number.isInteger(n) && Math.abs(n % 2) === 1,
+  divides: (a, b) => a !== 0 && Math.abs(b % a) < EPS, 'διαιρεί': (a, b) => a !== 0 && Math.abs(b % a) < EPS,
+  mod: (a, b) => ((a % b) + b) % b, sum: n => n * (n + 1) / 2, sumto: n => { let s = 0; for (let i = 1; i <= n; i++) s += i; return s; },
+  fact: n => { let p = 1; for (let i = 2; i <= n; i++) p *= i; return p; }, digits: n => String(Math.abs(Math.round(n))).split('').reduce((s, d) => s + +d, 0),
+  pow: Math.pow
+};
+const KW = { and: '&&', 'και': '&&', or: '||', 'ή': '||', not: '!', 'όχι': '!' };
+function tokenize(src) {
+  const T = [], s = src.replace(/[·×]/g, '*').replace(/÷/g, '/').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/≠/g, '!=').replace(/⇒/g, '=>').replace(/−/g, '-').replace(/√/g, 'sqrt').replace(/(\d),(\d)/g, '$1.$2').replace(/:/g, '/');
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; T.push({ t: 'num', v: parseFloat(s.slice(i, j)) }); i = j; continue; }
+    if (/[A-Za-zΑ-Ωα-ωάέήίόύώϊϋΐΰ_]/.test(c)) { let j = i; while (j < s.length && /[A-Za-zΑ-Ωα-ωάέήίόύώϊϋΐΰ_0-9]/.test(s[j])) j++; const w = s.slice(i, j), lw = w.toLowerCase(); if (KW[lw]) T.push({ t: 'op', v: KW[lw] }); else T.push({ t: 'id', v: w }); i = j; continue; }
+    const two = s.slice(i, i + 2);
+    if (['==', '!=', '<=', '>=', '&&', '||', '=>'].includes(two)) { T.push({ t: 'op', v: two }); i += 2; continue; }
+    if ('+-*/^%()<>,!='.includes(c)) { T.push({ t: 'op', v: c === '=' ? '==' : c }); i++; continue; }
+    throw new Error(`Άγνωστο σύμβολο «${c}»`);
+  }
+  return T;
+}
+function compile(src) {
+  const T = tokenize(String(src)); let p = 0;
+  const peek = () => T[p], eat = v => { const t = T[p]; if (!t || (v && t.v !== v)) throw new Error(v ? `Περίμενα «${v}»` : 'Η έκφραση τελειώνει απότομα'); p++; return t; };
+  const isOp = v => T[p] && T[p].t === 'op' && T[p].v === v;
+  function imp() { const l = or(); if (isOp('=>')) { p++; const r = imp(); return e => !l(e) || !!r(e); } return l; }
+  function or() { let l = and(); while (isOp('||')) { p++; const a = l, b = and(); l = e => !!a(e) || !!b(e); } return l; }
+  function and() { let l = not(); while (isOp('&&')) { p++; const a = l, b = not(); l = e => !!a(e) && !!b(e); } return l; }
+  function not() { if (isOp('!')) { p++; const a = not(); return e => !a(e); } return cmp(); }
+  function cmp() {
+    let l = add(); const ops = ['==', '!=', '<', '<=', '>', '>='];
+    while (T[p] && T[p].t === 'op' && ops.includes(T[p].v)) { const o = T[p++].v, a = l, b = add(), prev = l;
+      const tol = (x, y) => Math.abs(x - y) <= EPS * Math.max(1, Math.abs(x), Math.abs(y));
+      const f = { '==': (x, y) => tol(x, y), '!=': (x, y) => !tol(x, y), '<': (x, y) => x < y && !tol(x, y), '<=': (x, y) => x < y || tol(x, y), '>': (x, y) => x > y && !tol(x, y), '>=': (x, y) => x > y || tol(x, y) }[o];
+      l = e => f(+a(e), +b(e)); }
+    return l;
+  }
+  function add() { let l = mul(); while (isOp('+') || isOp('-')) { const o = T[p++].v, a = l, b = mul(); l = o === '+' ? e => a(e) + b(e) : e => a(e) - b(e); } return l; }
+  function mul() { let l = un(); for (;;) { if (isOp('*') || isOp('/') || isOp('%')) { const o = T[p++].v, a = l, b = un(); l = o === '*' ? e => a(e) * b(e) : o === '/' ? e => { const d = b(e); if (d === 0) throw new Error('Διαίρεση με το 0'); return a(e) / d; } : e => { const d = b(e); if (d === 0) throw new Error('Διαίρεση με το 0'); return a(e) % d; }; }
+      else if (T[p] && (T[p].t === 'id' || T[p].t === 'num' || isOp('('))) { const a = l, b = un(); l = e => a(e) * b(e); } /* σιωπηρός πολλαπλασιασμός: 2n, 2(n+1) */
+      else break; } return l; }
+  function un() { if (isOp('-')) { p++; const a = un(); return e => -a(e); } if (isOp('+')) { p++; return un(); } return pw(); }
+  function pw() { const b = prim(); if (isOp('^')) { p++; const x = un(); return e => Math.pow(b(e), x(e)); } return b; }
+  function prim() {
+    const t = peek(); if (!t) throw new Error('Η έκφραση τελειώνει απότομα');
+    if (t.t === 'num') { p++; const v = t.v; return () => v; }
+    if (isOp('(')) { p++; const a = imp(); eat(')'); return a; }
+    if (t.t === 'id') { p++; const name = t.v, fn = FUNCS[name.toLowerCase()];
+      if (isOp('(') && (fn || name.length > 1)) { if (!fn) throw new Error(`Άγνωστη συνάρτηση «${name}»`); p++; const args = []; if (!isOp(')')) { args.push(imp()); while (isOp(',')) { p++; args.push(imp()); } } eat(')'); return e => fn(...args.map(a => +a(e))); }
+      if (name === 'pi' || name === 'π') return () => Math.PI;
+      return e => { if (!(name in e)) throw new Error(`Άγνωστη μεταβλητή «${name}»`); return e[name]; }; }
+    throw new Error(`Μη αναμενόμενο «${t.v}»`);
+  }
+  const f = imp(); if (p < T.length) throw new Error(`Περίσσευμα στο «${T[p].v}»`);
+  return f;
+}
+const CACHE = {};
+function ev(src, env) { const f = CACHE[src] || (CACHE[src] = compile(src)); return f(env); }
+function tryEv(src, env) { try { return { v: ev(src, env) }; } catch (e) { return { err: e.message }; } }
+Object.assign(FUNCS, { ln: Math.log, log: Math.log10, exp: Math.exp, sin: Math.sin, cos: Math.cos, tan: Math.tan, 'ρίζα': FUNCS.sqrt });
+
+/* ======================= ΒΟΗΘΗΤΙΚΑ ======================= */
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = L => L[Math.floor(Math.random() * L.length)];
+const near = (a, b, t) => Math.abs(a - b) <= (t == null ? 1e-6 : t) + 1e-9;
+const sum = L => L.reduce((s, x) => s + x, 0);
+const shuffleSeed = (L, seed) => { const o = L.slice(); let h = hashS(seed); for (let i = o.length - 1; i > 0; i--) { h = h * 16807 % 2147483647; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+const sv = (w, h, inner, st = '') => `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${w * 1.3}px;${st}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const tx = (x, y, s, o = '') => `<text x="${x}" y="${y}" ${o}>${s}</text>`;
+const mins = m => { m = Math.round(m); const h = Math.floor(m / 60) % 24, mm = ((m % 60) + 60) % 60; return `${h}:${String(mm).padStart(2, '0')}`; };
+
+
+/* ======================= ΚΡΥΠΤΟΓΡΑΦΙΚΟΙ ΚΙΝΗΤΗΡΕΣ ======================= */
+const AB = 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ', N24 = 24;
+const LAT = { A: 'Α', B: 'Β', E: 'Ε', Z: 'Ζ', H: 'Η', I: 'Ι', K: 'Κ', M: 'Μ', N: 'Ν', O: 'Ο', P: 'Ρ', T: 'Τ', Y: 'Υ', X: 'Χ' };
+const NRM = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[ABEZHIKMNOPTYX]/g, c => LAT[c]);
+const LET = s => [...NRM(s)].filter(c => AB.includes(c)).join('');
+const ix = c => AB.indexOf(c);
+const md = (a, n) => ((a % n) + n) % n;
+const UNITS = [1, 5, 7, 11, 13, 17, 19, 23];
+function invMod(a, n) { a = md(a, n); for (let x = 1; x < n; x++) if (md(a * x, n) === 1) return x; return null; }
+function powMod(b, e, n) { let r = 1n, B = BigInt(md(b, n)), E = BigInt(e), M = BigInt(n); while (E > 0n) { if (E & 1n) r = r * B % M; B = B * B % M; E >>= 1n; } return Number(r); }
+const mapLetters = (t, f) => { let k = 0; return [...NRM(t)].map(c => { const i = ix(c); return i < 0 ? c : AB[md(f(i, k++), N24)]; }).join(''); };
+function subPerm(kw) { const seen = []; for (const c of LET(kw)) if (!seen.includes(c)) seen.push(c); let i = seen.length ? (ix(seen[seen.length - 1]) + 1) % N24 : 0; while (seen.length < N24) { const c = AB[i]; if (!seen.includes(c)) seen.push(c); i = (i + 1) % N24; } return seen.join(''); }
+
+const CI = {
+  arith: { n: 'Αριθμοί για γράμματα', card: 'arith', key: 'none', out: 'num',
+    enc: t => NRM(t).split(/\s+/).map(w => [...LET(w)].map(c => ix(c) + 1).join('-')).filter(Boolean).join(' / '),
+    dec: t => String(t).split('/').map(w => (w.match(/\d+/g) || []).map(n => AB[+n - 1] || '?').join('')).join(' ') },
+  polyb: { n: 'Τετράγωνο του Πολύβιου', card: 'polyb', key: 'none', out: 'num',
+    enc: t => NRM(t).split(/\s+/).map(w => [...LET(w)].map(c => { const i = ix(c); return '' + (Math.floor(i / 5) + 1) + (i % 5 + 1); }).join(' ')).filter(Boolean).join(' / '),
+    dec: t => String(t).split('/').map(w => ((w.replace(/\D/g, '')).match(/\d\d/g) || []).map(p => AB[(+p[0] - 1) * 5 + (+p[1] - 1)] || '?').join('')).join(' ') },
+  scyt: { n: 'Σκυτάλη', card: 'skytali', key: 'int', out: 'let',
+    enc: (t, k) => { const p = LET(t); let o = ''; for (let c = 0; c < k; c++) for (let r = c; r < p.length; r += k) o += p[r]; return o; },
+    dec: (t, k) => { const p = LET(t), L = p.length, rows = Math.ceil(L / k), out = Array(L); let pos = 0; for (let c = 0; c < k; c++) for (let r = 0; r < rows; r++) { const i = r * k + c; if (i < L) out[i] = p[pos++]; } return out.join(''); } },
+  caesar: { n: 'Κώδικας του Καίσαρα', card: 'kaisaras', key: 'int', out: 'let',
+    enc: (t, k) => mapLetters(t, i => i + +k), dec: (t, k) => mapLetters(t, i => i - +k) },
+  affine: { n: 'Αφινικός κώδικας', card: 'afiniko', key: 'ab', out: 'let',
+    enc: (t, [a, b]) => mapLetters(t, i => a * i + b), dec: (t, [a, b]) => { const ai = invMod(a, N24); return mapLetters(t, i => ai * (i - b)); } },
+  vig: { n: 'Κώδικας Vigenère', card: 'vigenere', key: 'word', out: 'let',
+    enc: (t, w) => { const K = [...LET(w)].map(ix); return mapLetters(t, (i, k) => i + K[k % K.length]); },
+    dec: (t, w) => { const K = [...LET(w)].map(ix); return mapLetters(t, (i, k) => i - K[k % K.length]); } },
+  sub: { n: 'Αντικατάσταση', card: 'antikatastasi', key: 'word', out: 'let',
+    enc: (t, w) => { const P = subPerm(w); return mapLetters(t, i => ix(P[i])); },
+    dec: (t, w) => { const P = subPerm(w); return mapLetters(t, i => P.indexOf(AB[i])); } }
+};
+const KEYN = { none: '', int: 'κλειδί', ab: 'κλειδί (α, β)', word: 'λέξη-κλειδί' };
+const keyStr = (ci, k) => CI[ci].key === 'ab' ? `α = ${k[0]}, β = ${k[1]}` : CI[ci].key === 'word' ? LET(k) : CI[ci].key === 'int' ? String(k) : '';
+function keyOk(ci, k, pt) { const t = CI[ci].key;
+  if (t === 'none') return true;
+  if (t === 'int') { if (!Number.isInteger(+k)) return 'Το κλειδί πρέπει να είναι ακέραιος.'; if (ci === 'caesar' && (+k < 1 || +k > 23)) return 'Στον Καίσαρα το κλειδί είναι από 1 έως 23.'; if (ci === 'scyt' && (+k < 2 || +k >= LET(pt || '').length)) return 'Στη σκυτάλη το κλειδί είναι από 2 έως το πλήθος των γραμμάτων μείον 1.'; return true; }
+  if (t === 'ab') { if (!Array.isArray(k) || !UNITS.includes(md(+k[0], 24)) || !Number.isInteger(+k[1])) return 'Το α πρέπει να είναι ένα από 1, 5, 7, 11, 13, 17, 19, 23 και το β ακέραιος 0–23.'; return true; }
+  if (t === 'word') return LET(k).length ? true : 'Γράψε μια λέξη-κλειδί με ελληνικά γράμματα.';
+  return true; }
+const encT = (ci, t, k) => CI[ci].enc(t, k), decT = (ci, t, k) => CI[ci].dec(t, k);
+function sameOut(ci, a, b) { if (CI[ci] && CI[ci].out === 'num') { if (ci === 'arith') return (String(a).match(/\d+/g) || []).map(Number).join(',') === (String(b).match(/\d+/g) || []).map(Number).join(','); return String(a).replace(/\D/g, '') === String(b).replace(/\D/g, ''); } return LET(a) === LET(b) && LET(a).length > 0; }
+
+/* συχνότητες (%) γραμμάτων σε ελληνικά κείμενα — ενδεικτικές τιμές */
+const GRF = { 'Α': 12.0, 'Β': .8, 'Γ': 1.8, 'Δ': 1.8, 'Ε': 8.0, 'Ζ': .5, 'Η': 5.0, 'Θ': 1.3, 'Ι': 8.0, 'Κ': 4.2, 'Λ': 2.8, 'Μ': 3.5, 'Ν': 6.5, 'Ξ': .5, 'Ο': 10.0, 'Π': 4.2, 'Ρ': 4.4, 'Σ': 7.5, 'Τ': 8.0, 'Υ': 4.0, 'Φ': .8, 'Χ': 1.2, 'Ψ': .2, 'Ω': 2.0 };
+function freqs(t) { const c = Object.fromEntries([...AB].map(x => [x, 0])); for (const x of LET(t)) c[x]++; return c; }
+const topLetter = t => { const f = freqs(t); return [...AB].reduce((b, x) => f[x] > f[b] ? x : b, 'Α'); };
+function repeats(t, len = 3) { const p = LET(t), pos = {}; for (let i = 0; i + len <= p.length; i++) { const g = p.slice(i, i + len); (pos[g] = pos[g] || []).push(i); } return Object.entries(pos).filter(([, v]) => v.length > 1).map(([g, v]) => ({ g, pos: v, d: v.slice(1).map((x, i) => x - v[i]) })).sort((a, b) => b.pos.length - a.pos.length || a.pos[0] - b.pos[0]); }
+const gcdL = L => L.reduce((a, b) => gcd(a, b), 0);
+function colKey(t, L) { const p = LET(t); let k = ''; for (let c = 0; c < L; c++) { let s = ''; for (let i = c; i < p.length; i += L) s += p[i]; k += AB[md(ix(topLetter(s)) - ix('Α'), N24)]; } return k; }
+
+/* ψηφία ελέγχου */
+const DIG = {
+  ean: { n: 'EAN-13 (barcode)', w: d => d.split('').map((_, i) => i % 2 ? 3 : 1), check: d => { const s = d.split('').reduce((a, x, i) => a + +x * (i % 2 ? 3 : 1), 0); return { s, c: (10 - s % 10) % 10 }; } },
+  isbn10: { n: 'ISBN-10', w: d => d.split('').map((_, i) => 10 - i), check: d => { const s = d.split('').reduce((a, x, i) => a + +x * (10 - i), 0); const c = (11 - s % 11) % 11; return { s, c: c === 10 ? 'Χ' : c }; } },
+  afm: { n: 'ΑΦΜ', w: d => d.split('').map((_, i) => 2 ** (8 - i)), check: d => { const s = d.split('').reduce((a, x, i) => a + +x * 2 ** (8 - i), 0); return { s, c: (s % 11) % 10 }; } },
+  luhn: { n: 'Αλγόριθμος Luhn (κάρτες)', w: d => d.split('').map((_, i) => (d.length - i) % 2 ? 2 : 1), check: d => { let s = 0; d.split('').forEach((x, i) => { let v = +x * ((d.length - i) % 2 ? 2 : 1); if (v > 9) v -= 9; s += v; }); return { s, c: (10 - s % 10) % 10 }; } }
+};
+
+/* ======================= ΣΗΜΕΙΩΜΑΤΑΡΙΟ: ΚΑΡΤΕΣ ======================= */
+const CARDS = {
+  arith: { ico: '🔢', n: 'Αριθμοί για γράμματα', era: 'Παιχνίδι χωρίς ηλικία', how: 'Κάθε γράμμα γίνεται η θέση του στο αλφάβητο: Α = 1, Β = 2, …, Ω = 24.', keys: 'Ουσιαστικά κανένα. Η «μυστική» πληροφορία είναι η σειρά του αλφαβήτου, που την ξέρουν όλοι.', weak: 'Το διαβάζει όποιος ξέρει το αλφάβητο. Μεταμφιέζει το μήνυμα, δεν το κρύβει.', math: 'Αντιστοιχία ένα προς ένα, διάταξη.' },
+  polyb: { ico: '🔲', n: 'Το τετράγωνο του Πολύβιου', era: 'Πολύβιος, 2ος αι. π.Χ.', how: 'Τα 24 γράμματα μπαίνουν σε πλέγμα 5 × 5. Κάθε γράμμα γράφεται με δύο αριθμούς: τη γραμμή και τη στήλη του. Ο Πολύβιος το περιγράφει για σήματα με πυρσούς από λόφο σε λόφο.', keys: 'Η σειρά με την οποία μπαίνουν τα γράμματα στο πλέγμα.', weak: 'Κάθε γράμμα έχει πάντα το ίδιο ζευγάρι αριθμών, οπότε σπάει με ανάλυση συχνοτήτων.', math: 'Συντεταγμένες, διατεταγμένα ζεύγη.' },
+  skytali: { ico: '🪵', n: 'Η σκυτάλη', era: 'Σπάρτη, 5ος αι. π.Χ.', how: 'Μια λωρίδα δέρματος τυλιγόταν γύρω από ράβδο. Ο αποστολέας έγραφε κατά μήκος της ράβδου και ξετύλιγε τη λωρίδα: τα γράμματα έμεναν τα ίδια αλλά άλλαζαν θέση. Στην εφαρμογή γράφουμε σε γραμμές των k γραμμάτων και διαβάζουμε κατά στήλες.', keys: 'Το «πάχος» της ράβδου: πόσα γράμματα χωρούν σε κάθε γραμμή.', weak: 'Τα γράμματα δεν αλλάζουν, αλλάζει μόνο η σειρά τους. Δοκιμάζεις λίγα πάχη και το μήνυμα φανερώνεται.', math: 'Πίνακας γραμμών × στηλών, διαιρέτες.' },
+  kaisaras: { ico: '🏛', n: 'Ο κώδικας του Καίσαρα', era: 'Ιούλιος Καίσαρας, 1ος αι. π.Χ.', how: 'Κάθε γράμμα προχωρά k θέσεις στο αλφάβητο. Μετά το Ω ξαναρχίζεις από το Α, όπως ο δείκτης του ρολογιού μετά το 12.', keys: '24 μετατοπίσεις. Η μία, το 0, δεν κρύβει τίποτα.', weak: 'Τόσο λίγα κλειδιά, που τα δοκιμάζεις όλα σε ένα λεπτό.', math: 'Αριθμητική υπολοίπων: y = (x + k) mod 24.' },
+  afiniko: { ico: '📈', n: 'Ο αφινικός κώδικας', era: 'Γενίκευση του Καίσαρα', how: 'Με Α = 0, Β = 1, …, Ω = 23, το γράμμα της θέσης x πηγαίνει στη θέση y = (α·x + β) mod 24.', keys: 'Το α δεν πρέπει να έχει κοινό διαιρέτη με το 24: 8 επιλογές για το α, 24 για το β, άρα 192 κλειδιά.', weak: 'Δύο γράμματα που ξέρεις πώς κρυπτογραφήθηκαν αρκούν: λύνεις ένα σύστημα δύο εξισώσεων.', math: 'Γραμμική συνάρτηση, ΜΚΔ, αντίστροφος κατά μέτρο.' },
+  vigenere: { ico: '🔑', n: 'Ο κώδικας Vigenère', era: '16ος αι.· άντεξε σχεδόν τρεις αιώνες', how: 'Μια λέξη-κλειδί γράφεται ξανά και ξανά κάτω από το μήνυμα. Κάθε γράμμα μετατοπίζεται όσο δείχνει το γράμμα του κλειδιού από κάτω του (Α = 0, Β = 1, …).', keys: '24^ℓ για κλειδί μήκους ℓ: με ℓ = 5 είναι ήδη πάνω από 7 εκατομμύρια.', weak: 'Το κλειδί επαναλαμβάνεται. Οι επαναλήψεις στο κρυπτοκείμενο προδίδουν το μήκος του.', math: 'Περιοδικότητα, ΜΚΔ, ΕΚΠ.' },
+  antikatastasi: { ico: '🔀', n: 'Η αντικατάσταση', era: 'Από την αρχαιότητα ως τα σημειώματα της τάξης', how: 'Κάθε γράμμα αντικαθίσταται πάντα από το ίδιο άλλο γράμμα, με όποια σειρά θέλουμε. Στην εφαρμογή η σειρά φτιάχνεται από μια λέξη-κλειδί.', keys: '24! ≈ 6,2 · 10²³ σειρές. Πάρα πολλές για να τις δοκιμάσεις.', weak: 'Το Α μένει το πιο συχνό γράμμα, όποια μάσκα κι αν φορέσει.', math: 'Μεταθέσεις, παραγοντικό.' },
+  syxnotites: { ico: '📊', n: 'Η ανάλυση συχνοτήτων', era: 'Αλ-Κίντι, Βαγδάτη, 9ος αι.', how: 'Μετράς πόσες φορές εμφανίζεται κάθε γράμμα στο κρυπτοκείμενο και συγκρίνεις με τις συχνότητες της γλώσσας.', keys: 'Είναι τρόπος επίθεσης, όχι κώδικας.', weak: 'Θέλει αρκετά μεγάλο κείμενο: σε τρεις λέξεις οι συχνότητες λένε λίγα.', math: 'Στατιστική, σχετική συχνότητα, ραβδόγραμμα.' },
+  kasiski: { ico: '🔁', n: 'Η μέθοδος Kasiski', era: 'Friedrich Kasiski, 1863', how: 'Βρίσκεις κομμάτια που επαναλαμβάνονται στο κρυπτοκείμενο του Vigenère. Οι αποστάσεις τους είναι συνήθως πολλαπλάσια του μήκους του κλειδιού.', keys: 'Είναι τρόπος επίθεσης.', weak: 'Θέλει μεγάλο κείμενο με επαναλήψεις.', math: 'Πολλαπλάσια, ΜΚΔ.' },
+  psifio: { ico: '🏷', n: 'Τα ψηφία ελέγχου', era: 'Barcode, ISBN, ΑΦΜ, κάρτες', how: 'Το τελευταίο ψηφίο υπολογίζεται από τα υπόλοιπα. Αν πληκτρολογήσεις ένα ψηφίο λάθος, ο λογαριασμός δεν βγαίνει και το σύστημα το καταλαβαίνει.', keys: 'Δεν κρύβουν τίποτα· προστατεύουν από λάθη.', weak: 'Πιάνουν τα συνηθισμένα λάθη, όχι όλα.', math: 'Διαιρετότητα, υπόλοιπα, σταθμισμένο άθροισμα.' },
+  dh: { ico: '🎨', n: 'Η ανταλλαγή κλειδιού Diffie–Hellman', era: 'Diffie και Hellman, 1976', how: 'Δύο άνθρωποι συμφωνούν σε ένα μυστικό μιλώντας δημόσια. Ο καθένας κρατά ένα δικό του μυστικό και στέλνει μόνο ένα «ανακατεμένο» αποτέλεσμα.', keys: 'Οι ιδιωτικοί εκθέτες a και b.', weak: 'Όποιος βρει το a από το gᵃ mod p, το σπάει. Με αριθμούς εκατοντάδων ψηφίων αυτό σήμερα δεν γίνεται.', math: 'Δυνάμεις, υπόλοιπα, (gᵃ)ᵇ = (gᵇ)ᵃ.' },
+  rsa: { ico: '🔐', n: 'Το RSA', era: 'Rivest, Shamir, Adleman, 1977', how: 'Το δημόσιο κλειδί (n, e) το έχει όποιος θέλει, για να κλειδώνει. Το ιδιωτικό d το έχει μόνο ο κάτοχος, για να ξεκλειδώνει. Το n είναι γινόμενο δύο μεγάλων πρώτων.', keys: 'Το ιδιωτικό d, με e·d mod φ(n) = 1.', weak: 'Αν παραγοντοποιήσεις το n, βρίσκεις το d.', math: 'Πρώτοι αριθμοί, παραγοντοποίηση, αντίστροφος κατά μέτρο.' },
+  kodikoi: { ico: '🛡', n: 'Οι κωδικοί πρόσβασης', era: 'Σήμερα, παντού', how: 'Η αντοχή ενός κωδικού μετριέται με το πλήθος των δυνατών κωδικών: (πλήθος συμβόλων)^(μήκος).', keys: 'Ο ίδιος ο κωδικός.', weak: 'Οι σύντομοι και οι προβλέψιμοι κωδικοί (1234, ημερομηνίες) σπάνε σε δευτερόλεπτα.', math: 'Δυνάμεις, πολλαπλασιαστική αρχή.' }
+};
+const RANKS = [[0, 'Δόκιμος'], [15, 'Κρυπτογράφος'], [45, 'Κρυπταναλυτής'], [90, 'Πράκτορας'], [160, 'Αρχικρυπταναλυτής']];
+
+/* ======================= ΔΡΑΣΤΗΡΙΟΤΗΤΕΣ ======================= */
+const W = w => LET(w).split('').reduce((s, c) => s + ix(c) + 1, 0);
+const EAN = '520123456789', ISB = '960031234', AFMD = '12345678', LUH = '453914880343646';
+const KAS = 'ΣΤΗΝ ΑΡΧΑΙΑ ΑΘΗΝΑ ΤΑ ΠΑΙΔΙΑ ΜΑΘΑΙΝΑΝ ΓΡΑΜΜΑΤΑ ΚΑΙ ΜΑΘΗΜΑΤΙΚΑ ΑΠΟ ΤΟΝ ΓΡΑΜΜΑΤΙΣΤΗ ΚΑΙ ΜΟΥΣΙΚΗ ΑΠΟ ΤΟΝ ΚΙΘΑΡΙΣΤΗ ΤΑ ΠΑΙΔΙΑ ΜΑΘΑΙΝΑΝ ΝΑ ΜΕΤΡΑΝΕ ΜΕ ΤΑ ΔΑΧΤΥΛΑ ΚΑΙ ΜΕ ΤΟΝ ΑΒΑΚΑ ΚΑΙ ΓΙΑ ΤΑ ΠΙΟ ΜΕΓΑΛΑ ΑΘΡΟΙΣΜΑΤΑ ΧΡΗΣΙΜΟΠΟΙΟΥΣΑΝ ΒΟΤΣΑΛΑ ΚΑΘΕ ΒΟΤΣΑΛΟ ΗΤΑΝ ΜΙΑ ΜΟΝΑΔΑ ΤΑ ΠΑΙΔΙΑ ΜΑΘΑΙΝΑΝ ΚΑΙ ΑΣΤΡΟΝΟΜΙΑ ΚΑΙ ΓΕΩΜΕΤΡΙΑ';
+const FRQ = 'Η ΑΛΙΚΗ ΚΑΙ Η ΑΝΑΣΤΑΣΙΑ ΑΓΑΠΑΝΕ ΤΑ ΜΑΘΗΜΑΤΙΚΑ ΚΑΙ ΤΑ ΜΥΣΤΙΚΑ ΜΗΝΥΜΑΤΑ. ΚΑΘΕ ΒΡΑΔΥ ΑΝΤΑΛΛΑΣΣΑΝ ΚΡΥΠΤΟΓΡΑΦΗΜΕΝΑ ΣΗΜΕΙΩΜΑΤΑ ΜΕ ΤΑ ΑΛΛΑ ΠΑΙΔΙΑ ΑΠΟ ΤΗΝ ΤΑΞΗ ΚΑΙ ΚΑΝΕΝΑΣ ΓΟΝΙΟΣ ΔΕΝ ΚΑΤΑΛΑΒΑΙΝΕ ΤΙΠΟΤΑ.';
+const SUBG = 'ΤΑ ΠΑΙΔΙΑ ΤΗΣ ΤΑΞΗΣ ΕΦΤΙΑΞΑΝ ΜΙΑ ΜΥΣΤΙΚΗ ΛΕΣΧΗ. ΚΑΘΕ ΠΑΡΑΣΚΕΥΗ ΑΦΗΝΑΝ ΕΝΑ ΣΗΜΕΙΩΜΑ ΜΕΣΑ ΣΤΗ ΒΙΒΛΙΟΘΗΚΗ ΚΑΙ ΟΠΟΙΟΣ ΤΟ ΔΙΑΒΑΖΕ ΠΡΩΤΟΣ ΚΕΡΔΙΖΕ.';
+const SUBL = 'Ο ΑΛ ΚΙΝΤΙ ΕΓΡΑΨΕ ΣΤΗ ΒΑΓΔΑΤΗ ΕΝΑ ΒΙΒΛΙΟ ΓΙΑ ΤΑ ΚΡΥΠΤΑ ΜΗΝΥΜΑΤΑ. ΕΚΕΙ ΕΞΗΓΕΙ ΟΤΙ ΣΕ ΚΑΘΕ ΓΛΩΣΣΑ ΚΑΠΟΙΑ ΓΡΑΜΜΑΤΑ ΕΜΦΑΝΙΖΟΝΤΑΙ ΠΙΟ ΣΥΧΝΑ ΑΠΟ ΤΑ ΑΛΛΑ ΚΑΙ ΟΤΙ ΑΥΤΟ ΑΡΚΕΙ ΓΙΑ ΝΑ ΣΠΑΣΕΙ ΚΑΝΕΙΣ ΕΝΑ ΜΥΣΤΙΚΟ ΜΗΝΥΜΑ.';
+
+const ACTS = [
+/* ---------------- ΜΟΥΣΕΙΟ · ΔΗΜΟΤΙΚΟ ---------------- */
+{ id: 'md1', sec: 'm', lv: 'D', card: 'arith', title: 'Αριθμοί για γράμματα', intro: 'Ο πιο απλός κώδικας: κάθε γράμμα γίνεται η θέση του στο αλφάβητο. Το Α είναι το 1, το Ω το 24. Ο πίνακας από κάτω θα σε βοηθήσει.', items: [
+  { t: 'dec', ci: 'arith', pt: 'ΚΑΛΗ ΑΡΧΗ', tool: 'numtab', q: 'Ο Νίκος σου άφησε ένα σημείωμα με αριθμούς. Κάθε αριθμός είναι ένα γράμμα και η κάθετη γραμμή / χωρίζει τις λέξεις. Τι γράφει;', h: ['Ξεκίνα από τον πρώτο αριθμό: το 10 είναι το δέκατο γράμμα.', 'Το 10 είναι το Κ και το 1 το Α.'] },
+  { t: 'enc', ci: 'arith', pt: 'ΜΥΣΤΙΚΟ', tool: 'numtab', q: 'Γράψε τη λέξη ΜΥΣΤΙΚΟ με αριθμούς. Χώρισέ τους με κενό ή παύλα.', h: ['Το Μ είναι το 12ο γράμμα.'] },
+  { t: 'num', ans: W('ΓΑΤΑ'), tool: 'numtab', q: 'Πρόσθεσε τους αριθμούς των γραμμάτων της λέξης ΓΑΤΑ. Πόσο βγαίνει;', h: ['Γ = 3, Α = 1. Βρες το Τ στον πίνακα.', 'Το Τ είναι το 19. Τώρα πρόσθεσε 3 + 1 + 19 + 1.'] },
+  { t: 'mcq', q: 'Γιατί αυτός ο κώδικας δεν κρατά καλά ένα μυστικό;', o: ['Γιατί όποιος ξέρει τη σειρά του αλφαβήτου τον διαβάζει αμέσως.', 'Γιατί οι αριθμοί είναι πολύ μεγάλοι.', 'Γιατί δεν γράφονται όλα τα γράμματα.'], why: ['', 'Οι αριθμοί φτάνουν μόνο ως το 24. Το πρόβλημα είναι αλλού: δεν υπάρχει μυστικό κλειδί.', 'Γράφονται όλα, από το 1 ως το 24.'] } ] },
+{ id: 'md2', sec: 'm', lv: 'D', card: 'polyb', title: 'Το τετράγωνο του Πολύβιου', intro: 'Ο Πολύβιος έβαλε τα γράμματα σε ένα τετράγωνο 5 × 5. Κάθε γράμμα γράφεται με δύο αριθμούς: πρώτα τη γραμμή, μετά τη στήλη. Έτσι μπορούσες να στείλεις μήνυμα με πυρσούς: τόσοι πυρσοί αριστερά, τόσοι δεξιά.', items: [
+  { t: 'dec', ci: 'polyb', pt: 'ΦΩΤΙΑ ΣΤΟ ΛΟΦΟ', tool: 'polyb', q: 'Ένας φρουρός είδε αυτά τα σήματα. Κάθε ζευγάρι είναι γραμμή και στήλη. Τι λένε;', h: ['Το 51 σημαίνει γραμμή 5, στήλη 1.', 'Το 51 είναι το Φ.'] },
+  { t: 'enc', ci: 'polyb', pt: 'ΣΠΑΡΤΗ', tool: 'polyb', q: 'Στείλε σήμα με τη λέξη ΣΠΑΡΤΗ. Γράψε ένα ζευγάρι αριθμών για κάθε γράμμα.', h: ['Το Σ είναι στη γραμμή 4, στήλη 3: γράφεις 43.'] },
+  { t: 'num', ans: 1, tool: 'polyb', q: 'Το τετράγωνο έχει 5 × 5 = 25 κελιά και το αλφάβητό μας 24 γράμματα. Πόσα κελιά μένουν άδεια;', h: ['25 − 24 = ;'] } ] },
+{ id: 'md3', sec: 'm', lv: 'D', card: 'skytali', title: 'Η σκυτάλη των Σπαρτιατών', intro: 'Οι Σπαρτιάτες τύλιγαν μια λωρίδα γύρω από μια ράβδο. Εδώ η «ράβδος» είναι ένας πίνακας: γράφουμε το μήνυμα σε γραμμές με τόσα γράμματα όσο το κλειδί και το διαβάζουμε στήλη στήλη. Με τον μετρητή του εργαλείου αλλάζεις το πάχος της ράβδου.', items: [
+  { t: 'dec', ci: 'scyt', key: 3, pt: 'ΟΙ ΑΘΗΝΑΙΟΙ ΕΡΧΟΝΤΑΙ', tool: 'scyt', q: 'Ένας αγγελιοφόρος έφερε αυτή τη λωρίδα. Η ράβδος της Σπάρτης έχει πάχος 3. Βάλε το 3 στο εργαλείο και διάβασε τις γραμμές. Τι λέει το μήνυμα;', h: ['Βάλε 3 στον μετρητή και διάβασε τις γραμμές από αριστερά προς τα δεξιά, τη μία μετά την άλλη.'] },
+  { t: 'enc', ci: 'scyt', key: 4, pt: 'ΦΥΓΕΤΕ ΤΩΡΑ', tool: 'scytenc', q: 'Κρύψε το μήνυμα ΦΥΓΕΤΕ ΤΩΡΑ με ράβδο πάχους 4. Γράψε τα γράμματα σε γραμμές των 4 και διάβασέ τα κατά στήλες, από πάνω προς τα κάτω.', h: ['Οι γραμμές είναι ΦΥΓΕ, ΤΕΤΩ, ΡΑ.', 'Η πρώτη στήλη είναι Φ, Τ, Ρ.'] },
+  { t: 'num', ans: 4, q: 'Ένα μήνυμα έχει 12 γράμματα. Θέλουμε όλες οι γραμμές να γεμίζουν ακριβώς. Πόσα πάχη ράβδου, από 2 έως 11, το πετυχαίνουν;', h: ['Το πάχος πρέπει να διαιρεί το 12.', 'Οι διαιρέτες του 12 είναι 1, 2, 3, 4, 6, 12. Κράτα όσους είναι από 2 έως 11.'] } ] },
+{ id: 'md4', sec: 'm', lv: 'D', card: 'kaisaras', title: 'Ο Καίσαρας με κλειδί 3', intro: 'Ο Ιούλιος Καίσαρας έγραφε στους στρατηγούς του μετακινώντας κάθε γράμμα τρεις θέσεις μπροστά: το Α γινόταν Δ, το Β γινόταν Ε. Μετά το Ω ξαναρχίζεις από το Α. Με τη λωρίδα του εργαλείου βλέπεις ποιο γράμμα πάει πού.', items: [
+  { t: 'dec', ci: 'caesar', key: 3, pt: 'ΗΡΘΑ ΕΙΔΑ ΝΙΚΗΣΑ', tool: 'strip', q: 'Ένα μήνυμα του Καίσαρα, κλειδωμένο με κλειδί 3. Για να το διαβάσεις, πήγαινε κάθε γράμμα τρεις θέσεις πίσω. Τι λέει;', h: ['Βάλε τη λωρίδα στο 3. Βρες το γράμμα του μηνύματος στην κάτω σειρά και δες τι έχει από πάνω.', 'Το Κ γίνεται Η.'] },
+  { t: 'enc', ci: 'caesar', key: 3, pt: 'ΡΩΜΗ', tool: 'strip', q: 'Κλείδωσε τη λέξη ΡΩΜΗ με κλειδί 3.', h: ['Το Ω είναι το τελευταίο γράμμα. Τρεις θέσεις μπροστά: Α, Β, Γ.'] },
+  { t: 'mcq', q: 'Με κλειδί 3, σε ποιο γράμμα πάει το Ψ;', o: ['Β', 'Ω', 'Α', 'Γ'], why: ['', 'Το Ω είναι μόνο μία θέση μετά το Ψ.', 'Μέτρα ξανά: Ψ → Ω → Α → Β.', 'Πήγες μία θέση παραπάνω.'] },
+  { t: 'num', ans: 21, tool: 'strip', q: 'Θέλεις να ξεκλειδώσεις πηγαίνοντας μόνο μπροστά. Πόσες θέσεις μπροστά ακυρώνουν τις 3 του Καίσαρα;', h: ['Αν πας 3 μπροστά και μετά άλλες τόσες, ώστε να κάνεις έναν ολόκληρο γύρο, γυρνάς εκεί που ξεκίνησες.', 'Ένας γύρος είναι 24 θέσεις.'] } ] },
+{ id: 'md5', sec: 'm', lv: 'D', card: 'kaisaras', title: 'Σπάσε τον Καίσαρα', intro: 'Τώρα δεν σου λέει κανείς το κλειδί. Ο Καίσαρας όμως έχει πολύ λίγα κλειδιά. Το εργαλείο σου δείχνει όλες τις δυνατές μετατοπίσεις. Βρες ποια βγάζει νόημα.', items: [
+  { t: 'brk', ci: 'caesar', key: 7, pt: 'ΤΟ ΚΛΕΙΔΙ ΕΙΝΑΙ ΚΑΤΩ ΑΠΟ ΤΟ ΧΑΛΙ', ask: 'key', tool: 'brute', q: 'Βρες με ποιο κλειδί κλειδώθηκε αυτό το μήνυμα.', h: ['Κοίτα τις γραμμές του εργαλείου μία μία. Μόνο μία μοιάζει με ελληνικά.'] },
+  { t: 'brk', ci: 'caesar', key: 11, pt: 'ΣΥΝΑΝΤΗΣΗ ΣΤΗΝ ΠΛΑΤΕΙΑ ΣΤΙΣ ΠΕΝΤΕ', ask: 'pt', tool: 'brute', q: 'Ένα δεύτερο μήνυμα, με άλλο κλειδί. Τι λέει;', h: ['Ψάξε στη λίστα τη γραμμή που διαβάζεται.'] },
+  { t: 'num', ans: 24, q: 'Πόσα διαφορετικά κλειδιά έχει ο Καίσαρας με το ελληνικό αλφάβητο, αν μετρήσουμε και το 0;', h: ['Από το 0 ως το 23.'] } ] },
+
+/* ---------------- ΜΟΥΣΕΙΟ · ΓΥΜΝΑΣΙΟ ---------------- */
+{ id: 'mg1', sec: 'm', lv: 'G', card: 'kaisaras', title: 'Ο Καίσαρας και το ρολόι', intro: 'Ας αριθμήσουμε τα γράμματα από το 0: Α = 0, Β = 1, …, Ω = 23. Ο Καίσαρας με κλειδί k στέλνει το x στο (x + k) mod 24: το υπόλοιπο της διαίρεσης με το 24. Σαν ρολόι με 24 θέσεις.', items: [
+  { t: 'num', ans: 2, tool: 'clock', q: 'Το Χ είναι στη θέση 21. Σε ποια θέση πάει με κλειδί 5;', h: ['21 + 5 = 26. Όμως το ρολόι έχει μόνο 24 θέσεις.', 'Το 26 mod 24 είναι το υπόλοιπο της διαίρεσης 26 : 24.'] },
+  { t: 'num', ans: 4, q: 'Πόσο κάνει 100 mod 24;', h: ['Πόσες φορές χωράει το 24 στο 100; Τι περισσεύει;'] },
+  { t: 'enc', ci: 'caesar', key: 10, pt: 'ΚΥΚΛΟΣ', tool: 'strip', q: 'Κλείδωσε τη λέξη ΚΥΚΛΟΣ με κλειδί 10.', h: ['Το Κ (9) πάει στη θέση 19, δηλαδή στο Υ.'] },
+  { t: 'dec', ci: 'caesar', key: 17, pt: 'ΤΟ ΡΟΛΟΙ ΓΥΡΙΖΕΙ', tool: 'strip', q: 'Ξεκλείδωσε το μήνυμα. Κλειδώθηκε με κλειδί 17.', h: ['Πήγαινε 17 θέσεις πίσω, ή αλλιώς 7 μπροστά.'] } ] },
+{ id: 'mg2', sec: 'm', lv: 'G', card: 'skytali', title: 'Σκυτάλη χωρίς ράβδο', intro: 'Έπιασες μια λωρίδα, αλλά δεν έχεις τη ράβδο. Η σκυτάλη μόνο ανακατεύει τα γράμματα, άρα αρκεί να δοκιμάσεις πάχη. Ποια όμως αξίζει να δοκιμάσεις πρώτα;', items: [
+  { t: 'num', ans: 4, q: 'Η λωρίδα έχει 20 γράμματα και ξέρεις ότι όλες οι γραμμές γέμισαν ακριβώς. Πόσα πάχη από 2 έως 19 είναι δυνατά;', h: ['Το πάχος διαιρεί το 20.', 'Διαιρέτες του 20: 1, 2, 4, 5, 10, 20.'] },
+  { t: 'brk', ci: 'scyt', key: 5, pt: 'ΣΤΕΙΛΤΕ ΝΕΡΟ ΚΑΙ ΨΩΜΙ ΣΤΟ ΛΟΦΟ', ask: 'pt', tool: 'scyt', q: 'Τι λέει αυτή η λωρίδα; Δοκίμασε πάχη με το εργαλείο.', h: ['Μέτρησε πρώτα τα γράμματα της λωρίδας: είναι 25.', 'Δοκίμασε τον διαιρέτη 5.'] },
+  { t: 'mcq', q: 'Τι αλλάζει η σκυτάλη στο μήνυμα;', o: ['Μόνο τη σειρά των γραμμάτων.', 'Κάθε γράμμα σε άλλο γράμμα.', 'Και τα δύο.'], why: ['', 'Αυτό κάνει ο Καίσαρας. Μέτρησε: η λωρίδα έχει ακριβώς τα ίδια γράμματα με το μήνυμα.', 'Τα γράμματα της λωρίδας είναι ακριβώς τα ίδια με του μηνύματος, απλώς ανακατεμένα.'] } ] },
+{ id: 'mg3', sec: 'm', lv: 'G', card: 'afiniko', title: 'Ο αφινικός κώδικας', intro: 'Ο Καίσαρας προσθέτει. Ο αφινικός κώδικας πρώτα πολλαπλασιάζει και μετά προσθέτει: y = (α·x + β) mod 24. Είναι μια γραμμική συνάρτηση πάνω σε ρολόι.', items: [
+  { t: 'num', ans: 13, tool: 'clock', q: 'Με α = 5 και β = 2, σε ποια θέση πάει το Θ (θέση 7);', h: ['5 · 7 + 2 = 37.', '37 mod 24 = ;'] },
+  { t: 'enc', ci: 'affine', key: [5, 2], pt: 'ΑΛΓΕΒΡΑ', tool: 'affine', q: 'Κλείδωσε τη λέξη ΑΛΓΕΒΡΑ με α = 5, β = 2.', h: ['Το Α (0) πάει στο 5 · 0 + 2 = 2, δηλαδή στο Γ.'] },
+  { t: 'mcq', tool: 'affine', q: 'Γιατί το α = 4 δεν κάνει για κλειδί; Δοκίμασέ το στο εργαλείο.', o: ['Το 4 και το 24 έχουν κοινό διαιρέτη, οπότε διαφορετικά γράμματα πέφτουν στο ίδιο.', 'Γιατί το 4 είναι άρτιος και ο κώδικας θέλει περιττούς.', 'Γιατί βγαίνουν πολύ μεγάλοι αριθμοί.'], why: ['', 'Κοντά πέφτεις. Όμως και το α = 3 χαλάει, και είναι περιττός. Τι κοινό έχουν το 3 και το 4 με το 24;', 'Το mod 24 τους μικραίνει πάντα. Το πρόβλημα είναι ότι δύο γράμματα γίνονται το ίδιο.'] },
+  { t: 'num', ans: 8, q: 'Πόσες τιμές του α από 1 έως 23 δεν έχουν κοινό διαιρέτη (πέρα από το 1) με το 24;', h: ['Το 24 = 2³ · 3. Διώξε τους άρτιους και τα πολλαπλάσια του 3.'] } ] },
+{ id: 'mg4', sec: 'm', lv: 'G', card: 'syxnotites', title: 'Η ανάλυση συχνοτήτων', intro: 'Τον 9ο αιώνα, ο Αλ-Κίντι στη Βαγδάτη πρόσεξε ότι σε κάθε γλώσσα μερικά γράμματα εμφανίζονται πολύ πιο συχνά από άλλα. Στα ελληνικά το Α είναι πρωταθλητής. Αυτό το μήνυμα κλειδώθηκε με Καίσαρα. Μέτρησε.', items: [
+  { t: 'word', ans: topLetter(encT('caesar', FRQ, 9)), ci: 'caesar', key: 9, pt: FRQ, show: true, tool: 'freq', q: 'Ποιο γράμμα εμφανίζεται πιο συχνά στο κρυπτοκείμενο;', h: ['Κοίτα την ψηλότερη μπάρα του ραβδογράμματος.'] },
+  { t: 'num', ans: 9, ci: 'caesar', key: 9, pt: FRQ, show: true, tool: 'strip', q: 'Ας υποθέσουμε ότι αυτό το γράμμα είναι στην πραγματικότητα το Α. Ποιο είναι τότε το κλειδί;', h: ['Το Α είναι στη θέση 0. Σε ποια θέση είναι το γράμμα που βρήκες;'] },
+  { t: 'brk', ci: 'caesar', key: 9, pt: FRQ, ask: 'pt', tool: 'strip', q: 'Ξεκλείδωσε τώρα όλο το μήνυμα. Γράψε τουλάχιστον την πρώτη πρόταση, ως την πρώτη τελεία.', part: 'Η ΑΛΙΚΗ ΚΑΙ Η ΑΝΑΣΤΑΣΙΑ ΑΓΑΠΑΝΕ ΤΑ ΜΑΘΗΜΑΤΙΚΑ ΚΑΙ ΤΑ ΜΥΣΤΙΚΑ ΜΗΝΥΜΑΤΑ', h: ['Βάλε τη λωρίδα στο κλειδί που βρήκες.'] } ] },
+{ id: 'mg5', sec: 'm', lv: 'G', card: 'antikatastasi', title: 'Η αντικατάσταση', intro: 'Εδώ κάθε γράμμα έχει γίνει ένα άλλο, χωρίς κανόνα μετατόπισης. Δεν δοκιμάζεις κλειδιά· σκέφτεσαι. Μερικά γράμματα σου τα δίνουμε. Γράψε τις μαντεψιές σου στον πίνακα και δες το μήνυμα να ξεκαθαρίζει.', items: [
+  { t: 'sub', ci: 'sub', key: 'ΜΥΣΤΙΚΟ', pt: SUBG, give: 'ΑΙΤΗΣ', tool: 'freq', q: 'Σπάσε το μήνυμα της μυστικής λέσχης. Τα πράσινα γράμματα είναι σίγουρα.', h: ['Ψάξε λέξεις με δύο γράμματα: «ΤΑ», «ΤΟ», «ΝΑ».', 'Η λέξη πριν από το «ΛΕΣΧΗ» είναι «ΜΥΣΤΙΚΗ».'] },
+  { t: 'mcq', q: 'Με πόσους τρόπους μπορούν να ανακατευτούν τα 24 γράμματα;', o: ['24! = 24 · 23 · 22 · … · 2 · 1, περίπου 6 · 10²³', '24 · 24 = 576', '24 · 2 = 48'], why: ['', 'Αυτό θα ίσχυε αν δύο γράμματα μπορούσαν να γίνουν το ίδιο. Εδώ, αφού διαλέξεις για το Α, μένουν 23 επιλογές για το Β.', 'Πολύ λίγα. Για το Α έχεις 24 επιλογές, για το Β 23, για το Γ 22…'] },
+  { t: 'mcq', q: 'Αφού τα κλειδιά είναι τόσα πολλά, πώς το έσπασες;', o: ['Με τις συχνότητες και τις μικρές λέξεις: η γλώσσα κρατά τα «αποτυπώματά» της.', 'Δοκίμασα όλα τα κλειδιά.', 'Με τύχη.'], why: ['', 'Με ένα δισεκατομμύριο δοκιμές το δευτερόλεπτο θα χρειαζόσουν πάνω από δέκα εκατομμύρια χρόνια.', 'Η τύχη δεν φτάνει για 6 · 10²³ κλειδιά. Κάτι άλλο σε βοήθησε.'] } ] },
+{ id: 'mg6', sec: 'm', lv: 'G', card: 'vigenere', title: 'Ο κώδικας Vigenère', intro: 'Ο Καίσαρας έχει ένα κλειδί για όλα τα γράμματα. Ο Vigenère έχει μια λέξη-κλειδί που επαναλαμβάνεται: κάθε γράμμα του μηνύματος μετατοπίζεται όσο το γράμμα του κλειδιού από κάτω του (Α = 0, Β = 1, Γ = 2…).', items: [
+  { t: 'dec', ci: 'vig', key: 'ΓΗ', pt: 'ΠΑΜΕ ΑΥΡΙΟ ΣΤΟ ΜΟΥΣΕΙΟ', tool: 'vig', q: 'Ξεκλείδωσε το μήνυμα με κλειδί ΓΗ. Το Γ σημαίνει 2 θέσεις πίσω, το Η 6 θέσεις πίσω, και ξανά από την αρχή.', h: ['Το εργαλείο δείχνει ποιο γράμμα του κλειδιού πέφτει κάτω από κάθε γράμμα.', 'Το πρώτο γράμμα πάει 2 πίσω, το δεύτερο 6 πίσω, το τρίτο 2 πίσω…'] },
+  { t: 'enc', ci: 'vig', key: 'ΓΗ', pt: 'ΜΑΘΗΜΑ', tool: 'vig', q: 'Κλείδωσε τη λέξη ΜΑΘΗΜΑ με κλειδί ΓΗ.', h: ['Μ + 2 = Ξ, Α + 6 = Η…'] },
+  { t: 'mcq', q: 'Στον Vigenère, το ίδιο γράμμα του μηνύματος γίνεται πάντα το ίδιο γράμμα;', o: ['Όχι. Εξαρτάται από το γράμμα του κλειδιού που πέφτει από κάτω του.', 'Ναι, όπως στον Καίσαρα.'], why: ['', 'Κοίτα το ΜΑΘΗΜΑ: τα δύο Α έγιναν διαφορετικά γράμματα.'] },
+  { t: 'num', ans: 13824, q: 'Πόσα διαφορετικά κλειδιά Vigenère με τρία γράμματα υπάρχουν;', h: ['24 επιλογές για κάθε γράμμα.', '24 · 24 · 24 = ;'] } ] },
+
+/* ---------------- ΜΟΥΣΕΙΟ · ΛΥΚΕΙΟ ---------------- */
+{ id: 'ml1', sec: 'm', lv: 'L', card: 'afiniko', title: 'Σπάσε τον αφινικό', intro: 'Ο αφινικός κώδικας έχει 192 κλειδιά. Δεν χρειάζεται να τα δοκιμάσεις: αρκούν δύο γράμματα που ξέρεις τι έγιναν. Από εκεί και πέρα, άλγεβρα.', items: [
+  { t: 'num', ans: 192, q: 'Πόσα κλειδιά (α, β) έχει ο αφινικός κώδικας με 24 γράμματα;', h: ['Το α παίρνει 8 τιμές (όσες δεν έχουν κοινό διαιρέτη με το 24).', 'Το β παίρνει 24 τιμές.'] },
+  { t: 'num', ans: 7, tool: 'modcalc', q: 'Μάθαμε ότι το Α (0) έγινε Δ (3) και το Β (1) έγινε Λ (10). Δηλαδή α·0 + β ≡ 3 και α·1 + β ≡ 10 (mod 24). Πόσο είναι το α;', h: ['Από την πρώτη εξίσωση, β = 3.', 'Αφαίρεσε: α ≡ 10 − 3.'] },
+  { t: 'num', ans: 7, tool: 'modcalc', q: 'Για να ξεκλειδώσεις χρειάζεσαι τον αντίστροφο του α = 7 mod 24: τον x από 1 έως 23 με 7·x mod 24 = 1. Ποιος είναι;', h: ['Δοκίμασε: 7 · 7 = 49.', 'Κάθε α που επιτρέπεται εδώ είναι αντίστροφος του εαυτού του. Το βλέπεις;'] },
+  { t: 'dec', ci: 'affine', key: [7, 3], pt: 'Η ΑΛΓΕΒΡΑ ΑΝΟΙΓΕΙ ΚΑΙ ΚΛΕΙΔΑΡΙΕΣ', tool: 'affine', q: 'Ξεκλείδωσε τώρα το μήνυμα με το κλειδί που βρήκες (α = 7, β = 3).', h: ['x = 7 · (y − 3) mod 24.', 'Το εργαλείο δείχνει τον πίνακα: βρες κάθε γράμμα στην κάτω σειρά.'] } ] },
+{ id: 'ml2', sec: 'm', lv: 'L', card: 'kasiski', title: 'Ο Vigenère σπάει: Kasiski', intro: 'Τον Vigenère τον έλεγαν «άσπαστο κώδικα». Το 1863 ο Kasiski έδειξε πώς σπάει: όταν μια λέξη του μηνύματος ξαναπέφτει κάτω από το ίδιο κομμάτι του κλειδιού, το κρυπτοκείμενο επαναλαμβάνεται. Οι αποστάσεις προδίδουν το μήκος του κλειδιού.', items: [
+  { t: 'num', ans: 4, ci: 'vig', key: 'ΛΥΚΟ', pt: KAS, show: true, tool: 'kasiski', q: 'Δες τις τριάδες γραμμάτων που επαναλαμβάνονται και τις αποστάσεις τους. Ποιος είναι ο μεγαλύτερος αριθμός που διαιρεί όλες τις αποστάσεις; Αυτό είναι το πιθανότερο μήκος του κλειδιού.', h: ['Οι αποστάσεις είναι πολλαπλάσια του μήκους του κλειδιού.', 'Κοίτα τον πίνακα «διαιρεί πόσες αποστάσεις»: ποιος είναι ο μεγαλύτερος αριθμός που τις διαιρεί όλες;'] },
+  { t: 'word', ans: 'ΛΥΚΟ', ci: 'vig', key: 'ΛΥΚΟ', pt: KAS, show: true, tool: 'vigcols', q: 'Χώρισε το κρυπτοκείμενο σε τόσες στήλες όσο το μήκος του κλειδιού. Κάθε στήλη είναι ένας απλός Καίσαρας. Αν το πιο συχνό γράμμα κάθε στήλης είναι το Α, ποια είναι η λέξη-κλειδί;', h: ['Βάλε το μήκος που βρήκες στο εργαλείο.', 'Σε κάθε στήλη, η μετατόπιση από το Α στο πιο συχνό γράμμα δίνει ένα γράμμα του κλειδιού.'] },
+  { t: 'brk', ci: 'vig', key: 'ΛΥΚΟ', pt: KAS, ask: 'pt', tool: 'vig', q: 'Ξεκλείδωσε το μήνυμα. Γράψε τουλάχιστον τις πρώτες έξι λέξεις.', part: 'ΣΤΗΝ ΑΡΧΑΙΑ ΑΘΗΝΑ ΤΑ ΠΑΙΔΙΑ ΜΑΘΑΙΝΑΝ', h: ['Βάλε το κλειδί στο εργαλείο.'] } ] },
+{ id: 'ml3', sec: 'm', lv: 'L', card: 'antikatastasi', title: 'Η μεγάλη αντικατάσταση', intro: 'Ένα μεγαλύτερο μήνυμα, πιο λίγα δοσμένα γράμματα. Είσαι μόνος με τις συχνότητες, τις μικρές λέξεις και τις καταλήξεις. Και το μήνυμα, κατά σύμπτωση, μιλάει γι\' αυτόν που το έκανε πρώτος.', items: [
+  { t: 'sub', ci: 'sub', key: 'ΠΥΘΑΓΟΡΑΣ', pt: SUBL, give: 'ΑΤ', tool: 'freq', q: 'Σπάσε το μήνυμα. Δίνονται μόνο το Α και το Τ.', h: ['Οι λέξεις του ενός γράμματος είναι σχεδόν πάντα «Ο» ή «Η».', 'Οι καταλήξεις -ΑΤΑ, -ΟΣ, -ΕΙ επαναλαμβάνονται.', 'Η δεύτερη και η τρίτη λέξη είναι το όνομα ενός Άραβα επιστήμονα του 9ου αιώνα.'] },
+  { t: 'num', ans: 24, q: 'Πόσα ψηφία έχει ο αριθμός 24! = 620448401733239439360000;', h: ['Μέτρησέ τα σε ομάδες των τριών.'] },
+  { t: 'mcq', q: 'Ποιο είναι το δίδαγμα της αντικατάστασης για όποιον φτιάχνει κώδικες;', o: ['Πολλά κλειδιά δεν αρκούν: ο κώδικας πρέπει να σβήνει και τα στατιστικά ίχνη της γλώσσας.', 'Αρκεί να έχεις πάνω από ένα εκατομμύριο κλειδιά.', 'Οι μεγάλοι αριθμοί κάνουν πάντα έναν κώδικα ασφαλή.'], why: ['', 'Η αντικατάσταση έχει 6 · 10²³ κλειδιά και μόλις την έσπασες με το χέρι.', 'Την έσπασες χωρίς να δοκιμάσεις κανένα από τα 6 · 10²³ κλειδιά.'] } ] },
+{ id: 'ml4', sec: 'm', lv: 'L', card: 'kaisaras', title: 'Δύο κλειδαριές στη σειρά', intro: 'Αν κλειδώσεις δύο φορές, γίνεσαι πιο ασφαλής; Η απάντηση κρύβεται στην αριθμητική υπολοίπων.', items: [
+  { t: 'num', ans: 16, tool: 'clock', q: 'Κλειδώνεις με Καίσαρα κλειδί 5 και μετά ξανά με κλειδί 11. Ποιο ένα κλειδί κάνει την ίδια δουλειά;', h: ['Πρώτα +5, μετά +11.'] },
+  { t: 'num', ans: 11, tool: 'clock', q: 'Και με κλειδί 15 και μετά 20;', h: ['15 + 20 = 35. Είμαστε σε ρολόι 24 θέσεων.'] },
+  { t: 'num', ans: 1, tool: 'modcalc', q: 'Αφινικός με α = 5, β = 0, εφαρμοσμένος δύο φορές: το x γίνεται 5·(5·x) = 25·x mod 24. Με ποιο α ισοδυναμεί;', h: ['25 mod 24 = ;', 'Τι κάνει ο αφινικός με α = 1 και β = 0;'] },
+  { t: 'mcq', q: 'Τι δείχνουν τα παραπάνω για τον διπλό Καίσαρα;', o: ['Δύο Καίσαρες κάνουν πάλι έναν Καίσαρα: ο εχθρός ψάχνει ξανά ανάμεσα σε 24 κλειδιά.', 'Ο διπλός Καίσαρας έχει 24 · 24 = 576 κλειδιά, άρα είναι πολύ πιο ασφαλής.'], why: ['', 'Τα ζευγάρια κλειδιών είναι 576, όμως δίνουν μόνο 24 διαφορετικά αποτελέσματα.'] } ] },
+
+/* ---------------- ΣΗΜΕΡΑ · ΔΗΜΟΤΙΚΟ ---------------- */
+{ id: 'sd1', sec: 's', lv: 'D', card: 'psifio', title: 'Το barcode που ελέγχει τον εαυτό του', intro: 'Κάτω από κάθε barcode υπάρχουν 13 ψηφία. Τα 12 πρώτα λένε ποιο είναι το προϊόν. Το 13ο είναι ψηφίο ελέγχου: υπολογίζεται από τα άλλα, για να «πιάνει» το ταμείο τα λάθη.', items: [
+  { t: 'num', ans: DIG.ean.check(EAN).s, tool: 'digits', tp: { k: 'ean', d: EAN }, q: `Πολλαπλασίασε κάθε ψηφίο του ${EAN} με το βάρος του από κάτω (1, 3, 1, 3, …) και πρόσθεσε τα γινόμενα. Τι βγαίνει;`, h: ['Ξεκίνα: 5·1 + 2·3 + 0·1 + 1·3 + …'] },
+  { t: 'num', ans: DIG.ean.check(EAN).c, tool: 'digits', tp: { k: 'ean', d: EAN }, q: 'Το ψηφίο ελέγχου είναι ο αριθμός που πρέπει να προσθέσεις στο άθροισμα για να φτάσεις στην επόμενη δεκάδα. Ποιο είναι;', h: ['Αν το άθροισμα ήταν 87, θα πρόσθετες 3 για να φτάσεις στο 90.'] },
+  { t: 'mcq', q: 'Η ταμίας πληκτρολόγησε κατά λάθος ένα ψηφίο διαφορετικό. Τι γίνεται;', o: ['Το άθροισμα αλλάζει, το ψηφίο ελέγχου δεν ταιριάζει και το ταμείο χτυπάει λάθος.', 'Τίποτα, το ταμείο δεν το καταλαβαίνει.', 'Το προϊόν γίνεται δωρεάν.'], why: ['', 'Γι\' αυτό ακριβώς υπάρχει το 13ο ψηφίο.', 'Δυστυχώς όχι.'] } ] },
+{ id: 'sd2', sec: 's', lv: 'D', card: 'dh', title: 'Το μυστικό χρώμα', intro: 'Η Άννα και ο Βασίλης θέλουν να έχουν το ίδιο μυστικό χρώμα. Όλα όσα στέλνουν τα βλέπει ένας κατάσκοπος. Το κόλπο: όταν ανακατέψεις μπογιές, είναι εύκολο, αλλά να τις ξεχωρίσεις ξανά είναι σχεδόν αδύνατο.', items: [
+  { t: 'mcq', tool: 'paint', q: 'Ξεκινούν με ένα κοινό χρώμα, το κίτρινο, που το ξέρουν όλοι. Η Άννα κρατά κρυφό το κόκκινο. Τι στέλνει στον Βασίλη;', o: ['Το μείγμα κίτρινου και κόκκινου (πορτοκαλί).', 'Σκέτο το κόκκινο.', 'Σκέτο το κίτρινο.'], why: ['', 'Τότε ο κατάσκοπος θα μάθαινε το μυστικό της.', 'Αυτό το ξέρουν ήδη όλοι· δεν βοηθάει.'] },
+  { t: 'mcq', tool: 'paint', q: 'Ο Βασίλης κάνει το ίδιο με το κρυφό μπλε του και στέλνει πράσινο. Ο καθένας ρίχνει στο μείγμα του άλλου το δικό του κρυφό χρώμα. Τι παίρνουν;', o: ['Το ίδιο χρώμα: κίτρινο + κόκκινο + μπλε.', 'Διαφορετικά χρώματα.'], why: ['', 'Κοίτα τι έχει μέσα το καθένα: και τα δύο έχουν κίτρινο, κόκκινο και μπλε.'] },
+  { t: 'mcq', tool: 'paint', q: 'Ο κατάσκοπος είδε το κίτρινο, το πορτοκαλί και το πράσινο. Γιατί δεν φτιάχνει το μυστικό χρώμα;', o: ['Δεν μπορεί να ξεχωρίσει το κόκκινο από το πορτοκαλί ή το μπλε από το πράσινο.', 'Γιατί δεν έχει μπογιές.', 'Μπορεί, αν ανακατέψει πορτοκαλί και πράσινο.'], why: ['', 'Και με μπογιές δεν θα τα κατάφερνε.', 'Τότε θα είχε δύο φορές κίτρινο: άλλο χρώμα.'] } ] },
+{ id: 'sd3', sec: 's', lv: 'D', card: 'kodikoi', title: 'Το PIN του κινητού', intro: 'Ένα PIN με 4 ψηφία μοιάζει ασφαλές. Πόσα όμως διαφορετικά PIN υπάρχουν; Και πόσο θα έκανε κάποιος να τα δοκιμάσει όλα;', items: [
+  { t: 'num', ans: 1000, q: 'Πόσα διαφορετικά PIN υπάρχουν με 3 ψηφία (από 000 ως 999);', h: ['Από το 000 ως το 999.'] },
+  { t: 'num', ans: 10000, q: 'Και με 4 ψηφία;', h: ['10 επιλογές για κάθε ψηφίο: 10 · 10 · 10 · 10.'] },
+  { t: 'num', ans: 10000, q: 'Ένα ρομπότ δοκιμάζει ένα PIN το δευτερόλεπτο. Πόσα δευτερόλεπτα θέλει, το πολύ, για να βρει ένα PIN 4 ψηφίων;', h: ['Όσα είναι τα PIN.'] },
+  { t: 'mcq', q: 'Ποιο PIN μαντεύει πιο εύκολα κάποιος;', o: ['1234', '8371', '5096'], why: ['', 'Μοιάζει τυχαίο. Οι άνθρωποι όμως διαλέγουν συχνά σειρές και ημερομηνίες.', 'Μοιάζει τυχαίο. Οι άνθρωποι όμως διαλέγουν συχνά σειρές και ημερομηνίες.'] } ] },
+{ id: 'sd4', sec: 's', lv: 'D', card: 'rsa', title: 'Λουκέτο και γραμματοθυρίδα', intro: 'Πώς στέλνεις μυστικό σε κάποιον που δεν έχεις συναντήσει ποτέ; Σκέψου μια γραμματοθυρίδα: όλοι ρίχνουν γράμματα από τη σχισμή, μόνο ο κάτοχος έχει το κλειδί για να τα βγάλει.', items: [
+  { t: 'mcq', q: 'Στη γραμματοθυρίδα, τι αντιστοιχεί στο «δημόσιο κλειδί»;', o: ['Η σχισμή: τη χρησιμοποιεί όποιος θέλει, αλλά μόνο για να ρίξει γράμμα.', 'Το κλειδάκι του κατόχου.', 'Ο ταχυδρόμος.'], why: ['', 'Αυτό είναι το ιδιωτικό κλειδί: δεν το δίνεις σε κανέναν.', 'Ο ταχυδρόμος απλώς μεταφέρει.'] },
+  { t: 'mcq', q: 'Η Μαρία σού δίνει ανοιχτά λουκέτα της, αλλά κρατά το κλειδί. Εσύ κλειδώνεις ένα κουτί με ένα λουκέτο της και το στέλνεις. Ποιος μπορεί να το ανοίξει;', o: ['Μόνο η Μαρία.', 'Εσύ και η Μαρία.', 'Όποιος έχει ένα λουκέτο της Μαρίας.'], why: ['', 'Εσύ δεν έχεις το κλειδί· μόνο το έκλεισες.', 'Το λουκέτο κλείνει, δεν ανοίγει.'] },
+  { t: 'mcq', q: 'Πού χρησιμοποιείται σήμερα αυτή η ιδέα;', o: ['Στο λουκετάκι 🔒 δίπλα στη διεύθυνση μιας ιστοσελίδας, στις τράπεζες, στα μηνύματα.', 'Μόνο σε ταινίες κατασκοπείας.', 'Πουθενά, είναι πολύ παλιά.'], why: ['', 'Τη χρησιμοποιείς κάθε μέρα χωρίς να το ξέρεις.', 'Είναι από το 1977 και τη χρησιμοποιούμε κάθε μέρα.'] } ] },
+
+/* ---------------- ΣΗΜΕΡΑ · ΓΥΜΝΑΣΙΟ ---------------- */
+{ id: 'sg1', sec: 's', lv: 'G', card: 'psifio', title: 'ISBN: ο αριθμός του βιβλίου', intro: 'Τα παλιότερα βιβλία έχουν ISBN με 10 ψηφία. Τα 9 πρώτα λένε ποιο είναι το βιβλίο. Το 10ο ελέγχει, με βάρη 10, 9, …, 2, ότι το συνολικό άθροισμα είναι πολλαπλάσιο του 11. Όταν το ψηφίο ελέγχου βγαίνει 10, γράφεται Χ.', items: [
+  { t: 'num', ans: DIG.isbn10.check(ISB).s, tool: 'digits', tp: { k: 'isbn10', d: ISB }, q: `Υπολόγισε το σταθμισμένο άθροισμα των ψηφίων ${ISB} με βάρη 10, 9, 8, …, 2.`, h: ['9·10 + 6·9 + 0·8 + …'] },
+  { t: 'num', ans: DIG.isbn10.check(ISB).c, tool: 'digits', tp: { k: 'isbn10', d: ISB }, q: 'Ποιο ψηφίο ελέγχου πρέπει να μπει, ώστε το άθροισμα μαζί του να γίνει πολλαπλάσιο του 11;', h: ['Βρες το υπόλοιπο του αθροίσματος με το 11. Πόσο λείπει για το επόμενο πολλαπλάσιο;'] },
+  { t: 'mcq', q: 'Γιατί ο έλεγχος γίνεται με το 11 και όχι με το 10;', o: ['Το 11 είναι πρώτος: έτσι πιάνεται κάθε λάθος σε ένα ψηφίο και κάθε αντιμετάθεση δύο γειτονικών ψηφίων.', 'Γιατί το βιβλίο έχει 11 κεφάλαια.', 'Για να μην μπλέκεται με το Χ.'], why: ['', 'Δεν έχει σχέση με το βιβλίο.', 'Ανάποδα: το Χ υπάρχει επειδή το υπόλοιπο mod 11 μπορεί να βγει 10.'] } ] },
+{ id: 'sg2', sec: 's', lv: 'G', card: 'psifio', title: 'Η κάρτα και ο αλγόριθμος Luhn', intro: 'Οι αριθμοί των καρτών έχουν κι αυτοί ψηφίο ελέγχου. Ο αλγόριθμος Luhn διπλασιάζει κάθε δεύτερο ψηφίο, ξεκινώντας από δεξιά. Αν ένα διπλάσιο βγει διψήφιο, αφαιρείς 9. Μετά προσθέτεις όλα τα ψηφία. Ο αριθμός εδώ είναι φτιαχτός, για εξάσκηση.', items: [
+  { t: 'num', ans: DIG.luhn.check(LUH).s, tool: 'digits', tp: { k: 'luhn', d: LUH }, q: `Εφάρμοσε τον Luhn στα 15 πρώτα ψηφία ${LUH.replace(/(\d{4})/g, '$1 ')}: διπλασίασε όσα έχουν βάρος 2, αφαίρεσε 9 όπου ξεπερνά το 9, και πρόσθεσε τα πάντα. Τι βγαίνει;`, h: ['Το τελευταίο ψηφίο (5) έχει βάρος 2: 5·2 = 10, 10 − 9 = 1.'] },
+  { t: 'num', ans: DIG.luhn.check(LUH).c, tool: 'digits', tp: { k: 'luhn', d: LUH }, q: 'Ποιο πρέπει να είναι το 16ο ψηφίο, ώστε το άθροισμα να γίνει πολλαπλάσιο του 10;', h: ['Πόσο λείπει για την επόμενη δεκάδα;'] },
+  { t: 'num', ans: 9, q: 'Αν ένα ψηφίο διπλασιαστεί και βγει 16, ο Luhn το κάνει 16 − 9 = 7, δηλαδή 1 + 6. Ποιο είναι το μεγαλύτερο αποτέλεσμα που μπορεί να βγει από ένα διπλασιασμένο ψηφίο;', h: ['Δοκίμασε το 9: 9 · 2 = 18.'] } ] },
+{ id: 'sg3', sec: 's', lv: 'G', card: 'dh', title: 'Δυνάμεις σε ρολόι', intro: 'Οι μπογιές της Άννας και του Βασίλη στον πραγματικό κόσμο είναι δυνάμεις με υπόλοιπα. Είναι εύκολο να υπολογίσεις 3⁴ mod 7. Όταν όμως ξέρεις μόνο το αποτέλεσμα, να βρεις τον εκθέτη είναι πολύ πιο δύσκολο.', items: [
+  { t: 'num', ans: 2, q: 'Πόσο κάνει 3² mod 7;', h: ['3² = 9. Τι περισσεύει όταν διαιρείς με το 7;'] },
+  { t: 'num', ans: 4, q: 'Πόσο κάνει 3⁴ mod 7;', h: ['3⁴ = 81.', 'Ή αλλιώς: 3⁴ = (3²)² και 3² mod 7 = 2, άρα 2² = 4.'] },
+  { t: 'num', ans: 10, q: 'Πόσο κάνει 2⁵ mod 11;', h: ['2⁵ = 32.'] },
+  { t: 'num', ans: 5, q: 'Ψάχνουμε τον εκθέτη: για ποιο x από 1 έως 6 ισχύει 3ˣ mod 7 = 5;', h: ['Φτιάξε πίνακα: 3¹ = 3, 3² mod 7 = 2, 3³ mod 7 = 6, …', 'Κάθε φορά πολλαπλασίασε το προηγούμενο υπόλοιπο με 3 και κράτα το υπόλοιπο με το 7.'] } ] },
+{ id: 'sg4', sec: 's', lv: 'G', card: 'kodikoi', title: 'Πόσο αντέχει ο κωδικός σου;', intro: 'Ένας υπολογιστής που κάνει επιθέσεις μπορεί να δοκιμάζει ένα δισεκατομμύριο (10⁹) κωδικούς το δευτερόλεπτο. Πόσο αντέχει ο δικός σου;', items: [
+  { t: 'num', ans: 1000000, q: 'Πόσοι κωδικοί υπάρχουν με 6 ψηφία;', h: ['10⁶'] },
+  { t: 'num', ans: 26 ** 6, q: 'Πόσοι κωδικοί υπάρχουν με 6 πεζά λατινικά γράμματα (26 γράμματα);', h: ['26⁶'] },
+  { t: 'mcq', q: 'Με 10⁹ δοκιμές το δευτερόλεπτο, σε πόσο χρόνο δοκιμάζονται όλοι οι κωδικοί των 6 πεζών γραμμάτων;', o: ['Σε λιγότερο από ένα δευτερόλεπτο.', 'Σε μία μέρα.', 'Σε έναν χρόνο.'], why: ['', '26⁶ είναι περίπου 309 εκατομμύρια, ενώ το μηχάνημα κάνει 1.000 εκατομμύρια δοκιμές το δευτερόλεπτο.', '26⁶ είναι περίπου 309 εκατομμύρια, ενώ το μηχάνημα κάνει 1.000 εκατομμύρια δοκιμές το δευτερόλεπτο.'] },
+  { t: 'mcq', q: 'Ποια αλλαγή μεγαλώνει περισσότερο το πλήθος των κωδικών;', o: ['Να προσθέσεις 4 χαρακτήρες στο μήκος.', 'Να αλλάξεις ένα γράμμα σε κεφαλαίο.', 'Να βάλεις ένα θαυμαστικό στο τέλος.'], why: ['', 'Βοηθάει λίγο. Το μήκος όμως είναι εκθέτης: κάθε νέος χαρακτήρας πολλαπλασιάζει.', 'Ένας χαρακτήρας παραπάνω πολλαπλασιάζει μία φορά· τέσσερις πολλαπλασιάζουν τέσσερις φορές.'] } ] },
+{ id: 'sg5', sec: 's', lv: 'G', card: 'rsa', title: 'Πρώτοι αριθμοί: εύκολο και δύσκολο', intro: 'Να πολλαπλασιάσεις δύο πρώτους είναι παιχνιδάκι. Να βρεις ποιοι πρώτοι έδωσαν ένα γινόμενο είναι άλλη ιστορία. Σε αυτή τη διαφορά στηρίζεται το RSA.', items: [
+  { t: 'num', ans: 7, q: 'Ποιος είναι ο μικρότερος πρώτος διαιρέτης του 91;', h: ['Δοκίμασε 2, 3, 5, 7…'] },
+  { t: 'num', ans: 13, q: 'Το 221 είναι γινόμενο δύο πρώτων. Ποιος είναι ο μικρότερος;', h: ['Δεν διαιρείται με 2, 3, 5, 7, 11. Δοκίμασε το 13.'] },
+  { t: 'num', ans: 15, q: 'Πόσοι πρώτοι αριθμοί υπάρχουν από το 1 ως το 50;', h: ['2, 3, 5, 7, 11, 13, …'] },
+  { t: 'mcq', q: 'Τι είναι πιο γρήγορο με χαρτί και μολύβι;', o: ['Να υπολογίσεις 61 · 53.', 'Να βρεις ποιοι δύο πρώτοι δίνουν γινόμενο 3233.'], why: ['', 'Δοκίμασέ το: για το 3233 θα χρειαστείς πολλές διαιρέσεις, ενώ το 61 · 53 είναι ένας πολλαπλασιασμός.'] } ] },
+
+/* ---------------- ΣΗΜΕΡΑ · ΛΥΚΕΙΟ ---------------- */
+{ id: 'sl1', sec: 's', lv: 'L', card: 'psifio', title: 'Το ψηφίο ελέγχου του ΑΦΜ', intro: 'Ο ελληνικός ΑΦΜ έχει 9 ψηφία. Το 9ο προκύπτει από τα 8 πρώτα: πολλαπλασιάζεις το καθένα με μια δύναμη του 2 (2⁸, 2⁷, …, 2¹), προσθέτεις, παίρνεις το υπόλοιπο με το 11 και μετά το υπόλοιπο με το 10. Ο αριθμός εδώ είναι φτιαχτός.', items: [
+  { t: 'num', ans: DIG.afm.check(AFMD).s, tool: 'digits', tp: { k: 'afm', d: AFMD }, q: `Υπολόγισε το άθροισμα για τα ψηφία ${AFMD} με βάρη 256, 128, 64, 32, 16, 8, 4, 2.`, h: ['1·256 + 2·128 + 3·64 + …'] },
+  { t: 'num', ans: DIG.afm.check(AFMD).c, tool: 'digits', tp: { k: 'afm', d: AFMD }, q: 'Ποιο είναι το ψηφίο ελέγχου (άθροισμα mod 11, και το αποτέλεσμα mod 10);', h: ['Βρες πρώτα το υπόλοιπο του αθροίσματος με το 11.'] },
+  { t: 'mcq', q: 'Τι κάνει το «mod 10» στο τέλος;', o: ['Αν το υπόλοιπο με το 11 βγει 10, το κάνει 0, για να χωράει σε ένα ψηφίο.', 'Τίποτα, είναι για διακόσμηση.', 'Διπλασιάζει την ασφάλεια.'], why: ['', 'Κάτι κάνει: σκέψου τι γίνεται όταν το υπόλοιπο είναι 10.', 'Η ασφάλεια δεν αλλάζει. Το πρόβλημα είναι ότι το 10 έχει δύο ψηφία.'] } ] },
+{ id: 'sl2', sec: 's', lv: 'L', card: 'dh', title: 'Diffie–Hellman με αριθμούς', intro: 'Η Άννα και ο Βασίλης συμφωνούν δημόσια σε p = 23 και g = 5. Η Άννα διαλέγει κρυφά a = 4, ο Βασίλης κρυφά b = 3. Χρησιμοποίησε την αριθμομηχανή υπολοίπων.', items: [
+  { t: 'num', ans: powMod(5, 4, 23), tool: 'modcalc', q: 'Η Άννα στέλνει A = gᵃ mod p = 5⁴ mod 23. Πόσο είναι;', h: ['5⁴ = 625.'] },
+  { t: 'num', ans: powMod(5, 3, 23), tool: 'modcalc', q: 'Ο Βασίλης στέλνει B = 5³ mod 23. Πόσο είναι;', h: ['5³ = 125.'] },
+  { t: 'num', ans: powMod(powMod(5, 3, 23), 4, 23), tool: 'modcalc', q: 'Η Άννα υπολογίζει Bᵃ mod 23. Ποιο είναι το κοινό μυστικό;', h: ['Υψώνεις στην τέταρτη τον αριθμό του Βασίλη.'] },
+  { t: 'num', ans: powMod(powMod(5, 4, 23), 3, 23), tool: 'modcalc', q: 'Έλεγξε: ο Βασίλης υπολογίζει Aᵇ mod 23. Τι βρίσκει;', h: ['Αν βγει το ίδιο, η ανταλλαγή πέτυχε.'] },
+  { t: 'mcq', q: 'Γιατί βγαίνει το ίδιο;', o: ['Επειδή (gᵇ)ᵃ = gᵃᵇ = (gᵃ)ᵇ, και τα υπόλοιπα σέβονται τον πολλαπλασιασμό.', 'Από σύμπτωση, επειδή οι αριθμοί είναι μικροί.'], why: ['', 'Δοκίμασε άλλα a, b: βγαίνει πάντα το ίδιο.'] } ] },
+{ id: 'sl3', sec: 's', lv: 'L', card: 'rsa', title: 'Φτιάξε κλειδιά RSA', intro: 'Πάρε δύο πρώτους, p = 5 και q = 11. Το δημόσιο κλειδί θα είναι το (n, e) με e = 3. Βρες το ιδιωτικό κλειδί d.', items: [
+  { t: 'num', ans: 55, q: 'Πόσο είναι το n = p · q;', h: ['5 · 11'] },
+  { t: 'num', ans: 40, q: 'Πόσο είναι το φ(n) = (p − 1)(q − 1);', h: ['4 · 10'] },
+  { t: 'num', ans: 27, tool: 'modcalc', q: 'Βρες το d από 1 έως 39 με 3 · d mod 40 = 1.', h: ['Ψάχνεις πολλαπλάσιο του 3 που να είναι 1 παραπάνω από πολλαπλάσιο του 40: 41, 81, 121…', '81 = 3 · 27.'] },
+  { t: 'mcq', q: 'Ποιο από αυτά μπορεί να δημοσιευτεί χωρίς κίνδυνο;', o: ['Το ζευγάρι (n, e) = (55, 3).', 'Το d = 27.', 'Τα p = 5 και q = 11.'], why: ['', 'Με το d ξεκλειδώνει όποιος το έχει.', 'Από τα p και q βγαίνει το φ(n) και μετά το d.'] } ] },
+{ id: 'sl4', sec: 's', lv: 'L', card: 'rsa', title: 'Το RSA σε δράση', intro: 'Δημόσιο κλειδί (n, e) = (55, 3), ιδιωτικό d = 27. Για να κλειδώσεις τον αριθμό m: c = mᵉ mod n. Για να ξεκλειδώσεις: m = cᵈ mod n.', items: [
+  { t: 'num', ans: powMod(8, 3, 55), tool: 'modcalc', q: 'Κλείδωσε το μήνυμα m = 8.', h: ['8³ = 512.'] },
+  { t: 'num', ans: powMod(13, 27, 55), tool: 'modcalc', q: 'Σου ήρθε το κρυπτογραφημένο c = 13. Ξεκλείδωσέ το με το d = 27.', h: ['Χρειάζεσαι την αριθμομηχανή υπολοίπων: 13²⁷ mod 55.'] },
+  { t: 'num', ans: powMod(powMod(9, 27, 55), 3, 55), tool: 'modcalc', q: 'Υπογραφή: η κάτοχος «κλειδώνει» το 9 με το ιδιωτικό της d (s = 9²⁷ mod 55). Οποιοσδήποτε ελέγχει με το δημόσιο e: πόσο κάνει s³ mod 55;', h: ['Υπολόγισε πρώτα το s, μετά το s³ mod 55.', 'Αν η υπογραφή είναι γνήσια, πρέπει να βγει το αρχικό μήνυμα.'] },
+  { t: 'mcq', q: 'Τι αποδεικνύει μια ψηφιακή υπογραφή που ελέγχεται με το δημόσιο κλειδί της Ελένης;', o: ['Ότι το μήνυμα φτιάχτηκε με το ιδιωτικό κλειδί της Ελένης, άρα από την Ελένη.', 'Ότι το μήνυμα είναι μυστικό.', 'Τίποτα.'], why: ['', 'Όποιος έχει το δημόσιο κλειδί μπορεί να το διαβάσει. Η υπογραφή δεν κρύβει, πιστοποιεί.', 'Αποδεικνύει την ταυτότητα του αποστολέα.'] } ] },
+{ id: 'sl5', sec: 's', lv: 'L', card: 'kodikoi', title: 'Παραγοντοποίηση και ασφάλεια', intro: 'Η ασφάλεια του RSA στηρίζεται στο ότι κανείς δεν ξέρει γρήγορο τρόπο να παραγοντοποιεί πολύ μεγάλους αριθμούς. Πόσο μεγάλους;', items: [
+  { t: 'num', ans: 17, q: 'Το 391 είναι γινόμενο δύο πρώτων. Ποιος είναι ο μικρότερος;', h: ['√391 ≈ 19,8. Αρκεί να δοκιμάσεις πρώτους ως το 19.'] },
+  { t: 'num', ans: 43, q: 'Το 2021 είναι γινόμενο δύο πρώτων. Ποιος είναι ο μικρότερος;', h: ['√2021 ≈ 45. Ψάξε κοντά στο 45.'] },
+  { t: 'num', ans: 617, q: 'Σήμερα το n του RSA έχει συνήθως 2048 bit: είναι της τάξης του 2²⁰⁴⁸. Πόσα δεκαδικά ψηφία έχει το 2²⁰⁴⁸; (log 2 ≈ 0,30103)', h: ['Τα ψηφία του N είναι ⌊log N⌋ + 1.', 'log 2²⁰⁴⁸ = 2048 · log 2 ≈ 616,5.'] },
+  { t: 'mcq', q: 'Τι θα συνέβαινε αν κάποιος έβρισκε γρήγορο τρόπο να παραγοντοποιεί μεγάλους αριθμούς;', o: ['Θα έσπαγε το RSA: από το n θα έβρισκε τα p, q και μετά το d.', 'Τίποτα, το RSA δεν έχει σχέση με παραγοντοποίηση.', 'Θα γινόταν πιο ασφαλές.'], why: ['', 'Έχει, και μάλιστα πολύ: το d βγαίνει από το φ(n) = (p − 1)(q − 1).', 'Το αντίθετο.'] } ] }
+];
+
+/* ======================= ΚΑΤΑΣΤΑΣΗ ======================= */
+const S = { sec: store.get('kr.sec', 'm'), lvf: store.get('kr.lvf', 'all'), done: store.get('kr.done', {}), pts: store.get('kr.pts', 0), cards: store.get('kr.cards', {}), jr: store.get('kr.jr', []), act: null, ii: 0, hint: 0, wrong: 0, ist: {}, author: null, wk: store.get('kr.wk', { ci: 'caesar', key: '3', txt: 'ΓΕΙΑ ΣΟΥ ΚΟΣΜΕ' }) };
+const SECS = [['m', '🏛 Μουσείο'], ['s', '📡 Σήμερα'], ['w', '🧪 Εργαστήριο'], ['n', '📒 Σημειωματάριο']];
+const saveDone = () => store.put('kr.done', S.done), saveAll = () => { store.put('kr.done', S.done); store.put('kr.pts', S.pts); store.put('kr.cards', S.cards); store.put('kr.jr', S.jr); };
+const actsHere = () => ACTS.filter(a => a.sec === S.sec && (S.lvf === 'all' || a.lv === S.lvf)).sort((a, b) => (a.mine ? 1 : 0) - (b.mine ? 1 : 0) || LVO[a.lv] - LVO[b.lv]);
+const isDone = a => { const d = S.done[a.id]; return d && d.n >= a.items.length; };
+const close = () => $('mod').classList.remove('show'), openMod = h => { $('modBody').innerHTML = h; $('mod').classList.add('show'); };
+const TYN = { dec: '🔓 Ξεκλείδωσε', enc: '🔒 Κλείδωσε', brk: '🕵️ Σπάσε τον κώδικα', sub: '🧩 Σπάσε την αντικατάσταση', num: '🔢 Υπολόγισε', word: '🔤 Απάντησε', mcq: '☑️ Διάλεξε' };
+const rankOf = p => { let r = RANKS[0], nx = null; RANKS.forEach((x, i) => { if (p >= x[0]) { r = x; nx = RANKS[i + 1] || null; } }); return { r, nx }; };
+const ctOf = it => it.ci ? encT(it.ci, it.pt, it.key) : '';
+const TOOLD = { arith: 'numtab', polyb: 'polyb', scyt: 'scyt', caesar: 'strip', affine: 'affine', vig: 'vig', sub: 'freq' };
+const toolOf = it => it.tool || (it.ci ? (it.t === 'brk' && it.ci === 'caesar' ? 'brute' : it.t === 'enc' && it.ci === 'scyt' ? 'scytenc' : TOOLD[it.ci]) : '');
+
+function renderSeg() { $('secSeg').innerHTML = SECS.map(([k, n]) => `<button data-s="${k}" class="${S.sec === k ? 'on' : ''}">${n}${k === 'n' ? ` <small style="font-size:11px;opacity:.8">${Object.keys(S.cards).length}/${Object.keys(CARDS).length}</small>` : ''}</button>`).join('');
+  $('secSeg').querySelectorAll('button').forEach(b => b.onclick = () => { S.sec = b.dataset.s; store.put('kr.sec', S.sec); S.author = null; S.act = null; go(); }); }
+function go() { renderSeg(); if (S.author) { renderList(); return; }
+  if (S.sec === 'w') { renderWList(); renderWork(); return; } if (S.sec === 'n') { renderNList(); renderNote(); return; }
+  renderList(); const L = actsHere(); if (!S.act || S.act.sec !== S.sec) loadAct(L.find(a => !isDone(a)) || L[0]); else { renderTask(); renderItems(); } }
+
+/* ======================= ΛΙΣΤΑ ======================= */
+function renderList() {
+  const L = actsHere(), { r } = rankOf(S.pts);
+  $('list').innerHTML = `<button class="btn close" onclick="document.getElementById('app').classList.remove('showlist')">✕ Κλείσιμο</button><h3>${S.sec === 'm' ? '🏛 Το μουσείο των κωδίκων' : '📡 Η κρυπτογραφία σήμερα'}</h3>
+   <div class="lvf">${[['all', 'Όλα'], ['D', 'Δημοτικό'], ['G', 'Γυμνάσιο'], ['L', 'Λύκειο']].map(([k, v]) => `<button data-l="${k}" class="${S.lvf === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+   ${L.map((a, i) => { const d = S.done[a.id] || { n: 0 }, c = CARDS[a.card]; return `<div class="it${S.act === a ? ' on' : ''}${isDone(a) ? ' done' : ''}" data-id="${a.id}"><span class="nm">${isDone(a) ? '✓' : (c ? c.ico : i + 1)}</span><div><b>${esc(a.title)}</b><small><span class="lv lv-${a.lv}">${LVN[a.lv]}</span> ${Math.min(d.n, a.items.length)}/${a.items.length} ${a.mine ? '<span class="mine">✏️ δική μου</span>' : ''}</small></div></div>`; }).join('') || '<p class="muted">Δεν υπάρχουν δραστηριότητες εδώ.</p>'}
+   <div class="mybar"><button class="btn" id="bNew">➕ Νέα δραστηριότητα</button><button class="btn" id="bMine">📁 Οι δικές μου (${ACTS.filter(x => x.mine).length})</button><button class="btn" id="bJr">📓 Ημερολόγιο (${S.jr.length})</button></div>
+   <p class="muted" style="font-size:12px">🎖 ${r[1]} · ${S.pts} βαθμοί · <a href="#" id="bResetAll">μηδενισμός προόδου</a></p>`;
+  bindListCommon();
+  $('list').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { S.lvf = b.dataset.l; store.put('kr.lvf', S.lvf); S.act = null; go(); });
+  $('list').querySelectorAll('[data-id]').forEach(d => d.onclick = () => { loadAct(ACTS.find(a => a.id === d.dataset.id)); $('app').classList.remove('showlist'); });
+}
+function bindListCommon() {
+  if ($('bNew')) $('bNew').onclick = () => { startAuthor(null); $('app').classList.remove('showlist'); }; if ($('bMine')) $('bMine').onclick = myModal; if ($('bJr')) $('bJr').onclick = jrModal;
+  if ($('bResetAll')) $('bResetAll').onclick = e => { e.preventDefault(); if (confirm('Να μηδενιστούν η πρόοδος, οι βαθμοί, οι κάρτες και το ημερολόγιο;')) { S.done = {}; S.pts = 0; S.cards = {}; S.jr = []; saveAll(); S.act = null; go(); } };
+}
+
+/* ======================= ΔΡΑΣΤΗΡΙΟΤΗΤΑ ======================= */
+function loadAct(a) { S.act = a; S.author = null; if (!a) { $('task').innerHTML = ''; $('work').innerHTML = '<p class="muted">Δεν υπάρχει δραστηριότητα εδώ. Άλλαξε φίλτρο βαθμίδας.</p>'; return; }
+  const d = S.done[a.id] || { n: 0 }; S.ii = Math.min(d.n, a.items.length); resetItemState(); renderList(); renderTask(); renderItems(); $('work').scrollTop = 0; }
+function resetItemState() { S.hint = 0; S.wrong = 0; S.ist = {}; }
+function renderTask() { const a = S.act, T = $('task'), c = CARDS[a.card];
+  T.innerHTML = `<h2>${c ? c.ico : '🔐'} ${esc(a.title)} <span class="lv lv-${a.lv}">${LVN[a.lv]}</span> ${a.mine ? '<span class="mine">✏️ δική μου</span>' : ''}</h2>
+   <div class="story"><span class="ic">${a.sec === 'm' ? '🏛' : '📡'}</span><div>${esc(a.intro)}</div></div>
+   <div class="row" style="margin-top:6px;font-size:13px">${c ? `<span class="gl">📒 Κάρτα: ${S.cards[a.card] ? '✓ ' : '🔒 '}${esc(c.n)}</span>` : ''}<button class="btn" id="bReset">↺ Από την αρχή</button>${a.mine ? '<button class="btn" id="bEdit">✏️ Επεξεργασία</button>' : ''}</div>`;
+  $('bReset').onclick = () => { delete S.done[a.id]; saveDone(); loadAct(a); }; if ($('bEdit')) $('bEdit').onclick = () => startAuthor(a.def); }
+function renderItems() {
+  const a = S.act, W = $('work'); let h = '';
+  a.items.forEach((it, j) => { const cls = j < S.ii ? 'done' : j === S.ii ? 'cur' : 'lock';
+    h += `<div class="item ${cls}" id="it${j}"><div class="ty">${j + 1}. ${TYN[it.t] || ''}</div><div class="q">${esc(it.q)}</div>${j < S.ii ? doneSummary(it) : j === S.ii ? '<div id="cur"></div>' : ''}</div>`; });
+  if (S.ii >= a.items.length) { const c = CARDS[a.card];
+    h += `<div class="keyidea"><b>🎉 Τα κατάφερες.</b> ${c ? `Η κάρτα «${esc(c.n)}» μπήκε στο σημειωματάριό σου.` : ''}
+     <p style="margin:8px 0 4px">📓 Πώς το σκέφτηκες; Γράψε δυο λόγια για το ημερολόγιό σου (προαιρετικό).</p><textarea class="arg" id="jrT" placeholder="Π.χ. «Μέτρησα ποιο γράμμα εμφανίζεται πιο συχνά και υπέθεσα ότι είναι το Α…»"></textarea>
+     <div class="row" style="margin-top:8px"><button class="btn" id="jrS">💾 Στο ημερολόγιο</button>${c ? '<button class="btn pri" id="toCard">📒 Δες την κάρτα</button>' : ''}<button class="btn" id="toNext">➡ Επόμενη δραστηριότητα</button></div></div>`; }
+  W.innerHTML = h;
+  if (S.ii < a.items.length) renderItem(a.items[S.ii]);
+  if ($('jrS')) $('jrS').onclick = () => { const t = $('jrT').value.trim(); if (!t) { toast('Γράψε πρώτα κάτι.'); return; } S.jr.push({ at: a.title, t, d: new Date().toLocaleDateString('el-GR') }); saveAll(); $('jrT').value = ''; toast('📓 Αποθηκεύτηκε στο ημερολόγιο.'); renderList(); };
+  if ($('toCard')) $('toCard').onclick = () => cardModal(a.card);
+  if ($('toNext')) $('toNext').onclick = () => { const L = actsHere(), i = L.indexOf(a); loadAct(L.slice(i + 1).find(x => !isDone(x)) || L[(i + 1) % L.length]); };
+}
+function answerText(it) {
+  if (it.t === 'mcq') return esc(it.o[0]); if (it.t === 'num' || it.t === 'word') return esc(String(it.ans));
+  if (it.t === 'enc') return esc(ctOf(it)); if (it.t === 'brk' && it.ask === 'key') return 'κλειδί ' + esc(keyStr(it.ci, it.key));
+  return esc(NRM(it.pt)); }
+function doneSummary(it) { return `<div class="muted" style="font-size:14px">✓ ${answerText(it)}</div>`; }
+function itemDone() { const a = S.act; const p = S.hint === 0 && S.wrong === 0 ? 3 : S.hint === 0 ? 2 : 1; const before = rankOf(S.pts).r; S.pts += p; S.ii++;
+  const d = S.done[a.id] = S.done[a.id] || { n: 0 }; d.n = Math.max(d.n, S.ii);
+  if (S.ii >= a.items.length && a.card && CARDS[a.card] && !S.cards[a.card]) { S.cards[a.card] = new Date().toLocaleDateString('el-GR'); setTimeout(() => toast(`📒 Νέα κάρτα στο σημειωματάριο: ${CARDS[a.card].n}`, 4200), 400); }
+  saveAll(); const after = rankOf(S.pts).r; if (after !== before) setTimeout(() => toast(`🎖 Νέος βαθμός: ${after[1]}`, 4200), 1400); else toast(`✓ +${p} ${p === 1 ? 'βαθμός' : 'βαθμοί'}`, 1600);
+  resetItemState(); renderSeg(); renderList(); renderTask(); renderItems(); const el = $('it' + Math.min(S.ii, a.items.length - 1)); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+const fb = (html, cls) => { const e = $('fbk'); if (e) { e.className = 'cmt ' + (cls || 'no'); e.innerHTML = html; e.style.display = 'block'; } };
+
+/* ======================= ΣΤΟΙΧΕΙΟ ======================= */
+function renderItem(it) {
+  const C = $('cur'), ct = ctOf(it); let h = '';
+  if (it.ci && it.t === 'enc') h += `<div class="ptb"><small>μήνυμα${CI[it.ci].key !== 'none' ? '' : ''}</small>${esc(NRM(it.pt))}${CI[it.ci].key !== 'none' ? `<span class="keyb">🔑 ${esc(keyStr(it.ci, it.key))}</span>` : ''}</div>`;
+  else if (it.ci && (it.t !== 'num' && it.t !== 'word' || it.show)) h += `<div class="ctb"><small>κρυπτοκείμενο · ${esc(CI[it.ci].n)}${(it.t === 'dec') && CI[it.ci].key !== 'none' ? ' · 🔑 ' + esc(keyStr(it.ci, it.key)) : ''}</small>${esc(ct)}</div>`;
+  const tl = toolOf(it); if (tl) h += `<div class="tool" id="tool"></div>`;
+  if (it.t === 'mcq') { const ord = shuffleSeed(it.o.map((_, k) => k), (S.act.id || '') + it.q); h += `<div class="mcq">${ord.map(k => `<div class="opt" data-k="${k}">${esc(it.o[k])}<span class="why" style="display:none"></span></div>`).join('')}</div>`; }
+  else if (it.t === 'sub') h += `<div class="dec" id="subOut"></div><div class="subg" id="subG"></div><div class="row"><button class="btn pri big" id="bChk">✔ Έλεγχος</button><button class="btn" id="bHint">💡 Βοήθεια</button></div>`;
+  else { const wide = !(it.t === 'num' || (it.t === 'brk' && it.ask === 'key')); h += `<div class="ans" style="margin-top:8px"><input id="ans" class="${wide ? 'wide' : ''}" autocomplete="off" placeholder="${it.t === 'num' ? 'αριθμός ή πράξη' : it.t === 'brk' && it.ask === 'key' ? 'κλειδί' : 'η απάντησή σου'}"></div><div class="row" style="margin-top:8px"><button class="btn pri big" id="bChk">✔ Έλεγχος</button><button class="btn" id="bHint">💡 Βοήθεια</button></div>`; }
+  h += `<div id="hints"></div><div id="fbk" class="cmt" style="display:none"></div>`;
+  C.innerHTML = h; if (tl) renderTool(tl, it, ct, $('tool'));
+  if (it.t === 'mcq') { C.querySelectorAll('.opt').forEach(o => o.onclick = () => { const k = +o.dataset.k; if (k === 0) { o.classList.add('good'); setTimeout(itemDone, 500); } else { S.wrong++; o.classList.add('bad'); const w = o.querySelector('.why'); w.textContent = it.why[k] || 'Όχι αυτό. Ξαναδιάβασε την ερώτηση.'; w.style.display = 'block'; } }); return; }
+  if (it.t === 'sub') subInit(it, ct);
+  $('bHint').onclick = () => { const H = it.h || []; if (S.hint < H.length) S.hint++; $('hints').innerHTML = H.length ? H.slice(0, S.hint).map(x => `<div class="cmt ok">💡 ${esc(x)}</div>`).join('') : '<div class="cmt ok">💡 Δεν υπάρχει βοήθεια εδώ. Χρησιμοποίησε το εργαλείο.</div>'; };
+  $('bChk').onclick = () => checkItem(it, ct); if ($('ans')) { $('ans').onkeydown = e => { if (e.key === 'Enter') checkItem(it, ct); }; $('ans').focus({ preventScroll: true }); }
+}
+function firstDiff(a, b) { const A = LET(a), B = LET(b); let i = 0; while (i < A.length && i < B.length && A[i] === B[i]) i++; return { i, A, B }; }
+function checkItem(it, ct) {
+  if (it.t === 'sub') return subCheck(it, ct);
+  const v = $('ans').value.trim(); if (!v) { fb('Γράψε πρώτα την απάντησή σου.', 'ok'); return; }
+  const r = judge(it, v, ct); if (r === true) { fb('✓ Σωστά.', 'good'); setTimeout(itemDone, 450); } else { S.wrong++; fb(r || 'Όχι ακόμα. Δοκίμασε ξανά ή πάρε μια βοήθεια.'); } }
+const numNorm = v => String(v).replace(/[×·]/g, '*').replace(/−/g, '-').replace(/\b(\d{1,3})((?:\.\d{3})+)\b/g, (m, a, b) => a + b.replace(/\./g, '')).replace(/mod\s*\(\s*([^,()]+?)\s*,\s*([^()]+?)\s*\)/gi, '(($1)%($2))').replace(/([\w)]+)\s*mod\s*([\w(]+)/gi, '($1)%($2)').replace(/(\d),(\d)/g, '$1.$2');
+function judge(it, v, ct) {
+  if (it.t === 'num') { const x = tryEv(numNorm(v), {}); if (x.err) return 'Γράψε έναν αριθμό ή μια πράξη. ' + esc(x.err); if (near(+x.v, it.ans, it.tol || 1e-9)) return true;
+    if (Number.isInteger(+x.v) && Number.isInteger(it.ans) && +x.v > 23 && md(+x.v, 24) === it.ans) return 'Σχεδόν. Θυμήσου ότι το ρολόι έχει 24 θέσεις: πάρε το υπόλοιπο της διαίρεσης με το 24.';
+    return null; }
+  if (it.t === 'word') return LET(v) === LET(it.ans) ? true : null;
+  if (it.t === 'enc') { if (sameOut(it.ci, v, ct)) return true; if (CI[it.ci].out === 'num') return 'Κάτι δεν ταιριάζει. Έλεγξε κάθε αριθμό με τον πίνακα.'; const d = firstDiff(v, ct); return d.i >= d.B.length ? 'Έγραψες περισσότερα γράμματα από όσα χρειάζονται.' : d.i >= d.A.length ? `Σωστά ως εδώ (${d.i} γράμματα). Συνέχισε.` : `Τα πρώτα ${d.i} γράμματα είναι σωστά. Κοίτα ξανά το ${d.i + 1}ο.`; }
+  if (it.t === 'brk' && it.ask === 'key') { const t = CI[it.ci].key; if (t === 'int') { const k = parseInt(v, 10); if (!Number.isFinite(k)) return 'Το κλειδί εδώ είναι αριθμός.'; return (it.ci === 'caesar' ? md(k, 24) === md(it.key, 24) : k === it.key) ? true : null; } if (t === 'word') return LET(v) === LET(it.key) ? true : null; return null; }
+  /* dec ή brk με απάντηση το μήνυμα */
+  const P = LET(it.pt), A = LET(v);
+  if (it.part) { if (P.startsWith(A) && A.length >= LET(it.part).length) return true; }
+  else if (A === P) return true;
+  const d = firstDiff(v, it.pt); if (d.i >= d.A.length && d.A.length < d.B.length) return `Σωστά ως εδώ (${d.i} γράμματα). Συνέχισε${it.part ? ' τουλάχιστον ως εκεί που ζητάει η ερώτηση' : ''}.`;
+  return d.i > 0 ? `Τα πρώτα ${d.i} γράμματα είναι σωστά. Κοίτα ξανά το ${d.i + 1}ο.` : 'Το πρώτο γράμμα δεν ταιριάζει. Ξεκίνα πάλι από την αρχή, με το εργαλείο δίπλα σου.';
+}
+
+/* ---------- αντικατάσταση ---------- */
+function subInit(it, ct) { const P = subPerm(it.key), used = new Set(LET(ct)), give = new Set(LET(it.give || ''));
+  S.ist.map = S.ist.map || {}; [...give].forEach(p => { S.ist.map[P[ix(p)]] = p; });
+  $('subG').innerHTML = [...AB].map(c => `<label class="${used.has(c) ? '' : 'z'}">${c}<input data-c="${c}" maxlength="2" value="${esc(S.ist.map[c] || '')}" class="${give.has(S.ist.map[c] || '') && S.ist.map[c] ? 'g' : ''}" ${give.has(S.ist.map[c] || '') && S.ist.map[c] ? 'disabled' : ''} ${used.has(c) ? '' : 'disabled'}></label>`).join('');
+  const draw = () => { $('subOut').innerHTML = [...ct].map(c => { if (!AB.includes(c)) return esc(c); const g = S.ist.map[c]; return g ? `<span class="k">${g}</span>` : `<span class="u">·</span>`; }).join(''); };
+  $('subG').querySelectorAll('input').forEach(inp => inp.oninput = () => { const g = LET(inp.value).slice(-1); inp.value = g; if (g) S.ist.map[inp.dataset.c] = g; else delete S.ist.map[inp.dataset.c]; draw(); });
+  draw(); }
+function subCheck(it, ct) { const P = subPerm(it.key), used = [...new Set(LET(ct))]; let ok = 0; used.forEach(c => { if (S.ist.map[c] === AB[P.indexOf(c)]) ok++; });
+  const dup = Object.values(S.ist.map).filter((x, i, A) => A.indexOf(x) !== i);
+  if (ok === used.length) { fb('✓ Το μήνυμα φανερώθηκε ολόκληρο.', 'good'); setTimeout(itemDone, 600); return; }
+  S.wrong++; fb(`Σωστά ${ok} από τα ${used.length} γράμματα.${dup.length ? ` Πρόσεξε: το ${dup[0]} το έχεις βάλει σε δύο θέσεις.` : ''} Κράτα όσα σε βγάζουν σε λέξεις και άλλαξε τα υπόλοιπα.`, 'ok'); }
+
+/* ======================= ΕΡΓΑΛΕΙΑ ======================= */
+const cells = (L, cols, cls = () => '') => `<div class="lgrid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${L.map((x, i) => `<div class="${cls(i)}">${x}</div>`).join('')}</div>`;
+function renderTool(tl, it, ct, el) {
+  const T = TOOLS[tl]; if (!T) { el.remove(); return; } el.innerHTML = `<h5>${T.n}</h5><div id="tb"></div>`; T.r(it, ct, el.querySelector('#tb')); }
+const TOOLS = {
+  numtab: { n: '🔢 Αριθμοί και γράμματα', r: (it, ct, b) => { b.innerHTML = cells([...AB].map((c, i) => `${c}<small>${i + 1}</small>`), 12); } },
+  polyb: { n: '🔲 Το τετράγωνο του Πολύβιου', r: (it, ct, b) => { const L = ['', '1', '2', '3', '4', '5']; for (let r = 0; r < 5; r++) { L.push(String(r + 1)); for (let c = 0; c < 5; c++) L.push(AB[r * 5 + c] || ''); }
+    b.innerHTML = `<div style="max-width:300px">${cells(L, 6, i => i < 6 || i % 6 === 0 ? 'h' : L[i] ? '' : 'e')}</div><p class="muted" style="font-size:12.5px;margin:4px 0 0">Πρώτα η γραμμή, μετά η στήλη: το Φ είναι 51.</p>`; } },
+  strip: { n: '🎞 Λωρίδα του Καίσαρα', r: (it, ct, b) => { const draw = k => { b.querySelector('#sv').textContent = k; b.querySelector('#sg').innerHTML = cells([...AB].map(c => c).concat([...AB].map((_, i) => AB[md(i + k, 24)])), 24, i => i >= 24 ? 'c' : ''); };
+    b.innerHTML = `<div class="xsl"><b>Μετατόπιση: <span id="sv">0</span></b><input type="range" id="sk" min="0" max="23" value="0"></div><div id="sg" style="margin-top:6px"></div><p class="muted" style="font-size:12.5px;margin:4px 0 0">Πάνω το γράμμα του μηνύματος, κάτω το κλειδωμένο.</p>`;
+    b.querySelector('#sk').oninput = e => draw(+e.target.value); draw(0); } },
+  clock: { n: '🕐 Το ρολόι των 24 θέσεων', r: (it, ct, b) => { let s = ''; const R = 118, cx = 140, cy = 140; for (let i = 0; i < 24; i++) { const a = -Math.PI / 2 + i * Math.PI / 12, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), x2 = cx + (R - 30) * Math.cos(a), y2 = cy + (R - 30) * Math.sin(a); s += `<circle cx="${x}" cy="${y}" r="14" fill="#1d3a5c"/>${tx(x, y + 5, AB[i], 'text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Segoe UI,sans-serif"')}${tx(x2, y2 + 4, i, 'text-anchor="middle" fill="#556" font-size="12" font-family="Segoe UI,sans-serif"')}`; }
+    b.innerHTML = sv(280, 280, `<circle cx="140" cy="140" r="118" fill="none" stroke="#c9d6e6" stroke-width="2"/>${s}${tx(140, 145, 'mod 24', 'text-anchor="middle" fill="#1d3a5c" font-size="15" font-weight="700" font-family="Segoe UI,sans-serif"')}`, 'max-width:300px;display:block;margin:auto'); } },
+  affine: { n: '📈 Πίνακας του αφινικού κώδικα', r: (it, ct, b) => { const k = it.key || [5, 2];
+    b.innerHTML = `<div class="row"><label>α <select id="aa">${Array.from({ length: 23 }, (_, i) => i + 1).map(v => `<option ${v === k[0] ? 'selected' : ''}>${v}</option>`).join('')}</select></label><label>β <select id="ab">${Array.from({ length: 24 }, (_, i) => i).map(v => `<option ${v === k[1] ? 'selected' : ''}>${v}</option>`).join('')}</select></label><span class="muted" id="an"></span></div><div id="ag" style="margin-top:6px"></div>`;
+    const draw = () => { const a = +b.querySelector('#aa').value, bb = +b.querySelector('#ab').value, img = [...AB].map((_, i) => md(a * i + bb, 24)), cnt = {}; img.forEach(y => cnt[y] = (cnt[y] || 0) + 1);
+      b.querySelector('#ag').innerHTML = cells([...AB].map((c, i) => `${c}<small>${i}</small>`).concat(img.map(y => `${AB[y]}<small>${y}</small>`)), 24, i => i < 24 ? '' : cnt[img[i - 24]] > 1 ? 'bad' : 'c');
+      b.querySelector('#an').textContent = gcd(a, 24) === 1 ? `y = (${a}·x + ${bb}) mod 24` : `Προσοχή: ΜΚΔ(${a}, 24) = ${gcd(a, 24)}. Διαφορετικά γράμματα πέφτουν στο ίδιο (κόκκινα).`; };
+    b.querySelectorAll('select').forEach(s => s.onchange = draw); draw(); } },
+  scyt: { n: '🪵 Η ράβδος: πάχος = γράμματα ανά γραμμή', r: (it, ct, b) => { const L = LET(ct).length, mx = Math.min(16, L - 1);
+    b.innerHTML = `<div class="xsl"><b>Πάχος: <span id="kv">2</span></b><input type="range" id="kk" min="2" max="${mx}" value="2"></div><div id="kg"></div><p class="muted" style="font-size:12.5px;margin:4px 0 0">Η λωρίδα τυλίγεται στη ράβδο. Διάβασε τις γραμμές μία μία: βγάζουν νόημα;</p>`;
+    const draw = k => { b.querySelector('#kv').textContent = k; const p = decT('scyt', ct, k); b.querySelector('#kg').innerHTML = `<div class="scy" style="grid-template-columns:repeat(${k},30px)">${[...p].map(c => `<div>${c}</div>`).join('')}</div>`; };
+    b.querySelector('#kk').oninput = e => draw(+e.target.value); draw(2); } },
+  scytenc: { n: '🪵 Γράψε σε γραμμές', r: (it, ct, b) => { const p = LET(it.pt), mx = Math.min(12, p.length - 1);
+    b.innerHTML = `<div class="xsl"><b>Γράμματα ανά γραμμή: <span id="kv">2</span></b><input type="range" id="kk" min="2" max="${mx}" value="2"></div><div id="kg"></div><p class="muted" style="font-size:12.5px;margin:4px 0 0">Τώρα διάβασε κάθε στήλη από πάνω προς τα κάτω, από την πρώτη ως την τελευταία.</p>`;
+    const draw = k => { b.querySelector('#kv').textContent = k; b.querySelector('#kg').innerHTML = `<div class="scy" style="grid-template-columns:repeat(${k},30px)">${[...p].map(c => `<div>${c}</div>`).join('')}</div>`; };
+    b.querySelector('#kk').oninput = e => draw(+e.target.value); draw(2); } },
+  brute: { n: '🧪 Όλες οι μετατοπίσεις', r: (it, ct, b) => { const s = ct.slice(0, 48);
+    b.innerHTML = `<table class="bt">${Array.from({ length: 23 }, (_, i) => i + 1).map(k => `<tr data-k="${k}"><td>${k}</td><td>${esc(decT('caesar', s, k))}</td></tr>`).join('')}</table><p class="muted" style="font-size:12.5px;margin:4px 0 0">Κάθε γραμμή είναι το μήνυμα ξεκλειδωμένο με ένα κλειδί. Πάτησε μια γραμμή για να τη σημαδέψεις.</p>`;
+    b.querySelectorAll('tr').forEach(r => r.onclick = () => { b.querySelectorAll('tr').forEach(x => x.classList.remove('sel')); r.classList.add('sel'); }); } },
+  freq: { n: '📊 Συχνότητες γραμμάτων', r: (it, ct, b) => freqTool(ct, b) },
+  vig: { n: '🔑 Το κλειδί κάτω από το μήνυμα', r: (it, ct, b) => { const src = it.t === 'enc' ? NRM(it.pt) : ct, k0 = it.t === 'brk' ? '' : LET(it.key || '');
+    b.innerHTML = `<div class="row"><label>Λέξη-κλειδί <input id="vk" value="${esc(k0)}" style="width:140px;font:600 15px 'Segoe UI';text-transform:uppercase;padding:4px 6px;border:1px solid #c7d4e4;border-radius:7px"></label></div><div id="vg" style="margin:6px 0"></div><div id="vs"></div>`;
+    const draw = () => { const K = LET(b.querySelector('#vk').value); let k = 0; b.querySelector('#vg').innerHTML = `<div class="vk">${[...src].map(c => { if (!AB.includes(c)) return `<span>${c === ' ' ? '&nbsp;' : esc(c)}<i></i></span>`; const kk = K ? K[k++ % K.length] : ''; return `<span>${c}<i>${kk}${kk ? '' : ''}</i></span>`; }).join('')}</div><p class="muted" style="font-size:12.5px;margin:4px 0 0">Με πορτοκαλί το γράμμα του κλειδιού κάτω από κάθε γράμμα. Μετατόπιση: Α = 0, Β = 1, Γ = 2, …</p>`; };
+    b.querySelector('#vk').oninput = draw; draw(); const st = document.createElement('div'); b.querySelector('#vs').appendChild(st); TOOLS.strip.r(it, ct, st); } },
+  kasiski: { n: '🔁 Επαναλήψεις και αποστάσεις', r: (it, ct, b) => { const R = repeats(ct, 3), ds = R.flatMap(r => r.d);
+    b.innerHTML = `<table class="tr" style="font-size:13px"><tr><th>τριάδα</th><th>θέσεις</th><th>αποστάσεις</th></tr>${R.slice(0, 12).map(r => `<tr><td style="font-family:inherit;font-weight:700;letter-spacing:2px">${r.g}</td><td>${r.pos.join(', ')}</td><td>${r.d.join(', ')}</td></tr>`).join('')}</table>
+     <p style="margin:8px 0 4px;font-weight:600">Πόσες από τις ${ds.length} αποστάσεις διαιρεί κάθε αριθμός;</p>${cells(Array.from({ length: 11 }, (_, i) => i + 2).map(k => `${k}<small>${ds.filter(d => d % k === 0).length}/${ds.length}</small>`), 11, i => ds.every(d => d % (i + 2) === 0) ? 'c' : '')}`; } },
+  vigcols: { n: '🧮 Στήλες του κρυπτοκειμένου', r: (it, ct, b) => { b.innerHTML = `<div class="row"><label>Μήκος κλειδιού <input type="number" id="vl" min="1" max="8" value="2" style="width:70px;padding:4px"></label></div><div id="vc" style="margin-top:6px"></div>`;
+    const draw = () => { const L = Math.max(1, Math.min(8, +b.querySelector('#vl').value || 1)), p = LET(ct); let h = '<table class="tr" style="font-size:13px"><tr><th>στήλη</th><th>γράμματα</th><th>πιο συχνό</th><th>φορές</th><th>αν είναι το Α, μετατόπιση</th></tr>';
+      for (let c = 0; c < L; c++) { let s = ''; for (let i = c; i < p.length; i += L) s += p[i]; const t = topLetter(s), f = freqs(s)[t]; h += `<tr><td>${c + 1}</td><td>${s.length}</td><td style="font-family:inherit;font-weight:700">${t}</td><td>${f}</td><td>${ix(t)}</td></tr>`; }
+      b.querySelector('#vc').innerHTML = h + '</table><p class="muted" style="font-size:12.5px;margin:4px 0 0">Η μετατόπιση κάθε στήλης είναι ένα γράμμα του κλειδιού: 0 = Α, 1 = Β, 2 = Γ…</p>'; };
+    b.querySelector('#vl').oninput = draw; draw(); } },
+  digits: { n: '🏷 Ψηφία και βάρη', r: (it, ct, b) => { const tp = it.tp || {}, d = tp.d || '', w = DIG[tp.k].w(d);
+    b.innerHTML = `<p style="margin:0 0 6px;font-weight:600">${esc(DIG[tp.k].n)}</p><table class="tr" style="width:auto"><tr><th>ψηφίο</th>${[...d].map(x => `<td>${x}</td>`).join('')}</tr><tr><th>βάρος</th>${w.map(x => `<td style="color:#e07a1f">${x}</td>`).join('')}</tr></table>${tp.k === 'luhn' ? '<p class="muted" style="font-size:12.5px">Βάρος 2 σημαίνει «διπλασίασε». Αν βγει πάνω από 9, αφαίρεσε 9.</p>' : ''}`; } },
+  paint: { n: '🎨 Ανακατεύοντας μπογιές', r: (it, ct, b) => { const sw = (c, t) => `<div class="sw"><i style="background:${c}"></i>${t}</div>`;
+    b.innerHTML = `<div class="paint">${sw('#f4d03f', 'κοινό κίτρινο<br><small>το ξέρουν όλοι</small>')}<span>+</span>${sw('#e74c3c', 'κρυφό κόκκινο<br><small>μόνο η Άννα</small>')}<span>→</span>${sw('#f39c12', 'πορτοκαλί<br><small>το στέλνει η Άννα</small>')}</div>
+      <div class="paint" style="margin-top:8px">${sw('#f4d03f', 'κοινό κίτρινο')}<span>+</span>${sw('#2e86de', 'κρυφό μπλε<br><small>μόνο ο Βασίλης</small>')}<span>→</span>${sw('#58b368', 'πράσινο<br><small>το στέλνει ο Βασίλης</small>')}</div>
+      <div class="paint" style="margin-top:8px">${sw('#58b368', 'πράσινο')}<span>+</span>${sw('#e74c3c', 'κόκκινο της Άννας')}<span>=</span>${sw('#7b5a3a', 'κοινό μυστικό')}<span>=</span>${sw('#f39c12', 'πορτοκαλί')}<span>+</span>${sw('#2e86de', 'μπλε του Βασίλη')}</div>`; } },
+  modcalc: { n: '🧮 Αριθμομηχανή υπολοίπων', r: (it, ct, b) => {
+    b.innerHTML = `<div class="calc"><input id="ma" value="5"> ^ <input id="me" value="4"> mod <input id="mn" value="23"> = <b id="mr" class="reading"></b></div>
+      <div class="calc"><input id="xa" value="7"> · <input id="xb" value="7"> mod <input id="xn" value="24"> = <b id="xr" class="reading"></b></div>
+      <div class="calc">αντίστροφος του <input id="ia" value="3"> mod <input id="in" value="40"> : <b id="ir" class="reading"></b></div><div id="mt" class="muted" style="font-size:12.5px;margin-top:4px"></div>`;
+    const I = id => parseInt(b.querySelector('#' + id).value, 10), upd = () => { const a = I('ma'), e = I('me'), n = I('mn'); b.querySelector('#mr').textContent = [a, e, n].every(Number.isFinite) && n > 0 && e >= 0 ? powMod(a, e, n) : '—';
+      b.querySelector('#mt').textContent = [a, e, n].every(Number.isFinite) && n > 0 && e >= 1 && e <= 12 ? 'Βήμα βήμα: ' + Array.from({ length: e }, (_, i) => `${a}^${i + 1} → ${powMod(a, i + 1, n)}`).join(' · ') : '';
+      const x = I('xa'), y = I('xb'), m = I('xn'); b.querySelector('#xr').textContent = [x, y, m].every(Number.isFinite) && m > 0 ? md(x * y, m) : '—';
+      const ia = I('ia'), inn = I('in'); const v = Number.isFinite(ia) && inn > 1 && inn <= 100000 ? invMod(ia, inn) : null; b.querySelector('#ir').textContent = v === null ? 'δεν υπάρχει' : v; };
+    b.querySelectorAll('input').forEach(i => i.oninput = upd); upd(); } }
+};
+function freqTool(ct, b) { const f = freqs(ct), tot = LET(ct).length || 1, mx = Math.max(...Object.values(f).map(v => v / tot * 100), 12), t3 = [...AB].sort((x, y) => f[y] - f[x]).slice(0, 3);
+  b.innerHTML = `<div class="fq">${[...AB].map(c => `<div title="${c}: ${f[c]}"><i class="${t3.includes(c) && f[c] ? 'top' : ''}" style="height:${f[c] / tot * 100 / mx * 100}%"></i><b style="bottom:${GRF[c] / mx * 100}%"></b></div>`).join('')}</div><div class="fql">${[...AB].map(c => `<div>${c}<br><span class="muted" style="font-weight:500">${f[c]}</span></div>`).join('')}</div>
+   <p class="muted" style="font-size:12.5px;margin:4px 0 0">Μπάρες: πόσες φορές εμφανίζεται κάθε γράμμα (${tot} γράμματα). Κόκκινη διακεκομμένη: η συχνότητα του γράμματος στα ελληνικά (περίπου). Πιο συχνά εδώ: <b>${t3.join(', ')}</b>. Στα ελληνικά: Α, Ο, Ε/Ι/Τ.</p>`; }
+
+/* ======================= ΕΡΓΑΣΤΗΡΙΟ ======================= */
+const WCI = ['arith', 'polyb', 'scyt', 'caesar', 'affine', 'vig', 'sub'];
+function renderWList() { $('list').innerHTML = `<button class="btn close" onclick="document.getElementById('app').classList.remove('showlist')">✕ Κλείσιμο</button><h3>🧪 Το εργαστήριο</h3><p class="muted" style="font-size:13px">Διάλεξε κώδικα, γράψε το μήνυμά σου, κλείδωσέ το και δώσ' το σε έναν συμμαθητή να το σπάσει.</p>
+  ${WCI.map(c => `<div class="it${S.wk.ci === c ? ' on' : ''}" data-ci="${c}"><span class="nm">${CARDS[CI[c].card].ico}</span><div><b>${esc(CI[c].n)}</b><small>${esc(CARDS[CI[c].card].keys.split('.')[0])}</small></div></div>`).join('')}`;
+  $('list').querySelectorAll('[data-ci]').forEach(d => d.onclick = () => { S.wk.ci = d.dataset.ci; S.wk.key = { int: d.dataset.ci === 'scyt' ? '4' : '3', ab: '5, 2', word: 'ΚΛΕΙΔΙ', none: '' }[CI[S.wk.ci].key]; store.put('kr.wk', S.wk); renderWList(); renderWork(); $('app').classList.remove('showlist'); }); }
+function parseKey(ci, s) { const t = CI[ci].key; if (t === 'int') return parseInt(s, 10); if (t === 'ab') { const m = String(s).match(/-?\d+/g) || []; return [+m[0], +m[1]]; } if (t === 'word') return LET(s); return null; }
+function renderWork() { const ci = S.wk.ci, c = CARDS[CI[ci].card], kt = CI[ci].key;
+  $('task').innerHTML = `<h2>${c.ico} ${esc(CI[ci].n)} <span class="lv" style="background:#e3ecf7;color:#1d3a5c">εργαστήριο</span></h2><div class="story"><span class="ic">🧪</span><div>${esc(c.how)}</div></div>`;
+  $('work').innerHTML = `<div class="panel wk"><h4>Το μήνυμα</h4><textarea id="wT">${esc(S.wk.txt)}</textarea>
+   <div class="row" style="margin-top:8px">${kt !== 'none' ? `<label class="muted" style="font-weight:600">${KEYN[kt]} <input id="wK" value="${esc(S.wk.key)}" style="width:150px;padding:6px 8px;border:1px solid #c7d4e4;border-radius:8px;font:600 15px 'Segoe UI'"></label><button class="btn" id="wR">🎲 Τυχαίο κλειδί</button>` : ''}
+   <button class="btn pri" id="wE">🔒 Κλείδωσε</button><button class="btn" id="wD">🔓 Ξεκλείδωσε</button></div>
+   <div id="wErr"></div><h4 style="margin-top:12px">Αποτέλεσμα</h4><div class="ctb out" id="wO"><small>πάτησε 🔒 ή 🔓</small></div>
+   <div class="row"><button class="btn" id="wC">📋 Αντιγραφή</button><button class="btn" id="wP">🕵️ Πρόκληση για συμμαθητή</button><button class="btn" id="wS">↕ Το αποτέλεσμα γίνεται μήνυμα</button></div></div>
+   <div class="panel"><h4>Εργαλεία κρυπτανάλυσης για το αποτέλεσμα</h4><div class="row"><button class="btn" id="wF">📊 Συχνότητες</button>${ci === 'caesar' ? '<button class="btn" id="wB">🧪 Όλες οι μετατοπίσεις</button>' : ''}${ci === 'vig' ? '<button class="btn" id="wKs">🔁 Kasiski</button>' : ''}</div><div class="tool" id="wTool" style="display:none"></div></div>`;
+  let out = '';
+  const save = () => { S.wk.txt = $('wT').value; if ($('wK')) S.wk.key = $('wK').value; store.put('kr.wk', S.wk); };
+  const run = enc => { save(); const k = parseKey(ci, S.wk.key), ok = keyOk(ci, k, S.wk.txt); if (ok !== true) { $('wErr').innerHTML = `<div class="cmt no">${esc(ok)}</div>`; return; } $('wErr').innerHTML = '';
+    if (!enc && ci === 'affine' && !UNITS.includes(md(k[0], 24))) return; out = enc ? encT(ci, S.wk.txt, k) : decT(ci, S.wk.txt, k); $('wO').innerHTML = `<small>${enc ? 'κλειδωμένο' : 'ξεκλειδωμένο'}${kt !== 'none' ? ' · 🔑 ' + esc(keyStr(ci, k)) : ''}</small>${esc(out)}`; };
+  $('wE').onclick = () => run(true); $('wD').onclick = () => run(false); $('wT').oninput = save; if ($('wK')) $('wK').oninput = save;
+  if ($('wR')) $('wR').onclick = () => { $('wK').value = kt === 'int' ? (ci === 'scyt' ? ri(2, 6) : ri(1, 23)) : kt === 'ab' ? `${pick(UNITS.slice(1))}, ${ri(0, 23)}` : pick(['ΓΑΤΑ', 'ΛΥΚΟΣ', 'ΘΑΛΑΣΣΑ', 'ΠΙ', 'ΚΥΚΛΟΣ', 'ΑΣΤΡΟ']); save(); };
+  const copy = t => { if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast('📋 Αντιγράφηκε.'), () => toast('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.')); else toast('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); };
+  $('wC').onclick = () => out ? copy(out) : toast('Πάτησε πρώτα 🔒 ή 🔓.');
+  $('wP').onclick = () => out ? copy(`🕵️ Σπάσε τον κώδικα! (${CI[ci].n})\n${out}`) : toast('Κλείδωσε πρώτα ένα μήνυμα.');
+  $('wS').onclick = () => { if (!out) return; $('wT').value = out; save(); };
+  const showTool = name => { const el = $('wTool'); el.style.display = 'block'; const src = out || NRM(S.wk.txt); renderTool(name, { t: 'brk', ci }, src, el); };
+  $('wF').onclick = () => showTool('freq'); if ($('wB')) $('wB').onclick = () => showTool('brute'); if ($('wKs')) $('wKs').onclick = () => showTool('kasiski'); }
+
+/* ======================= ΣΗΜΕΙΩΜΑΤΑΡΙΟ ======================= */
+function renderNList() { const { r, nx } = rankOf(S.pts), all = ACTS.length, dn = ACTS.filter(isDone).length;
+  $('list').innerHTML = `<button class="btn close" onclick="document.getElementById('app').classList.remove('showlist')">✕ Κλείσιμο</button><h3>📒 Το σημειωματάριο</h3>
+   <div class="rank"><b>🎖 ${r[1]}</b><div style="font-size:13px;opacity:.85">${S.pts} βαθμοί${nx ? ` · επόμενος βαθμός «${nx[1]}» στους ${nx[0]}` : ' · ο ανώτερος βαθμός'}</div><div class="bar"><div style="width:${nx ? Math.round((S.pts - r[0]) / (nx[0] - r[0]) * 100) : 100}%"></div></div></div>
+   <p style="font-size:13.5px">Κάρτες: <b>${Object.keys(S.cards).length}</b> / ${Object.keys(CARDS).length}<br>Δραστηριότητες: <b>${dn}</b> / ${all}</p>
+   <p class="muted" style="font-size:12.5px">Κάθε στοιχείο δίνει 3 βαθμούς αν το λύσεις χωρίς λάθος και χωρίς βοήθεια, 2 αν χρειαστείς ξανά προσπάθεια, 1 αν πάρεις βοήθεια.</p>
+   <div class="mybar"><button class="btn" id="bJr">📓 Ημερολόγιο (${S.jr.length})</button><button class="btn" id="bPr">🖨 Εκτύπωση</button></div><p class="muted" style="font-size:12px"><a href="#" id="bResetAll">μηδενισμός προόδου</a></p>`;
+  bindListCommon(); $('bPr').onclick = () => window.print(); }
+function renderNote() { $('task').innerHTML = `<h2>📒 Το σημειωματάριο του κρυπταναλυτή</h2><div class="story"><span class="ic">🕵️</span><div>Κάθε κώδικας που σπας γίνεται κάρτα εδώ: η ιστορία του, το κλειδί του, η αδυναμία του και τα μαθηματικά από πίσω. Πάτησε μια κάρτα για να τη διαβάσεις.</div></div>`;
+  $('work').innerHTML = `<div class="cardg">${Object.entries(CARDS).map(([k, c]) => { const got = S.cards[k], from = ACTS.filter(a => a.card === k && !a.mine).map(a => a.title); return got ? `<div class="kc" data-k="${k}"><span class="i">${c.ico}</span><b>${esc(c.n)}</b><small>${esc(c.era)}</small><small style="margin-top:4px">🔓 ${got}</small></div>` : `<div class="kc lock"><span class="i">🔒</span><b>${esc(c.n)}</b><small>Ξεκλειδώνει με: ${esc(from[0] || '—')}</small></div>`; }).join('')}</div>`;
+  $('work').querySelectorAll('[data-k]').forEach(d => d.onclick = () => cardModal(d.dataset.k)); }
+function cardModal(k) { const c = CARDS[k]; openMod(`<h2>${c.ico} ${esc(c.n)}</h2><p class="muted">${esc(c.era)}</p><dl class="kcd"><dt>Πώς δουλεύει</dt><dd>${esc(c.how)}</dd><dt>🔑 Τα κλειδιά</dt><dd>${esc(c.keys)}</dd><dt>⚠️ Η αδυναμία</dt><dd>${esc(c.weak)}</dd><dt>📐 Τα μαθηματικά από πίσω</dt><dd>${esc(c.math)}</dd></dl><div class="row" style="margin-top:10px"><button class="btn pri" id="mX">Κλείσιμο</button></div>`); $('mX').onclick = close; }
+function jrModal() { openMod(`<h2>📓 Το ημερολόγιο του κρυπταναλυτή</h2>${S.jr.length ? S.jr.map((j, i) => `<div class="panel" style="margin-bottom:6px"><b>${esc(j.at)}</b> <small class="muted">${esc(j.d)}</small> <a href="#" data-jd="${i}" style="float:right;font-size:12px">διαγραφή</a><div style="margin-top:4px">${esc(j.t)}</div></div>`).join('') : '<p class="muted">Το ημερολόγιο είναι άδειο. Όταν ολοκληρώνεις μια δραστηριότητα, μπορείς να γράψεις πώς τη σκέφτηκες.</p>'}<div class="row"><button class="btn" onclick="window.print()">🖨 Εκτύπωση</button><button class="btn pri" id="mX">Κλείσιμο</button></div>`);
+  $('mX').onclick = close; $('modBody').querySelectorAll('[data-jd]').forEach(a => a.onclick = e => { e.preventDefault(); S.jr.splice(+a.dataset.jd, 1); saveAll(); jrModal(); go(); }); }
+
+/* ======================= ΟΙ ΔΙΚΕΣ ΜΟΥ ΔΡΑΣΤΗΡΙΟΤΗΤΕΣ ======================= */
+const myDefs = () => store.get('kr.mine', []), saveDefs = L => store.put('kr.mine', L);
+const slug = s => LET(s).toLowerCase().slice(0, 20) || 'drastiriotita';
+function toItem(d) { const it = Object.assign({}, d); if (it.ci) { const t = CI[it.ci].key; it.key = t === 'none' ? null : parseKey(it.ci, d.key); } if (it.t === 'num') it.ans = +tryEv(String(d.ans).replace(/,/g, '.'), {}).v; if (it.t === 'mcq') it.why = it.o.map(() => ''); it.h = (d.h || []).filter(Boolean); return it; }
+function installMine() { for (let i = ACTS.length - 1; i >= 0; i--) if (ACTS[i].mine) ACTS.splice(i, 1);
+  myDefs().forEach(d => { try { ACTS.push({ id: d.id, sec: d.sec, lv: d.lv, card: d.card || '', title: d.title, intro: d.intro || '', mine: true, def: d, items: d.items.map(toItem) }); } catch (e) { } }); }
+function validItem(d, n) { const p = `Στοιχείο ${n}: `; if (!String(d.q || '').trim()) return p + 'γράψε την εκφώνηση.';
+  if (['dec', 'enc', 'brk', 'sub'].includes(d.t)) { if (LET(d.pt).length < 2) return p + 'γράψε ένα μήνυμα με ελληνικά γράμματα.'; const k = CI[d.ci].key === 'none' ? null : parseKey(d.ci, d.key), ok = keyOk(d.ci, k, d.pt); if (ok !== true) return p + ok;
+    const c = encT(d.ci, d.pt, k); if (CI[d.ci].out !== 'num' && LET(c) === LET(d.pt)) return p + 'με αυτό το κλειδί το μήνυμα δεν αλλάζει καθόλου.'; if (CI[d.ci].out !== 'num' && LET(decT(d.ci, c, k)) !== LET(d.pt)) return p + 'το κλειδί δεν ξεκλειδώνει σωστά.';
+    if (d.t === 'brk' && d.ask === 'key' && !['caesar', 'scyt', 'vig'].includes(d.ci)) return p + 'το «βρες το κλειδί» γίνεται μόνο σε Καίσαρα, σκυτάλη και Vigenère.';
+    if (d.t === 'brk' && d.ask === 'pt' && judge(toItem(d), d.pt, c) !== true) return p + 'η σωστή απάντηση δεν περνά τον έλεγχο.'; }
+  if (d.t === 'num') { const r = tryEv(String(d.ans).replace(/,/g, '.'), {}); if (r.err || !Number.isFinite(+r.v)) return p + 'η απάντηση πρέπει να είναι αριθμός ή πράξη.'; }
+  if (d.t === 'word' && !LET(d.ans)) return p + 'γράψε τη σωστή απάντηση με ελληνικά γράμματα.';
+  if (d.t === 'mcq' && (d.o || []).filter(Boolean).length < 2) return p + 'χρειάζονται τουλάχιστον δύο επιλογές.';
+  return true; }
+
+const pv = it => { try { if (!LET(it.pt)) return '—'; const ci = it.t === 'sub' ? 'sub' : it.ci, k = CI[ci].key === 'none' ? null : parseKey(ci, it.key); return keyOk(ci, k, it.pt) === true ? encT(ci, it.pt, k) : '—'; } catch (e) { return '—'; } };
+function startAuthor(def) { S.author = null; const d = def ? DC(def) : { id: 'my' + Date.now().toString(36), title: '', lv: 'G', sec: S.sec === 's' ? 's' : 'm', card: '', intro: '', items: [{ t: 'dec', q: '', ci: 'caesar', key: '3', pt: '', h: [] }] };
+  const ciOpts = v => Object.keys(CI).map(c => `<option value="${c}" ${v === c ? 'selected' : ''}>${esc(CI[c].n)}</option>`).join('');
+  const itemHTML = (it, j) => { const cip = ['dec', 'enc', 'brk', 'sub'].includes(it.t);
+    return `<fieldset data-j="${j}"><legend>Στοιχείο ${j + 1}</legend><div class="af"><label>Είδος <select data-f="t">${Object.entries(TYN).map(([k, v]) => `<option value="${k}" ${it.t === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      ${cip && it.t !== 'sub' ? `<label>Κώδικας <select data-f="ci">${ciOpts(it.ci)}</select></label>` : ''}
+      ${cip && (it.t === 'sub' || CI[it.ci].key !== 'none') ? `<label>${it.t === 'sub' ? 'λέξη-κλειδί' : KEYN[CI[it.ci].key]} <input data-f="key" value="${esc(it.key || '')}" placeholder="${it.t === 'sub' ? 'π.χ. ΜΥΣΤΙΚΟ' : CI[it.ci].key === 'ab' ? 'π.χ. 5, 2' : CI[it.ci].key === 'word' ? 'π.χ. ΓΑΤΑ' : 'π.χ. 3'}"></label>` : ''}
+      ${it.t === 'brk' ? `<label>Ο μαθητής βρίσκει <select data-f="ask"><option value="pt" ${it.ask !== 'key' ? 'selected' : ''}>το μήνυμα</option><option value="key" ${it.ask === 'key' ? 'selected' : ''}>το κλειδί</option></select></label>` : ''}
+      <button class="btn" data-del="${j}" type="button" style="align-self:flex-end">🗑</button></div>
+      <label>Εκφώνηση <input data-f="q" value="${esc(it.q || '')}"></label>
+      ${cip ? `<label>Μήνυμα (το αρχικό, ξεκλείδωτο) <textarea data-f="pt" rows="2">${esc(it.pt || '')}</textarea></label>` : ''}
+      ${it.t === 'sub' ? `<label>Γράμματα που δίνονται (του αρχικού μηνύματος) <input data-f="give" value="${esc(it.give || '')}" placeholder="π.χ. ΑΤΣ"></label>` : ''}
+      ${it.t === 'num' || it.t === 'word' ? `<label>Σωστή απάντηση <input data-f="ans" value="${esc(it.ans == null ? '' : it.ans)}"></label>` : ''}
+      ${it.t === 'mcq' ? `<label>Επιλογές, μία ανά γραμμή· η πρώτη είναι η σωστή <textarea data-f="o" rows="3">${esc((it.o || []).join('\n'))}</textarea></label>` : `<label>Βοήθειες, μία ανά γραμμή <textarea data-f="h" rows="2">${esc((it.h || []).join('\n'))}</textarea></label>`}
+      ${cip ? `<div class="muted" style="font-size:12.5px">Κρυπτοκείμενο: <b data-pv>${pv(it)}</b></div>` : ''}</fieldset>`; };
+  const draw = () => { openMod(`<h2>✏️ ${def ? 'Επεξεργασία' : 'Νέα'} δραστηριότητα</h2><div class="author">
+    <div class="af"><label>Τίτλος <input id="aT" value="${esc(d.title)}"></label><label>Βαθμίδα <select id="aL">${Object.entries(LVN).map(([k, v]) => `<option value="${k}" ${d.lv === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label><label>Ενότητα <select id="aS"><option value="m" ${d.sec === 'm' ? 'selected' : ''}>🏛 Μουσείο</option><option value="s" ${d.sec === 's' ? 'selected' : ''}>📡 Σήμερα</option></select></label>
+    <label>Κάρτα σημειωματαρίου <select id="aC"><option value="">— καμία —</option>${Object.entries(CARDS).map(([k, c]) => `<option value="${k}" ${d.card === k ? 'selected' : ''}>${c.ico} ${esc(c.n)}</option>`).join('')}</select></label></div>
+    <label>Εισαγωγή (η ιστορία της δραστηριότητας) <textarea id="aI" rows="2">${esc(d.intro)}</textarea></label>
+    <div id="aItems">${d.items.map(itemHTML).join('')}</div>
+    <div class="row"><button class="btn" id="aAdd" type="button">➕ Στοιχείο</button></div><div id="aErr"></div>
+    <div class="row sv"><button class="btn pri" id="aSave">💾 Αποθήκευση</button>${def ? '<button class="btn" id="aDel">🗑 Διαγραφή δραστηριότητας</button>' : ''}<button class="btn" id="aX">Άκυρο</button></div></div>`);
+    const collect = () => { d.title = $('aT').value.trim(); d.lv = $('aL').value; d.sec = $('aS').value; d.card = $('aC').value; d.intro = $('aI').value.trim();
+      $('aItems').querySelectorAll('fieldset').forEach(fs => { const it = d.items[+fs.dataset.j]; fs.querySelectorAll('[data-f]').forEach(el => { const f = el.dataset.f; it[f] = f === 'h' || f === 'o' ? el.value.split('\n').map(s => s.trim()).filter(Boolean) : el.value; }); if (it.t === 'sub') it.ci = 'sub'; else if (['dec', 'enc', 'brk'].includes(it.t)) { if (!it.ci) it.ci = 'caesar'; } else delete it.ci; }); };
+    $('aItems').querySelectorAll('[data-f="t"],[data-f="ci"]').forEach(s => s.onchange = () => { collect(); draw(); });
+    $('aItems').querySelectorAll('[data-f="pt"],[data-f="key"]').forEach(s => s.oninput = () => { collect(); const fs = s.closest('fieldset'); fs.querySelector('[data-pv]').textContent = pv(d.items[+fs.dataset.j]); });
+    $('aItems').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { collect(); d.items.splice(+b.dataset.del, 1); draw(); });
+    $('aAdd').onclick = () => { collect(); d.items.push({ t: 'num', q: '', ans: '', h: [] }); draw(); };
+    $('aX').onclick = close; if ($('aDel')) $('aDel').onclick = () => deleteMine(d.id);
+    $('aSave').onclick = () => { collect(); let err = !d.title ? 'Γράψε τίτλο.' : !d.items.length ? 'Χρειάζεται τουλάχιστον ένα στοιχείο.' : null;
+      if (!err) for (let j = 0; j < d.items.length; j++) { const it = d.items[j]; const r = validItem(it, j + 1); if (r !== true) { err = r; break; } }
+      if (err) { $('aErr').innerHTML = `<div class="cmt no">${esc(err)}</div>`; return; }
+      const L = myDefs(), i = L.findIndex(x => x.id === d.id); if (i >= 0) L[i] = d; else L.push(d); saveDefs(L); installMine(); delete S.done[d.id]; saveDone(); close(); toast('💾 Η δραστηριότητα αποθηκεύτηκε.'); S.sec = d.sec; store.put('kr.sec', S.sec); S.act = null; go(); loadAct(ACTS.find(a => a.id === d.id)); }; };
+  draw(); }
+function deleteMine(id) { if (!confirm('Να διαγραφεί οριστικά αυτή η δραστηριότητα;')) return; saveDefs(myDefs().filter(d => d.id !== id)); installMine(); delete S.done[id]; saveDone(); S.act = null; close(); go(); }
+function exportDefs(A, name) { const blob = new Blob([JSON.stringify({ efarmogi: 'kryptografia', ekdosi: 1, drastiriotites: A }, null, 1)], { type: 'application/json' }); const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast(`⬇ Εξήχθησαν ${A.length} δραστηριότητες.`); }
+function importDefs(txt) { let o; try { o = JSON.parse(txt); } catch (e) { toast('Το αρχείο δεν είναι έγκυρο .json.'); return; }
+  if (!o || o.efarmogi !== 'kryptografia' || !Array.isArray(o.drastiriotites)) { toast('Αυτό το αρχείο δεν είναι από τους «Μυστικούς κώδικες».'); return; }
+  const L = myDefs(); let n = 0, bad = 0; o.drastiriotites.forEach(d => { if (!d || !d.title || !Array.isArray(d.items) || !d.items.every((it, j) => validItem(it, j + 1) === true)) { bad++; return; } if (L.some(x => x.id === d.id)) d.id = 'my' + Date.now().toString(36) + n; L.push(d); n++; });
+  saveDefs(L); installMine(); close(); toast(`⬆ Εισήχθησαν ${n} δραστηριότητες${bad ? `· ${bad} απορρίφθηκαν γιατί είχαν λάθη` : ''}.`); go(); }
+function myModal() { const L = myDefs();
+  openMod(`<h2>📁 Οι δικές μου δραστηριότητες</h2>${L.length ? `<table><tr><th>Τίτλος</th><th>Βαθμίδα</th><th>Ενότητα</th><th></th></tr>${L.map(d => `<tr><td>${esc(d.title)}</td><td>${LVN[d.lv]}</td><td>${d.sec === 'm' ? '🏛' : '📡'}</td><td style="white-space:nowrap"><button class="btn" data-ed="${d.id}">✏️</button> <button class="btn" data-ex1="${d.id}">⬇</button> <button class="btn" data-del="${d.id}">🗑</button></td></tr>`).join('')}</table>` : '<p class="muted">Δεν έχεις φτιάξει ακόμα δραστηριότητες. Φτιάξε μία με δικά σου μηνύματα και κλειδιά, για την τάξη σου.</p>'}
+   <div class="row" style="margin-top:10px"><button class="btn pri" id="mNew">➕ Νέα δραστηριότητα</button>${L.length ? '<button class="btn" id="mExp">⬇ Εξαγωγή όλων</button>' : ''}<label class="btn" style="display:inline-block">⬆ Εισαγωγή .json<input type="file" id="mImp" accept=".json,application/json" style="display:none"></label><button class="btn" id="mX">Κλείσιμο</button></div>`);
+  $('mX').onclick = close; $('mNew').onclick = () => startAuthor(null); if ($('mExp')) $('mExp').onclick = () => exportDefs(L, 'kryptografia_oles');
+  $('modBody').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => startAuthor(L.find(d => d.id === b.dataset.ed)));
+  $('modBody').querySelectorAll('[data-ex1]').forEach(b => b.onclick = () => { const d = L.find(x => x.id === b.dataset.ex1); exportDefs([d], 'kryptografia_' + slug(d.title)); });
+  $('modBody').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { deleteMine(b.dataset.del); myModal(); });
+  $('mImp').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => importDefs(r.result); r.readAsText(f); }; }
+
+/* ======================= ΟΔΗΓΙΕΣ & ΕΚΚΙΝΗΣΗ ======================= */
+function helpModal() {
+  openMod(`<h2>🔐 Μυστικοί κώδικες: πώς δουλεύει</h2>
+  <p>Εδώ γίνεσαι κρυπτογράφος και κρυπταναλυτής. Κλειδώνεις μηνύματα, σπας τα μηνύματα των άλλων και ανακαλύπτεις τα μαθηματικά που κρύβει κάθε κώδικας.</p>
+  <ul><li><b>🏛 Μουσείο:</b> από τη σκυτάλη των Σπαρτιατών ως τον Vigenère. Σε κάθε κώδικα πρώτα μαθαίνεις να τον χρησιμοποιείς και μετά τον σπας.</li>
+  <li><b>📡 Σήμερα:</b> ψηφία ελέγχου στο barcode και στον ΑΦΜ, το μυστικό χρώμα του Diffie–Hellman, το RSA, οι κωδικοί πρόσβασης.</li>
+  <li><b>🧪 Εργαστήριο:</b> κλείδωσε ένα δικό σου μήνυμα με όποιον κώδικα θέλεις και δώσ' το σε έναν συμμαθητή να το σπάσει.</li>
+  <li><b>📒 Σημειωματάριο:</b> κάθε κώδικας που κατακτάς γίνεται κάρτα. Οι βαθμοί σου σε ανεβάζουν από Δόκιμο σε Αρχικρυπταναλυτή.</li></ul>
+  <p>Τα εργαλεία κάτω από κάθε μήνυμα (λωρίδα, ράβδος, συχνότητες, αριθμομηχανή υπολοίπων) είναι εκεί για να τα χρησιμοποιείς. Δεν είναι ζαβολιά.</p>
+  <p>📄 <a href="odigies.html" target="_blank">Αναλυτικές οδηγίες</a> · 📘 <a href="odigos.html" target="_blank">Οδηγός για το σχολείο (με λύσεις)</a></p>
+  <div class="row"><button class="btn pri" id="mX">Εντάξει</button></div>`); $('mX').onclick = close; }
+$('hHelp').onclick = helpModal; $('hList').onclick = () => $('app').classList.toggle('showlist');
+$('mod').onclick = e => { if (e.target === $('mod')) close(); };
+installMine();
+(function init() { go(); if (!store.get('kr.seen', false)) { store.put('kr.seen', true); helpModal(); } })();
+</script>
+<!-- ψηφιακός βοηθός --><script src="../../voithos/voithos.js" data-root="../../" data-app="kryptografia" defer></script>
+<!-- κουμπί επιστροφής --><script src="../../epistrofi.js" data-root="../../" defer></script>
+</body></html>
