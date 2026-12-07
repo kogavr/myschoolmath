@@ -14,6 +14,9 @@ header h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,50px);line-height:1
 header p{margin:0;max-width:640px;font-size:18px;opacity:.95}
 header svg{position:absolute;right:max(3vw,10px);top:50%;transform:translateY(-50%);width:min(34vw,260px);height:auto;opacity:.9}
 @media (max-width:700px){header svg{display:none}}
+.back{display:inline-block;margin:0 0 16px;color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:5px 14px;position:relative;z-index:1}
+.back:hover,.back:focus-visible{background:#fff;color:#052f38;outline:none}
+@media print{.back{display:none}}
 main{padding:24px max(5vw,16px) 40px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 .bar input,.bar select{font:inherit;font-size:16px;padding:8px 12px;border:1px solid #b7c0cc;border-radius:10px;background:#fff}
@@ -64,6 +67,7 @@ footer{color:var(--mut);font-size:13.5px;padding:0 max(5vw,16px) 30px}
 <body>
 <header>
   <div class="in">
+    <a class="back" href="../index.html">← Οι εφαρμογές μου</a><br>
     <h1>Επώνυμα Θεωρήματα Γεωμετρίας</h1>
     <p>Θεωρήματα που κουβαλούν ένα όνομα, συνήθως ενός ανθρώπου, από τον Θαλή ως το θεώρημα της γκαλερί τέχνης του 1975. Το καθένα είναι ένα διαδραστικό διδακτικό σενάριο με οδηγό εκπαιδευτικού, φύλλο εργασίας, απαντήσεις και παραρτήματα, που λειτουργεί χωρίς σύνδεση.</p>
   </div>
@@ -386,19 +390,5 @@ footer{color:var(--mut);font-size:13.5px;padding:0 max(5vw,16px) 30px}
 })();
 </script>
 <!--/BOITHOS-->
-<script>
-(function () {
-  var seg = location.pathname.split('/'), names = ['Mathimatikes_Efarmoges', 'NamedTheoGeom', 'ergastirio_pi'], i = -1;
-  for (var k = 0; k < seg.length; k++) { if (names.indexOf(seg[k]) >= 0) { i = k; break; } }
-  if (i < 0 || document.getElementById('epistrofi')) return;
-  var st = document.createElement('style');
-  st.textContent = '#epistrofi{position:fixed;left:14px;bottom:14px;z-index:99999;background:#0f1b2d;color:#e9b949;border:1px solid rgba(233,185,73,.55);border-radius:99px;padding:8px 14px;font:600 14px/1 "Segoe UI",system-ui,Arial,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}#epistrofi:hover,#epistrofi:focus-visible{background:#e9b949;color:#0f1b2d;outline:none}@media print{#epistrofi{display:none}}';
-  document.head.appendChild(st);
-  var a = document.createElement('a');
-  a.id = 'epistrofi'; a.href = seg.slice(0, i).join('/') + '/index.html'; a.textContent = '← Οι εφαρμογές μου';
-  a.setAttribute('aria-label', 'Επιστροφή στην αρχική σελίδα «Οι Εφαρμογές μου»');
-  document.body.appendChild(a);
-})();
-</script>
 </body>
 </html>
