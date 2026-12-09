@@ -317,7 +317,6 @@ main{
     <button class="ibtn" id="btnFontMinus" title="Μικρότερα γράμματα" aria-label="Μικρότερα γράμματα">A−</button>
     <button class="ibtn" id="btnFontPlus" title="Μεγαλύτερα γράμματα" aria-label="Μεγαλύτερα γράμματα">A+</button>
     <button class="ibtn" id="btnTheme" title="Φωτεινό ή σκοτεινό θέμα" aria-label="Αλλαγή θέματος">🌓</button>
-    <button class="ibtn" id="btnSettings" title="Ρυθμίσεις" aria-label="Ρυθμίσεις">⚙️</button>
     <button class="ibtn" id="btnHelp" title="Οδηγίες χρήσης" aria-label="Οδηγίες χρήσης">Οδηγίες</button>
   </div>
 </header>
@@ -393,7 +392,7 @@ if(location.protocol==='file:') document.getElementById('btnHome').href='https:/
     <select id="edLevel"></select>
     <label for="edStatement">Εκφώνηση του προβλήματος</label>
     <textarea id="edStatement" rows="4" maxlength="1500"></textarea>
-    <p class="note">Για τους κανόνες γραφής, δες το κουμπί «✍ Κανόνες γραφής» στη λειτουργία «Με ΤΝ».</p>
+    <p class="note">Για τους κανόνες γραφής, δες το κουμπί «✍ Κανόνες γραφής» στη λειτουργία «Αντιγραφή εντολής».</p>
     <label for="edFigKind">Σχήμα</label>
     <select id="edFigKind">
       <option value="none">Χωρίς σχήμα</option>
@@ -447,22 +446,8 @@ if(location.protocol==='file:') document.getElementById('btnHome').href='https:/
       <div class="good"><strong>Καλό:</strong> «Ένα ορθογώνιο έχει μήκος 8 μ. και πλάτος 5 μ. Πόση είναι η περίμετρός του;»</div>
       <div class="weak"><strong>Αδύναμο:</strong> «Βρες τον γύρο του κήπου που είπαμε χθες, νομίζω ήταν οκτώ επί πέντε.»</div>
     </div>
-    <p class="note">Στη λειτουργία «Με ΤΝ» ο βοηθός ζωγραφίζει σχήμα για κάθε νέο πρόβλημα. Αν έχεις δικό σου σχήμα, φωτογράφισέ το.</p>
+    <p class="note">Αν το πρόβλημα έχει σχήμα, φωτογράφισέ το και ανέβασέ το μαζί με την εντολή στο εργαλείο ΤΝ που χρησιμοποιείς.</p>
     <div class="row end"><button class="btn" data-close>Κλείσιμο</button><button class="btn primary" id="rulesTpl">Βάλε πρότυπο στο πλαίσιο</button></div>
-  </div>
-</div>
-
-<!-- Ρυθμίσεις -->
-<div class="modal-back" id="mSettings" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tSet">
-    <h2 id="tSet">Ρυθμίσεις</h2>
-    <label for="setUrl">Διεύθυνση του Worker</label>
-    <input id="setUrl" type="url" placeholder="https://όνομα.λογαριασμός.workers.dev" autocomplete="off">
-    <label for="setCode">Κωδικός τάξης (μόνο αν τον έχει ορίσει ο δάσκαλος)</label>
-    <input id="setCode" type="text" autocomplete="off">
-    <p class="note">Στη λειτουργία «Με ΤΝ» το κείμενο και οι εικόνες σου περνούν από τον Worker στον πάροχο ΤΝ. Μη γράφεις ονόματα, διευθύνσεις ή άλλα προσωπικά στοιχεία. Στη λειτουργία «Χωρίς ΤΝ» τίποτα δεν φεύγει από τη συσκευή σου. Αποθηκεύονται μόνο οι ρυθμίσεις, όχι οι συζητήσεις.</p>
-    <div class="row"><button class="btn" id="setTest">Δοκιμή σύνδεσης</button><span id="setStatus" role="status"></span></div>
-    <div class="row end"><button class="btn" data-close>Κλείσιμο</button><button class="btn primary" id="setSave">Αποθήκευση</button></div>
   </div>
 </div>
 
@@ -495,11 +480,10 @@ if(location.protocol==='file:') document.getElementById('btnHome').href='https:/
 <script id="config">
 /* =====================================================================
    ΡΥΘΜΙΣΕΙΣ ΠΟΥ ΑΛΛΑΖΕΙΣ ΕΣΥ (δες το README.md)
+   Η εφαρμογή δεν στέλνει δεδομένα πουθενά: δεν υπάρχει σύνδεση με πάροχο ΤΝ.
    ===================================================================== */
 const CONFIG = {
-  WORKER_URL: "",    // π.χ. "https://socratic-math.ΛΟΓΑΡΙΑΣΜΟΣ.workers.dev" — άφησέ το κενό για να δουλεύει μόνο η λειτουργία «Χωρίς ΤΝ»
-  ACCESS_CODE: "",   // προαιρετικό: ο ίδιος κωδικός που έβαλες στον Worker (ACCESS_CODE)
-  DEFAULT_MODE: "",  // "ai" | "offline" | "prompt" — κενό = αυτόματα
+  DEFAULT_MODE: "",  // "offline" | "prompt" — κενό = «Χωρίς ΤΝ»
   EXERCISES_URL: "exercises.json"   // αρχείο με ασκήσεις της τάξης (δίπλα στο index.html). Δουλεύει στο GitHub Pages· αν δεν υπάρχει, αγνοείται.
 };
 </script>
@@ -1042,21 +1026,20 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* ---------- Προτιμήσεις ---------- */
 const LS_KEY='socrates-math-v1';
 function loadPrefs(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'{}'); }catch(e){ return {}; } }
-const P = Object.assign({level:'gymnasio', mode:'', theme:'', fs:0, workerUrl:'', accessCode:'', seenTour:false}, loadPrefs());
+const P = Object.assign({level:'gymnasio', mode:'', theme:'', fs:0, seenTour:false}, loadPrefs());
+delete P.workerUrl; delete P.accessCode; if(P.mode==='ai') P.mode=''; /* παλιές ρυθμίσεις σύνδεσης ΤΝ: σβήνονται */
 if(!LEVELS.some(l=>l.id===P.level)) P.level='gymnasio';
 function savePrefs(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(P)); }catch(e){} }
-const workerUrl = () => (P.workerUrl || CONFIG.WORKER_URL || '').trim();
-const accessCode = () => (P.accessCode || CONFIG.ACCESS_CODE || '').trim();
+savePrefs();
 
 const MODES=[
-  {id:'ai', icon:'🤖', label:'Με ΤΝ', title:'Ελεύθερο πρόβλημα με κείμενο, σύμβολα, εικόνα ή βίντεο'},
   {id:'offline', icon:'📚', label:'Χωρίς ΤΝ', title:'Έτοιμες ασκήσεις με βήματα — δουλεύει και χωρίς σύνδεση'},
   {id:'prompt', icon:'📋', label:'Αντιγραφή εντολής', title:'Φτιάχνει έτοιμη εντολή για το δικό σου εργαλείο ΤΝ'}
 ];
 function initialMode(){
   if(MODES.some(m=>m.id===P.mode)) return P.mode;
   if(MODES.some(m=>m.id===CONFIG.DEFAULT_MODE)) return CONFIG.DEFAULT_MODE;
-  return workerUrl() ? 'ai' : 'offline';
+  return 'offline';
 }
 
 /* ---------- Κατάσταση ---------- */
@@ -1164,17 +1147,7 @@ function renderModes(){
     box.appendChild(b);
   });
 }
-function renderBanner(){
-  const b=$('#banner');
-  if(S.mode==='ai' && !workerUrl()){
-    b.hidden=false;
-    b.innerHTML='<span>Η λειτουργία «Με ΤΝ» δεν έχει ρυθμιστεί ακόμα: λείπει η διεύθυνση του Worker.</span>';
-    const a=document.createElement('button'); a.className='btn'; a.textContent='Άνοιξε τις ρυθμίσεις'; a.addEventListener('click',()=>openModal('mSettings')); b.appendChild(a);
-    const c=document.createElement('button'); c.className='btn'; c.textContent='Δοκίμασε «Χωρίς ΤΝ»'; c.addEventListener('click',()=>{ S.mode='offline'; P.mode='offline'; savePrefs(); renderModes(); newProblem(true); }); b.appendChild(c);
-  } else b.hidden=true;
-}
-
-/* ---------- Πίνακας ---------- */
+function renderBanner(){ $('#banner').hidden=true; }
 function renderBoard(){
   const pb=$('#problemBox');
   if(S.problem){
@@ -1251,7 +1224,7 @@ function emptyState(){
     gymnasio:['Λύσε την εξίσωση 2x − 7 = 15.','Βρες το εμβαδόν ισοσκελούς τριγώνου με βάση 10 και ίσες πλευρές 13.'],
     lykeio:['Βρες το πεδίο ορισμού της f(x) = √(x − 2) / (x − 5).','Λύσε την εξίσωση ημx = 1/2 στο [0, 2π].']
   }[S.level];
-  d.innerHTML='<div class="big" aria-hidden="true">🦉</div><h2>Τι θα σκεφτούμε σήμερα;</h2><p>Γράψε ένα πρόβλημα, ανέβασε φωτογραφία ή πάρε ένα καρέ από βίντεο. Θα ζωγραφίσω ένα σχήμα και θα σε ρωτάω αντί να σου λέω τη λύση.</p>';
+  d.innerHTML='<div class="big" aria-hidden="true">📋</div><h2>Φτιάξε μια εντολή για το εργαλείο ΤΝ σου</h2><p>Γράψε το πρόβλημα και θα σου δώσω έτοιμη εντολή, ώστε το εργαλείο ΤΝ που χρησιμοποιείς να σε καθοδηγεί με ερωτήσεις αντί να σου λέει τη λύση. Από αυτή τη σελίδα δεν στέλνεται τίποτα πουθενά. Μη γράφεις ονόματα ή άλλα προσωπικά στοιχεία.</p>';
   const rb=document.createElement('button'); rb.type='button'; rb.className='linkbtn'; rb.textContent='✍ Πώς γράφω ένα λεκτικό πρόβλημα;'; rb.addEventListener('click',()=>openModal('mRules'));
   const ch=document.createElement('div'); ch.className='chips';
   ex.forEach(t=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.addEventListener('click',()=>{ $('#input').value=t; autoGrow(); $('#input').focus(); }); ch.appendChild(b); });
@@ -1293,10 +1266,6 @@ function msgEl(m){
   if(m.role==='user' && !m.display && S.mode!=='offline'){
     const pin=document.createElement('button'); pin.type='button'; pin.setAttribute('data-pin',m.id); pin.setAttribute('aria-pressed', String(!!S.pinned[m.id])); pin.textContent='📌 Στον πίνακα';
     pin.addEventListener('click',()=>togglePin(m,pin)); acts.appendChild(pin);
-  }
-  if(m.error){
-    const r=document.createElement('button'); r.type='button'; r.textContent='Ξαναδοκίμασε'; r.addEventListener('click',retry); acts.appendChild(r);
-    const s=document.createElement('button'); s.type='button'; s.textContent='Ρυθμίσεις'; s.addEventListener('click',()=>openModal('mSettings')); acts.appendChild(s);
   }
   if(acts.children.length) bd.appendChild(acts);
   w.appendChild(bd);
@@ -1373,8 +1342,7 @@ function handleImageFile(f){
 
 /* ---------- Αποστολή ---------- */
 function dispatch(text,help,display){
-  if(S.mode==='ai') sendAI(text,help,display);
-  else if(S.mode==='prompt') sendPrompt(text,help,display);
+  if(S.mode==='prompt') sendPrompt(text,help,display);
   else offlineSubmit(text);
 }
 function onSend(){
@@ -1396,65 +1364,6 @@ function ladder(id){
   const r=RUNGS.find(x=>x.id===id);
   dispatch(r.msg, id, r.icon+' '+r.label);
 }
-
-/* ---------- Λειτουργία «Με ΤΝ» ---------- */
-function buildPayload(help){
-  const real=S.messages.filter(m=>!m.local && !m.prompt);
-  const firstUser=real.findIndex(m=>m.role==='user');
-  let lastUser=-1; real.forEach((m,i)=>{ if(m.role==='user') lastUser=i; });
-  let list=real.map((m,i)=>({
-    role:m.role==='bot'?'assistant':'user',
-    text:m.text + (m.raw ? '\n```figure\n'+m.raw+'\n```' : ''),
-    images:(m.role==='user' && (i===firstUser||i===lastUser) && m.images) ? m.images.map(im=>({media_type:im.mime,data:im.data})) : []
-  }));
-  if(list.length>16) list=[list[0]].concat(list.slice(-15));
-  return {messages:list, meta:{level:S.level, help:help||null}};
-}
-async function callWorker(payload){
-  const headers={'Content-Type':'application/json'}; const code=accessCode(); if(code) headers['X-Access-Code']=code;
-  let res; try{ res=await fetch(workerUrl(),{method:'POST',headers:headers,body:JSON.stringify(payload)}); }catch(e){ throw {kind:'network'}; }
-  let data=null; try{ data=await res.json(); }catch(e){}
-  if(!res.ok) throw {kind: res.status===401?'access':res.status===403?'origin':res.status===413?'size':'server', detail:data&&data.error};
-  if(!data || typeof data.reply!=='string' || !data.reply.trim()) throw {kind:'server', detail:'Η απάντηση ήρθε κενή.'};
-  return data.reply;
-}
-function errorText(e){
-  const k=e&&e.kind;
-  if(k==='network') return 'Δεν μπόρεσα να φτάσω στον Worker. Έλεγξε τη σύνδεσή σου και τη διεύθυνση του Worker στις Ρυθμίσεις. Αν ανοίγεις το αρχείο με διπλό κλικ από τον υπολογιστή, δες το README (ενότητα «Τοπική χρήση»).';
-  if(k==='access') return 'Ο κωδικός τάξης λείπει ή είναι λάθος. Γράψε τον σωστό κωδικό στις Ρυθμίσεις.';
-  if(k==='origin') return 'Ο Worker δεν επιτρέπει αυτή τη διεύθυνση σελίδας. Ο δάσκαλος πρέπει να προσθέσει τη διεύθυνση στη λίστα ALLOWED_ORIGINS του Worker.';
-  if(k==='size') return 'Οι εικόνες είναι πολύ μεγάλες. Δοκίμασε λιγότερες ή μικρότερες εικόνες.';
-  return 'Ο πάροχος ΤΝ δεν απάντησε'+(e&&e.detail?': '+e.detail:'.')+' Δοκίμασε ξανά σε λίγο.';
-}
-function splitFigure(text){
-  let fig='', raw=null;
-  let clean=String(text).replace(/```figure\s*([\s\S]*?)```/i,(m,j)=>{ try{ const f=renderFigure(JSON.parse(j)); if(f){ fig=f; raw=j.trim(); } }catch(e){} return ''; });
-  clean=clean.replace(/```figure[\s\S]*$/i,'').trim();
-  return {text: clean || (fig ? 'Δες το σχήμα.' : String(text)), fig:fig, raw:raw};
-}
-async function askWorker(help){
-  S.busy=true; renderAll();
-  try{
-    const reply=await callWorker(buildPayload(help));
-    const sp=splitFigure(reply);
-    S.messages.push({id:++S.uid, role:'bot', text:sp.text, fig:sp.fig, raw:sp.raw});
-    if(sp.fig && S.problem) S.problem.fig=sp.fig;
-  }catch(e){
-    S.messages.push({id:++S.uid, role:'bot', local:true, error:true, text:errorText(e)});
-  }
-  S.busy=false; renderAll();
-}
-function sendAI(text,help,display){
-  if(!workerUrl()){
-    S.messages.push({id:++S.uid, role:'bot', local:true, text:'Η λειτουργία «Με ΤΝ» δεν έχει ρυθμιστεί ακόμα. Άνοιξε τις Ρυθμίσεις και βάλε τη διεύθυνση του Worker, ή δοκίμασε τη λειτουργία «Χωρίς ΤΝ».'});
-    renderAll(); return;
-  }
-  const imgs=S.attachments.splice(0); renderAttachments();
-  S.messages.push({id:++S.uid, role:'user', text:text, images:imgs, display:display||null});
-  if(!S.problem){ S.problem={text:text, images:imgs}; owlSay('Ωραία. Πρώτα ας δούμε τι δίνεται και τι ζητάει το πρόβλημα.'); }
-  askWorker(help);
-}
-function retry(){ S.messages=S.messages.filter(m=>!m.error); askWorker(null); }
 
 /* ---------- Λειτουργία «Αντιγραφή εντολής» ---------- */
 function sendPrompt(text,help,display){
@@ -1812,33 +1721,13 @@ document.querySelectorAll('.modal-back').forEach(b=>{
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.modal-back:not([hidden])').forEach(b=>closeModal(b.id)); } });
 
-/* Ρυθμίσεις */
-$('#btnSettings').addEventListener('click',()=>{ $('#setUrl').value=P.workerUrl||CONFIG.WORKER_URL||''; $('#setCode').value=P.accessCode||CONFIG.ACCESS_CODE||''; $('#setStatus').textContent=''; openModal('mSettings'); });
-$('#setSave').addEventListener('click',()=>{
-  P.workerUrl=$('#setUrl').value.trim(); P.accessCode=$('#setCode').value.trim(); savePrefs();
-  closeModal('mSettings'); toast('Οι ρυθμίσεις αποθηκεύτηκαν.'); renderBanner();
-});
-$('#setTest').addEventListener('click',async()=>{
-  const url=$('#setUrl').value.trim(); const st=$('#setStatus');
-  if(!url){ st.textContent='Βάλε πρώτα μια διεύθυνση.'; return; }
-  st.textContent='Δοκιμή…';
-  try{
-    const h={}; const c=$('#setCode').value.trim(); if(c) h['X-Access-Code']=c;
-    const r=await fetch(url,{method:'GET',headers:h});
-    if(r.status===401) st.textContent='Ο Worker απαντά, αλλά ο κωδικός τάξης είναι λάθος.';
-    else if(r.status===403) st.textContent='Ο Worker δεν επιτρέπει αυτή τη διεύθυνση σελίδας (ALLOWED_ORIGINS).';
-    else if(r.ok){ const d=await r.json(); st.textContent='Συνδέθηκε. Πάροχος: '+(d.provider||'άγνωστος')+'.'; }
-    else st.textContent='Ο Worker απάντησε με σφάλμα '+r.status+'.';
-  }catch(e){ st.textContent='Δεν έγινε σύνδεση. Έλεγξε τη διεύθυνση, ή αν η σελίδα ανοίχτηκε με διπλό κλικ, δες το README.'; }
-});
-
 /* Οδηγίες χρήσης */
 const TOUR=[
   {icon:'🦉', title:'Καλώς ήρθες', body:'<p>Είμαι ο βοηθός σου στα Μαθηματικά. Δεν θα σου δώσω έτοιμες λύσεις. Θα σε ρωτάω, ώστε να βρίσκεις εσύ το επόμενο βήμα.</p>'},
   {icon:'🎓', title:'Διάλεξε βαθμίδα', body:'<p>Πάνω διαλέγεις Δημοτικό, Γυμνάσιο ή Λύκειο. Αλλάζουν το επίπεδο των ερωτήσεων και η εμφάνιση της σελίδας.</p>'},
-  {icon:'🔀', title:'Διάλεξε πώς δουλεύω', body:'<p><strong>🤖 Με ΤΝ:</strong> γράφεις ελεύθερα οποιοδήποτε πρόβλημα, ακόμη και με φωτογραφία ή βίντεο.</p><p><strong>📚 Χωρίς ΤΝ:</strong> λύνεις έτοιμες ασκήσεις με σχήμα και βήματα. Δουλεύει και χωρίς σύνδεση.</p><p><strong>📋 Αντιγραφή εντολής:</strong> παίρνεις μια έτοιμη εντολή και τη δίνεις στο δικό σου εργαλείο ΤΝ.</p>'},
-  {icon:'✏️', title:'Γράψε το πρόβλημα', body:'<p>Γράψε το με κείμενο, πρόσθεσε σύμβολα από το κουμπί «𝑓(x) Σύμβολα», ανέβασε φωτογραφία από το τετράδιο ή το βιβλίο σου, ή πάρε ένα καρέ από ένα βίντεο.</p>'},
-  {icon:'📐', title:'Το σχήμα του προβλήματος', body:'<p>Κάθε πρόβλημα έχει σχήμα στον πίνακα. Στη λειτουργία «Με ΤΝ» το ζωγραφίζει ο βοηθός, και αν έχεις δικό σου σχήμα μπορείς να το φωτογραφίσεις.</p>'},
+  {icon:'🔀', title:'Διάλεξε πώς δουλεύω', body:'<p><strong>📚 Χωρίς ΤΝ:</strong> λύνεις έτοιμες ασκήσεις με σχήμα και βήματα. Δουλεύει και χωρίς σύνδεση, και τίποτα δεν φεύγει από τη συσκευή σου.</p><p><strong>📋 Αντιγραφή εντολής:</strong> γράφεις το δικό σου πρόβλημα και παίρνεις μια έτοιμη εντολή για το εργαλείο ΤΝ που χρησιμοποιείς. Η σελίδα δεν στέλνει τίποτα· εσύ αποφασίζεις τι θα επικολλήσεις.</p>'},
+  {icon:'✏️', title:'Γράψε το πρόβλημα', body:'<p>Στην «Αντιγραφή εντολής» γράφεις το πρόβλημα με κείμενο και σύμβολα από το κουμπί «𝑓(x) Σύμβολα». Μπορείς να ετοιμάσεις και φωτογραφία ή καρέ από βίντεο: μένουν στη συσκευή σου και τα ανεβάζεις εσύ στο εργαλείο ΤΝ, αν θέλεις.</p>'},
+  {icon:'📐', title:'Το σχήμα του προβλήματος', body:'<p>Κάθε έτοιμη άσκηση έχει σχήμα στον πίνακα. Στις δικές σου ασκήσεις μπορείς να διαλέξεις σχήμα ή να βάλεις δική σου εικόνα.</p>'},
   {icon:'✍', title:'Πώς γράφω το πρόβλημα', body:'<p>Δώσε δεδομένα και ζητούμενο χωριστά, γράψε τους αριθμούς με ψηφία και με μονάδες, και δώσε ονόματα στα σημεία και στα άγνωστα. Το κουμπί «✍ Κανόνες γραφής» τα εξηγεί, και το «📝 Πρότυπο» βάζει έτοιμη φόρμα στο πλαίσιο.</p>'},
   {icon:'🪜', title:'Η σκάλα βοήθειας', body:'<p>Αν κολλήσεις, ξεκίνα από το πρώτο σκαλί: μια ερώτηση. Αν δεν φτάνει, ζήτησε υπόδειξη και μετά ανάλογο παράδειγμα. Όταν γράψεις ένα βήμα, πάτα «Έλεγξε το βήμα μου».</p>'},
   {icon:'📋', title:'Ο πίνακάς σου', body:'<p>Στον πίνακα μαζεύονται το πρόβλημα και τα βήματά σου. Στο τέλος μπορείς να αντιγράψεις ή να εκτυπώσεις τις σημειώσεις σου.</p><p><strong>Προσοχή:</strong> μη γράφεις ονόματα, διευθύνσεις ή άλλα προσωπικά στοιχεία.</p>'}
