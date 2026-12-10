@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Όταν ο σκύλος τρέχει στο αφεντικό του</title>
+<style>
+:root{
+  --ink:#1f2d27; --mut:#5b6b64; --line:#d3ded6; --bg:#eef4ec; --card:#ffffff; --nav:#2d6a4f; --acc:#f08c00; --ok:#2b8a4e; --bad:#b3372f; --blue:#1971c2; --org:#d9480f; --soft:#e3f0e6;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,serif;
+  --sans:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+body{ margin:0; font:16px/1.55 var(--sans); color:var(--ink); background:var(--bg); }
+button,input,select{ font:inherit; color:inherit; }
+button{ cursor:pointer; }
+:focus-visible{ outline:3px solid var(--acc); outline-offset:2px; }
+h1,h2,h3{ margin:0; }
+header{ background:var(--nav); color:#fff; display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.2rem; padding:.6rem 1rem; border-bottom:4px solid var(--acc); }
+.logo{ display:flex; align-items:center; gap:.7rem; margin-right:auto; min-width:0; }
+.badge{ width:2.7rem; height:2.7rem; flex:none; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:1.6rem; line-height:1; }
+h1{ font:italic 600 1.25rem/1.2 var(--serif); }
+.sub{ font-size:.8rem; opacity:.88; }
+.seg{ display:inline-flex; border:1px solid rgba(255,255,255,.45); border-radius:10px; overflow:hidden; max-width:100%; overflow-x:auto; }
+.seg button{ background:transparent; border:0; border-right:1px solid rgba(255,255,255,.25); color:#fff; padding:.35rem .75rem; font-size:.9rem; white-space:nowrap; }
+.seg button:last-child{ border-right:0; }
+.seg button[aria-pressed=true]{ background:var(--acc); color:#1b1400; font-weight:600; }
+.hbtn{ background:transparent; border:1px solid rgba(255,255,255,.45); color:#fff; border-radius:10px; padding:.35rem .8rem; font-size:.9rem; }
+.hbtn:hover,.seg button:hover:not([aria-pressed=true]){ background:rgba(255,255,255,.15); }
+.wrap{ max-width:1100px; margin:0 auto; padding:1rem; display:flex; flex-direction:column; gap:1rem; }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1rem 1.2rem; }
+.card h2{ font:600 1.25rem/1.3 var(--serif); margin-bottom:.4rem; }
+.story{ margin:0 0 .7rem; max-width:52rem; }
+.stage{ padding:.9rem; }
+#cvw canvas{ border-radius:10px; border:1px solid var(--line); }
+.bar{ display:flex; flex-wrap:wrap; gap:.5rem .7rem; align-items:center; margin:.7rem 0 0; }
+.bar label{ display:inline-flex; gap:.4rem; align-items:center; font-size:.9rem; }
+.btn{ background:var(--card); border:1px solid var(--line); border-radius:9px; padding:.35rem .8rem; }
+.btn:hover:not(:disabled){ border-color:var(--nav); }
+.btn:disabled{ opacity:.45; cursor:not-allowed; }
+.btn.pri{ background:var(--nav); border-color:var(--nav); color:#fff; font-weight:600; }
+.btn[aria-pressed=true]{ background:var(--soft); border-color:var(--nav); color:var(--nav); font-weight:600; }
+.btn[aria-pressed=false]{ color:var(--mut); }
+input[type=range]{ accent-color:var(--nav); }
+.tl input{ width:min(26rem,48vw); }
+select{ border:1px solid var(--line); border-radius:8px; padding:.3rem .5rem; background:#fff; }
+.grid2{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:1rem; align-items:start; }
+.sl{ display:grid; grid-template-columns:minmax(8rem,12rem) minmax(0,1fr) 6.2rem; gap:.5rem; align-items:center; margin:.25rem 0; }
+.sl label{ font-size:.92rem; }
+.sl output{ font-variant-numeric:tabular-nums; text-align:right; font-weight:600; color:var(--nav); }
+.grp{ font-weight:600; color:var(--nav); margin:.7rem 0 .1rem; font-size:.95rem; }
+.grp:first-of-type{ margin-top:.1rem; }
+.read{ font-variant-numeric:tabular-nums; font-size:.95rem; }
+.read p{ margin:.35rem 0; }
+.read b{ color:var(--nav); }
+.pill{ display:inline-block; border-radius:99px; padding:.05rem .6rem; font-size:.8rem; background:var(--soft); color:var(--nav); }
+details.fold{ padding:0; }
+details.fold > summary{ cursor:pointer; list-style:none; padding:.75rem 1.2rem; font:600 1.1rem/1.3 var(--serif); display:flex; align-items:center; gap:.5rem; }
+details.fold > summary::before{ content:"▸"; color:var(--nav); transition:transform .15s; }
+details.fold[open] > summary::before{ transform:rotate(90deg); }
+details.fold > .in{ padding:0 1.2rem 1rem; }
+.cvlist{ display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.4rem .9rem; }
+.cvlist label{ display:flex; gap:.5rem; align-items:flex-start; padding:.35rem .5rem; border:1px solid var(--line); border-radius:9px; font-size:.92rem; }
+.cvlist label:has(input:checked){ border-color:var(--nav); background:var(--soft); }
+.cvlist label:has(input:disabled){ opacity:.5; }
+.sw{ width:1.1rem; height:.35rem; border-radius:2px; margin-top:.55rem; flex:none; }
+.seg-l{ font-size:.92rem; }
+#cvw canvas.predict{ cursor:crosshair; touch-action:none; }
+.fig{ margin:.8rem 0; border:1px solid var(--line); border-radius:10px; padding:.5rem .6rem .4rem; background:#fbfdfb; }
+.fig svg,.fig canvas{ display:block; width:100%; height:auto; }
+.fig figcaption{ font-size:.88rem; color:var(--mut); margin-top:.35rem; }
+.fgrid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
+@media (max-width:860px){ .fgrid{ grid-template-columns:minmax(0,1fr); } }
+.th{ font:600 1.02rem/1.3 var(--serif); margin:.9rem 0 .2rem; color:var(--nav); }
+.note{ color:var(--mut); font-size:.88rem; margin:.4rem 0 0; }
+.tbwrap{ max-height:19rem; overflow:auto; border:1px solid var(--line); border-radius:9px; }
+table.t{ border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:.9rem; }
+table.t th,table.t td{ padding:.28rem .6rem; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+table.t th{ position:sticky; top:0; background:#f3f8f4; color:var(--mut); font-weight:600; }
+table.t tr.hl td{ background:#fff3cd; }
+table.t tr.end td{ background:#e3f4e8; font-weight:600; }
+.task{ border:1px solid var(--line); border-left:6px solid var(--line); border-radius:10px; padding:.7rem .9rem; margin:.6rem 0; }
+.task.done{ border-left-color:var(--ok); } .task.help{ border-left-color:var(--acc); }
+.task .q{ margin:0 0 .5rem; }
+.task .opts{ display:flex; flex-direction:column; gap:.3rem; margin-bottom:.5rem; }
+.task .opts label{ display:flex; gap:.5rem; align-items:flex-start; padding:.3rem .5rem; border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+.task .opts label:has(input:checked){ border-color:var(--nav); background:var(--soft); }
+.task .row{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.task input[type=text]{ width:9rem; border:1px solid var(--line); border-radius:8px; padding:.35rem .55rem; }
+.fb{ margin:.55rem 0 0; padding:.45rem .7rem; border-radius:8px; font-size:.95rem; }
+.fb.ok{ background:#e3f4e8; border:1px solid var(--ok); } .fb.no{ background:#fbe9e7; border:1px solid var(--bad); } .fb.tip{ background:#fff5d6; border:1px solid var(--acc); }
+.formula{ font-family:var(--serif); font-size:1.05rem; background:#f6faf6; border:1px solid var(--line); border-radius:8px; padding:.4rem .8rem; margin:.4rem 0; overflow-x:auto; }
+.modal-back{ position:fixed; inset:0; background:rgba(6,20,14,.6); display:grid; place-items:center; padding:1rem; z-index:50; }
+.modal{ background:var(--card); width:min(42rem,100%); max-height:92vh; overflow:auto; border-radius:12px; border-top:6px solid var(--acc); padding:1.1rem 1.4rem 1.2rem; }
+.modal h2{ font:600 1.4rem/1.3 var(--serif); margin-bottom:.4rem; }
+.modal h3{ font:600 1.05rem/1.3 var(--serif); margin:.9rem 0 .2rem; }
+.modal p,.modal li{ margin:.3rem 0; }
+.modal .row{ display:flex; gap:.5rem; justify-content:flex-end; margin-top:1rem; flex-wrap:wrap; }
+#toast{ position:fixed; left:50%; bottom:1.2rem; transform:translateX(-50%); background:var(--nav); color:#fff; padding:.5rem 1rem; border-radius:10px; z-index:80; display:none; max-width:90vw; }
+@media (max-width:860px){ .grid2{ grid-template-columns:minmax(0,1fr); } .sub{ display:none; } .sl{ grid-template-columns:minmax(0,1fr) 5.5rem; } .sl input{ grid-column:1 / -1; grid-row:2; } .wrap{ padding:.6rem; } .card{ padding:.8rem .9rem; } }
+@page{ size:A4; margin:12mm; }
+.pinfo{ margin:0 0 .6rem; padding:.35rem .7rem; border:1px solid var(--line); border-radius:8px; background:#f3f8f4; font-size:.92rem; }
+@media print{
+  body{ background:#fff; font-size:11pt; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  header{ background:#fff !important; color:#000; border-bottom:2px solid #2d6a4f; padding:.2rem 0; }
+  header .seg,header .hbtn,.bar,#predBar,#toast,#mod,.task .row,.sl input,details > summary::before,.cvlist,#bCsv{ display:none !important; }
+  .badge{ border:1px solid #bbb; }
+  .wrap{ max-width:none; padding:0; gap:.6rem; }
+  .card{ break-inside:avoid; border-color:#bbb; }
+  details.fold{ break-inside:auto; }
+  #thy,#teach{ break-inside:auto; }
+  figure.fig,.formula,.task,table.t tr{ break-inside:avoid; }
+  .tbwrap{ max-height:none !important; overflow:visible !important; }
+  .grid2{ grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+  .sl{ grid-template-columns:minmax(6rem,11rem) 6.2rem; }
+  .pinfo{ display:block !important; }
+  .fgrid{ grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  details.fold > summary{ break-after:avoid; }
+  .th{ break-after:avoid; }
+  .card.stage{ padding:.5rem .7rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="badge" aria-hidden="true">🐕</div><div><h1>Όταν ο σκύλος τρέχει στο αφεντικό του</h1><div class="sub">Καμπύλες καταδίωξης: από την τεθλασμένη στην ομαλή καμπύλη</div></div></div>
+  <div class="seg" id="scn" role="group" aria-label="Σενάριο"></div>
+  <a class="hbtn" href="../index.html" style="text-decoration:none;display:inline-block">⌂ Αρχική</a>
+  <button class="hbtn" id="bPrint" title="Άνοιγμα του παραθύρου εκτύπωσης· διάλεξε «Αποθήκευση ως PDF»">🖨 Εκτύπωση / PDF</button>
+  <button class="hbtn" id="bHelp">❓ Οδηγίες</button>
+</header>
+<main class="wrap">
+  <section class="card stage" aria-label="Προσομοίωση">
+    <p class="story" id="story"></p>
+    <p class="pinfo" id="pinfo" hidden></p>
+    <div id="cvw"></div>
+    <div class="bar">
+      <button class="btn pri" id="bPlay">▶ Παίξε</button>
+      <button class="btn" id="bRestart" title="Από την αρχή">⏮ Από την αρχή</button>
+      <button class="btn" id="bStep" title="Πήγαινε στην επόμενη αλλαγή κατεύθυνσης">⏭ Επόμενη αλλαγή</button>
+      <label class="tl"><span>Χρόνος</span><input type="range" id="rT" min="0" max="1000" value="1000" aria-label="Χρόνος"><output id="oT"></output></label>
+      <label>Ρυθμός <select id="sSp"><option value="0.5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option><option value="4">× 4</option></select></label>
+    </div>
+    <div class="bar">
+      <button class="btn" id="bLines" aria-pressed="true">〰 Γραμμές κίνησης</button>
+      <button class="btn" id="bAim" aria-pressed="true">🎯 Γραμμές στόχευσης</button>
+      <button class="btn" id="bPred" aria-pressed="false" title="Σχεδίασε πρώτα την καμπύλη που περιμένεις και μετά σύγκρινέ τη με την πραγματική">🔮 Πρόβλεψη καμπύλης</button>
+      <button class="btn" id="bGaze" aria-pressed="true" title="Διακεκομμένη γραμμή προς το σημείο όπου κοιτάζει ο διώκτης">👁 Κατεύθυνση βλέμματος</button>
+      <button class="btn" id="bDef" title="Επαναφορά των αρχικών τιμών του σεναρίου">↺ Αρχικές τιμές</button>
+    </div>
+    <div id="predBar" hidden>
+      <div class="bar">
+        <span class="seg-l" style="font-weight:600;color:var(--nav)">Σχεδίαση:</span>
+        <button class="btn" id="pmPoly" aria-pressed="true">📍 Με κορυφές</button>
+        <button class="btn" id="pmFree" aria-pressed="false">✍ Με το ποντίκι</button>
+        <button class="btn" id="pUndo">↶ Αναίρεση</button>
+        <button class="btn" id="pClear">🗑 Καθάρισμα</button>
+        <button class="btn pri" id="pCheck">✅ Έλεγχος πρόβλεψης</button>
+      </div>
+      <div id="predRes" role="status" class="note" style="margin-top:.4rem"></div>
+    </div>
+  </section>
+  <div class="grid2">
+    <section class="card" id="ctrl" aria-label="Ρυθμιστικά"><h2>Ρυθμιστικά</h2><div id="sls"></div></section>
+    <section class="card" id="info" aria-label="Αποτελέσματα"><h2>Τι βλέπουμε</h2><div class="read" id="rd" role="status"></div></section>
+  </div>
+  <details class="card fold" id="cvs">
+    <summary>📈 Καμπύλες που προσεγγίζουν την τεθλασμένη</summary>
+    <div class="in"><p class="note" style="margin-top:0">Διάλεξε καμπύλες για να τις δεις πάνω στο σχήμα. Στην τεθλασμένη, μικρότερο Δt σημαίνει περισσότερες γωνίες και πιο ομαλή διαδρομή.</p><div class="cvlist" id="cvl"></div><div class="read" id="cvr" style="margin-top:.6rem"></div></div>
+  </details>
+  <details class="card fold" id="thy">
+    <summary>📐 Θεωρία: το μαθηματικό μοντέλο που προσεγγίζεται από την τεθλασμένη</summary>
+    <div class="in">
+      <h3 class="th">1. Το διακριτό μοντέλο: η τεθλασμένη</h3>
+      <p>Ο διώκτης βρίσκεται τη στιγμή t<sub>n</sub> = τ + nΔt στο σημείο P<sub>n</sub> = (x<sub>n</sub>, y<sub>n</sub>) και το αυτοκίνητο στο C<sub>n</sub> = (x<sub>c</sub> + u·t<sub>n</sub>, 0). Για χρόνο Δt ο διώκτης τρέχει ευθεία προς το C<sub>n</sub> με ταχύτητα v:</p>
+      <div class="formula">P<sub>n+1</sub> = P<sub>n</sub> + vΔt · (C<sub>n</sub> − P<sub>n</sub>) / |C<sub>n</sub> − P<sub>n</sub>|</div>
+      <figure class="fig"><svg viewBox="0 0 640 270" role="img" aria-label="Ένα βήμα του διακριτού μοντέλου" style="font:14px system-ui,sans-serif;fill:#1f2d27">
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#d9480f"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1971c2"/></marker></defs>
+<line x1="20" y1="220" x2="620" y2="220" stroke="#7a8a80" stroke-width="5" stroke-linecap="round"/><text x="600" y="206" font-style="italic">x</text>
+<line x1="120" y1="60" x2="200" y2="220" stroke="#5b6b64" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="160" y1="140" x2="330" y2="220" stroke="#5b6b64" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="120" y1="60" x2="158" y2="136" stroke="#d9480f" stroke-width="4" marker-end="url(#ar1)"/>
+<line x1="200" y1="240" x2="328" y2="240" stroke="#1971c2" stroke-width="3" marker-end="url(#ar2)"/>
+<circle cx="120" cy="60" r="6.5" fill="#d9480f"/><circle cx="160" cy="140" r="6.5" fill="#d9480f"/><circle cx="200" cy="220" r="6.5" fill="#1971c2"/><circle cx="330" cy="220" r="6.5" fill="#1971c2"/>
+<text x="100" y="52" text-anchor="end">P<tspan dy="4" font-size="11">n</tspan></text>
+<text x="146" y="164" text-anchor="end">P<tspan dy="4" font-size="11">n+1</tspan></text>
+<text x="200" y="206" text-anchor="middle">C<tspan dy="4" font-size="11">n</tspan></text>
+<text x="330" y="206" text-anchor="middle">C<tspan dy="4" font-size="11">n+1</tspan></text>
+<text x="124" y="108" text-anchor="end" fill="#d9480f" style="fill:#d9480f;font-weight:600">vΔt</text>
+<text x="264" y="262" text-anchor="middle" style="fill:#1971c2;font-weight:600">uΔt</text>
+<text x="196" y="106">1η κατεύθυνση: προς το C<tspan dy="4" font-size="11">n</tspan></text>
+<text x="236" y="156">2η κατεύθυνση: προς το C<tspan dy="4" font-size="11">n+1</tspan></text>
+</svg><figcaption><b>Σχήμα 1.</b> Ένα βήμα της τεθλασμένης. Ο διώκτης τρέχει ευθεία προς το C<sub>n</sub> και διανύει vΔt. Στο μεταξύ το αυτοκίνητο προχωρά uΔt και φτάνει στο C<sub>n+1</sub>. Από το P<sub>n+1</sub> ο διώκτης στρίβει προς το νέο σημείο.</figcaption></figure>
+      <p>Κάθε κορυφή της τεθλασμένης προκύπτει από την προηγούμενη με αυτόν τον κανόνα. Η κατεύθυνση του κάθε τμήματος είναι εκείνη της διακεκομμένης γραμμής βλέμματος.</p>
+      <h3 class="th">2. Όταν το Δt γίνεται πολύ μικρό</h3>
+      <p>Ας φανταστούμε ότι ο διώκτης διορθώνει την κατεύθυνσή του πολύ συχνά, με Δt όλο και μικρότερο. Τα τμήματα της τεθλασμένης γίνονται τόσο μικρά που δεν τα ξεχωρίζουμε, και η τεθλασμένη πλησιάζει μια ομαλή καμπύλη, την <b>καμπύλη καταδίωξης</b>. Κάθε μικρό κομμάτι της δείχνει προς το αυτοκίνητο, άρα η ευθεία που εφάπτεται στην καμπύλη περνά πάντα από τη θέση C του αυτοκινήτου εκείνη τη στιγμή.</p>
+      <figure class="fig"><svg viewBox="0 0 640 270" role="img" aria-label="Η εφαπτομένη της καμπύλης περνά από το αυτοκίνητο" style="font:14px system-ui,sans-serif;fill:#1f2d27">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#d9480f"/></marker><marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1971c2"/></marker></defs>
+<line x1="20" y1="218" x2="620" y2="218" stroke="#7a8a80" stroke-width="5" stroke-linecap="round"/><text x="600" y="204" font-style="italic">x</text>
+<path d="M70,40 C75,140 140,205 330,218" fill="none" stroke="#d9480f" stroke-width="3.2"/>
+<line x1="90" y1="131" x2="206" y2="218" stroke="#5b6b64" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="130.6" y1="161.6" x2="174" y2="194" stroke="#d9480f" stroke-width="4" marker-end="url(#ar3)"/>
+<line x1="206" y1="236" x2="272" y2="236" stroke="#1971c2" stroke-width="3" marker-end="url(#ar4)"/>
+<circle cx="70" cy="40" r="6" fill="#d9480f"/><circle cx="130.6" cy="161.6" r="6.5" fill="#d9480f"/><circle cx="206" cy="218" r="6.5" fill="#1971c2"/>
+<text x="80" y="36">(x<tspan dy="4" font-size="11">c</tspan><tspan dy="-4">, β)</tspan></text>
+<text x="122" y="184" text-anchor="end">P(t) = (x, y)</text>
+<text x="183" y="186" style="fill:#d9480f;font-weight:600">v</text>
+<text x="282" y="241" style="fill:#1971c2;font-weight:600">u</text>
+<text x="206" y="262" text-anchor="middle">C(t) = (x<tspan dy="4" font-size="11">c</tspan><tspan dy="-4"> + ut, 0)</tspan></text>
+<text x="300" y="160" style="fill:#d9480f;font-weight:600">καμπύλη καταδίωξης</text>
+</svg><figcaption><b>Σχήμα 2.</b> Όταν ο διώκτης διορθώνει συνεχώς την κατεύθυνσή του, η ταχύτητά του v είναι πάντα πάνω στην ευθεία που τον ενώνει με το αυτοκίνητο. Άρα η εφαπτομένη της καμπύλης σε κάθε σημείο περνά από το C(t).</figcaption></figure>
+      <h3 class="th">3. Πότε και πού συναντιούνται</h3>
+      <p>Δεν χρειαζόμαστε τον τύπο της καμπύλης για να βρούμε τον χρόνο. Αρκεί ένα απλό τρικ με προβολές. Έστω r η απόσταση σκύλου–αυτοκινήτου και s η οριζόντια απόστασή τους, δηλαδή η προβολή της r στον άξονα x. Η γωνία ανάμεσα στη διεύθυνση της r και στον άξονα x έχει συνημίτονο s/r.</p>
+      <p>Σε ένα πολύ μικρό χρονικό διάστημα h ο σκύλος προχωρά v·h προς το αυτοκίνητο και το αυτοκίνητο προχωρά u·h πάνω στον άξονα. Προβάλλοντας τις μετακινήσεις στην ευθεία σκύλου–αυτοκινήτου και στον άξονα x βρίσκουμε:</p>
+      <ul>
+        <li>η απόσταση r μεταβάλλεται κατά −v·h + u·h·(s/r)</li>
+        <li>η οριζόντια απόσταση s μεταβάλλεται κατά u·h − v·h·(s/r)</li>
+      </ul>
+      <p>Πολλαπλασίασε την πρώτη με v και τη δεύτερη με u και πρόσθεσέ τες. Οι όροι με το s/r φεύγουν και μένει:</p>
+      <div class="formula">η ποσότητα (v·r + u·s) μεταβάλλεται κατά (u² − v²)·h</div>
+      <p>Δηλαδή όταν u &lt; v η ποσότητα v·r + u·s μειώνεται με σταθερό ρυθμό v² − u² σε κάθε δευτερόλεπτο. Στην αρχή είναι v·β (r = β, s = 0) και στη συνάντηση είναι 0. Επομένως:</p>
+      <div class="formula">T = β·v / (v² − u²), &nbsp; και η συνάντηση γίνεται στο σημείο x<sub>c</sub> + u·T</div>
+      <p>Με k = u/v η θέση συνάντησης γράφεται x<sub>c</sub> + kβ/(1 − k²). Δοκίμασε τις τιμές β = 10, v = 5, u = 4: T = 50/9 ≈ 5,56 s. Η προσομοίωση με μικρό Δt δίνει περίπου τον ίδιο χρόνο.</p>
+      <p><b>Αν u = v</b> (k = 1), η ποσότητα v·r + u·s δεν αλλάζει, άρα r + s = β για πάντα. Όταν ο σκύλος πλησιάζει τον άξονα, η r και η s γίνονται σχεδόν ίσες, οπότε 2r ≈ β. Ο σκύλος ακολουθεί το αυτοκίνητο από πίσω και η απόστασή τους τείνει στο β/2. Δεν το φτάνει ποτέ. <b>Αν u &gt; v</b>, η ποσότητα v·r + u·s αυξάνεται και το αυτοκίνητο ξεφεύγει.</p>
+      <p><b>Με καθυστέρηση τ</b> το αυτοκίνητο έχει ήδη προχωρήσει uτ. Αρκεί να βάλεις x<sub>c</sub> + uτ στη θέση του x<sub>c</sub>, και ο χρόνος T μετράται από την εκκίνηση του σκύλου.</p>
+      <figure class="fig"><div class="fgrid" id="fg4"></div><figcaption><b>Σχήμα 3.</b> Οι τρεις περιπτώσεις για β = 10 και v = 5. Αριστερά (k = 0,5) ο διώκτης συναντά το αυτοκίνητο. Στη μέση (k = 1) ο σκύλος πλησιάζει τον άξονα x και ακολουθεί το αυτοκίνητο από πίσω. Το μπλε τμήμα δείχνει την ευθεία προς το αυτοκίνητο: η απόστασή τους τείνει στο β/2 και δεν μηδενίζεται. Δεξιά (k = 1,5) το αυτοκίνητο ξεφεύγει και ο διώκτης μένει πίσω του.</figcaption></figure>
+      <h3 class="th">4. Πόσο καλά τη μιμείται η τεθλασμένη</h3>
+      <p>Το σφάλμα της τεθλασμένης είναι ανάλογο του Δt. Όταν υποδιπλασιάζεις το Δt, η μέγιστη απόσταση από την καμπύλη ορίου πέφτει περίπου στο μισό, δηλαδή ο λόγος στη στήλη «λόγος» πλησιάζει το 0,5. Ο πίνακας υπολογίζεται για τις τρέχουσες τιμές των ρυθμιστικών.</p>
+      <figure class="fig"><div id="fg3"></div><figcaption><b>Σχήμα 4.</b> Με τις τρέχουσες τιμές των ρυθμιστικών: όσο υποδιπλασιάζεται το Δt, η τεθλασμένη πλησιάζει την κόκκινη καμπύλη ορίου και ο χρόνος συνάντησης μικραίνει.</figcaption></figure>
+      <div class="tbwrap" style="max-height:none"><table class="t" id="thTab"></table></div>
+      <h3 class="th">5. Άλλες καμπύλες: προσαρμογή ή μοντέλο;</h3>
+      <p>Το <b>spline</b> περνά ακριβώς από τις κορυφές και ενώνει τα τμήματα με ομαλές καμπύλες, αλλά δεν σέβεται τον κανόνα της καταδίωξης: η εφαπτομένη του δεν περνά πάντα από το αυτοκίνητο.</p>
+      <p>Το <b>πολυώνυμο βαθμού d</b> έχει τη μορφή:</p>
+      <div class="formula">y = c<sub>0</sub> + c<sub>1</sub>(x − x<sub>0</sub>) + c<sub>2</sub>(x − x<sub>0</sub>)² + … + c<sub>d</sub>(x − x<sub>0</sub>)<sup>d</sup></div>
+      <p>Ο βαθμός d είναι η μεγαλύτερη δύναμη του x: d = 2 δίνει παραβολή, d = 3 κυβική καμπύλη. Οι συντελεστές δεν επιβάλλουν διέλευση από όλες τις κορυφές. Επιλέγονται ώστε να ελαχιστοποιείται το άθροισμα των τετραγώνων των κατακόρυφων αποστάσεων από αυτές (μέθοδος ελαχίστων τετραγώνων). Το «τετραγωνικό σφάλμα» που δείχνει η εφαρμογή είναι ο μέσος όρος αυτών των αποστάσεων.</p>
+      <ul>
+        <li>Όσο μεγαλώνει ο βαθμός, το πολυώνυμο ακολουθεί τις κορυφές καλύτερα και το σφάλμα μικραίνει.</li>
+        <li>Όταν ο βαθμός πλησιάζει τον αριθμό των κορυφών, η προσαρμογή φαίνεται τέλεια στις κορυφές, αλλά το πολυώνυμο κυματίζει ανάμεσά τους (υπερπροσαρμογή).</li>
+        <li>Χρειάζονται τουλάχιστον d + 2 κορυφές και το x των κορυφών να μη μικραίνει, ώστε το y να είναι συνάρτηση του x. Αλλιώς η επιλογή απενεργοποιείται.</li>
+      </ul>
+      <p>Το πολυώνυμο περιγράφει μόνο τα σημεία που του δίνεις. Δεν ισχύει έξω από το διάστημα των κορυφών και αλλάζει όταν αλλάζει το Δt. Η καμπύλη ορίου και η ακριβής λύση προκύπτουν από το μοντέλο και δεν εξαρτώνται από το Δt.</p>
+      <figure class="fig"><div id="fg5"></div><figcaption><b>Σχήμα 5.</b> Οι κορυφές της τεθλασμένης και δύο πολυώνυμα (βαθμού 2 και 5) με τις τρέχουσες τιμές. Το πολυώνυμο ακολουθεί τα σημεία, όχι το φαινόμενο: μπορεί να κατέβει κάτω από τον άξονα ή να κυματίσει εκεί όπου η καμπύλη είναι σχεδόν επίπεδη.</figcaption></figure>
+      <p><b>Δοκίμασε:</b> άναψε το πολυώνυμο μαζί με την ακριβή καμπύλη και πέρασε τον βαθμό από 2 σε 6, με μικρό και με μεγάλο Δt. Θα δεις ότι το σφάλμα στις κορυφές μικραίνει, αλλά το πολυώνυμο δεν πλησιάζει απαραίτητα την ακριβή καμπύλη ανάμεσά τους.</p>
+      <p class="note">Η «συνάντηση» θεωρείται όταν η απόσταση πέσει κάτω από το 3% του β, γι' αυτό ο χρόνος συνάντησης της προσομοίωσης είναι λίγο μικρότερος από τον τύπο T.</p>
+    </div>
+  </details>
+  <details class="card fold" id="tbd" open>
+    <summary>🔢 Πίνακας τιμών: οι διαδοχικές θέσεις του σκύλου</summary>
+    <div class="in"><div class="bar" style="margin-top:0"><button class="btn" id="bCsv">⬇ Λήψη ως CSV</button><span class="note" id="tnote" style="margin:0"></span></div><div class="tbwrap" style="margin-top:.5rem"><table class="t" id="tb"></table></div></div>
+  </details>
+  <section class="card" id="tasks"><h2>Δραστηριότητες</h2><div id="tk"></div></section>
+  <details class="card fold" id="teach">
+    <summary>🎓 Για τον εκπαιδευτικό: τα μαθηματικά πίσω από το σχήμα</summary>
+    <div class="in" id="tch"></div>
+  </details>
+</main>
+<div id="toast" role="status"></div>
+<div id="mod" hidden></div>
+<script>
+
+'use strict';
+/* ===== Βοηθητικά ===== */
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmt(x, d){ let s = Number(x).toFixed(d); if(/^-0(\.0+)?$/.test(s)) s = s.slice(1); return s.replace('.', ','); }
+function g3(c){ return String(Number(c.toPrecision(3))).replace('.', ',').replace('e-', '·10^−').replace('e+', '·10^'); }
+
+/* ===== Μαθηματικά ===== */
+const PU = {
+  /* Τεθλασμένη κίνηση: ο σκύλος, κάθε dt, στρέφεται προς τη θέση του αυτοκινήτου εκείνης της στιγμής
+     και τρέχει ευθύγραμμα με ταχύτητα v. Το αυτοκίνητο κινείται στον άξονα x με ταχύτητα u.
+     Σύλληψη: η απόσταση σκύλου-αυτοκινήτου πέφτει κάποια στιγμή στο rc ή λιγότερο. */
+  /* Με καθυστέρηση εκκίνησης τ: ο διώκτης μένει ακίνητος στο διάστημα [0, τ] και μετά ξεκινά, στοχεύοντας το αυτοκίνητο στη θέση xc + u·τ */
+  simulate(P, dt, Tend){
+    const tau = P.tau || 0; if(!(tau > 0)) return PU.sim0(P, dt, Tend);
+    const r = PU.sim0(Object.assign({}, P, {xc:P.xc + P.u * tau}), dt, Tend);
+    r.pts.forEach(p => { p.t += tau; }); r.segs.forEach(s => { s.t0 += tau; s.t1 += tau; });
+    r.pts.unshift({t:0, x:P.xd, y:P.yd, cx:P.xc}); r.tEnd += tau; if(r.tc != null) r.tc += tau; r.off = 1; r.tau = tau; return r;
+  },
+  sim0(P, dt, Tend){
+    const xd = P.xd, yd = P.yd, xc = P.xc, v = P.v, u = P.u, rc = P.rc;
+    let x = xd, y = yd, t = 0, caught = false, tc = null;
+    const pts = [{t:0, x:x, y:y, cx:xc}], segs = [];
+    const N = Math.min(8000, Math.ceil(Tend / dt - 1e-9));
+    for(let i = 0; i < N; i++){
+      const cx = xc + u * t, wx = cx - x, wy = -y, d = Math.hypot(wx, wy);
+      if(d <= rc){ caught = true; tc = t; break; }
+      const ux = wx / d, uy = wy / d, Vx = u - ux * v, Vy = -uy * v;
+      const a = Vx * Vx + Vy * Vy, b = 2 * (wx * Vx + wy * Vy), c = d * d - rc * rc;
+      let s = null;
+      if(a > 1e-12){
+        const sm = Math.min(dt, Math.max(0, -b / (2 * a)));
+        if(a * sm * sm + b * sm + d * d <= rc * rc){ const disc = Math.max(0, b * b - 4 * a * c); s = Math.min(dt, Math.max(0, (-b - Math.sqrt(disc)) / (2 * a))); }
+      }
+      const t1 = s == null ? (i + 1) * dt : t + s;
+      segs.push({i:i, t0:t, t1:t1, x0:x, y0:y, ux:ux, uy:uy, ang:Math.atan2(uy, ux) * 180 / Math.PI});
+      if(s != null){ x += ux * v * s; y += uy * v * s; t = t1; pts.push({t:t, x:x, y:y, cx:xc + u * t}); caught = true; tc = t; break; }
+      x += ux * v * dt; y += uy * v * dt; t = t1; pts.push({t:t, x:x, y:y, cx:xc + u * t});
+    }
+    return {pts:pts, segs:segs, caught:caught, tc:tc, tEnd:pts[pts.length - 1].t};
+  },
+  /* Η ακριβής καμπύλη καταδίωξης, όταν ο σκύλος ξεκινά ακριβώς πάνω από το αυτοκίνητο (xd = xc).
+     Με Y = y/β και k = u/v:  x − xc = (β/2)·[ (1 − Y^(1−k))/(1 − k) − (1 − Y^(1+k))/(1 + k) ]  */
+  analytic(P){
+    if(Math.abs(P.xd - P.xc) > 1e-9 || P.yd <= 0 || P.v <= 0) return null;
+    const k = P.u / P.v, b = P.yd, pts = [], M = 700;
+    const xOf = Y => Math.abs(1 - k) < 1e-9 ? (b / 2) * (-Math.log(Y) - (1 - Y * Y) / 2) : (b / 2) * ((1 - Math.pow(Y, 1 - k)) / (1 - k) - (1 - Math.pow(Y, 1 + k)) / (1 + k));
+    for(let j = 0; j <= M; j++){
+      const Y = k < 1 ? Math.pow(1 - j / M, 2) : Math.exp(-8 * j / M);
+      if(Y <= 0 && k < 1){ pts.push({x:P.xc + b * k / (1 - k * k), y:0}); break; }
+      const x = xOf(Y); if(x > 400 * b) break; pts.push({x:P.xc + x, y:b * Y});
+    }
+    return {pts:pts, k:k, T:k < 1 ? b * P.v / (P.v * P.v - P.u * P.u) : null, X:k < 1 ? P.xc + b * k / (1 - k * k) : null, gap:Math.abs(k - 1) < 1e-9 ? b / 2 : null};
+  },
+  /* Ελάχιστα τετράγωνα: y ≈ Σ c_j (x − x0)^j, για τις κορυφές της τεθλασμένης */
+  polyfit(xs, ys, deg){
+    const n = xs.length; if(n < deg + 1) return null;
+    const x0 = xs[0]; let L = 0; xs.forEach(x => { L = Math.max(L, Math.abs(x - x0)); }); if(L < 1e-12) return null;
+    const m = deg + 1, A = [], B = new Array(m).fill(0);
+    for(let i = 0; i < m; i++) A.push(new Array(m).fill(0));
+    for(let k = 0; k < n; k++){
+      const z = (xs[k] - x0) / L, pw = [1]; for(let j = 1; j <= 2 * deg; j++) pw.push(pw[j - 1] * z);
+      for(let i = 0; i < m; i++){ B[i] += ys[k] * pw[i]; for(let j = 0; j < m; j++) A[i][j] += pw[i + j]; }
+    }
+    for(let c = 0; c < m; c++){
+      let p = c; for(let r = c + 1; r < m; r++) if(Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+      if(Math.abs(A[p][c]) < 1e-14) return null;
+      [A[c], A[p]] = [A[p], A[c]]; [B[c], B[p]] = [B[p], B[c]];
+      for(let r = c + 1; r < m; r++){ const f = A[r][c] / A[c][c]; for(let j = c; j < m; j++) A[r][j] -= f * A[c][j]; B[r] -= f * B[c]; }
+    }
+    const cz = new Array(m).fill(0);
+    for(let i = m - 1; i >= 0; i--){ let s = B[i]; for(let j = i + 1; j < m; j++) s -= A[i][j] * cz[j]; cz[i] = s / A[i][i]; }
+    const c = cz.map((v, j) => v / Math.pow(L, j));
+    const ev = x => { let s = 0, p = 1; for(let j = 0; j < m; j++){ s += c[j] * p; p *= (x - x0); } return s; };
+    let sse = 0; for(let k = 0; k < n; k++){ const e = ev(xs[k]) - ys[k]; sse += e * e; }
+    return {c:c, x0:x0, ev:ev, rms:Math.sqrt(sse / n)};
+  },
+  /* Μέγιστη απόσταση σημείων της τεθλασμένης από μια άλλη τεθλασμένη (την «καμπύλη ορίου») */
+  deviation(poly, ref, xmax){
+    const samp = []; for(let i = 0; i < poly.length - 1; i++) for(let s = 0; s < 4; s++){ const f = s / 4; samp.push([poly[i].x + (poly[i + 1].x - poly[i].x) * f, poly[i].y + (poly[i + 1].y - poly[i].y) * f]); }
+    samp.push([poly[poly.length - 1].x, poly[poly.length - 1].y]);
+    let worst = 0;
+    for(const p of samp){
+      if(xmax != null && p[0] > xmax + 1e-9) continue;
+      let best = Infinity;
+      for(let j = 0; j < ref.length - 1; j++){
+        const ax = ref[j].x, ay = ref[j].y, bx = ref[j + 1].x - ax, by = ref[j + 1].y - ay, l2 = bx * bx + by * by;
+        let f = l2 > 0 ? ((p[0] - ax) * bx + (p[1] - ay) * by) / l2 : 0; f = Math.max(0, Math.min(1, f));
+        const d = Math.hypot(p[0] - ax - f * bx, p[1] - ay - f * by); if(d < best) best = d;
+      }
+      if(best > worst) worst = best;
+    }
+    return worst;
+  },
+  /* Θέση του σκύλου τη χρονική στιγμή t (συνεχής κίνηση πάνω στην τεθλασμένη) */
+  at(sim, P, t){
+    const pts = sim.pts, last = pts[pts.length - 1];
+    if(sim.tau && t < sim.tau && sim.segs.length){ const s0 = sim.segs[0]; return {x:P.xd, y:P.yd, ux:s0.ux, uy:s0.uy, seg:0}; }
+    if(!sim.segs.length || t >= last.t) return {x:last.x, y:last.y, ux:1, uy:0, seg:Math.max(0, sim.segs.length - 1)};
+    let j = 0; while(j < sim.segs.length - 1 && t > sim.segs[j].t1) j++;
+    const s = sim.segs[j], f = Math.max(0, t - s.t0);
+    return {x:s.x0 + s.ux * P.v * f, y:s.y0 + s.uy * P.v * f, ux:s.ux, uy:s.uy, seg:j};
+  }
+};
+
+/* ===== Γραφικά: πρωταγωνιστές και φόντα ===== */
+function mkCanvas(parent, w, h){
+  const c = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1);
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  c.style.width = '100%'; c.style.height = 'auto'; c.style.aspectRatio = w + ' / ' + h; c.style.display = 'block';
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); parent.appendChild(c);
+  return {c:c, g:g, w:w, h:h};
+}
+function ell(g, x, y, rx, ry, fill, rot, stroke, lw){ g.beginPath(); g.ellipse(x, y, rx, ry, rot || 0, 0, 2 * Math.PI); if(fill){ g.fillStyle = fill; g.fill(); } if(stroke){ g.strokeStyle = stroke; g.lineWidth = lw || 1; g.stroke(); } }
+function rr(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function poly(g, pts, fill, stroke, lw){ g.beginPath(); pts.forEach((p, i) => { if(i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath(); if(fill){ g.fillStyle = fill; g.fill(); } if(stroke){ g.strokeStyle = stroke; g.lineWidth = lw || 1; g.stroke(); } }
+function limb(g, x, y, sw, col){ g.strokeStyle = col; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + sw, y + 11); g.stroke(); }
+
+const ART = {
+  dog(g, o){
+    const ph = o.ph || 0, sw = Math.sin(ph) * 6;
+    g.strokeStyle = '#8a5a2b'; g.lineWidth = 4.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(-18, -3); g.quadraticCurveTo(-29, -4, -29, -16 + Math.sin(ph * 1.4) * 2.5); g.stroke();
+    limb(g, -12, 6, -sw, '#7a4c22'); limb(g, 13, 6, sw, '#7a4c22');
+    ell(g, 0, 0, 21, 10.5, '#c98a3f'); ell(g, 2, 5, 14, 5, '#e0ae6c');
+    limb(g, -9, 7, sw, '#a8692d'); limb(g, 16, 7, -sw, '#a8692d');
+    g.fillStyle = '#d84a4a'; rr(g, 14, -9, 5, 13, 2); g.fill();
+    ell(g, 22, -10, 9.5, 9, '#d79a4f'); ell(g, 30, -6, 7, 4.8, '#ecc58d'); ell(g, 36, -8, 2.4, 2, '#2a1b10');
+    g.save(); g.translate(17, -16); g.rotate(-.35 + Math.sin(ph) * .08); ell(g, 0, 4, 4.5, 8.5, '#7a4c22'); g.restore();
+    ell(g, 25, -12.5, 2.2, 2.4, '#fff'); ell(g, 25.6, -12.3, 1.2, 1.4, '#1c1208');
+    if(o.run){ g.fillStyle = '#ff7b8a'; rr(g, 30, -2.5, 4, 6 + Math.sin(ph * 2) * 1.5, 2); g.fill(); }
+  },
+  car(g, o){
+    const ph = o.ph || 0;
+    g.fillStyle = 'rgba(0,0,0,.2)'; ell(g, 0, 17, 33, 3.5, 'rgba(0,0,0,.2)');
+    rr(g, -33, -8, 66, 18, 7); g.fillStyle = '#d9382f'; g.fill(); g.strokeStyle = '#8f1f1a'; g.lineWidth = 1.5; g.stroke();
+    poly(g, [[-16, -8], [-9, -23], [11, -23], [19, -8]], '#d9382f', '#8f1f1a', 1.5);
+    poly(g, [[-13, -9], [-8, -20.5], [-1, -20.5], [-1, -9]], '#bfe4f7'); poly(g, [[1, -9], [1, -20.5], [10, -20.5], [16, -9]], '#bfe4f7');
+    ell(g, -5.5, -16, 3.8, 4, '#f2c9a0'); ell(g, -5.5, -18.3, 4.2, 2.4, '#5a3a22');
+    g.fillStyle = '#2a1b10'; g.fillRect(-6.8, -16.4, 1.4, 1.4); g.fillRect(-4, -16.4, 1.4, 1.4);
+    g.strokeStyle = '#2a1b10'; g.lineWidth = 1; g.beginPath(); g.arc(-5.4, -14.4, 1.6, .2, Math.PI - .2); g.stroke();
+    ell(g, 31, -2, 3.2, 3.6, '#ffe066'); g.fillStyle = '#f4f4f4'; g.fillRect(-33, 3, 66, 2.2);
+    [[-20, 10], [20, 10]].forEach(w => { ell(g, w[0], w[1], 8, 8, '#1d2024'); ell(g, w[0], w[1], 4, 4, '#c7ccd1');
+      g.strokeStyle = '#6a7078'; g.lineWidth = 1.4; for(let k = 0; k < 4; k++){ const a = o.rot + k * Math.PI / 2; g.beginPath(); g.moveTo(w[0], w[1]); g.lineTo(w[0] + Math.cos(a) * 4, w[1] + Math.sin(a) * 4); g.stroke(); } });
+  },
+  cat(g, o){
+    const ph = o.ph || 0, sw = Math.sin(ph) * 6;
+    g.strokeStyle = '#d8812c'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(-18, -2); g.bezierCurveTo(-34, -6, -22, -22, -32, -22 + Math.sin(ph) * 3); g.stroke();
+    limb(g, -12, 6, -sw, '#b8651c'); limb(g, 13, 6, sw, '#b8651c');
+    ell(g, 0, 0, 20, 10, '#ee9a3c'); g.strokeStyle = '#c4691d'; g.lineWidth = 2.2; [-8, -1, 6].forEach(x => { g.beginPath(); g.moveTo(x, -9); g.lineTo(x + 1.5, -2); g.stroke(); });
+    limb(g, -8, 7, sw, '#d8812c'); limb(g, 15, 7, -sw, '#d8812c');
+    ell(g, 22, -9, 9.5, 8.5, '#f2a44f'); poly(g, [[15, -15], [16, -26], [22, -17]], '#f2a44f', '#c4691d', 1); poly(g, [[22, -17], [28, -26], [29, -14]], '#f2a44f', '#c4691d', 1);
+    poly(g, [[16.5, -17], [16.8, -22], [20, -18]], '#f7b6bd'); poly(g, [[24, -18], [27, -22], [27.6, -16]], '#f7b6bd');
+    ell(g, 26, -11.5, 2.4, 2.8, '#a8e063'); ell(g, 26.4, -11.4, .9, 2.2, '#1c1208'); poly(g, [[30, -8], [33, -8], [31.5, -6]], '#e8607a');
+    g.strokeStyle = '#6a4a2a'; g.lineWidth = .9; [[-3, -1], [0, 1], [3, 3]].forEach(d => { g.beginPath(); g.moveTo(31, -6); g.lineTo(39, -6 + d[0]); g.stroke(); });
+  },
+  mouse(g, o){
+    const ph = o.ph || 0, sw = Math.sin(ph * 1.6) * 3;
+    g.strokeStyle = '#f0a0b0'; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(-13, 1); g.bezierCurveTo(-24, 2, -22, -9, -32, -6 + Math.sin(ph) * 2); g.stroke();
+    limb(g, -6, 5, -sw, '#7d838c'); limb(g, 7, 5, sw, '#7d838c');
+    ell(g, 0, 0, 14, 8, '#9aa1ab'); ell(g, 14, 0, 6.5, 5.2, '#aab1ba'); ell(g, 9, -8, 5.5, 5.5, '#c9ced6', 0, '#7d838c', 1); ell(g, 9, -8, 3.2, 3.2, '#f4b6c2');
+    ell(g, 20, 0.5, 1.9, 1.7, '#f08aa0'); ell(g, 15, -2, 1.3, 1.5, '#15191f');
+    g.strokeStyle = '#5a6068'; g.lineWidth = .8; g.beginPath(); g.moveTo(19, 1); g.lineTo(26, -1); g.moveTo(19, 2); g.lineTo(26, 4); g.stroke();
+  },
+  missile(g, o){
+    const f = 1 + Math.sin((o.ph || 0) * 9) * .18;
+    poly(g, [[-26, 0], [-40 * f, -5], [-48 * f, 0], [-40 * f, 5]], '#ffb703'); poly(g, [[-26, 0], [-35 * f, -2.5], [-40 * f, 0], [-35 * f, 2.5]], '#fff3b0');
+    poly(g, [[-18, -6], [-28, -15], [-24, -6]], '#c1121f'); poly(g, [[-18, 6], [-28, 15], [-24, 6]], '#c1121f');
+    rr(g, -26, -6.5, 40, 13, 5); g.fillStyle = '#e9ecef'; g.fill(); g.strokeStyle = '#868e96'; g.lineWidth = 1.2; g.stroke();
+    poly(g, [[13, -6.5], [27, 0], [13, 6.5]], '#d62828'); g.fillStyle = '#d62828'; g.fillRect(-6, -6.5, 4, 13); g.fillRect(2, -6.5, 4, 13);
+    ell(g, 6, 0, 2.6, 2.6, '#8ecae6', 0, '#495057', 1);
+  },
+  plane(g, o){
+    poly(g, [[-22, -4], [-34, -19], [-27, -19], [-12, -4]], '#2a6f97', '#1b4965', 1);
+    ell(g, 0, 0, 30, 7, '#f1f5f9', 0, '#8d99ae', 1.4); poly(g, [[-6, 3], [-18, 17], [-9, 17], [8, 3]], '#4895ef', '#1b4965', 1);
+    for(let i = -2; i < 4; i++) ell(g, i * 6.5, -2, 1.9, 1.9, '#8ecae6');
+    ell(g, 24, -1, 4, 3, '#8ecae6'); ell(g, 2, 7.5, 4, 2.6, '#6c757d');
+  },
+  shark(g, o){
+    const ph = o.ph || 0, sw = Math.sin(ph * 1.2) * 4;
+    g.save(); g.translate(-27, 0); g.rotate(sw * .03); poly(g, [[0, 0], [-14, -14], [-9, 0], [-14, 12]], '#6c7a89', '#4a5764', 1); g.restore();
+    poly(g, [[-3, -9], [6, -24], [12, -9]], '#6c7a89', '#4a5764', 1);
+    g.beginPath(); g.moveTo(-28, 0); g.bezierCurveTo(-18, -13, 14, -14, 36, 0); g.bezierCurveTo(14, 10, -18, 10, -28, 0); g.closePath(); g.fillStyle = '#7f8fa3'; g.fill(); g.strokeStyle = '#4a5764'; g.lineWidth = 1.2; g.stroke();
+    g.beginPath(); g.moveTo(-18, 3); g.bezierCurveTo(-6, 9, 20, 9, 34, 2); g.bezierCurveTo(14, 6, -6, 6, -18, 3); g.fillStyle = '#e7eef5'; g.fill();
+    poly(g, [[2, 5], [-6, 15], [8, 6]], '#6c7a89'); ell(g, 25, -3, 2.3, 2.3, '#fff'); ell(g, 25.5, -3, 1.2, 1.2, '#111');
+    g.strokeStyle = '#4a5764'; g.lineWidth = 1; g.beginPath(); g.moveTo(26, 3); g.lineTo(36, 1.5); g.stroke(); g.strokeStyle = '#fff'; for(let i = 0; i < 4; i++){ g.beginPath(); g.moveTo(28 + i * 2, 2.4); g.lineTo(29 + i * 2, 4.4); g.stroke(); }
+  },
+  fish(g, o){
+    const sw = Math.sin((o.ph || 0) * 1.6) * 3;
+    g.save(); g.translate(-13, 0); g.rotate(sw * .04); poly(g, [[0, 0], [-12, -9], [-9, 0], [-12, 9]], '#f77f00', '#c45d00', 1); g.restore();
+    ell(g, 0, 0, 15, 9, '#ffa62b', 0, '#c45d00', 1.2); g.strokeStyle = '#fff'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(2, -8); g.quadraticCurveTo(5, 0, 2, 8); g.moveTo(-6, -7); g.quadraticCurveTo(-3, 0, -6, 7); g.stroke();
+    poly(g, [[-2, -8], [3, -14], [6, -8]], '#f77f00'); ell(g, 9, -2, 2.4, 2.4, '#fff'); ell(g, 9.4, -2, 1.2, 1.2, '#111');
+  }
+};
+
+/* Σημείο στο οποίο «κάθεται» ο πρωταγωνιστής: το κέντρο του σώματός του είναι η θέση (x, y) του επιπέδου */
+function drawSprite(g, kind, x, y, s, o){
+  g.save(); g.translate(x, y);
+  if(o.ang != null){ g.rotate(o.ang); if(Math.cos(o.ang) < 0) g.scale(1, -1); } else g.scale(o.dir || 1, 1);
+  g.scale(s / 46, s / 46); ART[kind](g, o); g.restore();
+}
+
+/* ===== Φόντα ===== */
+const SCENES = {
+  meadow:{ink:'#1f3d2a', grid:'rgba(30,70,40,.16)', draw(g, W, H, y0){
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#dff3d6'); gr.addColorStop(.55, '#c5e8a8'); gr.addColorStop(1, '#a9d98a'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#ffe066'; g.beginPath(); g.arc(W - 70, 56, 26, 0, 2 * Math.PI); g.fill(); g.strokeStyle = 'rgba(255,224,102,.5)'; g.lineWidth = 3; for(let k = 0; k < 12; k++){ const a = k * Math.PI / 6; g.beginPath(); g.moveTo(W - 70 + Math.cos(a) * 33, 56 + Math.sin(a) * 33); g.lineTo(W - 70 + Math.cos(a) * 44, 56 + Math.sin(a) * 44); g.stroke(); }
+    g.fillStyle = 'rgba(70,140,60,.28)'; [[70, H - 20, 46], [150, H - 12, 34], [W - 150, H - 16, 40], [W - 60, H - 10, 30]].forEach(b => { g.beginPath(); g.arc(b[0], b[1], b[2], Math.PI, 0); g.fill(); });
+    const rh = 30; g.fillStyle = '#4d5560'; g.fillRect(0, y0 - rh / 2, W, rh); g.fillStyle = '#c9ced4'; g.fillRect(0, y0 - rh / 2 - 3, W, 3); g.fillRect(0, y0 + rh / 2, W, 3);
+    g.strokeStyle = '#f1f3f5'; g.lineWidth = 2.2; g.setLineDash([18, 14]); g.beginPath(); g.moveTo(0, y0); g.lineTo(W, y0); g.stroke(); g.setLineDash([]);
+  }},
+  house:{ink:'#4a2f1d', grid:'rgba(110,60,20,.16)', draw(g, W, H, y0){
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#fdeccd'); gr.addColorStop(1, '#f4d3a2'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(210,150,90,.12)'; for(let x = 0; x < W; x += 44) g.fillRect(x, 0, 18, y0);
+    g.fillStyle = 'rgba(255,255,255,.55)'; rr(g, W - 150, 30, 96, 80, 6); g.fill(); g.strokeStyle = '#a0703f'; g.lineWidth = 4; g.stroke(); g.beginPath(); g.moveTo(W - 102, 30); g.lineTo(W - 102, 110); g.moveTo(W - 150, 70); g.lineTo(W - 54, 70); g.stroke();
+    const fh = 26; g.fillStyle = '#b5835a'; g.fillRect(0, y0, W, H - y0); g.strokeStyle = 'rgba(80,40,10,.35)'; g.lineWidth = 1.2; for(let y = y0 + fh; y < H; y += fh){ g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    g.fillStyle = '#8a5a3b'; g.fillRect(0, y0 - 9, W, 9);
+  }},
+  sky:{ink:'#13354f', grid:'rgba(255,255,255,.32)', draw(g, W, H, y0){
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#5aa9e6'); gr.addColorStop(.7, '#bfe3f7'); gr.addColorStop(1, '#eaf7ff'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,255,255,.88)'; [[120, 70, 1], [420, 46, .8], [700, 96, 1.2], [W - 150, 150, .9], [260, H - 60, 1.1], [W - 330, H - 40, .9]].forEach(c => { [[0, 0, 30], [26, 6, 24], [-26, 8, 22], [8, -10, 22]].forEach(p => { g.beginPath(); g.arc(c[0] + p[0] * c[2], c[1] + p[1] * c[2], p[2] * c[2], 0, 2 * Math.PI); g.fill(); }); });
+    g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 2; g.setLineDash([14, 12]); g.beginPath(); g.moveTo(0, y0); g.lineTo(W, y0); g.stroke(); g.setLineDash([]);
+  }},
+  sea:{ink:'#ffffff', grid:'rgba(255,255,255,.2)', draw(g, W, H, y0){
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#4cc9f0'); gr.addColorStop(.5, '#1d8fc4'); gr.addColorStop(1, '#0b3c6e'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,255,255,.09)'; [[120, 90], [300, 160], [520, 110], [760, 190]].forEach(r => { poly(g, [[r[0], 0], [r[0] + 60, 0], [r[0] + r[1] / 2, H * .8], [r[0] - 40 + r[1] / 4, H * .8]], 'rgba(255,255,255,.07)'); });
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.4; [[80, 380, 6], [150, 300, 4], [610, 420, 7], [840, 330, 5], [700, 160, 4], [300, 460, 5]].forEach(b => { g.beginPath(); g.arc(b[0], b[1], b[2], 0, 2 * Math.PI); g.stroke(); });
+    g.fillStyle = '#e9d8a6'; g.beginPath(); g.moveTo(0, H); g.lineTo(0, H - 20); g.quadraticCurveTo(W * .25, H - 38, W * .5, H - 20); g.quadraticCurveTo(W * .75, H - 4, W, H - 26); g.lineTo(W, H); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.8; g.setLineDash([12, 10]); g.beginPath(); g.moveTo(0, y0); g.lineTo(W, y0); g.stroke(); g.setLineDash([]);
+  }}
+};
+
+/* ===== Σενάρια ===== */
+const SC = {
+  dog:{name:'🐕 Σκύλος και αφεντικό', ch:'dog', tg:'car', scene:'meadow', len:'m', spd:'m/s', tim:'s',
+    chN:'ο σκύλος', chG:'του σκύλου', tgN:'το αφεντικό', tgG:'του αφεντικού', end:'Τον έπιασε! 🎉',
+    def:{xd:0, yd:10, xc:0, v:5, u:4, dt:1}, dogCol:'#d9480f', carCol:'#1971c2',
+    story:'Ένας παιχνιδιάρικος σκύλος περιμένει στη θέση (0, β). Το αφεντικό του, στο αυτοκίνητο, ξεκινά από την αρχή των αξόνων και τρέχει ευθεία πάνω στον θετικό ημιάξονα Οx. Ο σκύλος δεν μπορεί να προβλέψει πού θα βρεθεί το αυτοκίνητο. Τρέχει ευθεία προς το σημείο όπου το βλέπει τώρα και, κάθε Δt δευτερόλεπτα, στρίβει προς τη νέα του θέση. Έτσι διαγράφει τεθλασμένη γραμμή.'},
+  cat:{name:'🐈 Γάτα και ποντίκι', ch:'cat', tg:'mouse', scene:'house', len:'m', spd:'m/s', tim:'s',
+    chN:'η γάτα', chG:'της γάτας', tgN:'το ποντίκι', tgG:'του ποντικιού', end:'Το έπιασε! 🎉',
+    def:{xd:0, yd:5, xc:0, v:3, u:2, dt:.5}, dogCol:'#c2410c', carCol:'#1971c2',
+    story:'Ένα ποντίκι τρέχει σε ευθεία γραμμή κατά μήκος του τοίχου. Η γάτα το παραμονεύει από ψηλότερα και κάθε Δt δευτερόλεπτα στρέφεται προς το σημείο όπου βλέπει το ποντίκι εκείνη τη στιγμή. Η γάτα στοχεύει πάντα εκεί που ήταν το ποντίκι, όχι εκεί που θα φτάσει.'},
+  missile:{name:'🚀 Πύραυλος και αεροπλάνο', ch:'missile', tg:'plane', scene:'sky', len:'km', spd:'km/min', tim:'min',
+    chN:'ο πύραυλος', chG:'του πυραύλου', tgN:'το αεροπλάνο', tgG:'του αεροπλάνου', end:'Στόχος! 💥',
+    def:{xd:0, yd:12, xc:0, v:10, u:6, dt:1}, dogCol:'#e8590c', carCol:'#1b4965',
+    story:'Ένα αεροπλάνο πετά σε σταθερό ύψος και ευθεία γραμμή. Ένας πύραυλος με απλό σύστημα καθοδήγησης διορθώνει την πορεία του κάθε Δt λεπτά, προς το σημείο όπου εντοπίζει εκείνη τη στιγμή το αεροπλάνο. Η διαδρομή του είναι τεθλασμένη.'},
+  shark:{name:'🦈 Καρχαρίας και ψάρι', ch:'shark', tg:'fish', scene:'sea', len:'m', spd:'m/s', tim:'s',
+    chN:'ο καρχαρίας', chG:'του καρχαρία', tgN:'το ψάρι', tgG:'του ψαριού', end:'Το έπιασε! 🎉',
+    def:{xd:0, yd:8, xc:0, v:4, u:3, dt:1}, dogCol:'#ffe066', carCol:'#b2f2bb',
+    story:'Ένα ψάρι κολυμπά ευθεία κοντά στον πυθμένα. Ο καρχαρίας είναι ψηλότερα και κάθε Δt δευτερόλεπτα κατευθύνεται προς το σημείο όπου βλέπει το ψάρι τώρα. Το ψάρι προχωρά όσο αυτός στρίβει.'}
+};
+Object.keys(SC).forEach(k => { SC[k].def.tau = 0; });
+const CVD = [
+  {id:'half', name:'Τεθλασμένη με Δt/2', col:'#7048e8'},
+  {id:'quarter', name:'Τεθλασμένη με Δt/4', col:'#0c8599'},
+  {id:'eighth', name:'Τεθλασμένη με Δt/8', col:'#2b8a3e'},
+  {id:'limit', name:'Καμπύλη ορίου (Δt → 0)', col:'#c2255c'},
+  {id:'exact', name:'Ακριβής καμπύλη καταδίωξης (τύπος)', col:'#111111'},
+  {id:'spline', name:'Ομαλή καμπύλη μέσα από τις κορυφές (spline)', col:'#e67700'},
+  {id:'poly', name:'Πολυώνυμο που προσαρμόζεται στις κορυφές', col:'#5f3dc4'}
+];
+
+/* ===== Κατάσταση ===== */
+const S = {tau:0, sc:'dog', xd:0, yd:10, xc:0, v:5, u:4, dt:1, t:0, play:false, lines:true, aim:true, gaze:true, pred:{on:false, mode:'poly', pts:[], rev:false, dr:false}, rate:1, cv:{}, deg:3};
+let sim, lim, ana, Tend, V, cache = {}, hl = -1, last = 0;
+const cvs = mkCanvas($('#cvw'), 960, 520), G = cvs.g;
+const cur = () => SC[S.sc];
+const PP = () => ({xd:S.xd, yd:S.yd, xc:S.xc, v:S.v, u:S.u, rc:0.03 * Math.max(S.yd, 1), tau:S.tau});
+const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2400); };
+function store(k, v){ try{ if(v === undefined) return JSON.parse(localStorage.getItem('skylos.' + k)); localStorage.setItem('skylos.' + k, JSON.stringify(v)); }catch(e){ return null; } }
+
+/* ===== Υπολογισμός ===== */
+function recompute(keepT){
+  const P = PP(); Tend = Math.min(90, Math.max(10, 120 / Math.max(S.u, .5)));
+  sim = PU.simulate(P, S.dt, Tend); lim = PU.simulate(P, Tend / 2500, Tend); ana = PU.analytic(Object.assign({}, P, {xc:P.xc + P.u * S.tau})); cache = {};
+  if(!keepT) S.t = sim.tEnd; else S.t = Math.min(S.t, sim.tEnd);
+  /* πλαίσιο προβολής */
+  let x0 = Math.min(S.xd, S.xc, 0), x1 = Math.max(S.xd, S.xc), y1 = S.yd;
+  const all = sim.pts.concat(lim.pts); all.forEach(p => { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); });
+  x1 = Math.max(x1, S.xc + S.u * sim.tEnd);
+  const L = 48, R = 28, T = 34, B = 66, pw = cvs.w - L - R, ph = cvs.h - T - B;
+  const xr0 = Math.max(x1 - x0, 1e-6) * 1.08, yr0 = Math.max(y1, .5) * 1.1;
+  const sc = Math.min(pw / xr0, ph / yr0), xr = xr0;
+  V = {sc:sc, ox:L + (pw - xr * sc) / 2 + .04 * (x1 - x0) * sc / 1.08, y0:cvs.h - B, xmin:x0, L:L, R:R, T:T, pw:pw};
+  V.X = x => V.ox + (x - x0) * sc; V.Y = y => V.y0 - y * sc;
+  if(!keepT){ S.pred.pts = []; S.pred.rev = false; if(S.pred.on) S.t = 0; predUi(); }
+  $('#rT').value = Math.round(S.t / sim.tEnd * 1000);
+  buildTable(); buildCurveInfo(); draw(); clearTimeout(recompute.h); recompute.h = setTimeout(buildTheory, 120);
+}
+function curve(id){
+  if(cache[id] !== undefined) return cache[id];
+  const P = PP(); let r = null;
+  if(id === 'half') r = PU.simulate(P, S.dt / 2, Tend).pts;
+  else if(id === 'quarter') r = PU.simulate(P, S.dt / 4, Tend).pts;
+  else if(id === 'eighth') r = PU.simulate(P, S.dt / 8, Tend).pts;
+  else if(id === 'limit') r = lim.pts;
+  else if(id === 'exact') r = ana ? ana.pts : null;
+  else if(id === 'spline'){
+    const p = sim.pts; if(p.length >= 3){ r = [];
+      for(let i = 0; i < p.length - 1; i++){ const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(p.length - 1, i + 2)];
+        for(let s = 0; s < 14; s++){ const f = s / 14, f2 = f * f, f3 = f2 * f; const q = (A, Bq, C, D) => .5 * ((2 * Bq) + (-A + C) * f + (2 * A - 5 * Bq + 4 * C - D) * f2 + (-A + 3 * Bq - 3 * C + D) * f3); r.push({x:q(a.x, b.x, c.x, d.x), y:q(a.y, b.y, c.y, d.y)}); } }
+      r.push({x:p[p.length - 1].x, y:p[p.length - 1].y}); }
+  } else if(id === 'poly'){
+    const p = sim.pts, xs = p.map(q => q.x), ys = p.map(q => q.y); let mono = true; for(let i = 1; i < xs.length; i++) if(xs[i] < xs[i - 1] - 1e-9) mono = false;
+    if(mono && p.length >= S.deg + 2){ const f = PU.polyfit(xs, ys, S.deg); if(f){ r = []; const a = xs[0], b = xs[xs.length - 1]; for(let i = 0; i <= 160; i++){ const x = a + (b - a) * i / 160; r.push({x:x, y:f.ev(x)}); } r.fit = f; } }
+  }
+  return cache[id] = r;
+}
+
+/* ===== Σχεδίαση ===== */
+function niceStep(rng, n){ const raw = rng / n, m = Math.pow(10, Math.floor(Math.log10(raw))), q = raw / m; return (q < 1.5 ? 1 : q < 3 ? 2 : q < 7 ? 5 : 10) * m; }
+function draw(){
+  const c = cur(), sc = SCENES[c.scene], g = G, W = cvs.w, H = cvs.h, X = V.X, Y = V.Y, y0 = V.y0, t = S.t;
+  g.clearRect(0, 0, W, H); sc.draw(g, W, H, y0);
+  /* πλέγμα και υποδιαιρέσεις */
+  const xr = (W - V.L - V.R) / V.sc, yr = (y0 - V.T) / V.sc, sx = niceStep(xr, 9), sy = niceStep(yr, 5);
+  g.font = '12px system-ui,sans-serif'; g.lineWidth = 1;
+  for(let x = Math.ceil((V.xmin - 1e-9) / sx) * sx; X(x) < W - V.R + 1; x += sx){ const px = X(x); g.strokeStyle = sc.grid; g.beginPath(); g.moveTo(px, V.T); g.lineTo(px, y0); g.stroke(); g.fillStyle = sc.ink; g.globalAlpha = .8; g.textAlign = 'center'; g.fillText(String(Number(x.toFixed(6))).replace('.', ','), px, y0 + 34); g.globalAlpha = 1; }
+  for(let y = sy; Y(y) > V.T - 1; y += sy){ g.strokeStyle = sc.grid; g.beginPath(); g.moveTo(V.ox, Y(y)); g.lineTo(W - V.R, Y(y)); g.stroke(); g.fillStyle = sc.ink; g.globalAlpha = .8; g.textAlign = 'right'; g.fillText(String(Number(y.toFixed(6))).replace('.', ','), V.ox - 6, Y(y) + 4); g.globalAlpha = 1; }
+  g.fillStyle = sc.ink; g.textAlign = 'left'; g.font = 'italic 13px Georgia,serif'; g.fillText('y (' + c.len + ')', V.ox + 6, V.T + 2); g.textAlign = 'right'; g.fillText('x (' + c.len + ')', W - V.R, y0 + 52);
+  if(V.xmin <= 0 && X(0) >= V.ox - 1){ g.strokeStyle = sc.ink; g.globalAlpha = .45; g.setLineDash([5, 5]); g.beginPath(); g.moveTo(X(0), V.T); g.lineTo(X(0), y0); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
+  const hide = S.pred.on && !S.pred.rev;
+  /* καμπύλες */
+  g.save(); g.beginPath(); g.rect(V.ox - 2, V.T - 4, W - V.ox - V.R + 4, y0 - V.T + 20); g.clip();
+  CVD.forEach(d => { if(hide || !S.cv[d.id]) return; const pts = curve(d.id); if(!pts) return;
+    g.strokeStyle = d.id === 'exact' ? sc.ink : d.col; g.lineWidth = d.id === 'limit' || d.id === 'exact' ? 3 : 2.2; g.lineJoin = 'round'; if(d.id === 'exact') g.setLineDash([2, 5]);
+    g.beginPath(); pts.forEach((p, i) => { const px = X(p.x), py = Y(Math.max(p.y, -.2)); if(i) g.lineTo(px, py); else g.moveTo(px, py); }); g.stroke(); g.setLineDash([]); });
+  if(S.pred.rev && S.pred.pts.length){ const lp = curve('limit'); g.strokeStyle = '#c2255c'; g.lineWidth = 3.4; g.beginPath(); lp.forEach((p, i) => { const px = X(p.x), py = Y(Math.max(p.y, -.2)); if(i) g.lineTo(px, py); else g.moveTo(px, py); }); g.stroke(); }
+  g.restore();
+  /* γραμμές στόχευσης */
+  if(S.aim && !hide){ g.lineWidth = 1.3; sim.segs.forEach((s, si) => { if(s.t0 > t + 1e-9 && si > 0) return; const cx = S.xc + S.u * s.t0; g.strokeStyle = 'rgba(224,49,49,.75)'; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(X(s.x0), Y(s.y0)); g.lineTo(X(cx), y0); g.stroke(); g.setLineDash([]); g.fillStyle = '#e03131'; g.beginPath(); g.arc(X(cx), y0, 3.4, 0, 2 * Math.PI); g.fill(); }); }
+  const dog = PU.at(sim, PP(), t), cx = S.xc + S.u * Math.min(t, sim.tEnd);
+  /* διακεκομμένη γραμμή βλέμματος: από τον διώκτη προς το σημείο στόχευσης του τρέχοντος τμήματος */
+  if(S.gaze && !hide && sim.segs.length && !(sim.caught && t >= sim.tEnd - 1e-9)){
+    const s = sim.segs[Math.min(dog.seg, sim.segs.length - 1)], ax = X(S.xc + S.u * s.t0), ay = y0, dx0 = X(dog.x), dy0 = Y(dog.y), L = Math.hypot(ax - dx0, ay - dy0);
+    if(L > 14){ const ux = (ax - dx0) / L, uy = (ay - dy0) / L, sx = dx0 + ux * 26, sy = dy0 + uy * 26; g.strokeStyle = sc.ink; g.fillStyle = sc.ink; g.lineWidth = 2.2; g.setLineDash([9, 6]); g.beginPath(); g.moveTo(sx, sy); g.lineTo(ax, ay); g.stroke(); g.setLineDash([]);
+      g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax - ux * 12 - uy * 5, ay - uy * 12 + ux * 5); g.lineTo(ax - ux * 12 + uy * 5, ay - uy * 12 - ux * 5); g.closePath(); g.fill(); }
+  }
+  /* γραμμές κίνησης */
+  if(S.lines){
+    g.strokeStyle = c.carCol; g.lineWidth = 5; g.lineCap = 'round'; g.globalAlpha = .75; g.beginPath(); g.moveTo(X(S.xc), y0); g.lineTo(X(cx), y0); g.stroke(); g.globalAlpha = 1;
+    g.strokeStyle = c.dogCol; g.lineWidth = 3.4; g.lineJoin = 'round'; g.beginPath(); g.moveTo(X(sim.pts[0].x), Y(sim.pts[0].y));
+    sim.pts.forEach((p, i) => { if(i && p.t <= t + 1e-9) g.lineTo(X(p.x), Y(p.y)); }); g.lineTo(X(dog.x), Y(dog.y)); g.stroke();
+    sim.pts.forEach(p => { if(p.t > t + 1e-9) return; g.fillStyle = '#fff'; g.strokeStyle = c.dogCol; g.lineWidth = 2.2; g.beginPath(); g.arc(X(p.x), Y(p.y), 4.3, 0, 2 * Math.PI); g.fill(); g.stroke(); });
+  }
+  /* πρόβλεψη του χρήστη */
+  if(hide){ g.fillStyle = sc.ink; g.font = '11px system-ui,sans-serif'; g.textAlign = 'center'; for(let n = 0; n < 60; n++){ const tt = S.tau + n * S.dt; if(tt > sim.tEnd + S.dt) break; const px = X(S.xc + S.u * tt); g.globalAlpha = .95; g.fillStyle = '#fff'; g.strokeStyle = sc.ink; g.lineWidth = 1.6; g.beginPath(); g.arc(px, y0, 4, 0, 2 * Math.PI); g.fill(); g.stroke(); g.fillStyle = sc.ink; if(n === 0 || (X(S.xc + S.u * (S.tau + S.dt)) - X(S.xc + S.u * S.tau)) > 30) g.fillText(fmt(tt, 1) + ' ' + c.tim, px, y0 - 24); g.globalAlpha = 1; } }
+  if(S.pred.pts.length){ const U = [{x:S.xd, y:S.yd}].concat(S.pred.pts); g.lineJoin = 'round'; g.lineCap = 'round';
+    [['#fff', 7], ['#7048e8', 3.6]].forEach(q => { g.strokeStyle = q[0]; g.lineWidth = q[1]; g.beginPath(); U.forEach((p, i) => { if(i) g.lineTo(X(p.x), Y(p.y)); else g.moveTo(X(p.x), Y(p.y)); }); g.stroke(); });
+    if(S.pred.mode === 'poly') U.forEach(p => { g.fillStyle = '#fff'; g.strokeStyle = '#7048e8'; g.lineWidth = 2.6; g.beginPath(); g.arc(X(p.x), Y(p.y), 5, 0, 2 * Math.PI); g.fill(); g.stroke(); }); }
+  /* αρχική θέση */
+  g.fillStyle = sc.ink; g.font = '12.5px system-ui,sans-serif'; g.textAlign = 'left'; g.globalAlpha = .85; const nf = v => String(Number(v.toFixed(1))).replace('.', ','); g.fillText('(' + nf(S.xd) + ' ; ' + nf(S.yd) + ')', X(S.xd) + 40, Y(S.yd) + 4); g.globalAlpha = 1;
+  /* πρωταγωνιστές */
+  const ph = t * 9, running = t >= S.tau && (t < sim.tEnd - 1e-9 || !sim.caught);
+  drawSprite(G, c.tg, X(cx), y0 - (c.tg === 'car' ? 3 : 0), 52, {rot:cx * .6 * V.sc / 20, ph:t * 6});
+  const ang = Math.atan2(-dog.uy, dog.ux);
+  drawSprite(G, c.ch, X(dog.x), Y(dog.y), 52, {ph:ph, run:running, dir:dog.ux >= -1e-9 ? 1 : -1, ang:ang});
+  if(t < S.tau - 1e-9){ g.font = '20px system-ui,sans-serif'; g.textAlign = 'center'; g.fillStyle = sc.ink; g.fillText('💤', X(dog.x) + 22, Y(dog.y) - 34); }
+  if(!hide && sim.caught && t >= sim.tEnd - 1e-9){ g.font = 'bold 18px system-ui,sans-serif'; g.textAlign = 'center'; g.fillStyle = sc.ink; g.fillText(c.end, Math.min(Math.max(X(cx), 90), W - 90), y0 - 52); }
+  renderInfo();
+  $('#oT').textContent = 't = ' + fmt(t, 2) + ' ' + c.tim;
+}
+
+/* ===== Στοιχεία ελέγχου ===== */
+function buildSliders(){
+  const c = cur(), spec = [
+    ['Θέσεις', 'yd', 'Ύψος β ' + c.chG, 1, 50, .5, c.len], ['Θέσεις', 'xd', 'Αρχική θέση x ' + c.chG, -30, 30, .5, c.len], ['Θέσεις', 'xc', 'Αρχική θέση x ' + c.tgG, -30, 30, .5, c.len],
+    ['Ταχύτητες', 'v', 'Ταχύτητα ' + c.chG + ' (v)', 1, 40, .1, c.spd], ['Ταχύτητες', 'u', 'Ταχύτητα ' + c.tgG + ' (u)', 0, 40, .1, c.spd],
+    ['Εκκίνηση', 'tau', 'Καθυστέρηση εκκίνησης ' + c.chG + ' (τ)', 0, 20, .1, c.tim], ['Αλλαγή κατεύθυνσης', 'dt', 'Κάθε πότε (Δt)', .1, 5, .1, c.tim]];
+  let h = '', gr = '';
+  spec.forEach(s => { if(s[0] !== gr){ gr = s[0]; h += '<div class="grp">' + gr + '</div>'; }
+    h += '<div class="sl"><label for="s_' + s[1] + '">' + s[2] + '</label><input type="range" id="s_' + s[1] + '" min="' + s[3] + '" max="' + s[4] + '" step="' + s[5] + '" value="' + S[s[1]] + '"><output id="o_' + s[1] + '"></output></div>'; });
+  $('#sls').innerHTML = h;
+  spec.forEach(s => { const el = $('#s_' + s[1]), o = $('#o_' + s[1]), show = () => { o.textContent = fmt(S[s[1]], s[5] < 1 ? 1 : 0) + ' ' + s[6]; };
+    show(); el.addEventListener('input', () => { S[s[1]] = Math.round(parseFloat(el.value) * 100) / 100; show(); S.play = false; setPlay(); recompute(false); }); });
+  $('#story').textContent = c.story;
+}
+function syncSliders(){ ['yd', 'xd', 'xc', 'v', 'u', 'tau', 'dt'].forEach(k => { const el = $('#s_' + k); el.value = S[k]; el.dispatchEvent(new Event('x')); const o = $('#o_' + k); o.textContent = fmt(S[k], k === 'v' || k === 'u' || k === 'dt' ? 1 : (k === 'xd' || k === 'xc' || k === 'yd' ? 1 : 0)) + ' ' + (k === 'dt' || k === 'tau' ? cur().tim : (k === 'v' || k === 'u') ? cur().spd : cur().len); }); }
+function setScenario(k, over){
+  S.sc = k; Object.assign(S, SC[k].def, over || {}); S.play = false; setPlay();
+  document.querySelectorAll('#scn button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  buildSliders(); recompute(false);
+}
+function setPlay(){ $('#bPlay').textContent = S.play ? '⏸ Παύση' : '▶ Παίξε'; }
+function buildCurveList(){
+  $('#cvl').innerHTML = CVD.map(d => '<label><span class="sw" style="background:' + d.col + '"></span><input type="checkbox" id="cv_' + d.id + '"><span>' + esc(d.name) + (d.id === 'poly' ? ' βαθμού <select id="sDeg" aria-label="Βαθμός πολυωνύμου">' + [2, 3, 4, 5, 6].map(n => '<option' + (n === 3 ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>' : '') + '</span></label>').join('');
+  CVD.forEach(d => $('#cv_' + d.id).addEventListener('change', e => { S.cv[d.id] = e.target.checked; draw(); }));
+  $('#sDeg').addEventListener('change', e => { S.deg = +e.target.value; delete cache.poly; buildCurveInfo(); draw(); });
+}
+function buildCurveInfo(){
+  CVD.forEach(d => { const el = $('#cv_' + d.id); if(!el) return; let ok = true;
+    if(d.id === 'exact') ok = !!ana; if(d.id === 'poly') ok = !!curve('poly'); if(d.id === 'spline') ok = sim.pts.length >= 3;
+    el.disabled = !ok; if(!ok){ el.checked = false; S.cv[d.id] = false; } });
+  const lx = lim.pts[lim.pts.length - 1].x, u = cur().len, out = [];
+  out.push('<p>Η τεθλασμένη με Δt = ' + fmt(S.dt, 2) + ' απέχει από την καμπύλη ορίου το πολύ <b>' + fmt(PU.deviation(sim.pts, lim.pts, lx), 2) + ' ' + u + '</b>.</p>');
+  ['half', 'quarter', 'eighth'].forEach((id, i) => { if(S.cv[id]){ const p = curve(id); out.push('<p>Με Δt/' + Math.pow(2, i + 1) + ' = ' + fmt(S.dt / Math.pow(2, i + 1), 3) + ': <b>' + fmt(PU.deviation(p, lim.pts, lx), 2) + ' ' + u + '</b>.</p>'); } });
+  if(ana){ const k = ana.k; if(k < 1) out.push('<p>Η καμπύλη ορίου απέχει από την ακριβή καμπύλη το πολύ <b>' + fmt(PU.deviation(lim.pts, ana.pts, ana.X), 3) + ' ' + u + '</b>, μόνο λόγω του αριθμητικού βήματος.</p>'); }
+  const pf = curve('poly'); if(S.cv.poly && pf && pf.fit) out.push('<p>Πολυώνυμο ' + S.deg + 'ου βαθμού: τετραγωνικό σφάλμα στις κορυφές <b>' + fmt(pf.fit.rms, 3) + ' ' + u + '</b>. Περιγράφει τα σημεία, δεν προκύπτει από το φαινόμενο, και δεν ισχύει έξω από το διάστημα των κορυφών.</p>');
+  if(!curve('poly')) out.push('<p class="note">Το πολυώνυμο y(x) χρειάζεται κορυφές με x που δεν μικραίνει και τουλάχιστον ' + (S.deg + 2) + ' σημεία. Δοκίμασε μικρότερο Δt ή τοποθέτησε τον σκύλο στο x του αυτοκινήτου ή πιο αριστερά.</p>');
+  $('#cvr').innerHTML = out.join('');
+}
+function buildTable(){
+  const c = cur(), p = sim.pts; let h = '<thead><tr><th>n</th><th>t (' + c.tim + ')</th><th>x (' + c.len + ')</th><th>y (' + c.len + ')</th><th>x ' + c.tgG + '</th><th>Απόσταση</th><th>Επόμενη κατεύθυνση</th></tr></thead><tbody>';
+  p.forEach((q, i) => { const off = sim.off || 0, s = i >= off ? sim.segs[i - off] : null, end = i === p.length - 1;
+    h += '<tr id="r' + i + '"' + (end && sim.caught ? ' class="end"' : '') + '><td>' + i + '</td><td>' + fmt(q.t, 2) + '</td><td>' + fmt(q.x, 2) + '</td><td>' + fmt(q.y, 2) + '</td><td>' + fmt(q.cx, 2) + '</td><td>' + fmt(Math.hypot(q.cx - q.x, q.y), 2) + '</td><td>' + (i < off ? 'αναμονή' : s ? fmt(s.ang, 1) + '°' : (sim.caught ? 'συνάντηση' : '—')) + '</td></tr>'; });
+  $('#tb').innerHTML = h + '</tbody>'; hl = -1;
+  $('#tnote').textContent = p.length + ' κορυφές' + (sim.caught ? ', η τελευταία είναι η συνάντηση.' : ', χωρίς συνάντηση στον χρόνο που προσομοιώνεται.');
+}
+function renderInfo(){
+  const c = cur(), t = S.t, dog = PU.at(sim, PP(), t), cx = S.xc + S.u * Math.min(t, sim.tEnd), k = S.u / S.v;
+  const idx = sim.pts.reduce((a, q, i) => q.t <= t + 1e-9 ? i : a, 0);
+  if(idx !== hl){ const o = $('#r' + hl); if(o) o.classList.remove('hl'); const n = $('#r' + idx); if(n){ n.classList.add('hl'); const w = n.parentNode.parentNode.parentNode; if(w.scrollHeight > w.clientHeight) w.scrollTop = Math.max(0, n.offsetTop - 60); } hl = idx; }
+  const seg = sim.segs.length ? sim.segs[Math.min(dog.seg, sim.segs.length - 1)] : null, d = Math.hypot(cx - dog.x, dog.y);
+  let h = '<p><span class="pill">k = u / v = ' + fmt(k, 2) + '</span> ' + (k < 1 ? c.tgG === 'του αφεντικού' ? 'Ο σκύλος είναι ταχύτερος.' : 'Ο διώκτης είναι ταχύτερος.' : k === 1 ? 'Ίδιες ταχύτητες.' : 'Ο στόχος είναι ταχύτερος.') + '</p>';
+  h += '<p>Θέση ' + c.chG + ': <b>(' + fmt(dog.x, 2) + ', ' + fmt(dog.y, 2) + ')</b> ' + c.len + '<br>Θέση ' + c.tgG + ': <b>(' + fmt(cx, 2) + ', 0)</b> ' + c.len + '<br>Απόσταση: <b>' + fmt(d, 2) + ' ' + c.len + '</b></p>';
+  if(seg) h += '<p>Ευθύγραμμο τμήμα <b>' + (seg.i + 1) + '</b> από ' + sim.segs.length + ' · κατεύθυνση <b>' + fmt(seg.ang, 1) + '°</b> ως προς τον άξονα Οx.</p>';
+  if(sim.caught) h += '<p>Με Δt = ' + fmt(S.dt, 2) + ' η συνάντηση γίνεται στο <b>t = ' + fmt(sim.tc, 2) + ' ' + c.tim + '</b>. Στην ομαλή καμπύλη (Δt → 0) γίνεται στο <b>t ≈ ' + fmt(lim.tc, 2) + ' ' + c.tim + '</b>.</p>';
+  else h += '<p>Δεν υπάρχει συνάντηση μέσα σε ' + fmt(sim.tEnd, 0) + ' ' + c.tim + ' προσομοίωσης' + (k >= 1 ? ', και ούτε θα υπάρξει: ' + (k === 1 ? 'η απόσταση μένει θετική.' : c.tgN + ' είναι ταχύτερο.') : '. Δοκίμασε μεγαλύτερο v ή μικρότερο Δt.') + '</p>';
+  if(ana){ if(k < 1) h += '<p>Θεωρία (Δt → 0): T = βv / (v² − u²) = <b>' + fmt(ana.T, 2) + ' ' + c.tim + '</b>' + (S.tau > 0 ? ' μετά την εκκίνηση (στο t = ' + fmt(ana.T + S.tau, 2) + ')' : '') + ', σημείο συνάντησης x = <b>' + fmt(ana.X, 2) + ' ' + c.len + '</b>.</p>'; else if(k === 1) h += '<p>Θεωρία: η απόσταση τείνει στο β/2 = <b>' + fmt(ana.gap, 2) + ' ' + c.len + '</b> και δεν μηδενίζεται.</p>'; }
+  else h += '<p class="note">Ο τύπος της ακριβούς καμπύλης ισχύει όταν ο διώκτης ξεκινά ακριβώς πάνω από τη θέση του στόχου τη στιγμή της εκκίνησής του (ίδιο x).</p>';
+  $('#rd').innerHTML = h;
+}
+
+function miniPlot(host, W, H, series, o){
+  host.innerHTML = ''; const m = mkCanvas(host, W, H), g = m.g; o = o || {};
+  let x0 = Infinity, x1 = -Infinity, y1 = 0, y0 = 0;
+  series.forEach(s => s.pts.forEach(p => { if(o.xmax != null && p.x > o.xmax) return; x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); y0 = Math.min(y0, p.y); }));
+  x0 = Math.min(x0, 0); y0 = Math.max(y0, -.22 * y1); if(!isFinite(x0) || x1 <= x0) return;
+  const L = 40, R = 14, T = 16, B = 30, pw = W - L - R, ph = H - T - B, xr = (x1 - x0) * 1.04, yr = (y1 - y0) * 1.08, sc = Math.min(pw / xr, ph / yr);
+  const ox = L + (pw - xr * sc) / 2, base = T + ph - (-y0) * sc - (ph - yr * sc), X = x => ox + (x - x0) * sc, Y = y => base - y * sc;
+  g.fillStyle = '#f7fbf7'; g.fillRect(0, 0, W, H); g.font = '11px system-ui,sans-serif'; g.lineWidth = 1;
+  const sx = niceStep(xr, 6), sy = niceStep(yr, 4);
+  for(let x = Math.ceil(x0 / sx) * sx; X(x) < W - R; x += sx){ g.strokeStyle = 'rgba(30,70,40,.13)'; g.beginPath(); g.moveTo(X(x), T); g.lineTo(X(x), H - B); g.stroke(); g.fillStyle = '#5b6b64'; g.textAlign = 'center'; g.fillText(String(Number(x.toFixed(4))).replace('.', ','), X(x), H - B + 14); }
+  for(let y = Math.ceil(y0 / sy) * sy; Y(y) > T; y += sy){ g.strokeStyle = 'rgba(30,70,40,.13)'; g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(W - R, Y(y)); g.stroke(); g.fillStyle = '#5b6b64'; g.textAlign = 'right'; g.fillText(String(Number(y.toFixed(4))).replace('.', ','), L - 5, Y(y) + 4); }
+  g.strokeStyle = '#7a8a80'; g.lineWidth = 3; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(W - R, Y(0)); g.stroke();
+  g.save(); g.beginPath(); g.rect(L, T - 2, pw + 2, ph + 6); g.clip(); g.lineJoin = 'round';
+  series.forEach(s => { g.strokeStyle = s.col; g.lineWidth = s.w || 2.4; g.setLineDash(s.dash || []); g.beginPath(); let first = true; s.pts.forEach(p => { if(o.xmax != null && p.x > o.xmax) return; if(first){ g.moveTo(X(p.x), Y(p.y)); first = false; } else g.lineTo(X(p.x), Y(p.y)); }); g.stroke(); g.setLineDash([]);
+    if(s.dots) s.pts.forEach(p => { g.fillStyle = '#fff'; g.beginPath(); g.arc(X(p.x), Y(p.y), 3.4, 0, 2 * Math.PI); g.fill(); g.stroke(); }); });
+  (o.marks || []).forEach(k => { g.fillStyle = k.col; g.beginPath(); g.arc(X(k.x), Y(k.y), 5, 0, 2 * Math.PI); g.fill(); });
+  g.restore();
+  let ly = T + 12; g.font = '12px system-ui,sans-serif';
+  series.filter(s => s.name).forEach(s => { const tw = g.measureText(s.name).width, rx = W - R - 8; g.fillStyle = '#1f2d27'; g.textAlign = 'right'; g.fillText(s.name, rx, ly + 4); g.strokeStyle = s.col; g.lineWidth = 3; g.setLineDash(s.dash || []); g.beginPath(); g.moveTo(rx - tw - 30, ly); g.lineTo(rx - tw - 8, ly); g.stroke(); g.setLineDash([]); ly += 17; });
+}
+let casesDone = false;
+function buildFigs(){
+  const c = cur(), lx = lim.pts[lim.pts.length - 1].x;
+  miniPlot($('#fg3'), 760, 330, [
+    {pts:sim.pts, col:'#d9480f', w:2.6, dots:true, name:'Δt = ' + fmt(S.dt, 2) + ' ' + c.tim},
+    {pts:curve('half'), col:'#7048e8', w:2, name:'Δt/2'}, {pts:curve('quarter'), col:'#0c8599', w:2, name:'Δt/4'},
+    {pts:lim.pts, col:'#c2255c', w:3.2, name:'όριο (Δt → 0)'}]);
+  const xs = sim.pts.map(p => p.x), ys = sim.pts.map(p => p.y); let mono = true; for(let i = 1; i < xs.length; i++) if(xs[i] < xs[i - 1] - 1e-9) mono = false;
+  const ser = [{pts:sim.pts, col:'#d9480f', w:2, dots:true, name:'κορυφές'}, {pts:lim.pts, col:'#c2255c', w:3, name:'καμπύλη ορίου'}];
+  [[2, '#5f3dc4', 'πολυώνυμο 2ου βαθμού'], [5, '#1c7ed6', 'πολυώνυμο 5ου βαθμού']].forEach(d => { if(!mono || xs.length < d[0] + 2) return; const f = PU.polyfit(xs, ys, d[0]); if(!f) return; const pts = [], a = xs[0], b = xs[xs.length - 1]; for(let i = 0; i <= 200; i++){ const x = a + (b - a) * i / 200; pts.push({x:x, y:f.ev(x)}); } ser.push({pts:pts, col:d[1], w:2.2, name:d[2]}); });
+  if(ser.length < 4) $('#fg5').innerHTML = '<p class="note">Με αυτές τις τιμές το y δεν είναι συνάρτηση του x στις κορυφές (ή οι κορυφές είναι λίγες), οπότε δεν σχεδιάζεται πολυώνυμο. Μίκρυνε το Δt ή τοποθέτησε τον σκύλο στο x του αυτοκινήτου.</p>'; else miniPlot($('#fg5'), 760, 330, ser, {});
+  if(!casesDone){ casesDone = true; const host = $('#fg4'); host.innerHTML = '';
+    [[.5, 'k = 0,5 (u < v)'], [1, 'k = 1 (u = v)'], [1.5, 'k = 1,5 (u > v)']].forEach(q => { const k = q[0], P = {xd:0, yd:10, xc:0, v:5, u:5 * k, rc:1e-4}, d = document.createElement('div'); host.appendChild(d);
+      let pts = k <= 1 ? PU.analytic(P).pts : PU.simulate(P, .02, 14).pts; const ser = [{pts:pts, col:'#d9480f', w:3, name:q[1]}], marks = [];
+      if(k === 1){ const j = pts.findIndex(p => p.x >= 25), a1 = pts[j - 1], b1 = pts[j], sl = (b1.y - a1.y) / (b1.x - a1.x), xcar = b1.x - b1.y / sl; ser.push({pts:[{x:b1.x, y:b1.y}, {x:xcar, y:0}], col:'#1971c2', w:3, name:'απόσταση ≈ β/2'}); }
+      if(k < 1) marks.push({x:5 * k * 10 / 5 * k / (1 - k * k) * 0 + 10 * k / (1 - k * k), y:0, col:'#c2255c'});
+      miniPlot(d, 420, 300, ser, {xmax:k < 1 ? 14 : 40, marks:marks}); }); }
+}
+function buildTheory(){
+  if(!$('#thy').open) return;
+  const P = PP(), lx = lim.pts[lim.pts.length - 1].x; let prev = null, h = '<thead><tr><th>Βήμα</th><th>Τμήματα</th><th>Χρόνος συνάντησης</th><th>Μέγιστη απόσταση από την καμπύλη ορίου</th><th>λόγος</th></tr></thead><tbody>';
+  [1, 2, 4, 8].forEach(m => { const s = m === 1 ? sim : PU.simulate(P, S.dt / m, Tend), d = PU.deviation(s.pts, lim.pts, lx);
+    h += '<tr><td>' + (m === 1 ? 'Δt = ' : 'Δt/' + m + ' = ') + fmt(S.dt / m, 3) + '</td><td>' + s.segs.length + '</td><td>' + (s.caught ? fmt(s.tc, 2) + ' ' + cur().tim : '—') + '</td><td>' + fmt(d, 3) + ' ' + cur().len + '</td><td>' + (prev == null || prev === 0 ? '—' : fmt(d / prev, 2)) + '</td></tr>'; prev = d; });
+  $('#thTab').innerHTML = h + '</tbody>'; buildFigs();
+}
+$('#thy').addEventListener('toggle', buildTheory);
+
+/* ===== Πρόβλεψη ===== */
+function predUi(){
+  const on = S.pred.on, lock = on && !S.pred.rev;
+  $('#bPred').setAttribute('aria-pressed', on); $('#predBar').hidden = !on; cvs.c.classList.toggle('predict', on && !S.pred.rev);
+  ['#bPlay', '#bStep', '#rT'].forEach(s => { $(s).disabled = lock; });
+  $('#pmPoly').setAttribute('aria-pressed', S.pred.mode === 'poly'); $('#pmFree').setAttribute('aria-pressed', S.pred.mode === 'free');
+  $('#pCheck').disabled = !on || S.pred.rev; $('#pUndo').disabled = S.pred.rev; 
+  if(on && !S.pred.rev && !S.pred.pts.length) $('#predRes').innerHTML = S.pred.mode === 'poly' ? 'Πάτησε στο σχήμα για να βάλεις τις κορυφές της διαδρομής του σκύλου, από την αρχική του θέση ως το αυτοκίνητο. Οι τελείες κάτω από τον δρόμο δείχνουν πού βρίσκεται το αυτοκίνητο στους χρόνους που φαίνονται.' : 'Κράτησε πατημένο το ποντίκι (ή το δάχτυλο) και σχεδίασε την καμπύλη που νομίζεις ότι θα ακολουθήσει ο σκύλος. Ξεκινά από την αρχική του θέση.';
+}
+function toWorld(e){ const r = cvs.c.getBoundingClientRect(), px = (e.clientX - r.left) * cvs.w / r.width, py = (e.clientY - r.top) * cvs.h / r.height; return {x:(px - V.ox) / V.sc + V.xmin, y:Math.max(0, (V.y0 - py) / V.sc), px:px, py:py}; }
+cvs.c.addEventListener('pointerdown', e => {
+  if(!S.pred.on || S.pred.rev) return; const w = toWorld(e); e.preventDefault();
+  if(S.pred.mode === 'poly'){ S.pred.pts.push({x:w.x, y:w.y}); predUi(); draw(); }
+  else { S.pred.dr = true; S.pred.pts = []; try{ cvs.c.setPointerCapture(e.pointerId); }catch(x){} S.pred.pts.push({x:w.x, y:w.y}); draw(); }
+});
+cvs.c.addEventListener('pointermove', e => { if(!S.pred.dr) return; const w = toWorld(e), l = S.pred.pts[S.pred.pts.length - 1]; if(Math.hypot(w.x - l.x, w.y - l.y) * V.sc < 4) return; S.pred.pts.push({x:w.x, y:w.y}); draw(); });
+['pointerup', 'pointercancel'].forEach(n => cvs.c.addEventListener(n, () => { S.pred.dr = false; }));
+function distPL(p, poly){ let best = Infinity; for(let j = 0; j < poly.length - 1; j++){ const ax = poly[j].x, ay = poly[j].y, bx = poly[j + 1].x - ax, by = poly[j + 1].y - ay, l2 = bx * bx + by * by; let f = l2 > 0 ? ((p.x - ax) * bx + (p.y - ay) * by) / l2 : 0; f = Math.max(0, Math.min(1, f)); best = Math.min(best, Math.hypot(p.x - ax - f * bx, p.y - ay - f * by)); } return best; }
+function evalPred(){
+  if(S.pred.pts.length < 2){ $('#predRes').innerHTML = '<span class="fb tip" style="display:block">Βάλε τουλάχιστον δύο σημεία πριν από τον έλεγχο.</span>'; return; }
+  const c = cur(), U = [{x:S.xd, y:S.yd}].concat(S.pred.pts), ref = lim.pts, lx = ref[ref.length - 1].x, step = Math.ceil(ref.length / 300);
+  const R = ref.filter((p, i) => i % step === 0).concat([ref[ref.length - 1]]);
+  const d1 = PU.deviation(U, ref, lx), d2 = PU.deviation(R, U), H = Math.max(d1, d2), mean = R.reduce((a, p) => a + distPL(p, U), 0) / R.length;
+  const e = ref[ref.length - 1], endU = U[U.length - 1], endErr = Math.hypot(endU.x - e.x, endU.y - e.y), diag = Math.max(1e-6, Math.hypot(lx - S.xd, S.yd)), q = H / diag;
+  const rate = q < .03 ? ['Εξαιρετική πρόβλεψη.', 'ok'] : q < .07 ? ['Πολύ καλή πρόβλεψη.', 'ok'] : q < .15 ? ['Καλή πρόβλεψη. Δες πού ξεφεύγεις από την κόκκινη καμπύλη.', 'tip'] : ['Η πρόβλεψη απέχει αρκετά. Δοκίμασε ξανά και σκέψου προς πού δείχνει ο σκύλος στην αρχή.', 'no'];
+  S.pred.rev = true; S.t = sim.tEnd; $('#rT').value = 1000; predUi(); draw();
+  $('#predRes').innerHTML = '<div class="fb ' + rate[1] + '"><b>' + rate[0] + '</b><br>Μέγιστη απόσταση από την καμπύλη ορίου (κόκκινη): <b>' + fmt(H, 2) + ' ' + c.len + '</b> (' + fmt(q * 100, 1) + '% της απόστασης από την εκκίνηση ως τη συνάντηση).<br>Μέση απόσταση: <b>' + fmt(mean, 2) + ' ' + c.len + '</b>.<br>' + (sim.caught && lim.caught ? 'Η πρόβλεψή σου τελειώνει στο (' + fmt(endU.x, 1) + ' ; ' + fmt(endU.y, 1) + '), ενώ η συνάντηση γίνεται στο (' + fmt(e.x, 1) + ' ; ' + fmt(e.y, 1) + '): απόσταση ' + fmt(endErr, 2) + ' ' + c.len + '.' : 'Στην προσομοίωση δεν υπάρχει συνάντηση, οπότε σύγκρινε μόνο το σχήμα.') + '<br><span class="note">Ο πορτοκαλί δρόμος είναι η τεθλασμένη με Δt = ' + fmt(S.dt, 2) + '. Η κόκκινη καμπύλη είναι το όριό της για Δt → 0.</span></div>';
+}
+$('#bPred').addEventListener('click', () => { S.pred.on = !S.pred.on; S.play = false; setPlay(); if(S.pred.on){ S.pred.pts = []; S.pred.rev = false; S.t = 0; $('#rT').value = 0; } else { if(!S.pred.rev) S.pred.pts = []; S.t = sim.tEnd; $('#rT').value = 1000; } predUi(); draw(); });
+$('#pmPoly').addEventListener('click', () => { if(S.pred.rev) return; S.pred.mode = 'poly'; S.pred.pts = []; predUi(); draw(); });
+$('#pmFree').addEventListener('click', () => { if(S.pred.rev) return; S.pred.mode = 'free'; S.pred.pts = []; predUi(); draw(); });
+$('#pUndo').addEventListener('click', () => { if(S.pred.mode === 'poly') S.pred.pts.pop(); else S.pred.pts = []; predUi(); draw(); });
+$('#pClear').addEventListener('click', () => { S.pred.pts = []; S.pred.rev = false; S.t = 0; $('#rT').value = 0; predUi(); draw(); });
+$('#pCheck').addEventListener('click', evalPred);
+
+/* ===== Κίνηση ===== */
+function tick(ts){
+  if(!S.play){ last = 0; return; }
+  if(!last) last = ts; const dt = Math.min(.05, (ts - last) / 1000); last = ts;
+  S.t = Math.min(sim.tEnd, S.t + dt * S.rate * Math.max(1, sim.tEnd / 12));
+  if(S.t >= sim.tEnd){ S.play = false; setPlay(); }
+  $('#rT').value = Math.round(S.t / sim.tEnd * 1000); draw();
+  if(S.play) requestAnimationFrame(tick);
+}
+$('#bPlay').addEventListener('click', () => { if(S.play){ S.play = false; setPlay(); return; } if(S.t >= sim.tEnd - 1e-9) S.t = 0; S.play = true; last = 0; setPlay(); requestAnimationFrame(tick); });
+$('#bRestart').addEventListener('click', () => { S.play = false; setPlay(); S.t = 0; $('#rT').value = 0; draw(); });
+$('#bStep').addEventListener('click', () => { S.play = false; setPlay(); const n = sim.pts.find(p => p.t > S.t + 1e-9); S.t = n ? n.t : 0; $('#rT').value = Math.round(S.t / sim.tEnd * 1000); draw(); });
+$('#rT').addEventListener('input', e => { S.play = false; setPlay(); S.t = +e.target.value / 1000 * sim.tEnd; draw(); });
+$('#sSp').addEventListener('change', e => { S.rate = +e.target.value; });
+$('#bLines').addEventListener('click', e => { S.lines = !S.lines; e.currentTarget.setAttribute('aria-pressed', S.lines); draw(); });
+$('#bAim').addEventListener('click', e => { S.aim = !S.aim; e.currentTarget.setAttribute('aria-pressed', S.aim); draw(); });
+$('#bGaze').addEventListener('click', e => { S.gaze = !S.gaze; e.currentTarget.setAttribute('aria-pressed', S.gaze); draw(); });
+$('#bDef').addEventListener('click', () => { setScenario(S.sc); toast('Επαναφέρθηκαν οι αρχικές τιμές.'); });
+$('#bCsv').addEventListener('click', () => {
+  const c = cur(), rows = [['n', 't', 'x', 'y', 'x_αντικειμένου', 'απόσταση', 'γωνία']];
+  sim.pts.forEach((q, i) => { const s = sim.segs[i]; rows.push([i, q.t, q.x, q.y, q.cx, Math.hypot(q.cx - q.x, q.y), s ? s.ang : ''].map(v => v === '' ? '' : fmt(v, 4)));});
+  const blob = new Blob(['﻿' + rows.map(r => r.join(';')).join('\r\n')], {type:'text/csv;charset=utf-8'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'theseis_' + S.sc + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 500); toast('Το αρχείο CSV αποθηκεύτηκε.');
+});
+
+/* ===== Δραστηριότητες ===== */
+const DPAR = () => ({xd:0, yd:10, xc:0, v:5, u:4, rc:.3});
+const TK = [
+  {id:'t1', type:'num', set:{}, q:'Με τις αρχικές τιμές (β = 10 m, v = 5 m/s, u = 4 m/s, Δt = 1 s), από πόσα ευθύγραμμα τμήματα αποτελείται η τεθλασμένη διαδρομή του σκύλου ώσπου να φτάσει το αφεντικό;', ans:() => PU.simulate(DPAR(), 1, 60).segs.length, tol:0,
+    hint:'Κοίταξε τον πίνακα τιμών: κάθε γραμμή είναι μια κορυφή. Τα τμήματα είναι ένα λιγότερο από τις κορυφές.', why:'Μέτρησε τα τμήματα, όχι τις κορυφές. Ο πίνακας έχει 8 γραμμές (n = 0 έως 7), άρα τα τμήματα είναι 7.'},
+  {id:'t2', type:'num', set:{}, q:'Με τις ίδιες τιμές, ποια είναι η συντεταγμένη x του σκύλου στο τέλος του 2ου δευτερολέπτου; (στρογγυλοποίηση στα εκατοστά)', ans:() => PU.simulate(DPAR(), 1, 60).pts[2].x, tol:.02,
+    hint:'Βρες στον πίνακα τη γραμμή με t = 2,00.', why:'Στο t = 2 ο σκύλος έχει στρίψει δύο φορές. Η σωστή τιμή είναι x ≈ 3,12 m: στο 1 s ήταν στο (0, 5) και πήγε προς το αυτοκίνητο, που τότε ήταν στο (4, 0).'},
+  {id:'t3', type:'choice', set:{}, q:'Μίκρυνε το Δt (π.χ. από 1 σε 0,5, μετά σε 0,25 και 0,1) και άναψε την καμπύλη ορίου. Τι συμβαίνει στην τεθλασμένη;',
+    opts:[['Απομακρύνεται από την καμπύλη ορίου και χρειάζεται περισσότερος χρόνος.', false], ['Πλησιάζει μια ομαλή καμπύλη και ο χρόνος συνάντησης μικραίνει προς τα ≈ 5,3 s.', true], ['Δεν αλλάζει τίποτα στο σχήμα της, μόνο ο αριθμός των κορυφών.', false]],
+    hint:'Δες τον χρόνο συνάντησης στο πλαίσιο «Τι βλέπουμε» για κάθε Δt.', why:'Με πιο συχνές διορθώσεις ο σκύλος στοχεύει πιο πρόσφατη θέση του αυτοκινήτου. Η διαδρομή του γίνεται πιο ευθεία προς το σημείο συνάντησης και πλησιάζει την καμπύλη ορίου.'},
+  {id:'t4', type:'num', set:{}, q:'Για την ομαλή καμπύλη, ο χρόνος συνάντησης είναι T = βv / (v² − u²). Υπολόγισε τον για β = 10 m, v = 5 m/s, u = 4 m/s (δύο δεκαδικά). Έλεγξέ τον στο πλαίσιο «Τι βλέπουμε».', ans:() => 50 / 9, tol:.02,
+    hint:'v² − u² = 25 − 16 = 9. Ο αριθμητής είναι βv = 50.', why:'T = 10·5 / (25 − 16) = 50/9 ≈ 5,56 s. Η τεθλασμένη με Δt = 1 s τον πιάνει λίγο αργότερα, στα 6,70 s.'},
+  {id:'t5', type:'choice', set:{u:5}, q:'Φόρτωσε τις τιμές με u = v = 5 m/s και μίκρυνε το Δt όσο μπορείς. Πόσο κοντά φτάνει ο σκύλος στο αφεντικό;',
+    opts:[['Τον φτάνει στον χρόνο β / v = 2 s.', false], ['Δεν τον φτάνει ποτέ. Η απόσταση τείνει στο β/2 = 5 m.', true], ['Τον φτάνει μόνο αν το Δt γίνει αρκετά μικρό.', false]],
+    hint:'Άναψε την ακριβή καμπύλη και παρακολούθησε την απόσταση στο πλαίσιο «Τι βλέπουμε», καθώς προχωρά ο χρόνος.', why:'Όταν οι ταχύτητες είναι ίσες, ο σκύλος πλησιάζει τον άξονα x και ακολουθεί το αυτοκίνητο από πίσω. Η απόσταση τείνει στο β/2 = 5 m και δεν μηδενίζεται ποτέ.'},
+  {id:'t6', type:'num', set:{u:3}, q:'Φόρτωσε τις τιμές με u = 3 m/s (v = 5 m/s, β = 10 m). Σε ποιο σημείο x συναντά ο σκύλος το αυτοκίνητο στην ομαλή καμπύλη; Δίνεται x = kβ / (1 − k²), με k = u/v.', ans:() => 6 / .64, tol:.02,
+    hint:'k = 3/5 = 0,6. Άρα 1 − k² = 0,64 και kβ = 6.', why:'x = 0,6·10 / (1 − 0,36) = 6 / 0,64 = 9,375 ≈ 9,38 m. Άναψε την ακριβή καμπύλη για να το δεις στο σχήμα.'},
+  {id:'t7', type:'choice', set:{u:0}, q:'Φόρτωσε τις τιμές με u = 0 (το αφεντικό μένει ακίνητο). Πώς είναι τώρα η διαδρομή του σκύλου;',
+    opts:[['Παραμένει τεθλασμένη με πολλές γωνίες.', false], ['Γίνεται ένα ευθύγραμμο τμήμα προς το αφεντικό, όποιο κι αν είναι το Δt.', true], ['Γίνεται τόξο κύκλου.', false]],
+    hint:'Αν ο στόχος δεν κινείται, προς πού δείχνει κάθε νέα διόρθωση;', why:'Κάθε φορά που ο σκύλος ξαναστοχεύει, το αφεντικό βρίσκεται στο ίδιο σημείο. Η κατεύθυνση μένει ίδια και τα τμήματα συνενώνονται σε ένα.'}
+];
+function buildTasks(){
+  const done = store('done') || [];
+  $('#tk').innerHTML = TK.map((t, i) => '<div class="task' + (done.includes(t.id) ? ' done' : '') + '" id="' + t.id + '"><p class="q"><b>' + (i + 1) + '.</b> ' + esc(t.q) + '</p>' +
+    (t.type === 'choice' ? '<div class="opts">' + t.opts.map((o, j) => '<label><input type="radio" name="' + t.id + '" value="' + j + '"><span>' + esc(o[0]) + '</span></label>').join('') + '</div>' : '<div class="row" style="margin-bottom:.5rem"><input type="text" inputmode="decimal" id="in_' + t.id + '" aria-label="Απάντηση"></div>') +
+    '<div class="row"><button class="btn pri" data-a="chk">Έλεγχος</button><button class="btn" data-a="hint">Βοήθεια</button><button class="btn" data-a="load">Φόρτωσε τις τιμές</button>' + (done.includes(t.id) ? '<span class="pill">✓ ολοκληρώθηκε</span>' : '') + '</div><div class="fb-slot"></div></div>').join('');
+  $('#tk').querySelectorAll('.task').forEach(el => el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return; const t = TK.find(x => x.id === el.id), slot = el.querySelector('.fb-slot');
+    if(b.dataset.a === 'hint'){ slot.innerHTML = '<p class="fb tip">' + esc(t.hint) + '</p>'; el.classList.add('help'); }
+    else if(b.dataset.a === 'load'){ setScenario('dog', t.set); document.getElementById('cvw').scrollIntoView({behavior:'smooth', block:'center'}); toast('Φορτώθηκαν οι τιμές της δραστηριότητας.'); }
+    else {
+      let ok = false;
+      if(t.type === 'choice'){ const r = el.querySelector('input:checked'); if(!r){ slot.innerHTML = '<p class="fb tip">Διάλεξε πρώτα μια απάντηση.</p>'; return; } ok = t.opts[+r.value][1]; }
+      else { const raw = el.querySelector('input[type=text]').value.trim().replace(',', '.'); if(!raw || isNaN(+raw)){ slot.innerHTML = '<p class="fb tip">Γράψε έναν αριθμό, π.χ. 3,25.</p>'; return; } ok = Math.abs(+raw - t.ans()) <= t.tol + 1e-9; }
+      if(ok){ slot.innerHTML = '<p class="fb ok"><b>Σωστά.</b> ' + esc(t.why) + '</p>'; el.classList.add('done'); const d = store('done') || []; if(!d.includes(t.id)){ d.push(t.id); store('done', d); } }
+      else slot.innerHTML = '<p class="fb no"><b>Όχι ακόμη.</b> ' + esc(t.hint) + '</p>';
+    }
+  }));
+}
+
+/* ===== Οδηγίες και κείμενο για τον εκπαιδευτικό ===== */
+function modal(html){ const m = $('#mod'); m.hidden = false; m.innerHTML = '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true">' + html + '<div class="row"><button class="btn pri" id="mx">Κλείσιμο</button></div></div></div>'; const close = () => { m.hidden = true; m.innerHTML = ''; document.removeEventListener('keydown', esc2); }; const esc2 = e => { if(e.key === 'Escape') close(); }; document.addEventListener('keydown', esc2); $('#mx').addEventListener('click', close); m.firstChild.addEventListener('click', e => { if(e.target === m.firstChild) close(); }); $('#mx').focus(); }
+$('#bHelp').addEventListener('click', () => modal('<h2>Οδηγίες</h2><p>Πάτησε <b>▶ Παίξε</b> και δες τον διώκτη να στρίβει κάθε Δt προς τη θέση που έχει εκείνη τη στιγμή ο στόχος. Με το ρυθμιστικό «Χρόνος» γυρνάς πίσω ή μπροστά και με το «Επόμενη αλλαγή» πας στην επόμενη κορυφή.</p><h3>Ρυθμιστικά</h3><p>Αλλάζουν το ύψος β, τις αρχικές θέσεις στον άξονα x, τις δύο ταχύτητες και το Δt. Κάθε αλλαγή υπολογίζει τη διαδρομή από την αρχή και τη δείχνει ολόκληρη.</p><h3>Καθυστέρηση</h3><p>Με το ρυθμιστικό τ ο διώκτης μένει ακίνητος (💤) για τ χρονικές μονάδες και μετά ξεκινά. Στοχεύει τη θέση που έχει φτάσει ήδη ο στόχος, x + u·τ. Έτσι το πρόβλημα μοιάζει με το αρχικό, με πιο μακρινή αρχική θέση του στόχου.</p><h3>Πρόβλεψη καμπύλης</h3><p>Με το κουμπί «🔮 Πρόβλεψη καμπύλης» κρύβεται η πραγματική διαδρομή. Σχεδιάζεις εσύ την καμπύλη που περιμένεις, είτε βάζοντας κορυφές με κλικ είτε με το ποντίκι ή το δάχτυλο, και πατάς «Έλεγχος πρόβλεψης». Εμφανίζεται η καμπύλη ορίου και η τεθλασμένη, με τις αποστάσεις από την πρόβλεψή σου. Αν αλλάξεις ρυθμιστικό, η πρόβλεψη σβήνεται.</p><h3>Εκτύπωση</h3><p>Το κουμπί «🖨 Εκτύπωση / PDF» ανοίγει το παράθυρο εκτύπωσης του προγράμματος περιήγησης. Διάλεξε «Αποθήκευση ως PDF». Στο έγγραφο μπαίνουν το σχήμα όπως το βλέπεις, οι τιμές των ρυθμιστικών, ο πίνακας τιμών, οι δραστηριότητες και η θεωρία με τα σχήματα.</p><h3>Κουμπιά</h3><p><b>Γραμμές κίνησης</b> κρύβει ή δείχνει τα ίχνη και των δύο. <b>Γραμμές στόχευσης</b> δείχνει σε κάθε κορυφή προς ποιο σημείο έστριψε ο διώκτης. <b>Κατεύθυνση βλέμματος</b> δείχνει με μαύρη διακεκομμένη γραμμή και βέλος πού κοιτάζει ο διώκτης αυτή τη στιγμή.</p><h3>Καμπύλες</h3><p>Στο πτυσσόμενο μενού διαλέγεις καμπύλες που προσεγγίζουν την τεθλασμένη: πυκνότερες διορθώσεις (Δt/2, Δt/4, Δt/8), την καμπύλη ορίου, την ακριβή καμπύλη από τον τύπο, ομαλό spline και πολυώνυμο.</p><h3>Πίνακας και δραστηριότητες</h3><p>Ο πίνακας έχει τις κορυφές με χρόνο, συντεταγμένες, απόσταση και κατεύθυνση. Μπορείς να τον κατεβάσεις ως CSV. Οι επτά δραστηριότητες κάτω ελέγχονται αυτόματα και τα κουμπιά «Φόρτωσε τις τιμές» ρυθμίζουν την προσομοίωση.</p><h3>Τι δεν κάνει η εφαρμογή</h3><p>Η συνάντηση θεωρείται όταν η απόσταση πέσει κάτω από το 3% του β. Ο τύπος της ακριβούς καμπύλης ισχύει μόνο όταν ο διώκτης ξεκινά πάνω από το σημείο εκκίνησης του στόχου. Η προσομοίωση φτάνει το πολύ τα 6000 βήματα.</p>'));
+$('#tch').innerHTML = '<p>Ο στόχος κινείται στον άξονα x με σταθερή ταχύτητα u, στη θέση (x<sub>c</sub> + ut, 0). Ο διώκτης έχει ταχύτητα v και κάθε Δt στρέφεται προς τη θέση του στόχου εκείνης της στιγμής. Όταν το Δt γίνεται πολύ μικρό, η διαδρομή πλησιάζει την <b>καμπύλη καταδίωξης</b>: σε κάθε σημείο η εφαπτομένη περνά από τον στόχο.</p>' +
+  '<p>Στη θεωρία των μαθητών ο χρόνος και η θέση συνάντησης βγαίνουν με προβολές και την ποσότητα v·r + u·s, χωρίς διαφορική εξίσωση: <b>k &lt; 1:</b> T = βv / (v² − u²) και συνάντηση στο x<sub>c</sub> + kβ / (1 − k²). <b>k = 1:</b> η απόσταση τείνει στο β/2. <b>k &gt; 1:</b> δεν υπάρχει συνάντηση.</p>' +
+  '<p class="note">Η μαύρη καμπύλη στα σχήματα (η καμπύλη ορίου) υπολογίζεται εσωτερικά από τον ακριβή τύπο της, που προκύπτει με ανώτερα μαθηματικά. Οι μαθητές δεν τον χρειάζονται: τη βλέπουν ως το όριο των τεθλασμένων όταν το Δt μικραίνει.</p>' +
+  '<p>Στο αρχικό παράδειγμα (β = 10, v = 5, u = 4) η μέγιστη απόσταση της τεθλασμένης από την ακριβή καμπύλη είναι 4,2 για Δt = 2, 1,4 για Δt = 1, 0,6 για Δt = 0,5 και 0,1 για Δt = 0,1. Για μικρό Δt μειώνεται περίπου στο μισό όταν το Δt υποδιπλασιάζεται, δηλαδή συγκλίνει γραμμικά.</p>' +
+  '<p><b>Καθυστέρηση τ:</b> όσο ο διώκτης περιμένει, ο στόχος προχωρά. Αρκεί να αντικαταστήσεις το x<sub>c</sub> με x<sub>c</sub> + uτ στους τύπους, και οι χρόνοι μετρούν από την εκκίνηση του διώκτη. Ρώτησε τους μαθητές πώς αλλάζει το σημείο συνάντησης και γιατί ο χρόνος T δεν εξαρτάται από το τ.</p><p><b>Για την τάξη:</b> ζήτησε πρώτα πρόβλεψη («πού θα συναντηθούν;»), μετά άφησε τους μαθητές να μικρύνουν το Δt και να καταγράψουν τον χρόνο συνάντησης σε πίνακα. Συγκρίνετε την τιμή με τον τύπο. Στο Γυμνάσιο αρκεί η αριθμητική διερεύνηση με τον πίνακα· στο Λύκειο μπορείς να ζητήσεις και την προβολή-τρικ της ενότητας 3.</p>' +
+  '<p class="note">Το πολυώνυμο και το spline περιγράφουν τα σημεία και δεν προκύπτουν από το φαινόμενο. Η σύγκριση τους με την ακριβή καμπύλη δείχνει τη διαφορά ανάμεσα σε προσαρμογή και μοντέλο.</p>';
+
+/* ===== Εκτύπωση / PDF ===== */
+let wasOpen = null;
+function beforePrint(){
+  const c = cur(), f = v => String(Number(v.toFixed(2))).replace('.', ',');
+  const pi = $('#pinfo'); pi.hidden = false; pi.innerHTML = '<b>' + esc(c.name) + '</b> · β = ' + f(S.yd) + ' ' + c.len + ' · x ' + c.chG + ' = ' + f(S.xd) + ' · x ' + c.tgG + ' = ' + f(S.xc) + ' · v = ' + f(S.v) + ' ' + c.spd + ' · u = ' + f(S.u) + ' ' + c.spd + ' · τ = ' + f(S.tau) + ' ' + c.tim + ' · Δt = ' + f(S.dt) + ' ' + c.tim;
+  wasOpen = ['#cvs', '#tbd', '#thy', '#teach', '#ggb', '#hist', '#ai'].map(s => [s, $(s).open]); wasOpen.forEach(q => { $(q[0]).open = true; });
+  buildTheory(); draw();
+}
+function afterPrint(){ if(wasOpen) wasOpen.forEach(q => { $(q[0]).open = q[1]; }); wasOpen = null; $('#pinfo').hidden = true; }
+window.addEventListener('beforeprint', beforePrint); window.addEventListener('afterprint', afterPrint);
+$('#bPrint').addEventListener('click', () => { S.play = false; setPlay(); window.print(); });
+
+/* ===== Εκκίνηση ===== */
+$('#scn').innerHTML = Object.keys(SC).map(k => '<button data-k="' + k + '" aria-pressed="' + (k === 'dog') + '">' + SC[k].name + '</button>').join('');
+$('#scn').addEventListener('click', e => { const b = e.target.closest('button'); if(b) setScenario(b.dataset.k); });
+buildCurveList(); buildTasks(); setScenario('dog'); setPlay();
+
+const EXT = {"skylos": {"ggb": {"title": "Η τεθλασμένη και η καμπύλη ορίου", "code": "b = Slider(1, 20, 0.5)\nSetValue(b, 10)\nv = Slider(1, 10, 0.1)\nSetValue(v, 5)\nu = Slider(0.5, 10, 0.1)\nSetValue(u, 4)\ndt = Slider(0.1, 3, 0.1)\nSetValue(dt, 1)\nn = Slider(1, 80, 1)\nSetValue(n, 5)\nL = IterationList({Element(a, 1) + v * dt * (u * Element(a, 3) - Element(a, 1)) / sqrt((u * Element(a, 3) - Element(a, 1))^2 + Element(a, 2)^2), Element(a, 2) - v * dt * Element(a, 2) / sqrt((u * Element(a, 3) - Element(a, 1))^2 + Element(a, 2)^2), Element(a, 3) + dt}, a, {{0, b, 0}}, n)\nP = Sequence((Element(Element(L, k), 1), Element(Element(L, k), 2)), k, 1, n + 1)\npoly = Polyline(P)\nA = (0, b)\nroad = Line((0, 0), (1, 0))\ncar = Sequence((u * dt * k, 0), k, 0, n)\nexact = Curve((b / 2) * ((1 - Y^(1 - u / v)) / (1 - u / v) - (1 - Y^(1 + u / v)) / (1 + u / v)), b * Y, Y, 0.0001, 1)", "notes": ["Η λίστα <b>L</b> κρατά σε κάθε βήμα τα {x, y, t}. Ο σκύλος στοχεύει εκεί που βρίσκεται το αυτοκίνητο στην αρχή του βήματος, όπως στην εφαρμογή.", "Το <b>poly</b> είναι η τεθλασμένη και το <b>exact</b> η καμπύλη ορίου (ισχύει για u &lt; v).", "Με b = 10, v = 5, u = 4 η συνάντηση γίνεται στα T = 50/9 ≈ 5,56 s. Δοκίμασε dt = 1 και n = 5, μετά dt = 0,1 και n = 55, και δες την τεθλασμένη να κολλά πάνω στην exact.", "Αν το n δώσει περισσότερο χρόνο από T = βv/(v² − u²), ο σκύλος περνά το αυτοκίνητο και συνεχίζει. Μίκρυνε το n."]}, "hist": ["<b>1732, Pierre Bouguer.</b> Ο Γάλλος υδρογράφος παρουσίασε στη Γαλλική Ακαδημία Επιστημών το πρόβλημα ενός πειρατικού πλοίου που κατευθύνεται πάντα προς ένα εμπορικό, το οποίο πλέει ευθεία με σταθερή ταχύτητα. Η εργασία θεωρείται η αρχή της μαθηματικής μελέτης της καταδίωξης. Την ίδια χρονιά ο Maupertuis το γενίκευσε για στόχο που κινείται σε τυχαία καμπύλη.", "<b>Και ο Λεονάρντο;</b> Μερικές πηγές αναφέρουν τον Λεονάρντο ντα Βίντσι ως πρώτο που μελέτησε καμπύλες καταδίωξης. Άλλες πηγές το αμφισβητούν, γι' αυτό εδώ ξεκινάμε από τον Bouguer.", "<b>1859, George Boole.</b> Στην πραγματεία του για τις διαφορικές εξισώσεις ο όρος «καμπύλη καταδίωξης» (pursuit curve) πήρε το όνομά του.", "<b>Arthur Bernhart.</b> Ο Αμερικανός μαθηματικός συγκέντρωσε και ταξινόμησε τα προβλήματα καταδίωξης σε άρθρα του 1954 και του 1959. Με αυτά η καταδίωξη έγινε αυτόνομο κεφάλαιο της Γεωμετρίας των καμπυλών.", "<b>Το λιοντάρι και ο άνθρωπος.</b> Το πρόβλημα του Rado, που έγινε γνωστό από το δοκίμιο «Lion and Man» του J. E. Littlewood (<i>A Mathematician's Miscellany</i>, 1953), ρωτά αν ένα λιοντάρι πιάνει έναν άνθρωπο σε κυκλική αρένα, όταν έχουν ίσες μέγιστες ταχύτητες. Ένα επιχείρημα που φαίνεται σωστό (το λιοντάρι μένει πάνω στην ακτίνα που περνά από τον άνθρωπο και τον πλησιάζει) αποδείχθηκε λανθασμένο. Το 1952 ο Besicovitch έδειξε ότι ο άνθρωπος έχει μια πολυγωνική διαδρομή με την οποία γλιτώνει για πάντα, ενώ το λιοντάρι πλησιάζει όσο θέλει. Είναι το ίδιο φαινόμενο με την περίπτωση u = v της εφαρμογής: ο σκύλος πλησιάζει αλλά δεν φτάνει το αυτοκίνητο.", "<b>Σήμερα.</b> Η ιδέα «κατευθύνσου προς εκεί που είναι ο στόχος τώρα» χρησιμοποιείται και στη ρομποτική, στους αλγορίθμους ακολούθησης διαδρομής που ονομάζονται pure pursuit."], "ai": [{"t": "Εξήγηση με ερωτήσεις", "p": "Είμαι μαθητής της [Β΄ Γυμνασίου / Α΄ Λυκείου]. Μελετώ την καμπύλη καταδίωξης: ένας σκύλος τρέχει με ταχύτητα v και κάθε Δt δευτερόλεπτα στρέφεται προς το σημείο όπου βρίσκεται εκείνη τη στιγμή ένα αυτοκίνητο που κινείται ευθεία με ταχύτητα u. Εξήγησέ μου γιατί, όταν u < v, ο σκύλος φτάνει το αυτοκίνητο, και τι συμβαίνει όταν u = v. Μην χρησιμοποιήσεις διαφορικές εξισώσεις. Κάνε μου μία ερώτηση τη φορά και περίμενε να απαντήσω πριν συνεχίσεις."}, {"t": "Προσομοίωση σε Python", "p": "Γράψε πρόγραμμα Python με matplotlib που προσομοιώνει έναν σκύλο, ο οποίος ξεκινά από το σημείο (0, β) και κάθε Δt δευτερόλεπτα στρέφεται προς τη θέση του αυτοκινήτου που κινείται πάνω στον άξονα x από την αρχή των αξόνων με ταχύτητα u. Ο σκύλος έχει ταχύτητα v. Βάλε παραμέτρους β = 10, v = 5, u = 4 και σχεδίασε την τεθλασμένη για Δt = 1, 0,5, 0,25 και 0,1. Εκτύπωσε τον χρόνο συνάντησης για κάθε Δt και σύγκρινέ τον με τον τύπο T = βv/(v² − u²). Σχολίασε τον κώδικα στα ελληνικά, σε επίπεδο Λυκείου."}, {"t": "Σχέδιο μαθήματος", "p": "Είμαι εκπαιδευτικός Μαθηματικών. Φτιάξε σχέδιο διδασκαλίας 45 λεπτών για την καμπύλη καταδίωξης με τη βοήθεια μιας εφαρμογής όπου ο μαθητής αλλάζει τα v, u και Δt και βλέπει τη διαδρομή ενός σκύλου που κυνηγά ένα αυτοκίνητο. Τάξη: [Γ΄ Γυμνασίου / Α΄ Λυκείου]. Συμπερίλαβε ερώτηση πρόβλεψης στην αρχή, τρία φύλλα εργασίας με διαβαθμισμένη δυσκολία, δύο συνηθισμένες παρανοήσεις και τρόπο αξιολόγησης. Χωρίς διαφορικές εξισώσεις."}, {"t": "Τι θα γινόταν αν…", "p": "Δώσε μου πέντε ερωτήσεις διερεύνησης για το πρόβλημα του σκύλου και του αυτοκινήτου, της μορφής «τι θα γινόταν αν…» (π.χ. αν ο σκύλος ξεκινούσε με καθυστέρηση, ή αν το αυτοκίνητο έστριβε). Για καθεμία γράψε τι περιμένεις να δει ο μαθητής στην προσομοίωση, αλλά κράτα τις απαντήσεις χωριστά, στο τέλος, ώστε να τις καλύψω."}, {"t": "Έλεγξε τον ισχυρισμό", "p": "Ένας συμμαθητής μου λέει: «αν ο σκύλος τρέχει με την ίδια ταχύτητα με το αυτοκίνητο, θα το φτάσει αργά ή γρήγορα, αφού κάθε φορά πλησιάζει». Είναι σωστό; Εξέτασε τον ισχυρισμό βήμα προς βήμα, με απλά μαθηματικά, και πες μου πού ακριβώς βρίσκεται το λάθος αν υπάρχει."}], "src": "MacTutor, «Pursuit curve»· MathWorld, «Pursuit Curve»· A. Bernhart, «Curves of Pursuit», Scripta Mathematica 20 (1954), σελ. 125–141· A. Bernhart, «Curves of General Pursuit», Scripta Mathematica (1959)· J. E. Littlewood, «Lion and Man», A Mathematician's Miscellany (1953)· MathWorld, «Lion and Man Problem»."}, "amaksoeidis": {"ggb": {"title": "Η αμαξοειδής και το λουρί", "code": "l = Slider(1, 20, 0.5)\nSetValue(l, 10)\nu = Slider(0.5, 10, 0.1)\nSetValue(u, 3)\ndt = Slider(0.1, 3, 0.1)\nSetValue(dt, 1)\nn = Slider(1, 80, 1)\nSetValue(n, 30)\nL = IterationList({(u * dt * (Element(a, 3) + 1)) + l * (Element(a, 1) - (u * dt * (Element(a, 3) + 1))) / sqrt((Element(a, 1) - (u * dt * (Element(a, 3) + 1)))^2 + Element(a, 2)^2), l * Element(a, 2) / sqrt((Element(a, 1) - (u * dt * (Element(a, 3) + 1)))^2 + Element(a, 2)^2), Element(a, 3) + 1}, a, {{0, l, 0}}, n)\nP = Sequence((Element(Element(L, k), 1), Element(Element(L, k), 2)), k, 1, n + 1)\npoly = Polyline(P)\nboss = Sequence((u * dt * k, 0), k, 0, n)\nroad = Line((0, 0), (1, 0))\nleash = Segment(Element(P, n + 1), Element(boss, n + 1))\nexact = Curve(l * (ln(tan(w / 2)) + cos(w)), l * sin(w), w, pi / 2, pi - 0.003)", "notes": ["Εδώ ο σκύλος ξεκινά ακριβώς πάνω από το αφεντικό (φ = 90°). Κάθε βήμα φέρνει το αφεντικό στη νέα θέση και σέρνει τον σκύλο ευθεία προς αυτήν, ώσπου το λουρί να έχει ξανά μήκος ℓ.", "Το <b>leash</b> δείχνει το λουρί στο τελευταίο βήμα. Έλεγξε ότι έχει πάντα μήκος ℓ, όσο και αν αλλάξεις το dt.", "Η <b>exact</b> είναι η αμαξοειδής και δεν εξαρτάται από το u. Η τεθλασμένη τη φτάνει καθώς το dt μικραίνει και το n μεγαλώνει (n ≈ χρόνος / dt).", "Ο άξονας x είναι ασύμπτωτη: η καμπύλη τον πλησιάζει αλλά δεν τον αγγίζει."]}, "hist": ["<b>Claude Perrault, περίπου 1670–1676.</b> Ο Γάλλος γιατρός και αρχιτέκτονας έθεσε το πρόβλημα. Η γνωστή ιστορία λέει ότι ακούμπησε το ρολόι τσέπης του στο τραπέζι και τράβηξε την άκρη της αλυσίδας κατά μήκος της άκρης του. Ρώτησε ποια καμπύλη διαγράφει το ρολόι. Στη σκηνή ήταν παρών ο Leibniz.", "<b>Leibniz και Newton.</b> Ο Leibniz μελέτησε την καμπύλη με τον νέο του διαφορικό λογισμό. Ο Newton την εξέτασε και αυτός το 1676.", "<b>1692–1693, Christiaan Huygens.</b> Της έδωσε το όνομα <i>tractrix</i>, από το λατινικό <i>trahere</i> («τραβώ»). Στα ελληνικά λέγεται αμαξοειδής. Στα γερμανικά υπάρχει ο όρος «καμπύλη του σκύλου» (Hundkurve).", "<b>Σχέση με την αλυσοειδή.</b> Η αλυσοειδής, δηλαδή το σχήμα που παίρνει μια αλυσίδα όταν κρέμεται από δύο σημεία, είναι η εξελιγμένη (evolute) της αμαξοειδούς.", "<b>Ψευδοσφαίρα.</b> Αν περιστρέψεις την αμαξοειδή γύρω από την ασύμπτωτη, προκύπτει η ψευδοσφαίρα, μια επιφάνεια σταθερής αρνητικής καμπυλότητας. Τη δεκαετία του 1860 ο Beltrami τη χρησιμοποίησε ως μοντέλο της υπερβολικής γεωμετρίας.", "<b>Στην καθημερινότητα.</b> Ο πίσω τροχός ενός ποδηλάτου και ένα σκάφος που σέρνεται από ρυμουλκό ακολουθούν, σε πρώτη προσέγγιση, καμπύλες αυτού του τύπου."], "ai": [{"t": "Εξήγηση με ερωτήσεις", "p": "Είμαι μαθητής της [Α΄ Λυκείου]. Ένας σκύλος δεμένος με λουρί σταθερού μήκους ℓ τραβιέται από το αφεντικό του, που περπατά ευθεία. Εξήγησέ μου, χωρίς διαφορικές εξισώσεις, γιατί το λουρί είναι πάντα εφαπτομένη της διαδρομής του σκύλου και γιατί η ταχύτητα του σκύλου είναι u·|cos α|. Κάνε μου μία ερώτηση τη φορά και περίμενε να απαντήσω."}, {"t": "Προσομοίωση σε Python", "p": "Γράψε πρόγραμμα Python με matplotlib. Το αφεντικό κινείται στον άξονα x με ταχύτητα u και ο σκύλος ξεκινά από το (0, ℓ). Κάθε Δt το αφεντικό προχωρά, και ο σκύλος μετακινείται ευθεία προς τη νέα του θέση ώσπου η απόσταση να γίνει ξανά ℓ. Σχεδίασε τη διαδρομή για ℓ = 10, u = 3 και Δt = 1, 0,5, 0,1, και πρόσθεσε την ακριβή αμαξοειδή x = ℓ(ln tan(α/2) + cos α), y = ℓ sin α με α από 90° ως 179°. Σχόλια στα ελληνικά."}, {"t": "Σχέδιο μαθήματος", "p": "Είμαι εκπαιδευτικός Μαθηματικών. Σχεδίασε μάθημα 45 λεπτών με θέμα την αμαξοειδή για [Β΄ Λυκείου]. Ξεκίνα από ένα πείραμα με σχοινί και μαρκαδόρο στον πίνακα, πέρασε στην εφαρμογή με τη διαδρομή του σκύλου και κλείσε με συζήτηση για το πού συναντάμε την καμπύλη. Βάλε δύο ερωτήσεις πρόβλεψης και μία δραστηριότητα στο GeoGebra."}, {"t": "Τι θα γινόταν αν…", "p": "Δώσε μου πέντε ερωτήσεις διερεύνησης για τον σκύλο με το λουρί, όπως «τι αλλάζει αν διπλασιάσω το ℓ;» ή «τι διαδρομή κάνει ο σκύλος αν ξεκινά ακριβώς πίσω από το αφεντικό;». Γράψε χωριστά, στο τέλος, τις απαντήσεις."}, {"t": "Έλεγξε τον ισχυρισμό", "p": "Διάβασα ότι «η αμαξοειδής είναι ίδια με την καμπύλη καταδίωξης ενός σκύλου που τρέχει προς το αφεντικό του». Είναι σωστό; Εξήγησε τη διαφορά ανάμεσα στις δύο, με βάση την απόσταση σκύλου–αφεντικού σε κάθε περίπτωση."}], "src": "MacTutor, «Tractrix»· MathWorld, «Tractrix»· Wikipedia, «Tractrix»· Αρχείο Leibniz (eman-archives.org), «De curva Perraltii»."}, "kyklos": {"ggb": {"title": "Στόχος που τρέχει σε κύκλο", "code": "R = Slider(2, 30, 0.5)\nSetValue(R, 10)\nv = Slider(0.5, 20, 0.1)\nSetValue(v, 2)\nu = Slider(0.5, 20, 0.1)\nSetValue(u, 1)\ns = Slider(0, 30, 0.5)\nSetValue(s, 0)\ndt = Slider(0.1, 3, 0.1)\nSetValue(dt, 1)\nn = Slider(1, 150, 1)\nSetValue(n, 40)\nL = IterationList({Element(a, 1) + u * dt * ((R * cos(v * dt * Element(a, 3) / R)) - Element(a, 1)) / sqrt(((R * cos(v * dt * Element(a, 3) / R)) - Element(a, 1))^2 + ((R * sin(v * dt * Element(a, 3) / R)) - Element(a, 2))^2), Element(a, 2) + u * dt * ((R * sin(v * dt * Element(a, 3) / R)) - Element(a, 2)) / sqrt(((R * cos(v * dt * Element(a, 3) / R)) - Element(a, 1))^2 + ((R * sin(v * dt * Element(a, 3) / R)) - Element(a, 2))^2), Element(a, 3) + 1}, a, {{-s, 0, 0}}, n)\nP = Sequence((Element(Element(L, k), 1), Element(Element(L, k), 2)), k, 1, n + 1)\npoly = Polyline(P)\ntarget = Circle((0, 0), R)\ntarget_pos = Sequence((R * cos(v * dt * k / R), R * sin(v * dt * k / R)), k, 0, n)\nlimit = Circle((0, 0), R * u / v)", "notes": ["Ο στόχος κινείται στον κύκλο <b>target</b> με ταχύτητα v. Ο διώκτης ξεκινά από το (−s, 0). Με s = 0 ξεκινά από το κέντρο.", "Το <b>limit</b> είναι ο κύκλος ακτίνας ρ = R·u/v. Όταν u &lt; v η τεθλασμένη καταλήγει να τρέχει πάνω του, όπου κι αν ξεκινήσει.", "Αν u &gt; v ο διώκτης πιάνει τον στόχο: κοίτα το <b>target_pos</b> και τη θέση του τελευταίου σημείου της τεθλασμένης. Για u = v η προσέγγιση είναι πολύ αργή.", "Βάλε n ≈ 100/dt αν θέλεις να δεις τη σπείρα να κλείνει πάνω στον κύκλο-όριο."]}, "hist": ["<b>Το πρόβλημα του σκύλου και της πάπιας.</b> Το 1920 ο A. S. Hathaway έθεσε στο American Mathematical Monthly το πρόβλημα 2801: ένας σκύλος βρίσκεται στο κέντρο κυκλικής λίμνης και κολυμπά προς μια πάπια που κινείται κατά μήκος της όχθης. Αν ο σκύλος κολυμπά n φορές πιο γρήγορα, ποια είναι η καμπύλη που διαγράφει και πότε πιάνει την πάπια; Στο μοντέλο εδώ αυτό είναι η περίπτωση s = 0.", "<b>Η λύση του 1921.</b> Η λύση του Hathaway δημοσιεύτηκε στο ίδιο περιοδικό, στις σελίδες 93–97. Η εξίσωση της καμπύλης δεν γράφεται με απλό τύπο και η καμπύλη μελετάται αριθμητικά, δηλαδή με τεθλασμένες σαν αυτές της εφαρμογής.", "<b>Arthur Bernhart.</b> Στα άρθρα του για τις καμπύλες καταδίωξης ο Bernhart βάζει την κυκλική τροχιά του στόχου δίπλα στην ευθεία τροχιά του Bouguer, ως μία από τις βασικές περιπτώσεις, και αναφέρει τον Hathaway ως τον κύριο μελετητή της.", "<b>Το λιοντάρι και ο άνθρωπος.</b> Το πρόβλημα του Rado, που έγινε γνωστό από το δοκίμιο «Lion and Man» του J. E. Littlewood (<i>A Mathematician's Miscellany</i>, 1953), ρωτά αν ένα λιοντάρι πιάνει έναν άνθρωπο σε κυκλική αρένα, όταν έχουν ίσες μέγιστες ταχύτητες. Ένα επιχείρημα που φαίνεται σωστό (το λιοντάρι μένει πάνω στην ακτίνα που περνά από τον άνθρωπο και τον πλησιάζει) αποδείχθηκε λανθασμένο. Το 1952 ο Besicovitch έδειξε ότι ο άνθρωπος έχει μια πολυγωνική διαδρομή με την οποία γλιτώνει για πάντα, ενώ το λιοντάρι πλησιάζει όσο θέλει. Στην εφαρμογή το βλέπεις στη μορφή του πιο αργού διώκτη, που πλησιάζει τον στόχο χωρίς να τον πιάνει.", "<b>Ο πιο αργός διώκτης.</b> Η εφαρμογή δείχνει και κάτι που δεν είναι αυτονόητο: όταν ο διώκτης είναι πιο αργός από τον στόχο, δεν μένει απλώς πίσω αλλά καταλήγει να τρέχει σε κύκλο ακτίνας ρ = R·u/v, όπου κι αν ξεκινήσει."], "ai": [{"t": "Εξήγηση με ερωτήσεις", "p": "Είμαι μαθητής της [Β΄ Λυκείου]. Μια γάτα τρέχει με ταχύτητα v πάνω σε κύκλο ακτίνας R και ένας σκύλος, που ξεκινά από το κέντρο, κινείται με ταχύτητα u και στρέφεται προς τη γάτα. Εξήγησέ μου γιατί, όταν u < v, ο σκύλος καταλήγει να τρέχει σε κύκλο ακτίνας R·u/v, και πάλι χωρίς διαφορικές εξισώσεις. Δώσε μου ένα υπόδειγμα με ορθογώνιο τρίγωνο και ρώτα με μία ερώτηση τη φορά."}, {"t": "Προσομοίωση σε Python", "p": "Γράψε πρόγραμμα Python με matplotlib. Ο στόχος κινείται σε κύκλο ακτίνας R = 10 με ταχύτητα v = 2. Ο διώκτης ξεκινά από το κέντρο με ταχύτητα u = 1 και κάθε Δt = 0,5 στρέφεται προς τη θέση του στόχου εκείνης της στιγμής. Σχεδίασε την τροχιά του διώκτη και τον κύκλο ρ = R·u/v. Δοκίμασε u = 3 και δείξε πότε γίνεται η σύλληψη. Σχόλια στα ελληνικά."}, {"t": "Σχέδιο μαθήματος", "p": "Είμαι εκπαιδευτικός Μαθηματικών. Σχεδίασε μάθημα 45 λεπτών για τον διώκτη που κυνηγά στόχο σε κυκλική τροχιά, για [Α΄ Λυκείου]. Χρησιμοποίησε την εφαρμογή με τρία σενάρια (σκύλος–γάτα, καρχαρίας–ψάρι, γάτα–ποντίκι). Βάλε ερώτηση πρόβλεψης, σύγκριση u < v και u > v, και μία δραστηριότητα με το ορθογώνιο τρίγωνο OPT."}, {"t": "Τι θα γινόταν αν…", "p": "Δώσε μου πέντε ερωτήσεις «τι θα γινόταν αν…» για τον διώκτη και τον στόχο σε κύκλο (αν ο διώκτης ξεκινά εκτός κύκλου, αν u = v, αν το Δt μεγαλώνει). Η σωστή απάντηση να υπάρχει χωριστά, στο τέλος."}, {"t": "Έλεγξε τον ισχυρισμό", "p": "Ένας μαθητής ισχυρίζεται ότι «όποιος τρέχει πιο γρήγορα από τον στόχο, τον πιάνει πάντα, και όποιος τρέχει πιο αργά απλώς μένει πίσω». Εξέτασε τον ισχυρισμό για στόχο που κινείται σε κύκλο και εξήγησε τι ακριβώς συμβαίνει στη δεύτερη περίπτωση."}], "src": "A. S. Hathaway, πρόβλημα 2801 και λύση, American Mathematical Monthly 28 (1921), 93–97· A. Bernhart, «Curves of General Pursuit», Scripta Mathematica (1959)· MathWorld, «Pursuit Curve»· J. E. Littlewood, «Lion and Man», A Mathematician's Miscellany (1953)· MathWorld, «Lion and Man Problem»."}, "polygono": {"ggb": {"title": "Ζώα στις κορυφές κανονικού πολυγώνου", "code": "m = Slider(3, 8, 1)\nSetValue(m, 4)\nR = Slider(2, 30, 0.5)\nSetValue(R, 10)\nv = Slider(0.5, 15, 0.1)\nSetValue(v, 1)\ndt = Slider(0.1, 3, 0.1)\nSetValue(dt, 0.5)\nn = Slider(1, 100, 1)\nSetValue(n, 24)\nS = Sequence((R * cos(2 * pi * (k - 1) / m), R * sin(2 * pi * (k - 1) / m)), k, 1, m)\nL = IterationList(Sequence(Element(a, k) + min(v * dt, Distance(Element(a, k), Element(a, Mod(k, m) + 1))) * (Element(a, Mod(k, m) + 1) - Element(a, k)) / Distance(Element(a, k), Element(a, Mod(k, m) + 1)), k, 1, m), a, {S}, n)\nwhirl = Sequence(Polygon(Element(L, j)), j, 1, n + 1)\nfirst = Sequence(Element(Element(L, j), 1), j, 1, n + 1)\npath = Polyline(first)\nexact = Curve(R * exp(-w * tan(pi / m)) * cos(w), R * exp(-w * tan(pi / m)) * sin(w), w, 0, 4 * pi)", "notes": ["Η λίστα <b>S</b> έχει τις κορυφές του αρχικού πολυγώνου. Στη <b>L</b> κάθε στοιχείο είναι η λίστα με τις θέσεις των m ζώων μετά από ένα βήμα. Κάθε ζώο προχωρά προς το επόμενο.", "Το <b>whirl</b> σχεδιάζει όλα τα πολύγωνα, δηλαδή το γνωστό σχέδιο «στροβιλισμού». Το <b>path</b> είναι η διαδρομή του πρώτου ζώου και το <b>exact</b> η λογαριθμική σπείρα.", "Τα ζώα συναντιούνται στον χρόνο T = R / (v·sin(π/m)). Βάλε n ≈ T/dt. Με m = 4, R = 10, v = 1 είναι T ≈ 14,1, άρα n ≈ 28 για dt = 0,5.", "Άλλαξε το m από 3 ως 8 και δες πώς αλλάζει το T και το πλήθος των στροφών."]}, "hist": ["<b>1877, Édouard Lucas.</b> Έθεσε το «πρόβλημα των τριών σκύλων»: τρεις σκύλοι στις κορυφές ισόπλευρου τριγώνου, ο καθένας προς τον επόμενο. Ποια είναι η καμπύλη που διαγράφουν;", "<b>1880, Henri Brocard.</b> Έδειξε ότι κάθε σκύλος διαγράφει λογαριθμική σπείρα και ότι συναντιούνται σε ένα σημείο που σήμερα ονομάζεται σημείο Brocard του τριγώνου.", "<b>1958–1959.</b> Το πρόβλημα έγινε δημοφιλές με το βιβλίο Puzzle-Math των George Gamow και Marvin Stern. Ο Arthur Bernhart το γενίκευσε στο άρθρο «Polygons of Pursuit» (Scripta Mathematica, 1959) για ανώμαλα πολύγωνα και διαφορετικές ταχύτητες.", "<b>Ο χρόνος συνάντησης.</b> Για πολύγωνο με πλευρά a ο χρόνος είναι a / (v·(1 − cos(2π/n))). Στο τετράγωνο με πλευρά 1 και ταχύτητα 1 ο χρόνος είναι ακριβώς 1: η απόσταση δύο γειτονικών ζώων μικραίνει με ταχύτητα 1.", "<b>Το σχέδιο στροβιλισμού.</b> Αν ενώσεις τα ζώα με ευθύγραμμα τμήματα σε ίσα χρονικά διαστήματα, προκύπτει ένα σχέδιο που δίνει την ψευδαίσθηση καμπύλων γραμμών."], "ai": [{"t": "Εξήγηση με ερωτήσεις", "p": "Είμαι μαθητής της [Γ΄ Γυμνασίου]. Τέσσερα ποντίκια ξεκινούν από τις γωνίες τετραγώνου και το καθένα τρέχει προς το επόμενο με ταχύτητα v. Βοήθησέ με να βρω σε πόσο χρόνο συναντιούνται, χωρίς διαφορικές εξισώσεις: με τη συμμετρία και με το ότι η απόσταση δύο γειτονικών ποντικιών μικραίνει με σταθερή ταχύτητα. Κάνε μου μία ερώτηση τη φορά."}, {"t": "Προσομοίωση σε Python", "p": "Γράψε πρόγραμμα Python με matplotlib που προσομοιώνει n ζώα στις κορυφές κανονικού n-γώνου ακτίνας R. Κάθε ζώο προχωρά κάθε Δt προς το επόμενο κατά vΔt. Σχεδίασε τα πολύγωνα κάθε λίγα βήματα (σχέδιο στροβιλισμού) και τη διαδρομή του πρώτου ζώου. Δοκίμασε n = 3, 4, 6 και σύγκρινε τον χρόνο συνάντησης με T = R/(v sin(π/n)). Σχόλια στα ελληνικά."}, {"t": "Σχέδιο μαθήματος", "p": "Είμαι εκπαιδευτικός Μαθηματικών. Φτιάξε σχέδιο μαθήματος 45 λεπτών για το πρόβλημα των τεσσάρων ποντικιών, για [Γ΄ Γυμνασίου / Α΄ Λυκείου]. Ξεκίνα με ένα παιχνίδι ρόλων στην τάξη, πέρασε στην εφαρμογή, βγάλε τον χρόνο T με τριγωνομετρία και κλείσε με το σχέδιο στροβιλισμού σε χαρτί. Συμπερίλαβε διαφοροποίηση για ταχύτερους και πιο αργούς μαθητές."}, {"t": "Τι θα γινόταν αν…", "p": "Δώσε μου πέντε ερωτήσεις «τι θα γινόταν αν…» για n ζώα σε κανονικό πολύγωνο (π.χ. αν το n διπλασιαστεί, αν ένα ζώο είναι πιο αργό, αν το πολύγωνο δεν είναι κανονικό). Βάλε χωριστά τις απαντήσεις στο τέλος."}, {"t": "Έλεγξε τον ισχυρισμό", "p": "Ένας μαθητής λέει: «όσο περισσότερα τα ζώα, τόσο γρηγορότερα συναντιούνται, γιατί έχουν περισσότερους κυνηγούς». Είναι σωστό; Έλεγξε τον τύπο T = R/(v sin(π/n)) και εξήγησε τι αλλάζει όταν μεγαλώνει το n για σταθερή ακτίνα και για σταθερή πλευρά."}], "src": "É. Lucas, Nouvelle Correspondance Mathématique 3 (1877)· H. Brocard, Nouvelle Correspondance Mathématique 6 (1880)· G. Gamow, M. Stern, Puzzle-Math (1958)· A. Bernhart, «Polygons of Pursuit», Scripta Mathematica 24 (1959)· MathWorld, «Mice Problem»."}, "proliptiki": {"ggb": {"title": "Στοχεύω εκεί που θα είναι", "code": "b = Slider(1, 30, 0.5)\nSetValue(b, 10)\nxd = Slider(-20, 20, 0.5)\nSetValue(xd, 0)\nv = Slider(0.5, 20, 0.1)\nSetValue(v, 3)\nu = Slider(0.5, 20, 0.1)\nSetValue(u, 6)\nlam = Slider(0, 1, 0.05)\nSetValue(lam, 0.5)\ndt = Slider(0.1, 3, 0.1)\nSetValue(dt, 0.5)\nn = Slider(1, 100, 1)\nSetValue(n, 4)\nL = IterationList({Element(a, 1) + u * dt * ((v * dt * Element(a, 3) - Element(a, 1)) + v * lam * (((v * dt * Element(a, 3) - Element(a, 1)) * v + sqrt((v * dt * Element(a, 3) - Element(a, 1))^2 * v^2 + (u^2 - v^2) * ((v * dt * Element(a, 3) - Element(a, 1))^2 + Element(a, 2)^2))) / (u^2 - v^2))) / sqrt(((v * dt * Element(a, 3) - Element(a, 1)) + v * lam * (((v * dt * Element(a, 3) - Element(a, 1)) * v + sqrt((v * dt * Element(a, 3) - Element(a, 1))^2 * v^2 + (u^2 - v^2) * ((v * dt * Element(a, 3) - Element(a, 1))^2 + Element(a, 2)^2))) / (u^2 - v^2)))^2 + Element(a, 2)^2), Element(a, 2) - u * dt * Element(a, 2) / sqrt(((v * dt * Element(a, 3) - Element(a, 1)) + v * lam * (((v * dt * Element(a, 3) - Element(a, 1)) * v + sqrt((v * dt * Element(a, 3) - Element(a, 1))^2 * v^2 + (u^2 - v^2) * ((v * dt * Element(a, 3) - Element(a, 1))^2 + Element(a, 2)^2))) / (u^2 - v^2)))^2 + Element(a, 2)^2), Element(a, 3) + 1}, a, {{xd, b, 0}}, n)\nP = Sequence((Element(Element(L, k), 1), Element(Element(L, k), 2)), k, 1, n + 1)\npoly = Polyline(P)\ntarget_pos = Sequence((v * dt * k, 0), k, 0, n)\nroad = Line((0, 0), (1, 0))\nT0 = (-xd * v + sqrt(xd^2 * v^2 + (u^2 - v^2) * (xd^2 + b^2))) / (u^2 - v^2)\nstraight = Segment((xd, b), (v * T0, 0))", "notes": ["Ο στόχος κινείται πάνω στον άξονα x με ταχύτητα v (<b>target_pos</b>). Ο διώκτης έχει ταχύτητα u &gt; v και ξεκινά από το (xd, b).", "Το ρυθμιστικό <b>lam</b> είναι το λ της εφαρμογής: λ = 0 σημαίνει «στοχεύω εκεί που είναι» και λ = 1 «στοχεύω εκεί που θα είναι» (πορεία σύγκρουσης).", "Με λ = 1 η πορεία γίνεται ευθεία και συμπίπτει με το <b>straight</b>. Ο χρόνος είναι T₀ (στην Άλγεβρα). Με λ = 0 η διαδρομή είναι καμπύλη και αργεί περισσότερο.", "Το n πρέπει να είναι κοντά στο T/dt. Αν το ξεπεράσεις, ο διώκτης περνά τον στόχο και συνεχίζει να τον κυνηγά."]}, "hist": ["<b>Η καταδίωξη με το βλέμμα.</b> Η καμπύλη του Bouguer (1732) και οι υπόλοιπες καμπύλες καταδίωξης προϋποθέτουν ότι ο διώκτης κατευθύνεται προς εκεί που βλέπει τον στόχο τώρα. Στη διεθνή ορολογία λέγεται καθαρή καταδίωξη (pure pursuit). Στην εφαρμογή αντιστοιχεί στο λ = 0.", "<b>Η πορεία σύγκρουσης.</b> Αν ο διώκτης υπολογίσει πού θα βρεθεί ο στόχος και στοχεύσει εκεί, έχουμε το λ = 1. Η πορεία είναι ευθεία και ο στόχος φαίνεται πάντα με την ίδια γωνία (σταθερό αζιμούθιο).", "<b>Στη ναυσιπλοΐα.</b> Ο Διεθνής Κανονισμός Αποφυγής Συγκρούσεων στη Θάλασσα (COLREGs), κανόνας 7, λέει ότι κίνδυνος σύγκρουσης θεωρείται ότι υπάρχει όταν το αζιμούθιο ενός πλοίου που πλησιάζει δεν μεταβάλλεται αισθητά. Είναι ακριβώς η ιδιότητα του λ = 1, και οι πλοίαρχοι τη χρησιμοποιούν για να ανιχνεύουν τον κίνδυνο.", "<b>Όριο του μοντέλου.</b> Η ακριβής ευθεία πορεία προϋποθέτει σταθερή ταχύτητα και κατεύθυνση του στόχου. Αν ο στόχος στρίψει, ο διώκτης πρέπει να διορθώσει τον υπολογισμό."], "ai": [{"t": "Εξήγηση με ερωτήσεις", "p": "Είμαι μαθητής της [Α΄ Λυκείου]. Ένα ποντίκι τρέχει ευθεία με ταχύτητα v και ένας σκύλος με ταχύτητα u > v ξεκινά από ύψος β. Εξήγησέ μου γιατί, αν ο σκύλος στοχεύει εκεί που θα βρεθεί το ποντίκι, η πορεία του είναι ευθεία, και πώς βρίσκεται ο χρόνος με δευτεροβάθμια εξίσωση. Ξεκίνα με ερώτηση για το τρίγωνο που σχηματίζουν οι δύο διαδρομές."}, {"t": "Προσομοίωση σε Python", "p": "Γράψε πρόγραμμα Python με matplotlib. Ο στόχος κινείται στον άξονα x με x = vt. Ο διώκτης ξεκινά από το (0, β) με ταχύτητα u > v και κάθε Δt στοχεύει στο σημείο (vt + λ·v·tσ, 0), όπου tσ είναι ο χρόνος πορείας σύγκρουσης από τη θέση του. Σχεδίασε τη διαδρομή για λ = 0, 0,5 και 1, με β = 10, v = 3, u = 6, και εκτύπωσε τον χρόνο συνάντησης για κάθε λ. Σχόλια στα ελληνικά."}, {"t": "Σχέδιο μαθήματος", "p": "Είμαι εκπαιδευτικός Μαθηματικών. Σχεδίασε μάθημα 45 λεπτών με θέμα «να στοχεύω εκεί που θα είναι ο στόχος» για [Α΄ Λυκείου]. Ξεκίνα με δραστηριότητα στην αυλή (ένας μαθητής περπατά και ένας άλλος πρέπει να τον συναντήσει), πέρασε στην εφαρμογή με το ρυθμιστικό λ και κλείσε με τον κανόνα του σταθερού αζιμουθίου στη ναυσιπλοΐα."}, {"t": "Τι θα γινόταν αν…", "p": "Δώσε μου πέντε ερωτήσεις «τι θα γινόταν αν…» για τη στόχευση με πρόβλεψη, π.χ. αν ο στόχος αλλάξει ταχύτητα, αν u = v ή αν u < v. Βάλε χωριστά τις απαντήσεις."}, {"t": "Έλεγξε τον ισχυρισμό", "p": "Μου είπαν ότι «αν στοχεύω πάντα εκεί που βρίσκεται ο στόχος, θα τον φτάσω γρηγορότερα απ' ό,τι αν προσπαθώ να μαντέψω πού θα πάει». Εξέτασε τον ισχυρισμό με τα δεδομένα v = 3, u = 6, β = 10. Υπολόγισε τον χρόνο στις δύο περιπτώσεις."}], "src": "Διεθνής Κανονισμός Αποφυγής Συγκρούσεων στη Θάλασσα (COLREGs), κανόνας 7· MacTutor, «Pursuit curve»."}, "gonia": {"ggb": {"title": "Σπείρα σταθερής γωνίας", "code": "D = Slider(2, 30, 0.5)\nSetValue(D, 10)\nal = Slider(1, 80, 1)\nSetValue(al, 30)\nv = Slider(0.5, 10, 0.1)\nSetValue(v, 1.5)\ndt = Slider(0.1, 2, 0.1)\nSetValue(dt, 0.5)\nn = Slider(1, 200, 1)\nSetValue(n, 15)\nL = IterationList({Element(a, 1) + v * dt * cos(atan2(-Element(a, 2), -Element(a, 1)) + al * pi / 180), Element(a, 2) + v * dt * sin(atan2(-Element(a, 2), -Element(a, 1)) + al * pi / 180)}, a, {{D, 0}}, n)\nP = Sequence((Element(Element(L, k), 1), Element(Element(L, k), 2)), k, 1, n + 1)\npoly = Polyline(P)\nexact = Curve(D * exp(-w / tan(al * pi / 180)) * cos(w), -D * exp(-w / tan(al * pi / 180)) * sin(w), w, 0, 3 * pi)", "notes": ["Το σώμα ξεκινά από το (D, 0) και ο στόχος είναι στην αρχή των αξόνων. Σε κάθε βήμα κοιτάζει προς τον στόχο και στρίβει κατά σταθερή γωνία α (<b>al</b>, σε μοίρες).", "Η <b>exact</b> είναι η λογαριθμική σπείρα r = D·e^(−θ·cot α). Όσο μικραίνει το dt, η τεθλασμένη πλησιάζει τη σπείρα.", "Ο χρόνος μέχρι τον στόχο είναι T = D / (v·cos α). Με D = 10, v = 1,5, α = 30° είναι T ≈ 7,7 s, άρα n ≈ 15 για dt = 0,5.", "Δοκίμασε α = 15°, 45°, 70° και δες πώς αλλάζουν οι στροφές. Με α κοντά στις 90° η πορεία μοιάζει με κύκλο."]}, "hist": ["<b>1638, René Descartes.</b> Μελέτησε την ισογώνια σπείρα, δηλαδή την καμπύλη που τέμνει όλες τις ακτίνες που ξεκινούν από ένα σημείο με την ίδια γωνία. Ο Evangelista Torricelli, που πέθανε το 1647, ασχολήθηκε ανεξάρτητα και βρήκε το μήκος της: από οποιοδήποτε σημείο μέχρι το κέντρο είναι πεπερασμένο. Στη δική μας γλώσσα είναι D / cos α.", "<b>1692, Jacob Bernoulli.</b> Την ονόμασε <i>spira mirabilis</i>, «θαυμαστή σπείρα», και ζήτησε να χαραχτεί στον τάφο του στη Βασιλεία με τη φράση «Eadem mutata resurgo» («αλλαγμένη, θα αναδυθώ ξανά η ίδια»). Λέγεται ότι ο χαράκτης έβαλε από λάθος σπείρα του Αρχιμήδη.", "<b>Η ιδιότητα που τη χαρακτηρίζει.</b> Για ίσες στροφές η ακτίνα πολλαπλασιάζεται με τον ίδιο αριθμό, δηλαδή οι ακτίνες σχηματίζουν γεωμετρική πρόοδο. Γι' αυτό η σπείρα μοιάζει ίδια όσο κι αν τη μεγεθύνεις.", "<b>Έντομα και λάμπες.</b> Το 1999 ο Khristo Boyadzhiev πρότεινε στο College Mathematics Journal ότι τα έντομα που κρατούν σταθερή γωνία ως προς μια πηγή φωτός διαγράφουν λογαριθμικές σπείρες. Η υπόθεση συζητιέται ακόμη.", "<b>Νεότερη έρευνα.</b> Το 2024 μια ομάδα με επικεφαλής τον Samuel Fabian δημοσίευσε στο Nature Communications μετρήσεις τρισδιάστατης πτήσης. Σύμφωνα με αυτές, τα έντομα στρέφουν τη ράχη τους προς το φως (αντίδραση ραχιαίου φωτός) και έτσι πετούν κάθετα προς αυτό. Το μοντέλο της σταθερής γωνίας είναι μαθηματικά όμορφο, αλλά δεν περιγράφει απαραίτητα την πραγματικότητα."], "ai": [{"t": "Εξήγηση με ερωτήσεις", "p": "Είμαι μαθητής της [Β΄ Λυκείου]. Ένα σώμα κινείται με ταχύτητα v και κρατά πάντα σταθερή γωνία α ανάμεσα στην κατεύθυνσή του και στην ευθεία προς ένα σταθερό σημείο O. Εξήγησέ μου, χωρίς διαφορικές εξισώσεις, γιατί η απόσταση από το O μικραίνει με σταθερό ρυθμό v·cos α και γιατί η διαδρομή είναι λογαριθμική σπείρα (ίσες στροφές, γεωμετρική πρόοδος ακτίνων). Κάνε μου μία ερώτηση τη φορά."}, {"t": "Προσομοίωση σε Python", "p": "Γράψε πρόγραμμα Python με matplotlib. Ένα σώμα ξεκινά από το (D, 0) με D = 10 και κινείται με ταχύτητα v = 1,5. Κάθε Δt = 0,5 υπολογίζει την κατεύθυνση προς την αρχή των αξόνων, προσθέτει σταθερή γωνία α και προχωρά ευθεία κατά vΔt. Σχεδίασε τη διαδρομή για α = 15°, 30°, 45°, 60° και πρόσθεσε την ακριβή σπείρα r = D·e^(−θ·cot α). Εκτύπωσε τον χρόνο T και σύγκρινέ τον με D/(v cos α). Σχόλια στα ελληνικά."}, {"t": "Σχέδιο μαθήματος", "p": "Είμαι εκπαιδευτικός Μαθηματικών. Σχεδίασε μάθημα 45 λεπτών για τη λογαριθμική σπείρα και την κίνηση με σταθερή γωνία, για [Β΄ Λυκείου]. Συμπερίλαβε την εφαρμογή με τις δύο σκηνές (πεταλούδα και μέλισσα), μια συζήτηση για το πόσο πιστά είναι τα μοντέλα στη φύση (με αναφορά στη σύγχρονη έρευνα για τα έντομα και τα φώτα) και δύο ερωτήσεις πρόβλεψης."}, {"t": "Τι θα γινόταν αν…", "p": "Δώσε μου πέντε ερωτήσεις «τι θα γινόταν αν…» για την κίνηση με σταθερή γωνία (π.χ. α = 0°, α κοντά στις 90°, μεγάλο Δt, αλλαγή ταχύτητας στη διαδρομή). Βάλε χωριστά τις απαντήσεις."}, {"t": "Έλεγξε τον ισχυρισμό", "p": "Διάβασα ότι «οι νυχτοπεταλούδες πετούν σε σπείρα γύρω από τις λάμπες γιατί κρατούν σταθερή γωνία ως προς το φως, και αυτό αποδείχτηκε». Έλεγξε τον ισχυρισμό: τι είναι μαθηματικά γνωστό, τι έχει ελεγχθεί πειραματικά και ποια εναλλακτική εξήγηση προτείνεται στη σύγχρονη βιβλιογραφία; Πες μου και πόσο σίγουρος είσαι για τις πηγές σου."}], "src": "MacTutor, «Equiangular spiral»· Wikipedia, «Logarithmic spiral»· K. N. Boyadzhiev, College Mathematics Journal 30 (1999), 23–31· S. T. Fabian κ.ά., Nature Communications 15 (2024)."}};
+/* ===== Κώδικας GeoGebra, ιστορικά στοιχεία, prompts για ΤΝ ===== */
+function buildExtras(key){
+  const X = EXT[key]; if(!X) return;
+  const st = document.createElement('style');
+  st.textContent = '.xtr h3{font:600 1.02rem/1.3 var(--serif);margin:1rem 0 .3rem}.xtr ul,.xtr ol{padding-left:1.2rem;margin:.3rem 0}.xtr li{margin:.35rem 0}'
+    + '.gcode{display:grid;gap:.25rem;margin:.5rem 0}.gline{all:unset;box-sizing:border-box;display:block;cursor:copy;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#f6faf6;border:1px solid var(--line);border-radius:6px;padding:.3rem .55rem;white-space:pre-wrap;word-break:break-all}'
+    + '.gline:hover{border-color:var(--nav)}.gline:focus-visible{outline:2px solid var(--nav)}'
+    + '.pcard{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0;background:#fff}.pcard h4{margin:0 0 .3rem;font:600 .98rem/1.3 var(--sans)}.pcard p{margin:.2rem 0 .5rem;white-space:pre-wrap}'
+    + '.xtr .src{color:var(--mut);font-size:.86rem}@media print{.cpb,.gline{break-inside:avoid}.cpb{display:none !important}.gline{cursor:auto}}';
+  document.head.appendChild(st);
+  const copy = (t, btn) => {
+    const done = ok => { if(btn){ const o = btn.dataset.o || btn.textContent; btn.dataset.o = o; btn.textContent = ok ? '✓ Αντιγράφηκε' : 'Δεν αντιγράφηκε· επίλεξε και Ctrl+C'; setTimeout(() => { btn.textContent = o; }, 1800); } if(typeof toast === 'function') toast(ok ? 'Αντιγράφηκε.' : 'Η αντιγραφή απέτυχε.'); };
+    const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0;left:-999px'; document.body.appendChild(ta); ta.select(); let r = false; try{ r = document.execCommand('copy'); }catch(e){} ta.remove(); done(r); };
+    if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(() => done(true), fb); else fb();
+  };
+  const mk = (id, title, html) => { const d = document.createElement('details'); d.className = 'card fold'; d.id = id; d.innerHTML = '<summary>' + title + '</summary><div class="in xtr">' + html + '</div>'; return d; };
+  const lines = X.ggb.code.split('\n');
+  const g = mk('ggb', '📐 Κώδικας GeoGebra: ' + esc(X.ggb.title),
+    '<p style="margin-top:0">Άνοιξε το GeoGebra Classic (geogebra.org/classic). Επικόλλησε τις γραμμές μία-μία στη γραμμή εισαγωγής και πάτα Enter. Μπορείς να πατήσεις πάνω σε μια γραμμή για να την αντιγράψεις, ή να αντιγράψεις όλο τον κώδικα με το κουμπί.</p>'
+    + '<div class="bar" style="margin:.3rem 0"><button class="btn pri cpb" id="ggbAll">📋 Αντιγραφή όλου του κώδικα</button></div>'
+    + '<div class="gcode">' + lines.map((l, i) => '<button type="button" class="gline" data-i="' + i + '" title="Αντιγραφή γραμμής">' + esc(l) + '</button>').join('') + '</div>'
+    + '<h3>Τι κάνει ο κώδικας</h3><ul>' + X.ggb.notes.map(n => '<li>' + n + '</li>').join('') + '</ul>'
+    + '<p class="note">Οι εντολές είναι στα αγγλικά και δουλεύουν σε κάθε γλώσσα της εφαρμογής. Στη γραμμή εισαγωγής τα δεκαδικά γράφονται με τελεία. Τα ρυθμιστικά εμφανίζονται στο γράφημα· αν δεν φαίνονται, πάτα τον κύκλο δίπλα στο όνομά τους στην Άλγεβρα.</p>');
+  const h = mk('hist', '🏛 Ιστορικά στοιχεία', '<ul>' + X.hist.map(n => '<li>' + n + '</li>').join('') + '</ul><p class="src"><b>Πηγές:</b> ' + esc(X.src) + ' Αν χρησιμοποιήσεις χρονολογίες σε δημοσίευση, έλεγξέ τες και σε δεύτερη πηγή.</p>');
+  const a = mk('ai', '🤖 Prompts για ΤΝ',
+    '<p style="margin-top:0">Αντίγραψε ένα prompt, συμπλήρωσε ό,τι είναι σε αγκύλες [ ] και στείλ’ το στο εργαλείο ΤΝ που χρησιμοποιείς. Τα prompts γράφουν ό,τι χρειάζεται για να είναι κατανοητά μόνα τους, χωρίς διαφορικές εξισώσεις.</p>'
+    + X.ai.map((p, i) => '<div class="pcard"><h4>' + esc(p.t) + '</h4><p>' + esc(p.p) + '</p><button class="btn cpb" data-p="' + i + '">📋 Αντιγραφή</button></div>').join('')
+    + '<p class="note">Έλεγξε πάντα τις απαντήσεις της ΤΝ με την εφαρμογή. Μπορεί να κάνει λάθη στους υπολογισμούς και να επινοήσει ιστορικές λεπτομέρειες. Ζήτησέ της πηγές και έλεγξέ τες.</p>');
+  const host = document.getElementById('teach'); host.after(g); g.after(h); h.after(a);
+  g.querySelectorAll('.gline').forEach(b => b.addEventListener('click', () => copy(lines[+b.dataset.i], null)));
+  g.querySelector('#ggbAll').addEventListener('click', e => copy(X.ggb.code, e.currentTarget));
+  a.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => copy(X.ai[+b.dataset.p].p, b)));
+}
+buildExtras('skylos');
+</script>
+<script>
+(function () {
+  var seg = location.pathname.split('/'), names = ['Mathimatikes_Efarmoges', 'NamedTheoGeom', 'ergastirio_pi', 'kampyles_katadioxis_kai_spires'], i = -1;
+  for (var k = 0; k < seg.length; k++) { if (names.indexOf(seg[k]) >= 0) { i = k; break; } }
+  if (i < 0 || document.getElementById('epistrofi')) return;
+  var st = document.createElement('style');
+  st.textContent = '#epistrofi{position:fixed;left:14px;bottom:14px;z-index:99999;background:#0f1b2d;color:#e9b949;border:1px solid rgba(233,185,73,.55);border-radius:99px;padding:8px 14px;font:600 14px/1 "Segoe UI",system-ui,Arial,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}#epistrofi:hover,#epistrofi:focus-visible{background:#e9b949;color:#0f1b2d;outline:none}@media print{#epistrofi{display:none}}';
+  document.head.appendChild(st);
+  var a = document.createElement('a');
+  a.id = 'epistrofi'; a.href = seg.slice(0, i).join('/') + '/index.html'; a.textContent = '← Οι εφαρμογές μου';
+  a.setAttribute('aria-label', 'Επιστροφή στην αρχική σελίδα «Οι Εφαρμογές μου»');
+  document.body.appendChild(a);
+})();
+</script>
+</body></html>
