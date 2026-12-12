@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Λογαριθμική σπείρα: τι κρύβει το όστρακο του ναυτίλου;</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#6b3a1e; --park:#0c8599;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#9c36b5; --ky:#d9480f; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fdf2ea;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Λογαριθμική σπείρα: τι κρύβει το όστρακο του ναυτίλου;</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ και τη Γ΄ Λυκείου. Ένα κομμένο όστρακο, μια πεταλούδα γύρω από τη λάμπα, οι βραχίονες ενός γαλαξία και ένας κυκλώνας έχουν το ίδιο σχήμα: τη σπείρα r = a · e<sup>bθ</sup>, όπου η απόσταση από το κέντρο <i>πολλαπλασιάζεται</i> με τον ίδιο αριθμό σε κάθε ίση στροφή. Γι’ αυτό μοιάζει ίδια όσο κι αν τη μεγεθύνεις.</p>
+    <div class="meta">
+      <span class="chip">Β΄–Γ΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Πολικές · Γεωμετρική πρόοδος · Εκθετική · Λογάριθμοι</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">🐚 Όστρακο</button><button type="button" class="conb" data-c="sk" aria-pressed="true">🦋 Σταθερή γωνία</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: έχει δίκιο η ετικέτα;</h2>
+  <div class="probText">
+  <p>Στη βιτρίνα του εργαστηρίου Βιολογίας υπάρχει ένα κέλυφος ναυτίλου, κομμένο στη μέση. Φαίνονται οι στροφές και οι μικροί θάλαμοι, όλο και μικρότεροι προς το κέντρο. Η ετικέτα γράφει: «Το κέλυφος του ναυτίλου ακολουθεί τη χρυσή αναλογία».</p>
+  <p>Ο Νίκος παίρνει έναν χάρακα. Από το κέντρο τραβά μια ευθεία προς τα έξω και μετρά πού την κόβουν οι στροφές: στα 1 cm, στα 3 cm και στα 9 cm. «Δεν προστίθεται κάτι σταθερό», λέει. «Πολλαπλασιάζεται».</p>
+  <ol>
+    <li>Πώς μεγαλώνει το κέλυφος από στροφή σε στροφή; Πού θα βρισκόταν η επόμενη στροφή, αν ο ναυτίλος ζούσε περισσότερο;</li>
+    <li>Πόσες στροφές κρύβονται προς το κέντρο; Χωράνε άπειρες σε ένα κέλυφος;</li>
+    <li>Έχει δίκιο η ετικέτα;</li>
+  </ol>
+  <p>Η καμπύλη του κελύφους είναι μια <b>λογαριθμική σπείρα</b>, r = a · e<sup>bθ</sup>: σε κάθε πλήρη στροφή η απόσταση από το κέντρο πολλαπλασιάζεται με τον ίδιο αριθμό, e<sup>2πb</sup>.</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ ή Γ΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί τις πολικές συντεταγμένες, τη γεωμετρική πρόοδο και το άθροισμα άπειρων όρων της, την εκθετική συνάρτηση και τους λογαρίθμους, την ομοιότητα, και για την ισογώνια ιδιότητα μια παράγωγο (Γ΄ Λυκείου, προαιρετικά).</td></tr>
+    <tr><th>Η ιδέα</th><td>Ένα πραγματικό αντικείμενο (ένα κομμένο όστρακο) και ένας ισχυρισμός που κυκλοφορεί παντού («είναι χρυσή σπείρα») δίνουν αφορμή για μετρήσεις. Οι μαθητές βλέπουν ότι οι στροφές δεν απέχουν ίσα, όπως στη σπείρα του Αρχιμήδη, αλλά πολλαπλασιάζονται: γεωμετρική πρόοδος αντί για αριθμητική. Από εκεί φτάνουν στις τρεις ιδιότητες της καμπύλης: μοιάζει ίδια σε κάθε μεγέθυνση, τέμνει όλες τις ακτίνες με την ίδια γωνία, και έχει άπειρες στροφές με πεπερασμένο μήκος. Στο τέλος ελέγχουν την ετικέτα της βιτρίνας.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από το όστρακο και μισές από την πεταλούδα.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Χάρακας, μοιρογνωμόνιο, διαβήτης, κομπιουτεράκι με λογαρίθμους, τα φύλλα Υ1–Υ3. Αν βρείτε, ένα πραγματικό όστρακο σαλιγκαριού ή μια φωτογραφία τομής ναυτίλου. Προαιρετικά, μια διαφάνεια για να μεγεθύνετε το Υ1 με φωτοτυπικό.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Σπείρα, Ζουμ, Σταθερή γωνία, Χρυσή;), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να αναγνωρίζουν τη λογαριθμική σπείρα από μετρήσεις: οι αποστάσεις των στροφών σε μια ακτίνα σχηματίζουν γεωμετρική πρόοδο·</li>
+    <li>να μεταφράζουν τον λόγο ανά στροφή k στη σταθερά b = ln k / (2π), και αντίστροφα·</li>
+    <li>να εξηγούν γιατί μια μεγέθυνση της σπείρας ισοδυναμεί με περιστροφή (αυτοομοιότητα)·</li>
+    <li>να δείχνουν ότι η γωνία με την ακτίνα είναι σταθερή, εφψ = 1/b, και να τη μετρούν·</li>
+    <li>να υπολογίζουν το πεπερασμένο μήκος r / συνψ μιας σπείρας με άπειρες στροφές·</li>
+    <li>να ελέγχουν με αριθμούς έναν δημοφιλή ισχυρισμό (ναυτίλος και χρυσή τομή), και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Πολικές συντεταγμένες, ακτίνια, γεωμετρική πρόοδος, εκθετική συνάρτηση και φυσικός λογάριθμος, ομοιότητα σχημάτων, συνημίτονο σε ορθογώνιο τρίγωνο. Για το Δ1 χρειάζεται η παράγωγος της e<sup>x</sup>.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Η ετικέτα της βιτρίνας είναι ένας ισχυρισμός που μπορεί να ελεγχθεί με έναν χάρακα. Η παρατήρηση «δεν προστίθεται, πολλαπλασιάζεται» είναι η οριζόντια μαθηματικοποίηση. Ο τύπος r = a · e<sup>bθ</sup>, οι λογάριθμοι και η απόδειξη της σταθερής γωνίας είναι η κάθετη.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> μετρήσεις με χάρακα και μοιρογνωμόνιο, η πεταλούδα που κάνει βήματα στο πλέγμα. <i>Εικονική:</i> το όστρακο, η σπείρα που μεγεθύνεται και γυρίζει, η χρυσή σπείρα δίπλα στον ναυτίλο. <i>Συμβολική:</i> r = a · e<sup>bθ</sup>, k = e<sup>2πb</sup>, εφψ = 1/b, μήκος r / συνψ.</div>
+  </div>
+  <div class="box"><b>Μια σύγκριση που μένει.</b> Το προηγούμενο σενάριο της συλλογής (σπείρα του Αρχιμήδη) έχει αριθμητική πρόοδο στις στροφές· αυτό έχει γεωμετρική. Αν οι μαθητές το έχουν δουλέψει, αφιερώστε πέντε λεπτά στη σύγκριση: είναι η ίδια διαφορά με γραμμική και εκθετική αύξηση.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(25΄)</td><td>Το όστρακο: πρόσθεση ή πολλαπλασιασμός; Η επόμενη στροφή. Το πρότυπο (Υ1).</td><td>Ενεργητική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Μετρήσεις ανά 45° (Υ2) ή η πεταλούδα με βήματα (Υ3). Ο σταθερός λόγος. Η γωνία με την ακτίνα (Υ1).</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(30΄)</td><td>Σπείρες με κάθε b, το ζουμ, η πεταλούδα και η λάμπα, ναυτίλος ή χρυσή.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Από τον λόγο στην εκθετική, η σταθερή γωνία, η αυτοομοιότητα, το μήκος. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Βραχίονες γαλαξιών, το γεράκι που κυνηγά, η ταφόπλακα του Bernoulli.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Ένα σημείωμα για την ετικέτα της βιτρίνας, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Όστρακο ή σταθερή γωνία;</b> Τα κουμπιά «🐚 Όστρακο» και «🦋 Σταθερή γωνία» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, το πρότυπο, ο σταθερός λόγος, οι εξισώσεις και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί η επόμενη στροφή είναι στα 27 cm και όχι στα 15;» Μετά τη φάση Β: «Τι μένει ίδιο σε κάθε 45°;» Μετά τη φάση Δ: «Γιατί η σπείρα μοιάζει ίδια όσο κι αν τη μεγεθύνεις;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Το θέμα ταιριάζει ιδιαίτερα, γιατί ο μύθος «ναυτίλος = χρυσή τομή» επαναλαμβάνεται συχνά και από τα γλωσσικά μοντέλα. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>Βλέπουν τις διαφορές (2 και 6) και προβλέπουν την επόμενη στροφή στα 9 + 6 = 15 cm.</td><td>Ζητάμε λόγους, όχι διαφορές: 3 : 1 και 9 : 3. Η επόμενη στροφή είναι στα 27 cm γιατί 9 · 3, και οι διαφορές τριπλασιάζονται κι αυτές.</td></tr>
+    <tr><td>«Άπειρες στροφές θέλουν άπειρο χώρο.»</td><td>Οι αποστάσεις 9, 3, 1, 1/3, … έχουν άθροισμα 13,5: γεωμετρική σειρά. Το ίδιο και το μήκος της καμπύλης.</td></tr>
+    <tr><td>Συγχέουν τον λόγο ανά στροφή k με το b.</td><td>k = e<sup>2πb</sup>, b = ln k / (2π). Για τον ναυτίλο k ≈ 3, b ≈ 0,175.</td></tr>
+    <tr><td>«Κάθε σπείρα στη φύση είναι χρυσή.»</td><td>Η χρυσή σπείρα μεγαλώνει ×φ ανά τέταρτο στροφής, δηλαδή ×6,85 ανά στροφή. Ο ναυτίλος μεγαλώνει περίπου ×3. Μετράμε πριν δεχτούμε.</td></tr>
+    <tr><td>Κομπιουτεράκι σε μοίρες ενώ το θ είναι σε ακτίνια.</td><td>Στο e<sup>bθ</sup> το θ είναι σε ακτίνια· μία στροφή είναι 2π ≈ 6,28.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Για την πιο εντυπωσιακή στιγμή του Β3: φωτοτυπήστε το Υ1 σε μεγέθυνση 200% σε διαφάνεια και βάλτε τη πάνω στο αρχικό, με τα κέντρα να συμπίπτουν. Αν τη στρίψετε περίπου 227°, οι δύο σπείρες ταιριάζουν. Μια διαφάνεια σε 300% ταιριάζει χωρίς καμία στροφή. Αφήστε τους μαθητές να εξηγήσουν γιατί.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: τι κρύβει το όστρακο του ναυτίλου;</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Οι μετρήσεις του Νίκου</h3>
+    <p>Πρώτα μάντεψε: αν ο ναυτίλος ζούσε άλλη μία στροφή, πού θα έκοβε η καινούρια στροφή τον χάρακα; Γράψε την εκτίμησή σου πριν υπολογίσεις: …………</p>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+    <div data-q="m3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Α2. Το πρότυπο</h3>
+    <p>Στο φύλλο Υ1 είναι τυπωμένη μια λογαριθμική σπείρα, r = 0,1 · 3<sup>θ/(2π)</sup> cm, και ο άξονας Ox με υποδιαιρέσεις. Μέτρησε πού κόβει η σπείρα τον θετικό ημιάξονα Ox.</p>
+    <div data-q="m4"></div>
+    <div data-q="m5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">🐚 Όστρακο</span>Β1. Μετρώ ανά 45°</h3>
+    <p>Στο φύλλο Υ2 υπάρχει η σπείρα r = 0,5 · 2<sup>θ/(2π)</sup> cm: σε κάθε στροφή διπλασιάζεται. Οι γκρι ακτίνες είναι ανά 45°.</p>
+    <ol>
+      <li>Στην τελευταία στροφή (από r = 4 cm ως r = 8 cm), μέτρησε το r πάνω σε κάθε ακτίνα. Συμπλήρωσε τον πίνακα του Υ2.</li>
+      <li>Στην τρίτη γραμμή του πίνακα γράψε τον λόγο κάθε τιμής προς την προηγούμενη. Τι παρατηρείς;</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🦋 Σταθερή γωνία</span>Β2. Η πεταλούδα και η λάμπα</h3>
+    <p>Μια παλιά και πολύ γνωστή εξήγηση λέει ότι οι νυχτοπεταλούδες πετούν κρατώντας σταθερή γωνία με ένα φως. Με τη Σελήνη, που είναι πολύ μακριά, αυτό τις κρατά σε ευθεία γραμμή. Με μια λάμπα στη βεράντα όμως, τις φέρνει γύρω-γύρω όλο και πιο κοντά. (Οι βιολόγοι σήμερα πιστεύουν ότι η αλήθεια είναι πιο σύνθετη, αλλά το μοντέλο είναι ιδανικό για να δούμε τι κάνει η σταθερή γωνία.) Στο φύλλο Υ3 η λάμπα είναι στο κέντρο και η πεταλούδα ξεκινά από r = 9 cm.</p>
+    <ol>
+      <li>Σε κάθε «βήμα» η πεταλούδα γυρίζει 30° γύρω από τη λάμπα και η απόστασή της γίνεται 0,8 της προηγούμενης. Σημείωσε τα σημεία για 12 βήματα και συμπλήρωσε τον πίνακα.</li>
+      <li>Ένωσέ τα με μια ομαλή καμπύλη.</li>
+      <li>Με το μοιρογνωμόνιο, μέτρησε σε δύο-τρία σημεία τη γωνία ανάμεσα στη διαδρομή και στη γραμμή προς τη λάμπα.</li>
+    </ol>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Ο σταθερός λόγος</h3>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Πώς τέμνει η σπείρα τις ακτίνες;</h3>
+    <p>Στο Υ1, στα σημεία A, B, Γ, σχεδίασε την εφαπτομένη της σπείρας (μια ευθεία που την ακουμπά). Μέτρησε τη γωνία της με την ακτίνα OA, OB, OΓ: …………, …………, …………</p>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο της λογαριθμικής σπείρας">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο της λογαριθμικής σπείρας"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Σπείρες με κάθε b</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">🐚 Όστρακο</span>Γ4. Το ζουμ</h3>
+    <p>Στην καρτέλα «Ζουμ» η πορτοκαλί διακεκομμένη σπείρα είναι η συνεχής, μεγεθυμένη z φορές. Άλλαξε το z: πέφτει πάντα πάνω στην πράσινη;</p>
+    <div data-q="g4"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🦋 Σταθερή γωνία</span>Γ5. Ως τη λάμπα</h3>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Ετικέτα</span>Γ6–Γ7. Ναυτίλος ή χρυσή σπείρα;</h3>
+    <p>Η χρυσή σπείρα μεγαλώνει κατά φ = 1,618… σε κάθε τέταρτο στροφής. Σύγκρινέ τη με τον ναυτίλο στην καρτέλα «Χρυσή;».</p>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ1. Από τον λόγο στην εκθετική</h3>
+    <p>Αν σε κάθε στροφή η απόσταση πολλαπλασιάζεται με k, τότε μετά από γωνία θ (δηλαδή θ/(2π) στροφές) είναι r = a · k<sup>θ/(2π)</sup>. Επειδή k = e<sup>ln k</sup>:</p>
+    <div class="eqn">r = a · e<sup>bθ</sup>, &nbsp; b = ln k / (2π)</div>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <div data-q="d3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Δ2. Αυτοομοιότητα και μήκος <span class="lv E">Ε</span></h3>
+    <p>Αν μεγεθύνουμε τη σπείρα κατά z και γράψουμε z = e<sup>bφ</sup>, τότε z · a · e<sup>bθ</sup> = a · e<sup>b(θ + φ)</sup>: η μεγεθυμένη σπείρα είναι η ίδια, στραμμένη κατά φ.</p>
+    <p>Αφού η γωνία ψ με την ακτίνα είναι σταθερή, σε κάθε μικρό κομμάτι διαδρομής ds η απόσταση από το κέντρο αλλάζει κατά ds · συνψ. Έτσι το μήκος από το κέντρο ως ένα σημείο σε απόσταση r είναι r / συνψ = r √(1 + b²) / b.</p>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+    <div data-q="d6"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Γαλαξίες και κυκλώνες</h3>
+    <p>Οι αστρονόμοι περιγράφουν τους βραχίονες ενός σπειροειδούς γαλαξία με τη «γωνία κλίσης»: τη γωνία του βραχίονα με τον κύκλο που περνά από το ίδιο σημείο. Για λογαριθμική σπείρα αυτή η γωνία είναι 90° − ψ, και ισχύει b = εφ(90° − ψ). Το ίδιο εργαλείο χρησιμοποιείται για τις ταινίες νεφών ενός κυκλώνα.</p>
+    <div data-q="e1"></div>
+  </div>
+  <div class="act gen">
+    <h3>Ε2. Το γεράκι που κυνηγά</h3>
+    <p>Ένας πετρίτης βουτά προς τη λεία του με το κεφάλι ίσιο, για να βλέπει καθαρά με το ένα μάτι. Έτσι η διεύθυνση της πτήσης του σχηματίζει σταθερή γωνία περίπου 40° με τη γραμμή προς τη λεία, και η διαδρομή του είναι λογαριθμική σπείρα.</p>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Ιστορία</span>Ε3. Η «θαυμαστή σπείρα» <span class="lv E">Ε</span></h3>
+    <div data-q="e3"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Γράψε σε 3 ή 4 προτάσεις ένα σημείωμα για τον υπεύθυνο του εργαστηρίου: τι σχήμα έχει το κέλυφος, πώς το ξέρεις, και αν πρέπει να αλλάξει η ετικέτα. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="ky">Το όστρακο και ο λόγος</option><option value="sk">Η πεταλούδα και η σταθερή γωνία</option><option value="eq">Η ετικέτα και η χρυσή σπείρα</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Στη λογαριθμική σπείρα κάθε στροφή είναι μεγεθυμένο αντίγραφο της προηγούμενης. Το κέλυφος του ναυτίλου είναι χρυσή σπείρα: μεγαλώνει κατά φ σε κάθε στροφή. Επειδή η σπείρα κάνει άπειρες στροφές γύρω από το κέντρο, το μήκος της είναι άπειρο. Η γωνία της εφαπτομένης με την ακτίνα είναι ίδια σε όλα τα σημεία.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το σημείωμα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποια μέτρηση ή ποιος υπολογισμός στηρίζει κάθε ισχυρισμό σου;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές την εκτίμησή σου στο Α1. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>αναγνωρίσω λογαριθμική σπείρα από μετρήσεις (γεωμετρική πρόοδος)</td><td></td><td></td><td></td></tr>
+    <tr><td>βρω το b από τον λόγο ανά στροφή, και αντίστροφα</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω γιατί η σπείρα μοιάζει ίδια σε κάθε ζουμ</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω γιατί η γωνία με την ακτίνα είναι σταθερή</td><td></td><td></td><td></td></tr>
+    <tr><td>ελέγξω με αριθμούς τον ισχυρισμό «ο ναυτίλος είναι χρυσή σπείρα»</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+  <div class="sheet" id="sheetY3" data-con="sk"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Ο λόγος είναι 3 (3 : 1 = 9 : 3), ενώ οι διαφορές αλλάζουν (2, 6). Η επόμενη στροφή θα ήταν στα 27 cm. Προς τα μέσα: 9 + 3 + 1 + 1/3 + … = 9 / (1 − 1/3) = 13,5 cm. Άπειρες στροφές χωράνε σε πεπερασμένο χώρο.</li>
+      <li><b>Α2.</b> Στο Υ1 οι τομές με τον Ox είναι 0,1 · 0,3 · 0,9 · 2,7 · 8,1 cm: γεωμετρική πρόοδος. Κάθε στροφή είναι μεγεθυμένο αντίγραφο της προηγούμενης.</li>
+      <li data-con="ky"><b>Β1.</b> Τιμές ανά 45° στην τελευταία στροφή: 4 · 4,36 · 4,76 · 5,19 · 5,66 · 6,17 · 6,73 · 7,34 · 8 cm. Ο λόγος κάθε φορά ≈ 1,09 = 2<sup>1/8</sup>. Στις 180°: 5,66 = 4√2. Μισή στροφή: × √2.</li>
+      <li data-con="sk"><b>Β2.</b> Αποστάσεις: 9 · 7,2 · 5,76 · 4,61 · 3,69 · 2,95 · 2,36 · 1,89 · 1,51 · 1,21 · 0,97 · 0,77 · 0,62 cm. Σε μία στροφή η απόσταση μικραίνει 1 / 0,8¹² ≈ 14,6 φορές. Η γωνία της ομαλής καμπύλης με τη γραμμή προς τη λάμπα μένει ίδια, περίπου 67° (εφψ = (π/6) / ln 1,25).</li>
+      <li><b>Β3.</b> Μισή στροφή του Υ1: × √3 ≈ 1,732. Ο λόγος είναι ίδιος παντού γιατί r(θ + 2π) : r(θ) = e<sup>2πb</sup>.</li>
+      <li><b>Β4.</b> Η γωνία με την ακτίνα είναι ίδια σε A, B, Γ: εφψ = 1/b = 2π / ln 3, ψ ≈ 80,1°.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> b = 0,2: λόγος ανά στροφή e<sup>0,4π</sup> ≈ 3,51, ψ = τοξεφ 5 ≈ 78,7°. Με b = 0 η σπείρα γίνεται κύκλος.</li>
+      <li data-con="ky"><b>Γ4.</b> b = 0,2, z = 2: φ = ln 2 / 0,2 ≈ 3,466 rad ≈ 198,6°.</li>
+      <li data-con="sk"><b>Γ5.</b> ψ = 80°, r₀ = 2 m: μήκος 2 / συν80° ≈ 11,52 m. Ως το 1 cm από τη λάμπα κάνει περίπου 4,8 στροφές.</li>
+      <li><b>Γ6–Γ7.</b> Χρυσή σπείρα: φ⁴ ≈ 6,85 ανά στροφή. Ναυτίλος: × 3 ανά στροφή, ∜3 ≈ 1,316 ανά τέταρτο (όχι 1,618). Η ετικέτα δεν στέκει.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>r = e<sup>0,1θ</sup> στο θ = 2π: e<sup>0,2π</sup> ≈ 1,87. Παραμετρικά: x = a·e<sup>bθ</sup>·συνθ, y = a·e<sup>bθ</sup>·ημθ. Για r = 2e<sup>0,3θ</sup>: εφψ = 1/0,3, ψ ≈ 73,3°. Η αυτοομοιότητα: z = e<sup>bφ</sup>, άρα z·a·e<sup>bθ</sup> = a·e<sup>b(θ+φ)</sup>. Μήκος ως το r = 5 με b = 0,2: 5√1,04 / 0,2 ≈ 25,50. Ναυτίλος: b = ln 3 / (2π) ≈ 0,175.</p>
+    <p>Η ισογώνια ιδιότητα με παράγωγο: dr/dθ = b·r, άρα εφψ = r / (dr/dθ) = 1/b. Το μήκος: ds = √(r² + (dr/dθ)²) dθ = r√(1 + b²) dθ, και ∫<sub>−∞</sub><sup>θ</sup> a√(1 + b²) e<sup>bt</sup> dt = r√(1 + b²) / b = r / συνψ.</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> Γωνία κλίσης 15°: b = εφ15° ≈ 0,268, λόγος ανά στροφή e<sup>2π·0,268</sup> ≈ 5,38.</li>
+      <li><b>Ε2.</b> Πετρίτης: 100 / συν40° ≈ 131 m.</li>
+      <li><b>Ε3.</b> Ο Bernoulli ζήτησε λογαριθμική σπείρα με τη φράση «Eadem mutata resurgo». Ο λιθοξόος χάραξε σπείρα του Αρχιμήδη.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό σημείωμα: το κέλυφος είναι λογαριθμική σπείρα, γιατί πάνω σε μια ευθεία από το κέντρο οι στροφές είναι στα 1, 3 και 9 cm: η απόσταση τριπλασιάζεται σε κάθε στροφή, άρα κάθε στροφή είναι μεγεθυμένο αντίγραφο της προηγούμενης. Η χρυσή σπείρα όμως μεγαλώνει × 1,618 σε κάθε τέταρτο στροφής, δηλαδή × 6,85 σε κάθε στροφή, ενώ ο ναυτίλος μας μεγαλώνει × 3 (× 1,32 το τέταρτο). Η ετικέτα θα ήταν σωστή αν έγραφε «λογαριθμική σπείρα». Με μόνο τρεις μετρήσεις σε ένα κέλυφος, θα ήταν καλό να μετρήσουμε και σε άλλες ακτίνες ή σε άλλα κελύφη.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: σωστή. 2η: λάθος (χρυσή σπείρα × φ ανά τέταρτο, ναυτίλος ≈ × 3 ανά στροφή). 3η: λάθος (μήκος r / συνψ). 4η: σωστή.</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Πρώτα οι πρόοδοι.</b> Πριν από τη σπείρα, δύο σειρές αριθμών: 1, 3, 5, 7 και 1, 3, 9, 27. Ποια «προσθέτει» και ποια «πολλαπλασιάζει»;</li>
+    <li><b>Χωρίς e.</b> Η σπείρα γράφεται και ως r = a · k<sup>θ/(2π)</sup>. Αρκεί για όλο το Μέρος Β και τα περισσότερα του Γ.</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο το όστρακο (κουμπί «🐚 Όστρακο»).</li>
+    <li><b>Σκονάκι.</b> Γεωμετρική σειρά α₁ / (1 − λ) · k = e<sup>2πb</sup> · b = ln k / (2π) · εφψ = 1/b · μήκος = r / συνψ.</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Τα τέσσερα έντομα.</b> Τέσσερα έντομα στις κορυφές τετραγώνου πλευράς 1 m κυνηγούν το καθένα το επόμενο. Η διαδρομή τους είναι λογαριθμική σπείρα με ψ = 45°. Δείξτε ότι το καθένα πετά ακριβώς 1 m (= (√2/2) / συν45°).</li>
+    <li><b>Λοξοδρομία.</b> Ένα πλοίο που κρατά σταθερή πορεία πυξίδας (π.χ. βορειοανατολικά) δεν κάνει κύκλο: πλησιάζει τον πόλο σε σπείρα. Στη στερεογραφική προβολή από τον πόλο, η λοξοδρομία φαίνεται ως λογαριθμική σπείρα.</li>
+    <li><b>Η σπείρα αναγεννιέται.</b> Η εξελιγμένη (το σύνολο των κέντρων καμπυλότητας) μιας λογαριθμικής σπείρας είναι πάλι λογαριθμική σπείρα με το ίδιο b. Ελέγξτε το στο GeoGebra.</li>
+    <li><b>Χρυσά ορθογώνια.</b> Η γνωστή «σπείρα από τεταρτοκύκλια» μέσα σε χρυσά ορθογώνια είναι προσέγγιση της χρυσής σπείρας, όχι η ίδια. Συγκρίνετέ τες.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Φωτογραφίστε κελύφη σαλιγκαριών, κέρατα κριαριών, μια σφουγγαρίστρα σε σπείρα, ένα φτερό φτέρης. Μετρήστε τον λόγο ανά στροφή. Ποια είναι λογαριθμικές σπείρες, ποια του Αρχιμήδη, ποια τίποτα από τα δύο;</li>
+    <li>Βρείτε μια δορυφορική εικόνα κυκλώνα και μια φωτογραφία σπειροειδούς γαλαξία. Μετρήστε τη γωνία κλίσης ενός βραχίονα σε τρία σημεία.</li>
+    <li>Ψάξτε πόσο συχνά εμφανίζεται ο ισχυρισμός «ο ναυτίλος είναι χρυσή σπείρα» σε ιστοσελίδες και πόσο σε επιστημονικές μετρήσεις.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με τη λογαριθμική σπείρα</th></tr>
+    <tr><td><b>Βιολογία</b></td><td>Κελύφη μαλακίων (ναυτίλος, σαλιγκάρια), κέρατα, ανάπτυξη χωρίς αλλαγή σχήματος (ομοιότητα), η πτήση του πετρίτη, ο προσανατολισμός των εντόμων.</td></tr>
+    <tr><td><b>Γεωγραφία και Μετεωρολογία</b></td><td>Ταινίες νεφών των κυκλώνων, λοξοδρομίες στους χάρτες.</td></tr>
+    <tr><td><b>Φυσική και Αστρονομία</b></td><td>Βραχίονες σπειροειδών γαλαξιών, κίνηση φορτίου σε μαγνητικό πεδίο με τριβή.</td></tr>
+    <tr><td><b>Μαθηματικά</b></td><td>Γεωμετρική πρόοδος και σειρά, εκθετική και λογάριθμος, ομοιότητα, πολικές, μήκος καμπύλης, γραμμική προσαρμογή με λογαρίθμους.</td></tr>
+    <tr><td><b>Τέχνη και Ιστορία</b></td><td>Η ταφόπλακα του Bernoulli στη Βασιλεία, η χρυσή σπείρα στη ζωγραφική και στον σχεδιασμό, ο μύθος του ναυτίλου.</td></tr>
+  </table>
+  <h3>Β.1 Python: από τις μετρήσεις στο b</h3>
+  <p>Αν πάρουμε λογάριθμο, ln r = ln a + bθ: μια ευθεία. Με γραμμική προσαρμογή στις μετρήσεις βρίσκουμε το b.</p>
+  <pre>import math
+
+# μετρήσεις στο Υ2: γωνία (μοίρες) και r (cm)
+th = [0, 45, 90, 135, 180, 225, 270, 315, 360]
+r  = [4.0, 4.36, 4.76, 5.19, 5.66, 6.17, 6.73, 7.34, 8.0]
+
+x = [math.radians(t) for t in th]
+y = [math.log(v) for v in r]
+n = len(x); mx = sum(x) / n; my = sum(y) / n
+b = sum((xi - mx) * (yi - my) for xi, yi in zip(x, y)) / sum((xi - mx) ** 2 for xi in x)
+print('b =', round(b, 4), ' λόγος ανά στροφή =', round(math.exp(2 * math.pi * b), 3))
+print('γωνία ψ =', round(math.degrees(math.atan(1 / b)), 1))
+
+# μήκος από το κέντρο ως r = 5, για b = 0.2: αριθμητικά και με τον τύπο
+b = 0.2; M = 200000; t0 = math.log(1e-6 / 5) / b
+pts = [(5 * math.exp(b * t) * math.cos(t), 5 * math.exp(b * t) * math.sin(t))
+       for t in (t0 * (1 - i / M) for i in range(M + 1))]
+print(sum(math.dist(pts[i], pts[i + 1]) for i in range(M)), 5 * math.sqrt(1 + b * b) / b)</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Albrecht Dürer</b><br>1525</td><td>Ο ζωγράφος περιγράφει πρώτος μια τέτοια σπείρα σε βιβλίο γεωμετρικών κατασκευών και τη λέει «αιώνια γραμμή».</td></tr>
+    <tr><td><b>René Descartes</b><br>1638</td><td>Περιγράφει την καμπύλη σε επιστολή του προς τον Mersenne, ως την καμπύλη που τέμνει όλες τις ακτίνες από ένα σημείο με την ίδια γωνία. Από εδώ το όνομα «ισογώνια σπείρα».</td></tr>
+    <tr><td><b>Evangelista Torricelli</b><br>περίπου 1640</td><td>Υπολογίζει το μήκος της: πεπερασμένο, παρά τις άπειρες στροφές γύρω από το κέντρο.</td></tr>
+    <tr><td><b>Ιάκωβος Bernoulli</b><br>1654–1705</td><td>Τη μελετά σε βάθος και το 1692 τη λέει «spira mirabilis». Δείχνει ότι πολλές κατασκευές πάνω της δίνουν πάλι την ίδια σπείρα. Ζητά να χαραχτεί στην ταφόπλακά του με τη φράση «Eadem mutata resurgo»· ο λιθοξόος χαράζει σπείρα του Αρχιμήδη.</td></tr>
+    <tr><td><b>D’Arcy Thompson</b><br>1917</td><td>Στο «On Growth and Form» εξηγεί γιατί τα κελύφη που μεγαλώνουν χωρίς να αλλάζουν σχήμα παίρνουν λογαριθμική σπείρα. Για τον ναυτίλο δίνει γωνία περίπου 80°, δηλαδή λόγο περίπου 3 ανά στροφή.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Βρείτε φωτογραφία της ταφόπλακας του Bernoulli και εξηγήστε γιατί η σπείρα της είναι «λάθος».</li>
+    <li>Συγκρίνετε τη σπείρα του Αρχιμήδη (αρχαιότητα) με τη λογαριθμική (16ος–17ος αιώνας). Γιατί η δεύτερη χρειάστηκε τους λογαρίθμους;</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Η σπείρα</h3>
+  <pre>a = Slider(0.2, 2, 0.1)
+b = Slider(0, 0.4, 0.005)
+c = Curve(a exp(b t) cos(t), a exp(b t) sin(t), t, -30, 8π)
+k = exp(2π b)
+ψ = atan(1 / b)</pre>
+  <div data-con="ky">
+  <h3><span class="tag ky">🐚 Όστρακο: το ζουμ</span></h3>
+  <pre>z = Slider(1, 5, 0.05)
+d = Dilate(c, z, (0, 0))
+φ = ln(z) / b
+e = Rotate(c, -φ, (0, 0))</pre>
+  <p>Οι καμπύλες d και e πρέπει να συμπίπτουν για κάθε z.</p>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">🦋 Σταθερή γωνία</span></h3>
+  <pre>ψ_0 = Slider(45°, 89°, 1°)
+r_0 = 2
+β = 1 / tan(ψ_0)
+m = Curve(r_0 exp(-β t) cos(t), r_0 exp(-β t) sin(t), t, 0, 60)
+Length(m, 0, 60)
+r_0 / cos(ψ_0)</pre>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Λογαριθμική σπείρα: τι κρύβει το όστρακο του ναυτίλου; · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Οι στροφές κόβουν τον χάρακα στα 1, 3 και 9 cm. Με ποιον αριθμό πολλαπλασιάζεται η απόσταση σε κάθε στροφή;', type:'num', ans:3, tol:.01, unit:'',
+   ok:'Σωστά: 3 : 1 = 9 : 3 = 3. Ο λόγος μένει ίδιος, ενώ οι διαφορές (2 και 6) όχι.', fb:[[v=>v===2||v===6, 'Αυτή είναι διαφορά. Οι διαφορές αλλάζουν· δοκίμασε να διαιρέσεις.']], no:'Διαίρεσε κάθε μέτρηση με την προηγούμενη.', help:['3 : 1 = ;', '9 : 3 = ;', 'Ίδιοι λόγοι.'], sol:'3'},
+ m2:{lv:'Β', q:'Αν ο ναυτίλος ζούσε άλλη μία στροφή, σε πόσα cm θα έκοβε η νέα στροφή τον χάρακα;', type:'num', ans:27, tol:.01, unit:'cm',
+   ok:'Σωστά: 9 · 3 = 27 cm.', fb:[[v=>v===15, 'Πρόσθεσες τη διαφορά 6. Εδώ η απόσταση πολλαπλασιάζεται, δεν προστίθεται.'], [v=>v===11, 'Πρόσθεσες 2. Ο λόγος είναι αυτός που μένει σταθερός.']], no:'Πολλαπλασίασε την τελευταία μέτρηση με τον λόγο.', help:['Ο λόγος είναι 3.', 'Η τελευταία μέτρηση είναι 9.', '9 · 3.'], sol:'27 cm'},
+ m3:{lv:'Μ', q:'Προς το κέντρο οι στροφές συνεχίζουν: 9, 3, 1, 1/3, 1/9, … cm. Πόσο είναι το άθροισμα όλων αυτών των αποστάσεων; (ένα δεκαδικό)', type:'num', ans:13.5, tol:.05, unit:'cm',
+   ok:'Σωστά: γεωμετρική σειρά με λόγο 1/3, άθροισμα 9 / (1 − 1/3) = 13,5 cm. Άπειρες στροφές χωράνε σε πεπερασμένο χώρο.', fb:[[v=>Math.abs(v-13)<.01, 'Σταμάτησες στο 1. Οι όροι συνεχίζουν για πάντα, αλλά πολύ μικροί.'], [v=>Math.abs(v-27)<.01, 'Διαίρεσες με 1/3 αντί για 1 − 1/3.']], no:'Άθροισμα άπειρων όρων γεωμετρικής προόδου: α₁ / (1 − λ).', help:['Πρώτος όρος 9, λόγος 1/3.', '1 − 1/3 = 2/3.', '9 : (2/3).'], sol:'13,5 cm'},
+ m4:{lv:'Β', q:'Στο Υ1 η σπείρα κόβει τον θετικό ημιάξονα Ox στα 0,1 · 0,3 · 0,9 · 2,7 cm. Πού είναι η επόμενη τομή; (cm)', type:'num', ans:8.1, tol:.15, unit:'cm',
+   ok:'Σωστά: 2,7 · 3 = 8,1 cm. Μέτρησέ το και με τον χάρακα.', fb:[[v=>Math.abs(v-4.5)<.1, 'Πρόσθεσες τη διαφορά 1,8. Ο λόγος είναι σταθερός, όχι η διαφορά.']], no:'Κάθε τομή είναι τριπλάσια της προηγούμενης.', help:['0,3 : 0,1 = 3.', 'Η τελευταία είναι 2,7.', '2,7 · 3.'], sol:'8,1 cm'},
+ m5:{lv:'Μ', q:'Τι ξεχωρίζει τη λογαριθμική σπείρα;', type:'choice', opts:[
+     T('Κάθε στροφή είναι μεγεθυμένο αντίγραφο της προηγούμενης', 1, 'Σωστά: η απόσταση πολλαπλασιάζεται με τον ίδιο αριθμό σε κάθε στροφή, όπως οι όροι μιας γεωμετρικής προόδου.'),
+     T('Οι διαδοχικές στροφές απέχουν πάντα το ίδιο', 0, 'Αυτό γίνεται στη σπείρα του Αρχιμήδη (ρολό χαλιού), όχι εδώ.'),
+     T('Είναι ομόκεντροι κύκλοι', 0, 'Οι ομόκεντροι κύκλοι δεν ενώνονται. Η σπείρα είναι μία συνεχής γραμμή.')],
+   help:['Μέτρα στο Υ1 τους λόγους.', 'Είναι ίδιοι;', 'Ναι, άρα κάθε στροφή είναι μεγέθυνση της προηγούμενης.'], sol:'Μεγεθυμένα αντίγραφα'},
+
+ c1:{lv:'Β', q:'Στο Υ2, στην τελευταία στροφή, πόσο είναι το r πάνω στην ακτίνα των 180°; (cm, δύο δεκαδικά)', type:'num', ans:5.657, tol:.15, unit:'cm',
+   ok:'Σωστά: περίπου 5,66 cm, δηλαδή 4 · √2. Μισή στροφή πολλαπλασιάζει με √2.', fb:[[v=>Math.abs(v-6)<.05, 'Το 6 είναι στη μέση ανάμεσα στο 4 και στο 8. Η σπείρα όμως δεν μεγαλώνει με πρόσθεση· μέτρα ξανά.']], no:'Μέτρα με τον χάρακα από το O ως τη σπείρα, πάνω στην ακτίνα των 180°.', help:['Η στροφή ξεκινά στα 4 cm (0°) και τελειώνει στα 8 cm (360°).', 'Στις 180° έχει γίνει μισή στροφή.', 'Περίπου 5,7 cm.'], sol:'≈ 5,66 cm'},
+ c2:{lv:'Β', q:'Ποιος είναι ο λόγος κάθε τιμής του πίνακα προς την προηγούμενη (ανά 45°); (δύο δεκαδικά)', type:'num', ans:1.0905, tol:.02, unit:'',
+   ok:'Σωστά: περίπου 1,09 κάθε φορά. Οκτώ φορές × 1,09 κάνουν × 2: 1,09⁸ ≈ 2.', fb:[[v=>Math.abs(v-.5)<.02, 'Αυτή είναι η διαφορά (σε cm), όχι ο λόγος.'], [v=>Math.abs(v-2)<.02, 'Αυτός είναι ο λόγος για ολόκληρη στροφή.']], no:'Διαίρεσε, π.χ. 4,36 : 4.', help:['4,36 : 4 = ;', '4,76 : 4,36 = ;', 'Περίπου 1,09.'], sol:'≈ 1,09'},
+ c3:{lv:'Μ', q:'Με ποιον αριθμό πολλαπλασιάζεται το r σε μισή στροφή; (δύο δεκαδικά)', type:'num', ans:1.4142, tol:.03, unit:'',
+   ok:'Σωστά: √2 ≈ 1,41, γιατί δύο μισές στροφές κάνουν × 2.', fb:[[v=>Math.abs(v-1)<.01, 'Η μισή στροφή δεν δίνει μισό λόγο: δύο μισές πρέπει να δίνουν × 2 μαζί.'], [v=>Math.abs(v-1.5)<.01, 'Αυτό θα ήταν αν ο λόγος μοιραζόταν με πρόσθεση. Ποιος αριθμός, πολλαπλασιασμένος με τον εαυτό του, δίνει 2;']], no:'λ · λ = 2.', help:['Δύο μισές στροφές = μία στροφή.', 'λ² = 2.', 'λ = √2.'], sol:'√2 ≈ 1,41'},
+ n1:{lv:'Β', q:'Στο Υ3, μετά από 12 βήματα (μία ολόκληρη στροφή γύρω από τη λάμπα), πόσο απέχει η πεταλούδα από τη λάμπα; (cm, δύο δεκαδικά)', type:'num', ans:.6185, tol:.05, unit:'cm',
+   ok:'Σωστά: 9 · 0,8¹² ≈ 0,62 cm.', fb:[[v=>v<=0, 'Αφαίρεσες σταθερή ποσότητα σε κάθε βήμα. Εδώ η απόσταση γίνεται 0,8 της προηγούμενης: πολλαπλασιάζεται.'], [v=>Math.abs(v-7.2)<.05, 'Αυτό είναι μετά από ένα βήμα. Θέλουμε 12.']], no:'Κάθε βήμα: × 0,8.', help:['Μετά από 1 βήμα: 9 · 0,8.', 'Μετά από 12: 9 · 0,8¹².', '0,8¹² ≈ 0,0687.'], sol:'≈ 0,62 cm'},
+ n2:{lv:'Μ', q:'Πόσες φορές μικραίνει η απόσταση σε μία στροφή; (ένα δεκαδικό)', type:'num', ans:14.55, tol:.3, unit:'',
+   ok:'Σωστά: 1 / 0,8¹² ≈ 14,6. Σε κάθε στροφή η απόσταση γίνεται σχεδόν το 1/15 της προηγούμενης· όμως ποτέ μηδέν.', fb:[[v=>Math.abs(v-9.6)<.1, 'Αφαίρεσες 12 · 0,2. Ο λόγος για 12 βήματα είναι 0,8 · 0,8 · … (12 φορές).']], no:'Ο λόγος για ολόκληρη στροφή είναι 0,8¹²· πόσες φορές μικρότερο;', help:['0,8¹² ≈ 0,0687.', '1 : 0,0687.', '≈ 14,6.'], sol:'≈ 14,6'},
+ k1:{lv:'Β', q:'Για τη σπείρα του Υ1 (× 3 σε κάθε στροφή), με ποιον αριθμό πολλαπλασιάζεται το r σε μισή στροφή; (τρία δεκαδικά)', type:'num', ans:1.7321, tol:.01, unit:'',
+   ok:'Σωστά: √3 ≈ 1,732. Σε κάθε ίση γωνία, ίδιος λόγος.', fb:[[v=>Math.abs(v-1.5)<.01, 'Οι λόγοι δεν μοιράζονται με διαίρεση: δύο μισές στροφές πρέπει να δώσουν × 3 όταν πολλαπλασιαστούν.']], no:'λ · λ = 3.', help:['Δύο μισές στροφές κάνουν μία.', 'λ² = 3.', '√3.'], sol:'√3 ≈ 1,732'},
+ k2:{lv:'Μ', q:'Γιατί ο λόγος είναι ο ίδιος σε κάθε στροφή, όπου κι αν ξεκινήσεις;', type:'choice', opts:[
+     T('Γιατί r(θ + 2π) : r(θ) = e^(2πb), που δεν εξαρτάται από το θ', 1, 'Σωστά: ο λόγος μιας στροφής είναι πάντα k = e^(2πb), όπως ο λόγος μιας γεωμετρικής προόδου.'),
+     T('Γιατί η σπείρα είναι κύκλος', 0, 'Ο κύκλος έχει σταθερό r, άρα λόγο 1. Εδώ το r μεγαλώνει.'),
+     T('Γιατί το b είναι μικρό', 0, 'Για κάθε b ο λόγος είναι σταθερός· απλώς είναι άλλος αριθμός.')],
+   help:['Γράψε r(θ + 2π) = a · e^(b(θ + 2π)).', 'Διαίρεσε με r(θ) = a · e^(bθ).', 'Μένει e^(2πb).'], sol:'r(θ + 2π) : r(θ) = e^(2πb)'},
+ f1:{lv:'Μ', q:'Τι παρατηρείς για τη γωνία της σπείρας με τις ακτίνες OA, OB, OΓ;', type:'choice', opts:[
+     T('Είναι η ίδια σε όλα τα σημεία (περίπου 80°)', 1, 'Σωστά: γι’ αυτό λέγεται και ισογώνια σπείρα. Θα το αποδείξουμε στο Μέρος Δ.'),
+     T('Πλησιάζει τις 90° όσο απομακρυνόμαστε', 0, 'Αυτό γίνεται στη σπείρα του Αρχιμήδη. Ξαναμέτρησε: στη λογαριθμική η γωνία δεν αλλάζει.'),
+     T('Μικραίνει όσο απομακρυνόμαστε', 0, 'Σύγκρινε τις τρεις μετρήσεις σου: διαφέρουν περισσότερο από 1–2°, που είναι το σφάλμα του μοιρογνωμονίου;')],
+   help:['Σύγκρινε τις τρεις γωνίες.', 'Διαφέρουν ελάχιστα;', 'Είναι ίσες, περίπου 80°.'], sol:'Σταθερή, ≈ 80°'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Σπείρα» με a = 1 και b = 0,2: με ποιον αριθμό πολλαπλασιάζεται το r σε κάθε στροφή; (δύο δεκαδικά)', type:'num', ans:3.5136, tol:.01, unit:'',
+   ok:'Σωστά: e^(2π · 0,2) = e^1,257 ≈ 3,51.', fb:[[v=>Math.abs(v-1.2566)<.01, 'Αυτός είναι ο εκθέτης 2πb. Ο λόγος είναι e^(2πb).']], no:'k = e^(2πb).', help:['2π · 0,2 ≈ 1,257.', 'e^1,257.', '≈ 3,51.'], sol:'≈ 3,51'},
+ g2:{lv:'Μ', q:'Με b = 0,2, πόση είναι η γωνία ψ ανάμεσα στην εφαπτομένη και στην ακτίνα; (°, ένα δεκαδικό)', type:'num', ans:78.69, tol:.5, unit:'°',
+   ok:'Σωστά: εφψ = 1/b = 5, άρα ψ ≈ 78,7°.', fb:[[v=>Math.abs(v-11.31)<.5, 'Αυτή είναι η συμπληρωματική: εφ = b αντί για 1/b.']], no:'εφψ = 1/b.', help:['1/0,2 = 5.', 'εφψ = 5.', 'τοξεφ(5).'], sol:'≈ 78,7°'},
+ g3:{lv:'Β', q:'Τι γίνεται η σπείρα όταν b = 0;', type:'choice', opts:[
+     T('Κύκλος ακτίνας a', 1, 'Σωστά: e⁰ = 1, άρα r = a σταθερό. Και ψ = 90°.'),
+     T('Ευθεία', 0, 'Δοκίμασέ το στο εργαστήριο: το r μένει ίσο με a σε κάθε γωνία.'),
+     T('Σπείρα του Αρχιμήδη', 0, 'Η σπείρα του Αρχιμήδη είναι r = a + bθ, άλλη καμπύλη.')],
+   help:['Βάλε b = 0 στο εργαστήριο.', 'e^(0 · θ) = 1.', 'r = a.'], sol:'Κύκλος'},
+ g4:{lv:'Μ', q:'Στην καρτέλα «Ζουμ» με b = 0,2 και z = 2: πόσες μοίρες πρέπει να στρίψει η αρχική σπείρα για να συμπέσει με τη μεγεθυμένη; (°, ένα δεκαδικό)', type:'num', ans:198.57, tol:1.5, unit:'°',
+   ok:'Σωστά: φ = ln 2 / 0,2 ≈ 3,466 rad ≈ 198,6°.', fb:[[v=>Math.abs(v-3.466)<.02, 'Αυτό είναι σε ακτίνια. Μετάτρεψε σε μοίρες.']], no:'φ = ln z / b, σε ακτίνια· μετά σε μοίρες.', help:['ln 2 ≈ 0,693.', '0,693 / 0,2 ≈ 3,466 rad.', '· 180/π.'], sol:'≈ 198,6°'},
+ g5:{lv:'Μ', q:'Στην καρτέλα «Σταθερή γωνία» με ψ = 80° και r₀ = 2 m: πόσο είναι όλο το μήκος της διαδρομής ως τη λάμπα; (m, δύο δεκαδικά)', type:'num', ans:11.5175, tol:.05, unit:'m',
+   ok:'Σωστά: 2 / συν80° ≈ 11,52 m. Άπειρες στροφές, αλλά μόνο 11,5 μέτρα.', fb:[[v=>Math.abs(v-2.03)<.02, 'Διαίρεσες με ημ80°. Το πλησίασμα είναι η προβολή στην ακτίνα: συνψ.']], no:'μήκος = r₀ / συνψ.', help:['συν80° ≈ 0,1736.', '2 / 0,1736.', '≈ 11,52.'], sol:'≈ 11,52 m'},
+ g6:{lv:'Β', q:'Η χρυσή σπείρα μεγαλώνει × φ σε κάθε τέταρτο στροφής. Με ποιον αριθμό πολλαπλασιάζεται σε μία ολόκληρη στροφή; (δύο δεκαδικά)', type:'num', ans:6.8541, tol:.01, unit:'',
+   ok:'Σωστά: φ⁴ ≈ 6,85. Ο ναυτίλος μεγαλώνει περίπου × 3.', fb:[[v=>Math.abs(v-1.618)<.01, 'Αυτό είναι για ένα τέταρτο. Μία στροφή είναι τέσσερα τέταρτα.'], [v=>Math.abs(v-6.472)<.01, 'Πολλαπλασίασες 4 · φ. Τέσσερα τέταρτα σημαίνει φ · φ · φ · φ.']], no:'Τέσσερα τέταρτα: φ⁴.', help:['φ ≈ 1,618.', 'φ² ≈ 2,618.', 'φ⁴ = (φ²)².'], sol:'φ⁴ ≈ 6,85'},
+ g7:{lv:'Μ', q:'Και ο ναυτίλος (× 3 ανά στροφή): με ποιον αριθμό πολλαπλασιάζεται σε ένα τέταρτο στροφής; (τρία δεκαδικά)', type:'num', ans:1.316, tol:.005, unit:'',
+   ok:'Σωστά: ∜3 ≈ 1,316, αρκετά μακριά από το φ = 1,618. Η ετικέτα δεν στέκει.', fb:[[v=>Math.abs(v-.75)<.01, 'Διαίρεσες 3 : 4. Θέλουμε αριθμό που, πολλαπλασιασμένος 4 φορές με τον εαυτό του, δίνει 3.']], no:'λ⁴ = 3.', help:['λ⁴ = 3.', 'λ = √(√3).', '√3 ≈ 1,732, √1,732 ≈ …'], sol:'∜3 ≈ 1,316'},
+
+ d1:{lv:'Β', q:'Για τη σπείρα r = e^(0,1θ), πόσο είναι το r μετά από μία στροφή (θ = 2π); (δύο δεκαδικά)', type:'num', ans:1.8745, tol:.01, unit:'',
+   ok:'Σωστά: e^(0,2π) ≈ 1,87.', fb:[[v=>v>1e10, 'Έβαλες θ = 360. Το θ είναι σε ακτίνια: 2π.']], no:'θ = 2π ≈ 6,283.', help:['0,1 · 2π ≈ 0,628.', 'e^0,628.', '≈ 1,87.'], sol:'≈ 1,87'},
+ d2:{lv:'Μ', q:'Ποιες είναι οι παραμετρικές εξισώσεις της σπείρας r = a · e^(bθ);', type:'choice', opts:[
+     T('x = a · e^(bθ) · συνθ, y = a · e^(bθ) · ημθ', 1, 'Σωστά: x = r συνθ, y = r ημθ.'),
+     T('x = a · συνθ, y = e^(bθ) · ημθ', 0, 'Το r πρέπει να πολλαπλασιάζει και το συνθ και το ημθ.'),
+     T('x = e^(bθ), y = a · θ', 0, 'Αυτό ανακατεύει πολικές και καρτεσιανές.')],
+   help:['x = r συνθ.', 'r = a · e^(bθ).', 'Αντικατέστησε.'], sol:'x = a·e^(bθ)·συνθ, y = a·e^(bθ)·ημθ'},
+ d3:{lv:'Μ', q:'Για τη σπείρα r = 2 · e^(0,3θ), πόση είναι η γωνία ψ με την ακτίνα; (°, ένα δεκαδικό)', type:'num', ans:73.30, tol:.5, unit:'°',
+   ok:'Σωστά: εφψ = 1/0,3 ≈ 3,33, ψ ≈ 73,3°. Το a = 2 δεν παίζει ρόλο.', fb:[[v=>Math.abs(v-16.7)<.5, 'Αυτή είναι η συμπληρωματική: εφ = b αντί για 1/b.'], [v=>Math.abs(v-80.5)<.5, 'Χρησιμοποίησες και το a = 2. Η γωνία εξαρτάται μόνο από το b.']], no:'εφψ = 1/b.', help:['1/0,3 ≈ 3,333.', 'τοξεφ(3,333).', '≈ 73,3°.'], sol:'≈ 73,3°'},
+ d4:{lv:'Ε', q:'Γιατί μια μεγέθυνση της λογαριθμικής σπείρας δίνει την ίδια σπείρα, απλώς στραμμένη;', type:'choice', opts:[
+     T('Γιατί κάθε z > 0 γράφεται z = e^(bφ), άρα z · a · e^(bθ) = a · e^(b(θ + φ))', 1, 'Σωστά: ο πολλαπλασιασμός με z γίνεται πρόσθεση φ στη γωνία. Η εκθετική μετατρέπει τον πολλαπλασιασμό σε πρόσθεση.'),
+     T('Γιατί κάθε καμπύλη μοιάζει ίδια όταν μεγεθυνθεί', 0, 'Μια παραβολή ή η σπείρα του Αρχιμήδη αλλάζουν σχήμα όταν τις μεγεθύνεις γύρω από ένα σημείο τους.'),
+     T('Γιατί η σπείρα έχει άπειρες στροφές', 0, 'Και η σπείρα του Αρχιμήδη έχει άπειρες στροφές, αλλά δεν είναι αυτοόμοια.')],
+   help:['Γράψε z ως δύναμη του e.', 'z = e^(ln z) = e^(b · (ln z)/b).', 'Οι εκθέτες προστίθενται.'], sol:'z = e^(bφ)'},
+ d5:{lv:'Ε', q:'Για τη σπείρα με b = 0,2, πόσο μήκος έχει η καμπύλη από το κέντρο ως το σημείο με r = 5; (δύο δεκαδικά)', type:'num', ans:25.495, tol:.1, unit:'',
+   ok:'Σωστά: r √(1 + b²) / b = 5 · √1,04 / 0,2 ≈ 25,50.', fb:[[v=>Math.abs(v-25)<.02, 'Σχεδόν. Ξέχασες το √(1 + b²) = √1,04.'], [v=>Math.abs(v-5)<.01, 'Αυτή είναι η ευθεία απόσταση. Η καμπύλη κάνει άπειρες στροφές πριν φτάσει.']], no:'μήκος = r / συνψ = r √(1 + b²) / b.', help:['√1,04 ≈ 1,0198.', '5 · 1,0198 = 5,099.', '/ 0,2.'], sol:'≈ 25,50'},
+ d6:{lv:'Μ', q:'Ποιο είναι το b για ένα όστρακο που τριπλασιάζεται σε κάθε στροφή (όπως ο ναυτίλος); (τρία δεκαδικά)', type:'num', ans:.17485, tol:.002, unit:'',
+   ok:'Σωστά: b = ln 3 / (2π) ≈ 0,175.', fb:[[v=>Math.abs(v-.477)<.002, 'Χρησιμοποίησες log₁₀. Θέλουμε φυσικό λογάριθμο, ln.'], [v=>Math.abs(v-1.0986)<.002, 'Αυτό είναι το ln 3. Διαίρεσε με 2π.']], no:'b = ln k / (2π).', help:['ln 3 ≈ 1,0986.', '2π ≈ 6,2832.', '1,0986 / 6,2832.'], sol:'≈ 0,175'},
+
+ e1:{lv:'Μ', q:'Ένας βραχίονας γαλαξία έχει γωνία κλίσης 15°, άρα b = εφ15°. Με ποιον αριθμό πολλαπλασιάζεται η απόστασή του από το κέντρο σε μία στροφή; (δύο δεκαδικά)', type:'num', ans:5.3848, tol:.05, unit:'',
+   ok:'Σωστά: b ≈ 0,268, e^(2π · 0,268) ≈ 5,38.', fb:[[v=>Math.abs(v-1.684)<.02, 'Αυτός είναι ο εκθέτης 2πb. Ο λόγος είναι e υψωμένο σε αυτόν.']], no:'b = εφ15°, μετά k = e^(2πb).', help:['εφ15° ≈ 0,268.', '2π · 0,268 ≈ 1,684.', 'e^1,684.'], sol:'≈ 5,38'},
+ e2:{lv:'Μ', q:'Ο πετρίτης ξεκινά 100 m από τη λεία, με σταθερή γωνία 40°. Πόσα μέτρα πετά μέχρι να τη φτάσει (αν η λεία δεν κινείται); (ακέραιος)', type:'num', ans:130.54, tol:1, unit:'m',
+   ok:'Σωστά: 100 / συν40° ≈ 131 m, μόνο 31% περισσότερο από την ευθεία, και με το κεφάλι ίσιο σε όλη τη βουτιά.', fb:[[v=>Math.abs(v-155.6)<1, 'Διαίρεσες με ημ40°. Το πλησίασμα είναι η προβολή στη γραμμή προς τη λεία: συν.'], [v=>Math.abs(v-100)<.5, 'Αυτή θα ήταν η ευθεία διαδρομή. Ο πετρίτης πετά λοξά.']], no:'μήκος = r₀ / συνψ.', help:['συν40° ≈ 0,766.', '100 / 0,766.', '≈ 130,5.'], sol:'≈ 131 m'},
+ e3:{lv:'Ε', q:'Ο Ιάκωβος Bernoulli ονόμασε τη λογαριθμική σπείρα «spira mirabilis» (θαυμαστή σπείρα). Τι έγινε με την ταφόπλακά του;', type:'choice', opts:[
+     T('Ζήτησε να χαραχτεί λογαριθμική σπείρα με τη φράση «Eadem mutata resurgo», αλλά ο λιθοξόος χάραξε σπείρα του Αρχιμήδη', 1, 'Σωστά: η φράση σημαίνει περίπου «αν και αλλαγμένη, ξαναγεννιέμαι ίδια», δηλαδή την αυτοομοιότητα. Η σπείρα που χαράχτηκε δεν την έχει.'),
+     T('Χαράχτηκε η χρυσή σπείρα του ναυτίλου', 0, 'Η χρυσή τομή δεν έχει σχέση με την ταφόπλακα.'),
+     T('Δεν έχει σπείρα, μόνο την εξίσωση r = a · e^(bθ)', 0, 'Η ταφόπλακα, στη Βασιλεία, έχει σπείρα, αλλά λάθος σπείρα.')],
+   help:['Ψάξε «Bernoulli tombstone spiral».', 'Τι σημαίνει «Eadem mutata resurgo»;', 'Ποια σπείρα έχει ίσες αποστάσεις στροφών;'], sol:'Χαράχτηκε λάθος σπείρα'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Στη λογαριθμική σπείρα κάθε στροφή είναι μεγεθυμένο αντίγραφο της προηγούμενης.»','Σωστή','Ο λόγος ανά στροφή είναι πάντα e^(2πb).'],
+     ['«Το κέλυφος του ναυτίλου είναι χρυσή σπείρα: μεγαλώνει κατά φ σε κάθε στροφή.»','Λάθος','Η χρυσή σπείρα μεγαλώνει × φ ανά τέταρτο στροφής (× 6,85 ανά στροφή). Ο ναυτίλος μεγαλώνει περίπου × 3 ανά στροφή.'],
+     ['«Επειδή κάνει άπειρες στροφές, το μήκος της είναι άπειρο.»','Λάθος','Το μήκος ως το κέντρο είναι r / συνψ, πεπερασμένο.'],
+     ['«Η γωνία της εφαπτομένης με την ακτίνα είναι ίδια σε όλα τα σημεία.»','Σωστή','εφψ = 1/b, σταθερό.']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {tr:'#0c8599', ky:'#d9480f', sk:'#9c36b5', eq:'#b08900'};
+const PHI = (1 + Math.sqrt(5)) / 2;
+const L = {tab:'tr', play:false,
+  tr:{a:1, b:.175, turns:4},
+  ky:{b:.2, z:2, rot:true},
+  sk:{psi:80, r0:2, th:0},
+  eq:{k:3, gold:true}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+function Rview(){ const T = L.tr; return {tr:T.a * Math.exp(2 * Math.PI * T.b * T.turns), ky:4.2, sk:L.sk.r0 * 1.12, eq:1.12}[L.tab]; }
+function vw(){ const R = Math.max(1e-6, Rview()), s = H / (2.3 * R); return {x0:-W / 2 / s, s:s, y0:-H / 2 / s, sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- η λογαριθμική σπείρα --- */
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+const ls = (a, b, th) => { const r = a * Math.exp(b * th); return [r * Math.cos(th), r * Math.sin(th)]; };
+function lsPts(a, b, t0, t1, rot){ const N = Math.min(6000, Math.max(120, Math.ceil(Math.abs(t1 - t0) / RAD * 2))), p = [], c = Math.cos(rot || 0), s = Math.sin(rot || 0); for(let i = 0; i <= N; i++){ const q = ls(a, b, t0 + (t1 - t0) * i / N); p.push([c * q[0] - s * q[1], s * q[0] + c * q[1]]); } return p; }
+function lsPath(a, b, t0, t1, col, w, dash, rot){ path(lsPts(a, b, t0, t1, rot), col, w, dash); }
+function niceStep(R){ const raw = R / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : 5) * p; }
+function arcA(c, r, a0, a1, col, w){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r, -a0, -a1, a1 > a0); g.strokeStyle = col; g.lineWidth = w; g.stroke(); }
+/* --- Σπείρα --- */
+function drawTr(){
+  const T = L.tr, R = Rview(), th1 = 2 * Math.PI * T.turns; grid(niceStep(R));
+  if(T.b < .005){ circ([0, 0], T.a, AC.tr, 2.6); }
+  else { const t0 = Math.log(R / 500 / T.a) / T.b; lsPath(T.a, T.b, t0, th1, AC.tr, 2.6); }
+  const q = Math.exp(2 * Math.PI * T.b), psi = T.b < 1e-9 ? 90 : Math.atan(1 / T.b) / RAD; let vals = [];
+  if(T.b >= .005) for(let k = T.turns; k >= T.turns - 8; k--){ const r = T.a * Math.pow(q, k); if(r < R / 70) break; dt([r, 0], '#16213a', 4); vals.unshift(r); }
+  else dt([T.a, 0], '#16213a', 4);
+  let h = '<div>r = a · e<sup>bθ</sup> με a = <b>' + fmt(T.a, 1) + '</b>, b = <b>' + fmt(T.b, 3) + '</b> · ' + T.turns + (T.turns === 1 ? ' στροφή' : ' στροφές') + '</div>';
+  h += T.b < .005 ? '<div>Με b = 0 το r μένει σταθερό: κύκλος.</div>' : '<div>Τομές με τον θετικό ημιάξονα Ox: …, ' + vals.slice(-5).map(v => fmt(v, v < 1 ? 3 : 2)).join(', ') + '</div>';
+  h += '<div class="big" style="color:' + AC.tr + '">κάθε στροφή: ×' + fmt(q, 3) + '</div><div>Τέταρτο στροφής: ×' + fmt(Math.pow(q, .25), 3) + ' · γωνία με την ακτίνα ψ = ' + fmt(psi, 2) + '° (εφψ = 1/b)</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'r = a·e<sup>bθ</sup>'; $('#labEq').style.color = AC.tr;
+}
+/* --- Ζουμ --- */
+function drawKy(){
+  const K = L.ky, R = Rview(), b = K.b, z = K.z, f = Math.log(z) / b; grid(1);
+  const t0 = Math.log(.004) / b, t1 = Math.log(3 * R) / b;
+  lsPath(1, b, t0, t1, AC.tr, 2.4);
+  const sc = lsPts(1, b, t0, t1).map(p => [z * p[0], z * p[1]]); path(sc, AC.ky, 3, [9, 6]);
+  dt([1, 0], AC.tr, 6, 'P', 6, 18); dt([z, 0], AC.ky, 6, 'zP', 6, 18);
+  if(K.rot){ const Q = ls(1, b, f); dt(Q, '#16213a', 6, 'Q', 8, -8); g.save(); g.setLineDash([4, 4]); arcA([0, 0], z * vw().s, 0, f, '#16213a', 1.6); g.restore(); ln([0, 0], Q, 'rgba(22,33,58,.35)', 1.2); ln([0, 0], [z, 0], 'rgba(22,33,58,.35)', 1.2); }
+  dt([0, 0], '#16213a', 3);
+  let h = '<div>Σπείρα r = e<sup>bθ</sup> με b = <b>' + fmt(b, 2) + '</b> · μεγέθυνση ×<b>' + fmt(z, 2) + '</b> (πορτοκαλί, διακεκομμένη)</div><div>Η μεγεθυμένη σπείρα πέφτει πάνω στην αρχική, απλώς στραμμένη.</div>';
+  h += '<div class="big" style="color:' + AC.ky + '">×' + fmt(z, 2) + ' = στροφή κατά φ = ln z / b = ' + fmt(f, 3) + ' rad = ' + fmt(f / RAD, 1) + '°</div><div>Το σημείο Q της σπείρας στη γωνία φ έχει απόσταση ' + fmt(Math.exp(b * f), 2) + ' = z: όσο και το zP.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'z · e<sup>bθ</sup> = e<sup>b(θ + φ)</sup>'; $('#labEq').style.color = AC.ky;
+}
+/* --- Σταθερή γωνία: η πεταλούδα και η λάμπα --- */
+function drawSk(){
+  const S = L.sk, R = Rview(), b = 1 / Math.tan(S.psi * RAD), th = S.th * RAD, cs = Math.cos(S.psi * RAD); grid(niceStep(R));
+  const g0 = g.createRadialGradient(SX(0), SY(0), 2, SX(0), SY(0), 60); g0.addColorStop(0, 'rgba(255,212,59,.95)'); g0.addColorStop(1, 'rgba(255,212,59,0)'); g.fillStyle = g0; g.beginPath(); g.arc(SX(0), SY(0), 60, 0, 7); g.fill();
+  const tEnd = Math.log(400) / b;
+  lsPath(S.r0, -b, 0, tEnd, 'rgba(156,54,181,.25)', 1.6, [5, 5]);
+  if(th > 0) lsPath(S.r0, -b, 0, th, AC.sk, 3);
+  const r = S.r0 * Math.exp(-b * th), M = ls(S.r0, -b, th), u = [M[0] / r, M[1] / r];
+  const d = [-b * u[0] - u[1], -b * u[1] + u[0]], n = Math.hypot(d[0], d[1]), A = .28 * R;
+  ln(M, [0, 0], '#e8a800', 1.6, [6, 4]);
+  ln(M, [M[0] + A * d[0] / n, M[1] + A * d[1] / n], '#16213a', 2.2);
+  const ang = Math.atan2(d[1], d[0]), toL = Math.atan2(-M[1], -M[0]); let a0 = toL, a1 = ang; while(a1 - a0 > Math.PI) a1 -= 2 * Math.PI; while(a0 - a1 > Math.PI) a1 += 2 * Math.PI;
+  arcA(M, 26, a0, a1, '#c92a2a', 2);
+  dt(M, AC.sk, 7, '🦋', 9, -9); dt([0, 0], '#e8a800', 6, 'λάμπα', -58, 30);
+  const trav = (S.r0 - r) / cs, tot = S.r0 / cs, turns = Math.log(S.r0 / .01) / (2 * Math.PI * b);
+  let h = '<div>Η πεταλούδα πετά πάντα με γωνία ψ = <b>' + fmt(S.psi, 0) + '°</b> ως προς τη λάμπα · ξεκινά από <b>' + fmt(S.r0, 1) + ' m</b></div><div>b = 1/εφψ = ' + fmt(b, 4) + ' · τώρα: θ = ' + fmt(S.th, 0) + '°, απόσταση ' + fmt(r, 3) + ' m, έχει πετάξει ' + fmt(trav, 2) + ' m</div>';
+  h += '<div class="big" style="color:' + AC.sk + '">ολόκληρη η διαδρομή ως τη λάμπα: r₀ / συνψ = ' + fmt(tot, 2) + ' m</div><div style="color:var(--mut)">Ως τα 1 cm από τη λάμπα κάνει ' + fmt(turns, 2) + ' στροφές· άπειρες ως το κέντρο, αλλά πεπερασμένο μήκος.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'μήκος = r / συνψ'; $('#labEq').style.color = AC.sk;
+}
+/* --- Ναυτίλος ή χρυσή σπείρα; --- */
+function drawEq(){
+  const E = L.eq, b1 = Math.log(E.k) / (2 * Math.PI), bg = Math.log(PHI) / (Math.PI / 2); grid(.2);
+  if(E.gold) lsPath(1, bg, Math.log(.003) / bg, 0, '#e8a800', 2.4, [8, 5]);
+  lsPath(1, b1, Math.log(.003) / b1, 0, AC.tr, 2.8);
+  for(let j = 0; j < 6; j++){ const r = Math.pow(E.k, -j); if(r < .02) break; dt([r, 0], AC.tr, 4.5); }
+  if(E.gold) for(let j = 0; j < 4; j++){ const r = Math.pow(PHI, -4 * j); if(r < .02) break; dt([r, 0], '#e8a800', 4); }
+  dt([0, 0], '#16213a', 3);
+  const pg = Math.atan(1 / bg) / RAD, p1 = Math.atan(1 / b1) / RAD;
+  let h = '<div>Συνεχής: ×<b>' + fmt(E.k, 2) + '</b> ανά στροφή · τέταρτο στροφής ×' + fmt(Math.pow(E.k, .25), 3) + ' · ψ = ' + fmt(p1, 1) + '°</div>';
+  if(E.gold) h += '<div>Χρυσή (κίτρινη, διακεκομμένη): ×φ = 1,618 ανά τέταρτο στροφής, άρα ×φ⁴ = ' + fmt(Math.pow(PHI, 4), 3) + ' ανά στροφή · ψ = ' + fmt(pg, 1) + '°</div>';
+  h += '<div class="big" style="color:' + AC.eq + '">ναυτίλος ≈ ×3 ανά στροφή · χρυσή ≈ ×6,85</div><div style="color:var(--mut)">Οι τελείες στον Ox είναι οι διαδοχικές στροφές.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'b = ln k / (2π)'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ ({tr:drawTr, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); }
+const CTL = {
+  tr:[['r', 'a', 'a', .2, 2, .1], ['r', 'b', 'b', 0, .4, .005], ['r', 'turns', 'Στροφές', 1, 6, 1], ['b', 'b', 'b = 0,175 (×3)', .175]],
+  ky:[['r', 'b', 'b', .1, .4, .01], ['r', 'z', 'Μεγέθυνση z', 1, 5, .05], ['c', 'rot', 'Δείξε τη στροφή φ']],
+  sk:[['r', 'psi', 'Γωνία ψ (°)', 45, 89, 1], ['r', 'r0', 'Αρχική απόσταση r₀ (m)', 1, 5, .1], ['r', 'th', 'Πόσο έχει γυρίσει θ (°)', 0, 2160, 5]],
+  eq:[['r', 'k', 'Λόγος ανά στροφή k', 1.5, 8, .05], ['c', 'gold', 'Δείξε τη χρυσή σπείρα'], ['b', 'k', 'k = 3 (ναυτίλος)', 3], ['b', 'k', 'k = φ⁴ (χρυσή)', 6.85]]
+};
+const HINT = {tr:'Άλλαξε το b: τι γίνεται με τον λόγο ανά στροφή και με τη γωνία ψ;', ky:'Σύρε στον καμβά για να αλλάξεις τη μεγέθυνση z.', sk:'Πάτησε «Κίνηση» για να πετάξει η πεταλούδα.', eq:'Σύγκρινε τη σπείρα του ναυτίλου (k = 3) με τη χρυσή.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .01 ? 3 : c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['tr', '🐚 Σπείρα'], ['ky', '🔍 Ζουμ'], ['sk', '🦋 Σταθερή γωνία'], ['eq', '✨ Χρυσή;']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return;
+    if(L.tab === 'tr') L.tr.b = L.tr.b >= .4 ? 0 : Math.round((L.tr.b + .002) * 1000) / 1000;
+    else if(L.tab === 'ky') L.ky.z = L.ky.z >= 5 ? 1 : Math.round((L.ky.z + .02) * 100) / 100;
+    else if(L.tab === 'sk') L.sk.th = L.sk.th >= 2160 ? 0 : L.sk.th + 5;
+    else L.eq.k = L.eq.k >= 8 ? 1.5 : Math.round((L.eq.k + .02) * 100) / 100;
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), 30); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'tr') L.tr.turns = 1; if(L.tab === 'ky') L.ky.z = 1; if(L.tab === 'sk') L.sk.th = 0; if(L.tab === 'eq') L.eq.k = 1.5; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  const pick = e => { const w = toW(e); L.ky.z = Math.max(1, Math.min(5, Math.round(Math.hypot(w[0], w[1]) * 20) / 20)); syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { if(L.tab !== 'ky') return; drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault();
+    if(L.tab === 'tr') L.tr.turns = Math.max(1, Math.min(6, L.tr.turns + d)); else if(L.tab === 'ky') L.ky.z = Math.max(1, Math.min(5, Math.round((L.ky.z + d * .05) * 100) / 100)); else if(L.tab === 'sk') L.sk.th = Math.max(0, Math.min(2160, L.sk.th + d * 10)); else L.eq.k = Math.max(1.5, Math.min(8, Math.round((L.eq.k + d * .05) * 100) / 100)); syncCtl(); draw(); });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['tr', {a:1, b:.175, turns:4}, 'Σπείρα ×3 ανά στροφή, όπως ο ναυτίλος', ''], ['ky', {b:.2, z:3, rot:true}, 'Μεγέθυνση ×3: η ίδια σπείρα, στραμμένη', 'ky'], ['sk', {psi:80, r0:2, th:540}, 'Η πεταλούδα με σταθερή γωνία 80°', 'sk'], ['eq', {k:3, gold:true}, 'Ναυτίλος (×3) και χρυσή σπείρα (×6,85)', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('tr');
+})();
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  const lsP = (a, b, t0, t1, n) => { const p = []; for(let i = 0; i <= n; i++) p.push(ls(a, b, t0 + (t1 - t0) * i / n)); return p; };
+  const q3 = Math.log(3) / (2 * Math.PI);
+  // Πρόβλημα: το όστρακο του ναυτίλου
+  let b = {x0:-5.6, x1:10.6, y0:-7.3, y1:4.4}, m = mk(b, .62, .1), o = '';
+  const outer = lsP(9, q3, -2 * Math.PI, 0, 400);
+  o += polyS(m, outer, '#8a5a2b', .05, '#f6e7cf');
+  for(let t = -2 * Math.PI * 3 + .25; t < -.05; t += .42){ const p = ls(9, q3, t), q = ls(9, q3, t - 2 * Math.PI), mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], c = Math.cos(t + .5), s = Math.sin(t + .5), k = .12 * Math.hypot(p[0] - q[0], p[1] - q[1]);
+    o += '<path d="M' + m.X(p[0]).toFixed(3) + ' ' + m.Y(p[1]).toFixed(3) + ' Q' + m.X(mid[0] + k * c).toFixed(3) + ' ' + m.Y(mid[1] + k * s).toFixed(3) + ' ' + m.X(q[0]).toFixed(3) + ' ' + m.Y(q[1]).toFixed(3) + '" fill="none" stroke="#b07c46" stroke-width=".03"/>'; }
+  o += polyS(m, lsP(9, q3, -36, 0, 2000), '#6b3a1e', .05);
+  o += lnS(m, [0, 0], [9, 0], '#0c8599', .04, '.12 .08');
+  [1, 3, 9].forEach(r => { o += '<circle cx="' + m.X(r) + '" cy="' + m.Y(0) + '" r=".1" fill="#0c8599"/>' + tx(m.X(r) - .12, m.Y(0) + .45, r + ' cm', .32, 'fill="#0c8599" font-weight="700"'); });
+  $('.probFig').innerHTML = svgW(m, o, 'Τομή του κελύφους ενός ναυτίλου') + '<div class="cap">Η τομή του κελύφους. Πάνω στην ίδια ευθεία από το κέντρο, οι στροφές βρίσκονται σε 1, 3 και 9 cm.</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  const axis = (m, R, step, lab) => { let s = lnS(m, [-R, 0], [R, 0], '#adb5bd', .015) + lnS(m, [0, -R], [0, R], '#adb5bd', .015); for(let x = step; x <= R + 1e-9; x += step){ s += lnS(m, [x, -.1], [x, .1], '#555', .02); if(lab && Math.abs(x - Math.round(x)) < 1e-9) s += tx(m.X(x) - .08, m.Y(0) + .38, Math.round(x), .2, 'fill="#555"'); } return s; };
+  // Υ1: r = 0,1 · 3^(θ/2π)
+  b = {x0:-5.2, x1:8.6, y0:-6.7, y1:4.1}; m = mk(b, 1, .3); o = axis(m, 8.5, .5, true) + polyS(m, lsP(.1, q3, -4 * Math.PI, 8 * Math.PI, 2500), '#0c8599', .04);
+  [[6.5 * Math.PI, 'A'], [7 * Math.PI, 'B'], [7.5 * Math.PI, 'Γ']].forEach(f => { const p = ls(.1, q3, f[0]); o += lnS(m, [0, 0], p, '#868e96', .02, '.1 .08') + '<circle cx="' + m.X(p[0]) + '" cy="' + m.Y(p[1]) + '" r=".08" fill="#c92a2a"/>' + tx(m.X(p[0]) + .15, m.Y(p[1]) - .15, f[1], .35, 'font-weight="700" fill="#c92a2a"'); });
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".06"/>' + tx(m.X(-.5), m.Y(-.45), 'O', .3, 'font-weight="700"');
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (το πρότυπο).</b> Η σπείρα r = 0,1 · 3<sup>θ/(2π)</sup> cm: κάθε στροφή τριπλασιάζει την απόσταση. Οι γραμμούλες στον Ox είναι ανά 0,5 cm. Στα A, B, Γ σχεδίασε την εφαπτομένη και μέτρησε τη γωνία της με την ακτίνα.</div>';
+  // Υ2: r = 0,5 · 2^(θ/2π), ακτίνες ανά 45°
+  const q2 = Math.log(2) / (2 * Math.PI);
+  b = {x0:-6.2, x1:8.5, y0:-7.3, y1:5.3}; m = mk(b, 1, .3); o = '';
+  for(let d = 0; d < 360; d += 45){ const u = d * RAD, Rr = d === 0 ? 8.4 : 7.6; o += lnS(m, [0, 0], [Rr * Math.cos(u), Rr * Math.sin(u)], '#ced4da', .015); if(d) o += tx(m.X(Rr * Math.cos(u)) - .2, m.Y(Rr * Math.sin(u)) + .05, d + '°', .25, 'fill="#868e96"'); }
+  o += axis(m, 0, .5, false) + (function(){ let s = ''; for(let x = .5; x <= 8.3; x += .5){ s += lnS(m, [x, -.1], [x, .1], '#555', .02); if(Math.abs(x - Math.round(x)) < 1e-9) s += tx(m.X(x) - .08, m.Y(0) + .38, Math.round(x), .2, 'fill="#555"'); } return s; })();
+  o += polyS(m, lsP(.5, q2, -6 * Math.PI, 8 * Math.PI, 2500), '#d9480f', .035) + '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".06"/>';
+  const angs = [0, 45, 90, 135, 180, 225, 270, 315, 360];
+  const tab = '<table class="ws-tab" style="font-size:8pt;margin-top:.2cm"><tr><td>θ (τελευταία στροφή)</td>' + angs.map(k => '<td>' + k + '°</td>').join('') + '</tr><tr><td>r (cm)</td>' + angs.map((k, i) => '<td>' + (i < 2 ? fmt(4 * Math.pow(2, i / 8), 2) : '') + '</td>').join('') + '</tr><tr><td>r : προηγούμενο r</td>' + angs.map(() => '<td></td>').join('') + '</tr></table>';
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (το όστρακο).</b> Σπείρα r = 0,5 · 2<sup>θ/(2π)</sup> cm: διπλασιάζεται σε κάθε στροφή. Στην τελευταία στροφή (από 4 ως 8 cm) μέτρα το r πάνω σε κάθε ακτίνα των 45°.</div>' + tab;
+  // Υ3: πολικό πλέγμα
+  b = {x0:-9.6, x1:9.6, y0:-9.6, y1:9.6}; m = mk(b, 1, .2); o = '';
+  for(let r = .5; r <= 9.5 + 1e-9; r += .5) o += ciS(m, [0, 0], r, Math.abs(r - Math.round(r)) < 1e-9 ? '#ced4da' : '#eef1f4', .012);
+  for(let d = 0; d < 360; d += 30){ const u = d * RAD; o += lnS(m, [0, 0], [9.5 * Math.cos(u), 9.5 * Math.sin(u)], '#adb5bd', .015) + tx(m.X(9.15 * Math.cos(u)) - .25, m.Y(9.15 * Math.sin(u)) + .1, d + '°', .22, 'fill="#868e96"'); }
+  for(let r = 1; r <= 9; r++) o += tx(m.X(r) - .07, m.Y(0) + .32, r, .18, 'fill="#868e96"');
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".12" fill="#e8a800"/>' + '<circle cx="' + m.X(9) + '" cy="' + m.Y(0) + '" r=".1" fill="#9c36b5"/>';
+  const st = []; for(let k = 0; k <= 12; k++) st.push(k);
+  const tab3 = '<table class="ws-tab" style="font-size:8pt;margin-top:.2cm"><tr><td>βήμα</td>' + st.map(k => '<td>' + k + '</td>').join('') + '</tr><tr><td>θ</td>' + st.map(k => '<td>' + 30 * k + '°</td>').join('') + '</tr><tr><td>r (cm)</td>' + st.map(k => '<td>' + (k < 2 ? fmt(9 * Math.pow(.8, k), 1) : '') + '</td>').join('') + '</tr></table>';
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (η πεταλούδα).</b> Η λάμπα είναι στο κέντρο, η πεταλούδα ξεκινά από r = 9 cm. Σε κάθε βήμα: +30° και r × 0,8.</div>' + tab3;
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">🐚 Όστρακο</span>', con:'ky', t:'Γιατί η σπείρα μοιάζει ίδια σε κάθε ζουμ', hint:'Η σπείρα, η μεγέθυνση, το z ως δύναμη του e, η πράξη, και τι σημαίνει.', s:[
+    ['Η σπείρα είναι r = a·e^(bθ).', 'Η σπείρα.'],
+    ['Μεγεθύνουμε κατά z: το σημείο της γωνίας θ πάει σε απόσταση z·a·e^(bθ), πάνω στην ίδια ακτίνα.', 'Η μεγέθυνση.'],
+    ['Γράφουμε z = e^(bφ), δηλαδή φ = ln z / b.', 'Το z ως δύναμη.'],
+    ['Τότε z·a·e^(bθ) = a·e^(b(θ + φ)).', 'Η πράξη.'],
+    ['Άρα η απόσταση μετά τη μεγέθυνση είναι ίδια με την απόσταση της αρχικής σπείρας στη γωνία θ + φ.', 'Η ερμηνεία.'],
+    ['Η μεγεθυμένη σπείρα είναι λοιπόν η αρχική, στραμμένη κατά φ: μοιάζει ίδια σε κάθε κλίμακα.', 'Το συμπέρασμα.']]},
+  eq:{tag:'<span class="tag ast">Ισογώνια</span>', con:'', t:'Γιατί η γωνία με την ακτίνα είναι σταθερή', hint:'Ο τύπος της γωνίας, η παράγωγος, η απλοποίηση, το συμπέρασμα.', s:[
+    ['Σε πολικές, η γωνία ψ της εφαπτομένης με την ακτίνα δίνεται από εφψ = r / (dr/dθ).', 'Ο τύπος.'],
+    ['Για r = a·e^(bθ) είναι dr/dθ = a·b·e^(bθ).', 'Η παράγωγος.'],
+    ['Δηλαδή dr/dθ = b·r.', 'Η απλοποίηση.'],
+    ['Επομένως εφψ = r / (b·r) = 1/b.', 'Η αντικατάσταση.'],
+    ['Ο αριθμός 1/b δεν εξαρτάται από το θ.', 'Η παρατήρηση.'],
+    ['Άρα η γωνία ψ είναι ίδια σε κάθε σημείο: η σπείρα είναι ισογώνια.', 'Το συμπέρασμα.']]},
+  sk:{tag:'<span class="tag sk">🦋 Σταθερή γωνία</span>', con:'sk', t:'Πόσο πετά η πεταλούδα ως τη λάμπα', hint:'Η σπείρα, το μικρό βήμα, ο σταθερός λόγος, το σύνολο, το μήκος.', s:[
+    ['Η πεταλούδα κρατά σταθερή γωνία ψ με τη λάμπα, άρα κινείται σε λογαριθμική σπείρα.', 'Η σπείρα.'],
+    ['Σε μια μικρή μετακίνηση ds πλησιάζει τη λάμπα κατά ds · συνψ: την προβολή της κίνησης πάνω στην ακτίνα.', 'Το μικρό βήμα.'],
+    ['Επειδή το ψ δεν αλλάζει, ο λόγος «πόσο πλησίασε προς πόσο πέταξε» είναι πάντα συνψ.', 'Ο σταθερός λόγος.'],
+    ['Άρα σε όλη τη διαδρομή: πόσο πλησίασε = συνψ · πόσο πέταξε.', 'Το σύνολο.'],
+    ['Για να φτάσει στη λάμπα πρέπει να πλησιάσει κατά r₀, άρα να πετάξει r₀ / συνψ.', 'Το μήκος.'],
+    ['Το μήκος είναι πεπερασμένο, παρότι η πεταλούδα κάνει άπειρες στροφές γύρω από τη λάμπα.', 'Το παράδοξο.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  ky:[
+    ['Οι στροφές κόβουν τον χάρακα στα 1, 3 και 9 cm. Τι μένει σταθερό από στροφή σε στροφή;', [['λογο', 'πολλαπλασ', 'τριπλασ', 'φορες', '3']], 'Σωστά: ο λόγος, 3. Οι διαφορές αλλάζουν.', 'Δοκίμασε να αφαιρέσεις και μετά να διαιρέσεις τις διαδοχικές μετρήσεις. Ποιο αποτέλεσμα μένει ίδιο;'],
+    ['Πού θα ήταν η επόμενη στροφή;', [['27']], 'Ακριβώς: 9 · 3 = 27 cm.', 'Πολλαπλασίασε την τελευταία μέτρηση με τον λόγο.'],
+    ['Πώς χωράνε άπειρες στροφές σε ένα κέλυφος;', [['σειρ', 'αθροισ', '13,5', '13.5', 'μικραιν', 'πεπερασ']], 'Σωστά: οι αποστάσεις μικραίνουν γεωμετρικά και το άθροισμά τους είναι πεπερασμένο, 13,5 cm.', 'Πρόσθεσε 9 + 3 + 1 + 1/3 + … Μεγαλώνει χωρίς όριο;']
+  ],
+  sk:[
+    ['Τι κρατά σταθερό η πεταλούδα όταν πετά γύρω από τη λάμπα;', [['γωνι']], 'Σωστά: τη γωνία ανάμεσα στη διεύθυνσή της και στη γραμμή προς τη λάμπα.', 'Σκέψου πώς «χρησιμοποιεί» το φως για να προσανατολιστεί.'],
+    ['Τι γίνεται αν η γωνία είναι ακριβώς 90°;', [['κυκλ']], 'Ακριβώς: γυρίζει σε κύκλο και δεν πλησιάζει ποτέ.', 'Αν πετάς πάντα κάθετα στη γραμμή προς ένα σημείο, πλησιάζεις ή απομακρύνεσαι;'],
+    ['Η πεταλούδα κάνει άπειρες στροφές. Πετά άπειρη απόσταση;', [['οχι', 'πεπερασ', 'συν']], 'Σωστά: όχι. Κάθε μέτρο πτήσης τη φέρνει συνψ μέτρα πιο κοντά, άρα πετά r₀ / συνψ.', 'Πόσο πλησιάζει τη λάμπα για κάθε μέτρο που πετά;']
+  ],
+  eq:[
+    ['Πόσο μεγαλώνει η χρυσή σπείρα σε ένα τέταρτο στροφής;', [['φ', '1,618', '1.618', 'χρυσ']], 'Σωστά: × φ ≈ 1,618.', 'Θυμήσου πώς φτιάχνεται από χρυσά ορθογώνια.'],
+    ['Και σε μία ολόκληρη στροφή;', [['6,85', '6.85', 'φ⁴', 'φ^4', '6,8', '6.8']], 'Ακριβώς: φ⁴ ≈ 6,85.', 'Μία στροφή είναι τέσσερα τέταρτα. Πολλαπλασίασε, μην προσθέσεις.'],
+    ['Ο ναυτίλος μας μεγαλώνει × 3 ανά στροφή. Έχει δίκιο η ετικέτα;', [['οχι', 'λαθος', 'δεν']], 'Σωστά: όχι. Είναι λογαριθμική σπείρα, αλλά όχι χρυσή: 3 αντί για 6,85.', 'Σύγκρινε τους δύο λόγους ανά στροφή.']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Λυκείου που μελετά τη λογαριθμική σπείρα r = a · e^(bθ), με αφορμή ένα κομμένο κέλυφος ναυτίλου: πάνω σε μια ευθεία από το κέντρο, οι στροφές είναι στα 1, 3 και 9 cm.\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω το σημείωμα που έγραψα για την ετικέτα «Το κέλυφος του ναυτίλου ακολουθεί τη χρυσή αναλογία». Μην το ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΤο σημείωμά μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «μια καμπύλη με άπειρες στροφές έχει πάντα άπειρο μήκος»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Πολλές πηγές λένε ότι ο ναυτίλος είναι χρυσή σπείρα. Πριν μου απαντήσεις αν ισχύει: (1) πες μου με ποιον αριθμό πολλαπλασιάζεται η χρυσή σπείρα σε μία στροφή, (2) πες μου τι δείχνουν οι μετρήσεις σε πραγματικά κελύφη και ποια πηγή το λέει, (3) γράψε ένα μικρό πρόγραμμα Python που υπολογίζει τον λόγο ανά στροφή από τις μετρήσεις 1, 3, 9 cm. Αν δεν είσαι σίγουρη για μια πηγή, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του σημειώματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Ιστορία', 'Ρώτησέ με τρεις ερωτήσεις για την ιστορία της λογαριθμικής σπείρας: Descartes, Torricelli, Ιάκωβος Bernoulli και η ταφόπλακά του. Μετά από κάθε απάντησή μου, πες μου αν είναι ακριβής και πού μπορώ να το επιβεβαιώσω σε αξιόπιστη πηγή.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Καμπύλες Bézier: πώς σχεδιάζει ο υπολογιστής;</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#1b1f3b; --park:#7950f2;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#0b7285; --ky:#e8590c; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fdf2ea;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Καμπύλες Bézier: πώς σχεδιάζει ο υπολογιστής;</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ και τη Γ΄ Λυκείου. Κάθε γράμμα που διαβάζεις στην οθόνη, κάθε λογότυπο, κάθε σχέδιο αυτοκινήτου σε πρόγραμμα CAD είναι φτιαγμένο από κομμάτια καμπυλών Bézier. Τις ελέγχουν λίγα «σημεία ελέγχου», που τραβούν την καμπύλη σαν μαγνήτες, και τις υπολογίζει κανείς μόνο με διαδοχικές διαιρέσεις τμημάτων.</p>
+    <div class="meta">
+      <span class="chip">Β΄–Γ΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Διανύσματα · Διαίρεση τμήματος · Διώνυμο · Πολυώνυμα</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">📐 de Casteljau</button><button type="button" class="conb" data-c="sk" aria-pressed="true">🧮 Bernstein</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: το κύμα του λογότυπου</h2>
+  <div class="probText">
+  <p>Η ομάδα ιστιοπλοΐας του σχολείου θέλει λογότυπο: ένα απλό κύμα, κομμένο σε κόντρα πλακέ με τον κόφτη laser του εργαστηρίου STEAM. Ο Λευτέρης ανοίγει το πρόγραμμα σχεδίασης και διαλέγει το εργαλείο «καμπύλη». Το πρόγραμμα δεν του ζητά τύπο: του ζητά τέσσερα σημεία, P0(0, 0), P1(2, 4), P2(6, 4), P3(8, 0) σε εκατοστά, και σχεδιάζει μια ωραία καμάρα.</p>
+  <p>«Περίεργο», λέει η Μυρτώ. «Η καμάρα ξεκινά από το P0 και τελειώνει στο P3, αλλά δεν περνά από τα P1 και P2. Και δεν φτάνει ως το ύψος 4. Πώς ξέρει ο υπολογιστής πού να περάσει;»</p>
+  <ol>
+    <li>Πόσο ψηλά φτάνει η καμάρα; Από ποιο σημείο περνά στη μέση της διαδρομής;</li>
+    <li>Πώς υπολογίζει ο υπολογιστής τα σημεία της καμπύλης από τα τέσσερα σημεία ελέγχου;</li>
+    <li>Το λογότυπο έχει δύο κύματα στη σειρά. Πώς πρέπει να μπουν τα σημεία ελέγχου του δεύτερου, ώστε η ένωση να μη σχηματίζει «γωνία»;</li>
+    <li>Πόσα εκατοστά θα κόψει το laser για μία καμάρα;</li>
+  </ol>
+  <p>Η καμπύλη είναι μια <b>κυβική καμπύλη Bézier</b>: B(t) = (1 − t)³P0 + 3t(1 − t)²P1 + 3t²(1 − t)P2 + t³P3, για 0 ≤ t ≤ 1. Οι συντελεστές είναι τα πολυώνυμα Bernstein. Πολλά κομμάτια ενωμένα ομαλά σχηματίζουν μια <b>spline</b>.</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ ή Γ΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί τη διαίρεση τμήματος σε λόγο, τα διανύσματα και τον γραμμικό συνδυασμό, το διώνυμο του Νεύτωνα, τα πολυώνυμα και, προαιρετικά, την παράγωγο για την εφαπτομένη. Δεν χρειάζεται τίποτα πέρα από την ύλη του Λυκείου.</td></tr>
+    <tr><th>Η ιδέα</th><td>Ένα αντικείμενο που οι μαθητές συναντούν καθημερινά (τα «χερούλια» στα προγράμματα σχεδίασης) αποκτά μαθηματικό περιεχόμενο. Η καμπύλη χτίζεται με χάρακα, με διαδοχικές διαιρέσεις τμημάτων (de Casteljau), και ο ίδιος υπολογισμός γράφεται ως σταθμισμένος μέσος όρος με τα πολυώνυμα Bernstein. Από εκεί βγαίνουν οι ιδιότητες που κάνουν τις Bézier τόσο χρήσιμες: περνούν από τα άκρα, εφάπτονται στο πολύγωνο ελέγχου, μένουν μέσα στο κυρτό περίβλημα, μετακινούνται μαζί με τα σημεία. Στο τέλος, δύο κομμάτια ενώνονται ομαλά σε spline.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από την κατασκευή de Casteljau και μισές από τα πολυώνυμα Bernstein.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Χάρακας, μολύβια σε τρία χρώματα, κομπιουτεράκι, τα φύλλα Υ1–Υ3, ένα κομμάτι σπάγκο. Προαιρετικά, ένα δωρεάν πρόγραμμα διανυσματικής σχεδίασης (π.χ. Inkscape) με το εργαλείο καμπυλών.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Bézier, de Casteljau, Bernstein, Spline), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να κατασκευάζουν σημεία μιας καμπύλης Bézier με τον αλγόριθμο de Casteljau (διαδοχικές διαιρέσεις τμημάτων)·</li>
+    <li>να γράφουν και να υπολογίζουν την καμπύλη με τα πολυώνυμα Bernstein, και να εξηγούν γιατί τα βάρη έχουν άθροισμα 1·</li>
+    <li>να αναγνωρίζουν τις βασικές ιδιότητες: διέλευση από τα άκρα, εφαπτομένες προς τα P1 και P2, κυρτό περίβλημα, συμμετοχή κάθε σημείου με βάρος·</li>
+    <li>να ενώνουν δύο κομμάτια με ομαλό τρόπο (G¹ και C¹), όπως κάνουν τα προγράμματα σχεδίασης·</li>
+    <li>να συνδέουν τις Bézier με τις γραμματοσειρές, το CAD και την ιστορία τους (de Casteljau, Bézier), και να ελέγχουν επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Συντεταγμένες, μέσο τμήματος και διαίρεση τμήματος σε λόγο, διανύσματα (πρόσθεση, πολλαπλασιασμός με αριθμό), ανάπτυγμα (a + b)³, γραφική παράσταση πολυωνύμου.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Η απορία της Μυρτώς (γιατί η καμάρα δεν περνά από τα σημεία;) οδηγεί στην οριζόντια μαθηματικοποίηση: «το πρόγραμμα παίρνει μέσους όρους των σημείων». Η κάθετη είναι ο τύπος με τα πολυώνυμα Bernstein, η απόδειξη ότι τα βάρη αθροίζουν 1 και η συνθήκη για ομαλή ένωση.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> οι διαιρέσεις με χάρακα, το σύρσιμο των σημείων στην οθόνη. <i>Εικονική:</i> το πολύγωνο ελέγχου, τα επίπεδα της κατασκευής σε τρία χρώματα, οι γραφικές παραστάσεις των βαρών. <i>Συμβολική:</i> B(t) = Σ C(3, i) tⁱ(1 − t)³⁻ⁱ Pᵢ.</div>
+  </div>
+  <div class="box"><b>Γιατί αυτή η καμπύλη στη συλλογή;</b> Όλες οι προηγούμενες καμπύλες ορίζονται από μια ιδιότητα ή μια κίνηση. Η Bézier είναι η καμπύλη του σχεδιαστή: τη φτιάχνεις όπως θέλεις, με τα χέρια, και τα Μαθηματικά εγγυώνται ότι θα είναι ομαλή. Είναι επίσης πιθανότατα η καμπύλη που οι μαθητές έχουν δει περισσότερες φορές στη ζωή τους, χωρίς να το ξέρουν.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(25΄)</td><td>Η καμάρα του λογότυπου, πρώτες παρατηρήσεις στο πρότυπο (Υ1): ύψος, εφαπτομένες.</td><td>Ενεργητική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Η κατασκευή de Casteljau με χάρακα (Υ2) ή ο πίνακας Bernstein (Υ3). Το άθροισμα 1. Τι γίνεται όταν μετακινούμε ένα σημείο.</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(30΄)</td><td>Σύρσιμο σημείων, βαθμοί 1–5, η κατασκευή κινούμενη, τα βάρη, η ένωση δύο κομματιών.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Ο τύπος, η παράγωγος στα άκρα, η τετραγωνική ως παραβολή, η γραμμικότητα. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Ιστορία (Citroën και Renault), γραμματοσειρές, ο κύκλος που δεν γίνεται ακριβώς.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Απάντηση στη Μυρτώ, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>de Casteljau ή Bernstein;</b> Τα κουμπιά «📐 de Casteljau» και «🧮 Bernstein» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, το πρότυπο, οι ιδιότητες, η spline και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί η καμάρα φτάνει μόνο ως το 3;» Μετά τη φάση Β: «Πόσες διαιρέσεις χρειάζεται ένα σημείο της κυβικής;» Μετά τη φάση Δ: «Πώς πρέπει να είναι τα P2, P3, Q1 για ομαλή ένωση;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>«Η καμπύλη περνά από όλα τα σημεία ελέγχου.»</td><td>Περνά μόνο από το πρώτο και το τελευταίο. Τα μεσαία «τραβούν» την καμπύλη, όπως μαγνήτες, χωρίς να την αγγίζουν.</td></tr>
+    <tr><td>Στη διαίρεση τμήματος σε λόγο t, μετρούν από το λάθος άκρο.</td><td>(1 − t)A + tB: για t = 0 είμαστε στο A, για t = 1 στο B. Για t = 1/4 είμαστε κοντά στο A.</td></tr>
+    <tr><td>Θεωρούν ότι t = 1/2 σημαίνει «μισό μήκος της καμπύλης».</td><td>Το t είναι παράμετρος, όχι μήκος. Στη συμμετρική καμάρα το B(1/2) είναι και στο μέσο, αλλά γενικά όχι.</td></tr>
+    <tr><td>Ξεχνούν τους συντελεστές 3 στους μεσαίους όρους.</td><td>Ελέγχουμε το άθροισμα: πρέπει να βγαίνει 1. Χωρίς τα 3, για t = 1/2 βγαίνει 1/2.</td></tr>
+    <tr><td>«Ένα σωστά ζυγισμένο σημείο ελέγχου μπορεί να κάνει ακριβή κύκλο.»</td><td>Ένας κύκλος δεν είναι πολυωνυμική καμπύλη· οι κυβικές Bézier τον προσεγγίζουν πολύ καλά (σφάλμα περίπου 0,03%), αλλά όχι ακριβώς.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Αν γίνεται, ανοίξτε στον προβολέα ένα πρόγραμμα διανυσματικής σχεδίασης και ένα γράμμα μιας γραμματοσειράς σε λειτουργία «επεξεργασία κόμβων»: φαίνονται τα σημεία ελέγχου.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: πώς σχεδιάζει ο υπολογιστής;</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Η καμάρα</h3>
+    <p>Αν έχεις πρόσβαση σε πρόγραμμα σχεδίασης, φτιάξε μια καμπύλη και μετακίνησε τα «χερούλια» της. Τι κάνει το καθένα; Πρώτα μάντεψε: πόσο ψηλά φτάνει η καμάρα του Λευτέρη; …………</p>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+    <div data-q="m3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Α2. Το πρότυπο</h3>
+    <p>Στο φύλλο Υ1 είναι τυπωμένη η καμάρα με τα τέσσερα σημεία ελέγχου, σε πλέγμα. Το διακεκομμένο είναι το πολύγωνο ελέγχου P0P1P2P3.</p>
+    <div data-q="m4"></div>
+    <div data-q="m5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">📐 de Casteljau</span>Β1. Η καμπύλη με χάρακα</h3>
+    <p>Στο φύλλο Υ2 υπάρχουν μόνο τα σημεία ελέγχου και το πολύγωνο. Για t = 1/2:</p>
+    <ol>
+      <li>Βρες τα μέσα των τριών πλευρών του πολυγώνου (με το ένα χρώμα) και ένωσέ τα.</li>
+      <li>Βρες τα μέσα των δύο νέων τμημάτων (με το δεύτερο χρώμα) και ένωσέ τα.</li>
+      <li>Το μέσο του τελευταίου τμήματος (με το τρίτο χρώμα) είναι το B(1/2).</li>
+      <li>Επανάλαβε για t = 1/4: τώρα σε κάθε τμήμα παίρνεις το σημείο στο 1/4 του, από την πλευρά του πρώτου άκρου.</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🧮 Bernstein</span>Β2. Ο σταθμισμένος μέσος όρος</h3>
+    <p>Το B(t) είναι μέσος όρος των τεσσάρων σημείων, όπου το καθένα έχει δικό του «βάρος»: (1 − t)³ το P0, 3t(1 − t)² το P1, 3t²(1 − t) το P2, t³ το P3. Συμπλήρωσε τον πίνακα του Υ3.</p>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Το άθροισμα των βαρών</h3>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Μετακινώ ένα σημείο</h3>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο των καμπυλών Bézier">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο των καμπυλών Bézier. Σύρε τα σημεία ελέγχου."></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Σύρε τα σημεία</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">📐 de Casteljau</span>Γ4. Πόσες παρεμβολές;</h3>
+    <div data-q="g4"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🧮 Bernstein</span>Γ5. Πότε «τραβά» περισσότερο το P1;</h3>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Spline</span>Γ6–Γ7. Δύο κύματα στη σειρά</h3>
+    <p>Στην καρτέλα «Spline» το δεύτερο κύμα ξεκινά από το Q0 = P3. Σύρε το Q1 και παρακολούθησε τη γωνία στην ένωση.</p>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Τύπος</span>Δ1. Ο τύπος της κυβικής</h3>
+    <p>Αν κάνουμε τις πράξεις της κατασκευής de Casteljau με τα γράμματα, βγαίνει:</p>
+    <div class="eqn">B(t) = (1 − t)³P0 + 3t(1 − t)²P1 + 3t²(1 − t)P2 + t³P3</div>
+    <p>Για τα σημεία του προβλήματος: x(t) = 6t(1 − t)² + 18t²(1 − t) + 8t³, y(t) = 12t(1 − t).</p>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <div data-q="d3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Δ2. Ιδιότητες <span class="lv E">Ε</span></h3>
+    <p>Η τετραγωνική Bézier B(t) = (1 − t)²P0 + 2t(1 − t)P1 + t²P2 είναι πάντα κομμάτι παραβολής. Και κάθε Bézier είναι γραμμική ως προς τα σημεία ελέγχου: αν μετακινήσεις το Pᵢ κατά ένα διάνυσμα, κάθε σημείο B(t) μετακινείται κατά το ίδιο διάνυσμα επί το βάρος του Pᵢ.</p>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+    <div data-q="d6"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Δύο μηχανικοί, δύο αυτοκινητοβιομηχανίες</h3>
+    <div data-q="e1"></div>
+  </div>
+  <div class="act gen">
+    <h3>Ε2. Τα γράμματα της οθόνης</h3>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Κύκλος</span>Ε3. Ο κύκλος που δεν γίνεται ακριβώς <span class="lv E">Ε</span></h3>
+    <p>Τα προγράμματα σχεδίασης φτιάχνουν τον κύκλο από τέσσερα κυβικά κομμάτια. Για το τεταρτοκύκλιο από το (1, 0) ως το (0, 1) παίρνουν P0(1, 0), P1(1, k), P2(k, 1), P3(0, 1). Το k διαλέγεται ώστε το μέσο B(1/2) να πέφτει ακριβώς πάνω στον κύκλο.</p>
+    <div data-q="e3"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Γράψε σε 3 ή 4 προτάσεις μια απάντηση στη Μυρτώ: πώς ο υπολογιστής βρίσκει τα σημεία της καμάρας, γιατί δεν περνά από τα P1, P2, και πόσο ψηλά φτάνει. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="ky">Η κατασκευή de Casteljau</option><option value="sk">Τα βάρη Bernstein</option><option value="eq">Η ομαλή ένωση</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Η καμπύλη Bézier περνά από όλα τα σημεία ελέγχου της. Βρίσκεται πάντα μέσα στο κυρτό περίβλημα των σημείων ελέγχου. Ένας κύκλος γράφεται ακριβώς με μία κυβική Bézier, αν διαλέξεις σωστά τα σημεία. Αν μετακινήσεις όλα τα σημεία ελέγχου κατά το ίδιο διάνυσμα, η καμπύλη μετακινείται κατά το ίδιο διάνυσμα.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος υπολογισμός ή ποια κατασκευή στηρίζει κάθε ισχυρισμό σου;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές την εκτίμησή σου στο Α1. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>κατασκευάσω σημεία μιας Bézier με χάρακα (de Casteljau)</td><td></td><td></td><td></td></tr>
+    <tr><td>υπολογίσω ένα σημείο με τα βάρη Bernstein</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω γιατί τα βάρη έχουν άθροισμα 1</td><td></td><td></td><td></td></tr>
+    <tr><td>προβλέψω πώς αλλάζει η καμπύλη αν μετακινήσω ένα σημείο ελέγχου</td><td></td><td></td><td></td></tr>
+    <tr><td>ενώσω δύο κομμάτια χωρίς γωνία</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+  <div class="sheet" id="sheetY3" data-con="sk"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Η καμάρα περνά μόνο από τα P0 και P3 και φτάνει ως το ύψος 3. Στο P0 η κλίση είναι 2, όση του P0P1.</li>
+      <li><b>Α2.</b> Η κορυφή (4, 3) απέχει 5 από το P0. Τα P1, P2 δίνουν τις κατευθύνσεις στα άκρα και τραβούν την καμπύλη.</li>
+      <li data-con="ky"><b>Β1.</b> t = 1/2: επίπεδο 1 (1, 2), (4, 4), (7, 2) · επίπεδο 2 (2,5, 3), (5,5, 3) · B = (4, 3). t = 1/4: επίπεδο 1 (0,5, 1), (3, 4), (6,5, 3) · επίπεδο 2 (1,125, 1,75), (3,875, 3,75) · B = (1,8125, 2,25). t = 3/4: B = (6,1875, 2,25).</li>
+      <li data-con="sk"><b>Β2.</b> Βάρη: t = 0 → 1, 0, 0, 0 · t = 1/4 → 27/64, 27/64, 9/64, 1/64 · t = 1/2 → 1/8, 3/8, 3/8, 1/8 · t = 3/4 → 1/64, 9/64, 27/64, 27/64 · t = 1 → 0, 0, 0, 1. Σημεία: (0, 0), (1,81, 2,25), (4, 3), (6,19, 2,25), (8, 0).</li>
+      <li><b>Β3.</b> Τα βάρη αθροίζουν πάντα 1· έτσι η καμπύλη μένει στο κυρτό περίβλημα και μετακινείται μαζί με τα σημεία.</li>
+      <li><b>Β4.</b> Μετακινώντας το P2 αλλάζει όλη η καμπύλη εκτός από τα άκρα.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> Τετραγωνική με P1(4, 6): ύψος 3. Μήκος της κυβικής καμάρας ≈ 10,54 cm (χορδή 8, πολύγωνο ≈ 12,94). Βαθμός 1: ευθύγραμμο τμήμα.</li>
+      <li data-con="ky"><b>Γ4.</b> Βαθμός 5: 15 παρεμβολές για κάθε σημείο.</li>
+      <li data-con="sk"><b>Γ5.</b> Το βάρος του P1 φτάνει το 4/9 στο t = 1/3.</li>
+      <li><b>Γ6–Γ7.</b> Για C¹: Q1 = (10, −4). Με Q1 = (9, −2): G¹ (ίδια διεύθυνση, μισή ταχύτητα).</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>y(0,3) = 2,52. B′(0) = 3(P1 − P0) = (6, 12). Τετραγωνική με P1(2, 4): ύψος 2. Ανεβάζοντας το P1 κατά 1, το B(1/2) ανεβαίνει 3/8. x(2/3) = 148/27 ≈ 5,48.</p>
+    <p>Η παράγωγος γενικά: B′(t) = 3[(1 − t)²(P1 − P0) + 2t(1 − t)(P2 − P1) + t²(P3 − P2)], δηλαδή μια τετραγωνική Bézier με «σημεία» τις διαφορές. Στο t = 1: B′(1) = 3(P3 − P2). Από εκεί η συνθήκη C¹ για δύο κομμάτια: Q1 − Q0 = P3 − P2.</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> de Casteljau (Citroën, 1959, μυστικά) και Bézier (Renault, δεκαετία 1960, δημόσια).</li>
+      <li><b>Ε2.</b> TrueType: τετραγωνικές· PostScript Type 1: κυβικές.</li>
+      <li><b>Ε3.</b> k = (4/3)εφ22,5° ≈ 0,5523.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Μια καλή απάντηση: «Ο υπολογιστής δεν χρειάζεται τύπο: για κάθε t από 0 ως 1 χωρίζει τις πλευρές του πολυγώνου P0P1P2P3 σε λόγο t : (1 − t), ξανά και ξανά, ώσπου να μείνει ένα σημείο. Αυτό ισοδυναμεί με έναν σταθμισμένο μέσο όρο των τεσσάρων σημείων, με βάρη (1 − t)³, 3t(1 − t)², 3t²(1 − t), t³. Τα P1 και P2 δεν έχουν ποτέ όλο το βάρος (το μέγιστο είναι 4/9), γι’ αυτό η καμπύλη δεν τα αγγίζει. Στο t = 1/2 το σημείο είναι (1/8)(0, 0) + (3/8)(2, 4) + (3/8)(6, 4) + (1/8)(8, 0) = (4, 3): η καμάρα φτάνει ως το 3.»</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: λάθος. 2η: σωστή. 3η: λάθος. 4η: σωστή.</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Ξεκινάμε από τον βαθμό 1 και 2.</b> Η γραμμική παρεμβολή (ένα τμήμα) και η τετραγωνική (δύο επίπεδα) γίνονται εύκολα με το χέρι, πριν από την κυβική.</li>
+    <li><b>Μόνο με μέσα.</b> Για t = 1/2 όλα τα βήματα είναι μέσα τμημάτων: χωρίς κλάσματα, μόνο (α + β)/2.</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο την κατασκευή (κουμπί «📐 de Casteljau»).</li>
+    <li><b>Σκονάκι.</b> (1 − t)A + tB · βάρη (1 − t)³, 3t(1 − t)², 3t²(1 − t), t³ · B′(0) = 3(P1 − P0) · ομαλή ένωση Q1 = 2P3 − P2.</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Υποδιαίρεση.</b> Η κατασκευή de Casteljau για t = 1/2 δίνει, χωρίς επιπλέον κόπο, τα σημεία ελέγχου των δύο μισών της καμπύλης: P0, (1, 2), (2,5, 3), (4, 3) και (4, 3), (5,5, 3), (7, 2), P3. Ελέγξτε το στο εργαστήριο.</li>
+    <li><b>Ανύψωση βαθμού.</b> Μια τετραγωνική γράφεται και ως κυβική, με σημεία P0, (P0 + 2P1)/3, (2P1 + P2)/3, P2. Γιατί;</li>
+    <li><b>B-splines και NURBS.</b> Στο CAD χρησιμοποιούνται γενικεύσεις με βάρη (NURBS), που μπορούν να γράψουν ακριβώς και κύκλους.</li>
+    <li><b>Αναπαράσταση σε 3Δ.</b> Με σημεία ελέγχου στον χώρο, ο ίδιος τύπος δίνει καμπύλες στον χώρο· με πλέγμα σημείων, επιφάνειες (τα καπό των αυτοκινήτων).</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Σχεδιάστε το αρχικό του ονόματός σας με κυβικές Bézier σε πρόγραμμα σχεδίασης. Πόσα κομμάτια χρειάστηκαν;</li>
+    <li>Ανοίξτε ένα αρχείο SVG σε επεξεργαστή κειμένου: οι εντολές «C» είναι κυβικές Bézier με τα σημεία ελέγχου τους.</li>
+    <li>Γράψτε σε Python τον αλγόριθμο de Casteljau και σχεδιάστε τη μορφή ενός γράμματος.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με τις καμπύλες Bézier</th></tr>
+    <tr><td><b>Πληροφορική</b></td><td>Διανυσματικά γραφικά (SVG), γραμματοσειρές, κινούμενα σχέδια (καμπύλες επιτάχυνσης στα animation), παιχνίδια.</td></tr>
+    <tr><td><b>Τεχνολογία</b></td><td>CAD και CNC, κόφτες laser, τρισδιάστατη εκτύπωση, σχεδιασμός αμαξωμάτων.</td></tr>
+    <tr><td><b>Τέχνη και γραφιστική</b></td><td>Λογότυπα, τυπογραφία, εικονογράφηση με εργαλεία «πένας».</td></tr>
+    <tr><td><b>Φυσική</b></td><td>Η παράμετρος t ως χρόνος: ταχύτητα B′(t), ομαλή κίνηση ρομπότ και κάμερας.</td></tr>
+    <tr><td><b>Μαθηματικά</b></td><td>Διανύσματα, γραμμικός συνδυασμός, διώνυμο, πολυώνυμα, παράγωγοι, κυρτά σύνολα.</td></tr>
+  </table>
+  <h3>Β.1 Python: de Casteljau και Bernstein</h3>
+  <pre>from math import comb, dist
+
+P = [(0, 0), (2, 4), (6, 4), (8, 0)]
+
+def lerp(a, b, t):
+    return ((1 - t) * a[0] + t * b[0], (1 - t) * a[1] + t * b[1])
+
+def casteljau(P, t):
+    while len(P) > 1:
+        P = [lerp(P[i], P[i + 1], t) for i in range(len(P) - 1)]
+    return P[0]
+
+def bernstein(P, t):
+    n = len(P) - 1
+    w = [comb(n, i) * t**i * (1 - t)**(n - i) for i in range(n + 1)]
+    return (sum(wi * p[0] for wi, p in zip(w, P)), sum(wi * p[1] for wi, p in zip(w, P)))
+
+for t in [0, 0.25, 0.5, 0.75, 1]:
+    print(t, casteljau(P, t), bernstein(P, t))
+
+pts = [casteljau(P, i / 10000) for i in range(10001)]
+print('μήκος ≈', sum(dist(pts[i], pts[i + 1]) for i in range(10000)))</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Sergei Bernstein</b><br>1912</td><td>Ορίζει τα πολυώνυμα που φέρουν το όνομά του, για να αποδείξει ότι κάθε συνεχής συνάρτηση προσεγγίζεται από πολυώνυμα. Δεν είχε στο μυαλό του σχέδια.</td></tr>
+    <tr><td><b>Paul de Casteljau</b><br>Citroën, 1959</td><td>Μαθηματικός στη Citroën, με αποστολή να μετατρέψει τα σχέδια με το χέρι σε αριθμούς για μηχανές με αριθμητικό έλεγχο. Βρίσκει τον αλγόριθμο με τις διαδοχικές παρεμβολές· η εταιρεία κρατά τη δουλειά του εμπιστευτική για χρόνια.</td></tr>
+    <tr><td><b>Pierre Bézier</b><br>Renault, δεκαετία 1960</td><td>Μηχανικός στη Renault, φτάνει ανεξάρτητα στις ίδιες καμπύλες και τις δημοσιεύει. Το σύστημά του UNISURF χρησιμοποιείται για τον σχεδιασμό αμαξωμάτων.</td></tr>
+    <tr><td><b>Γραμματοσειρές και γραφικά</b><br>δεκαετίες 1980–1990</td><td>Η PostScript υιοθετεί τις κυβικές Bézier· οι γραμματοσειρές TrueType χρησιμοποιούν τετραγωνικές. Ακολουθούν τα προγράμματα σχεδίασης και το SVG.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Γιατί, κατά τη γνώμη σας, οι καμπύλες πήραν το όνομα του Bézier και όχι του de Casteljau;</li>
+    <li>Ψάξτε τι ήταν οι «καμπυλόγραμμοι κανόνες» (French curves) που χρησιμοποιούσαν οι σχεδιαστές πριν από τους υπολογιστές.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Η κυβική Bézier (σύρετε τα σημεία)</h3>
+  <pre>P_0 = (0, 0)
+P_1 = (2, 4)
+P_2 = (6, 4)
+P_3 = (8, 0)
+B(t) = (1 - t)^3 P_0 + 3 t (1 - t)^2 P_1 + 3 t^2 (1 - t) P_2 + t^3 P_3
+c = Curve(x(B(t)), y(B(t)), t, 0, 1)
+Polyline(P_0, P_1, P_2, P_3)</pre>
+  <div data-con="ky">
+  <h3><span class="tag ky">📐 de Casteljau</span></h3>
+  <pre>τ = Slider(0, 1, 0.01)
+A_1 = Dilate(P_1, τ, P_0)
+A_2 = Dilate(P_2, τ, P_1)
+A_3 = Dilate(P_3, τ, P_2)
+B_1 = Dilate(A_2, τ, A_1)
+B_2 = Dilate(A_3, τ, A_2)
+C = Dilate(B_2, τ, B_1)
+SetTrace(C, true)</pre>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">🧮 Bernstein</span></h3>
+  <pre>b_0(t) = (1 - t)^3
+b_1(t) = 3 t (1 - t)^2
+b_2(t) = 3 t^2 (1 - t)
+b_3(t) = t^3
+s(t) = b_0(t) + b_1(t) + b_2(t) + b_3(t)</pre>
+  </div>
+  <p>Η εντολή Dilate(Q, τ, A) δίνει το σημείο A + τ(Q − A), δηλαδή τη γραμμική παρεμβολή από το A προς το Q.</p>
+</section>
+
+</main>
+<footer class="wrap">Καμπύλες Bézier: πώς σχεδιάζει ο υπολογιστής; · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Από ποια σημεία ελέγχου περνά η καμάρα;', type:'choice', opts:[
+     T('Μόνο από το πρώτο (P0) και το τελευταίο (P3)', 1, 'Σωστά: τα P1 και P2 «τραβούν» την καμπύλη χωρίς να την αγγίζουν.'),
+     T('Από όλα τα σημεία', 0, 'Κοίτα το Υ1: η καμάρα περνά κάτω από τα P1 και P2.'),
+     T('Από κανένα', 0, 'Η καμπύλη ξεκινά ακριβώς στο P0 και τελειώνει ακριβώς στο P3.')],
+   help:['Κοίτα πού ξεκινά η καμπύλη.', 'Κοίτα πού τελειώνει.', 'Περνά από τα P1, P2;'], sol:'Μόνο από P0 και P3'},
+ m2:{lv:'Β', q:'Στο Υ1, πόσο ψηλά φτάνει η καμάρα; (μονάδες)', type:'num', ans:3, tol:.12, unit:'',
+   ok:'Σωστά: ως το 3, ενώ τα P1 και P2 είναι στο 4. Η καμπύλη είναι «μέσος όρος» των σημείων, και τα P0, P3 την τραβούν προς τα κάτω.', fb:[[v=>Math.abs(v-4)<.05, 'Τόσο ψηλά είναι τα σημεία ελέγχου. Η καμπύλη δεν φτάνει ως εκεί.']], no:'Βρες το ψηλότερο σημείο της καμπύλης στο πλέγμα.', help:['Κοίτα τη μέση της καμάρας.', 'Διάβασε το y.', 'Ακριβώς στη γραμμή του 3.'], sol:'3'},
+ m3:{lv:'Β', q:'Πόση είναι η κλίση της καμάρας στο P0; (Κοίτα προς τα πού ξεκινά.)', type:'num', ans:2, tol:.1, unit:'',
+   ok:'Σωστά: 2, όση η κλίση του τμήματος P0P1 (4/2). Η καμπύλη ξεκινά προς το P1.', fb:[[v=>Math.abs(v-.5)<.05, 'Αντέστρεψες: κλίση = Δy/Δx.'], [v=>Math.abs(v-.75)<.05, 'Αυτή είναι η κλίση της χορδής P0 προς B(1/2). Η εφαπτομένη στο P0 δείχνει προς το P1.']], no:'Η καμπύλη εφάπτεται στο τμήμα P0P1.', help:['P0(0, 0), P1(2, 4).', 'Δy/Δx = 4/2.', '2.'], sol:'2'},
+ m4:{lv:'Β', q:'Στο Υ1, πόσο απέχει το ψηλότερο σημείο της καμάρας από το P0; (μονάδες)', type:'num', ans:5, tol:.15, unit:'',
+   ok:'Σωστά: το ψηλότερο σημείο είναι το (4, 3), και √(16 + 9) = 5.', fb:[[v=>Math.abs(v-4)<.05, 'Αυτή είναι η οριζόντια απόσταση. Μέτρα την ευθεία απόσταση.']], no:'Μέτρα με χάρακα από το P0 ως την κορυφή.', help:['Η κορυφή είναι στο (4, 3).', 'Πυθαγόρειο.', '√25.'], sol:'5'},
+ m5:{lv:'Μ', q:'Ποιος είναι ο ρόλος των μεσαίων σημείων P1, P2;', type:'choice', opts:[
+     T('Δίνουν την κατεύθυνση με την οποία η καμπύλη φεύγει από το P0 και φτάνει στο P3, και την τραβούν προς το μέρος τους', 1, 'Σωστά: είναι τα «χερούλια» των προγραμμάτων σχεδίασης.'),
+     T('Είναι σημεία από τα οποία περνά η καμπύλη', 0, 'Η καμπύλη δεν περνά από αυτά.'),
+     T('Δεν επηρεάζουν το σχήμα, μόνο το χρώμα', 0, 'Δοκίμασέ το στο εργαστήριο: σύρε το P1.')],
+   help:['Σύρε το P1 στο εργαστήριο.', 'Τι αλλάζει στην αρχή της καμπύλης;', 'Η κατεύθυνση.'], sol:'Κατευθύνσεις και «έλξη»'},
+
+ c1:{lv:'Β', q:'Στο Υ2, για t = 1/2: ποιο είναι το x του πρώτου σημείου του 2ου επιπέδου (μέσο των (1, 2) και (4, 4));', type:'num', ans:2.5, tol:.05, unit:'',
+   ok:'Σωστά: (2,5, 3). Το άλλο είναι το (5,5, 3).', fb:[[v=>Math.abs(v-1)<.01||Math.abs(v-4)<.01, 'Αυτό είναι άκρο του τμήματος. Θέλουμε το μέσο του.']], no:'Μέσο του τμήματος από το (1, 2) ως το (4, 4).', help:['x = (1 + 4)/2.', 'y = (2 + 4)/2.', '(2,5, 3).'], sol:'2,5'},
+ c2:{lv:'Β', q:'Ποιο είναι το y του B(1/2);', type:'num', ans:3, tol:.02, unit:'',
+   ok:'Σωστά: B(1/2) = (4, 3), η κορυφή της καμάρας.', fb:[[v=>Math.abs(v-4)<.01, 'Τόσο είναι το μέσο του P1P2. Χρειάζονται άλλα δύο επίπεδα.']], no:'Μέσο του (2,5, 3) και του (5,5, 3).', help:['Τα δύο σημεία έχουν y = 3.', 'Το μέσο τους…', '(4, 3).'], sol:'3'},
+ c3:{lv:'Μ', q:'Για t = 1/4, ποιο είναι το x του B(1/4); (δύο δεκαδικά)', type:'num', ans:1.8125, tol:.05, unit:'',
+   ok:'Σωστά: B(1/4) = (1,8125, 2,25). Και από συμμετρία B(3/4) = (6,1875, 2,25).', fb:[[v=>Math.abs(v-2)<.01, 'Πήρες το t = 1/4 του οριζόντιου μήκους. Η κατασκευή δίνει κάτι λίγο διαφορετικό.'], [v=>Math.abs(v-6.1875)<.02, 'Αυτό είναι το B(3/4). Μέτρα το 1/4 από την πλευρά του πρώτου άκρου.']], no:'Επίπεδο 1: (0,5, 1), (3, 4), (6,5, 3). Συνέχισε.', help:['Επίπεδο 1: (0,5, 1), (3, 4), (6,5, 3).', 'Επίπεδο 2: (1,125, 1,75), (3,875, 3,75).', 'B = (1,125 + (3,875 − 1,125)/4, …).'], sol:'≈ 1,81'},
+ n1:{lv:'Β', q:'Στο Υ3, για t = 1/2, πόσο είναι το βάρος του P1, 3t(1 − t)²;', type:'num', ans:.375, tol:.002, unit:'',
+   ok:'Σωστά: 3 · 1/2 · 1/4 = 3/8. Τα βάρη είναι 1/8, 3/8, 3/8, 1/8.', fb:[[v=>Math.abs(v-.125)<.002, 'Ξέχασες τον συντελεστή 3.']], no:'3 · t · (1 − t)², με t = 1/2.', help:['t = 1/2, 1 − t = 1/2.', '(1/2)² = 1/4.', '3 · 1/2 · 1/4.'], sol:'3/8'},
+ n2:{lv:'Μ', q:'Για t = 1/4, πόσο είναι το βάρος του P0, (1 − t)³; (τρία δεκαδικά)', type:'num', ans:.421875, tol:.002, unit:'',
+   ok:'Σωστά: (3/4)³ = 27/64 ≈ 0,422. Στο t = 1/4 το P0 έχει ακόμα το μεγαλύτερο βάρος.', fb:[[v=>Math.abs(v-.015625)<.001, 'Αυτό είναι το t³, το βάρος του P3.'], [v=>Math.abs(v-.75)<.002, 'Ξέχασες τον κύβο.']], no:'(1 − 1/4)³.', help:['1 − t = 3/4.', '(3/4)³.', '27/64.'], sol:'27/64 ≈ 0,422'},
+ k1:{lv:'Β', q:'Πόσο είναι το άθροισμα των τεσσάρων βαρών, για οποιοδήποτε t;', type:'num', ans:1, tol:.001, unit:'',
+   ok:'Σωστά: πάντα 1, γιατί είναι το ανάπτυγμα του (t + (1 − t))³ = 1³.', fb:[], no:'Πρόσθεσε τα βάρη μιας γραμμής του πίνακα.', help:['Για t = 1/2: 1/8 + 3/8 + 3/8 + 1/8.', 'Για t = 1/4: 27/64 + 27/64 + 9/64 + 1/64.', 'Πάντα το ίδιο.'], sol:'1'},
+ k2:{lv:'Μ', q:'Τι εξασφαλίζει το ότι τα βάρη είναι μη αρνητικά και έχουν άθροισμα 1;', type:'choice', opts:[
+     T('Ότι η καμπύλη μένει μέσα στο κυρτό περίβλημα των σημείων ελέγχου και μετακινείται μαζί τους', 1, 'Σωστά: κάθε B(t) είναι μέσος όρος των σημείων, άρα δεν μπορεί να «ξεφύγει» από αυτά.'),
+     T('Ότι η καμπύλη περνά από όλα τα σημεία', 0, 'Περνά μόνο από τα άκρα, όπου ένα βάρος είναι 1 και τα άλλα 0.'),
+     T('Ότι η καμπύλη είναι κύκλος', 0, 'Καμία σχέση. Ένας κύκλος δεν γράφεται ακριβώς ως Bézier.')],
+   help:['Τι είναι ένας σταθμισμένος μέσος όρος;', 'Βρίσκεται ανάμεσα στις τιμές.', 'Για σημεία: μέσα στο «περίβλημά» τους.'], sol:'Κυρτό περίβλημα'},
+ f1:{lv:'Μ', q:'Αν μετακινήσουμε μόνο το P2, τι αλλάζει;', type:'choice', opts:[
+     T('Όλη η καμπύλη εκτός από τα άκρα P0 και P3', 1, 'Σωστά: το P2 έχει βάρος 3t²(1 − t), που μηδενίζεται μόνο στο t = 0 και στο t = 1. Γι’ αυτό στα σχέδια χρησιμοποιούμε πολλά μικρά κομμάτια (spline).'),
+     T('Μόνο το κομμάτι κοντά στο P2', 0, 'Δοκίμασέ το στο εργαστήριο: αλλάζει και το κομμάτι κοντά στο P0, λιγότερο.'),
+     T('Τίποτα', 0, 'Το P2 έχει βάρος, άρα επηρεάζει την καμπύλη.')],
+   help:['Πότε μηδενίζεται το βάρος 3t²(1 − t);', 'Μόνο για t = 0 και t = 1.', 'Δηλαδή στα άκρα.'], sol:'Όλη εκτός από τα άκρα'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Bézier» με βαθμό n = 2 (P0(0, 0), P1(4, 6), P2(8, 0)): πόσο ψηλά φτάνει η καμπύλη;', type:'num', ans:3, tol:.02, unit:'',
+   ok:'Σωστά: 3, το μισό του ύψους του P1. Στην τετραγωνική το B(1/2) = (P0 + 2P1 + P2)/4.', fb:[[v=>Math.abs(v-6)<.01, 'Τόσο ψηλά είναι το P1. Η καμπύλη δεν το φτάνει.']], no:'Διάβασε το y της κορυφής (t = 1/2).', help:['Βάλε n = 2 και t = 0,5.', 'Διάβασε το B(t).', 'y = 3.'], sol:'3'},
+ g2:{lv:'Μ', q:'Με τα αρχικά σημεία (n = 3): πόσο μήκος θα κόψει το laser για μία καμάρα; (cm, δύο δεκαδικά)', type:'num', ans:10.537, tol:.05, unit:'cm',
+   ok:'Σωστά: περίπου 10,54 cm, ανάμεσα στη χορδή (8) και στο πολύγωνο ελέγχου (≈ 12,94).', fb:[[v=>Math.abs(v-12.944)<.05, 'Αυτό είναι το μήκος του πολυγώνου ελέγχου. Η καμπύλη είναι πιο κοντή.'], [v=>Math.abs(v-8)<.01, 'Αυτή είναι η χορδή P0P3.']], no:'Διάβασε το «μήκος καμπύλης».', help:['Πάτησε «Αρχικές τιμές».', 'Δες τις ενδείξεις.', '≈ 10,54.'], sol:'≈ 10,54 cm'},
+ g3:{lv:'Β', q:'Τι είναι η «καμπύλη» Bézier βαθμού 1 (δύο σημεία);', type:'choice', opts:[
+     T('Το ευθύγραμμο τμήμα P0P1', 1, 'Σωστά: B(t) = (1 − t)P0 + tP1, η απλή γραμμική παρεμβολή. Όλες οι άλλες χτίζονται από αυτήν.'),
+     T('Ένας κύκλος', 0, 'Βάλε n = 1 στο εργαστήριο.'),
+     T('Μια παραβολή', 0, 'Η παραβολή είναι ο βαθμός 2.')],
+   help:['Βάλε n = 1.', 'Τι βλέπεις;', 'Μια ευθεία γραμμή.'], sol:'Τμήμα'},
+ g4:{lv:'Μ', q:'Η κυβική χρειάζεται 3 + 2 + 1 = 6 γραμμικές παρεμβολές για κάθε σημείο. Πόσες χρειάζεται μια Bézier 5ου βαθμού (6 σημεία);', type:'num', ans:15, tol:.01, unit:'',
+   ok:'Σωστά: 5 + 4 + 3 + 2 + 1 = 15, δηλαδή n(n + 1)/2.', fb:[[v=>v===5, 'Αυτό είναι μόνο το πρώτο επίπεδο.'], [v=>v===21, 'Μέτρησες 6 + 5 + … Το πρώτο επίπεδο έχει 5 τμήματα (6 σημεία).']], no:'Επίπεδο 1: 5 σημεία, επίπεδο 2: 4, …', help:['6 σημεία → 5 τμήματα.', '5 + 4 + 3 + 2 + 1.', '15.'], sol:'15'},
+ g5:{lv:'Μ', q:'Στην καρτέλα «Bernstein»: πόσο είναι το μεγαλύτερο βάρος που παίρνει ποτέ το P1; (τρία δεκαδικά)', type:'num', ans:.4444, tol:.003, unit:'',
+   ok:'Σωστά: 4/9 ≈ 0,444, στο t = 1/3. Το P1 δεν κυριαρχεί ποτέ πλήρως: γι’ αυτό η καμπύλη δεν περνά από αυτό.', fb:[[v=>Math.abs(v-.375)<.002, 'Αυτό είναι στο t = 1/2. Το μέγιστο είναι λίγο νωρίτερα.']], no:'Πάτησε «t = 1/3» και διάβασε το βάρος του P1.', help:['Δοκίμασε t = 1/3.', '3 · 1/3 · (2/3)².', '4/9.'], sol:'4/9 ≈ 0,444'},
+ g6:{lv:'Μ', q:'Στην καρτέλα «Spline»: για ομαλή ένωση (C¹), ποιο πρέπει να είναι το y του Q1; (P2 = (6, 4), P3 = (8, 0))', type:'num', ans:-4, tol:.01, unit:'',
+   ok:'Σωστά: Q1 = 2P3 − P2 = (10, −4). Τα P2, P3, Q1 είναι στην ίδια ευθεία, με το P3 στη μέση.', fb:[[v=>Math.abs(v-4)<.01, 'Λάθος πρόσημο: το Q1 πρέπει να είναι στην άλλη πλευρά του P3.']], no:'Q1 = P3 + (P3 − P2).', help:['P3 − P2 = (2, −4).', 'Q1 = (8, 0) + (2, −4).', '(10, −4).'], sol:'−4'},
+ g7:{lv:'Ε', q:'Αν Q1 = (9, −2), πώς είναι η ένωση;', type:'choice', opts:[
+     T('Χωρίς γωνία (ίδια διεύθυνση), αλλά η «ταχύτητα» αλλάζει: G¹ και όχι C¹', 1, 'Σωστά: το Q1 − Q0 = (1, −2) είναι το μισό του P3 − P2 = (2, −4). Για το μάτι η ένωση είναι ομαλή, για ένα μηχάνημα που κινείται με το t όχι εντελώς.'),
+     T('Με γωνία', 0, 'Κοίτα τη γωνία στο εργαστήριο: είναι 0°.'),
+     T('Εντελώς ομαλή (C¹)', 0, 'Η διεύθυνση είναι ίδια, αλλά το μήκος του διανύσματος όχι.')],
+   help:['Υπολόγισε Q1 − Q0 και P3 − P2.', '(1, −2) και (2, −4).', 'Ίδια διεύθυνση, άλλο μήκος.'], sol:'G¹, όχι C¹'},
+
+ d1:{lv:'Β', q:'Από τον τύπο y(t) = 12t(1 − t), πόσο είναι το y για t = 0,3; (δύο δεκαδικά)', type:'num', ans:2.52, tol:.01, unit:'',
+   ok:'Σωστά: 12 · 0,3 · 0,7 = 2,52.', fb:[], no:'Αντικατέστησε t = 0,3.', help:['1 − t = 0,7.', '0,3 · 0,7 = 0,21.', '12 · 0,21.'], sol:'2,52'},
+ d2:{lv:'Μ', q:'Ποια είναι η ταχύτητα (παράγωγος) B′(0) στο P0;', type:'choice', opts:[
+     T('3(P1 − P0)', 1, 'Σωστά: παραγωγίζοντας, μόνο οι δύο πρώτοι όροι δίνουν κάτι στο t = 0. Γι’ αυτό η καμπύλη ξεκινά προς το P1.'),
+     T('P1 − P0', 0, 'Η διεύθυνση είναι σωστή, αλλά λείπει ο συντελεστής 3 (ο βαθμός).'),
+     T('P3 − P0', 0, 'Αυτή είναι η χορδή, όχι η εφαπτομένη.')],
+   help:['Παράγωγος του (1 − t)³ στο 0: −3.', 'Παράγωγος του 3t(1 − t)² στο 0: 3.', 'Οι άλλοι δίνουν 0.'], sol:'3(P1 − P0)'},
+ d3:{lv:'Μ', q:'Για τα σημεία του προβλήματος, πόσο είναι το y της ταχύτητας B′(0) = 3(P1 − P0);', type:'num', ans:12, tol:.01, unit:'',
+   ok:'Σωστά: 3 · (2, 4) = (6, 12). Επίσης y′(t) = 12 − 24t δίνει 12 στο 0.', fb:[[v=>Math.abs(v-4)<.01, 'Ξέχασες τον συντελεστή 3.']], no:'3 · (4 − 0).', help:['P1 − P0 = (2, 4).', '· 3.', '(6, 12).'], sol:'12'},
+ d4:{lv:'Μ', q:'Τετραγωνική Bézier με P0(0, 0), P1(2, 4), P2(4, 0): πόσο ψηλά φτάνει;', type:'num', ans:2, tol:.01, unit:'',
+   ok:'Σωστά: y(t) = 8t(1 − t), μέγιστο 2 στο t = 1/2: το μισό ύψος του P1. Είναι κομμάτι της παραβολής y = 2x − x²/2.', fb:[[v=>Math.abs(v-4)<.01, 'Τόσο είναι το P1.']], no:'y(t) = 2t(1 − t) · 4.', help:['Βάρος του P1: 2t(1 − t).', 'Στο t = 1/2: 1/2.', '4 · 1/2.'], sol:'2'},
+ d5:{lv:'Ε', q:'Αν ανεβάσουμε το P1 κατά 1 μονάδα, πόσο ανεβαίνει το σημείο B(1/2);', type:'num', ans:.375, tol:.002, unit:'',
+   ok:'Σωστά: όσο το βάρος του P1 στο t = 1/2, δηλαδή 3/8.', fb:[[v=>Math.abs(v-1)<.01, 'Το σημείο της καμπύλης δεν ακολουθεί ολόκληρη τη μετακίνηση: μόνο όσο το βάρος.']], no:'Γραμμικότητα: μετατόπιση × βάρος.', help:['Βάρος του P1 στο 1/2: 3/8.', '1 · 3/8.', '0,375.'], sol:'0,375'},
+ d6:{lv:'Μ', q:'Για τα σημεία του προβλήματος, πόσο είναι το x του B(2/3); (δύο δεκαδικά)', type:'num', ans:5.4815, tol:.02, unit:'',
+   ok:'Σωστά: 6 · (2/3)(1/9) + 18 · (4/9)(1/3) + 8 · (8/27) = 4/9 + 8/3 + 64/27 = 148/27 ≈ 5,48.', fb:[[v=>Math.abs(v-5.333)<.02, 'Αυτό θα ήταν (2/3) · 8. Το t δεν είναι κλάσμα του μήκους.']], no:'x(t) = 6t(1 − t)² + 18t²(1 − t) + 8t³.', help:['t = 2/3, 1 − t = 1/3.', 'Όροι: 4/9, 8/3, 64/27.', 'Άθροισμα 148/27.'], sol:'≈ 5,48'},
+
+ e1:{lv:'Μ', q:'Ποιο ισχύει για την ιστορία των καμπυλών Bézier;', type:'choice', opts:[
+     T('Ο de Casteljau τις ανέπτυξε το 1959 στη Citroën, αλλά η εταιρεία κράτησε τη δουλειά μυστική· ο Bézier τις δημοσιοποίησε στις αρχές της δεκαετίας του 1960 από τη Renault', 1, 'Σωστά. Γι’ αυτό σήμερα λέμε «καμπύλες Bézier» και «αλγόριθμος de Casteljau». Τα πολυώνυμα Bernstein είναι του 1912.'),
+     T('Τις εφηύρε η Adobe για τις γραμματοσειρές', 0, 'Οι γραμματοσειρές τις υιοθέτησαν αργότερα· γεννήθηκαν στην αυτοκινητοβιομηχανία.'),
+     T('Είναι αρχαιοελληνική ανακάλυψη', 0, 'Χρειάζονται πολυώνυμα και διανύσματα: είναι του 20ού αιώνα.')],
+   help:['Ποια βιομηχανία τις χρειάστηκε πρώτη;', 'Αυτοκίνητα.', 'Δύο γαλλικές εταιρείες.'], sol:'de Casteljau 1959, Bézier 1960s'},
+ e2:{lv:'Μ', q:'Οι γραμματοσειρές περιγράφουν κάθε γράμμα με Bézier. Ποιο ισχύει;', type:'choice', opts:[
+     T('Οι γραμματοσειρές TrueType χρησιμοποιούν τετραγωνικές Bézier, οι PostScript Type 1 κυβικές', 1, 'Σωστά. Το SVG και τα προγράμματα σχεδίασης χρησιμοποιούν κυρίως κυβικές.'),
+     T('Κάθε γράμμα είναι μια εικόνα από pixel', 0, 'Αν ήταν έτσι, τα γράμματα θα «σπάγανε» όταν τα μεγεθύνεις. Οι Bézier μεγαλώνουν χωρίς απώλεια.'),
+     T('Κάθε γράμμα είναι μία μόνο καμπύλη υψηλού βαθμού', 0, 'Χρησιμοποιούνται πολλά μικρά κομμάτια χαμηλού βαθμού (spline), που αλλάζουν τοπικά.')],
+   help:['Τι γίνεται όταν μεγεθύνεις ένα γράμμα;', 'Μένει λείο.', 'Περιγράφεται με καμπύλες, όχι pixel.'], sol:'TrueType τετραγωνικές, Type 1 κυβικές'},
+ e3:{lv:'Ε', q:'Το k που βάζει το B(1/2) πάνω στον κύκλο είναι k = (4/3)εφ(22,5°). Πόσο είναι; (τέσσερα δεκαδικά)', type:'num', ans:.55228, tol:.0005, unit:'',
+   ok:'Σωστά: k ≈ 0,5523. Με αυτό, η μεγαλύτερη απόκλιση από τον κύκλο είναι περίπου 0,03% της ακτίνας: για το μάτι, τέλειος κύκλος.', fb:[[v=>Math.abs(v-.4142)<.001, 'Αυτό είναι μόνο το εφ(22,5°). Πολλαπλασίασε με 4/3.']], no:'εφ22,5° = √2 − 1.', help:['εφ22,5° ≈ 0,4142.', '· 4/3.', '≈ 0,5523.'], sol:'≈ 0,5523'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Η καμπύλη Bézier περνά από όλα τα σημεία ελέγχου της.»','Λάθος','Μόνο από το πρώτο και το τελευταίο.'],
+     ['«Βρίσκεται πάντα μέσα στο κυρτό περίβλημα των σημείων ελέγχου.»','Σωστή','Τα βάρη είναι μη αρνητικά με άθροισμα 1.'],
+     ['«Ένας κύκλος γράφεται ακριβώς με μία κυβική Bézier.»','Λάθος','Ο κύκλος δεν είναι πολυωνυμική καμπύλη· μόνο προσεγγίζεται.'],
+     ['«Αν μετακινήσεις όλα τα σημεία κατά το ίδιο διάνυσμα, η καμπύλη μετακινείται κατά το ίδιο διάνυσμα.»','Σωστή','Επειδή τα βάρη αθροίζουν 1.']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {tr:'#7950f2', ky:'#e8590c', sk:'#0b7285', eq:'#2b8a3e'};
+const CUB = [[0, 0], [2, 4], [6, 4], [8, 0]];
+const PRE = {1:[[0, 0], [8, 4]], 2:[[0, 0], [4, 6], [8, 0]], 3:CUB, 4:[[0, 0], [1, 4], [4, 6], [7, 4], [8, 0]], 5:[[0, 0], [0, 4], [3, 6], [5, 6], [8, 4], [8, 0]]};
+const L = {tab:'tr', play:false,
+  tr:{n:3, t:.5, P:JSON.parse(JSON.stringify(CUB)), poly:true},
+  ky:{t:.5, lev:3, P:JSON.parse(JSON.stringify(CUB)), trace:true},
+  sk:{t:.25},
+  eq:{P:JSON.parse(JSON.stringify(CUB)), Q:[[8, 0], [9.5, 1], [13, -3], [15, 1]]}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+let VBX = null;
+function bbox(pts, m){ let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; pts.forEach(p => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); const d = Math.max(x1 - x0, y1 - y0, 4) * m; return {x0:x0 - d, x1:x1 + d, y0:y0 - d, y1:y1 + d}; }
+function VB(){ if(VBX) return VBX; const T = L[L.tab];
+  if(L.tab === 'tr' || L.tab === 'ky') return bbox(T.P, .12);
+  if(L.tab === 'eq') return bbox(T.P.concat(T.Q), .1);
+  return {x0:-.12, x1:1.75, y0:-.12, y1:1.12}; }
+function vw(){ const b = VB(), s = Math.min(W / (b.x1 - b.x0), H / (b.y1 - b.y0)); return {x0:(b.x0 + b.x1) / 2 - W / (2 * s), s:s, y0:(b.y0 + b.y1) / 2 - H / (2 * s), sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- Bézier --- */
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+function niceStep(R){ const raw = R / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : 5) * p; }
+const binom = (n, k) => { let r = 1; for(let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+const bern = (n, i, t) => binom(n, i) * Math.pow(t, i) * Math.pow(1 - t, n - i);
+const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+function bez(P, t){ let Q = P.map(p => p.slice()); while(Q.length > 1){ const R = []; for(let i = 0; i < Q.length - 1; i++) R.push(lerp(Q[i], Q[i + 1], t)); Q = R; } return Q[0]; }
+function levels(P, t){ const out = [P]; let Q = P; while(Q.length > 1){ const R = []; for(let i = 0; i < Q.length - 1; i++) R.push(lerp(Q[i], Q[i + 1], t)); out.push(R); Q = R; } return out; }
+function bezPts(P, t0, t1, n){ const o = []; n = n || 200; for(let i = 0; i <= n; i++) o.push(bez(P, t0 + (t1 - t0) * i / n)); return o; }
+function bezLen(P){ let s = 0, q = P[0]; for(let i = 1; i <= 2000; i++){ const p = bez(P, i / 2000); s += dd(p, q); q = p; } return s; }
+const LCOL = ['#adb5bd', '#e8590c', '#1c7ed6', '#2b8a3e', '#c2255c', '#16213a'];
+function ctrl(P, col, labs, w){ path(P, 'rgba(73,80,87,.45)', 1.4, [5, 4]); P.forEach((p, i) => { g.beginPath(); g.arc(SX(p[0]), SY(p[1]), 7, 0, 7); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = col; g.lineWidth = 2.5; g.stroke(); g.fillStyle = '#16213a'; g.font = 'bold 13px "Segoe UI",sans-serif'; g.fillText(labs ? labs[i] : 'P' + i, SX(p[0]) + 9, SY(p[1]) - 9); }); }
+const pt = p => '(' + fmt(p[0], 2) + ', ' + fmt(p[1], 2) + ')';
+/* --- Bézier με κάθε βαθμό --- */
+function drawTr(){
+  const T = L.tr, P = T.P, n = P.length - 1, b = VB(); grid(niceStep(Math.max(b.x1 - b.x0, b.y1 - b.y0)));
+  if(T.poly) ctrl(P, AC.tr); path(bezPts(P, 0, 1, 300), AC.tr, 3.2);
+  const B = bez(P, T.t); dt(B, '#e03131', 6, 'B(t)', 8, -8);
+  const w = P.map((p, i) => bern(n, i, T.t));
+  let h = '<div>Βαθμός n = <b>' + n + '</b> (' + (n + 1) + ' σημεία ελέγχου) · t = <b>' + fmt(T.t, 2) + '</b></div><div>Βάρη Bernstein: ' + w.map((x, i) => 'P' + i + ': ' + fmt(x, 3)).join(' · ') + ' (άθροισμα ' + fmt(w.reduce((a, c) => a + c, 0), 3) + ')</div>';
+  h += '<div class="big" style="color:' + AC.tr + '">B(t) = ' + pt(B) + '</div><div>Μήκος καμπύλης ≈ ' + fmt(bezLen(P), 3) + ' · μήκος πολυγώνου ελέγχου ' + fmt(P.slice(1).reduce((a, p, i) => a + dd(p, P[i]), 0), 3) + ' · χορδή ' + fmt(dd(P[0], P[n]), 3) + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'B(t) = Σ C(n,i) tⁱ(1 − t)ⁿ⁻ⁱ Pᵢ'; $('#labEq').style.color = AC.tr;
+}
+/* --- de Casteljau --- */
+function drawKy(){
+  const K = L.ky, P = K.P, b = VB(); grid(niceStep(Math.max(b.x1 - b.x0, b.y1 - b.y0)));
+  if(K.trace) path(bezPts(P, 0, K.t, 200), AC.ky, 3.2); path(bezPts(P, 0, 1, 200), 'rgba(232,89,12,.25)', 1.6, [6, 5]);
+  const lv = levels(P, K.t); ctrl(P, AC.ky);
+  for(let k = 1; k <= Math.min(K.lev, lv.length - 1); k++){ const Q = lv[k]; if(Q.length > 1) path(Q, LCOL[k], 2); Q.forEach(q => dt(q, LCOL[k], k === lv.length - 1 ? 7 : 4.5)); }
+  const B = lv[lv.length - 1][0];
+  let h = '<div>t = <b>' + fmt(K.t, 2) + '</b>: σε κάθε τμήμα παίρνουμε το σημείο που το χωρίζει σε λόγο t : (1 − t).</div>';
+  for(let k = 1; k < lv.length; k++) h += '<div style="color:' + LCOL[k] + '">Επίπεδο ' + k + ': ' + lv[k].map(pt).join(' · ') + '</div>';
+  h += '<div class="big" style="color:' + AC.ky + '">B(' + fmt(K.t, 2) + ') = ' + pt(B) + '</div><div style="color:var(--mut)">Για κυβική: 3 + 2 + 1 = 6 γραμμικές παρεμβολές.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = '(1 − t)·A + t·B'; $('#labEq').style.color = AC.ky;
+}
+/* --- Bernstein --- */
+function drawSk(){
+  const S = L.sk, t = S.t; grid(.25);
+  const cols = ['#e03131', '#1c7ed6', '#2b8a3e', '#f08c00'];
+  for(let i = 0; i <= 3; i++){ const p = []; for(let k = 0; k <= 200; k++){ const x = k / 200; p.push([x, bern(3, i, x)]); } path(p, cols[i], 2.6); }
+  ln([t, 0], [t, 1], '#16213a', 1.4, [5, 4]);
+  const w = [0, 1, 2, 3].map(i => bern(3, i, t)); w.forEach((v, i) => dt([t, v], cols[i], 5));
+  const bx = SX(1.25), by = SY(0), bh = SY(0) - SY(1), bw = 22;
+  g.fillStyle = '#fff'; g.fillRect(SX(1.12), 0, W - SX(1.12), H); g.strokeStyle = '#868e96'; g.lineWidth = 1; g.beginPath(); g.moveTo(bx - 8, by); g.lineTo(bx + 4 * (bw + 8), by); g.stroke(); g.fillStyle = '#495057'; g.font = '12px "Segoe UI",sans-serif'; g.fillText('βάρη στο t', bx - 10, SY(1.05));
+  w.forEach((v, i) => { g.fillStyle = cols[i]; g.fillRect(bx + i * (bw + 8), by - v * bh, bw, v * bh); g.fillStyle = '#16213a'; g.fillText('P' + i, bx + i * (bw + 8) + 3, by + 14); });
+  const B = bez(CUB, t);
+  let h = '<div>Πολυώνυμα Bernstein 3ου βαθμού: (1 − t)³, 3t(1 − t)², 3t²(1 − t), t³ · t = <b>' + fmt(t, 2) + '</b></div><div>Βάρη: ' + w.map((x, i) => '<span style="color:' + cols[i] + '">P' + i + ' ' + fmt(x, 4) + '</span>').join(' · ') + '</div>';
+  h += '<div class="big" style="color:' + AC.sk + '">άθροισμα βαρών = ' + fmt(w.reduce((a, c) => a + c, 0), 4) + '</div><div>Για τα σημεία του προβλήματος: B(t) = ' + pt(B) + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = '(t + (1 − t))³ = 1'; $('#labEq').style.color = AC.sk;
+}
+/* --- Spline --- */
+function drawEq(){
+  const E = L.eq, P = E.P, Q = E.Q, b = VB(); grid(niceStep(Math.max(b.x1 - b.x0, b.y1 - b.y0)));
+  ctrl(P, AC.tr, ['P0', 'P1', 'P2', 'P3']); ctrl(Q.slice(1), AC.eq, ['Q1', 'Q2', 'Q3']); path([Q[0], Q[1]], 'rgba(73,80,87,.45)', 1.4, [5, 4]);
+  path(bezPts(P, 0, 1, 200), AC.tr, 3); path(bezPts(Q, 0, 1, 200), AC.eq, 3);
+  const u = [P[3][0] - P[2][0], P[3][1] - P[2][1]], v = [Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]], nu = Math.hypot(u[0], u[1]), nv = Math.hypot(v[0], v[1]);
+  const ang = nu && nv ? Math.acos(Math.max(-1, Math.min(1, (u[0] * v[0] + u[1] * v[1]) / (nu * nv)))) / RAD : 0, ratio = nv / nu;
+  let st = ang > .5 ? 'γωνία (σπάσιμο)' : Math.abs(ratio - 1) < .01 ? 'C¹: ίδια διεύθυνση και ίδια ταχύτητα' : 'G¹: ίδια διεύθυνση, άλλη ταχύτητα';
+  let h = '<div>Δύο κυβικά κομμάτια με κοινό σημείο P3 = Q0 = ' + pt(P[3]) + '</div><div>Εφαπτόμενα διανύσματα στην ένωση: 3(P3 − P2) = ' + pt([3 * u[0], 3 * u[1]]) + ', 3(Q1 − Q0) = ' + pt([3 * v[0], 3 * v[1]]) + '</div>';
+  h += '<div>Γωνία ανάμεσά τους ' + fmt(ang, 1) + '° · λόγος μηκών ' + fmt(ratio, 3) + '</div><div class="big" style="color:' + AC.eq + '">' + st + '</div><div style="color:var(--mut)">Για ομαλή ένωση: Q1 = 2·P3 − P2 = ' + pt([2 * P[3][0] - P[2][0], 2 * P[3][1] - P[2][1]]) + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'Q1 − Q0 = P3 − P2'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ VBX = null; VBX = VB(); ({tr:drawTr, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); VBX = null; }
+const CTL = {
+  tr:[['r', 'n', 'Βαθμός n', 1, 5, 1], ['r', 't', 't', 0, 1, .01], ['c', 'poly', 'Δείξε τα σημεία ελέγχου']],
+  ky:[['r', 't', 't', 0, 1, .01], ['r', 'lev', 'Επίπεδα κατασκευής', 1, 3, 1], ['c', 'trace', 'Δείξε το ίχνος ως το t'], ['b', 't', 't = 1/2', .5], ['b', 't', 't = 1/4', .25]],
+  sk:[['r', 't', 't', 0, 1, .01], ['b', 't', 't = 1/3', 1 / 3]],
+  eq:[]
+};
+const HINT = {tr:'Σύρε τα σημεία ελέγχου. Άλλαξε τον βαθμό.', ky:'Σύρε τα σημεία ελέγχου ή πάτησε «Κίνηση».', sk:'Πάτησε «Κίνηση»: τα βάρη αλλάζουν, το άθροισμα μένει 1.', eq:'Σύρε το Q1. Το κουμπί «Κάνε την ένωση ομαλή» το βάζει στη σωστή θέση.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .01 ? 3 : c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['tr', '✏️ Bézier'], ['ky', '📐 de Casteljau'], ['sk', '🧮 Bernstein'], ['eq', '〰 Spline']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  const _bc = buildCtl; buildCtl = function(){ _bc(); if(L.tab === 'tr'){ const inp = $('#labCtl input[type=range]'); inp.addEventListener('input', () => { L.tr.P = JSON.parse(JSON.stringify(PRE[L.tr.n])); draw(); }); }
+    if(L.tab === 'eq'){ const w = document.createElement('div'); w.innerHTML = '<button type="button">Κάνε την ένωση ομαλή</button>'; $('button', w).addEventListener('click', () => { const P = L.eq.P; L.eq.Q[1] = [2 * P[3][0] - P[2][0], 2 * P[3][1] - P[2][1]]; draw(); }); $('#labCtl').appendChild(w); } };
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return;
+    if(L.tab === 'tr') L.tr.t = L.tr.t >= 1 ? 0 : Math.round((L.tr.t + .01) * 100) / 100;
+    else if(L.tab === 'ky') L.ky.t = L.ky.t >= 1 ? 0 : Math.round((L.ky.t + .005) * 1000) / 1000;
+    else if(L.tab === 'sk') L.sk.t = L.sk.t >= 1 ? 0 : Math.round((L.sk.t + .005) * 1000) / 1000;
+    else { const a = (Date.now() / 1000) % (2 * Math.PI); const P = L.eq.P; L.eq.Q[1] = [P[3][0] + 2.2 * Math.cos(a - .9), P[3][1] + 2.2 * Math.sin(a - .9)]; }
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), 40); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'tr') L.tr.t = 0; if(L.tab === 'ky') L.ky.t = 0; if(L.tab === 'sk') L.sk.t = 0; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = null;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  const cand = () => L.tab === 'tr' || L.tab === 'ky' ? L[L.tab].P.map((p, i) => ['P', i]) : L.tab === 'eq' ? L.eq.P.map((p, i) => ['P', i]).concat([['Q', 1], ['Q', 2], ['Q', 3]]) : [];
+  const getP = c => L[L.tab][c[0]][c[1]];
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H; let best = null, bd = 22;
+    cand().forEach(c => { const p = getP(c), d = Math.hypot(SX(p[0]) - px, SY(p[1]) - py); if(d < bd){ bd = d; best = c; } });
+    if(!best) return; drag = best; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if(!drag) return; const w = toW(e), q = [Math.round(w[0] * 10) / 10, Math.round(w[1] * 10) / 10]; L[L.tab][drag[0]][drag[1]] = q; if(L.tab === 'eq' && drag[0] === 'P' && drag[1] === 3) L.eq.Q[0] = q.slice(); draw(); });
+  cv.addEventListener('pointerup', () => { drag = null; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault(); const T = L[L.tab]; if('t' in T){ T.t = Math.max(0, Math.min(1, Math.round((T.t + d * .01) * 100) / 100)); syncCtl(); draw(); } });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['tr', {t:.5}, 'Η κυβική Bézier του κύματος και το B(1/2)', ''], ['ky', {t:.5, lev:3}, 'Η κατασκευή de Casteljau για t = 1/2', 'ky'], ['sk', {t:.25}, 'Τα τέσσερα πολυώνυμα Bernstein και τα βάρη στο t = 1/4', 'sk'], ['eq', {}, 'Δύο κομμάτια που ενώνονται με «γωνία»', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('tr');
+})();
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  // Πρόβλημα: το κύμα του λογότυπου
+  const A1 = CUB, A2 = [[8, 0], [10, -4], [14, -4], [16, 0]];
+  let b = {x0:-.8, x1:17, y0:-4.8, y1:5.3}, m = mk(b, .62, .1), o = '';
+  o += '<rect x="' + m.X(-.6) + '" y="' + m.Y(4.6) + '" width="' + (17.4 * m.s) + '" height="' + (9.2 * m.s) + '" fill="#f8f9fa" stroke="#ced4da" stroke-width=".03"/>';
+  o += polyS(m, A1, '#adb5bd', .025, '', '.12 .08') + polyS(m, bezPts(A1, 0, 1, 120), '#7950f2', .08) + polyS(m, bezPts(A2, 0, 1, 120), '#7950f2', .08, '', '.25 .12');
+  A1.forEach((p, i) => { o += '<circle cx="' + m.X(p[0]) + '" cy="' + m.Y(p[1]) + '" r=".14" fill="#fff" stroke="#e8590c" stroke-width=".05"/>' + tx(m.X(p[0]) + .15, m.Y(p[1]) - .2, 'P' + i, .32, 'fill="#e8590c" font-weight="700"'); });
+  $('.probFig').innerHTML = svgW(m, o, 'Το κύμα του λογότυπου') + '<div class="cap">Το πρώτο κύμα και τα τέσσερα σημεία ελέγχου του. Η καμπύλη ξεκινά και τελειώνει στα P0, P3 αλλά δεν περνά από τα P1, P2. Διακεκομμένο: το δεύτερο κύμα.</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  const gridU = (m, b) => { let s = ''; for(let x = Math.ceil(b.x0); x <= b.x1; x++) s += lnS(m, [x, b.y0], [x, b.y1], x ? '#dee2e6' : '#495057', x ? .012 : .025) + tx(m.X(x) - .08, m.Y(0) + .38, x, .24, 'fill="#555"'); for(let y = Math.ceil(b.y0); y <= b.y1; y++) s += lnS(m, [b.x0, y], [b.x1, y], y ? '#dee2e6' : '#495057', y ? .012 : .025) + (y ? tx(m.X(0) - .4, m.Y(y) + .08, y, .24, 'fill="#555"') : ''); return s; };
+  const cps = (m, P, col) => P.map((p, i) => '<circle cx="' + m.X(p[0]) + '" cy="' + m.Y(p[1]) + '" r=".12" fill="#fff" stroke="' + col + '" stroke-width=".05"/>' + tx(m.X(p[0]) + .15, m.Y(p[1]) - .2, 'P' + i, .35, 'fill="' + col + '" font-weight="700"')).join('');
+  // Υ1
+  b = {x0:-.6, x1:8.6, y0:-.6, y1:4.8}; m = mk(b, 1.6, .3); o = gridU(m, b) + polyS(m, CUB, '#adb5bd', .02, '', '.12 .08') + polyS(m, bezPts(CUB, 0, 1, 200), '#7950f2', .045) + cps(m, CUB, '#e8590c');
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (το πρότυπο).</b> Η κυβική Bézier με P0(0, 0), P1(2, 4), P2(6, 4), P3(8, 0). Μία μονάδα του πλέγματος = 1,6 cm. Όλες οι απαντήσεις δίνονται σε μονάδες του πλέγματος.</div>';
+  // Υ2
+  m = mk(b, 1.6, .3); o = gridU(m, b) + polyS(m, CUB, '#868e96', .025) + cps(m, CUB, '#e8590c');
+  const tab = '<table class="ws-tab" style="font-size:9pt;margin-top:.2cm"><tr><th>t</th><th>επίπεδο 1 (3 σημεία)</th><th>επίπεδο 2 (2 σημεία)</th><th>B(t)</th></tr><tr><td>1/2</td><td>(1, 2) · (4, 4) · (7, 2)</td><td></td><td></td></tr><tr><td>1/4</td><td></td><td></td><td></td></tr><tr><td>3/4</td><td></td><td></td><td></td></tr></table>';
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (de Casteljau).</b> Μόνο τα σημεία ελέγχου. Για κάθε t, χώρισε κάθε τμήμα σε λόγο t : (1 − t) και επανάλαβε με τα νέα σημεία, ώσπου να μείνει ένα: το B(t). Σημείωσε τα B(1/4), B(1/2), B(3/4) και σχεδίασε την καμπύλη από το P0 ως το P3.</div>' + tab;
+  // Υ3
+  m = mk(b, 1.6, .3); o = gridU(m, b) + cps(m, CUB, '#0b7285');
+  const rows = [0, .25, .5, .75, 1];
+  const tab3 = '<table class="ws-tab" style="font-size:9pt;margin-top:.2cm"><tr><th>t</th><th>(1 − t)³</th><th>3t(1 − t)²</th><th>3t²(1 − t)</th><th>t³</th><th>άθροισμα</th><th>x</th><th>y</th></tr>' + rows.map(t => { const w = [0, 1, 2, 3].map(i => bern(3, i, t)), B = bez(CUB, t), show = t === 0, sw = t === .5; return '<tr><td>' + fmt(t, 2) + '</td>' + w.map(x => '<td>' + (show || sw ? fmt(x, 3) : '') + '</td>').join('') + '<td>' + (show ? '1' : '') + '</td><td>' + (show ? fmt(B[0], 2) : '') + '</td><td>' + (show ? fmt(B[1], 2) : '') + '</td></tr>'; }).join('') + '</table>';
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (Bernstein).</b> Συμπλήρωσε τον πίνακα. Τα x, y βγαίνουν ως x = Σ βάρος · xᵢ, y = Σ βάρος · yᵢ. Σημείωσε τα σημεία στο πλέγμα.</div>' + tab3;
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">📐 de Casteljau</span>', con:'ky', t:'Η κατασκευή de Casteljau για t = 1/2', hint:'Τρία μέσα, ένωση, δύο μέσα, ένωση, ένα μέσο, το συμπέρασμα.', s:[
+    ['Παίρνουμε τα μέσα των P0P1, P1P2, P2P3: (1, 2), (4, 4), (7, 2).', 'Τρία μέσα.'],
+    ['Ενώνουμε διαδοχικά τα τρία νέα σημεία: δύο τμήματα.', 'Η πρώτη ένωση.'],
+    ['Παίρνουμε τα μέσα αυτών των δύο τμημάτων: (2,5, 3) και (5,5, 3).', 'Δύο μέσα.'],
+    ['Τα ενώνουμε: ένα τμήμα.', 'Η δεύτερη ένωση.'],
+    ['Το μέσο του είναι το (4, 3).', 'Ένα μέσο.'],
+    ['Αυτό είναι το B(1/2), και το τελευταίο τμήμα εφάπτεται εκεί στην καμπύλη.', 'Το συμπέρασμα.']]},
+  eq:{tag:'<span class="tag ast">Βάρη</span>', con:'', t:'Γιατί τα βάρη Bernstein έχουν άθροισμα 1', hint:'Η ταυτότητα, ο κύβος, το διώνυμο, το πρόσημο, ο μέσος όρος, το περίβλημα.', s:[
+    ['Ξεκινάμε από την ταυτότητα 1 = t + (1 − t).', 'Η ταυτότητα.'],
+    ['Υψώνουμε στον κύβο: 1 = (t + (1 − t))³.', 'Ο κύβος.'],
+    ['Αναπτύσσουμε με το διώνυμο: 1 = (1 − t)³ + 3t(1 − t)² + 3t²(1 − t) + t³.', 'Το ανάπτυγμα.'],
+    ['Οι τέσσερις όροι είναι τα πολυώνυμα Bernstein, όλα μη αρνητικά για 0 ≤ t ≤ 1.', 'Τα πρόσημα.'],
+    ['Άρα το B(t) είναι σταθμισμένος μέσος όρος των σημείων ελέγχου.', 'Ο μέσος όρος.'],
+    ['Γι’ αυτό η καμπύλη μένει μέσα στο κυρτό περίβλημα των σημείων ελέγχου.', 'Το περίβλημα.']]},
+  sk:{tag:'<span class="tag sk">🧮 Bernstein</span>', con:'sk', t:'Από τις παρεμβολές στον τύπο (τετραγωνική)', hint:'Οι δύο παρεμβολές, η τρίτη, η αντικατάσταση, οι πράξεις, οι συντελεστές, η γενίκευση.', s:[
+    ['Για τρία σημεία: A = (1 − t)P0 + tP1 και Β = (1 − t)P1 + tP2.', 'Οι πρώτες παρεμβολές.'],
+    ['Το σημείο της καμπύλης είναι (1 − t)A + tΒ.', 'Η τελευταία παρεμβολή.'],
+    ['Αντικαθιστούμε: (1 − t)[(1 − t)P0 + tP1] + t[(1 − t)P1 + tP2].', 'Η αντικατάσταση.'],
+    ['Κάνουμε τις πράξεις: (1 − t)²P0 + 2t(1 − t)P1 + t²P2.', 'Οι πράξεις.'],
+    ['Οι συντελεστές (1 − t)², 2t(1 − t), t² είναι τα πολυώνυμα Bernstein 2ου βαθμού.', 'Οι συντελεστές.'],
+    ['Με τον ίδιο τρόπο, για τέσσερα σημεία βγαίνουν οι (1 − t)³, 3t(1 − t)², 3t²(1 − t), t³.', 'Η γενίκευση.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  ky:[
+    ['Για t = 1/2, τι παίρνεις σε κάθε πλευρά του πολυγώνου ελέγχου;', [['μεσο', 'μεση', 'μισο']], 'Σωστά: το μέσο της.', 'Τι σημαίνει να χωρίσεις ένα τμήμα σε λόγο 1 : 1;'],
+    ['Πόσα επίπεδα χρειάζεται η κυβική ώσπου να μείνει ένα σημείο;', [['3', 'τρια']], 'Ακριβώς: 4 → 3 → 2 → 1 σημεία, δηλαδή τρία επίπεδα.', 'Ξεκινάς με 4 σημεία. Πόσα μένουν μετά από κάθε επίπεδο;'],
+    ['Ποιο είναι το B(1/2);', [['(4, 3)', '(4,3)', '4 και 3', '4, 3']], 'Σωστά: (4, 3), η κορυφή.', 'Το μέσο των (2,5, 3) και (5,5, 3).']
+  ],
+  sk:[
+    ['Ποια είναι τα τέσσερα βάρη για t = 1/2;', [['1/8'], ['3/8']], 'Σωστά: 1/8, 3/8, 3/8, 1/8.', 'Βάλε t = 1/2 στα (1 − t)³, 3t(1 − t)², 3t²(1 − t), t³.'],
+    ['Πόσο είναι το άθροισμά τους;', [['1', 'ενα']], 'Ακριβώς: 1, για κάθε t.', 'Πρόσθεσέ τα.'],
+    ['Γιατί η καμπύλη δεν περνά από το P1;', [['βαρ', '4/9', 'ποτε', 'μεσος', 'μεσο ορο']], 'Σωστά: το P1 δεν παίρνει ποτέ όλο το βάρος (το πολύ 4/9), άρα το B(t) δεν πέφτει ποτέ πάνω του.', 'Πότε θα ήταν το B(t) ακριβώς ίσο με το P1;']
+  ],
+  eq:[
+    ['Ποια διεύθυνση έχει η καμπύλη όταν φτάνει στο P3;', [['p2', 'p3 − p2', 'p3-p2']], 'Σωστά: τη διεύθυνση από το P2 προς το P3.', 'Η καμπύλη φτάνει στο P3 εφαπτόμενη σε ένα τμήμα του πολυγώνου. Ποιο;'],
+    ['Πού πρέπει να είναι το Q1 για να μη σχηματίζεται γωνία;', [['ευθει', 'συνευθ', 'προεκτασ', 'ιδια']], 'Ακριβώς: στην προέκταση του P2P3, πέρα από το P3.', 'Η δεύτερη καμπύλη ξεκινά προς το Q1.'],
+    ['Και για να είναι ίδια και η «ταχύτητα» (C¹);', [['2p3', '2·p3', '(10', '10, −4', '10,−4', 'ισο', 'ιδιο μηκος']], 'Σωστά: Q1 = 2P3 − P2 = (10, −4), στην ίδια απόσταση από το P3.', 'Το Q1 − Q0 πρέπει να είναι ίσο με το P3 − P2.']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Λυκείου που μελετά τις καμπύλες Bézier, με αφορμή ένα λογότυπο: μια κυβική καμάρα με σημεία ελέγχου P0(0, 0), P1(2, 4), P2(6, 4), P3(8, 0).\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω την απάντηση που έγραψα για το πώς ο υπολογιστής σχεδιάζει μια καμπύλη Bézier από τα σημεία ελέγχου. Μην την ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΗ απάντησή μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «το B(1/2) είναι πάντα το σημείο στη μέση του μήκους της καμπύλης»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που υπολογίζει σημεία της κυβικής Bézier με P0(0, 0), P1(2, 4), P2(6, 4), P3(8, 0) με δύο τρόπους (de Casteljau και πολυώνυμα Bernstein) και δείχνει ότι δίνουν τα ίδια αποτελέσματα. Πες μου τι τιμές να περιμένω για t = 0,25 και t = 0,5. Αν ο έλεγχος δεν συμφωνεί με αυτό που είπες, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή της απάντησής μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Ιστορία', 'Ρώτησέ με τρεις ερωτήσεις για την ιστορία των καμπυλών Bézier: τον Bernstein, τον de Casteljau στη Citroën και τον Bézier στη Renault. Μετά από κάθε απάντησή μου, πες μου αν είναι ακριβής και πού μπορώ να το επιβεβαιώσω σε αξιόπιστη πηγή.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

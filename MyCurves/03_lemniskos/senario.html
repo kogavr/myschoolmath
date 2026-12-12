@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Λημνίσκος του Bernoulli: ο μηχανισμός του Watt</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#0c4a6e; --park:#0e7490;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#b45309; --ky:#1d4ed8; --ast:#be185d;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#155e75}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#ecf7f9;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Λημνίσκος του Bernoulli: ο μηχανισμός του Watt</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ Λυκείου. Ένας μηχανισμός της ατμομηχανής ζωγραφίζει ένα «οκτώ», και πίσω του κρύβεται ένα γινόμενο που δεν αλλάζει: (x² + y²)² = a²(x² − y²).</p>
+    <div class="meta">
+      <span class="chip">Β΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Αναλυτική Γεωμετρία · Άλγεβρα · Τριγωνομετρία</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="sk" aria-pressed="true">⚙️ Μηχανισμός</button><button type="button" class="conb" data-c="ky" aria-pressed="true">⭕ Γινόμενο</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: η ευθεία γραμμή του James Watt</h2>
+  <div class="probText">
+  <p>Είναι 1784. Ο James Watt βελτιώνει την ατμομηχανή. Το έμβολο πρέπει να ανεβοκατεβαίνει σε ευθεία γραμμή, αλλά ο μεγάλος ζυγός που το κινεί γυρίζει γύρω από έναν άξονα, άρα η άκρη του γράφει τόξο κύκλου. Ράγες με τόση τριβή δεν ήθελε. Τι μπορεί να κάνει;</p>
+  <p>Η ιδέα του Watt: δύο ράβδοι (οι «βραχίονες») γυρίζουν γύρω από δύο σταθερούς άξονες A₁ και A₂, και μια τρίτη ράβδος τις ενώνει. Στη μέση M της τρίτης ράβδου στερεώνεται το έμβολο. Τον ίδιο μηχανισμό τον συναντάμε σήμερα και στην πίσω ανάρτηση κάποιων αυτοκινήτων.</p>
+  <p>Στο μοντέλο μας οι άξονες απέχουν <b>10 cm</b>, οι βραχίονες έχουν μήκος <b>7,07 cm</b> (δηλαδή 5√2 cm) και η ενδιάμεση ράβδος <b>10 cm</b>. Οι βραχίονες δείχνουν προς αντίθετες κατευθύνσεις («σταυρωτά»).</p>
+  <ol>
+    <li><b>Ποια διαδρομή</b> κάνει το σημείο M όταν οι βραχίονες γυρίζουν;</li>
+    <li>Υπάρχει κομμάτι της διαδρομής που είναι <b>σχεδόν ευθύγραμμο</b>; Πού;</li>
+    <li>Τι <b>μένει σταθερό</b> καθώς κινείται το M; Δοκίμασε τις αποστάσεις του M από τους δύο άξονες.</li>
+  </ol>
+  <div class="sheet probFig" style="margin:10px 0"></div>
+  </div>
+  <div class="cols2">
+    <div class="box"><b>Τι ζητάμε πρώτα από τους μαθητές.</b> Να μαντέψουν τη διαδρομή του M πριν φτιάξουν τον μηχανισμό. Συνήθως περιμένουν κύκλο ή «μπανάνα». Η διαδρομή είναι ένα «οκτώ», ο λημνίσκος, και πάνω του ισχύει κάτι απρόσμενο: το <i>γινόμενο</i> των αποστάσεων του M από τους δύο άξονες είναι πάντα 25 cm².</div>
+    <div class="box kyk"><b>Η σύνδεση με την έλλειψη.</b> Στην έλλειψη σταθερό είναι το άθροισμα των αποστάσεων από τις εστίες, στην υπερβολή η διαφορά. Τι γίνεται όταν σταθερό είναι το γινόμενο; Ο Cassini το ρώτησε το 1680 και πήρε μια ολόκληρη οικογένεια καμπυλών. Ο λημνίσκος είναι η πιο ξεχωριστή από αυτές.</div>
+  </div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί την απόσταση σημείων, την επίλυση εξισώσεων με ρίζες, ταυτότητες (διαφορά τετραγώνων) και, ως εμβάθυνση, τριγωνομετρία (συν2θ) και πολικές συντεταγμένες.</td></tr>
+    <tr><th>Η ιδέα</th><td>Οι μαθητές ξεκινούν από ένα πραγματικό πρόβλημα μηχανικής: πώς να κινηθεί κάτι σε ευθεία γραμμή χωρίς ράγα. Φτιάχνουν τον μηχανισμό του Watt από χαρτόνι, βλέπουν το «οκτώ», μετρούν αποστάσεις και ανακαλύπτουν ότι το γινόμενό τους είναι σταθερό. Μετά κατασκευάζουν την ίδια καμπύλη με διαβήτη από τον κανόνα του γινομένου και καταλήγουν στην εξίσωση.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από τον μηχανισμό και μισές από τον διαβήτη, και να ανταλλάξουν ευρήματα.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Χαρτόνι, ψαλίδι, τρία διχαλωτά καρφάκια (ή πινέζες σε φελιζόλ), διαβήτης, χάρακας, μολύβι, τα φύλλα Υ1 και Υ2 (στο τέλος του φύλλου εργασίας), κομπιουτεράκι.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» της σελίδας με τρεις καρτέλες (Μηχανισμός, Γινόμενο, Εξίσωση), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να ορίζουν τον λημνίσκο ως τον τόπο των σημείων P με PF₁ · PF₂ = c², όπου 2c η απόσταση των εστιών, και να τον συγκρίνουν με την έλλειψη και την υπερβολή·</li>
+    <li>να κατασκευάζουν σημεία της καμπύλης με διαβήτη, από ζεύγη ακτίνων r₁ και r₂ = c²/r₁·</li>
+    <li>να αποδεικνύουν την εξίσωση (x² + y²)² = a²(x² − y²) με a² = 2c², χρησιμοποιώντας τη διαφορά τετραγώνων·</li>
+    <li>να βρίσκουν κορυφές (± a, 0), ψηλότερο σημείο (ύψος a/(2√2)) και εμβαδόν (a²) με αριθμητικό έλεγχο·</li>
+    <li>να αναγνωρίζουν τον λημνίσκο ως μέλος της οικογένειας Cassini (δύο οβάλ, «οκτώ», ένα οβάλ)·</li>
+    <li>να συνδέουν την καμπύλη με τον μηχανισμό του Watt και να ελέγχουν και να αναθεωρούν μαθηματικά επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Απόσταση δύο σημείων, εξίσωση κύκλου, ταυτότητες (α + β)², (α − β)², α² − β², εξισώσεις με ρίζες. Για την πολική μορφή: τριγωνομετρικοί αριθμοί και συν2θ = συν²θ − ημ²θ.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Ο μηχανισμός του Watt είναι ένα αληθινό πρόβλημα με ιστορία. Οι μαθητές το αναπαράγουν με χαρτόνι και καρφάκια, και η ερώτηση «τι μένει σταθερό;» τους οδηγεί στον ορισμό: οριζόντια μαθηματικοποίηση. Η πορεία από τον ορισμό στην εξίσωση και στην οικογένεια Cassini είναι η κάθετη μαθηματικοποίηση.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> ο χάρτινος μηχανισμός και ο διαβήτης. <i>Εικονική:</i> το «οκτώ» στο χαρτί και στην οθόνη, οι κύκλοι που τέμνονται, η οικογένεια Cassini. <i>Συμβολική:</i> PF₁ · PF₂ = c², (x² + y²)² = a²(x² − y²), r² = a² συν2θ.</div>
+  </div>
+  <div class="box"><b>Εποπτεία πριν από την τυπικότητα.</b> Η εξίσωση εμφανίζεται μόνο αφού οι μαθητές έχουν μετρήσει το γινόμενο στον μηχανισμό και έχουν κατασκευάσει σημεία με διαβήτη. Ο τύπος είναι η σύντομη γραφή μιας ιδιότητας που ήδη ξέρουν.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(10΄)</td><td>Η ατμομηχανή του Watt. Οι ομάδες μαντεύουν τη διαδρομή του M.</td><td>Εικονική, ιδέες</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Χάρτινος μηχανισμός (φύλλο Υ1): σημάδια του M και μετρήσεις αποστάσεων. Κατασκευή με διαβήτη (φύλλο Υ2): πίνακας r₁, r₂ = 25/r₁ και τομές κύκλων.</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(35΄)</td><td>Ο μηχανισμός με ακρίβεια, η οικογένεια Cassini, η εξίσωση και οι πολικές συντεταγμένες.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(55΄)</td><td>Ο ορισμός γίνεται εξίσωση. Σειρά βημάτων για δύο αποδείξεις. Κορυφές, ψηλότερο σημείο.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(35΄)</td><td>Το σχεδόν ευθύγραμμο κομμάτι του Watt, οβάλ του Cassini, εμβαδόν, γωνία στο κέντρο.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Επιχείρημα, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Μηχανισμός ή γινόμενο;</b> Τα κουμπιά «⚙️ Μηχανισμός» και «⭕ Γινόμενο» στη γραμμή πλοήγησης κλείνουν τον τρόπο κατασκευής που δεν δουλεύετε, σε όλη τη σελίδα. Τα κοινά μέρη μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα. Ο εκπαιδευτικός ακούει στο επίπεδο 1, δείχνει στο 2, κάθεται με την ομάδα στο 3.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Β: «Τι μένει σταθερό;» Μετά τη φάση Γ: «Τι γίνεται όταν το γινόμενο είναι μικρότερο από c²;» Μετά τη φάση Δ: «Από πού προκύπτει το 2c² στην εξίσωση;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο, ένδειξη του πρώτου λάθους και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με συνειδητά λάθη.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>«Ο λημνίσκος είναι δύο κύκλοι που ακουμπούν.»</td><td>Στην καρτέλα «Εξίσωση» τσεκάρουμε τους δύο κύκλους ακτίνας a/2: η καμπύλη είναι πιο «στενή» και φτάνει ως τα (± a, 0).</td></tr>
+    <tr><td>Μπερδεύουν το a με το c (εστίες στα (± a, 0)).</td><td>Οι εστίες είναι στα (± c, 0) και οι κορυφές στα (± a, 0) με a = c√2. Ελέγχουμε με το γινόμενο: στην κορυφή (a − c)(a + c) = a² − c² = c².</td></tr>
+    <tr><td>Θεωρούν ότι και το άθροισμα PF₁ + PF₂ μένει σταθερό.</td><td>Μετρούν στο O (άθροισμα 2c) και στην κορυφή (άθροισμα 2a). Διαφέρουν.</td></tr>
+    <tr><td>Κατά την ύψωση στο τετράγωνο αναπτύσσουν όλα τα γινόμενα και χάνονται.</td><td>Η σειρά βημάτων δείχνει το «κόλπο»: κάθε παράγοντας γράφεται (x² + y² + c²) ± 2cx και εφαρμόζεται η διαφορά τετραγώνων.</td></tr>
+    <tr><td>Στην κατασκευή με διαβήτη διαλέγουν οποιαδήποτε r₁.</td><td>Οι κύκλοι τέμνονται μόνο αν |r₁ − r₂| ≤ 2c. Για c = 5 αυτό δίνει 2,07 ≤ r₁ ≤ 12,07.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1 (σε χαρτόνι, αν γίνεται) και Υ2.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: η ευθεία γραμμή του Watt</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα του Watt βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Τι περιμένεις;</h3>
+    <p>Στο σχήμα φαίνονται οι δύο άξονες A₁, A₂ και μία θέση του μηχανισμού. Σχεδίασε με το μάτι τη διαδρομή που νομίζεις ότι θα κάνει το M όταν οι βραχίονες γυρίζουν.</p>
+    <div id="gridA" class="sheet" style="margin:6px 0"></div>
+    <p>Η εικασία της ομάδας μας για το σχήμα της διαδρομής και για το «σχεδόν ευθύ» κομμάτι:</p>
+    <textarea class="free noprint" aria-label="Εικασία ομάδας"></textarea>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act sk">
+    <h3><span class="tag sk">⚙️ Μηχανισμός</span>Β1. Φτιάχνω τον μηχανισμό</h3>
+    <ol>
+      <li>Κόψε από το φύλλο Υ1 τις τρεις λωρίδες: δύο βραχίονες (7,07 cm από τρύπα σε τρύπα) και τη ράβδο (10 cm). Η ράβδος έχει τρύπα και στη μέση M.</li>
+      <li>Στερέωσε τους βραχίονες με καρφάκια στα σημεία A₁ και A₂ της βάσης του Υ1, ώστε να γυρίζουν. Ένωσε τις ελεύθερες άκρες τους με τη ράβδο, «σταυρωτά»: ο ένας βραχίονας δείχνει προς τα πάνω και ο άλλος προς τα κάτω.</li>
+      <li>Βάλε τη μύτη του μολυβιού στην τρύπα M και κίνησε αργά τον μηχανισμό. Σημάδεψε τη διαδρομή.</li>
+    </ol>
+    <div data-q="w1"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">⚙️ Μηχανισμός</span>Β2. Τι μένει σταθερό;</h3>
+    <p>Σταμάτησε τον μηχανισμό σε τρεις διαφορετικές θέσεις. Κάθε φορά μέτρησε τις αποστάσεις MA₁ και MA₂.</p>
+    <table class="ws-tab"><tr><th>Θέση</th><th>MA₁ (cm)</th><th>MA₂ (cm)</th><th>MA₁ + MA₂</th><th>MA₁ · MA₂</th></tr>
+      <tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td></tr></table>
+    <div data-q="w2"></div>
+    <div data-q="w3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">⭕ Γινόμενο</span>Β3. Κατασκευή με διαβήτη</h3>
+    <p>Στο φύλλο Υ2 οι εστίες F₁ και F₂ απέχουν 10 cm, άρα c = 5 cm. Ψάχνουμε σημεία P με PF₁ · PF₂ = 25.</p>
+    <ol>
+      <li>Συμπλήρωσε τον πίνακα: για κάθε r₁ υπολόγισε r₂ = 25 / r₁.</li>
+      <li>Για κάθε ζεύγος, χάραξε κύκλο κέντρου F₁ και ακτίνας r₁, και κύκλο κέντρου F₂ και ακτίνας r₂. Σημάδεψε τα σημεία τομής.</li>
+      <li>Κάνε το ίδιο με τους ρόλους ανάποδα (r₁ στο F₂ και r₂ στο F₁). Ένωσε τα σημάδια.</li>
+    </ol>
+    <table class="ws-tab"><tr><th>r₁ (cm)</th><td>2,5</td><td>3</td><td>4</td><td>5</td><td>6</td><td>8</td><td>10</td><td>12</td></tr><tr><th>r₂ = 25/r₁</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+    <div data-q="k3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Ίδια καμπύλη;</h3>
+    <p>Βάλε το Υ1 πάνω στο Υ2 με το A₁ στο F₁ και το A₂ στο F₂. Ταυτίζονται οι δύο καμπύλες; Τι σημαίνει αυτό για τον μηχανισμό του Watt;</p>
+    <div class="lines"><i></i><i></i></div>
+    <textarea class="free noprint" aria-label="Σύγκριση"></textarea>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο λημνίσκου">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="620" height="460" tabindex="0" aria-label="Εργαστήριο λημνίσκου"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Σβήσε τα σημάδια</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act sk">
+    <h3><span class="tag sk">⚙️ Μηχανισμός</span>Γ1–Γ2. Ο μηχανισμός στην οθόνη</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">⭕ Γινόμενο</span>Γ3–Γ4. Η οικογένεια του Cassini</h3>
+    <div data-q="g3"></div>
+    <div data-q="g4"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Γ5–Γ6. Η καμπύλη από κοντά</h3>
+    <div data-q="g5"></div>
+    <div data-q="g6"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ1. Ο ορισμός γίνεται εξίσωση</h3>
+    <p>Εστίες F₁(−c, 0) και F₂(c, 0). Ο λημνίσκος είναι ο τόπος των σημείων P(x, y) με PF₁ · PF₂ = c². Περνά από το μέσο O, αφού εκεί c · c = c².</p>
+    <div data-q="d1"></div>
+    <p>Γράφουμε √((x + c)² + y²) · √((x − c)² + y²) = c² και υψώνουμε στο τετράγωνο. Το έξυπνο βήμα: (x ± c)² + y² = (x² + y² + c²) ± 2cx.</p>
+    <div data-q="d2"></div>
+    <div class="eqn">(x² + y²)² = 2c²(x² − y²) = a²(x² − y²), &nbsp; a² = 2c²</div>
+    <div data-q="d3"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ2. Έλεγχος με σημεία</h3>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ3. Πολική μορφή <span class="lv E">Ε</span></h3>
+    <p>Αν γράψουμε x = r συνθ και y = r ημθ (r η απόσταση από το O, θ η γωνία με τον άξονα x), η εξίσωση γίνεται πολύ απλή: <b>r² = a² συν2θ</b>.</p>
+    <div data-q="d6"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ4. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="pol"></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act sk">
+    <h3><span class="tag sk">⚙️ Μηχανισμός</span>Ε1. Το σχεδόν ευθύγραμμο κομμάτι</h3>
+    <p>Κοντά στο κέντρο O ο λημνίσκος μοιάζει με ευθεία: εκεί η καμπύλη αλλάζει κυρτότητα. Αυτό το κομμάτι χρησιμοποίησε ο Watt για το έμβολο.</p>
+    <div data-q="e1"></div>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">⭕ Γινόμενο</span>Ε2. Οβάλ του Cassini</h3>
+    <p>Ο αστρονόμος Giovanni Domenico Cassini μελέτησε το 1680 όλες τις καμπύλες με PF₁ · PF₂ = b². Ο λημνίσκος είναι η περίπτωση b = c.</p>
+    <div data-q="e3"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Ε3. Εμβαδόν και γωνία</h3>
+    <p>Αποδεικνύεται (με ολοκληρώματα) ότι οι δύο «θηλιές» μαζί έχουν εμβαδόν a², όσο ένα τετράγωνο πλευράς a.</p>
+    <div data-q="e4"></div>
+    <div data-q="e5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Εξήγησε σε 3 ή 4 προτάσεις γιατί η κορυφή του λημνίσκου απέχει από το κέντρο a = c√2, ξεκινώντας από τον ορισμό PF₁ · PF₂ = c². Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="sk">Ο μηχανισμός του Watt</option><option value="ky">Το σταθερό γινόμενο</option><option value="eq">Η εξίσωση</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Ο λημνίσκος αποτελείται από δύο κύκλους ακτίνας c που ακουμπούν στο O. Το O ανήκει στην καμπύλη, γιατί PF₁ · PF₂ = c · c = c². Αφού το γινόμενο των αποστάσεων είναι σταθερό, σταθερό είναι και το άθροισμά τους, όπως στην έλλειψη. Οι κορυφές είναι στα (± c√2, 0).»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος αριθμητικός έλεγχος στηρίζει το συμπέρασμα;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές την εικασία σου από το Μέρος Α. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>πω τον ορισμό του λημνίσκου και να τον συγκρίνω με την έλλειψη</td><td></td><td></td><td></td></tr>
+    <tr><td>κατασκευάσω σημεία του με διαβήτη</td><td></td><td></td><td></td></tr>
+    <tr><td>αποδείξω την εξίσωση</td><td></td><td></td><td></td></tr>
+    <tr><td>βρω κορυφές, ψηλότερο σημείο και εμβαδόν</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω τη σχέση με τον μηχανισμό του Watt</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1" data-con="sk"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Οι εικασίες είναι ελεύθερες. Συνήθως οι μαθητές περιμένουν κύκλο ή τόξο. Στη συζήτηση φαίνεται ότι το M γράφει «οκτώ».</li>
+      <li data-con="sk"><b>Β1.</b> Το M γράφει μια καμπύλη σε σχήμα «οκτώ» (∞), που περνά από το μέσο O των A₁A₂ και φτάνει ως περίπου 7,07 cm δεξιά και αριστερά του O.</li>
+      <li data-con="sk"><b>Β2.</b> Το άθροισμα MA₁ + MA₂ αλλάζει (10 cm στο O, 14,14 cm στις κορυφές). Το γινόμενο MA₁ · MA₂ μένει περίπου 25 cm² = 5². Οι διαστάσεις του μηχανισμού είναι αυτές του «σταυρωτού τετραγώνου» και τότε το M γράφει ακριβώς λημνίσκο με εστίες τους άξονες.</li>
+      <li data-con="ky"><b>Β3.</b> r₂ = 10 · 8,33 · 6,25 · 5 · 4,17 · 3,13 · 2,5 · 2,08 (για r₁ = 2,5 · 3 · 4 · 5 · 6 · 8 · 10 · 12). Για r₁ = 5 οι κύκλοι εφάπτονται στο O. Για r₁ = 2 ή 12,5 δεν τέμνονται, γιατί |r₁ − r₂| = 10,5 &gt; 10. Οι κύκλοι τέμνονται μόνο για 5(√2 − 1) ≈ 2,07 ≤ r₁ ≤ 5(√2 + 1) ≈ 12,07.</li>
+      <li><b>Β4.</b> Οι καμπύλες ταυτίζονται: ο μηχανισμός του Watt, με αυτές τις διαστάσεις, «ξέρει» τον κανόνα του γινομένου.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li data-con="sk"><b>Γ1.</b> Στο εργαστήριο c = 2, άρα MF₁ · MF₂ = 4 σε κάθε θέση. <b>Γ2.</b> Κοντά στο O, όπου διασταυρώνονται οι δύο θηλιές.</li>
+      <li data-con="ky"><b>Γ3.</b> b &lt; c: δύο ξεχωριστά οβάλ γύρω από τις εστίες. b = c: λημνίσκος. b &gt; c: μία κλειστή καμπύλη (με «μέση» για c &lt; b &lt; c√2, κυρτή για b ≥ c√2). <b>Γ4.</b> b = 3.</li>
+      <li><b>Γ5.</b> Για a = 4 το ψηλότερο σημείο έχει y = a/(2√2) ≈ 1,41, στο x = a√3/(2√2) ≈ 2,45. <b>Γ6.</b> Το P΄ κινείται πάνω στην ισοσκελή υπερβολή x² − y² = a²: ο λημνίσκος είναι ο «αντίστροφος» της υπερβολής ως προς τον κύκλο ακτίνας a.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>Κορυφές: στον άξονα x το γινόμενο είναι (x + c)(x − c) = x² − c² = c², άρα x = ± c√2 = ± a. Για c = 5: 7,07.</p>
+    <p>Εξίσωση: [(x² + y² + c²) + 2cx] · [(x² + y² + c²) − 2cx] = c⁴, δηλαδή (x² + y² + c²)² − 4c²x² = c⁴. Αναπτύσσουμε: (x² + y²)² + 2c²(x² + y²) + c⁴ − 4c²x² = c⁴, άρα (x² + y²)² = 2c²(x² − y²). Με a² = 2c²: (x² + y²)² = a²(x² − y²). Για c = 5: a² = 50.</p>
+    <p>Έλεγχος με το (√3, 1) και a² = 8 (c = 2): αριστερά (3 + 1)² = 16, δεξιά 8(3 − 1) = 16. Οι αποστάσεις από τις εστίες (± 2, 0) είναι ≈ 3,864 και ≈ 1,035, με γινόμενο 4 = c². Πολική μορφή: για θ = 60° είναι συν120° &lt; 0, άρα δεν υπάρχει σημείο της καμπύλης σε αυτή τη διεύθυνση. Η καμπύλη ζει μόνο στις γωνίες −45° ≤ θ ≤ 45° και 135° ≤ θ ≤ 225°.</p>
+    <h4>Δ4. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li data-con="sk"><b>Ε1.</b> 2a = 2 · 5√2 ≈ 14,14 cm. Κοντά στο O η καμπύλη έχει σημείο καμπής (είναι συμμετρική ως προς το O), γι’ αυτό μοιάζει με ευθεία.</li>
+      <li data-con="ky"><b>Ε2.</b> Με b = 1,2c προκύπτει μία κλειστή καμπύλη με «μέση», σαν φιστίκι.</li>
+      <li><b>Ε3.</b> Εμβαδόν για a = 4: 16. Στο O οι δύο κλάδοι τέμνονται κάθετα: οι εφαπτόμενες είναι οι y = x και y = −x.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Η κορυφή είναι πάνω στον άξονα x, σε σημείο (x, 0) με x &gt; c. Τότε PF₁ = x + c και PF₂ = x − c, άρα (x + c)(x − c) = c², δηλαδή x² = 2c², x = c√2. Έλεγχος για c = 5: (12,07)(2,07) ≈ 25 ✓.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: λάθος (δεν είναι κύκλοι· οι θηλιές είναι πιο στενές και φτάνουν ως τα ± c√2, ενώ δύο κύκλοι ακτίνας c θα έφταναν ως τα ± 2c). 2η: σωστή. 3η: λάθος (στο O το άθροισμα είναι 2c, στην κορυφή 2c√2). 4η: σωστή.</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Ένας δρόμος.</b> Μια ομάδα που δυσκολεύεται δουλεύει μόνο τον διαβήτη (κουμπί «⭕ Γινόμενο»), όπου όλα είναι αριθμοί και κύκλοι.</li>
+    <li><b>Σκονάκι.</b> (α + β)(α − β) = α² − β² · απόσταση P(x, y) από (c, 0): √((x − c)² + y²) · (x ± c)² + y² = x² + y² + c² ± 2cx.</li>
+    <li><b>Αριθμοί πριν από τα γράμματα.</b> Ο έλεγχος της εξίσωσης γίνεται πρώτα με c = 5 και τα σημεία που κατασκευάστηκαν με τον διαβήτη.</li>
+    <li><b>Σειρά βημάτων με βοήθεια.</b> Οι βοήθειες 2 και 3 κλειδώνουν βήματα στη θέση τους.</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Η οικογένεια Cassini.</b> Αποδείξτε ότι για PF₁ · PF₂ = b² η εξίσωση είναι (x² + y²)² − 2c²(x² − y²) = b⁴ − c⁴.</li>
+    <li><b>Αντιστροφή.</b> Αν P(x, y) είναι στην υπερβολή x² − y² = a², το σημείο P΄ της ημιευθείας OP με OP · OP΄ = a² είναι στον λημνίσκο. Δοκιμάστε με την πολική μορφή.</li>
+    <li><b>Ο γενικός μηχανισμός του Watt.</b> Με άλλα μήκη βραχιόνων το M γράφει «καμπύλη του Watt», που γίνεται λημνίσκος μόνο στις διαστάσεις του σταυρωτού τετραγώνου.</li>
+    <li><b>Μήκος.</b> Το μήκος του λημνίσκου δεν εκφράζεται με γνωστές συναρτήσεις. Η μελέτη του από τον Fagnano και τον Euler οδήγησε στα ελλειπτικά ολοκληρώματα.</li>
+    <li><b>Άλλοι «λημνίσκοι».</b> Ο λημνίσκος του Gerono, x⁴ = a²(x² − y²), έχει επίσης σχήμα οκτώ. Συγκρίνετε τα δύο σχήματα στο GeoGebra.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Κατασκευάστε τον μηχανισμό με ξυλάκια και βίδες και μετρήστε πόσο «ευθύ» είναι το κεντρικό κομμάτι.</li>
+    <li>Ψάξτε το σύμβολο του απείρου (∞) και πού χρησιμοποιείται. Είναι λημνίσκος;</li>
+    <li>Φτιάξτε μια αφίσα με την οικογένεια Cassini για b = 0,8c, c, 1,2c, 1,5c.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με τον λημνίσκο</th></tr>
+    <tr><td><b>Αναλυτική Γεωμετρία</b></td><td>Τόποι με δύο εστίες: έλλειψη (άθροισμα), υπερβολή (διαφορά), οβάλ Cassini (γινόμενο). Κύκλοι που τέμνονται.</td></tr>
+    <tr><td><b>Άλγεβρα</b></td><td>Διαφορά τετραγώνων, εξισώσεις τέταρτου βαθμού, ύψωση σε δύναμη και έλεγχος λύσεων.</td></tr>
+    <tr><td><b>Τριγωνομετρία</b></td><td>Πολική μορφή r² = a² συν2θ, πρόσημο του συν2θ, μέγιστο του ημ²θ συν2θ.</td></tr>
+    <tr><td><b>Ανάλυση</b></td><td>Εμβαδόν a², σημείο καμπής στο O, μήκος καμπύλης και ελλειπτικά ολοκληρώματα.</td></tr>
+    <tr><td><b>Μηχανική και τεχνολογία</b></td><td>Ο μηχανισμός ευθύγραμμης κίνησης του Watt (1784) στην ατμομηχανή, και σήμερα σε αναρτήσεις αυτοκινήτων. Αργότερα (περίπου 1870) οι Peaucellier και Lipkin βρήκαν μηχανισμό για ακριβώς ευθεία κίνηση.</td></tr>
+    <tr><td><b>Φυσική</b></td><td>Τόποι σταθερού γινομένου αποστάσεων εμφανίζονται στις ισοδυναμικές γραμμές δύο παράλληλων φορτισμένων συρμάτων (το δυναμικό εξαρτάται από τον λογάριθμο των αποστάσεων).</td></tr>
+    <tr><td><b>Τέχνη και σύμβολα</b></td><td>Το σύμβολο του απείρου ∞, η «κορδέλα» (lemniscus), λογότυπα.</td></tr>
+    <tr><td><b>Πληροφορική</b></td><td>Προσομοίωση μηχανισμών, κατασκευή καμπυλών με κύκλους, έλεγχος με αριθμούς.</td></tr>
+  </table>
+  <h3>Β.1 Python</h3>
+  <pre>import math
+
+c = 5
+a = c * math.sqrt(2)
+F1, F2 = (-c, 0), (c, 0)
+
+def dist(p, q):
+    return math.hypot(p[0] - q[0], p[1] - q[1])
+
+# Σημεία από την πολική μορφή r² = a² συν2θ
+for deg in (-40, -20, 0, 15, 30, 44):
+    t = math.radians(deg)
+    r = a * math.sqrt(math.cos(2 * t))
+    P = (r * math.cos(t), r * math.sin(t))
+    print(deg, round(dist(P, F1) * dist(P, F2), 6))   # πάντα 25
+
+# Κατασκευή με διαβήτη: ζεύγη ακτίνων
+for r1 in (2.5, 3, 4, 5, 6, 8, 10, 12):
+    print(r1, round(c * c / r1, 2))</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Giovanni Domenico Cassini</b><br>1680</td><td>Μελετά τις καμπύλες με σταθερό γινόμενο αποστάσεων από δύο σημεία (οβάλ του Cassini), σε σχέση με την κίνηση των ουράνιων σωμάτων.</td></tr>
+    <tr><td><b>Jakob Bernoulli</b><br>1694</td><td>Δημοσιεύει στο περιοδικό <i>Acta Eruditorum</i> (Σεπτέμβριος 1694) άρθρο για μια καμπύλη σε σχήμα οκτώ και την ονομάζει από τη λατινική λέξη <i>lemniscus</i>, κορδέλα που κρέμεται. Δεν ήξερε ότι είναι ειδική περίπτωση των οβάλ του Cassini. Την ίδια χρονιά τη μελετά και ο αδελφός του Johann.</td></tr>
+    <tr><td><b>James Watt</b><br>1784</td><td>Περιγράφει στο δίπλωμα ευρεσιτεχνίας του τον μηχανισμό που κινεί το έμβολο σχεδόν σε ευθεία. Με κατάλληλες διαστάσεις ο μηχανισμός γράφει ακριβώς λημνίσκο.</td></tr>
+    <tr><td><b>Giulio Carlo Fagnano</b><br>1718–1750</td><td>Μελετά το μήκος τόξων του λημνίσκου και βρίσκει έξυπνους μετασχηματισμούς. Οι εργασίες του συγκεντρώθηκαν το 1750.</td></tr>
+    <tr><td><b>Leonhard Euler</b><br>1751</td><td>Μελετώντας το μήκος του λημνίσκου ανοίγει τον δρόμο προς τα ελλειπτικά ολοκληρώματα.</td></tr>
+    <tr><td><b>Carl Friedrich Gauss</b><br>αρχές 19ου αι.</td><td>Μελετά τις «λημνισκατικές συναρτήσεις» και τη σταθερά που σήμερα φέρει το όνομά του.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Γιατί ένας αστρονόμος όπως ο Cassini ενδιαφέρθηκε για καμπύλες με σταθερό γινόμενο αποστάσεων;</li>
+    <li>Ο Watt ήταν περήφανος για αυτόν τον μηχανισμό ίσως περισσότερο από κάθε άλλη εφεύρεσή του. Γιατί η ευθεία κίνηση ήταν τόσο δύσκολη;</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία του μενού.</div>
+  <h3>Η εξίσωση και οι εστίες</h3>
+  <pre>c = Slider(1, 5, 0.1)
+SetValue(c, 2)
+F_1 = (-c, 0)
+F_2 = (c, 0)
+lem: (x^2 + y^2)^2 = 2c^2 (x^2 - y^2)
+P = Point(lem)
+Text("PF1·PF2 = " + Distance(P, F_1) Distance(P, F_2), (-4, 3))</pre>
+  <div data-con="ky">
+  <h3><span class="tag ky">⭕ Γινόμενο</span> Οικογένεια Cassini και κατασκευή με κύκλους</h3>
+  <pre>b = Slider(0.2, 2c, 0.05)
+cas: (x^2 + y^2)^2 - 2c^2 (x^2 - y^2) = b^4 - c^4
+r = Slider(0.5, 6, 0.01)
+k_1 = Circle(F_1, r)
+k_2 = Circle(F_2, b^2 / r)
+T = Intersect(k_1, k_2)</pre>
+  <p>Για b = c πάρτε τον λημνίσκο. Ενεργοποιήστε το ίχνος στα σημεία τομής και κινήστε το r.</p>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">⚙️ Μηχανισμός</span> Ο μηχανισμός του Watt</h3>
+  <pre>c = 2
+A_1 = (-c, 0)
+A_2 = (c, 0)
+u = Slider(0°, 360°, 1°)
+B_1 = A_1 + sqrt(2) c (cos(u), sin(u))
+k = Circle(A_2, sqrt(2) c)
+m = Circle(B_1, 2c)
+B_2 = Intersect(k, m, 1)
+M = Midpoint(B_1, B_2)
+SetTrace(M, true)</pre>
+  <p>Αν το M γράφει κύκλο αντί για «οκτώ», αλλάξτε το 1 σε 2 στην εντολή <code>Intersect</code>: διαλέγετε τη «σταυρωτή» θέση.</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Λημνίσκος του Bernoulli: ο μηχανισμός του Watt · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ w1:{lv:'Β', q:'Τι σχήμα έχει η διαδρομή του M;', type:'choice', opts:[
+     T('Τόξο κύκλου', 0, 'Κίνησε τον μηχανισμό σε όλη την έκτασή του. Γυρίζει το M πίσω από τον ίδιο δρόμο;'),
+     T('Ένα «οκτώ» (∞) που περνά από το μέσο των αξόνων', 1, 'Σωστά. Η καμπύλη λέγεται λημνίσκος. Διασταυρώνεται στο μέσο O των A₁ και A₂.'),
+     T('Ευθύγραμμο τμήμα', 0, 'Μόνο ένα μικρό κομμάτι μοιάζει με ευθεία. Κοίτα τι γίνεται στις άκρες.')],
+   help:['Κίνησε τον μηχανισμό αργά και σημάδευε το M κάθε λίγο.', 'Περνά το M από το μέσο των A₁ και A₂; Πόσες φορές;', 'Η καμπύλη έχει δύο θηλιές που ενώνονται στο μέσο.'], sol:'Ένα «οκτώ»'},
+ w2:{lv:'Β', q:'Πόσο βγήκε περίπου το γινόμενο MA₁ · MA₂ (σε cm²);', type:'num', ans:25, tol:2.5, unit:'cm²',
+   ok:'Σωστά: περίπου 25 cm² = 5², σε κάθε θέση. Το 5 είναι το μισό της απόστασης των αξόνων.', fb:[[v=>Math.abs(v-10)<1.5, 'Αυτό μοιάζει με άθροισμα στο κέντρο. Πολλαπλασίασε τις δύο αποστάσεις.']],
+   no:'Πολλαπλασίασε τις δύο αποστάσεις που μέτρησες. Αν οι μετρήσεις σου διαφέρουν πολύ, ξαναμέτρησε.', help:['Για κάθε θέση πολλαπλασίασε MA₁ και MA₂.', 'Σύγκρινε τα τρία γινόμενα. Μοιάζουν;', 'Περίπου 25 κάθε φορά.'], sol:'25 cm²'},
+ w3:{lv:'Μ', q:'Τι παρατήρησες για το άθροισμα MA₁ + MA₂;', type:'choice', opts:[
+     T('Μένει σταθερό, όπως στην έλλειψη', 0, 'Σύγκρινε το άθροισμα όταν το M είναι στο κέντρο O με το άθροισμα όταν είναι στην άκρη της θηλιάς.'),
+     T('Αλλάζει: σταθερό είναι μόνο το γινόμενο', 1, 'Σωστά. Στο O το άθροισμα είναι 10 cm, στην άκρη της θηλιάς περίπου 14,1 cm.'),
+     T('Είναι πάντα 25', 0, 'Το 25 είναι το γινόμενο. Κοίτα πάλι τη στήλη του αθροίσματος.')],
+   help:['Κοίτα τη στήλη MA₁ + MA₂ του πίνακα.', 'Πόσο είναι το άθροισμα όταν το M περνά από το κέντρο;', 'Στο κέντρο 5 + 5 = 10, στην άκρη περίπου 12,07 + 2,07.'], sol:'Αλλάζει'},
+ k1:{lv:'Β', q:'Για r₁ = 4 cm, πόσο πρέπει να είναι το r₂;', type:'num', ans:6.25, tol:.02, unit:'cm',
+   ok:'Σωστά: 25 / 4 = 6,25. Τότε r₁ · r₂ = 25.', fb:[[v=>Math.abs(v-21)<.02, 'Αφαίρεσες. Ο κανόνας είναι για γινόμενο: r₂ = 25 / r₁.'], [v=>Math.abs(v-6)<.02, 'Αυτό θα ήταν για άθροισμα 10. Εδώ θέλουμε γινόμενο 25.']],
+   no:'r₂ = 25 / r₁.', help:['Ποιο είναι το σταθερό γινόμενο;', 'r₁ · r₂ = 25.', '25 : 4.'], sol:'6,25'},
+ k2:{lv:'Μ', q:'Για r₁ = 5 cm είναι και r₂ = 5 cm. Πού τέμνονται οι δύο κύκλοι;', type:'choice', opts:[
+     T('Σε δύο σημεία πάνω και κάτω από τον άξονα', 0, 'Οι κέντρα απέχουν 10 cm και οι ακτίνες είναι 5 + 5 = 10 cm. Τι σημαίνει αυτό;'),
+     T('Ακουμπούν σε ένα μόνο σημείο, το μέσο O', 1, 'Σωστά: οι κύκλοι εφάπτονται στο O. Γι’ αυτό ο λημνίσκος περνά από το μέσο των εστιών.'),
+     T('Δεν τέμνονται', 0, 'Σχεδίασέ τους. Ακουμπούν;')],
+   help:['Πόσο απέχουν τα κέντρα F₁ και F₂;', 'Το άθροισμα των ακτίνων είναι ίσο με την απόσταση των κέντρων.', 'Οι κύκλοι εφάπτονται εξωτερικά.'], sol:'Στο O'},
+ k3:{lv:'Μ', q:'Για r₁ = 2 cm βγαίνει r₂ = 12,5 cm. Γιατί οι κύκλοι δεν τέμνονται;', type:'choice', opts:[
+     T('Γιατί το r₁ είναι πολύ μικρό για να χαραχτεί', 0, 'Ο διαβήτης ανοίγει όσο θέλουμε. Το πρόβλημα είναι γεωμετρικό.'),
+     T('Γιατί |r₁ − r₂| = 10,5 cm είναι μεγαλύτερο από την απόσταση των κέντρων (10 cm): ο μικρός κύκλος είναι ολόκληρος μέσα στον μεγάλο', 1, 'Σωστά. Δύο κύκλοι τέμνονται μόνο αν |r₁ − r₂| ≤ F₁F₂ ≤ r₁ + r₂. Εδώ αυτό δίνει 2,07 ≤ r₁ ≤ 12,07.'),
+     T('Γιατί r₁ + r₂ είναι μεγαλύτερο από 10', 0, 'Αυτό ισχύει και όταν οι κύκλοι τέμνονται. Κοίτα τη διαφορά των ακτίνων.')],
+   help:['Πότε τέμνονται δύο κύκλοι; Θυμήσου τη σχετική θέση κύκλων.', 'Σύγκρινε τη διαφορά των ακτίνων με την απόσταση των κέντρων.', '12,5 − 2 = 10,5 > 10.'], sol:'|r₁ − r₂| > F₁F₂'},
+ g1:{lv:'Β', q:'Καρτέλα «Μηχανισμός» (c = 2). Ποια τιμή δείχνει το γινόμενο MF₁ · MF₂ καθώς κινείται το M;', type:'num', ans:4, tol:.02,
+   ok:'Σωστά: πάντα 4 = c². Οι άξονες του μηχανισμού είναι οι εστίες του λημνίσκου.', fb:[[v=>Math.abs(v-2)<.02, 'Το 2 είναι το c. Το γινόμενο είναι c².']], no:'Διάβασε το γινόμενο στο πλαίσιο τιμών.',
+   help:['Πάτησε «Κίνηση» και κοίτα το πλαίσιο.', 'Αλλάζει το γινόμενο;', 'Είναι c² = 4.'], sol:'4'},
+ g2:{lv:'Β', q:'Πού είναι το κομμάτι της διαδρομής που μοιάζει περισσότερο με ευθεία;', type:'choice', opts:[
+     T('Στις άκρες των θηλιών', 0, 'Εκεί η καμπύλη στρίβει απότομα.'), T('Κοντά στο κέντρο O, όπου διασταυρώνονται οι θηλιές', 1, 'Σωστά. Εκεί η καμπύλη αλλάζει κυρτότητα (σημείο καμπής) και μοιάζει με ευθεία. Αυτό το κομμάτι ήθελε ο Watt.'), T('Στο ψηλότερο σημείο', 0, 'Εκεί η καμπύλη είναι κυρτή, σαν καπάκι.')],
+   help:['Τσέκαρε «Ίχνος» και παρακολούθησε την κίνηση.', 'Πού αλλάζει η καμπύλη από «κοίλη» σε «κυρτή»;', 'Στο κέντρο O.'], sol:'Κοντά στο O'},
+ g3:{lv:'Β', q:'Καρτέλα «Γινόμενο». Τι γίνεται όταν το b είναι μικρότερο από c;', type:'choice', opts:[
+     T('Η καμπύλη χωρίζεται σε δύο οβάλ, ένα γύρω από κάθε εστία', 1, 'Σωστά. Το μέσο O δεν ανήκει πια (εκεί το γινόμενο είναι c² > b²).'), T('Γίνεται ένα μεγάλο οβάλ', 0, 'Αυτό γίνεται όταν b > c.'), T('Δεν αλλάζει', 0, 'Μετακίνησε το b κάτω από το c και κοίτα ξανά.')],
+   help:['Μετακίνησε το b κάτω από το c.', 'Ανήκει ακόμα το O; Υπολόγισε c · c.', 'Δύο ξεχωριστά οβάλ.'], sol:'Δύο οβάλ'},
+ g4:{lv:'Β', q:'Αν c = 3, ποια τιμή του b δίνει λημνίσκο;', type:'num', ans:3, tol:.01,
+   ok:'Σωστά: b = c, ώστε το γινόμενο να είναι c² = 9 και η καμπύλη να περνά από το O.', fb:[[v=>Math.abs(v-9)<.01, 'Το 9 είναι το b². Ζητάμε το b.']], no:'Ο λημνίσκος περνά από το O, όπου PF₁ · PF₂ = c · c.', help:['Από ποιο σημείο περνά ο λημνίσκος;', 'Στο O το γινόμενο είναι c².', 'b² = c².'], sol:'3'},
+ g5:{lv:'Μ', q:'Καρτέλα «Εξίσωση», a = 4. Πόσο είναι το μεγαλύτερο ύψος y της καμπύλης; (δύο δεκαδικά)', type:'num', ans:4 / (2 * Math.SQRT2), tol:.02,
+   ok:'Σωστά: a/(2√2) ≈ 1,41. Το ψηλότερο σημείο είναι στη γωνία θ = 30°.', fb:[[v=>Math.abs(v-2)<.02, 'Το 2 είναι το a/2. Η καμπύλη είναι πιο χαμηλή από δύο κύκλους ακτίνας a/2.']], no:'Τσέκαρε «Ψηλότερο σημείο» ή σύρε το P και διάβασε το y.',
+   help:['Σύρε το P και κοίτα πότε το y γίνεται μέγιστο.', 'Συμβαίνει κοντά στο θ = 30°.', 'y = a/(2√2).'], sol:'1,41'},
+ g6:{lv:'Ε', q:'Τσέκαρε «Αντιστροφή»: το P΄ είναι πάνω στην ημιευθεία OP με OP · OP΄ = a². Πού κινείται το P΄;', type:'choice', opts:[
+     T('Σε κύκλο ακτίνας a', 0, 'Κοίτα την καμπύλη που γράφει το P΄: έχει ασύμπτωτες;'), T('Στην υπερβολή x² − y² = a²', 1, 'Σωστά. Ο λημνίσκος είναι ο «αντίστροφος» της ισοσκελούς υπερβολής ως προς τον κύκλο ακτίνας a.'), T('Στον ίδιο τον λημνίσκο', 0, 'Το P΄ φεύγει πολύ μακριά όταν το P πλησιάζει το O.')],
+   help:['Τσέκαρε «Αντιστροφή» και σύρε το P.', 'Η καμπύλη του P΄ έχει δύο κλάδους που πλησιάζουν τις y = ± x.', 'Ισοσκελής υπερβολή.'], sol:'Υπερβολή x² − y² = a²'},
+ d1:{lv:'Μ', q:'Για c = 5, πόσο απέχει η κορυφή (στον άξονα x) από το κέντρο; (δύο δεκαδικά)', type:'num', ans:5 * Math.SQRT2, tol:.02,
+   ok:'Σωστά: (x + 5)(x − 5) = 25 ⇒ x² = 50 ⇒ x ≈ 7,07.', fb:[[v=>Math.abs(v-10)<.02, 'Το 10 θα ήταν αν οι θηλιές ήταν κύκλοι ακτίνας 5. Χρησιμοποίησε το γινόμενο.'], [v=>Math.abs(v-50)<.02, 'Το 50 είναι το x². Πάρε τη ρίζα.']],
+   no:'Στον άξονα x: PF₁ = x + c, PF₂ = x − c.', help:['Πόσο απέχει το (x, 0) από τις εστίες (± 5, 0);', '(x + 5)(x − 5) = 25.', 'x² − 25 = 25.'], sol:'7,07'},
+ d2:{lv:'Μ', q:'Με (x ± c)² + y² = (x² + y² + c²) ± 2cx, σε τι απλοποιείται το γινόμενο [(x + c)² + y²] · [(x − c)² + y²];', type:'choice', opts:[
+     T('(x² + y² + c²)² + 4c²x²', 0, 'Είναι γινόμενο αθροίσματος επί διαφορά: το πρόσημο είναι μείον.'),
+     T('(x² + y² + c²)² − 4c²x²', 1, 'Σωστά: (Α + Β)(Α − Β) = Α² − Β², με Α = x² + y² + c² και Β = 2cx.'),
+     T('(x² + y²)² − c⁴', 0, 'Δοκίμασε για x = 0, y = 0: το γινόμενο αποστάσεων στο τετράγωνο είναι c⁴, όχι −c⁴.')],
+   help:['Ποια ταυτότητα έχει τη μορφή (Α + Β)(Α − Β);', 'Α = x² + y² + c², Β = 2cx.', 'Α² − Β².'], sol:'(x² + y² + c²)² − 4c²x²'},
+ d3:{lv:'Β', q:'Για c = 5, πόσο είναι το a² στην (x² + y²)² = a²(x² − y²);', type:'num', ans:50, tol:.01,
+   ok:'Σωστά: a² = 2c² = 50.', fb:[[v=>Math.abs(v-25)<.01, 'Το 25 είναι το c². Η εξίσωση έχει 2c².']], no:'a² = 2c².', help:['Ποια σχέση έχουν τα a και c;', 'a² = 2c².', '2 · 25.'], sol:'50'},
+ d4:{lv:'Μ', q:'Για c = 2 (a² = 8), πάρε το σημείο (√3, 1). Πόσο κάνει το a²(x² − y²);', type:'num', ans:16, tol:.01,
+   ok:'Σωστά: 8 · (3 − 1) = 16, ίσο με (x² + y²)² = 4² = 16. Το σημείο ανήκει στην καμπύλη.', fb:[[v=>Math.abs(v-32)<.01, 'Πρόσεξε: x² − y², όχι x² + y².']], no:'x² = 3, y² = 1.', help:['Υπολόγισε x² και y².', 'x² − y² = 2.', '8 · 2.'], sol:'16'},
+ d5:{lv:'Μ', q:'Για το ίδιο σημείο (√3, 1) και εστίες (± 2, 0), πόσο είναι το γινόμενο των αποστάσεων; (δύο δεκαδικά)', type:'num', ans:4, tol:.02,
+   ok:'Σωστά: περίπου 3,864 · 1,035 = 4 = c². Η εξίσωση και ο ορισμός συμφωνούν.', fb:[[v=>Math.abs(v-4.9)<.1, 'Μάλλον πρόσθεσες τις αποστάσεις. Πολλαπλασίασέ τες.']], no:'Υπολόγισε √((√3 + 2)² + 1) και √((√3 − 2)² + 1).',
+   help:['PF₁ = √((√3 + 2)² + 1).', 'PF₁ ≈ 3,864 και PF₂ ≈ 1,035.', 'Πολλαπλασίασέ τα.'], sol:'4'},
+ d6:{lv:'Ε', q:'Με r² = a² συν2θ, τι γίνεται για θ = 60°;', type:'choice', opts:[
+     T('r = a/2', 0, 'Υπολόγισε το συν120°. Είναι θετικό;'), T('Δεν υπάρχει σημείο, γιατί συν120° < 0 και το r² δεν μπορεί να είναι αρνητικό', 1, 'Σωστά. Η καμπύλη υπάρχει μόνο για −45° ≤ θ ≤ 45° και 135° ≤ θ ≤ 225°.'), T('r = 0, άρα το σημείο είναι το O', 0, 'Το r = 0 μόνο για θ = ± 45°.')],
+   help:['Πόσο είναι το 2θ;', 'συν120° = −1/2.', 'Μπορεί r² = −a²/2;'], sol:'Δεν υπάρχει σημείο'},
+ e1:{lv:'Β', q:'Στο μοντέλο (άξονες 10 cm, c = 5), πόσο απέχουν μεταξύ τους οι δύο άκρες της διαδρομής του M; (δύο δεκαδικά)', type:'num', ans:10 * Math.SQRT2, tol:.03, unit:'cm',
+   ok:'Σωστά: 2a = 2 · 5√2 ≈ 14,14 cm.', fb:[[v=>Math.abs(v-7.07)<.03, 'Αυτή είναι η απόσταση μιας άκρης από το κέντρο. Ζητάμε από άκρη σε άκρη.']], no:'Οι κορυφές είναι στα (± a, 0) με a = c√2.', help:['Πού είναι οι κορυφές;', 'a = 5√2.', '2a.'], sol:'14,14 cm'},
+ e2:{lv:'Μ', q:'Γιατί η καμπύλη μοιάζει με ευθεία κοντά στο O;', type:'choice', opts:[
+     T('Γιατί η καμπύλη είναι συμμετρική ως προς το O, οπότε εκεί αλλάζει κυρτότητα (σημείο καμπής)', 1, 'Σωστά. Σε σημείο καμπής η καμπύλη «ισιώνει» στιγμιαία, και γύρω του σχεδόν ταυτίζεται με την εφαπτομένη της.'),
+     T('Γιατί το O είναι εστία', 0, 'Οι εστίες είναι στα (± c, 0), όχι στο O.'),
+     T('Γιατί στο O το γινόμενο είναι μηδέν', 0, 'Στο O το γινόμενο είναι c², όπως παντού.')],
+   help:['Τι συμμετρία έχει η καμπύλη ως προς το O;', 'Μια καμπύλη συμμετρική ως προς σημείο της αλλάζει κυρτότητα εκεί.', 'Σημείο καμπής.'], sol:'Σημείο καμπής'},
+ e3:{lv:'Μ', q:'Για b = 1,2c, τι σχήμα έχει το οβάλ του Cassini;', type:'choice', opts:[
+     T('Δύο οβάλ', 0, 'Αυτό γίνεται για b < c.'), T('Μία κλειστή καμπύλη με «μέση», σαν φιστίκι', 1, 'Σωστά. Για c < b < c√2 η καμπύλη είναι μία, αλλά «στενεύει» στη μέση. Για b ≥ c√2 γίνεται κυρτή.'), T('Κύκλος', 0, 'Ο κύκλος θα προέκυπτε μόνο αν οι εστίες συνέπιπταν.')],
+   help:['Βάλε b = 1,2c στην καρτέλα «Γινόμενο».', 'Ανήκει το O; Πόσα κομμάτια έχει η καμπύλη;', 'Ένα κομμάτι με μέση.'], sol:'Φιστίκι'},
+ e4:{lv:'Β', q:'Για a = 4, πόσο είναι το συνολικό εμβαδόν των δύο θηλιών;', type:'num', ans:16, tol:.01,
+   ok:'Σωστά: a² = 16.', fb:[[v=>Math.abs(v-8)<.01, 'Αυτή είναι η μία θηλιά. Ζητάμε και τις δύο.']], no:'Εμβαδόν = a².', help:['Ο τύπος είναι a².', 'a = 4.', '16.'], sol:'16'},
+ e5:{lv:'Μ', q:'Με ποια γωνία (σε μοίρες) τέμνονται οι δύο κλάδοι στο O;', type:'num', ans:90, tol:1, unit:'°',
+   ok:'Σωστά: οι εφαπτόμενες στο O είναι οι y = x και y = −x, που είναι κάθετες.', fb:[[v=>Math.abs(v-45)<1, 'Κάθε κλάδος σχηματίζει 45° με τον άξονα x. Ζητάμε τη γωνία ανάμεσα στους δύο κλάδους.']], no:'Το r = 0 για θ = ± 45°.',
+   help:['Σε ποιες γωνίες θ είναι r = 0;', 'Για θ = 45° και θ = −45°.', 'Η γωνία ανάμεσά τους.'], sol:'90°'},
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Ο λημνίσκος αποτελείται από δύο κύκλους ακτίνας c που ακουμπούν στο O.»','Λάθος','Δύο τέτοιοι κύκλοι θα έφταναν ως τα ± 2c. Ο λημνίσκος φτάνει μόνο ως τα ± c√2 και δεν είναι κύκλοι.'],
+     ['«Το O ανήκει στην καμπύλη, γιατί c · c = c².»','Σωστή','Το O απέχει c από κάθε εστία.'],
+     ['«Αφού το γινόμενο είναι σταθερό, σταθερό είναι και το άθροισμα.»','Λάθος','Στο O το άθροισμα είναι 2c, στην κορυφή 2c√2.'],
+     ['«Οι κορυφές είναι στα (± c√2, 0).»','Σωστή','(c√2 + c)(c√2 − c) = 2c² − c² = c².']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {sk:'#b45309', ky:'#1d4ed8', ast:'#be185d'};
+const L = {tab:'sk', play:false,
+  sk:{c:2, u:100, trace:true, lem:false, dist:true},
+  ky:{c:2, b:2, r1:2.6, circ:true, marks:[], fam:false},
+  eq:{a:4, s:.08, foci:true, top:false, circ:false, inv:false}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height, X0 = -5, SC = W / 10, Y0 = -H / SC / 2;
+const SX = x => (x - X0) * SC, SY = y => H - (y - Y0) * SC;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash, jump){ g.beginPath(); let pen = false; pts.forEach((q, i) => { if(!q || (jump && i && pts[i - 1] && dd(q, pts[i - 1]) > jump)){ pen = false; if(!q) return; } pen ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1])); pen = true; }); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function grid(){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = -5; x <= 5; x++){ g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = x === 0 ? '#64748b' : '#e8edf2'; g.lineWidth = x === 0 ? 1.5 : 1; g.stroke(); if(x) g.fillText(x, SX(x) - 3, SY(0) + 14); }
+  for(let y = -3; y <= 3; y++){ g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = y === 0 ? '#64748b' : '#e8edf2'; g.lineWidth = y === 0 ? 1.5 : 1; g.stroke(); if(y) g.fillText(y, SX(0) + 5, SY(y) + 4); } }
+function lemPt(a, t){ const s = Math.sin(t), c = Math.cos(t), d = 1 + s * s; return [a * c / d, a * s * c / d]; }
+function lemPts(a){ const p = []; for(let i = 0; i <= 600; i++) p.push(lemPt(a, i / 600 * 2 * Math.PI)); return p; }
+/* --- Μηχανισμός του Watt --- */
+function watt(c, u){
+  const b = Math.SQRT2 * c, a2 = 2 * c * c, A1 = [-c, 0], A2 = [c, 0], B1 = [-c + b * Math.cos(u), b * Math.sin(u)];
+  const dx = A2[0] - B1[0], dy = A2[1] - B1[1], d = Math.hypot(dx, dy), R = 2 * c;
+  if(d < 1e-9) return null;
+  const l = (R * R - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, R * R - l * l));
+  let best = null, be = 1e9;
+  [1, -1].forEach(s => { const B2 = [B1[0] + l * dx / d - s * h * dy / d, B1[1] + l * dy / d + s * h * dx / d], M = [(B1[0] + B2[0]) / 2, (B1[1] + B2[1]) / 2], r2 = M[0] * M[0] + M[1] * M[1], e = Math.abs(r2 * r2 - a2 * (M[0] * M[0] - M[1] * M[1])); if(e < be){ be = e; best = {A1:A1, A2:A2, B1:B1, B2:B2, M:M}; } });
+  return best;
+}
+function drawSk(){
+  const S = L.sk, c = S.c, u = S.u * Math.PI / 180, w = watt(c, u), a = c * Math.SQRT2;
+  grid();
+  if(S.lem) path(lemPts(a), AC.ast, 2, [6, 4]);
+  if(S.trace){ const pts = []; const n = Math.max(2, Math.round(S.u)); for(let i = 0; i <= n; i++){ const q = watt(c, i / n * u); pts.push(q ? q.M : null); } path(pts, '#e03131', 2.6, null, .6); }
+  [w.A1, w.A2].forEach(p => { g.fillStyle = '#495057'; g.beginPath(); g.moveTo(SX(p[0]), SY(p[1])); g.lineTo(SX(p[0]) - 10, SY(p[1]) + 16); g.lineTo(SX(p[0]) + 10, SY(p[1]) + 16); g.closePath(); g.fill(); });
+  ln(w.A1, w.B1, AC.sk, 7); ln(w.A2, w.B2, AC.sk, 7); ln(w.B1, w.B2, '#343a40', 6);
+  dt(w.A1, '#16213a', 5, 'A₁ = F₁', -24, 36); dt(w.A2, '#16213a', 5, 'A₂ = F₂', -24, 36); dt(w.B1, '#868e96', 4.5); dt(w.B2, '#868e96', 4.5);
+  if(S.dist){ ln(w.M, w.A1, '#1971c2', 1.6, [5, 4]); ln(w.M, w.A2, '#2b8a3e', 1.6, [5, 4]); }
+  dt(w.M, '#e03131', 7, 'M', 9, -9);
+  const d1 = dd(w.M, w.A1), d2 = dd(w.M, w.A2);
+  $('#labRead').innerHTML = '<div>M = (<b>' + fmt(w.M[0]) + '</b> ; <b>' + fmt(w.M[1]) + '</b>)</div><div>MF₁ = <b>' + fmt(d1) + '</b> · MF₂ = <b>' + fmt(d2) + '</b></div><div>Γινόμενο MF₁ · MF₂ = <b>' + fmt(d1 * d2, 3) + '</b> (c² = ' + fmt(c * c, 2) + ')</div><div style="color:var(--mut)">Άθροισμα MF₁ + MF₂ = ' + fmt(d1 + d2) + '</div><div style="color:var(--mut)">Βραχίονες ' + fmt(Math.SQRT2 * c) + ' = c√2 · ράβδος ' + fmt(2 * c) + ' = 2c · άξονες ' + fmt(2 * c) + ' = 2c</div>';
+  $('#labEq').innerHTML = '(x² + y²)² = ' + fmt(2 * c * c, (2 * c * c) % 1 ? 2 : 0) + '(x² − y²)'; $('#labEq').style.color = AC.sk;
+}
+/* --- Γινόμενο (Cassini) --- */
+function cassini(c, b){ const br = [[], []]; for(let i = 0; i <= 1440; i++){ const t = i / 1440 * 2 * Math.PI, k = Math.cos(2 * t), D = Math.pow(c, 4) * k * k - Math.pow(c, 4) + Math.pow(b, 4); [1, -1].forEach((sg, j) => { let p = null; if(D >= 0){ const r2 = c * c * k + sg * Math.sqrt(D); if(r2 >= 0){ const r = Math.sqrt(r2); p = [r * Math.cos(t), r * Math.sin(t)]; } } br[j].push(p); }); } return br; }
+function circInt(P1, r1, P2, r2){ const d = dd(P1, P2); if(d > r1 + r2 + 1e-9 || d < Math.abs(r1 - r2) - 1e-9) return []; const l = (r1 * r1 - r2 * r2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, r1 * r1 - l * l)), ex = (P2[0] - P1[0]) / d, ey = (P2[1] - P1[1]) / d, m = [P1[0] + l * ex, P1[1] + l * ey]; return h < 1e-9 ? [m] : [[m[0] - h * ey, m[1] + h * ex], [m[0] + h * ey, m[1] - h * ex]]; }
+function drawKy(){
+  const K = L.ky, c = K.c, b = K.b, F1 = [-c, 0], F2 = [c, 0], r1 = K.r1, r2 = b * b / r1;
+  grid();
+  if(K.fam) [.7, .85, 1, 1.15, 1.3, 1.5].forEach(f => { const br = cassini(c, f * c); br.forEach(p => path(p, 'rgba(29,78,216,.25)', 1.2, null, .5)); });
+  cassini(c, b).forEach(p => path(p, Math.abs(b - c) < 1e-9 ? AC.ast : AC.ky, 3, null, .5));
+  if(K.circ){ [[F1, r1, '#1971c2'], [F2, r2, '#2b8a3e'], [F2, r1, 'rgba(25,113,194,.35)'], [F1, r2, 'rgba(43,138,62,.35)']].forEach(q => { g.beginPath(); g.arc(SX(q[0][0]), SY(q[0][1]), q[1] * SC, 0, 7); g.strokeStyle = q[2]; g.lineWidth = 1.6; g.stroke(); }); }
+  const I = circInt(F1, r1, F2, r2).concat(circInt(F2, r1, F1, r2));
+  K.marks.forEach(p => dt(p, '#f59f00', 4));
+  I.forEach(p => dt(p, '#e03131', 6));
+  dt(F1, '#16213a', 5, 'F₁', -8, 22); dt(F2, '#16213a', 5, 'F₂', -8, 22);
+  const kind = b < c - 1e-9 ? 'δύο οβάλ (b &lt; c)' : Math.abs(b - c) < 1e-9 ? 'λημνίσκος (b = c)' : b < c * Math.SQRT2 - 1e-9 ? 'ένα οβάλ με «μέση» (c &lt; b &lt; c√2)' : 'ένα κυρτό οβάλ (b ≥ c√2)';
+  let h = '<div class="big" style="color:' + (Math.abs(b - c) < 1e-9 ? AC.ast : AC.ky) + '"><b>' + kind + '</b></div><div>r₁ = <b>' + fmt(r1) + '</b> · r₂ = b²/r₁ = <b>' + fmt(r2) + '</b> · r₁ · r₂ = <b>' + fmt(r1 * r2, 3) + '</b></div>';
+  h += I.length ? '<div>Σημεία τομής: <b>' + I.length + '</b>' + (I.length ? ', π.χ. (' + fmt(I[0][0]) + ' ; ' + fmt(I[0][1]) + ')' : '') + '</div>' : '<div style="color:#c92a2a">Οι κύκλοι δεν τέμνονται: |r₁ − r₂| = ' + fmt(Math.abs(r1 - r2)) + ' &gt; F₁F₂ = ' + fmt(2 * c) + ' ή r₁ + r₂ &lt; F₁F₂.</div>';
+  h += '<div style="color:var(--mut)">Σημάδια που κράτησες: ' + K.marks.length + '</div>';
+  $('#labRead').innerHTML = h; $('#labEq').innerHTML = 'PF₁ · PF₂ = b² = ' + fmt(b * b, 2); $('#labEq').style.color = AC.ky;
+}
+/* --- Εξίσωση --- */
+function drawEq(){
+  const E = L.eq, a = E.a, c = a / Math.SQRT2, t = E.s * 2 * Math.PI, P = lemPt(a, t), F1 = [-c, 0], F2 = [c, 0];
+  grid();
+  if(E.circ){ [-1, 1].forEach(s => { g.beginPath(); g.arc(SX(s * a / 2), SY(0), a / 2 * SC, 0, 7); g.strokeStyle = '#adb5bd'; g.lineWidth = 1.4; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]); }); }
+  if(E.inv){ const hb = []; for(let i = -100; i <= 100; i++){ const v = i / 100 * 2.4; hb.push([a * Math.cosh(v), a * Math.sinh(v)]); } path(hb, '#7048e8', 2, [6, 4]); path(hb.map(q => [-q[0], q[1]]), '#7048e8', 2, [6, 4]); }
+  path(lemPts(a), AC.ast, 3.4);
+  if(E.top){ const yt = a / (2 * Math.SQRT2), xt = a * Math.sqrt(3) / (2 * Math.SQRT2); [[xt, yt], [-xt, yt], [xt, -yt], [-xt, -yt]].forEach(q => dt(q, '#f59f00', 4.5)); ln([-5, yt], [5, yt], 'rgba(245,159,0,.5)', 1, [4, 4]); }
+  if(E.foci){ dt(F1, '#16213a', 5, 'F₁', -8, 22); dt(F2, '#16213a', 5, 'F₂', -8, 22); ln(P, F1, '#1971c2', 1.6, [5, 4]); ln(P, F2, '#2b8a3e', 1.6, [5, 4]); }
+  const r2 = P[0] * P[0] + P[1] * P[1], r = Math.sqrt(r2);
+  if(E.inv && r > .05){ const Pi = [a * a * P[0] / r2, a * a * P[1] / r2]; ln([0, 0], Pi, 'rgba(112,72,232,.6)', 1.2, [3, 3]); dt(Pi, '#7048e8', 5.5, 'P΄', 8, -6); }
+  dt(P, '#e03131', 7, 'P', 9, -9);
+  const th = Math.atan2(P[1], P[0]) * 180 / Math.PI;
+  let h = '<div>P = (<b>' + fmt(P[0]) + '</b> ; <b>' + fmt(P[1]) + '</b>) · r = ' + fmt(r) + ', θ = ' + fmt(th, 1) + '°</div>';
+  h += '<div>(x² + y²)² = <b>' + fmt(r2 * r2, 3) + '</b> · a²(x² − y²) = <b>' + fmt(a * a * (P[0] * P[0] - P[1] * P[1]), 3) + '</b></div>';
+  if(E.foci) h += '<div>PF₁ · PF₂ = <b>' + fmt(dd(P, F1) * dd(P, F2), 3) + '</b> (c² = a²/2 = ' + fmt(c * c, 2) + ')</div>';
+  if(E.inv && r > .05) h += '<div style="color:#7048e8">OP · OP΄ = ' + fmt(a * a, 2) + ' · P΄: x² − y² = ' + fmt(Math.pow(a * a / r2, 2) * (P[0] * P[0] - P[1] * P[1]), 2) + '</div>';
+  $('#labRead').innerHTML = h; $('#labEq').innerHTML = '(x² + y²)² = ' + fmt(a * a, (a * a) % 1 ? 2 : 0) + '(x² − y²)<br><span style="font-size:.9rem">r² = ' + fmt(a * a, (a * a) % 1 ? 2 : 0) + ' συν2θ</span>'; $('#labEq').style.color = AC.ast;
+}
+function draw(){ ({sk:drawSk, ky:drawKy, eq:drawEq})[L.tab](); }
+const CTL = {
+  sk:[['r', 'u', 'Γωνία του πρώτου βραχίονα (°)', 0, 720, 1], ['r', 'c', 'c (μισή απόσταση των αξόνων)', 1, 2.6, .1], ['c', 'trace', 'Ίχνος του M'], ['c', 'dist', 'Αποστάσεις MF₁ και MF₂'], ['c', 'lem', 'Δείξε τον λημνίσκο']],
+  ky:[['r', 'c', 'c (οι εστίες στα ±c)', 1, 3, .1], ['r', 'b', 'b (το γινόμενο είναι b²)', .4, 4, .05], ['b', 'b', 'b = c (λημνίσκος)', 'c'], ['r', 'r1', 'Ακτίνα r₁ του πρώτου κύκλου', .3, 5, .02], ['c', 'circ', 'Κύκλοι της κατασκευής'], ['c', 'fam', 'Η οικογένεια Cassini'], ['m', 'marks', '📍 Κράτα τα σημεία τομής']],
+  eq:[['r', 'a', 'a', 2, 4.5, .1], ['r', 's', 'Θέση του P', 0, 1, .002], ['c', 'foci', 'Εστίες και αποστάσεις'], ['c', 'top', 'Ψηλότερα σημεία'], ['c', 'circ', 'Δύο κύκλοι ακτίνας a/2'], ['c', 'inv', 'Αντιστροφή: P΄ με OP · OP΄ = a²']]
+};
+const HINT = {sk:'Σύρε στον καμβά για να γυρίσεις τον πρώτο βραχίονα, ή πάτησε «Κίνηση».', ky:'Άλλαξε το r₁ και πάτα «📍 Κράτα τα σημεία τομής». Σύρε στον καμβά για να αλλάξεις το r₁.', eq:'Σύρε το P πάνω στην καμπύλη.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); if(L.tab === 'ky' && c[1] !== 'r1') st.marks = []; draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>';
+      $('button', w).addEventListener('click', () => { if(c[0] === 'm'){ const F1 = [-st.c, 0], F2 = [st.c, 0], r2 = st.b * st.b / st.r1; circInt(F1, st.r1, F2, r2).concat(circInt(F2, st.r1, F1, r2)).forEach(p => st.marks.push(p)); } else { st[c[1]] = st[c[3]]; st.marks = []; buildCtl(); } draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t === 'eq' ? 'ast' : t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['sk', '⚙️ Μηχανισμός'], ['ky', '⭕ Γινόμενο'], ['eq', 'Εξίσωση']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  let fr = 0;
+  function step(){ if(!L.play) return; if(L.tab === 'sk'){ L.sk.u += 1.2; if(L.sk.u > 720) L.sk.u = 0; } else if(L.tab === 'ky'){ const K = L.ky, lo = Math.max(.3, Math.abs(K.b * K.b / (2 * K.c)) * 0 + .3); K.r1 += .02; if(K.r1 > 5) K.r1 = .3; if(++fr % 4 === 0){ const F1 = [-K.c, 0], F2 = [K.c, 0], r2 = K.b * K.b / K.r1; circInt(F1, K.r1, F2, r2).concat(circInt(F2, K.r1, F1, r2)).forEach(p => K.marks.push(p)); } } else { L.eq.s = (L.eq.s + .002) % 1; } syncCtl(); draw(); requestAnimationFrame(step); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'ky') L.ky.marks = []; if(L.tab === 'sk') L.sk.u = 0; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(); return [X0 + (e.clientX - r.left) / r.width * W / SC, Y0 + (H - (e.clientY - r.top) / r.height * H) / SC]; };
+  const pick = e => { const w = toW(e);
+    if(L.tab === 'sk'){ let a = Math.atan2(w[1], w[0] + L.sk.c) * 180 / Math.PI; if(a < 0) a += 360; L.sk.u = L.sk.u >= 360 ? 360 + a : a; }
+    else if(L.tab === 'ky'){ L.ky.r1 = Math.max(.3, Math.min(5, dd(w, [-L.ky.c, 0]))); }
+    else { let best = 0, bd = 1e9; for(let i = 0; i < 720; i++){ const q = lemPt(L.eq.a, i / 720 * 2 * Math.PI), d = (q[0] - w[0]) ** 2 + (q[1] - w[1]) ** 2; if(d < bd){ bd = d; best = i / 720; } } L.eq.s = best; }
+    syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault(); if(L.tab === 'sk') L.sk.u = Math.max(0, Math.min(720, L.sk.u + d * 2)); else if(L.tab === 'ky') L.ky.r1 = Math.max(.3, Math.min(5, L.ky.r1 + d * .05)); else L.eq.s = (L.eq.s + d * .005 + 1) % 1; syncCtl(); draw(); });
+  // εικόνες για εκτύπωση
+  const save = JSON.parse(JSON.stringify(L)); let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">';
+  [['sk', {u:430, trace:true}, 'Ο μηχανισμός του Watt και το ίχνος του M', 'sk'], ['ky', {fam:true, b:2, r1:3}, 'Η οικογένεια Cassini και οι κύκλοι της κατασκευής', 'ky'], ['eq', {s:.08, top:true}, 'Ο λημνίσκος, οι εστίες και τα ψηλότερα σημεία', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.4cm;height:6.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>'; L[f[0]] = JSON.parse(JSON.stringify(save[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('sk');
+})();
+
+/* ============ ΣΧΗΜΑΤΑ ΚΑΙ ΦΥΛΛΑ ΓΙΑ ΕΚΤΥΠΩΣΗ ============ */
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const dotS = (m, p, r, f, t, dx, dy, fs) => '<circle cx="' + m.X(p[0]).toFixed(3) + '" cy="' + m.Y(p[1]).toFixed(3) + '" r="' + r + '" fill="' + f + '"/>' + (t ? tx(m.X(p[0]) + (dx || .15), m.Y(p[1]) + (dy || -.15), t, fs || .35, 'font-weight="700"') : '');
+function linkage(m, c, u, sw){ const w = watt(c, u); return lnS(m, w.A1, w.B1, '#b45309', sw) + lnS(m, w.A2, w.B2, '#b45309', sw) + lnS(m, w.B1, w.B2, '#343a40', sw * .85) + dotS(m, w.A1, sw * .6, '#16213a', 'A₁', -.5, .55) + dotS(m, w.A2, sw * .6, '#16213a', 'A₂', .1, .55) + dotS(m, w.M, sw * .75, '#e03131', 'M', .15, -.2); }
+(function(){
+  let b = {x0:-12.5, x1:12.5, y0:-7.5, y1:7.5}, m = mk(b, .42, .2), o = '';
+  o += linkage(m, 5, 40 * Math.PI / 180, .18);
+  const w = watt(5, 40 * Math.PI / 180); o += '<rect x="' + (m.X(w.M[0]) - .25) + '" y="' + (m.Y(7.2)) + '" width=".5" height="' + (m.Y(w.M[1]) - m.Y(7.2)) + '" fill="#adb5bd"/>' + tx(m.X(w.M[0]) + .4, m.Y(6.3), 'προς το έμβολο', .32);
+  o += tx(m.X(-12), m.Y(-6.8), 'A₁A₂ = 10 · βραχίονες 7,07 · ράβδος 10 (σε cm)', .32);
+  $('.probFig').innerHTML = svgW(m, o, 'Ο μηχανισμός του Watt') + '<div class="cap">Ο μηχανισμός του Watt: δύο βραχίονες (καφέ) γυρίζουν γύρω από τα A₁, A₂, και η ράβδος τους ενώνει «σταυρωτά». Το M είναι το μέσο της ράβδου.</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  // Α1
+  b = {x0:-10, x1:10, y0:-5, y1:5}; m = mk(b, .8, .3); o = '';
+  for(let x = -10; x <= 10; x++) o += lnS(m, [x, -5], [x, 5], x === 0 ? '#999' : '#e3e8ee', .012); for(let y = -5; y <= 5; y++) o += lnS(m, [-10, y], [10, y], y === 0 ? '#999' : '#e3e8ee', .012);
+  o += linkage(m, 5, 40 * Math.PI / 180, .12);
+  $('#gridA').innerHTML = svgW(m, o, 'Πλέγμα για την εικασία');
+  // Υ1: βάση και λωρίδες
+  b = {x0:-9, x1:9, y0:-14, y1:5}; m = mk(b, 1, .3); o = '';
+  o += '<rect x="' + m.X(-8.5) + '" y="' + m.Y(4.5) + '" width="17" height="9" fill="none" stroke="#999" stroke-width=".02" stroke-dasharray=".2 .1"/>';
+  for(let x = -8; x <= 8; x++) o += lnS(m, [x, -4.2], [x, 4.2], x === 0 ? '#aaa' : '#eef1f4', .01); for(let y = -4; y <= 4; y++) o += lnS(m, [-8.4, y], [8.4, y], y === 0 ? '#aaa' : '#eef1f4', .01);
+  o += dotS(m, [-5, 0], .12, '#000', 'A₁ (καρφάκι)', -1.2, .6, .32) + dotS(m, [5, 0], .12, '#000', 'A₂ (καρφάκι)', -1, .6, .32) + dotS(m, [0, 0], .06, '#888', 'O', .1, -.15, .28);
+  o += tx(m.X(-8.3), m.Y(4.1), 'Βάση: κόλλησέ τη σε μεγαλύτερο χαρτόνι, γιατί οι βραχίονες βγαίνουν έξω από το χαρτί.', .3);
+  const strip = (y, len, holes, lab) => { let s = '<rect x="' + m.X(-len / 2 - .7) + '" y="' + m.Y(y + .6) + '" width="' + (len + 1.4) + '" height="1.2" rx=".6" fill="#fff4e6" stroke="#b45309" stroke-width=".03"/>'; holes.forEach(hx => { s += '<circle cx="' + m.X(-len / 2 + hx) + '" cy="' + m.Y(y) + '" r=".12" fill="none" stroke="#000" stroke-width=".025"/>'; }); return s + tx(m.X(len / 2 + 1), m.Y(y) + .12, lab, .32); };
+  o += strip(-6.5, 7.07, [0, 7.07], 'βραχίονας 7,07 cm') + strip(-8.5, 7.07, [0, 7.07], 'βραχίονας 7,07 cm') + strip(-10.8, 10, [0, 5, 10], 'ράβδος 10 cm (M στη μέση)');
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (μηχανισμός).</b> Κλίμακα 1:1. Κόψε τις τρεις λωρίδες, άνοιξε τις τρύπες με τη μύτη του διαβήτη και στερέωσε με διχαλωτά καρφάκια. Στη μεσαία τρύπα της ράβδου μπαίνει η μύτη του μολυβιού.</div>';
+  // Υ2: εστίες για διαβήτη
+  b = {x0:-8.5, x1:8.5, y0:-4.5, y1:4.5}; m = mk(b, 1, .3); o = '';
+  for(let x = -8; x <= 8; x++) o += lnS(m, [x, -4.3], [x, 4.3], x === 0 ? '#aaa' : '#eef1f4', .01); for(let y = -4; y <= 4; y++) o += lnS(m, [-8.4, y], [8.4, y], y === 0 ? '#aaa' : '#eef1f4', .01);
+  o += dotS(m, [-5, 0], .12, '#1d4ed8', 'F₁', -.2, .65, .38) + dotS(m, [5, 0], .12, '#1d4ed8', 'F₂', -.2, .65, .38) + dotS(m, [0, 0], .06, '#888', 'O', .1, -.15, .28);
+  for(let x = -8; x <= 8; x += 2) if(x) o += tx(m.X(x) - .12, m.Y(0) + .45, x, .26);
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (διαβήτης).</b> Κλίμακα 1:1. Οι εστίες απέχουν 10 cm (c = 5). Για κάθε r₁ του πίνακα χάραξε κύκλο (F₁, r₁) και κύκλο (F₂, 25/r₁), και μετά ανάποδα.</div>';
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  eq:{tag:'<span class="tag ast">Εξίσωση</span>', con:'', t:'Από τον ορισμό PF₁ · PF₂ = c² στην εξίσωση', hint:'Μετά την ύψωση στο τετράγωνο, γράψε κάθε παράγοντα ως (x² + y² + c²) ± 2cx και χρησιμοποίησε τη διαφορά τετραγώνων.', s:[
+    ['Το P(x, y) ανήκει στην καμπύλη αν και μόνο αν PF₁ · PF₂ = c².', 'Ο ορισμός είναι πάντα το πρώτο βήμα.'],
+    ['√((x + c)² + y²) · √((x − c)² + y²) = c².', 'Γράφουμε τις αποστάσεις με συντεταγμένες.'],
+    ['Υψώνουμε στο τετράγωνο: [(x + c)² + y²] · [(x − c)² + y²] = c⁴.', 'Πρώτα φεύγουν οι ρίζες.'],
+    ['Γράφουμε κάθε παράγοντα ως (x² + y² + c²) ± 2cx.', 'Το «κόλπο» έρχεται αφού φύγουν οι ρίζες.'],
+    ['Διαφορά τετραγώνων: (x² + y² + c²)² − 4c²x² = c⁴.', 'Η ταυτότητα (Α + Β)(Α − Β) εφαρμόζεται στους δύο παράγοντες.'],
+    ['Αναπτύσσουμε: (x² + y²)² + 2c²(x² + y²) + c⁴ − 4c²x² = c⁴.', 'Ανάπτυξη του τετραγώνου.'],
+    ['Απλοποιούμε: (x² + y²)² = 2c²(x² − y²).', 'Φεύγει το c⁴ και μαζεύονται τα x².'],
+    ['Θέτουμε a² = 2c²: (x² + y²)² = a²(x² − y²).', 'Το a ορίζεται στο τέλος, για να πάρει η εξίσωση τη γνωστή μορφή.']]},
+  pol:{tag:'<span class="tag ast">Πολική μορφή</span>', con:'', t:'Από την εξίσωση στην r² = a² συν2θ', hint:'Αντικατέστησε x = r συνθ, y = r ημθ και θυμήσου ότι συν²θ − ημ²θ = συν2θ.', s:[
+    ['Θέτουμε x = r συνθ και y = r ημθ, οπότε x² + y² = r².', 'Πρώτα η αλλαγή μεταβλητών.'],
+    ['Η εξίσωση γίνεται (r²)² = a²(r² συν²θ − r² ημ²θ).', 'Αντικαθιστούμε στην εξίσωση.'],
+    ['r⁴ = a² r² (συν²θ − ημ²θ) = a² r² συν2θ.', 'Βγάζουμε κοινό παράγοντα και χρησιμοποιούμε τον τύπο του συν2θ.'],
+    ['Για r ≠ 0 διαιρούμε με r²: r² = a² συν2θ. Το O (r = 0) ανήκει κι αυτό.', 'Η διαίρεση γίνεται αφού φανεί ο κοινός παράγοντας r².'],
+    ['Άρα η καμπύλη υπάρχει μόνο όπου συν2θ ≥ 0, δηλαδή −45° ≤ θ ≤ 45° και 135° ≤ θ ≤ 225°.', 'Το συμπέρασμα για τις γωνίες βγαίνει από την τελική μορφή.']]},
+  ky:{tag:'<span class="tag ky">⭕ Γινόμενο</span>', con:'ky', t:'Γιατί η κατασκευή με διαβήτη δίνει σημεία του λημνίσκου', hint:'Ξεκίνα από την επιλογή του r₁, μετά το r₂, οι κύκλοι, η τομή, και στο τέλος ο έλεγχος του ορισμού.', s:[
+    ['Διαλέγουμε μια ακτίνα r₁ με c(√2 − 1) ≤ r₁ ≤ c(√2 + 1).', 'Πρώτα διαλέγουμε την ακτίνα.'],
+    ['Υπολογίζουμε r₂ = c² / r₁, ώστε r₁ · r₂ = c².', 'Το r₂ εξαρτάται από το r₁.'],
+    ['Χαράζουμε τον κύκλο (F₁, r₁) και τον κύκλο (F₂, r₂).', 'Οι κύκλοι χρειάζονται και τις δύο ακτίνες.'],
+    ['Οι κύκλοι τέμνονται, γιατί |r₁ − r₂| ≤ F₁F₂ = 2c ≤ r₁ + r₂.', 'Ελέγχουμε ότι υπάρχουν σημεία τομής.'],
+    ['Κάθε σημείο τομής P έχει PF₁ = r₁ και PF₂ = r₂, άρα PF₁ · PF₂ = c²: ανήκει στον λημνίσκο.', 'Το συμπέρασμα έρχεται στο τέλος.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  sk:[
+    ['Στον μηχανισμό του Watt, ποιες δύο αποστάσεις μέτρησες για το M; Τι βρήκες σταθερό;', [['γινομεν', 'πολλαπλασ', '25', '·', '*']], 'Σωστά: το γινόμενο MA₁ · MA₂ μένει σταθερό, περίπου 25 cm² = 5².', 'Δοκίμασε να πολλαπλασιάσεις τις δύο αποστάσεις αντί να τις προσθέσεις. Τι βγαίνει;'],
+    ['Γιατί το 25; Από πού προκύπτει αυτός ο αριθμός στον μηχανισμό;', [['5', 'μισ', 'c']], 'Ακριβώς: 25 = 5², όπου 5 cm είναι το μισό της απόστασης των αξόνων (c).', 'Πόσο απέχουν οι άξονες; Πόσο είναι το μισό τους; Ύψωσέ το στο τετράγωνο.'],
+    ['Πού είναι το κομμάτι που ήθελε ο Watt και γιατί μοιάζει με ευθεία;', [['κεντρ', 'μεσ', 'O', 'ο'], ['καμπ', 'κυρτ', 'ευθ', 'συμμετρ']], 'Πολύ καλά: κοντά στο κέντρο O η καμπύλη αλλάζει κυρτότητα και σχεδόν ταυτίζεται με μια ευθεία.', 'Κοίτα πού διασταυρώνονται οι θηλιές. Πώς μοιάζει εκεί η καμπύλη;']
+  ],
+  ky:[
+    ['Αν r₁ = 4 και c = 5, πόσο πρέπει να είναι το r₂; Γιατί;', [['6,25', '6.25', '25/4']], 'Σωστά: r₂ = 25/4 = 6,25, ώστε r₁ · r₂ = c² = 25.', 'Ο κανόνας είναι για γινόμενο. Ποιος αριθμός επί 4 κάνει 25;'],
+    ['Γιατί τα σημεία τομής των δύο κύκλων ανήκουν στην καμπύλη;', [['ακτιν', 'αποστασ', 'r'], ['γινομεν', '25', 'c²', 'c^2']], 'Ακριβώς: ένα σημείο τομής απέχει r₁ από το F₁ και r₂ από το F₂, άρα το γινόμενο των αποστάσεων είναι r₁ · r₂ = c².', 'Πόσο απέχει ένα σημείο του κύκλου (F₁, r₁) από το F₁; Και του κύκλου (F₂, r₂) από το F₂;'],
+    ['Τι αλλάζει αν το γινόμενο είναι μικρότερο από c²;', [['δυο', 'δύο', '2'], ['οβαλ', 'οβάλ', 'κομματ', 'καμπυλ']], 'Σωστά: η καμπύλη χωρίζεται σε δύο οβάλ, γιατί το μέσο O δεν ανήκει πια.', 'Δοκίμασε στο εργαστήριο b < c. Ανήκει το O;']
+  ],
+  eq:[
+    ['Μετά την ύψωση στο τετράγωνο έχεις [(x + c)² + y²] · [(x − c)² + y²] = c⁴. Πώς θα το απλοποιήσεις χωρίς να αναπτύξεις τα πάντα;', [['διαφορ', 'Α²', 'α²', '2cx', '±']], 'Σωστά: κάθε παράγοντας είναι (x² + y² + c²) ± 2cx, άρα το γινόμενο είναι διαφορά τετραγώνων.', 'Ανάπτυξε μόνο το (x + c)² + y². Τι κοινό έχει με το (x − c)² + y²;'],
+    ['Από πού προκύπτει το a² = 2c²;', [['2c', '2c²', '2c^2', 'διπλασ']], 'Ακριβώς: μετά την απλοποίηση μένει (x² + y²)² = 2c²(x² − y²). Ονομάζουμε a² το 2c².', 'Κοίτα τον συντελεστή του (x² − y²) στο τέλος της απόδειξης.'],
+    ['Πώς ελέγχεις ότι η κορυφή (c√2, 0) ανήκει;', [['c√2', 'c√2+c', 'γινομεν', '(c√2', 'c'], ['c²', 'c^2', '=']], 'Σωστά: (c√2 + c)(c√2 − c) = 2c² − c² = c².', 'Βρες τις αποστάσεις της κορυφής από τα (± c, 0) και πολλαπλασίασέ τες.']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Β΄ Λυκείου που μελετά τον λημνίσκο του Bernoulli: PF₁ · PF₂ = c² και (x² + y²)² = a²(x² − y²), με αφορμή τον μηχανισμό του Watt.\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω ένα επιχείρημα που έγραψα για τον λημνίσκο. Μην το ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο με συγκεκριμένο σημείο.\nΤο επιχείρημά μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «αφού το γινόμενο PF₁ · PF₂ είναι σταθερό, σταθερό είναι και το άθροισμα»]. Βρες αντιπαράδειγμα με συγκεκριμένους αριθμούς. Αν δεν υπάρχει, εξήγησε γιατί ο ισχυρισμός μάλλον στέκει.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που ελέγχει αριθμητικά τον ισχυρισμό σου για πέντε σημεία της καμπύλης, και πες μου τι τιμές να περιμένω. Αν ο έλεγχος αποτύχει, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Κατασκευή στο GeoGebra', 'Γράψε μου εντολές GeoGebra Classic για [π.χ. τον μηχανισμό του Watt με άξονες στα (−2, 0), (2, 0), βραχίονες 2√2 και ράβδο 4, και ίχνος του μέσου]. Εξήγησε σε μία γραμμή τι κάνει κάθε εντολή. Θα τις δοκιμάσω και θα σου πω αν κάτι δεν δούλεψε.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

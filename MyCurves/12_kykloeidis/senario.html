@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Κυκλοειδής: το αντανακλαστικό και η τσουλήθρα</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#7a2e2e; --park:#1098ad;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#d9480f; --ky:#2b8a3e; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fdf2ea;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Κυκλοειδής: το αντανακλαστικό και η τσουλήθρα</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ και τη Γ΄ Λυκείου. Ένα αντανακλαστικό στη ρόδα ενός ποδηλάτου γράφει την καμπύλη x = a(t − ημt), y = a(1 − συνt). Αναποδογυρισμένη, η ίδια καμπύλη είναι η πιο γρήγορη τσουλήθρα και ένα ρολόι που δεν νοιάζεται από πού ξεκινάς.</p>
+    <div class="meta">
+      <span class="chip">Β΄–Γ΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Παραμετρικές εξισώσεις · Φυσική · Ιστορία</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">🚲 Τροχός</button><button type="button" class="conb" data-c="sk" aria-pressed="true">🎢 Τσουλήθρα</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: η φωτογραφία της νύχτας και ο αγώνας με τους βόλους</h2>
+  <div class="probText">
+  <p>Η ομάδα Τεχνολογίας ετοιμάζει δύο πειράματα για τη γιορτή επιστημών του σχολείου.</p>
+  <p><b>Η φωτογραφία.</b> Ένα βράδυ ο Άρης κάνει ποδήλατο σε ευθύ δρόμο, και η Δανάη τον φωτογραφίζει με μεγάλο χρόνο έκθεσης. Στη ρόδα, ακριβώς στο λάστιχο, υπάρχει ένα λαμπάκι. Η ρόδα έχει ακτίνα 35 cm. Στη φωτογραφία το λαμπάκι αφήνει μια φωτεινή γραμμή με «καμάρες».</p>
+  <p><b>Ο αγώνας.</b> Δύο βόλοι ξεκινούν μαζί από το ίδιο σημείο A και πρέπει να φτάσουν σε ένα σημείο B, 1,10 m πιο πέρα και 70 cm πιο χαμηλά. Ο ένας κυλά σε ευθεία ράμπα. Ο άλλος σε μια ράμπα με το σχήμα μιας καμάρας της φωτογραφίας, αναποδογυρισμένης.</p>
+  <ol>
+    <li>Πόσο ψηλά φτάνει το λαμπάκι; Πόσο απέχουν δύο διαδοχικά σημεία όπου ακουμπά στον δρόμο;</li>
+    <li>Τι σχήμα έχει μια καμάρα; Είναι μισός κύκλος;</li>
+    <li>Ποιος βόλος φτάνει πρώτος στο B; Η ευθεία είναι η συντομότερη διαδρομή· είναι και η πιο γρήγορη;</li>
+  </ol>
+  <p>Η καμπύλη του λαμπακιού λέγεται <b>κυκλοειδής</b>. Το όνομα της το έδωσε ο Galileo. Σε παραμετρική μορφή: <b>x = a(t − ημt), y = a(1 − συνt)</b>, με a = 0,35 m.</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ ή Γ΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί την τριγωνομετρία (ημ, συν, ακτίνια), το μήκος τόξου κύκλου, τις παραμετρικές εξισώσεις, και από τη Φυσική την ομαλή κυκλική κίνηση και τη διατήρηση της ενέργειας. Η κλίση και το μήκος της καμπύλης γίνονται με παραγώγους (Γ΄ Λυκείου) ή εποπτικά.</td></tr>
+    <tr><th>Η ιδέα</th><td>Μια φωτογραφία μεγάλης έκθεσης και ένας αγώνας με βόλους. Οι μαθητές κυλούν έναν χάρτινο δίσκο και βλέπουν την καμπύλη να γεννιέται. Βρίσκουν τις παραμετρικές εξισώσεις από το «κύλισμα χωρίς ολίσθηση» (η απόσταση που διανύει ο τροχός είναι ίση με το τόξο που ξετυλίγεται). Μετρούν μήκος και εμβαδόν, και κάνουν τον αγώνα: η κυκλοειδής κερδίζει την ευθεία (βραχυστόχρονη) και, από όποιο ύψος κι αν αφήσεις τον βόλο, φτάνει κάτω στον ίδιο χρόνο (ταυτόχρονη).</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από τον τροχό και μισές από την τσουλήθρα.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Χαρτόνι, ψαλίδι, χάρακας, μολύβι, σπάγκος, κόλλα, δύο ίδιοι βόλοι, ένα χρονόμετρο κινητού, τα φύλλα Υ1–Υ3. Προαιρετικά, μια ζυγαριά κουζίνας ακριβείας και ένα ποδήλατο με λαμπάκι.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Κύλιση, Μήκος και εμβαδόν, Αγώνας, Ταυτόχρονη), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να περιγράφουν την κυκλοειδή ως τροχιά σημείου ενός τροχού που κυλά χωρίς να ολισθαίνει·</li>
+    <li>να βρίσκουν τις εξισώσεις x = a(t − ημt), y = a(1 − συνt) και να υπολογίζουν σημεία τους·</li>
+    <li>να γνωρίζουν και να ελέγχουν πειραματικά ότι η καμάρα έχει πλάτος 2πa, ύψος 2a, μήκος 8a και εμβαδόν 3πa²·</li>
+    <li>να εξηγούν γιατί η καμπύλη έχει «μύτη» εκεί που ακουμπά στον δρόμο (το σημείο επαφής είναι στιγμιαία ακίνητο)·</li>
+    <li>να συγκρίνουν χρόνους καθόδου και να εξηγούν τη βραχυστόχρονη και την ταυτόχρονη ιδιότητα, και να ελέγχουν επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Ημίτονο και συνημίτονο σε ακτίνια, μήκος τόξου s = aθ, μήκος κύκλου 2πa, εμβαδόν κύκλου πa², ταχύτητα ως λόγος απόστασης προς χρόνο, v = √(2gh) από τη διατήρηση της ενέργειας.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Η φωτεινή γραμμή του λαμπακιού και ο αγώνας με τους βόλους είναι εικόνες που οι μαθητές μπορούν να δημιουργήσουν μόνοι τους. Η μετάφρασή τους σε «κύλιση χωρίς ολίσθηση» και «χρόνος καθόδου» είναι η οριζόντια μαθηματικοποίηση. Οι παραμετρικές εξισώσεις, η κλίση και το μήκος είναι η κάθετη.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> ο χάρτινος δίσκος που κυλά, το ζύγισμα όπως ο Galileo, οι βόλοι στις ράμπες. <i>Εικονική:</i> το πρότυπο της καμάρας, η κύλιση στο εργαστήριο. <i>Συμβολική:</i> x = a(t − ημt), y = a(1 − συνt), 8a, 3πa², π√(a/g).</div>
+  </div>
+  <div class="box"><b>Εποπτεία πριν από την τυπικότητα.</b> Πρώτα προβλέπουν ποιος βόλος κερδίζει, μετά κάνουν τον αγώνα, και μόνο τότε υπολογίζουν τους χρόνους. Η έκπληξη ότι η ευθεία χάνει είναι ο λόγος για να θέλουν την εξήγηση.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(25΄)</td><td>Η φωτογραφία της νύχτας: ύψος, πλάτος, σχήμα της καμάρας. Πρόβλεψη για τον αγώνα. Το πρότυπο (Υ1).</td><td>Ενεργητική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Ο χάρτινος τροχός, ο σπάγκος και το ζύγισμα (Υ2) ή οι ράμπες και ο αγώνας (Υ3). Οι ταχύτητες των σημείων του τροχού. Η «μύτη».</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(30΄)</td><td>Κύλιση με ίχνος, μήκος και εμβαδόν, ο αγώνας τριών διαδρομών, η ταυτόχρονη.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Οι παραμετρικές εξισώσεις, η κλίση, το μήκος 8a και το εμβαδόν 3πa². Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Στροφές του τροχού, το ρολόι του Huygens, γιατί η ευθεία χάνει.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Επιχείρημα για τη γιορτή επιστημών, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Τροχός ή τσουλήθρα;</b> Τα κουμπιά «🚲 Τροχός» και «🎢 Τσουλήθρα» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, το πρότυπο, οι ταχύτητες του τροχού, οι εξισώσεις και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί το πλάτος της καμάρας είναι όσο η περίμετρος της ρόδας;» Μετά τη φάση Β: «Ποιο σημείο της ρόδας κινείται πιο γρήγορα;» Μετά τη φάση Δ: «Γιατί ο x δεν είναι απλώς at;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>«Κάθε καμάρα είναι μισός κύκλος.»</td><td>Η καμάρα έχει πλάτος 2πa ≈ 6,28a και ύψος 2a. Ένα ημικύκλιο με ύψος 2a θα είχε πλάτος 4a. Και στα άκρα έχει μύτες, όχι ομαλή καμπύλη.</td></tr>
+    <tr><td>Γράφουν x = at (ξεχνούν το − a ημt).</td><td>Αυτή είναι η θέση του κέντρου. Το λαμπάκι είναι πίσω από το κέντρο κατά a ημt. Ελέγχουμε στο t = π/2.</td></tr>
+    <tr><td>Το κομπιουτεράκι σε μοίρες.</td><td>Το t στο x = a(t − ημt) είναι σε ακτίνια, γιατί το at είναι μήκος τόξου.</td></tr>
+    <tr><td>«Η ευθεία είναι η πιο γρήγορη, αφού είναι η πιο σύντομη.»</td><td>Ο αγώνας. Η κυκλοειδής πέφτει απότομα στην αρχή και κερδίζει ταχύτητα νωρίς.</td></tr>
+    <tr><td>«Ο βόλος που ξεκινά πιο ψηλά φτάνει τελευταίος.»</td><td>Στην ταυτόχρονη όλοι φτάνουν μαζί: όποιος ξεκινά ψηλότερα έχει πιο απότομη κλίση και τρέχει πιο γρήγορα.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Για τον αγώνα, κολλήστε το Υ3 σε χαρτόνι και φτιάξτε δύο ράμπες με λωρίδες χαρτονιού για «πλαϊνά». Οι βόλοι είναι σφαίρες που κυλούν, οπότε οι χρόνοι είναι λίγο μεγαλύτεροι από τους θεωρητικούς, με την ίδια αναλογία για όλες τις ράμπες· η σειρά άφιξης δεν αλλάζει.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: το αντανακλαστικό και η τσουλήθρα</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Η φωτογραφία της νύχτας</h3>
+    <p>Πρώτα δοκίμασε: σχεδίασε με το χέρι πώς φαντάζεσαι τη φωτεινή γραμμή του λαμπακιού, για δύο στροφές της ρόδας. …………</p>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+    <div data-q="m3"></div>
+    <div data-q="m4"></div>
+  </div>
+  <div class="act gen">
+    <h3>Α2. Το πρότυπο</h3>
+    <p>Στο φύλλο Υ1 είναι τυπωμένη μία καμάρα της κυκλοειδούς για τροχό ακτίνας a = 2,5 cm, μαζί με τον τροχό σε τρεις θέσεις. Γράψε την πρόβλεψή σου για τον αγώνα των βόλων: ποιος θα φτάσει πρώτος; …………</p>
+    <div data-q="m5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">🚲 Τροχός</span>Β1. Ο χάρτινος τροχός και το ζύγισμα</h3>
+    <p>Στο φύλλο Υ2 υπάρχουν ένας δίσκος ακτίνας 2,5 cm και μια καμάρα σε τετραγωνισμένο χαρτί.</p>
+    <ol>
+      <li>Κόλλησε το Υ2 σε χαρτόνι και κόψε τον δίσκο. Άνοιξε μια μικρή τρύπα στο σημάδι P του χείλους.</li>
+      <li>Κύλισε τον δίσκο πάνω στον χάρακα, σε ένα λευκό χαρτί, χωρίς να γλιστρά. Κάθε λίγο σημείωσε με τη μύτη του μολυβιού από την τρύπα. Κάνε μία ολόκληρη στροφή.</li>
+      <li>Βάλε σπάγκο πάνω στην καμάρα που σχεδίασες και μέτρησε το μήκος του.</li>
+      <li>Όπως ο Galileo: κόψε την καμάρα του Υ2 (από το ίδιο χαρτόνι) και ζύγισέ τη μαζί με τον δίσκο. Αν δεν έχεις ζυγαριά, μέτρησε τετραγωνάκια.</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🎢 Τσουλήθρα</span>Β2. Ο αγώνας των βόλων</h3>
+    <p>Στο φύλλο Υ3 είναι δύο διαδρομές από το A στο B: μια ευθεία και μια αναποδογυρισμένη μισή καμάρα (a = 5 cm, πλάτος 15,7 cm, κατάβαση 10 cm).</p>
+    <ol>
+      <li>Κόλλησε το Υ3 σε χαρτόνι. Φτιάξε δύο ράμπες με λωρίδες χαρτονιού κατά μήκος των δύο γραμμών.</li>
+      <li>Άφησε δύο ίδιους βόλους την ίδια στιγμή από το A. Επανάλαβε πέντε φορές και σημείωσε ποιος φτάνει πρώτος.</li>
+      <li>Άφησε τώρα δύο βόλους στην καμπύλη ράμπα: τον έναν από το A και τον άλλον από τη μέση. Ποιος φτάνει πρώτος στο B;</li>
+    </ol>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Ποιο σημείο της ρόδας τρέχει πιο γρήγορα;</h3>
+    <p>Το ποδήλατο κινείται με 5 m/s. Το κέντρο της ρόδας προχωρά με 5 m/s, και η ρόδα γυρίζει γύρω από το κέντρο της έτσι ώστε το σημείο που ακουμπά στο δρόμο να μη γλιστρά.</p>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Η μύτη</h3>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο της κυκλοειδούς">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο της κυκλοειδούς"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Η κύλιση</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">🚲 Τροχός</span>Γ4. Μήκος και εμβαδόν</h3>
+    <div data-q="g4"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🎢 Τσουλήθρα</span>Γ5. Ο αγώνας τριών διαδρομών</h3>
+    <div data-q="g5"></div>
+    <table class="ws-tab"><tr><th>Διαδρομή</th><th>Χρόνος (σε μονάδες √(a/g))</th><th>Για a = 0,35 m (s)</th></tr><tr><td>Ευθεία</td><td></td><td></td></tr><tr><td>Πτώση και μετά οριζόντια</td><td></td><td></td></tr><tr><td>Κυκλοειδής</td><td></td><td></td></tr></table>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Ταυτόχρονη</span>Γ6–Γ7. Από όποιο ύψος κι αν ξεκινήσεις</h3>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ1. Από την κύλιση στις εξισώσεις</h3>
+    <p>Ο τροχός έχει γυρίσει κατά γωνία t (ακτίνια). Αφού δεν γλιστρά, το κέντρο του έχει προχωρήσει όσο το τόξο που «ξετυλίχτηκε»: at. Το κέντρο είναι στο (at, a). Το λαμπάκι, που ξεκίνησε από κάτω, έχει γυρίσει κατά t γύρω από το κέντρο: είναι a ημt πίσω και a συνt κάτω από αυτό.</p>
+    <div class="eqn">x = a(t − ημt), &nbsp; y = a(1 − συνt)</div>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ2. Η κλίση και η μύτη <span class="lv E">Ε</span></h3>
+    <p>Με παραγώγους ως προς t: x′ = a(1 − συνt), y′ = a ημt. Η κλίση της εφαπτομένης είναι y′/x′.</p>
+    <div data-q="d3"></div>
+    <div data-q="d4"></div>
+  </div>
+  <div class="act gen">
+    <h3>Δ3. Μήκος και εμβαδόν</h3>
+    <p>Ο Wren απέδειξε το 1658 ότι η καμάρα έχει μήκος 8a: τέσσερις διαμέτρους του τροχού. Ο Roberval βρήκε ότι το εμβαδόν κάτω από την καμάρα είναι 3πa², τριπλάσιο από τον τροχό.</p>
+    <div data-q="d5"></div>
+    <div data-q="d6"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ4. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Στροφές και ρολόγια</h3>
+    <div data-q="e1"></div>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Φυσική</span>Ε2. Γιατί η ευθεία χάνει; <span class="lv E">Ε</span></h3>
+    <div data-q="e3"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Γράψε σε 3 ή 4 προτάσεις το κείμενο για την αφίσα της γιορτής επιστημών: γιατί η φωτεινή γραμμή έχει καμάρες με πλάτος όσο η περίμετρος της ρόδας, και γιατί η ευθεία ράμπα χάνει τον αγώνα. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="ky">Η κύλιση και η καμάρα</option><option value="sk">Ο αγώνας των βόλων</option><option value="eq">Οι εξισώσεις</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Η κυκλοειδής x = a(t − ημt), y = a(1 − συνt) έχει καμάρες πλάτους 2πa. Κάθε καμάρα είναι ένα ημικύκλιο. Το μήκος της καμάρας είναι 8a. Η ευθεία ράμπα είναι η πιο γρήγορη, γιατί είναι η πιο σύντομη.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος έλεγχος στηρίζει κάθε ισχυρισμό σου;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές το σχέδιο που έκανες με το χέρι στο Α1 και την πρόβλεψή σου στο Α2. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>περιγράψω πώς γεννιέται η κυκλοειδής</td><td></td><td></td><td></td></tr>
+    <tr><td>βρω τις παραμετρικές εξισώσεις από την κύλιση</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω γιατί υπάρχει μύτη στο έδαφος</td><td></td><td></td><td></td></tr>
+    <tr><td>χρησιμοποιήσω το μήκος 8a και το εμβαδόν 3πa²</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω τη βραχυστόχρονη και την ταυτόχρονη ιδιότητα</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+  <div class="sheet" id="sheetY3" data-con="sk"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Μέγιστο ύψος 2a = 70 cm. Δύο διαδοχικές επαφές απέχουν μία περίμετρο, 2π · 0,35 ≈ 2,20 m. Η καμάρα έχει πλάτος 2πa και ύψος 2a, με μύτες στον δρόμο· δεν είναι ημικύκλιο. Σε στροφή 90° το ποδήλατο προχωρά πa/2 ≈ 0,55 m.</li>
+      <li><b>Α2.</b> Στο Υ1 το πλάτος είναι 2π · 2,5 ≈ 15,7 cm.</li>
+      <li data-con="ky"><b>Β1.</b> Μετά από μισή στροφή το P είναι σε ύψος 5 cm. Ο σπάγκος δίνει περίπου 20 cm = 8a. Η καμάρα ζυγίζει περίπου τρεις φορές όσο ο δίσκος: 3πa² ≈ 58,9 cm² έναντι πa² ≈ 19,6 cm².</li>
+      <li data-con="sk"><b>Β2.</b> Κερδίζει η καμπύλη ράμπα. Δύο βόλοι στην καμπύλη, από το A και από τη μέση, φτάνουν σχεδόν μαζί.</li>
+      <li><b>Β3.</b> Η κορυφή κινείται με 10 m/s, το σημείο επαφής με 0.</li>
+      <li><b>Β4.</b> Το λαμπάκι σταματά για μια στιγμή στον δρόμο και ξεκινά κατακόρυφα προς τα πάνω: μύτη.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> a = 1, t = 90°: P = (π/2 − 1 ; 1) ≈ (0,571 ; 1). Ύψος a για πρώτη φορά στις 90°. Το at είναι το κέντρο· το λαμπάκι είναι a ημt πίσω του.</li>
+      <li data-con="ky"><b>Γ4.</b> Εμβαδόν 3π ≈ 9,42, μήκος 8.</li>
+      <li data-con="sk"><b>Γ5.</b> Σε μονάδες √(a/g): ευθεία √(π² + 4) ≈ 3,724· πτώση και οριζόντια 2 + π/2 ≈ 3,571· κυκλοειδής π ≈ 3,142. Για a = 0,35 m: 0,703 s, 0,674 s, 0,593 s.</li>
+      <li><b>Γ6–Γ7.</b> π√(0,35/9,81) ≈ 0,593 s. Τελική ταχύτητα √(2 · 9,81 · 0,70) ≈ 3,71 m/s για όλες τις ράμπες.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>Για a = 2, t = π/3: y = 2(1 − 0,5) = 1. Κέντρο (at, a). Κλίση y′/x′ = ημt/(1 − συνt) = σφ(t/2)· στο π/2 είναι 1, και για t → 0 τείνει στο άπειρο: κατακόρυφη εφαπτομένη, μύτη. Μήκος καμάρας 8a = 2,80 m. Εμβαδόν 3πa² ≈ 1,15 m². Μήκος από t = 0 ως t: s = 4a(1 − συν(t/2)). Εμβαδόν: a²(3t/2 − 2ημt + ημ2t/4).</p>
+    <h4>Δ4. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> 1000/(2π · 0,35) ≈ 455 στροφές. Περίοδος του εκκρεμούς: 4π√(0,25/9,81) ≈ 2,01 s.</li>
+      <li><b>Ε2.</b> Η κυκλοειδής πέφτει απότομα στην αρχή· ο βόλος αποκτά νωρίς μεγάλη ταχύτητα. Η τελική ταχύτητα είναι ίδια για όλους.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό επιχείρημα: η ρόδα κυλά χωρίς να γλιστρά, άρα σε μία στροφή το ποδήλατο προχωρά όσο η περίμετρός της, 2πa ≈ 2,20 m· τόσο φαρδιά είναι κάθε καμάρα. Το λαμπάκι σταματά για μια στιγμή όταν ακουμπά στον δρόμο, γι’ αυτό η γραμμή κάνει μύτη εκεί. Στον αγώνα όλοι οι βόλοι φτάνουν κάτω με την ίδια ταχύτητα, αλλά στην καμπύλη ράμπα ο βόλος πέφτει απότομα στην αρχή και αποκτά ταχύτητα νωρίτερα, οπότε κερδίζει παρότι διανύει μεγαλύτερη απόσταση.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: σωστή. 2η: λάθος. 3η: σωστή. 4η: λάθος.</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Πίνακας τιμών.</b> Δίνουμε πίνακα με t = 0°, 45°, 90°, …, 360° και οι μαθητές υπολογίζουν x και y, τα σημειώνουν και τα ενώνουν.</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο τον τροχό (κουμπί «🚲 Τροχός»).</li>
+    <li><b>Σκονάκι.</b> Μήκος τόξου = aθ (θ σε ακτίνια) · ημ90° = 1, συν90° = 0 · v = √(2gh).</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Τροχοειδείς.</b> Αν το λαμπάκι είναι στις ακτίνες, σε απόσταση d από το κέντρο: x = at − d ημt, y = a − d συνt. Τι γίνεται για d &lt; a και για d &gt; a (το χείλος ενός τροχού τρένου);</li>
+    <li><b>Μήκος με ολοκλήρωμα.</b> Δείξτε ότι √(x′² + y′²) = 2a|ημ(t/2)| και ολοκληρώστε από 0 ως 2π.</li>
+    <li><b>Η ταυτόχρονη ως αρμονική ταλάντωση.</b> Αν s είναι το μήκος τόξου από τον πάτο, ισχύει s = 4a ημ(φ/2) και η επιτάχυνση κατά μήκος της καμπύλης είναι −(g/4a)s. Άρα η κίνηση είναι απλή αρμονική με περίοδο 4π√(a/g), όποιο κι αν είναι το πλάτος.</li>
+    <li><b>Το πρόβλημα του Bernoulli.</b> Διαβάστε πώς ο Johann Bernoulli έλυσε τη βραχυστόχρονη με την αναλογία του φωτός που διαθλάται (νόμος του Snell).</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Φωτογραφήστε με μεγάλη έκθεση ένα ποδήλατο ή ένα καρότσι με λαμπάκι στη ρόδα και συγκρίνετε με το πρότυπο.</li>
+    <li>Φτιάξτε μεγάλες ράμπες από ξύλο ή αφρώδες υλικό και χρονομετρήστε με βίντεο αργής κίνησης.</li>
+    <li>Αναζητήστε κυκλοειδή σε γρανάζια, σε κτίρια (καμάρες) και σε σκέιτ-παρκ.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με την κυκλοειδή</th></tr>
+    <tr><td><b>Καθημερινή ζωή</b></td><td>Ποδήλατα, ρόδες, φωτογραφίες μεγάλης έκθεσης, τσουλήθρες και ράμπες για σκέιτ.</td></tr>
+    <tr><td><b>Φυσική</b></td><td>Σύνθεση μεταφορικής και περιστροφικής κίνησης, διατήρηση της ενέργειας, η βραχυστόχρονη και η ταυτόχρονη, το εκκρεμές του Huygens, φορτίο σε διασταυρωμένα ηλεκτρικό και μαγνητικό πεδίο.</td></tr>
+    <tr><td><b>Μαθηματικά</b></td><td>Παραμετρικές εξισώσεις, ακτίνια, παράγωγοι, μήκος καμπύλης, εμβαδόν, λογισμός των μεταβολών.</td></tr>
+    <tr><td><b>Τεχνολογία</b></td><td>Γρανάζια με κυκλοειδή δόντια, μηχανισμοί, αρχιτεκτονικές καμάρες.</td></tr>
+    <tr><td><b>Ιστορία</b></td><td>Ο Galileo, ο Roberval, ο Pascal, ο Wren, ο Huygens, οι αδελφοί Bernoulli· οι διαγωνισμοί και οι διαμάχες του 17ου αιώνα.</td></tr>
+  </table>
+  <h3>Β.1 Python</h3>
+  <pre>import math
+
+a, g = 0.35, 9.81
+def cyc(t):
+    return a*(t - math.sin(t)), a*(1 - math.cos(t))
+
+for deg in (0, 90, 180, 270, 360):
+    x, y = cyc(math.radians(deg))
+    print(deg, round(x, 3), round(y, 3))
+
+# Μήκος καμάρας με πολλά μικρά ευθύγραμμα τμήματα
+N = 100000
+pts = [cyc(2*math.pi*i/N) for i in range(N + 1)]
+print(sum(math.dist(pts[i], pts[i+1]) for i in range(N)), 8*a)
+
+# Χρόνοι του αγώνα (σε s)
+k = math.sqrt(a/g)
+print('ευθεία', math.sqrt(math.pi**2 + 4)*k)
+print('πτώση-οριζόντια', (2 + math.pi/2)*k)
+print('κυκλοειδής', math.pi*k)</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Galileo Galilei</b><br>1599</td><td>Δίνει στην καμπύλη το όνομα «κυκλοειδής». Προσπαθεί να βρει το εμβαδόν της καμάρας και, χωρίς μαθηματική μέθοδο, ζυγίζει κομμάτια μετάλλου κομμένα σε σχήμα καμάρας και τροχού. Καταλήγει ότι η καμάρα είναι περίπου τρεις τροχοί.</td></tr>
+    <tr><td><b>Marin Mersenne, Gilles de Roberval</b><br>1628–1634</td><td>Ο Mersenne δίνει τον πρώτο αυστηρό ορισμό και θέτει το πρόβλημα του εμβαδού στον Roberval, που το λύνει: 3πa².</td></tr>
+    <tr><td><b>Descartes, Fermat, Roberval</b><br>1638</td><td>Βρίσκουν, με διαφορετικούς τρόπους, πώς χαράζεται η εφαπτομένη.</td></tr>
+    <tr><td><b>Blaise Pascal, Christopher Wren</b><br>1658</td><td>Ο Pascal προκηρύσσει διαγωνισμό με προβλήματα για την κυκλοειδή. Ο Wren, που αργότερα θα γίνει αρχιτέκτονας του Αγίου Παύλου στο Λονδίνο, αποδεικνύει ότι η καμάρα έχει μήκος 8a.</td></tr>
+    <tr><td><b>Christiaan Huygens</b><br>1673</td><td>Αποδεικνύει την ταυτόχρονη ιδιότητα και σχεδιάζει εκκρεμές που κινείται σε κυκλοειδή, για ρολόγια ακριβείας.</td></tr>
+    <tr><td><b>Johann Bernoulli</b><br>1696</td><td>Θέτει το πρόβλημα της βραχυστόχρονης. Λύσεις δίνουν ο Leibniz, ο Newton, ο Jakob Bernoulli και ο L’Hospital: είναι η κυκλοειδής.</td></tr>
+  </table>
+  <p>Επειδή προκάλεσε τόσες διαμάχες, η κυκλοειδής ονομάστηκε «η Ωραία Ελένη των γεωμετρών».</p>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Επαναλάβετε το πείραμα του Galileo με χαρτόνι και ζυγαριά ακριβείας. Πόσο κοντά στο 3 φτάνετε;</li>
+    <li>Γιατί μια καμπύλη μπορεί να γίνει αφορμή για τόσους διαγωνισμούς και διαμάχες; Συζητήστε για την επιστημονική επικοινωνία τον 17ο αιώνα.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Η κύλιση</h3>
+  <pre>a = 1
+t = Slider(0, 4π, 0.01)
+y = 0
+K = (a t, a)
+c = Circle(K, a)
+P = (a (t - sin(t)), a (1 - cos(t)))
+Segment(K, P)
+SetTrace(P, true)
+q = Curve(a (s - sin(s)), a (1 - cos(s)), s, 0, 4π)</pre>
+  <p>Πατήστε «Κίνηση» στον δρομέα t. Η q είναι ολόκληρη η καμπύλη, για σύγκριση.</p>
+  <div data-con="ky">
+  <h3><span class="tag ky">🚲 Τροχός</span></h3>
+  <pre>Length(q, 0, 2π)
+Integral(a (1 - cos(s)) a (1 - cos(s)), s, 0, 2π)</pre>
+  <p>Το πρώτο δίνει το μήκος (8a), το δεύτερο το εμβαδόν (∫ y dx = ∫ y x′ ds = 3πa²).</p>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">🎢 Τσουλήθρα</span></h3>
+  <pre>τ = Slider(0, 4, 0.01)
+ράμπα = Curve(s - sin(s), -(1 - cos(s)), s, 0, π)
+ευθεία = Segment((0, 0), (π, -2))
+Β_1 = (Min(τ, π) - sin(Min(τ, π)), -(1 - cos(Min(τ, π))))
+f = Min(1, τ^2 / (π^2 + 4))
+Β_2 = (π f, -2 f)</pre>
+  <p>Με a = g = 1 και τον χρόνο τ σε μονάδες √(a/g): ο Β_1 κινείται στην κυκλοειδή, ο Β_2 στην ευθεία.</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Κυκλοειδής: το αντανακλαστικό και η τσουλήθρα · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Η ρόδα έχει ακτίνα 35 cm. Σε πόσο ύψος από τον δρόμο φτάνει το λαμπάκι το πολύ; (cm)', type:'num', ans:70, tol:.01, unit:'cm',
+   ok:'Σωστά: όταν είναι στην κορυφή της ρόδας, απέχει μία διάμετρο από τον δρόμο: 70 cm.', fb:[[v=>v===35, 'Τόσο ψηλά είναι το κέντρο. Το λαμπάκι φτάνει ως την κορυφή της ρόδας.']], no:'Η κορυφή της ρόδας απέχει από τον δρόμο μία διάμετρο.', help:['Πού είναι το λαμπάκι όταν φτάνει πιο ψηλά;', 'Στην κορυφή της ρόδας.', '2 · 35.'], sol:'70 cm'},
+ m2:{lv:'Β', q:'Πόσο απέχουν δύο διαδοχικά σημεία όπου το λαμπάκι ακουμπά στον δρόμο; (m, δύο δεκαδικά)', type:'num', ans:2.1991, tol:.01, unit:'m',
+   ok:'Σωστά: σε μία στροφή το ποδήλατο προχωρά όσο η περίμετρος της ρόδας: 2π · 0,35 ≈ 2,20 m.', fb:[[v=>Math.abs(v-.7)<.01, 'Αυτή είναι η διάμετρος. Σε μία στροφή η ρόδα «ξετυλίγει» όλη την περίμετρό της.'], [v=>Math.abs(v-1.1)<.01, 'Αυτό είναι η μισή στροφή.']], no:'Σε μία ολόκληρη στροφή, πόσο προχωρά το ποδήλατο;', help:['Ανάμεσα σε δύο επαφές η ρόδα κάνει μία στροφή.', 'Χωρίς γλίστρημα: προχωρά όσο η περίμετρος.', '2 · π · 0,35.'], sol:'≈ 2,20 m'},
+ m3:{lv:'Μ', q:'Τι σχήμα έχει κάθε καμάρα της φωτεινής γραμμής;', type:'choice', opts:[
+     T('Μια καμάρα με πλάτος 2πa και ύψος 2a, με «μύτες» εκεί που ακουμπά στον δρόμο', 1, 'Σωστά. Είναι πιο φαρδιά από ημικύκλιο και στα άκρα της σηκώνεται κατακόρυφα.'),
+     T('Ένα ημικύκλιο με διάμετρο όσο η απόσταση των επαφών', 0, 'Ένα τέτοιο ημικύκλιο θα είχε ύψος 1,10 m. Το λαμπάκι δεν ανεβαίνει πάνω από 70 cm.'),
+     T('Ένα κομμάτι ημιτονοειδούς καμπύλης, με στρογγυλά κάτω σημεία', 0, 'Η ημιτονοειδής δεν ακουμπά τον δρόμο με μύτη. Θα το δεις στο Β4.')],
+   help:['Πόσο ψηλή και πόσο φαρδιά είναι η καμάρα;', 'Ύψος 70 cm, πλάτος 2,20 m.', 'Τι γίνεται με το λαμπάκι τη στιγμή που ακουμπά στον δρόμο;'], sol:'Καμάρα 2πa × 2a με μύτες'},
+ m4:{lv:'Β', q:'Όταν η ρόδα γυρίσει 90°, πόσο έχει προχωρήσει το ποδήλατο; (m, δύο δεκαδικά)', type:'num', ans:.5498, tol:.01, unit:'m',
+   ok:'Σωστά: το ένα τέταρτο της περιμέτρου, πa/2 ≈ 0,55 m.', fb:[[v=>Math.abs(v-.35)<.01, 'Αυτή είναι η ακτίνα. Το ποδήλατο προχωρά όσο το τόξο που ξετυλίγεται.']], no:'Το τόξο των 90° σε κύκλο ακτίνας 0,35 m.', help:['Μήκος τόξου = ακτίνα × γωνία σε ακτίνια.', '90° = π/2.', '0,35 · π/2.'], sol:'≈ 0,55 m'},
+ m5:{lv:'Β', q:'Στο Υ1 (a = 2,5 cm), μέτρησε το πλάτος της καμάρας. (cm)', type:'num', ans:15.708, tol:.3, unit:'cm',
+   ok:'Σωστά: περίπου 15,7 cm, δηλαδή 2π · 2,5.', fb:[[v=>Math.abs(v-5)<.2, 'Αυτό είναι το ύψος. Μέτρα από μύτη σε μύτη.']], no:'Μέτρα την απόσταση ανάμεσα στις δύο μύτες.', help:['Από τη μία μύτη ως την άλλη.', 'Πρέπει να είναι η περίμετρος του τροχού.', '2π · 2,5 ≈ 15,7.'], sol:'≈ 15,7 cm'},
+
+ c1:{lv:'Β', q:'Μετά από μισή στροφή του χάρτινου δίσκου (a = 2,5 cm), σε πόσο ύψος είναι το σημάδι P; (cm)', type:'num', ans:5, tol:.1, unit:'cm',
+   ok:'Σωστά: στην κορυφή του δίσκου, 2a = 5 cm.', fb:[[v=>Math.abs(v-2.5)<.1, 'Τόσο ψηλά είναι το κέντρο.']], no:'Μετά από μισή στροφή το P είναι απέναντι από εκεί που ξεκίνησε.', help:['Το P ξεκίνησε κάτω.', 'Μετά από μισή στροφή είναι πάνω.', '2 · 2,5.'], sol:'5 cm'},
+ c2:{lv:'Μ', q:'Πόσο μακρύς βγήκε ο σπάγκος πάνω σε μία καμάρα; (cm)', type:'num', ans:20, tol:1.2, unit:'cm',
+   ok:'Σωστά: περίπου 20 cm = 8a. Τέσσερις διάμετροι του δίσκου, χωρίς κανένα π.', fb:[[v=>Math.abs(v-15.7)<.6, 'Αυτό είναι το πλάτος της καμάρας, σε ευθεία. Ο σπάγκος ακολουθεί την καμπύλη, άρα είναι μακρύτερος.']], no:'Βάλε τον σπάγκο προσεκτικά πάνω στη γραμμή, από μύτη σε μύτη.', help:['Είναι περισσότερο από το πλάτος (15,7 cm).', 'Κοντά σε ακέραιο αριθμό διαμέτρων.', '4 διάμετροι = 20 cm.'], sol:'≈ 20 cm (8a)'},
+ c3:{lv:'Μ', q:'Πόσες φορές βαρύτερη (ή μεγαλύτερη σε τετραγωνάκια) βγήκε η καμάρα από τον δίσκο;', type:'num', ans:3, tol:.35, unit:'',
+   ok:'Σωστά: περίπου 3. Το εμβαδόν κάτω από την καμάρα είναι 3πa², τριπλάσιο του τροχού. Στο ίδιο συμπέρασμα έφτασε ο Galileo ζυγίζοντας.', fb:[[v=>Math.abs(v-2)<.3, 'Ξαναμέτρησε: ίσως έκοψες λίγο μέσα από τη γραμμή.']], no:'Διαίρεσε το βάρος της καμάρας με το βάρος του δίσκου.', help:['Λόγος = καμάρα : δίσκος.', 'Ο δίσκος έχει εμβαδόν π · 2,5² ≈ 19,6 cm².', 'Η καμάρα είναι περίπου 59 cm².'], sol:'≈ 3'},
+ n1:{lv:'Β', q:'Ποιος βόλος έφτασε πρώτος στο B;', type:'choice', opts:[
+     T('Αυτός στην καμπύλη ράμπα (κυκλοειδής), αν και διανύει μεγαλύτερη απόσταση', 1, 'Σωστά. Η κυκλοειδής είναι η βραχυστόχρονη: η διαδρομή του συντομότερου χρόνου.'),
+     T('Αυτός στην ευθεία, γιατί η διαδρομή είναι η συντομότερη', 0, 'Ο αγώνας λέει το αντίθετο. Η συντομότερη διαδρομή δεν είναι πάντα η πιο γρήγορη.'),
+     T('Φτάνουν μαζί, γιατί ξεκινούν από το ίδιο ύψος', 0, 'Φτάνουν με την ίδια ταχύτητα, όχι την ίδια στιγμή.')],
+   help:['Κάνε τον αγώνα πέντε φορές.', 'Ποιος βόλος παίρνει ταχύτητα πιο γρήγορα;', 'Αυτός που πέφτει απότομα στην αρχή.'], sol:'Η κυκλοειδής'},
+ n2:{lv:'Μ', q:'Δύο βόλοι στην καμπύλη ράμπα, ο ένας από το A και ο άλλος από τη μέση. Τι παρατηρείς;', type:'choice', opts:[
+     T('Φτάνουν στο B σχεδόν ταυτόχρονα', 1, 'Σωστά. Η κυκλοειδής είναι και ταυτόχρονη: ο χρόνος ως το κατώτατο σημείο δεν εξαρτάται από το πού ξεκινάς.'),
+     T('Φτάνει πρώτος αυτός από τη μέση, γιατί είναι πιο κοντά', 0, 'Είναι πιο κοντά, αλλά κινείται πιο αργά: η κλίση εκεί είναι πιο ήπια.'),
+     T('Φτάνει πρώτος αυτός από το A, γιατί έχει περισσότερη ενέργεια', 0, 'Έχει μεγαλύτερη ταχύτητα, αλλά και μεγαλύτερη απόσταση. Τα δύο εξισορροπούνται.')],
+   help:['Δοκίμασε πολλές φορές.', 'Ο ένας είναι πιο κοντά, ο άλλος πιο γρήγορος.', 'Η διαφορά είναι πολύ μικρή.'], sol:'Ταυτόχρονα'},
+ k1:{lv:'Μ', q:'Με τι ταχύτητα κινείται το σημείο της κορυφής της ρόδας; (m/s)', type:'num', ans:10, tol:.01, unit:'m/s',
+   ok:'Σωστά: 5 m/s μαζί με το κέντρο, συν 5 m/s από την περιστροφή, προς την ίδια κατεύθυνση. Γι’ αυτό οι ακτίνες της ρόδας θολώνουν πάνω στις φωτογραφίες.', fb:[[v=>v===5, 'Αυτή είναι η ταχύτητα του κέντρου. Στην κορυφή προστίθεται και η περιστροφή.']], no:'Πρόσθεσε την ταχύτητα του κέντρου και την ταχύτητα από την περιστροφή.', help:['Το σημείο επαφής έχει ταχύτητα 0: άρα η περιστροφή δίνει 5 m/s προς τα πίσω εκεί.', 'Στην κορυφή η περιστροφή δίνει 5 m/s προς τα εμπρός.', '5 + 5.'], sol:'10 m/s'},
+ k2:{lv:'Β', q:'Με τι ταχύτητα κινείται τη στιγμή εκείνη το σημείο που ακουμπά στον δρόμο; (m/s)', type:'num', ans:0, tol:.01, unit:'m/s',
+   ok:'Σωστά: 0. Αυτό σημαίνει «χωρίς ολίσθηση». Για μια στιγμή το λαμπάκι σταματά.', fb:[[v=>v===5, 'Αν κινούνταν με 5 m/s, θα γλιστρούσε πάνω στον δρόμο.']], no:'Τι σημαίνει ότι η ρόδα δεν γλιστρά;', help:['Η ρόδα δεν σέρνεται πάνω στον δρόμο.', 'Η περιστροφή ακυρώνει την κίνηση του κέντρου στο κάτω σημείο.', '5 − 5.'], sol:'0'},
+ f1:{lv:'Μ', q:'Γιατί η καμπύλη έχει «μύτη» στο σημείο όπου ακουμπά στον δρόμο;', type:'choice', opts:[
+     T('Γιατί το λαμπάκι σταματά για μια στιγμή και μετά ξεκινά προς τα πάνω, κατακόρυφα', 1, 'Σωστά. Η εφαπτομένη εκεί είναι κατακόρυφη· θα το δούμε και με την κλίση στο Δ2.'),
+     T('Γιατί η ρόδα αναπηδά', 0, 'Η ρόδα κυλά ομαλά. Η μύτη οφείλεται στην κίνηση του σημείου, όχι σε αναπήδηση.'),
+     T('Είναι σφάλμα της φωτογραφίας', 0, 'Τη βλέπεις και στο χάρτινο πείραμα και στο εργαστήριο. Είναι ιδιότητα της καμπύλης.')],
+   help:['Τι ταχύτητα έχει το λαμπάκι όταν ακουμπά στον δρόμο;', 'Μηδενική.', 'Από πού έρχεται και πού πάει αμέσως μετά;'], sol:'Στιγμιαία ακινησία, κατακόρυφη εφαπτομένη'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Κύλιση» με a = 1, βάλε t = 90°. Πόσο είναι το x του σημείου; (τρία δεκαδικά)', type:'num', ans:.5708, tol:.005, unit:'',
+   ok:'Σωστά: x = π/2 − 1 ≈ 0,571. Το κέντρο είναι στο π/2, το λαμπάκι 1 μονάδα πίσω.', fb:[[v=>Math.abs(v-1.571)<.005, 'Αυτή είναι η θέση του κέντρου. Το λαμπάκι είναι πίσω από το κέντρο κατά a ημt.']], no:'x = a(t − ημt) με t = π/2.', help:['t = π/2 ≈ 1,571 ακτίνια.', 'ημ(π/2) = 1.', '1,571 − 1.'], sol:'≈ 0,571'},
+ g2:{lv:'Β', q:'Για ποια γωνία t (σε μοίρες) το σημείο φτάνει για πρώτη φορά σε ύψος a (στο ύψος του κέντρου);', type:'num', ans:90, tol:.5, unit:'°',
+   ok:'Σωστά: y = a(1 − συνt) = a όταν συνt = 0, δηλαδή t = 90°.', fb:[[v=>Math.abs(v-180)<.5, 'Στις 180° είναι στην κορυφή, σε ύψος 2a.']], no:'Λύσε 1 − συνt = 1.', help:['y = a όταν 1 − συνt = 1.', 'συνt = 0.', 'Η πρώτη λύση.'], sol:'90°'},
+ g3:{lv:'Μ', q:'Γιατί x = a(t − ημt) και όχι απλώς x = at;', type:'choice', opts:[
+     T('Το at είναι η θέση του κέντρου· το λαμπάκι είναι πίσω από το κέντρο κατά a ημt', 1, 'Σωστά. Στο t = π/2 το λαμπάκι είναι ακριβώς πίσω από το κέντρο, σε απόσταση a.'),
+     T('Γιατί η ρόδα γλιστρά λίγο', 0, 'Η ρόδα δεν γλιστρά. Το − a ημt οφείλεται στη θέση του λαμπακιού πάνω στη ρόδα.'),
+     T('Γιατί το t μετριέται σε μοίρες', 0, 'Το t είναι σε ακτίνια, ώστε το at να είναι μήκος τόξου.')],
+   help:['Πού είναι το κέντρο τη στιγμή t;', 'Στο (at, a).', 'Πού είναι το λαμπάκι σε σχέση με το κέντρο;'], sol:'at = κέντρο, − a ημt = θέση πάνω στη ρόδα'},
+ g4:{lv:'Β', q:'Στην καρτέλα «Μήκος και εμβαδόν» με a = 1, πόσο είναι το εμβαδόν κάτω από μία καμάρα; (δύο δεκαδικά)', type:'num', ans:9.4248, tol:.02, unit:'',
+   ok:'Σωστά: 3π ≈ 9,42, τρεις φορές ο τροχός.', fb:[[v=>Math.abs(v-3.14)<.02, 'Αυτό είναι το εμβαδόν του τροχού.']], no:'3πa².', help:['Το εργαστήριο το δείχνει στο τέλος της καμάρας.', '3 φορές το πa².', '3 · 3,1416.'], sol:'3π ≈ 9,42'},
+ g5:{lv:'Μ', q:'Στην καρτέλα «Αγώνας», πόσος είναι ο χρόνος της ευθείας σε μονάδες √(a/g); (δύο δεκαδικά)', type:'num', ans:3.7242, tol:.02, unit:'',
+   ok:'Σωστά: √(π² + 4) ≈ 3,72. Η κυκλοειδής κάνει π ≈ 3,14. Για a = 0,35 m: 0,70 s έναντι 0,59 s.', fb:[[v=>Math.abs(v-3.14)<.02, 'Αυτός είναι ο χρόνος της κυκλοειδούς.'], [v=>Math.abs(v-3.57)<.02, 'Αυτός είναι ο χρόνος της διαδρομής «πτώση και μετά οριζόντια».']], no:'Διάβασε τον χρόνο της ευθείας στο εργαστήριο.', help:['Τρεις χρόνοι: ευθεία, πτώση-οριζόντια, κυκλοειδής.', 'Ο μεγαλύτερος είναι της ευθείας.', 'Κοντά στο 3,7.'], sol:'≈ 3,72'},
+ g6:{lv:'Μ', q:'Για a = 0,35 m και g = 9,81 m/s², πόσο διαρκεί η κάθοδος στην κυκλοειδή, π√(a/g); (s, τρία δεκαδικά)', type:'num', ans:.5934, tol:.005, unit:'s',
+   ok:'Σωστά: π · √(0,35/9,81) ≈ 0,593 s, από όποιο σημείο κι αν ξεκινήσει ο βόλος.', fb:[], no:'π · √(0,35 / 9,81).', help:['0,35/9,81 ≈ 0,0357.', '√0,0357 ≈ 0,189.', 'π · 0,189.'], sol:'≈ 0,593 s'},
+ g7:{lv:'Β', q:'Με τι ταχύτητα φτάνει ο βόλος στο B (κατάβαση h = 0,70 m), αν δεν υπάρχουν τριβές; (m/s, δύο δεκαδικά)', type:'num', ans:3.7059, tol:.03, unit:'m/s',
+   ok:'Σωστά: v = √(2gh) ≈ 3,71 m/s, ίδια για όλες τις ράμπες. Η διαφορά είναι στο πόσο νωρίς την αποκτά.', fb:[[v=>Math.abs(v-13.73)<.1, 'Αυτό είναι το 2gh. Πάρε την τετραγωνική ρίζα.']], no:'Διατήρηση της ενέργειας: ½ v² = g h.', help:['mgh = ½ m v².', 'v = √(2gh).', '√(2 · 9,81 · 0,70).'], sol:'≈ 3,71 m/s'},
+
+ d1:{lv:'Β', q:'Με a = 2 και t = π/3, πόσο είναι το y;', type:'num', ans:1, tol:.01, unit:'',
+   ok:'Σωστά: y = 2(1 − συν60°) = 2 · 0,5 = 1.', fb:[[v=>Math.abs(v-3)<.01, 'Πήρες 1 + συνt. Ο τύπος είναι 1 − συνt.']], no:'y = a(1 − συνt).', help:['συν(π/3) = 0,5.', '1 − 0,5 = 0,5.', '2 · 0,5.'], sol:'1'},
+ d2:{lv:'Μ', q:'Πού είναι το κέντρο του τροχού τη στιγμή t;', type:'choice', opts:[
+     T('Στο (at, a)', 1, 'Σωστά: προχωρά όσο το τόξο που ξετυλίχτηκε και μένει σε ύψος a.'),
+     T('Στο (a, at)', 0, 'Το κέντρο κινείται οριζόντια, όχι κατακόρυφα.'),
+     T('Στο (t, a)', 0, 'Το t είναι γωνία. Η απόσταση είναι το τόξο at.')],
+   help:['Σε τι ύψος είναι πάντα το κέντρο;', 'Σε ύψος a.', 'Πόσο έχει προχωρήσει; Όσο το τόξο.'], sol:'(at, a)'},
+ d3:{lv:'Μ', q:'Πόση είναι η κλίση y′/x′ της εφαπτομένης στο t = π/2;', type:'num', ans:1, tol:.01, unit:'',
+   ok:'Σωστά: x′ = a(1 − 0) = a, y′ = a · 1 = a, άρα κλίση 1 (γωνία 45°).', fb:[], no:'x′ = a(1 − συνt), y′ = a ημt.', help:['Στο π/2: συν = 0, ημ = 1.', 'x′ = a, y′ = a.', 'a/a.'], sol:'1'},
+ d4:{lv:'Ε', q:'Η κλίση είναι ημt/(1 − συνt). Τι γίνεται όταν t → 0;', type:'choice', opts:[
+     T('Γίνεται σφ(t/2), που τείνει στο άπειρο: η εφαπτομένη γίνεται κατακόρυφη, άρα μύτη', 1, 'Σωστά: ημt = 2ημ(t/2)συν(t/2) και 1 − συνt = 2ημ²(t/2).'),
+     T('Τείνει στο 0: η καμπύλη είναι οριζόντια στο έδαφος', 0, 'Δοκίμασε t = 0,1: ημ0,1/(1 − συν0,1) ≈ 20. Μεγαλώνει, δεν μικραίνει.'),
+     T('Τείνει στο 1', 0, 'Δοκίμασε t = 0,01: η κλίση είναι περίπου 200.')],
+   help:['Δοκίμασε t = 0,1 και t = 0,01.', 'Γράψε ημt και 1 − συνt με το t/2.', '2ημ(t/2)συν(t/2) / (2ημ²(t/2)).'], sol:'σφ(t/2) → ∞'},
+ d5:{lv:'Β', q:'Πόσο είναι το μήκος μιας καμάρας για τη ρόδα του Άρη (a = 0,35 m); (m)', type:'num', ans:2.8, tol:.01, unit:'m',
+   ok:'Σωστά: 8a = 2,80 m. Η φωτεινή γραμμή κάθε καμάρας είναι 2,80 m, ενώ ο δρόμος που καλύπτει είναι 2,20 m.', fb:[[v=>Math.abs(v-2.2)<.01, 'Αυτό είναι το πλάτος (2πa), όχι το μήκος της καμπύλης.']], no:'Μήκος = 8a.', help:['Τέσσερις διάμετροι.', '8 · a.', '8 · 0,35.'], sol:'2,80 m'},
+ d6:{lv:'Μ', q:'Πόσο είναι το εμβαδόν κάτω από μία καμάρα για a = 0,35 m; (m², δύο δεκαδικά)', type:'num', ans:1.1545, tol:.006, unit:'m²',
+   ok:'Σωστά: 3π · 0,35² ≈ 1,15 m².', fb:[[v=>Math.abs(v-.385)<.006, 'Αυτό είναι το εμβαδόν του τροχού. Η καμάρα είναι τριπλάσια.']], no:'3πa².', help:['a² = 0,1225.', '3π ≈ 9,4248.', '9,4248 · 0,1225.'], sol:'≈ 1,15 m²'},
+
+ e1:{lv:'Β', q:'Πόσες στροφές κάνει η ρόδα (a = 0,35 m) σε 1 km; (ακέραιος)', type:'num', ans:454.73, tol:1, unit:'',
+   ok:'Σωστά: 1000/(2π · 0,35) ≈ 455 στροφές. Τόσες καμάρες γράφει το λαμπάκι.', fb:[[v=>Math.abs(v-357)<2, 'Διαίρεσες με το 8a (μήκος της καμάρας). Η ρόδα προχωρά όσο το πλάτος, 2πa.']], no:'1000 : (2πa).', help:['Σε μία στροφή προχωρά 2πa ≈ 2,199 m.', '1000 : 2,199.', '≈ 455.'], sol:'≈ 455'},
+ e2:{lv:'Μ', q:'Το ρολόι του Huygens: εκκρεμές που κινείται σε κυκλοειδή με a = 0,25 m έχει περίοδο 4π√(a/g), όσο μεγάλη κι αν είναι η ταλάντωση. Πόση είναι; (s, δύο δεκαδικά)', type:'num', ans:2.0061, tol:.02, unit:'s',
+   ok:'Σωστά: ≈ 2,01 s. Ένα «εκκρεμές του δευτερολέπτου» που δεν επηρεάζεται από το πλάτος.', fb:[[v=>Math.abs(v-.5)<.02, 'Αυτό είναι το ένα τέταρτο της περιόδου (π√(a/g)).']], no:'4 · π · √(0,25/9,81).', help:['0,25/9,81 ≈ 0,02548.', '√ ≈ 0,1596.', '4π · 0,1596.'], sol:'≈ 2,01 s'},
+ e3:{lv:'Ε', q:'Η ευθεία είναι η πιο σύντομη διαδρομή. Γιατί χάνει τον αγώνα;', type:'choice', opts:[
+     T('Η κυκλοειδής πέφτει απότομα στην αρχή, ο βόλος αποκτά μεγάλη ταχύτητα νωρίς και καλύπτει γρήγορα το υπόλοιπο', 1, 'Σωστά. Στο τέλος όλοι έχουν την ίδια ταχύτητα √(2gh)· κερδίζει όποιος την αποκτά νωρίτερα, χωρίς να μακραίνει πολύ τη διαδρομή.'),
+     T('Γιατί στην ευθεία ο βόλος φτάνει με μικρότερη ταχύτητα', 0, 'Χωρίς τριβές η τελική ταχύτητα είναι √(2gh) για κάθε διαδρομή.'),
+     T('Γιατί η κυκλοειδής είναι πιο σύντομη', 0, 'Η κυκλοειδής είναι μακρύτερη από την ευθεία.')],
+   help:['Ποια είναι η τελική ταχύτητα σε κάθε ράμπα;', 'Η ίδια.', 'Ποια ράμπα δίνει ταχύτητα πιο νωρίς;'], sol:'Νωρίτερη επιτάχυνση'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Η κυκλοειδής έχει καμάρες πλάτους 2πa.»','Σωστή','Σε μία στροφή ο τροχός προχωρά όσο η περίμετρός του.'],
+     ['«Κάθε καμάρα είναι ένα ημικύκλιο.»','Λάθος','Ύψος 2a, πλάτος 2πa, και μύτες στα άκρα. Ένα ημικύκλιο με τέτοιο πλάτος θα είχε ύψος πa.'],
+     ['«Το μήκος της καμάρας είναι 8a.»','Σωστή','Το απέδειξε ο Wren το 1658: τέσσερις διάμετροι.'],
+     ['«Η ευθεία ράμπα είναι η πιο γρήγορη, γιατί είναι η πιο σύντομη.»','Λάθος','Η πιο γρήγορη είναι η κυκλοειδής (βραχυστόχρονη).']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {tr:'#1098ad', ky:'#2b8a3e', sk:'#d9480f', eq:'#c92a2a'};
+const L = {tab:'tr', play:false,
+  tr:{t:120, trace:true, vel:false},
+  ky:{t:360, circ:true},
+  sk:{tau:0},
+  eq:{tau:0, n:3}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+const VIEWS = {tr:[-.6, 7.0, 1.45], ky:[-.6, 7.0, 1.45], sk:[-.5, 4.0, -1.05], eq:[-3.7, 3.7, 1.25]};
+function vw(){ const v = VIEWS[L.tab]; const s = W / (v[1] - v[0]); return {x0:v[0], s:s, y0:v[2] - H / s / 2, sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- η κυκλοειδής --- */
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+const cyc = (a, t) => [a * (t - Math.sin(t)), a * (1 - Math.cos(t))];
+function arrow(p, d, col, w){ const q = [p[0] + d[0], p[1] + d[1]]; ln(p, q, col, w); const an = Math.atan2(-(SY(q[1]) - SY(p[1])), SX(q[0]) - SX(p[0])), X = SX(q[0]), Y = SY(q[1]); g.beginPath(); g.moveTo(X, Y); g.lineTo(X - 11 * Math.cos(an - .4), Y + 11 * Math.sin(an - .4)); g.lineTo(X - 11 * Math.cos(an + .4), Y + 11 * Math.sin(an + .4)); g.closePath(); g.fillStyle = col; g.fill(); }
+function wheel(c, a, t, col){ circ(c, a, col, 2.2, 'rgba(255,255,255,.55)'); for(let k = 0; k < 6; k++){ const u = -t + k * Math.PI / 3 - Math.PI / 2; ln(c, [c[0] + a * Math.cos(u), c[1] + a * Math.sin(u)], 'rgba(73,80,87,.35)', 1); } dt(c, '#495057', 3.5); }
+
+/* --- Κύλιση --- */
+function drawTr(){
+  const T = L.tr, a = 1, t = T.t * RAD, C = [a * t, a], P = cyc(a, t); grid(1);
+  ln([-5, 0], [20, 0], '#343a40', 2.4);
+  if(T.trace){ const p = []; for(let i = 0; i <= 200; i++) p.push(cyc(a, t * i / 200)); path(p, AC.tr, 3); ln([0, a], C, 'rgba(73,80,87,.5)', 1.2, [5, 4]); }
+  else { const p = []; for(let i = 0; i <= 200; i++) p.push(cyc(a, 2 * Math.PI * i / 200)); path(p, 'rgba(16,152,173,.25)', 2); }
+  wheel(C, a, t, '#495057');
+  g.save(); g.lineCap = 'butt'; ln([0, 0], [a * t, 0], 'rgba(255,212,59,.9)', 6); g.restore();
+  ln(C, P, '#e8590c', 2); dt([a * t, 0], '#343a40', 4, 'επαφή', -18, 18);
+  if(T.vel){ const v = [a * (1 - Math.cos(t)), a * Math.sin(t)], k = .7; arrow(P, [v[0] * k, v[1] * k], '#7048e8', 2.6); arrow(C, [a * k, 0], '#495057', 2); ln([a * t, 0], P, 'rgba(112,72,232,.5)', 1.2, [4, 4]); }
+  dt(P, '#e03131', 7, 'P', 8, -8);
+  const sp = 2 * Math.abs(Math.sin(t / 2));
+  let h = '<div>Γωνία στροφής t = <b>' + fmt(T.t, 0) + '°</b> = ' + fmt(t, 3) + ' rad · a = 1</div><div>Κέντρο: (at ; a) = (' + fmt(C[0], 3) + ' ; 1) · το κίτρινο τμήμα = τόξο που ξετυλίχτηκε</div>';
+  h += '<div class="big" style="color:#e03131">P = (' + fmt(P[0], 3) + ' ; ' + fmt(P[1], 3) + ')</div><div>x = a(t − ημt), y = a(1 − συνt)</div>';
+  h += '<div style="color:var(--mut)">Ταχύτητα του P: ' + fmt(sp, 2) + ' × ταχύτητα κέντρου' + (sp < .02 ? ' (στιγμιαία ακίνητο: μύτη)' : Math.abs(sp - 2) < .02 ? ' (κορυφή: διπλάσια)' : '') + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'x = a(t − ημt), y = a(1 − συνt)'; $('#labEq').style.color = AC.tr;
+}
+/* --- Μήκος και εμβαδόν --- */
+function drawKy(){
+  const K = L.ky, a = 1, t = K.t * RAD; grid(1);
+  ln([-5, 0], [20, 0], '#343a40', 2.4);
+  g.beginPath(); g.moveTo(SX(0), SY(0)); for(let i = 0; i <= 200; i++){ const p = cyc(a, t * i / 200); g.lineTo(SX(p[0]), SY(p[1])); } g.lineTo(SX(a * (t - Math.sin(t))), SY(0)); g.closePath(); g.fillStyle = 'rgba(43,138,62,.18)'; g.fill();
+  const full = []; for(let i = 0; i <= 200; i++) full.push(cyc(a, 2 * Math.PI * i / 200)); path(full, 'rgba(43,138,62,.3)', 1.6, [5, 4]);
+  const p = []; for(let i = 0; i <= 200; i++) p.push(cyc(a, t * i / 200)); path(p, AC.ky, 3.4);
+  if(K.circ){ [Math.PI - 2, Math.PI, Math.PI + 2].forEach(c => circ([c, a], a, 'rgba(25,113,194,.6)', 1.3, 'rgba(25,113,194,.08)')); }
+  const P = cyc(a, t); dt(P, '#e03131', 6, 'P', 8, -8);
+  const s = 4 * a * (1 - Math.cos(t / 2)), A = a * a * (1.5 * t - 2 * Math.sin(t) + Math.sin(2 * t) / 4);
+  let h = '<div>Γωνία στροφής t = <b>' + fmt(K.t, 0) + '°</b> · a = 1</div><div>Μήκος καμπύλης ως το P: <b>' + fmt(s, 3) + '</b> (ολόκληρη η καμάρα: 8a = 8)</div>';
+  h += '<div>Εμβαδόν κάτω από την καμπύλη: <b>' + fmt(A, 3) + '</b> (ολόκληρη: 3πa² ≈ 9,425)</div><div>Λόγος προς τον τροχό (πa²): <b>' + fmt(A / Math.PI, 3) + '</b></div>';
+  h += '<div style="color:var(--mut)">Πλάτος καμάρας 2πa ≈ 6,283 · μήκος 8 · εμβαδόν 3 τροχοί</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'μήκος 8a · εμβαδόν 3πa²'; $('#labEq').style.color = AC.ky;
+}
+/* --- Αγώνας (a = g = 1) --- */
+const RACE = (() => { const Ll = Math.sqrt(Math.PI * Math.PI + 4); return {Ll:Ll, T1:Ll, T2:2 + Math.PI / 2, T3:Math.PI}; })();
+function racePos(k, tau){
+  if(k === 1){ const s = Math.min(RACE.Ll, .5 * (2 / RACE.Ll) * tau * tau), f = s / RACE.Ll; return [Math.PI * f, -2 * f]; }
+  if(k === 2){ if(tau <= 2) return [0, -.5 * tau * tau]; return [Math.min(Math.PI, 2 * (tau - 2)), -2]; }
+  const ph = Math.min(Math.PI, tau); return [ph - Math.sin(ph), -(1 - Math.cos(ph))];
+}
+function drawSk(){
+  const S = L.sk, tau = S.tau; grid(.5);
+  const cols = ['', '#1971c2', '#7048e8', '#d9480f'];
+  ln([0, 0], [Math.PI, -2], cols[1], 3); path([[0, 0], [0, -2], [Math.PI, -2]], cols[2], 3);
+  const p = []; for(let i = 0; i <= 200; i++){ const ph = Math.PI * i / 200; p.push([ph - Math.sin(ph), -(1 - Math.cos(ph))]); } path(p, cols[3], 3.4);
+  dt([0, 0], '#16213a', 5, 'A', -20, -6); dt([Math.PI, -2], '#16213a', 5, 'B', 8, 18);
+  const T = [0, RACE.T1, RACE.T2, RACE.T3], nm = ['', 'Ευθεία', 'Πτώση και οριζόντια', 'Κυκλοειδής'];
+  let h = '<div>Χρόνος τ = <b>' + fmt(tau, 2) + '</b> · √(a/g)</div>';
+  [1, 2, 3].forEach(k => { const q = racePos(k, tau), done = tau >= T[k] - 1e-9; dt(q, cols[k], 8);
+    h += '<div style="color:' + cols[k] + '">● ' + nm[k] + ': ' + (done ? '<b>έφτασε</b> σε ' : 'θα φτάσει σε ') + fmt(T[k], 3) + ' · για a = 0,35 m: ' + fmt(T[k] * Math.sqrt(.35 / 9.81), 3) + ' s</div>'; });
+  h += '<div style="color:var(--mut)">Όλοι φτάνουν με την ίδια ταχύτητα √(2g · 2a). Κερδίζει όποιος την αποκτά νωρίτερα.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'κυκλοειδής: π√(a/g)'; $('#labEq').style.color = AC.sk;
+}
+/* --- Ταυτόχρονη (a = g = 1) --- */
+const bowl = ph => [ph + Math.sin(ph), 1 - Math.cos(ph)];
+function drawEq(){
+  const E = L.eq, tau = E.tau, n = Math.round(E.n); grid(.5);
+  const p = []; for(let i = 0; i <= 300; i++) p.push(bowl(-Math.PI + 2 * Math.PI * i / 300)); path(p, AC.eq, 3.4);
+  dt([0, 0], '#16213a', 4, 'πάτος', 8, 18);
+  const cols = ['#1971c2', '#2b8a3e', '#f08c00', '#7048e8'], starts = [-.92, -.68, -.44, -.2];
+  let h = '<div>Χρόνος τ = <b>' + fmt(tau, 2) + '</b> · √(a/g) · a = 1</div>';
+  for(let k = 0; k < n; k++){ const ph0 = starts[k] * Math.PI, s0 = 4 * Math.sin(ph0 / 2), s = s0 * Math.cos(tau / 2), ph = 2 * Math.asin(Math.max(-1, Math.min(1, s / 4)));
+    dt(bowl(ph0), cols[k], 3); dt(bowl(ph), cols[k], 8.5);
+    h += '<div style="color:' + cols[k] + '">● ξεκίνησε σε ύψος ' + fmt(1 - Math.cos(ph0), 2) + ' · απόσταση από τον πάτο ' + fmt(Math.abs(s), 3) + '</div>'; }
+  h += '<div class="big" style="color:' + AC.eq + '">Όλοι στον πάτο τη στιγμή τ = π ≈ 3,142</div><div style="color:var(--mut)">Για a = 0,35 m: π√(a/g) ≈ 0,593 s, από όποιο ύψος κι αν ξεκινήσουν.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 's = s₀ συν(τ/2)'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ ({tr:drawTr, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); }
+const CTL = {
+  tr:[['r', 't', 'Γωνία στροφής t (°)', 0, 360, 1], ['c', 'trace', 'Δείξε το ίχνος'], ['c', 'vel', 'Δείξε τις ταχύτητες'], ['b', 't', 't = 90°', 90], ['b', 't', 't = 180°', 180], ['b', 't', 't = 360°', 360]],
+  ky:[['r', 't', 'Γωνία στροφής t (°)', 0, 360, 1], ['c', 'circ', 'Δείξε τρεις τροχούς για σύγκριση']],
+  sk:[['r', 'tau', 'Χρόνος τ (σε μονάδες √(a/g))', 0, 4, .01], ['b', 'tau', 'τ = π', 3.1416]],
+  eq:[['r', 'tau', 'Χρόνος τ (σε μονάδες √(a/g))', 0, 6.28, .01], ['r', 'n', 'Πλήθος βόλων', 1, 4, 1], ['b', 'tau', 'τ = π', 3.1416]]
+};
+const HINT = {tr:'Σύρε στον καμβά για να κυλήσεις τον τροχό.', ky:'Σύρε στον καμβά ή άλλαξε τη γωνία.', sk:'Πάτησε «Κίνηση» για να ξεκινήσει ο αγώνας.', eq:'Πάτησε «Κίνηση»: οι βόλοι ξεκινούν από διαφορετικά ύψη.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['tr', '〰 Κύλιση'], ['ky', '🚲 Μήκος και εμβαδόν'], ['sk', '🎢 Αγώνας'], ['eq', '⏱ Ταυτόχρονη']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return;
+    if(L.tab === 'tr') L.tr.t = L.tr.t >= 360 ? 0 : L.tr.t + 2;
+    else if(L.tab === 'ky') L.ky.t = L.ky.t >= 360 ? 0 : L.ky.t + 2;
+    else if(L.tab === 'sk') L.sk.tau = L.sk.tau >= 4 ? 0 : Math.min(4, Math.round((L.sk.tau + .02) * 100) / 100);
+    else L.eq.tau = L.eq.tau >= 6.28 ? 0 : Math.min(6.28, Math.round((L.eq.tau + .03) * 100) / 100);
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), 30); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'tr') L.tr.t = 0; if(L.tab === 'ky') L.ky.t = 0; if(L.tab === 'sk') L.sk.tau = 0; if(L.tab === 'eq') L.eq.tau = 0; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  const pick = e => { const w = toW(e);
+    if(L.tab === 'tr' || L.tab === 'ky') L[L.tab].t = Math.max(0, Math.min(360, Math.round(w[0] / RAD)));
+    else return;
+    syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { if(L.tab === 'sk' || L.tab === 'eq') return; drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault();
+    if(L.tab === 'tr' || L.tab === 'ky') L[L.tab].t = Math.max(0, Math.min(360, L[L.tab].t + d)); else if(L.tab === 'sk') L.sk.tau = Math.max(0, Math.min(4, Math.round((L.sk.tau + d * .05) * 100) / 100)); else L.eq.tau = Math.max(0, Math.min(6.28, Math.round((L.eq.tau + d * .05) * 100) / 100)); syncCtl(); draw(); });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['tr', {t:240, vel:true}, 'Κύλιση: το σημείο P και οι ταχύτητες', ''], ['ky', {t:360}, 'Μήκος 8a και εμβαδόν 3πa²', 'ky'], ['sk', {tau:3.3}, 'Ο αγώνας τριών διαδρομών', 'sk'], ['eq', {tau:2}, 'Η ταυτόχρονη: τρεις βόλοι από διαφορετικά ύψη', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('tr');
+})();
+
+/* ============ ΣΧΗΜΑΤΑ ΚΑΙ ΦΥΛΛΑ ΓΙΑ ΕΚΤΥΠΩΣΗ ============ */
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  const arch = (a, t0, t1, n) => { const p = []; for(let i = 0; i <= n; i++){ const t = t0 + (t1 - t0) * i / n; p.push(cyc(a, t)); } return p; };
+  // Πρόβλημα: η φωτογραφία της νύχτας και οι ράμπες
+  let b = {x0:-.4, x1:14.2, y0:-.6, y1:3.1}, m = mk(b, .62, .1), o = '';
+  o += '<rect x="0" y="0" width="100%" height="100%" fill="#14182b"/>' + lnS(m, [b.x0, 0], [b.x1, 0], '#495057', .05);
+  const a = 1; o += polyS(m, arch(a, 0, 4 * Math.PI, 240), '#ffd43b', .12, '', '') + polyS(m, arch(a, 0, 4 * Math.PI, 240), '#fff3bf', .04);
+  const tc = 4 * Math.PI + .9; o += ciS(m, [a * tc, a], a, '#ced4da', .05) + ciS(m, [a * tc, a], .08, '#ced4da', .03, '#ced4da');
+  const P = cyc(a, tc); o += '<circle cx="' + m.X(P[0]).toFixed(3) + '" cy="' + m.Y(P[1]).toFixed(3) + '" r=".12" fill="#ffd43b"/>';
+  o += tx(m.X(.2), m.Y(2.7), 'μεγάλη έκθεση: το λαμπάκι της ρόδας', .3, 'fill="#fff3bf"') + tx(m.X(2.4), m.Y(-.42), '2πa', .28, 'fill="#ced4da"');
+  let svg1 = svgW(m, o, 'Η φωτογραφία της νύχτας');
+  b = {x0:-.4, x1:3.6, y0:-2.5, y1:.5}; m = mk(b, 1.1, .15); o = '';
+  o += lnS(m, [0, 0], [Math.PI, -2], '#1971c2', .06) + polyS(m, arch(1, 0, Math.PI, 80).map(q => [q[0], -q[1]]), '#d9480f', .07);
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".1"/>' + '<circle cx="' + m.X(Math.PI) + '" cy="' + m.Y(-2) + '" r=".1"/>' + tx(m.X(0) - .1, m.Y(0) - .15, 'A', .32, 'font-weight="700"') + tx(m.X(Math.PI) + .1, m.Y(-2) - .1, 'B', .32, 'font-weight="700"');
+  o += tx(m.X(1.7), m.Y(-.65), 'ευθεία', .28, 'fill="#1971c2"') + tx(m.X(.35), m.Y(-1.9), 'καμάρα', .28, 'fill="#d9480f"');
+  $('.probFig').innerHTML = '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:flex-end">' + svg1 + svgW(m, o, 'Οι δύο ράμπες') + '</div><div class="cap">Αριστερά: η φωτεινή γραμμή του λαμπακιού. Δεξιά: οι δύο ράμπες από το A στο B. Ποιος βόλος φτάνει πρώτος;</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  // Υ1: το πρότυπο (a = 2,5 cm)
+  const A1 = 2.5; b = {x0:-.6, x1:16.6, y0:-.9, y1:6.6}; m = mk(b, 1, .3); o = lnS(m, [b.x0, 0], [b.x1, 0], '#222', .035);
+  for(let k = 0; k <= 16; k++) o += lnS(m, [k, -.12], [k, .12], '#222', .02) + (k % 2 === 0 ? tx(m.X(k) - .08, m.Y(0) + .45, k, .22, 'fill="#555"') : '');
+  [0, 90, 180, 270, 360].forEach(d => { const t = d * RAD, C = [A1 * t, A1], Q = cyc(A1, t); o += (d % 360 ? ciS(m, C, A1, '#868e96', .018) : '') + '<circle cx="' + m.X(C[0]).toFixed(3) + '" cy="' + m.Y(C[1]).toFixed(3) + '" r=".06" fill="#868e96"/>' + lnS(m, C, Q, '#e8590c', .025) + '<circle cx="' + m.X(Q[0]).toFixed(3) + '" cy="' + m.Y(Q[1]).toFixed(3) + '" r=".1" fill="#e03131"/>' + tx(m.X(C[0]) - .3, m.Y(A1) + 1.25, 't = ' + d + '°', .24, 'fill="#555"'); });
+  o += polyS(m, arch(A1, 0, 2 * Math.PI, 200), '#1098ad', .05);
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (το πρότυπο).</b> Μία καμάρα της κυκλοειδούς για τροχό ακτίνας a = 2,5 cm, με τον τροχό στις θέσεις t = 90°, 180°, 270° και το σημείο P (κόκκινο) και στα δύο άκρα. Ο άξονας έχει υποδιαιρέσεις ανά 1 cm.</div>';
+  // Υ2: ο χάρτινος τροχός και η καμάρα για ζύγισμα
+  b = {x0:-.5, x1:16.5, y0:-1, y1:11.6}; m = mk(b, 1, .3); o = '';
+  for(let x = 0; x <= 16; x += .5) o += lnS(m, [x, 0], [x, 5.5], Math.abs(x - Math.round(x)) < 1e-9 ? '#bcc' : '#e3e8e8', .012);
+  for(let y = 0; y <= 5.5; y += .5) o += lnS(m, [0, y], [16, y], Math.abs(y - Math.round(y)) < 1e-9 ? '#bcc' : '#e3e8e8', .012);
+  let ap = 'M ' + m.X(0) + ' ' + m.Y(0); arch(A1, 0, 2 * Math.PI, 200).forEach(q => { ap += ' L ' + m.X(q[0]).toFixed(3) + ' ' + m.Y(q[1]).toFixed(3); }); ap += ' Z';
+  o += '<path d="' + ap + '" fill="#d3f9d8" fill-opacity=".6" stroke="#2b8a3e" stroke-width=".04"/>' + lnS(m, [-.3, 0], [16.2, 0], '#222', .03) + tx(m.X(5.3), m.Y(1.4), 'καμάρα: κόψε κατά μήκος της πράσινης γραμμής', .26, 'fill="#2b8a3e"');
+  const DC = [4, 8.6]; o += ciS(m, DC, A1, '#222', .035, '#fff') + lnS(m, [DC[0] - .2, DC[1]], [DC[0] + .2, DC[1]], '#222', .02) + lnS(m, [DC[0], DC[1] - .2], [DC[0], DC[1] + .2], '#222', .02) + '<circle cx="' + m.X(DC[0]) + '" cy="' + m.Y(DC[1] - A1 + .2) + '" r=".08" fill="#e03131"/>' + tx(m.X(DC[0]) + .2, m.Y(DC[1] - A1 + .2) + .1, 'P', .3, 'font-weight="700" fill="#e03131"') + tx(m.X(DC[0]) - 1.2, m.Y(DC[1] + A1) - .2, 'δίσκος a = 2,5 cm', .26);
+  o += lnS(m, [8, 7.2], [16, 7.2], '#222', .03) + tx(m.X(8), m.Y(7.2) - .2, 'ευθεία για την κύλιση (16 cm)', .24) + lnS(m, [8, 9.6], [16, 9.6], '#222', .03) + tx(m.X(8), m.Y(9.6) - .2, '8 cm', .24) + lnS(m, [8, 9.75], [8, 9.45], '#222', .03) + lnS(m, [16, 9.75], [16, 9.45], '#222', .03);
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (ο τροχός).</b> Κόλλησε σε χαρτόνι. Κόψε τον δίσκο, άνοιξε τρύπα στο P και κύλισέ τον πάνω στην ευθεία. Μετά κόψε την καμάρα και ζύγισέ τη μαζί με τον δίσκο, ή μέτρησε τετραγωνάκια (κάθε μικρό τετράγωνο είναι 0,25 cm²). Το τμήμα των 8 cm βοηθά να μετρήσεις τον σπάγκο.</div>';
+  // Υ3: οι ράμπες (a = 5 cm)
+  const A3 = 5; b = {x0:-1, x1:17, y0:-11.2, y1:1.2}; m = mk(b, 1, .3); o = '';
+  o += lnS(m, [0, 0], [A3 * Math.PI, -2 * A3], '#1971c2', .05) + polyS(m, arch(A3, 0, Math.PI, 200).map(q => [q[0], -q[1]]), '#d9480f', .06);
+  const Mi = cyc(A3, Math.PI / 2); o += '<circle cx="' + m.X(Mi[0]) + '" cy="' + m.Y(-Mi[1]) + '" r=".1" fill="#d9480f"/>' + tx(m.X(Mi[0]) + .2, m.Y(-Mi[1]) + .1, 'μέση', .28, 'fill="#d9480f"');
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".12"/>' + '<circle cx="' + m.X(A3 * Math.PI) + '" cy="' + m.Y(-2 * A3) + '" r=".12"/>' + tx(m.X(0) - .5, m.Y(0) - .1, 'A', .36, 'font-weight="700"') + tx(m.X(A3 * Math.PI) + .2, m.Y(-2 * A3) + .1, 'B', .36, 'font-weight="700"');
+  o += lnS(m, [0, -2 * A3], [A3 * Math.PI, -2 * A3], '#adb5bd', .02, '.2 .15') + tx(m.X(6.5), m.Y(-2 * A3) + .45, '15,7 cm', .26, 'fill="#555"') + tx(m.X(8.2), m.Y(-3.2), 'ευθεία', .3, 'fill="#1971c2"') + tx(m.X(1.6), m.Y(-8.6), 'κυκλοειδής', .3, 'fill="#d9480f"');
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (οι ράμπες).</b> Από το A στο B: η ευθεία (μπλε) και η αναποδογυρισμένη μισή καμάρα για a = 5 cm (πορτοκαλί), με κατάβαση 10 cm. Κόλλησε σε χαρτόνι και στήσε τις ράμπες με λωρίδες χαρτονιού. Το σημείο «μέση» χρησιμεύει για το πείραμα της ταυτόχρονης.</div>';
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">🚲 Τροχός</span>', con:'ky', t:'Γιατί το σημείο επαφής είναι ακίνητο και η κορυφή τρέχει με 2v', hint:'Πρώτα το κέντρο, μετά η περιστροφή, η συνθήκη «χωρίς ολίσθηση», και στο τέλος τα δύο σημεία.', s:[
+    ['Το κέντρο της ρόδας κινείται με ταχύτητα v προς τα εμπρός.', 'Η μεταφορά.'],
+    ['Η ρόδα γυρίζει γύρω από το κέντρο της· κάθε σημείο του λάστιχου έχει από την περιστροφή ταχύτητα ωa, εφαπτόμενη.', 'Η περιστροφή.'],
+    ['Χωρίς ολίσθηση, σε χρόνο Δt το κέντρο προχωρά όσο το τόξο που ξετυλίγεται: vΔt = aωΔt, άρα ωa = v.', 'Η συνθήκη.'],
+    ['Στο σημείο επαφής η περιστροφή δίνει v προς τα πίσω: συνολικά v − v = 0.', 'Το κάτω σημείο.'],
+    ['Στην κορυφή η περιστροφή δίνει v προς τα εμπρός: συνολικά 2v.', 'Το πάνω σημείο.'],
+    ['Άρα το λαμπάκι σταματά στιγμιαία στον δρόμο (μύτη) και τρέχει πιο γρήγορα στην κορυφή της καμάρας.', 'Το συμπέρασμα.']]},
+  eq:{tag:'<span class="tag ast">Εξίσωση</span>', con:'', t:'Από την κύλιση στις παραμετρικές εξισώσεις', hint:'Ξεκίνα από τη γωνία, βρες το κέντρο, και μετά τη θέση του λαμπακιού ως προς το κέντρο.', s:[
+    ['Ο τροχός έχει γυρίσει κατά γωνία t (σε ακτίνια).', 'Η παράμετρος.'],
+    ['Χωρίς ολίσθηση, το κέντρο έχει προχωρήσει όσο το τόξο: at. Είναι στο (at, a).', 'Το κέντρο.'],
+    ['Το λαμπάκι ξεκίνησε από το κάτω σημείο και έχει γυρίσει κατά t γύρω από το κέντρο.', 'Η θέση πάνω στη ρόδα.'],
+    ['Η οριζόντια απόστασή του από το κέντρο είναι a ημt, προς τα πίσω.', 'Το x ως προς το κέντρο.'],
+    ['Η κατακόρυφη απόστασή του κάτω από το κέντρο είναι a συνt.', 'Το y ως προς το κέντρο.'],
+    ['Άρα x = at − a ημt = a(t − ημt) και y = a − a συνt = a(1 − συνt).', 'Οι εξισώσεις.']]},
+  sk:{tag:'<span class="tag sk">🎢 Τσουλήθρα</span>', con:'sk', t:'Γιατί όλοι οι βόλοι φτάνουν με την ίδια ταχύτητα', hint:'Ενέργεια στην αρχή, ενέργεια στο τέλος, και μετά το συμπέρασμα για τον αγώνα.', s:[
+    ['Ο βόλος ξεκινά από την ηρεμία στο A.', 'Η αρχή.'],
+    ['Χωρίς τριβές, η μηχανική ενέργεια διατηρείται.', 'Η αρχή διατήρησης.'],
+    ['Η δυναμική ενέργεια που χάνει ως το B είναι mgh, όπου h η κατάβαση.', 'Τι χάνει.'],
+    ['Γίνεται κινητική: ½ m v² = m g h.', 'Τι κερδίζει.'],
+    ['Άρα v = √(2gh), όποιο κι αν είναι το σχήμα της ράμπας.', 'Η ίδια ταχύτητα.'],
+    ['Κερδίζει η ράμπα που δίνει μεγάλη ταχύτητα νωρίς, χωρίς να μακραίνει πολύ τη διαδρομή: η κυκλοειδής.', 'Ο νικητής.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  ky:[
+    ['Πόσο προχωρά το ποδήλατο σε μία στροφή της ρόδας;', [['2πa', '2π', 'περιμετρ', '2,2', '2.2']], 'Σωστά: όσο η περίμετρος, 2πa ≈ 2,20 m. Τόσο φαρδιά είναι η καμάρα.', 'Τι σημαίνει ότι η ρόδα δεν γλιστρά; Τι «ξετυλίγεται» πάνω στον δρόμο;'],
+    ['Πόσο γρήγορα κινείται το σημείο που ακουμπά στον δρόμο;', [['0', 'μηδεν', 'ακινητ', 'σταματ']], 'Ακριβώς: 0. Γι’ αυτό η γραμμή κάνει μύτη εκεί.', 'Αν κινούνταν, η ρόδα θα γλιστρούσε πάνω στον δρόμο.'],
+    ['Πόσο μακριά είναι μία καμάρα, αν τη μετρήσεις με σπάγκο;', [['8a', '8 a', '8α', 'τεσσερ', '2,8', '2.8', '20']], 'Σωστά: 8a, τέσσερις διάμετροι.', 'Μέτρησε στο Υ2 με σπάγκο και σύγκρινε με τη διάμετρο του δίσκου.']
+  ],
+  sk:[
+    ['Με ποια ταχύτητα φτάνει ο βόλος στο B σε κάθε ράμπα;', [['ιδια', '√(2gh)', 'ριζα', '3,7', '3.7']], 'Σωστά: με την ίδια, √(2gh), αφού χάνει την ίδια δυναμική ενέργεια.', 'Σκέψου τη διατήρηση της ενέργειας. Εξαρτάται από το σχήμα της ράμπας;'],
+    ['Τότε γιατί δεν φτάνουν μαζί;', [['νωρι', 'αρχη', 'αποτομ', 'γρηγορ']], 'Ακριβώς: στην κυκλοειδή ο βόλος πέφτει απότομα στην αρχή και αποκτά ταχύτητα νωρίτερα.', 'Σύγκρινε τις ταχύτητες των δύο βόλων στην αρχή της κίνησης.'],
+    ['Δύο βόλοι στην κυκλοειδή, από διαφορετικά ύψη: ποιος φτάνει πρώτος στον πάτο;', [['μαζι', 'ταυτοχρον', 'ιδιο']], 'Σωστά: φτάνουν μαζί. Αυτή είναι η ταυτόχρονη ιδιότητα.', 'Κάνε το πείραμα με το σημείο «μέση» του Υ3, ή δες την καρτέλα «Ταυτόχρονη».']
+  ],
+  eq:[
+    ['Πού είναι το κέντρο του τροχού όταν έχει γυρίσει κατά t;', [['at']], 'Σωστά: στο (at, a).', 'Το κέντρο προχωρά όσο το τόξο που ξετυλίχτηκε. Πόσο είναι το τόξο γωνίας t;'],
+    ['Πού είναι το λαμπάκι σε σχέση με το κέντρο;', [['ημ', 'sin'], ['συν', 'cos']], 'Ακριβώς: a ημt πίσω και a συνt κάτω.', 'Το λαμπάκι έχει γυρίσει κατά t γύρω από το κέντρο, ξεκινώντας από κάτω. Χρησιμοποίησε ημ και συν.'],
+    ['Γράψε τις εξισώσεις της κυκλοειδούς.', [['t - ημt', 't − ημt', 't-ημt', 't - sin', 't-sin'], ['1 - συνt', '1 − συνt', '1-συνt', '1 - cos', '1-cos']], 'Σωστά: x = a(t − ημt), y = a(1 − συνt).', 'x = (θέση κέντρου) − a ημt, y = a − a συνt.']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Λυκείου που μελετά την κυκλοειδή x = a(t − ημt), y = a(1 − συνt), με αφορμή ένα λαμπάκι στη ρόδα ενός ποδηλάτου (a = 0,35 m) και έναν αγώνα με βόλους σε δύο ράμπες.\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος απόδειξης', 'Σου δίνω την απόδειξη που έγραψα για τις παραμετρικές εξισώσεις της κυκλοειδούς. Μην την ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΗ απόδειξή μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «η πιο γρήγορη ράμπα από το A στο B είναι πάντα η ευθεία, γιατί είναι η πιο σύντομη»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που υπολογίζει το μήκος μιας καμάρας της κυκλοειδούς για a = 0,35 με 10000 μικρά ευθύγραμμα τμήματα, και πες μου τι τιμή να περιμένω. Αν ο έλεγχος δεν συμφωνεί με αυτό που είπες, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Ιστορία', 'Ρώτησέ με τρεις ερωτήσεις για την ιστορία της κυκλοειδούς (Galileo, Roberval, Wren, Huygens, Bernoulli). Μετά από κάθε απάντησή μου, πες μου αν είναι ακριβής και πού μπορώ να το επιβεβαιώσω σε αξιόπιστη πηγή.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

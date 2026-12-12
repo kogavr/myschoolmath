@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Αστροειδής: η σκάλα που γλιστρά</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#3b1f4f; --park:#7b2d8b;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#c2410c; --ky:#0f766e; --ast:#9c36b5;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#5f2270}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#f6eef8;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Αστροειδής: η σκάλα που γλιστρά</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ Λυκείου. Μια σκάλα που πέφτει και ένας δίσκος που κυλά φτιάχνουν την ίδια καμπύλη: x<sup>2/3</sup> + y<sup>2/3</sup> = a<sup>2/3</sup>.</p>
+    <div class="meta">
+      <span class="chip">Β΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Τριγωνομετρία · Αναλυτική Γεωμετρία</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="sk" aria-pressed="true">🪜 Σκάλα</button><button type="button" class="conb" data-c="ky" aria-pressed="true">⚙️ Κύλιση</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: η σκάλα της αποθήκης</h2>
+  <div class="probText">
+  <p>Ο επιστάτης του σχολείου πρέπει να μεταφέρει μια σκάλα μήκους <b>4 m</b> στην αποθήκη. Η διαδρομή περνά από μια στροφή 90°, εκεί όπου συναντιούνται δύο διάδρομοι πλάτους <b>1,5 m</b> ο καθένας. Η σκάλα είναι βαριά και δεν σηκώνεται όρθια: πρέπει να στρίψει οριζόντια, κοντά στο πάτωμα.</p>
+  <p>Στην αποθήκη θα την ακουμπήσει στον τοίχο. Το πάτωμα όμως γυαλίζει: αν η βάση ξεφύγει, η πάνω άκρη θα κατεβαίνει πάνω στον τοίχο και η κάτω θα απομακρύνεται στο πάτωμα, ώσπου η σκάλα να ξαπλώσει.</p>
+  <ol>
+    <li><b>Θα στρίψει η σκάλα</b> στη γωνία του διαδρόμου; Ποιο είναι το μεγαλύτερο μήκος σκάλας που χωρά;</li>
+    <li>Ποια περιοχή της αποθήκης <b>σαρώνει</b> η σκάλα όταν γλιστρά; Πού μπορεί να σταθεί κάποιος με ασφάλεια;</li>
+    <li>Πάνω στη μέση της σκάλας κάθεται συνήθως η γάτα της αποθήκης. <b>Ποια διαδρομή</b> θα κάνει η γάτα αν η σκάλα γλιστρήσει;</li>
+  </ol>
+  <div class="sheet probFig" style="margin:10px 0"></div>
+  </div>
+  <div class="cols2">
+    <div class="box"><b>Τι ζητάμε πρώτα από τους μαθητές.</b> Να σχεδιάσουν, χωρίς τύπους, πώς πιστεύουν ότι «σαρώνει» η σκάλα τον χώρο της γωνίας και να μαντέψουν αν στρίβει. Οι περισσότεροι φαντάζονται ότι η σκάλα σαρώνει ένα τεταρτοκύκλιο ακτίνας 4 m. Η πραγματικότητα είναι πολύ πιο ενδιαφέρουσα. Η στροφή του διαδρόμου, ιδωμένη από πάνω, είναι η ίδια κίνηση: η σκάλα γλιστρά με τα άκρα της πάνω στους δύο εξωτερικούς τοίχους.</div>
+    <div class="box kyk"><b>Και ένα δεύτερο μυστήριο.</b> Αν ένας δίσκος ακτίνας 1 cm κυλήσει μέσα σε έναν κύκλο ακτίνας 4 cm, ένα σημείο του δίσκου ζωγραφίζει ένα «αστέρι» με τέσσερις μύτες. Θα ανακαλύψουμε ότι είναι <i>η ίδια</i> καμπύλη με εκείνη που οριοθετεί τη σκάλα.</div>
+  </div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί την Τριγωνομετρία (τύποι αθροίσματος και διπλάσιου τόξου) και την Αναλυτική Γεωμετρία (εξίσωση ευθείας, απόσταση σημείου από ευθεία, κύκλος, έλλειψη).</td></tr>
+    <tr><th>Η ιδέα</th><td>Οι μαθητές ξεκινούν από ένα πραγματικό πρόβλημα: στρίβει μια σκάλα σε μια γωνία διαδρόμου, και πόσο χώρο σαρώνει όταν γλιστρά. Φτιάχνουν την καμπύλη με χάρακα και με δίσκο που κυλά, τη βλέπουν να σχηματίζεται στην οθόνη και καταλήγουν στην εξίσωση. Η ίδια καμπύλη εμφανίζεται με δύο εντελώς διαφορετικούς τρόπους, και αυτό είναι το «γιατί» που κρατά το ενδιαφέρον.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων. Ένας υπολογιστής ή tablet ανά ομάδα. Μισές ομάδες μπορούν να ξεκινήσουν από τη σκάλα και μισές από την κύλιση, και να ανταλλάξουν ευρήματα.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Χάρακας ή λωρίδα χαρτονιού 10 cm, μολύβι, φύλλα Υ1 και Υ2 (στο τέλος του φύλλου εργασίας), ψαλίδι, πινέζα ή μύτη διαβήτη για να ανοίξετε μια τρυπούλα στον δίσκο. Ένα βιβλίο όρθιο πάνω στο θρανίο κάνει τον «τοίχο». Αν υπάρχει Spirograph στο σχολείο, είναι ιδανικό.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» της σελίδας με τρεις καρτέλες (Σκάλα, Κύλιση, Εξίσωση), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να περιγράφουν την αστροειδή με δύο γεωμετρικούς τρόπους: ως τη γραμμή που «τυλίγει» όλες τις θέσεις μιας σκάλας σταθερού μήκους με τα άκρα της στους άξονες, και ως την τροχιά ενός σημείου δίσκου ακτίνας a/4 που κυλά μέσα σε κύκλο ακτίνας a·</li>
+    <li>να βρίσκουν την παραμετρική μορφή x = a συν³t, y = a ημ³t και από αυτήν την εξίσωση x<sup>2/3</sup> + y<sup>2/3</sup> = a<sup>2/3</sup>·</li>
+    <li>να χρησιμοποιούν τύπους τριγωνομετρίας (ημ²t + συν²t = 1, τύποι αθροίσματος, συν3t, ημ3t) σε ένα γεωμετρικό πρόβλημα·</li>
+    <li>να εξηγούν γιατί το μέσο της σκάλας γράφει τόξο κύκλου και κάθε άλλο σημείο της τόξο έλλειψης·</li>
+    <li>να λύνουν το πρόβλημα της στροφής: σκάλα μήκους a περνά από στροφή διαδρόμων πλάτους p και q αν και μόνο αν p<sup>2/3</sup> + q<sup>2/3</sup> ≥ a<sup>2/3</sup>, και για ίσα πλάτη w αν a ≤ 2√2·w·</li>
+    <li>να ελέγχουν και να αναθεωρούν ένα μαθηματικό επιχείρημα, δικό τους ή γραμμένο από ΤΝ.</li>
+  </ul>
+
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Τριγωνομετρικοί αριθμοί και η ταυτότητα ημ²t + συν²t = 1, τύποι ημ(α ± β) και συν(α ± β), εξίσωση ευθείας, απόσταση σημείου από ευθεία, εξίσωση κύκλου, και (αν έχει γίνει) η έλλειψη. Ο τύπος για το συν3t και το ημ3t αποδεικνύεται μέσα στο σενάριο.</p>
+
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Η σκάλα που γλιστρά είναι μια κατάσταση που οι μαθητές μπορούν να φανταστούν και να αναπαραστήσουν με ένα χάρακα στη γωνία ενός βιβλίου. Το ερώτημα για το κουτί δεν απαντιέται με διαίσθηση: χρειάζεται να μαθηματικοποιήσουν την κατάσταση (οριζόντια μαθηματικοποίηση) και μετά να οργανώσουν τα ευρήματα σε παραμετρική μορφή και εξίσωση (κάθετη μαθηματικοποίηση).</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> χάρακας στη γωνία, δίσκος που κυλά, σημάδια με μολύβι. <i>Εικονική:</i> οι ευθείες που «τυλίγουν» την καμπύλη, τα ίχνη στο εργαστήριο, το «αστέρι». <i>Συμβολική:</i> x = a συν³t, y = a ημ³t, x<sup>2/3</sup> + y<sup>2/3</sup> = a<sup>2/3</sup>. Οι μαθητές περνούν συνεχώς από τη μία στην άλλη: «δείξε στο σχήμα πού είναι το συν³t».</div>
+  </div>
+  <div class="box"><b>Εποπτεία πριν από την τυπικότητα.</b> Η εξίσωση εμφανίζεται μόνο στο Μέρος Δ, αφού οι μαθητές έχουν δει την καμπύλη να σχηματίζεται με δύο τρόπους και έχουν μετρήσει σημεία της. Οι τριγωνομετρικοί τύποι μπαίνουν τη στιγμή που χρειάζονται, για να εξηγήσουν κάτι που ήδη φάνηκε.</div>
+
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(10΄)</td><td>Διαβάζουμε το πρόβλημα. Κάθε ομάδα σχεδιάζει την περιοχή που νομίζει ότι σαρώνει η σκάλα, μαντεύει αν θα στρίψει στον διάδρομο και ποια διαδρομή θα κάνει η γάτα.</td><td>Εικονική, ιδέες</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Ο χάρακας στη γωνία και οι ευθείες του φύλλου Υ1 (σκάλα). Η γάτα: σημάδια στο μέσο του χάρακα. Ο δίσκος που κυλά βήμα-βήμα στο φύλλο Υ2 (κύλιση).</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Το ψηφιακό εργαστήριο</b><br>(35΄)</td><td>Οι ίδιες κατασκευές με ακρίβεια. Οι μαθητές συγκρίνουν τις δύο καμπύλες, δοκιμάζουν διαδρόμους διαφορετικού πλάτους, αλλάζουν τον λόγο των κύκλων.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(55΄)</td><td>Από την κύλιση στην παραμετρική μορφή, από τη σκάλα στο σημείο επαφής, και από τα δύο στην εξίσωση. Οι μαθητές βάζουν σε σειρά τα βήματα των δύο αποδείξεων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(35΄)</td><td>Η απάντηση για τη στροφή του διαδρόμου, η πόρτα του γκαράζ, γρανάζια και Spirograph, το σταθερό τμήμα της εφαπτομένης.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Επιχείρημα για τη στροφή, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αναθεώρηση, αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Σκάλα ή κύλιση;</b> Στη γραμμή πλοήγησης υπάρχουν τα κουμπιά «🪜 Σκάλα» και «⚙️ Κύλιση». Με αυτά κλείνετε τον τρόπο κατασκευής που δεν δουλεύετε, σε όλη τη σελίδα. Τα κοινά μέρη (το πρόβλημα, η εξίσωση, οι εφαρμογές, η ΤΝ, η αυτοαξιολόγηση) μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση του φύλλου έχει δείκτη επιπέδου <span class="lv B">Β</span> βασικό, <span class="lv M">Μ</span> μεσαίο, <span class="lv E">Ε</span> πρόκληση, και τρία επίπεδα βοήθειας που ανοίγουν ένα-ένα.</p>
+  <table>
+    <tr><th style="width:20%">Βοήθεια</th><th>Τι δίνει</th><th style="width:30%">Ο εκπαιδευτικός</th></tr>
+    <tr><td>1 · Ερώτηση</td><td>Μια ερώτηση που στρέφει την προσοχή («πού βρίσκεται το κέντρο του μικρού δίσκου;»).</td><td>Περνά, ακούει, δεν απαντά.</td></tr>
+    <tr><td>2 · Υπόδειξη</td><td>Το εργαλείο ή η αναπαράσταση που βοηθά (σχήμα, τύπος, πίνακας).</td><td>Δείχνει πού να κοιτάξουν.</td></tr>
+    <tr><td>3 · Σχεδόν λύση</td><td>Το πρώτο βήμα ή ένα λυμένο παράδειγμα με άλλους αριθμούς.</td><td>Κάθεται με την ομάδα για λίγο.</td></tr>
+  </table>
+
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση της οθόνης, με μηνύματα που αναγνωρίζουν το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Β: «Τι σχήμα έχει η περιοχή όπου δεν φτάνει ποτέ η σκάλα;» Μετά τη φάση Γ: «Γιατί οι δύο κατασκευές δίνουν την ίδια καμπύλη;» Μετά τη φάση Δ: «Πού φαίνεται το συν³t στο σχήμα;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο, ένδειξη του πρώτου λάθους και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου</b> στο τέλος του φύλλου.</li>
+  </ul>
+
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις. Τη χρησιμοποιούμε για <b>διατύπωση</b> (ο μαθητής γράφει πρώτος), <b>έλεγχο</b> (ζητάμε να βρει κενά, όχι να διορθώσει) και <b>αναθεώρηση</b>. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός που λειτουργεί χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές ελέγχουν ένα επιχείρημα «γραμμένο από ΤΝ» με συνειδητά λάθη.</p>
+  <div class="box warn"><b>Προσοχή.</b> Αν το σχολείο δεν επιτρέπει συνομιλία με ΤΝ, το Μέρος ΣΤ δουλεύει κανονικά με τον Σωκρατικό οδηγό της σελίδας.</div>
+
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>«Η σκάλα σαρώνει ένα τεταρτοκύκλιο ακτίνας 4 m.»</td><td>Οι ευθείες του φύλλου Υ1 αφήνουν κοντά στη γωνία μια περιοχή που δεν την αγγίζουν ποτέ. Ζητάμε από τους μαθητές να ελέγξουν αν η σκάλα περνά από το (2, 2): δεν περνά ποτέ. Αντίθετα, περνά από κάθε σημείο κοντά στη γωνία: ένα κουτί στη γωνία χτυπιέται πάντα, γιατί η πάνω άκρη κατεβαίνει ως εκεί.</td></tr>
+    <tr><td>«Η αστροειδής είναι ένας κύκλος με άλλο εκθέτη, άρα στρογγυλή.»</td><td>Στην καρτέλα «Εξίσωση» αλλάζουν τον εκθέτη n: για n = 2 κύκλος, για n = 1 τετράγωνο, για n = 2/3 αστέρι με μύτες.</td></tr>
+    <tr><td>Πιστεύουν ότι ο δίσκος που κυλά γυρίζει κατά τη γωνία t.</td><td>Κύλιση χωρίς ολίσθηση: ίσα τόξα. Ο δίσκος με το 1/4 της ακτίνας χρειάζεται 4 φορές τη γωνία. Στο φύλλο Υ2 οι χαραγές του δίσκου απέχουν 60° ενώ του κύκλου 15°.</td></tr>
+    <tr><td>Γράφουν x<sup>2/3</sup> και δεν ξέρουν τι γίνεται για αρνητικό x.</td><td>Ορίζουμε x<sup>2/3</sup> ως (∛x)², δηλαδή το τετράγωνο της κυβικής ρίζας. Έτσι η καμπύλη είναι συμμετρική ως προς τους άξονες.</td></tr>
+    <tr><td>Συγχέουν το σημείο επαφής με το μέσο της σκάλας.</td><td>Στο εργαστήριο εμφανίζονται και τα δύο. Το σημείο επαφής κινείται από το ένα άκρο στο άλλο, ενώ το μέσο μένει πάντα στο μέσο.</td></tr>
+  </table>
+
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1 και Υ2 (ο δίσκος κόβεται από το Υ2, σε χαρτόνι αν γίνεται).</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και ότι κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: η σκάλα που γλιστρά</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα της σκάλας βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Τι περιμένεις;</h3>
+    <p>Στο πλέγμα (1 τετράγωνο = 0,5 m) σχεδίασε τρεις θέσεις της σκάλας των 4 m. Μετά σκίασε την περιοχή που νομίζεις ότι θα σαρώσει η σκάλα καθώς γλιστρά.</p>
+    <div id="gridA" class="sheet" style="margin:6px 0"></div>
+    <p>Η εικασία της ομάδας μας: η σκάλα των 4 m ……… στρίβει σε διαδρόμους 1,5 m. Η γάτα θα κινηθεί πάνω σε ………………………</p>
+    <textarea class="free noprint" aria-label="Εικασία ομάδας" placeholder="Στροφή: …   Γάτα: …"></textarea>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+
+  <div class="act sk">
+    <h3><span class="tag sk">🪜 Σκάλα</span>Β1. Ο χάρακας στη γωνία</h3>
+    <ol>
+      <li>Βάλε ένα βιβλίο όρθιο πάνω στο θρανίο: είναι ο τοίχος. Ακούμπησε έναν χάρακα 10 cm με τη μία άκρη στο βιβλίο και την άλλη στο θρανίο, και άφησέ τον να «γλιστρήσει». Παρατήρησε.</li>
+      <li>Στο φύλλο Υ1 υπάρχουν σημάδια με τα ίδια γράμματα πάνω στους δύο άξονες. Κάθε ζεύγος απέχει ακριβώς 10 cm: είναι μια θέση της σκάλας. Ένωσε με τον χάρακα κάθε ζεύγος με το ίδιο γράμμα.</li>
+      <li>Κοίτα τη γωνία του φύλλου. Τι βλέπεις να σχηματίζεται, χωρίς να το σχεδιάσεις;</li>
+    </ol>
+    <div data-q="b1"></div>
+  </div>
+
+  <div class="act sk">
+    <h3><span class="tag sk">🪜 Σκάλα</span>Β2. Η γάτα στη μέση</h3>
+    <p>Σε κάθε ευθεία του φύλλου Υ1 σημείωσε με κόκκινο το μέσο της (5 cm από κάθε άκρο). Μετά σημείωσε με μπλε το σημείο που απέχει 3 cm από την άκρη που είναι στο πάτωμα (τον άξονα x).</p>
+    <div data-q="b2"></div>
+    <div data-q="b3"></div>
+  </div>
+
+  <div class="act ky">
+    <h3><span class="tag ky">⚙️ Κύλιση</span>Β3. Ο δίσκος που κυλά</h3>
+    <p>Κόψε τον μικρό δίσκο του φύλλου Υ2 και άνοιξε μια τρυπούλα στο σημείο P. Ο μεγάλος κύκλος έχει ακτίνα 8 cm και ο δίσκος 2 cm.</p>
+    <ol>
+      <li>Βάλε τον δίσκο μέσα στον κύκλο ώστε να τον ακουμπά από μέσα, με τη χαραγή <b>0</b> του δίσκου πάνω στη χαραγή <b>0</b> του κύκλου. Σημάδεψε το P από την τρυπούλα.</li>
+      <li>Κύλισε τον δίσκο ώστε η χαραγή <b>1</b> του δίσκου να ακουμπά τη χαραγή <b>1</b> του κύκλου. Σημάδεψε το P. Συνέχισε με 2, 3, … ως το 23.</li>
+      <li>Ένωσε τα σημάδια με μια ομαλή γραμμή.</li>
+    </ol>
+    <div data-q="b4"></div>
+    <div data-q="b5"></div>
+  </div>
+
+  <div class="act gen">
+    <h3>Β4. Δύο καμπύλες ή μία;</h3>
+    <p>Σύγκρινε την καμπύλη του Υ1 (για τον χάρακα των 10 cm) με το «αστέρι» του Υ2 (για κύκλο ακτίνας 8 cm). Τι κοινό έχουν; Τι θα έπρεπε να αλλάξει για να ταυτίζονται;</p>
+    <div class="lines"><i></i><i></i></div>
+    <textarea class="free noprint" aria-label="Σύγκριση"></textarea>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο αστροειδούς">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="560" height="560" tabindex="0" aria-label="Εργαστήριο αστροειδούς"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Σβήσε τα ίχνη</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+
+  <div class="act sk">
+    <h3><span class="tag sk">🪜 Σκάλα</span>Γ1–Γ3. Η σκάλα στην οθόνη</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">⚙️ Κύλιση</span>Γ4–Γ5. Ο δίσκος στην οθόνη</h3>
+    <div data-q="g4"></div>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Γ6–Γ7. Η καμπύλη και ο εκθέτης</h3>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+
+  <div class="act ky">
+    <h3><span class="tag ky">⚙️ Κύλιση</span>Δ1. Πού είναι το P όταν ο δίσκος έχει προχωρήσει κατά γωνία t;</h3>
+    <p>Ο μεγάλος κύκλος έχει κέντρο O(0, 0) και ακτίνα a. Ο δίσκος έχει ακτίνα a/4 και ξεκινά με το P στο (a, 0). Λέμε t τη γωνία που έχει στραφεί το κέντρο C του δίσκου γύρω από το O.</p>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <p>Αφού ο δίσκος γυρίζει αντίθετα από το κέντρο του, η ακτίνα CP σχηματίζει με τον άξονα x γωνία t − 4t = −3t. Άρα</p>
+    <div class="eqn">x = <span class="fr"><span>3a</span><span>4</span></span>συν t + <span class="fr"><span>a</span><span>4</span></span>συν 3t, &nbsp; y = <span class="fr"><span>3a</span><span>4</span></span>ημ t − <span class="fr"><span>a</span><span>4</span></span>ημ 3t</div>
+    <div data-q="d3"></div>
+  </div>
+
+  <div class="act sk">
+    <h3><span class="tag sk">🪜 Σκάλα</span>Δ2. Πού ακουμπά η σκάλα την καμπύλη;</h3>
+    <p>Η σκάλα σχηματίζει γωνία θ με το πάτωμα. Τα άκρα της είναι A(a συνθ, 0) και B(0, a ημθ). Πάρε και το Q(a συνθ, a ημθ), την τέταρτη κορυφή του ορθογωνίου OAQB. Στο εργαστήριο θα δεις ότι η σκάλα ακουμπά την καμπύλη στο ίχνος T της κάθετης από το Q.</p>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+  </div>
+
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ3. Η εξίσωση</h3>
+    <p>Και οι δύο δρόμοι οδηγούν στην ίδια παραμετρική μορφή: <b>x = a συν³t, y = a ημ³t</b>. Για να φύγει το t, θυμήσου ότι ημ²t + συν²t = 1. Ορίζουμε x<sup>2/3</sup> = (∛x)², ώστε να έχει νόημα και για αρνητικό x.</p>
+    <div class="eqn">x<sup>2/3</sup> + y<sup>2/3</sup> = a<sup>2/3</sup></div>
+    <div data-q="d6"></div>
+    <div data-q="d7"></div>
+  </div>
+
+  <div class="act gen" id="ordAct">
+    <h3>Δ4. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Για κάθε τρόπο κατασκευής υπάρχουν τα βήματα που οδηγούν από τον γεωμετρικό ορισμό στον τύπο, ανακατεμένα. Βάλε τα στη σωστή σειρά: σύρε τα με το ποντίκι ή με το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+    <div class="ord" data-ord="eq"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act sk">
+    <h3><span class="tag sk">🪜 Σκάλα</span>Ε1. Η απάντηση για τη στροφή του διαδρόμου</h3>
+    <p>Κοίτα τη στροφή από πάνω. Βάζουμε την εξωτερική γωνία στο O(0, 0), τους εξωτερικούς τοίχους στους άξονες και την εσωτερική γωνία στο Γ(p, q), όπου p και q τα πλάτη των διαδρόμων. Τη δυσκολότερη στιγμή η σκάλα ακουμπά με τα άκρα της στους δύο εξωτερικούς τοίχους και «γλιστρά» πάνω τους, όπως στην αποθήκη. Η σκάλα περνά αν το Γ μένει πάντα έξω από την περιοχή που σαρώνει, δηλαδή έξω από την αστροειδή (ή πάνω της): p<sup>2/3</sup> + q<sup>2/3</sup> ≥ a<sup>2/3</sup>. Στο εργαστήριο, καρτέλα «Σκάλα», τσέκαρε «Στροφή διαδρόμου».</p>
+    <div data-q="e1"></div>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🪜 Σκάλα</span>Ε2. Η πόρτα του γκαράζ</h3>
+    <p>Μια ανακλινόμενη πόρτα γκαράζ ύψους 2,4 m έχει το πάνω άκρο της σε έναν οριζόντιο οδηγό στο ταβάνι και το κάτω άκρο της σε κατακόρυφο οδηγό. Όταν ανοίγει, η κάτω άκρη ανεβαίνει και η πάνω προχωρά προς τα μέσα. Είναι η σκάλα μας, ανάποδα.</p>
+    <div data-q="e3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">⚙️ Κύλιση</span>Ε3. Γρανάζια και Spirograph</h3>
+    <p>Στο Spirograph ένα οδοντωτό δισκάκι κυλά μέσα σε μια οδοντωτή στεφάνη. Αν η στεφάνη έχει R δόντια και το δισκάκι r, ο λόγος k = R / r καθορίζει το σχήμα.</p>
+    <div data-q="e4"></div>
+    <div data-q="e5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Ε4. Μήκος και εμβαδόν <span class="lv E">Ε</span></h3>
+    <p>Αποδεικνύεται (με εργαλεία της Γ΄ Λυκείου) ότι η αστροειδής έχει μήκος 6a και εμβαδόν 3πa²/8.</p>
+    <div data-q="e6"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Εξήγησε σε 3 ή 4 προτάσεις γιατί η σκάλα των 4 m στρίβει σε διαδρόμους πλάτους 1,5 m αλλά όχι σε διαδρόμους πλάτους 1,4 m. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="sk">Η σκάλα και το κουτί</option><option value="ky">Ο δίσκος που κυλά</option><option value="eq">Η εξίσωση</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Η αστροειδής x<sup>2/3</sup> + y<sup>2/3</sup> = a<sup>2/3</sup> μοιάζει με τον κύκλο x² + y² = a², μόνο ο εκθέτης αλλάζει, άρα κι αυτή είναι κύκλος ακτίνας a. Το σημείο (a, 0) ανήκει στην καμπύλη. Επομένως η σκάλα μήκους a, καθώς γλιστρά, περνά κάποια στιγμή από το σημείο (a/2, a/2), άρα δεν στρίβει σε διαδρόμους πλάτους a/2.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Τι πρόσθεσες; Ποιος αριθμητικός έλεγχος στηρίζει το συμπέρασμα;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές τις εικασίες σου από το Μέρος Α. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>εξηγήσω πώς σχηματίζεται η αστροειδής από τη σκάλα</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω πώς σχηματίζεται από τον δίσκο που κυλά</td><td></td><td></td><td></td></tr>
+    <tr><td>γράψω την παραμετρική μορφή και την εξίσωση</td><td></td><td></td><td></td></tr>
+    <tr><td>λύσω το πρόβλημα του κουτιού</td><td></td><td></td><td></td></tr>
+    <tr><td>ελέγξω ένα επιχείρημα με έναν αριθμό</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1" data-con="sk"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Οι εικασίες είναι ελεύθερες. Η συνηθισμένη απάντηση είναι «τεταρτοκύκλιο». Στη συζήτηση αναδεικνύουμε ότι η σκάλα δεν φτάνει ποτέ, για παράδειγμα, στο (2, 2), που απέχει από τη γωνία μόλις 2,83 m.</li>
+      <li data-con="sk"><b>Β1.</b> Οι ευθείες «τυλίγουν» μια καμπύλη που καμπυλώνει προς τη γωνία και καταλήγει σε μύτες πάνω στους άξονες, στα (10, 0) και (0, 10). Κάτω από αυτήν η σκάλα περνά από παντού. Πάνω από αυτήν δεν φτάνει ποτέ.</li>
+      <li data-con="sk"><b>Β2.</b> Το μέσο απέχει πάντα 5 cm από τη γωνία O: σε ορθογώνιο τρίγωνο η διάμεσος προς την υποτείνουσα είναι το μισό της. Άρα η γάτα γράφει τόξο κύκλου με κέντρο τη γωνία και ακτίνα το μισό της σκάλας (2 m στο πρόβλημα). Το σημείο που απέχει 3 cm από την κάτω άκρη έχει συντεταγμένες (7 συνθ, 3 ημθ), άρα γράφει τόξο της έλλειψης x²/49 + y²/9 = 1. Αυτός είναι ο «ελλειψογράφος» του Αρχιμήδη.</li>
+      <li data-con="ky"><b>Β3.</b> Τα σημάδια σχηματίζουν αστέρι με 4 μύτες, στα (±8, 0) και (0, ±8). Ο δίσκος κάνει τέσσερις στροφές για μία πλήρη περιφορά: 15° στον μεγάλο κύκλο είναι τόξο 2π·8/24 ≈ 2,09 cm, που στον δίσκο ακτίνας 2 cm αντιστοιχεί σε 60°.</li>
+      <li><b>Β4.</b> Και οι δύο έχουν σχήμα αστεριού με μύτες πάνω στους άξονες. Ταυτίζονται όταν το μήκος της σκάλας είναι ίσο με την ακτίνα του μεγάλου κύκλου. Το Υ1 δείχνει μόνο το ένα τεταρτημόριο.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li data-con="sk"><b>Γ1.</b> Για a = 4 και θ = 45°: T = (4 συν³45°, 4 ημ³45°) ≈ (1,41 ; 1,41).</li>
+      <li data-con="sk"><b>Γ2.</b> Με πλάτη 1,5 m η σκάλα των 4 m περνά. Με 1,4 m χτυπά την εσωτερική γωνία κοντά στη θέση θ = 45°.</li>
+      <li data-con="sk"><b>Γ3.</b> Μέσο: κύκλος ακτίνας 2. Οποιοδήποτε άλλο σημείο: έλλειψη. Άκρα: ευθύγραμμα τμήματα πάνω στους άξονες.</li>
+      <li data-con="ky"><b>Γ4.</b> k = 3: τρεις μύτες (δελτοειδής). k = 2: το P κινείται πάνω σε μια διάμετρο, σε ευθεία γραμμή (ζεύγος του Τουσί).</li>
+      <li data-con="ky"><b>Γ5.</b> Ναι: δίσκος ακτίνας 3a/4 δίνει την ίδια αστροειδή, αλλά χρειάζεται τρεις περιφορές για να κλείσει (διπλή γένεση).</li>
+      <li><b>Γ6.</b> Το τμήμα της εφαπτομένης ανάμεσα στους άξονες έχει πάντα μήκος a. Η εφαπτομένη της αστροειδούς είναι μια θέση της σκάλας.</li>
+      <li><b>Γ7.</b> n = 1: τετράγωνο με κορυφές πάνω στους άξονες. n = 2: κύκλος. n = 2/3: αστροειδής.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <div data-con="ky">
+      <h4>Από την κύλιση</h4>
+      <p>Το κέντρο C του δίσκου απέχει από το O απόσταση a − a/4 = 3a/4, άρα C = ((3a/4) συν t, (3a/4) ημ t). Κύλιση χωρίς ολίσθηση: το τόξο του μεγάλου κύκλου a·t είναι ίσο με το τόξο του δίσκου (a/4)·φ, άρα φ = 4t. Ο δίσκος γυρίζει αντίθετα από το C, οπότε η CP σχηματίζει με τον άξονα x γωνία t − 4t = −3t. Έτσι x = (3a/4) συν t + (a/4) συν 3t και y = (3a/4) ημ t − (a/4) ημ 3t.</p>
+      <p>Με συν 3t = συν(2t + t) = 4συν³t − 3συν t και ημ 3t = 3ημ t − 4ημ³t: x = (3a/4) συν t + a συν³t − (3a/4) συν t = a συν³t, και ομοίως y = a ημ³t.</p>
+    </div>
+    <div data-con="sk">
+      <h4>Από τη σκάλα</h4>
+      <p>Η ευθεία AB: x/(a συνθ) + y/(a ημθ) = 1, δηλαδή x ημθ + y συνθ − a ημθ συνθ = 0. Το Q(a συνθ, a ημθ) απέχει από αυτήν |a συνθ ημθ + a ημθ συνθ − a ημθ συνθ| / √(ημ²θ + συν²θ) = a ημθ συνθ. Για θ = 30°, a = 4: d = 4 · 0,5 · 0,866 ≈ 1,73. Η κάθετη από το Q έχει κατεύθυνση (ημθ, συνθ), οπότε το ίχνος είναι T = (a συνθ − a ημθ συνθ · ημθ, a ημθ − a ημθ συνθ · συνθ) = (a συν³θ, a ημ³θ).</p>
+    </div>
+    <h4>Η εξίσωση</h4>
+    <p>Από x = a συν³t: ∛x = ∛a · συν t, άρα x<sup>2/3</sup> = a<sup>2/3</sup> συν²t. Ομοίως y<sup>2/3</sup> = a<sup>2/3</sup> ημ²t. Προσθέτοντας: x<sup>2/3</sup> + y<sup>2/3</sup> = a<sup>2/3</sup>. Για a = 8 και το σημείο (1, 3√3): 1 + 3 = 4 = 8<sup>2/3</sup>. Το (−1, 3√3) ανήκει κι αυτό, αφού (∛(−1))² = 1.</p>
+    <h4>Δ4. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li data-con="sk"><b>Ε1.</b> Για ίσα πλάτη w η συνθήκη γίνεται 2w<sup>2/3</sup> ≥ a<sup>2/3</sup>, δηλαδή w ≥ a/(2√2). Για a = 4: w ≥ 1,414 m. Με 1,5 m η σκάλα περνά (2 · 1,5<sup>2/3</sup> ≈ 2,62 ≥ 4<sup>2/3</sup> ≈ 2,52). Το μεγαλύτερο μήκος για διαδρόμους 1,5 m είναι (2 · 1,5<sup>2/3</sup>)<sup>3/2</sup> = 2√2 · 1,5 ≈ 4,24 m. Με διαδρόμους 1,4 m το μέγιστο είναι ≈ 3,96 m, άρα η σκάλα των 4 m δεν περνά.</li>
+      <li data-con="sk"><b>Ε2.</b> Η πόρτα σαρώνει την περιοχή κάτω από μια αστροειδή με a = 2,4 m. Ένα αντικείμενο κοντά στη γωνία είναι ασφαλές αν η κορυφή του (x, y) ικανοποιεί x<sup>2/3</sup> + y<sup>2/3</sup> ≥ 2,4<sup>2/3</sup>. Για ένα κουτί με κορυφή στο (1, 1): 1 + 1 = 2 ≥ 2,4<sup>2/3</sup> ≈ 1,79, άρα είναι ασφαλές. Για κορυφή στο (0,8 ; 0,8): 2 · 0,8<sup>2/3</sup> ≈ 1,72 &lt; 1,79, άρα η πόρτα το χτυπά.</li>
+      <li data-con="ky"><b>Ε3.</b> 96 και 24 δόντια: k = 4, αστροειδής. 96 και 32 δόντια: k = 3, δελτοειδής με τρεις μύτες. 96 και 48: k = 2, ευθύγραμμο τμήμα.</li>
+      <li><b>Ε4.</b> Για a = 4: μήκος 6 · 4 = 24 m, εμβαδόν 3π · 16/8 = 6π ≈ 18,85 m². Ο κύκλος ακτίνας 4 έχει μήκος ≈ 25,13 και εμβαδόν ≈ 50,27.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό επιχείρημα: τη δυσκολότερη στιγμή η σκάλα ακουμπά τους εξωτερικούς τοίχους και γλιστρά πάνω τους. Τότε σαρώνει την περιοχή κάτω από την αστροειδή x<sup>2/3</sup> + y<sup>2/3</sup> = 4<sup>2/3</sup>. Η εσωτερική γωνία (1,5 ; 1,5) δίνει 2,62 &gt; 2,52, άρα είναι έξω και η σκάλα περνά. Η (1,4 ; 1,4) δίνει 2,50 &lt; 2,52, άρα είναι μέσα, και στη θέση θ = 45° η σκάλα τη χτυπά (περνά από το (1,414 ; 1,414)).</li>
+      <li><b>ΣΤ3.</b> Η πρώτη πρόταση είναι λάθος: ο εκθέτης αλλάζει εντελώς το σχήμα (αστέρι με μύτες, όχι κύκλος). Η δεύτερη είναι σωστή. Η τρίτη είναι λάθος: η σκάλα δεν περνά ποτέ από το (a/2, a/2), γιατί 2 · (a/2)<sup>2/3</sup> ≈ 1,26 a<sup>2/3</sup> &gt; a<sup>2/3</sup>. Άρα σε διαδρόμους πλάτους a/2 η σκάλα στρίβει.</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Ένας τρόπος κατασκευής.</b> Μια ομάδα που δυσκολεύεται δουλεύει μόνο τη σκάλα (κουμπί «🪜 Σκάλα» πάνω). Η κύλιση μπορεί να γίνει αργότερα με το εργαστήριο, χωρίς το χάρτινο δίσκο.</li>
+    <li><b>Σκονάκι τριγωνομετρίας.</b> ημ²t + συν²t = 1 · συν(α + β) = συνα συνβ − ημα ημβ · ημ(α + β) = ημα συνβ + συνα ημβ · συν2t = 2συν²t − 1 · ημ2t = 2ημt συνt.</li>
+    <li><b>Αριθμοί πριν από τα γράμματα.</b> Πριν από τη γενική απόδειξη οι μαθητές υπολογίζουν το T για θ = 30°, 45°, 60° με a = 4 και ελέγχουν ότι ικανοποιεί την εξίσωση.</li>
+    <li><b>Σειρά βημάτων με βοήθεια.</b> Οι βοήθειες 2 και 3 κλειδώνουν βήματα στη θέση τους, ώστε η εργασία να γίνεται μικρότερη.</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Υποκυκλοειδείς.</b> Με k = R/r ακέραιο, η καμπύλη έχει k μύτες. Για k = 2 το σημείο κινείται σε ευθεία (ζεύγος του Τουσί), μηχανισμός που μετατρέπει την περιστροφή σε ευθύγραμμη κίνηση.</li>
+    <li><b>Διπλή γένεση.</b> Δίσκος ακτίνας 3a/4 δίνει την ίδια αστροειδή. Γιατί; Δοκιμάστε στο εργαστήριο και συγκρίνετε τις παραμετρικές εξισώσεις.</li>
+    <li><b>Οικογένεια ελλείψεων.</b> Οι ελλείψεις x²/p² + y²/q² = 1 με p + q = a «τυλίγουν» κι αυτές μια αστροειδή. Ελέγξτε το στο GeoGebra με έναν δρομέα για το p.</li>
+    <li><b>Καμπύλες Lamé.</b> |x|<sup>n</sup> + |y|<sup>n</sup> = 1: για ποιο n βγαίνει «στρογγυλεμένο τετράγωνο»; Ο Piet Hein χρησιμοποίησε το n = 2,5 για την πλατεία Sergels torg της Στοκχόλμης.</li>
+    <li><b>Η μέγιστη σκάλα για άνισους διαδρόμους.</b> Για πλάτη p = 1, q = 2: L = (1 + 2<sup>2/3</sup>)<sup>3/2</sup> ≈ 4,16 m.</li>
+    <li><b>Ανάλυση (Γ΄ Λυκείου).</b> Αποδείξτε ότι η κλίση της εφαπτομένης στο (a συν³t, a ημ³t) είναι −εφt, ίδια με της σκάλας, και ότι το μήκος της καμπύλης είναι 6a.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Μετρήστε τη στροφή ενός πραγματικού διαδρόμου του σχολείου και βρείτε τη μεγαλύτερη σκάλα ή σανίδα που περνά. Ελέγξτε το με ένα κοντάρι.</li>
+    <li>Φτιάξτε ελλειψογράφο με δύο ράγες (χάρακες) και ένα ραβδάκι με τρία σημάδια.</li>
+    <li>Κεντήστε την αστροειδή σε χαρτόνι με κλωστή (string art), ενώνοντας σημεία των αξόνων με ίδιο άθροισμα τετραγώνων.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με την αστροειδή</th></tr>
+    <tr><td><b>Τριγωνομετρία</b></td><td>Τύποι τριπλάσιου τόξου, η ταυτότητα ημ²t + συν²t = 1 ως «μηχανή» που διώχνει την παράμετρο.</td></tr>
+    <tr><td><b>Αναλυτική Γεωμετρία</b></td><td>Απόσταση σημείου από ευθεία, κύκλος, έλλειψη (το μέσο και τα σημεία της σκάλας), παραμετρικές εξισώσεις.</td></tr>
+    <tr><td><b>Άλγεβρα</b></td><td>Δυνάμεις με ρητό εκθέτη, κυβικές ρίζες αρνητικών αριθμών, καμπύλες |x|<sup>n</sup> + |y|<sup>n</sup> = 1.</td></tr>
+    <tr><td><b>Ανάλυση</b></td><td>Περιβάλλουσα οικογένειας ευθειών, εφαπτομένη, μήκος καμπύλης 6a, εμβαδόν 3πa²/8.</td></tr>
+    <tr><td><b>Φυσική και μηχανική</b></td><td>Γρανάζια (ο Rømer αναζητούσε καλύτερα σχήματα για δόντια γραναζιών), μηχανισμοί που μετατρέπουν περιστροφή σε ευθύγραμμη κίνηση, το «αστεροειδές Stoner–Wohlfarth» στον μαγνητισμό.</td></tr>
+    <tr><td><b>Αρχιτεκτονική και καθημερινή ζωή</b></td><td>Στροφές διαδρόμων και σκαλών (μεταφορά επίπλων), ανακλινόμενες πόρτες γκαράζ, σκάλες που γλιστρούν, ο ελλειψογράφος.</td></tr>
+    <tr><td><b>Τέχνη και παιχνίδι</b></td><td>Spirograph, string art, αστεροειδή μοτίβα.</td></tr>
+    <tr><td><b>Πληροφορική</b></td><td>Σχεδίαση καμπυλών με κώδικα, προσομοίωση κύλισης, έλεγχος σύγκρουσης.</td></tr>
+  </table>
+  <h3>Β.1 Python</h3>
+  <pre>import math
+
+a = 4
+# Σημείο επαφής της σκάλας και έλεγχος της εξίσωσης
+for deg in (15, 30, 45, 60, 75):
+    t = math.radians(deg)
+    x, y = a * math.cos(t) ** 3, a * math.sin(t) ** 3
+    print(deg, round(x, 3), round(y, 3), round(x ** (2/3) + y ** (2/3), 6), round(a ** (2/3), 6))
+
+# Περνά η σκάλα από τη στροφή;
+def perna(a, p, q):
+    return p ** (2/3) + q ** (2/3) >= a ** (2/3)
+
+print(perna(4, 1.5, 1.5), perna(4, 1.4, 1.4))
+print("μέγιστο μήκος για 1,5 m:", round((2 * 1.5 ** (2/3)) ** 1.5, 3))</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Νασίρ αλ-Ντιν αλ-Τουσί</b><br>13ος αι.</td><td>Περιγράφει το «ζεύγος του Τουσί»: κύκλος που κυλά μέσα σε διπλάσιο κύκλο, με ένα σημείο του να κινείται σε ευθεία. Είναι η υποκυκλοειδής με k = 2.</td></tr>
+    <tr><td><b>Albrecht Dürer</b><br>1525</td><td>Περιγράφει καμπύλες που γράφονται από σημεία κύκλων που κυλούν (επιτροχοειδείς).</td></tr>
+    <tr><td><b>Ole Rømer</b><br>1674</td><td>Ο Δανός αστρονόμος μελετά πρώτος την αστροειδή, αναζητώντας καλύτερα σχήματα για τα δόντια των γραναζιών.</td></tr>
+    <tr><td><b>Johann Bernoulli</b><br>1691–1692</td><td>Τη μελετά συστηματικά. Ακολουθούν ο Leibniz (σε αλληλογραφία του 1715) και ο d’Alembert (1748).</td></tr>
+    <tr><td><b>Karl Ludwig / Joseph Johann von Littrow</b><br>1836 ή 1838</td><td>Το όνομα «αστροειδής» (από το ελληνικό «αστήρ») εμφανίζεται σε βιβλίο που εκδόθηκε στη Βιέννη. Οι πηγές διαφωνούν για το έτος και για το ποιο μέλος της οικογένειας Littrow το πρότεινε. Παλιότερα η καμπύλη λεγόταν «τετρακόρυφη» (tetracuspid), κυβοκυκλοειδής ή παράκυκλος.</td></tr>
+    <tr><td><b>Αρχιμήδης (απόδοση)</b></td><td>Ο «ελλειψογράφος του Αρχιμήδη»: ράβδος με τα άκρα σε δύο κάθετες ράγες. Κάθε σημείο της γράφει έλλειψη και η ίδια η ράβδος «τυλίγει» μια αστροειδή. Η απόδοση στον Αρχιμήδη είναι παραδοσιακή.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Γιατί ενδιαφέρθηκε ένας αστρονόμος για τα δόντια των γραναζιών;</li>
+    <li>Η λέξη «αστροειδής» και ο «αστεροειδής» του ηλιακού συστήματος: ποια η σχέση των δύο λέξεων;</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία του μενού.</div>
+  <div data-con="sk">
+  <h3><span class="tag sk">🪜 Σκάλα</span></h3>
+  <pre>a = Slider(1, 6, 0.1)
+SetValue(a, 4)
+θ = Slider(0°, 90°, 1°)
+A = (a cos(θ), 0)
+B = (0, a sin(θ))
+s = Segment(A, B)
+M = Midpoint(s)
+Q = (a cos(θ), a sin(θ))
+T = ClosestPoint(Line(A, B), Q)
+SetTrace(s, true)
+SetTrace(M, true)
+ast = Curve(a cos(t)^3, a sin(t)^3, t, 0, 2π)</pre>
+  <p>Κίνησε το θ: το ίχνος της σκάλας «τυλίγει» την αστροειδή, το M γράφει τόξο κύκλου και το T κινείται πάνω στην καμπύλη. Για τη στροφή του διαδρόμου πρόσθεσε <code>Γ = (1.5, 1.5)</code> και δες αν η σκάλα το περνά.</p>
+  </div>
+  <div data-con="ky">
+  <h3><span class="tag ky">⚙️ Κύλιση</span></h3>
+  <pre>a = 4
+k = Slider(2, 8, 1)
+SetValue(k, 4)
+r = a / k
+t = Slider(0, 2π, 0.01)
+c0 = Circle((0, 0), a)
+C = ((a - r) cos(t), (a - r) sin(t))
+c1 = Circle(C, r)
+P = C + (r cos((a - r) / r t), -r sin((a - r) / r t))
+SetTrace(P, true)
+hyp = Curve((a - r) cos(u) + r cos((a - r) / r u), (a - r) sin(u) - r sin((a - r) / r u), u, 0, 2π)</pre>
+  </div>
+  <h3>Η εξίσωση και η οικογένεια |x|<sup>n</sup> + |y|<sup>n</sup> = a<sup>n</sup></h3>
+  <pre>a = 4
+ast = Curve(a cos(t)^3, a sin(t)^3, t, 0, 2π)
+n = Slider(0.3, 4, 0.01)
+lame = Curve(a sgn(cos(t)) abs(cos(t))^(2 / n), a sgn(sin(t)) abs(sin(t))^(2 / n), t, 0, 2π)</pre>
+</section>
+
+</main>
+<footer class="wrap">Αστροειδής: η σκάλα που γλιστρά · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ b1:{lv:'Β', q:'Τι σχήμα έχει το όριο της περιοχής που «γεμίζουν» οι ευθείες του Υ1;', type:'choice', opts:[
+     T('Τόξο κύκλου με κέντρο τη γωνία', 0, 'Κοίτα το σημείο της διαγωνίου: ο κύκλος ακτίνας 10 θα περνούσε από το (7,07 ; 7,07). Φτάνουν εκεί οι ευθείες;'),
+     T('Ευθύγραμμο τμήμα από το (10, 0) ως το (0, 10)', 0, 'Οι ευθείες περνούν και κάτω από αυτό το τμήμα, αλλά όχι μέχρι αυτό: κοίτα το μέσο του, το (5, 5).'),
+     T('Καμπύλη που «κοιλαίνει» προς τη γωνία και καταλήγει σε μύτες πάνω στους άξονες', 1, 'Σωστά. Οι ευθείες δεν φτάνουν ποτέ πέρα από αυτή την καμπύλη. Είναι ένα κομμάτι της αστροειδούς.')],
+   help:['Κοίτα κοντά στη διαγώνιο y = x. Ως πού φτάνουν οι ευθείες;', 'Σημείωσε πού τέμνει κάθε ευθεία τη διαγώνιο. Ποιο είναι το πιο μακρινό σημείο;', 'Το πιο μακρινό σημείο είναι περίπου το (3,5 ; 3,5), πολύ πιο κοντά από τον κύκλο και από το τμήμα.'], sol:'Καμπύλη με μύτες στους άξονες'},
+ b2:{lv:'Β', q:'Πόσο απέχει το μέσο του χάρακα (10 cm) από τη γωνία O, σε όποια θέση κι αν είναι; (σε cm)', type:'num', ans:5, tol:.3, unit:'cm',
+   ok:'Σωστά: πάντα 5 cm. Στο ορθογώνιο τρίγωνο OAB η διάμεσος προς την υποτείνουσα είναι το μισό της. Η γάτα γράφει τόξο κύκλου ακτίνας 2 m.', fb:[[v=>Math.abs(v-10)<.3, 'Το 10 είναι το μήκος του χάρακα. Το μέσο απέχει λιγότερο.']],
+   no:'Μέτρησε με τον χάρακα σε δύο-τρεις θέσεις.', help:['Μέτρησε την απόσταση από το O ως το κόκκινο σημάδι σε τρεις θέσεις.', 'Το τρίγωνο OAB είναι ορθογώνιο στο O. Τι ξέρεις για τη διάμεσο προς την υποτείνουσα;', 'Η διάμεσος είναι το μισό της υποτείνουσας.'], sol:'5 cm'},
+ b3:{lv:'Μ', q:'Τι γραμμή σχηματίζουν τα μπλε σημάδια (3 cm από την κάτω άκρη);', type:'choice', opts:[
+     T('Τόξο κύκλου', 0, 'Μέτρησε την απόστασή τους από το O. Είναι σταθερή;'),
+     T('Τόξο έλλειψης με ημιάξονες 7 και 3', 1, 'Σωστά. Το σημείο έχει συντεταγμένες (7 συνθ, 3 ημθ), άρα x²/49 + y²/9 = 1. Είναι ο ελλειψογράφος του Αρχιμήδη.'),
+     T('Ευθύγραμμο τμήμα', 0, 'Ένωσε τα σημάδια: είναι πάνω σε ευθεία;')],
+   help:['Πού βρίσκεται το μπλε σημάδι όταν ο χάρακας είναι ξαπλωμένος; Όταν είναι όρθιος;', 'Ξαπλωμένος: στο (7, 0). Όρθιος: στο (0, 3). Τι καμπύλη ενώνει αυτά τα σημεία συμμετρικά;', 'Το σημείο είναι (7 συνθ, 3 ημθ).'], sol:'Έλλειψη'},
+ b4:{lv:'Β', q:'Σε μία πλήρη περιφορά του δίσκου μέσα στον κύκλο, πόσες «μύτες» σχηματίζει το P;', type:'num', ans:4, tol:0,
+   ok:'Σωστά: 4. Κάθε φορά που το P ακουμπά τον μεγάλο κύκλο σχηματίζεται μια μύτη. Ο λόγος των ακτίνων είναι 8 : 2 = 4.', fb:[[v=>v===2, 'Μέτρησε ξανά, γύρω από όλο τον κύκλο.']], no:'Μέτρησε πόσες φορές το P ακουμπά τον μεγάλο κύκλο.',
+   help:['Πόσες φορές ακουμπά το P τον μεγάλο κύκλο;', 'Η περίμετρος του κύκλου είναι 4 φορές η περίμετρος του δίσκου.', 'Ο δίσκος κάνει 4 στροφές: 4 μύτες.'], sol:'4'},
+ b5:{lv:'Μ', q:'Οι χαραγές του κύκλου (ακτίνα 8 cm) απέχουν 15°. Πόσες μοίρες απέχουν οι χαραγές του δίσκου (ακτίνα 2 cm), ώστε τα τόξα να είναι ίσα;', type:'num', ans:60, tol:.5, unit:'°',
+   ok:'Σωστά: 60°. Το τόξο 15° στον κύκλο έχει μήκος 2π·8/24 ≈ 2,09 cm, και στον δίσκο ακτίνας 2 cm αυτό το μήκος αντιστοιχεί σε 60°.', fb:[[v=>Math.abs(v-15)<.5, 'Ίδιες μοίρες σημαίνει ίδιο μήκος μόνο σε ίσους κύκλους. Ο δίσκος είναι 4 φορές μικρότερος.'], [v=>Math.abs(v-3.75)<.3, 'Αντέστρεψες τον λόγο: στον μικρό κύκλο το ίδιο μήκος είναι περισσότερες μοίρες.']],
+   no:'Ίσα τόξα: 8 · 15° = 2 · φ.', help:['Ποιο είναι το μήκος τόξου 15° σε κύκλο ακτίνας 8 cm;', 'Μήκος τόξου = ακτίνα × γωνία (σε ακτίνια). Άρα 8 · 15° = 2 · φ.', 'φ = 4 · 15°.'], sol:'60°'},
+ g1:{lv:'Β', q:'Καρτέλα «Σκάλα», a = 4, θ = 45°. Πόσο είναι το x του σημείου επαφής T; (δύο δεκαδικά)', type:'num', ans:4 * Math.pow(Math.SQRT1_2, 3), tol:.02,
+   ok:'Σωστά: 4 συν³45° ≈ 1,41. Το T είναι πάνω στη διαγώνιο, στο (1,41 ; 1,41).', fb:[[v=>Math.abs(v-2.83)<.03, 'Αυτό είναι το A, το άκρο της σκάλας στο πάτωμα. Το T είναι το σημείο όπου η σκάλα ακουμπά την καμπύλη.'], [v=>Math.abs(v-2)<.03, 'Αυτό είναι το μέσο της σκάλας. Το T είναι άλλο σημείο.']],
+   no:'Τσέκαρε «Σημείο επαφής T» και διάβασε τις συντεταγμένες του.', help:['Τσέκαρε το «Σημείο επαφής T και κάθετη από το Q».', 'Βάλε το θ στις 45° και διάβασε το T στο πλαίσιο.', 'T = (a συν³θ, a ημ³θ).'], sol:'1,41'},
+ g2:{lv:'Μ', q:'Τσέκαρε «Στροφή διαδρόμου». Η σκάλα των 4 m περνά σε διαδρόμους πλάτους 1,5 m; Και πλάτους 1,4 m;', type:'choice', opts:[
+     T('Περνά και στις δύο περιπτώσεις', 0, 'Βάλε p = q = 1,4 και κίνησε τη σκάλα κοντά στις 45°.'),
+     T('Περνά στα 1,5 m, όχι στα 1,4 m', 1, 'Σωστά. Το κρίσιμο πλάτος είναι 4/(2√2) ≈ 1,414 m.'),
+     T('Δεν περνά σε καμία από τις δύο', 0, 'Με p = q = 1,5 ο μετρητής δείχνει ότι η σκάλα δεν αγγίζει ποτέ τη γωνία.')],
+   help:['Δοκίμασε πρώτα p = q = 1,5 και πάτησε «Κίνηση».', 'Κάνε το ίδιο με 1,4. Πού χτυπά;', 'Κοντά στις 45° η σκάλα περνά από το (1,414 ; 1,414).'], sol:'Ναι στα 1,5, όχι στα 1,4'},
+ g3:{lv:'Μ', q:'Άλλαξε τη θέση της «γάτας» πάνω στη σκάλα (ρυθμιστικό λ). Για ποια θέση η γάτα κινείται σε κύκλο;', type:'choice', opts:[
+     T('Για λ = 0, στο άκρο του πατώματος', 0, 'Τότε κινείται πάνω στο πάτωμα, σε ευθεία.'), T('Για λ = 0,5, στο μέσο', 1, 'Σωστά. Μόνο το μέσο απέχει σταθερή απόσταση a/2 από τη γωνία. Όλα τα άλλα σημεία γράφουν ελλείψεις.'), T('Για κάθε θέση', 0, 'Δοκίμασε λ = 0,2: είναι κύκλος η τροχιά;')],
+   help:['Κίνησε το λ και κοίτα την τροχιά της γάτας.', 'Πότε έχει η τροχιά ίσους «άξονες»;', 'Στο μέσο: (a/2) συνθ και (a/2) ημθ.'], sol:'λ = 0,5'},
+ g4:{lv:'Β', q:'Καρτέλα «Κύλιση». Βάλε k = 3 (ο δίσκος έχει το 1/3 της ακτίνας). Πόσες μύτες έχει η καμπύλη;', type:'num', ans:3, tol:0,
+   ok:'Σωστά: 3. Είναι η δελτοειδής. Γενικά, με ακέραιο k η καμπύλη έχει k μύτες.', fb:[[v=>v===4, 'Αυτό ισχύει για k = 4. Άλλαξε το k και ξαναμέτρησε.']], no:'Πάτησε «Κίνηση» και μέτρησε τις μύτες.',
+   help:['Βάλε k = 3 και πάτησε «Κίνηση».', 'Μέτρησε πόσες φορές το P ακουμπά τον μεγάλο κύκλο.', 'Όσες φορές χωρά η περίμετρος του δίσκου στην περίμετρο του κύκλου.'], sol:'3'},
+ g5:{lv:'Ε', q:'Διάλεξε «r = 3a/4» (μεγάλος δίσκος). Τι καμπύλη γράφει το P;', type:'choice', opts:[
+     T('Την ίδια αστροειδή, αλλά χρειάζεται τρεις περιφορές για να κλείσει', 1, 'Σωστά. Είναι η «διπλή γένεση» της αστροειδούς: δίσκος ακτίνας a/4 ή 3a/4 δίνει την ίδια καμπύλη.'),
+     T('Έναν κύκλο ακτίνας a/4', 0, 'Περίμενε να κάνει ο δίσκος περισσότερες περιφορές.'),
+     T('Μια καμπύλη με 3 μύτες', 0, 'Μέτρησε προσεκτικά όταν η καμπύλη κλείσει.')],
+   help:['Πάτησε «Κίνηση» και περίμενε να κλείσει η καμπύλη.', 'Τσέκαρε «Δείξε την αστροειδή» και σύγκρινε.', 'Οι δύο καμπύλες ταυτίζονται.'], sol:'Η ίδια αστροειδής'},
+ g6:{lv:'Μ', q:'Καρτέλα «Εξίσωση», a = 4. Σύρε το P πάνω στην καμπύλη. Πόσο είναι το μήκος AB του τμήματος της εφαπτομένης ανάμεσα στους άξονες;', type:'num', ans:4, tol:.05,
+   ok:'Σωστά: πάντα 4 = a. Κάθε εφαπτομένη της αστροειδούς είναι μια θέση της σκάλας.', fb:[[v=>Math.abs(v-2)<.05, 'Το 2 είναι το a/2. Διάβασε το AB στο πλαίσιο τιμών.']], no:'Διάβασε την τιμή AB στο πλαίσιο, για δύο-τρεις θέσεις του P.',
+   help:['Τσέκαρε την εφαπτομένη στο P.', 'Η εφαπτομένη τέμνει τους άξονες στα A και B. Το πλαίσιο δείχνει το AB.', 'Είναι σταθερό και ίσο με το a.'], sol:'4'},
+ g7:{lv:'Β', q:'Στην ίδια καρτέλα άλλαξε τον εκθέτη n στην |x|ⁿ + |y|ⁿ = aⁿ. Για ποιο n η καμπύλη είναι τετράγωνο (με κορυφές στους άξονες);', type:'num', ans:1, tol:.02,
+   ok:'Σωστά: |x| + |y| = a είναι τετράγωνο. Για n = 2 κύκλος, για n = 2/3 αστροειδής.', fb:[[v=>Math.abs(v-2)<.02, 'Για n = 2 είναι κύκλος.']], no:'Κίνησε το n και κοίτα πότε τα πλευρά γίνονται ευθείες.',
+   help:['Κίνησε το ρυθμιστικό n από το 2 προς τα κάτω.', 'Πότε η εξίσωση γίνεται γραμμική;', 'n = 1.'], sol:'1'},
+ d1:{lv:'Β', q:'Πόσο απέχει το κέντρο C του δίσκου από το O, αν a = 4;', type:'num', ans:3, tol:.01,
+   ok:'Σωστά: a − a/4 = 3a/4 = 3. Άρα C = (3 συν t, 3 ημ t).', fb:[[v=>Math.abs(v-5)<.01, 'Ο δίσκος είναι μέσα στον κύκλο: αφαιρούμε την ακτίνα του, δεν προσθέτουμε.'], [v=>Math.abs(v-1)<.01, 'Το 1 είναι η ακτίνα του δίσκου.']],
+   no:'Ο δίσκος ακουμπά τον κύκλο από μέσα.', help:['Ο δίσκος ακουμπά από μέσα τον κύκλο ακτίνας a. Πού είναι το κέντρο του;', 'Από το O ως το σημείο επαφής: a. Από το C ως το σημείο επαφής: a/4.', 'OC = a − a/4.'], sol:'3'},
+ d2:{lv:'Μ', q:'Όταν το κέντρο C έχει στραφεί κατά t = 90°, κατά πόσες μοίρες έχει γυρίσει ο δίσκος (κύλιση χωρίς ολίσθηση);', type:'num', ans:360, tol:1, unit:'°',
+   ok:'Σωστά: φ = 4t = 360°. Ίσα τόξα: a · t = (a/4) · φ.', fb:[[v=>Math.abs(v-90)<1, 'Ο δίσκος είναι 4 φορές μικρότερος: για το ίδιο τόξο γυρίζει 4 φορές περισσότερο.']], no:'a · t = (a/4) · φ, άρα φ = 4t.',
+   help:['Τι σημαίνει «χωρίς ολίσθηση» για τα τόξα;', 'Τόξο στον κύκλο: a · t. Τόξο στον δίσκο: (a/4) · φ.', 'φ = 4 · 90°.'], sol:'360°'},
+ d3:{lv:'Μ', q:'Με τον τύπο συν 3t = 4συν³t − 3συν t, σε τι απλοποιείται η x = (3a/4) συν t + (a/4) συν 3t;', type:'choice', opts:[
+     T('x = a συν t', 0, 'Κάνε την αντικατάσταση: τα (3a/4) συν t διαγράφονται.'),
+     T('x = a συν³t', 1, 'Σωστά: (3a/4) συν t + a συν³t − (3a/4) συν t = a συν³t. Ομοίως y = a ημ³t.'),
+     T('x = (a/4) συν³t', 0, 'Πολλαπλασίασε όλο το 4συν³t με a/4.')],
+   help:['Αντικατέστησε το συν 3t με 4συν³t − 3συν t.', '(a/4)(4συν³t − 3συν t) = a συν³t − (3a/4) συν t.', 'Πρόσθεσε το (3a/4) συν t.'], sol:'x = a συν³t'},
+ d4:{lv:'Μ', q:'Για a = 4 και θ = 30°, πόσο απέχει το Q(a συνθ, a ημθ) από την ευθεία της σκάλας; (δύο δεκαδικά)', type:'num', ans:4 * .5 * Math.sqrt(3) / 2, tol:.02,
+   ok:'Σωστά: d = a ημθ συνθ = 4 · 0,5 · 0,866 ≈ 1,73.', fb:[[v=>Math.abs(v-4)<.02, 'Το 4 είναι το μήκος της σκάλας. Χρησιμοποίησε τον τύπο απόστασης σημείου από ευθεία.']],
+   no:'Η ευθεία είναι x ημθ + y συνθ − a ημθ συνθ = 0. Βάλε το Q στον τύπο της απόστασης.',
+   help:['Γράψε την ευθεία AB στη μορφή Ax + By + Γ = 0.', 'x ημθ + y συνθ − a ημθ συνθ = 0, με √(ημ²θ + συν²θ) = 1 στον παρονομαστή.', 'd = |a συνθ ημθ + a ημθ συνθ − a ημθ συνθ| = a ημθ συνθ.'], sol:'1,73'},
+ d5:{lv:'Ε', q:'Το ίχνος T της κάθετης από το Q στην AB είναι:', type:'choice', opts:[
+     T('(a συν²θ, a ημ²θ)', 0, 'Έλεγξε για θ = 0: το T πρέπει να είναι στο (a, 0). Μετά δοκίμασε θ = 45°.'),
+     T('(a συν³θ, a ημ³θ)', 1, 'Σωστά. T = Q − d · (ημθ, συνθ) = (a συνθ(1 − ημ²θ), a ημθ(1 − συν²θ)). Είναι η ίδια παραμετρική μορφή με την κύλιση.'),
+     T('((a/2) συνθ, (a/2) ημθ)', 0, 'Αυτό είναι το μέσο της σκάλας, η γάτα.')],
+   help:['Το διάνυσμα (ημθ, συνθ) είναι κάθετο στην AB. Το T απέχει από το Q απόσταση d κατά μήκος του.', 'T = Q − d · (ημθ, συνθ) με d = a ημθ συνθ.', 'Χρησιμοποίησε 1 − ημ²θ = συν²θ.'], sol:'(a συν³θ, a ημ³θ)'},
+ d6:{lv:'Μ', q:'Για a = 8, πάρε το σημείο της καμπύλης με t = 60°: (1, 3√3). Πόσο κάνει x^(2/3) + y^(2/3);', type:'num', ans:4, tol:.02,
+   ok:'Σωστά: 1 + 3 = 4 = 8^(2/3). Το σημείο ικανοποιεί την εξίσωση.', fb:[[v=>Math.abs(v-8)<.02, 'Το 8 είναι το a. Η εξίσωση έχει a^(2/3) = 4.']], no:'(3√3)^(2/3): η κυβική ρίζα του 3√3 είναι √3, και το τετράγωνό της 3.',
+   help:['x^(2/3) = (∛x)².', '∛1 = 1 και ∛(3√3) = √3.', '1² + (√3)² = ;'], sol:'4'},
+ d7:{lv:'Ε', q:'Ανήκει το (−1, 3√3) στην ίδια καμπύλη (a = 8);', type:'choice', opts:[
+     T('Όχι, γιατί x^(2/3) δεν ορίζεται για αρνητικό x', 0, 'Το ορίσαμε ως (∛x)², και η κυβική ρίζα αρνητικού υπάρχει.'),
+     T('Ναι, γιατί (∛(−1))² = 1, και η καμπύλη είναι συμμετρική ως προς τον άξονα y', 1, 'Σωστά. Αυτό το δίνει και η παραμετρική μορφή για t = 120°.'),
+     T('Ναι, γιατί (−1)^(2/3) = −1', 0, 'Το τετράγωνο αριθμού δεν είναι αρνητικό.')],
+   help:['Πώς ορίσαμε το x^(2/3);', '∛(−1) = −1. Ύψωσε στο τετράγωνο.', 'Το άθροισμα βγαίνει πάλι 4.'], sol:'Ναι'},
+ e1:{lv:'Μ', q:'Για ίσους διαδρόμους πλάτους w, η συνθήκη γίνεται 2w^(2/3) ≥ a^(2/3). Ποιο είναι το μικρότερο w (σε m) για σκάλα 4 m; (δύο δεκαδικά)', type:'num', ans:4 / (2 * Math.SQRT2), tol:.02, unit:'m',
+   ok:'Σωστά: w = a/(2√2) ≈ 1,41 m. Οι διάδρομοι των 1,5 m αρκούν.', fb:[[v=>Math.abs(v-2)<.02, 'Αυτό είναι το a/2. Λύσε την 2w^(2/3) = a^(2/3).']],
+   no:'w^(2/3) = a^(2/3)/2, άρα w = a/2^(3/2).', help:['Λύσε την 2w^(2/3) = 4^(2/3) ως προς w.', 'Ύψωσε στη δύναμη 3/2 και τα δύο μέλη.', 'w = 4 / 2^(3/2) = 4/(2√2).'], sol:'1,41 m'},
+ e2:{lv:'Ε', q:'Ποιο είναι το μεγαλύτερο μήκος σκάλας που στρίβει σε διαδρόμους πλάτους 1,5 m; (δύο δεκαδικά)', type:'num', ans:2 * Math.SQRT2 * 1.5, tol:.02, unit:'m',
+   ok:'Σωστά: L = (2 · 1,5^(2/3))^(3/2) = 2√2 · 1,5 ≈ 4,24 m.', fb:[[v=>Math.abs(v-3)<.02, 'Το 3 είναι το άθροισμα των πλατών. Η σκάλα μπορεί να είναι μακρύτερη.']], no:'L^(2/3) = 1,5^(2/3) + 1,5^(2/3).',
+   help:['Η σκάλα περνά οριακά όταν L^(2/3) = p^(2/3) + q^(2/3).', 'L^(2/3) = 2 · 1,5^(2/3).', 'L = 2^(3/2) · 1,5.'], sol:'4,24 m'},
+ e3:{lv:'Μ', q:'Η πόρτα του γκαράζ (2,4 m) σαρώνει την περιοχή κάτω από την αστροειδή με a = 2,4. Είναι ασφαλές ένα κουτί με απέναντι κορυφή στο (1, 1);', type:'choice', opts:[
+     T('Ναι, γιατί 1 + 1 = 2 ≥ 2,4^(2/3) ≈ 1,79', 1, 'Σωστά: το (1, 1) είναι έξω από την αστροειδή. Αν η κορυφή ήταν στο (0,8 ; 0,8), θα χτυπούσε: 2 · 0,8^(2/3) ≈ 1,72 < 1,79.'),
+     T('Όχι, γιατί 1 + 1 = 2 < 2,4', 0, 'Η σύγκριση γίνεται με τα x^(2/3), όχι με τα x.'),
+     T('Ναι, γιατί κάθε κουτί κάτω από 2,4 m είναι ασφαλές', 0, 'Ένα κουτί με κορυφή στο (0,5 ; 0,5) θα χτυπιόταν.')],
+   help:['Το κουτί είναι ασφαλές αν η απέναντι κορυφή του είναι έξω από την αστροειδή.', 'Υπολόγισε 1^(2/3) + 1^(2/3) και 2,4^(2/3).', '2 ≥ 1,79.'], sol:'Ναι'},
+ e4:{lv:'Β', q:'Μια στεφάνη Spirograph έχει 96 δόντια. Πόσα δόντια πρέπει να έχει το δισκάκι για να γράψει αστροειδή;', type:'num', ans:24, tol:0,
+   ok:'Σωστά: 96 / 24 = 4.', fb:[[v=>v===4, 'Το 4 είναι ο λόγος k. Ζητάμε τα δόντια του δισκακίου.']], no:'Ο λόγος πρέπει να είναι 4.', help:['Τι λόγο ακτίνων χρειάζεται η αστροειδής;', 'k = 4.', '96 : 4.'], sol:'24'},
+ e5:{lv:'Μ', q:'Με δισκάκι που έχει τα μισά δόντια της στεφάνης (k = 2), τι γράφει το σημείο;', type:'choice', opts:[
+     T('Κύκλο', 0, 'Δοκίμασε k = 2 στο εργαστήριο.'), T('Ευθύγραμμο τμήμα, μια διάμετρο του κύκλου', 1, 'Σωστά: είναι το «ζεύγος του Τουσί», που μετατρέπει την περιστροφή σε ευθύγραμμη κίνηση.'), T('Καμπύλη με δύο μύτες', 0, 'Οι δύο «μύτες» ενώνονται με ευθεία: δες στο εργαστήριο.')],
+   help:['Βάλε k = 2 στην καρτέλα «Κύλιση».', 'Κοίτα την τροχιά του P.', 'Κινείται πάνω σε μια διάμετρο.'], sol:'Ευθύγραμμο τμήμα'},
+ e6:{lv:'Ε', q:'Για a = 4, πόσο είναι το εμβαδόν που περικλείει η αστροειδής; (δύο δεκαδικά)', type:'num', ans:6 * Math.PI, tol:.05, unit:'m²',
+   ok:'Σωστά: 3π · 16/8 = 6π ≈ 18,85, λίγο πάνω από το 1/3 του κύκλου ακτίνας 4 (≈ 50,27).', fb:[[v=>Math.abs(v-24)<.05, 'Το 24 είναι το μήκος (6a). Ζητάμε το εμβαδόν.'], [v=>Math.abs(v-16*Math.PI)<.1, 'Αυτό είναι το εμβαδόν του κύκλου.']],
+   no:'Εμβαδόν = 3πa²/8.', help:['Ο τύπος είναι 3πa²/8.', 'a² = 16.', '3π · 2.'], sol:'18,85'},
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Μόνο ο εκθέτης αλλάζει, άρα κι αυτή είναι κύκλος ακτίνας a.»','Λάθος','Ο εκθέτης αλλάζει εντελώς το σχήμα: η αστροειδής έχει μύτες και περνά από το (a/(2√2), a/(2√2)), όχι από το (a/√2, a/√2) όπως ο κύκλος.'],
+     ['«Το σημείο (a, 0) ανήκει στην καμπύλη.»','Σωστή','a^(2/3) + 0 = a^(2/3) ✓.'],
+     ['«Η σκάλα περνά κάποια στιγμή από το (a/2, a/2).»','Λάθος','2 · (a/2)^(2/3) ≈ 1,26 · a^(2/3) > a^(2/3), άρα το σημείο είναι έξω από την αστροειδή και η σκάλα δεν φτάνει ποτέ εκεί.'],
+     ['«Άρα δεν στρίβει σε διαδρόμους πλάτους a/2.»','Λάθος','Αφού η εσωτερική γωνία (a/2, a/2) είναι έξω από την αστροειδή, η σκάλα στρίβει. Χρειάζεται μόνο w ≥ a/(2√2).']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {sk:'#c2410c', ky:'#0f766e', ast:'#9c36b5'};
+const cr = v => Math.sign(v) * Math.pow(Math.abs(v), 1 / 3), p23 = v => Math.pow(Math.abs(v), 2 / 3);
+const L = {tab:'sk', play:false,
+  sk:{a:4, th:50, lam:.5, env:true, ast:false, T:false, cat:true, corr:false, p:1.5, q:1.5},
+  ky:{k:'4', u:.3, ast:false, rad:true},
+  eq:{a:4, n:2 / 3, u:.12, tan:true, circ:false}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width;
+const VIEW = {sk:[-0.45, 6.55, -0.45], ky:[-5, 5, -5], eq:[-5, 5, -5]};
+function vw(){ const v = VIEW[L.tab]; return {x0:v[0], y0:v[2], s:W / (v[1] - v[0])}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => W - (y - vw().y0) * vw().s;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function grid(step){ const v = VIEW[L.tab]; g.lineWidth = 1; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v[0]); x <= v[1]; x += step){ g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), W); g.strokeStyle = x === 0 ? '#64748b' : '#e8edf2'; g.lineWidth = x === 0 ? 1.5 : 1; g.stroke(); if(x) g.fillText(x, SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v[2]); y <= v[2] + (v[1] - v[0]); y += step){ g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = y === 0 ? '#64748b' : '#e8edf2'; g.lineWidth = y === 0 ? 1.5 : 1; g.stroke(); if(y) g.fillText(y, SX(0) + 5, SY(y) + 4); } }
+function astroPts(a, from, to){ const pts = []; for(let i = 0; i <= 400; i++){ const t = from + (to - from) * i / 400; pts.push([a * Math.pow(Math.cos(t), 3), a * Math.pow(Math.sin(t), 3)]); } return pts; }
+function cat(p){ const x = SX(p[0]), y = SY(p[1]); g.fillStyle = '#495057'; g.beginPath(); g.arc(x, y - 4, 7, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - 6, y - 8); g.lineTo(x - 3, y - 17); g.lineTo(x, y - 10); g.lineTo(x + 3, y - 17); g.lineTo(x + 6, y - 8); g.fill(); g.fillStyle = '#ffd43b'; g.fillRect(x - 4, y - 6, 2, 2); g.fillRect(x + 2, y - 6, 2, 2); }
+
+/* --- καρτέλα Σκάλα --- */
+function hitsAt(S, th){ const s = Math.sin(th), c = Math.cos(th); return S.p * s + S.q * c < S.a * s * c - 1e-9; }
+function drawSk(){
+  const S = L.sk, a = S.a, th = S.th * Math.PI / 180, c = Math.cos(th), s = Math.sin(th), A = [a * c, 0], B = [0, a * s];
+  g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, W); grid(1);
+  if(S.corr){ g.fillStyle = 'rgba(134,142,150,.55)'; g.fillRect(SX(S.p), 0, W - SX(S.p), SY(S.q)); g.fillStyle = '#212529'; g.font = 'bold 13px "Segoe UI",sans-serif'; g.fillText('τοίχος (εσωτερική γωνία Γ)', SX(S.p) + 10, SY(Math.min(6.2, S.q + 1.2))); dt([S.p, S.q], '#212529', 5); }
+  g.fillStyle = '#495057'; g.font = '12px "Segoe UI",sans-serif'; g.save(); g.translate(SX(0) - 8, SY(3)); g.rotate(-Math.PI / 2); g.fillText(S.corr ? 'εξωτερικός τοίχος' : 'τοίχος', 0, 0); g.restore(); g.fillText(S.corr ? 'εξωτερικός τοίχος' : 'πάτωμα', SX(3.5), SY(0) + 28);
+  if(S.env) for(let i = 1; i < 30; i++){ const t = i / 30 * Math.PI / 2; ln([a * Math.cos(t), 0], [0, a * Math.sin(t)], 'rgba(194,65,12,.22)', 1); }
+  if(S.ast) path(astroPts(a, 0, Math.PI / 2), AC.ast, 3, [7, 4]);
+  if(S.cat){ const lam = S.lam, pts = []; for(let i = 0; i <= 90; i++){ const t = i * Math.PI / 180; pts.push([(1 - lam) * a * Math.cos(t), lam * a * Math.sin(t)]); } path(pts, '#1971c2', 2, [4, 4]); }
+  const hit = S.corr && hitsAt(S, th);
+  ln(A, B, hit ? '#e03131' : '#8b5a2b', 7); for(let i = 1; i < 10; i++){ const f = i / 10, P = [A[0] * (1 - f), B[1] * f], n = [s, c]; ln([P[0] - .1 * n[0], P[1] - .1 * n[1]], [P[0] + .1 * n[0], P[1] + .1 * n[1]], '#f1e3d3', 2); }
+  dt(A, '#16213a', 5, 'A', -4, 20); dt(B, '#16213a', 5, 'B', 8, 4);
+  const T = [a * c * c * c, a * s * s * s], Q = [a * c, a * s];
+  if(S.T){ ln(A, Q, '#adb5bd', 1, [4, 4]); ln(B, Q, '#adb5bd', 1, [4, 4]); ln(Q, T, '#9c36b5', 1.8, [5, 4]); dt(Q, '#868e96', 4, 'Q'); dt(T, AC.ast, 6, 'T', 8, 16); }
+  if(S.cat) cat([(1 - S.lam) * a * c, S.lam * a * s]);
+  let h = '<div>A = (<b>' + fmt(A[0]) + '</b> ; 0) · B = (0 ; <b>' + fmt(B[1]) + '</b>) · AB = <b>' + fmt(Math.hypot(A[0], B[1])) + '</b></div>';
+  h += '<div>Γάτα (λ = ' + fmt(S.lam) + '): (' + fmt((1 - S.lam) * a * c) + ' ; ' + fmt(S.lam * a * s) + '), απόσταση από O = <b>' + fmt(Math.hypot((1 - S.lam) * a * c, S.lam * a * s)) + '</b></div>';
+  if(S.T) h += '<div>T = (<b>' + fmt(T[0]) + '</b> ; <b>' + fmt(T[1]) + '</b>) · d(Q, AB) = <b>' + fmt(a * s * c) + '</b></div><div style="color:var(--mut)">x<sup>2/3</sup> + y<sup>2/3</sup> στο T = ' + fmt(p23(T[0]) + p23(T[1]), 3) + ' (a<sup>2/3</sup> = ' + fmt(p23(a), 3) + ')</div>';
+  if(S.corr){ const ok = p23(S.p) + p23(S.q) >= p23(a) - 1e-9, Lmax = Math.pow(p23(S.p) + p23(S.q), 1.5);
+    h += '<div style="margin-top:4px;padding:5px 8px;border-radius:7px;background:' + (hit ? '#fdeaea' : '#e3f6e8') + '">' + (hit ? '✘ Σε αυτή τη θέση η σκάλα χτυπά την εσωτερική γωνία.' : '✔ Σε αυτή τη θέση η σκάλα δεν αγγίζει τη γωνία.') + '</div>';
+    h += '<div>Σε όλη τη στροφή: <b>' + (ok ? 'η σκάλα περνά' : 'η σκάλα κολλά') + '</b> · p<sup>2/3</sup> + q<sup>2/3</sup> = ' + fmt(p23(S.p) + p23(S.q), 3) + ' ' + (ok ? '≥' : '&lt;') + ' ' + fmt(p23(a), 3) + '</div><div style="color:var(--mut)">Μέγιστο μήκος σκάλας για αυτή τη στροφή: ' + fmt(Lmax) + ' m</div>'; }
+  $('#labRead').innerHTML = h; $('#labEq').innerHTML = 'x<sup>2/3</sup> + y<sup>2/3</sup> = ' + fmt(a, a % 1 ? 1 : 0) + '<sup>2/3</sup>'; $('#labEq').style.color = AC.sk;
+}
+/* --- καρτέλα Κύλιση --- */
+function kyPar(){ const k = L.ky.k, R = 4; if(k === '43') return {R:R, r:3, turns:3}; const kk = +k; return {R:R, r:R / kk, turns:1}; }
+function hypo(R, r, t){ const m = (R - r) / r; return [(R - r) * Math.cos(t) + r * Math.cos(m * t), (R - r) * Math.sin(t) - r * Math.sin(m * t)]; }
+function drawKy(){
+  const K = kyPar(), R = K.R, r = K.r, T = L.ky.u * 2 * Math.PI * K.turns, C = [(R - r) * Math.cos(T), (R - r) * Math.sin(T)], P = hypo(R, r, T);
+  g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, W); grid(1);
+  g.beginPath(); g.arc(SX(0), SY(0), R * vw().s, 0, 7); g.strokeStyle = '#343a40'; g.lineWidth = 3; g.stroke();
+  for(let i = 0; i < 24; i++){ const a = i / 24 * 2 * Math.PI; ln([R * Math.cos(a), R * Math.sin(a)], [(R + .18) * Math.cos(a), (R + .18) * Math.sin(a)], '#868e96', 1.4); }
+  if(L.ky.ast) path(astroPts(R, 0, 2 * Math.PI), AC.ast, 2.4, [7, 4]);
+  const tr = []; const n = Math.max(2, Math.round(600 * L.ky.u * K.turns)); for(let i = 0; i <= n; i++) tr.push(hypo(R, r, T * i / n)); path(tr, AC.ky, 3.2);
+  g.beginPath(); g.arc(SX(C[0]), SY(C[1]), r * vw().s, 0, 7); g.fillStyle = 'rgba(15,118,110,.12)'; g.fill(); g.strokeStyle = AC.ky; g.lineWidth = 2; g.stroke();
+  const rot = T - (R - r) / r * T - T; // γωνία της CP: −(R−r)/r · T
+  for(let j = 0; j < 6; j++){ const a = -(R - r) / r * T + j * Math.PI / 3; ln([C[0] + .82 * r * Math.cos(a), C[1] + .82 * r * Math.sin(a)], [C[0] + r * Math.cos(a), C[1] + r * Math.sin(a)], 'rgba(15,118,110,.6)', 1.2); }
+  if(L.ky.rad){ ln([0, 0], C, '#adb5bd', 1.2, [4, 4]); ln(C, P, '#16213a', 2); const Q = [R * Math.cos(T), R * Math.sin(T)]; dt(Q, '#f59f00', 4, 'επαφή', 6, -6); }
+  dt([0, 0], '#16213a', 3.5, 'O', 6, 14); dt(C, AC.ky, 4, 'C'); dt(P, '#e03131', 6.5, 'P', 8, -8);
+  const deg = T * 180 / Math.PI, phi = R / r * deg;
+  let h = '<div>Γωνία του κέντρου t = <b>' + fmt(deg, 1) + '°</b> · ο δίσκος έχει γυρίσει <b>' + fmt(phi, 1) + '°</b> (= ' + fmt(R / r, R / r % 1 ? 2 : 0) + ' · t)</div>';
+  h += '<div>C = (' + fmt(C[0]) + ' ; ' + fmt(C[1]) + ') · OC = ' + fmt(R - r) + '</div><div>P = (<b>' + fmt(P[0]) + '</b> ; <b>' + fmt(P[1]) + '</b>)</div>';
+  if(L.ky.k === '4' || L.ky.k === '43') h += '<div>x<sup>2/3</sup> + y<sup>2/3</sup> = <b>' + fmt(p23(P[0]) + p23(P[1]), 3) + '</b> (a<sup>2/3</sup> = ' + fmt(p23(R), 3) + ')</div>';
+  $('#labRead').innerHTML = h;
+  $('#labEq').innerHTML = L.ky.k === '4' ? 'x = 4 συν³t, &nbsp;y = 4 ημ³t' : 'R = 4, r = ' + fmt(r, r % 1 ? 2 : 0) + ' (k = ' + (L.ky.k === '43' ? '4/3' : L.ky.k) + ')'; $('#labEq').style.color = AC.ky;
+}
+/* --- καρτέλα Εξίσωση --- */
+function lame(a, n, u){ const c = Math.cos(u), s = Math.sin(u); return [a * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), a * Math.sign(s) * Math.pow(Math.abs(s), 2 / n)]; }
+function drawEq(){
+  const E = L.eq, a = E.a, n = E.n, u = E.u * 2 * Math.PI, P = lame(a, n, u);
+  g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, W); grid(1);
+  if(E.circ){ g.beginPath(); g.arc(SX(0), SY(0), a * vw().s, 0, 7); g.strokeStyle = '#adb5bd'; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]); }
+  const pts = []; for(let i = 0; i <= 800; i++) pts.push(lame(a, n, i / 800 * 2 * Math.PI)); path(pts, AC.ast, 3.4);
+  let h = '<div>P = (<b>' + fmt(P[0]) + '</b> ; <b>' + fmt(P[1]) + '</b>)</div><div>|x|<sup>n</sup> + |y|<sup>n</sup> = <b>' + fmt(Math.pow(Math.abs(P[0]), n) + Math.pow(Math.abs(P[1]), n), 3) + '</b> · a<sup>n</sup> = ' + fmt(Math.pow(a, n), 3) + '</div>';
+  if(E.tan){ const e = 1e-4, P1 = lame(a, n, u - e), P2 = lame(a, n, u + e), d = [P2[0] - P1[0], P2[1] - P1[1]], dl = Math.hypot(d[0], d[1]);
+    if(dl > 1e-12 && Math.abs(d[0]) > 1e-9 && Math.abs(d[1]) > 1e-9){
+      const Ax = P[0] - P[1] * d[0] / d[1], By = P[1] - P[0] * d[1] / d[0], A = [Ax, 0], B = [0, By], ux = d[0] / dl, uy = d[1] / dl;
+      ln([P[0] - 12 * ux, P[1] - 12 * uy], [P[0] + 12 * ux, P[1] + 12 * uy], 'rgba(194,65,12,.35)', 1.2); ln(A, B, AC.sk, 3.4); dt(A, '#16213a', 4.5, 'A', -4, 18); dt(B, '#16213a', 4.5, 'B', 8, 4);
+      h += '<div>Εφαπτομένη στο P: AB = <b>' + fmt(Math.hypot(Ax, By)) + '</b>' + (Math.abs(n - 2 / 3) < .01 ? ' (= a, όπως η σκάλα)' : '') + '</div>'; }
+    else h += '<div style="color:var(--mut)">Σε αυτή τη θέση η εφαπτομένη δεν τέμνει και τους δύο άξονες.</div>'; }
+  dt(P, '#e03131', 6.5, 'P', 8, -8);
+  $('#labRead').innerHTML = h;
+  const nn = Math.abs(n - 2 / 3) < .01 ? '2/3' : fmt(n, 2);
+  $('#labEq').innerHTML = '|x|<sup>' + nn + '</sup> + |y|<sup>' + nn + '</sup> = ' + fmt(a, a % 1 ? 1 : 0) + '<sup>' + nn + '</sup>' + (nn === '2/3' ? ' (αστροειδής)' : Math.abs(n - 2) < .01 ? ' (κύκλος)' : Math.abs(n - 1) < .01 ? ' (τετράγωνο)' : ''); $('#labEq').style.color = AC.ast;
+}
+function draw(){ ({sk:drawSk, ky:drawKy, eq:drawEq})[L.tab](); }
+
+const CTL = {
+  sk:[['r', 'a', 'Μήκος σκάλας a (m)', 2, 6, .1], ['r', 'th', 'Γωνία θ με το πάτωμα (°)', 0, 90, .5], ['r', 'lam', 'Θέση της γάτας λ (0 = πάτωμα, 1 = τοίχος)', 0, 1, .05],
+      ['c', 'env', 'Ίχνη πολλών θέσεων της σκάλας'], ['c', 'cat', 'Τροχιά της γάτας'], ['c', 'T', 'Σημείο επαφής T και κάθετη από το Q'], ['c', 'ast', 'Δείξε την αστροειδή'], ['c', 'corr', 'Στροφή διαδρόμου (κάτοψη)'],
+      ['r', 'p', 'Πλάτος διαδρόμου p (m)', .5, 3, .05, 'corr'], ['r', 'q', 'Πλάτος διαδρόμου q (m)', .5, 3, .05, 'corr']],
+  ky:[['s', 'k', 'Λόγος k = R / r', [['2', 'k = 2'], ['3', 'k = 3'], ['4', 'k = 4 (αστροειδής)'], ['5', 'k = 5'], ['6', 'k = 6'], ['43', 'r = 3a/4 (k = 4/3)']]], ['r', 'u', 'Πόσο έχει κυλήσει ο δίσκος', 0, 1, .002],
+      ['c', 'rad', 'Κέντρο, ακτίνα CP και σημείο επαφής'], ['c', 'ast', 'Δείξε την αστροειδή']],
+  eq:[['r', 'a', 'a', 1, 4.5, .1], ['r', 'n', 'Εκθέτης n', .3, 3, .01], ['b', 'n', 'n = 2/3', 2 / 3], ['b', 'n', 'n = 1', 1], ['b', 'n', 'n = 2', 2], ['r', 'u', 'Θέση του P', 0, 1, .002], ['c', 'tan', 'Εφαπτομένη και τμήμα AB'], ['c', 'circ', 'Κύκλος ακτίνας a']]
+};
+const HINT = {sk:'Σύρε την άκρη B πάνω στον τοίχο (ή άλλαξε το θ). Με «Κίνηση» η σκάλα γλιστρά.', ky:'Σύρε στον καμβά ή πάτησε «Κίνηση» για να κυλήσει ο δίσκος.', eq:'Σύρε το P πάνω στην καμπύλη.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const wrap = document.createElement('div'); if(c[6]) wrap.dataset.dep = c[6];
+    if(c[0] === 'r'){ wrap.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], c[5] < .1 ? 2 : 1) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', wrap).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', wrap).textContent = fmt(st[c[1]], c[5] < .1 ? 2 : 1); draw(); }); }
+    else if(c[0] === 'c'){ wrap.className = 'chk'; wrap.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', wrap).addEventListener('change', e => { st[c[1]] = e.target.checked; deps(); draw(); }); }
+    else if(c[0] === 's'){ wrap.innerHTML = '<label><span>' + c[2] + '</span></label><select aria-label="' + c[2] + '">' + c[3].map(o => '<option value="' + o[0] + '"' + (st[c[1]] === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>'; $('select', wrap).addEventListener('change', e => { st[c[1]] = e.target.value; draw(); }); }
+    else { wrap.style.display = 'inline-block'; wrap.style.margin = '6px 6px 0 0'; wrap.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', wrap).addEventListener('click', () => { st[c[1]] = c[3]; buildCtl(); draw(); }); }
+    box.appendChild(wrap);
+  });
+  deps(); $('#labHint').textContent = HINT[L.tab];
+}
+function deps(){ $$('#labCtl [data-dep]').forEach(w => { w.style.display = L[L.tab][w.dataset.dep] ? '' : 'none'; }); }
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t === 'eq' ? 'ast' : t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['sk', '🪜 Σκάλα'], ['ky', '⚙️ Κύλιση'], ['eq', 'Εξίσωση']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return; if(L.tab === 'sk'){ L.sk.th -= .35; if(L.sk.th < 0) L.sk.th = 90; } else if(L.tab === 'ky'){ L.ky.u += .0015; if(L.ky.u > 1) L.ky.u = 0; } else { L.eq.u = (L.eq.u + .002) % 1; } syncCtl(); draw(); requestAnimationFrame(step); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'ky') L.ky.u = 0; if(L.tab === 'sk'){ L.sk.env = false; L.sk.cat = false; } syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (W - (e.clientY - r.top) / r.height * W) / v.s]; };
+  const pick = e => { const w = toW(e);
+    if(L.tab === 'sk'){ const yb = Math.max(0, Math.min(L.sk.a, w[1])); L.sk.th = Math.round(Math.asin(yb / L.sk.a) * 180 / Math.PI * 2) / 2; }
+    else if(L.tab === 'ky'){ const K = kyPar(); let a = Math.atan2(w[1], w[0]); if(a < 0) a += 2 * Math.PI; const turn = Math.floor(L.ky.u * K.turns); L.ky.u = Math.min(1, (turn + a / (2 * Math.PI)) / K.turns); }
+    else { let a = Math.atan2(w[1], w[0]); if(a < 0) a += 2 * Math.PI; let best = 0, bd = 1e9; for(let i = 0; i < 720; i++){ const q = lame(L.eq.a, L.eq.n, i / 720 * 2 * Math.PI), d = (q[0] - w[0]) ** 2 + (q[1] - w[1]) ** 2; if(d < bd){ bd = d; best = i / 720; } } L.eq.u = best; }
+    syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault(); if(L.tab === 'sk') L.sk.th = Math.max(0, Math.min(90, L.sk.th + d)); else if(L.tab === 'ky') L.ky.u = Math.max(0, Math.min(1, L.ky.u + d * .005)); else L.eq.u = (L.eq.u + d * .005 + 1) % 1; syncCtl(); draw(); });
+  setTab('sk');
+  // εικόνες για εκτύπωση
+  const save = JSON.parse(JSON.stringify(L)); let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">';
+  [['sk', {env:true, ast:true, cat:true, T:true, th:40}, 'Η σκάλα, η γάτα και το σημείο επαφής', 'sk'], ['sk', {env:true, corr:true, th:45, p:1.5, q:1.5, cat:false}, 'Η στροφή του διαδρόμου (1,5 m)', 'sk'], ['ky', {u:.62, ast:false}, 'Ο δίσκος που κυλά (k = 4)', 'ky'], ['eq', {u:.1}, 'Η εξίσωση και η εφαπτομένη', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:7.6cm;height:7.6cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>'; L[f[0]] = JSON.parse(JSON.stringify(save[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; L.tab = save.tab; setTab('sk');
+})();
+
+/* ============ ΣΧΗΜΑΤΑ ΚΑΙ ΦΥΛΛΑ ΓΙΑ ΕΚΤΥΠΩΣΗ ============ */
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+(function(){
+  // Εικόνα του προβλήματος
+  let b = {x0:-.3, x1:4.6, y0:-.4, y1:4.4}, m = mk(b, .9, .2), o = '';
+  o += lnS(m, [0, 0], [4.5, 0], '#495057', .06) + lnS(m, [0, 0], [0, 4.3], '#495057', .06);
+  const th = 55 * Math.PI / 180; o += lnS(m, [4 * Math.cos(th), 0], [0, 4 * Math.sin(th)], '#8b5a2b', .12);
+  o += '<circle cx="' + m.X(2 * Math.cos(th)) + '" cy="' + m.Y(2 * Math.sin(th)) + '" r=".12" fill="#495057"/>' + tx(m.X(2 * Math.cos(th)) + .15, m.Y(2 * Math.sin(th)) - .1, 'γάτα', .28);
+  o += tx(m.X(1.2), m.Y(-.28), 'πάτωμα που γλιστρά', .26) + tx(m.X(.08), m.Y(4.15), 'τοίχος', .26) + tx(m.X(1.6), m.Y(2.9), 'σκάλα 4 m', .28, 'fill="#8b5a2b" font-weight="700"');
+  const f1 = svgW(m, o, 'Η σκάλα στην αποθήκη');
+  b = {x0:-.3, x1:5, y0:-.3, y1:5}; m = mk(b, .8, .2); o = '';
+  o += '<rect x="' + m.X(1.5) + '" y="' + m.Y(5) + '" width="' + (m.X(5) - m.X(1.5)) + '" height="' + (m.Y(1.5) - m.Y(5)) + '" fill="#ced4da"/>';
+  o += lnS(m, [0, 0], [5, 0], '#495057', .06) + lnS(m, [0, 0], [0, 5], '#495057', .06) + lnS(m, [1.5, 1.5], [5, 1.5], '#495057', .04) + lnS(m, [1.5, 1.5], [1.5, 5], '#495057', .04);
+  o += lnS(m, [2.83, 0], [0, 2.83], '#8b5a2b', .12) + tx(m.X(2.2), m.Y(3.4), 'τοίχος', .26) + tx(m.X(.25), m.Y(4.5), '1,5 m', .26) + tx(m.X(3.6), m.Y(.5), '1,5 m', .26) + tx(m.X(1.6), m.Y(1.2), '4 m;', .3, 'fill="#8b5a2b" font-weight="700"');
+  const f2 = svgW(m, o, 'Η στροφή του διαδρόμου από πάνω');
+  $('.probFig').innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:flex-end"><figure style="margin:0">' + f1 + '<figcaption class="cap">Η αποθήκη (πλάγια όψη)</figcaption></figure><figure style="margin:0">' + f2 + '<figcaption class="cap">Η στροφή του διαδρόμου (κάτοψη)</figcaption></figure></div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  // Πλέγμα Α1
+  b = {x0:0, x1:5, y0:0, y1:5}; m = mk(b, 1.5, .5); o = '';
+  for(let k = 0; k <= 10; k++){ const v = k / 2; o += lnS(m, [v, 0], [v, 5], k % 2 ? '#dde3e9' : '#b9c4cf', .012) + lnS(m, [0, v], [5, v], k % 2 ? '#dde3e9' : '#b9c4cf', .012); if(k && k % 2 === 0){ o += tx(m.X(v) - .08, m.Y(0) + .35, v, .28) + tx(m.X(0) - .3, m.Y(v) + .08, v, .28); } }
+  o += lnS(m, [0, 0], [5, 0], '#333', .04) + lnS(m, [0, 0], [0, 5], '#333', .04) + tx(m.X(4.2), m.Y(-.5) + .1, 'πάτωμα (m)', .26) + tx(m.X(.1), m.Y(5) - .1, 'τοίχος (m)', .26);
+  $('#gridA').innerHTML = svgW(m, o, 'Πλέγμα για την εικασία');
+  // Φύλλο Υ1
+  b = {x0:-.5, x1:11, y0:-.5, y1:11}; m = mk(b, 1, .6); o = '';
+  for(let k = 0; k <= 20; k++){ const v = k / 2; o += lnS(m, [v, 0], [v, k % 2 ? -.15 : -.3], '#333', .02) + lnS(m, [0, v], [k % 2 ? -.15 : -.3, v], '#333', .02); if(k % 2 === 0 && k){ o += tx(m.X(v) - .12, m.Y(-.65), v, .3) + tx(m.X(-.75), m.Y(v) + .1, v, .3); } }
+  o += lnS(m, [0, 0], [11, 0], '#000', .04) + lnS(m, [0, 0], [0, 11], '#000', .04);
+  o += lnS(m, [8, 0], [0, 6], '#c2410c', .025, '.15 .1') + lnS(m, [3, 0], [0, Math.sqrt(91)], '#c2410c', .025, '.15 .1');
+  o += tx(m.X(.3), m.Y(10.6), 'τοίχος', .35) + tx(m.X(9.2), m.Y(.35), 'πάτωμα', .35) + tx(m.X(4.2), m.Y(4.4), 'δύο παραδείγματα', .3, 'fill="#c2410c"');
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (σκάλα).</b> 1 cm = 1 cm. Βάλε το 0 του χάρακα σε ένα σημάδι του πατώματος (0,5 · 1 · 1,5 · … · 9,5) και στρίψε τον χάρακα ώσπου η ένδειξη 10 να ακουμπήσει τον τοίχο. Τράβηξε τη γραμμή. Οι δύο διακεκομμένες είναι παραδείγματα.</div>';
+  // Φύλλο Υ2
+  b = {x0:-8.8, x1:8.8, y0:-14.4, y1:8.8}; m = mk(b, 1, .3); o = '';
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r="8" fill="none" stroke="#000" stroke-width=".04"/>';
+  for(let i = 0; i < 24; i++){ const a = i * 15 * Math.PI / 180; o += lnS(m, [8 * Math.cos(a), 8 * Math.sin(a)], [7.55 * Math.cos(a), 7.55 * Math.sin(a)], '#000', .03) + tx(m.X(7.05 * Math.cos(a)) - .17, m.Y(7.05 * Math.sin(a)) + .12, i, .32, 'font-weight="700"'); }
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".08"/>' + tx(m.X(0) + .15, m.Y(0) - .1, 'O', .3);
+  const dc = [0, -11.6]; o += '<circle cx="' + m.X(dc[0]) + '" cy="' + m.Y(dc[1]) + '" r="2" fill="#e6fcf5" stroke="#0f766e" stroke-width=".04"/>';
+  for(let j = 0; j < 6; j++){ const a = j * Math.PI / 3; o += lnS(m, [dc[0] + 2 * Math.cos(a), dc[1] + 2 * Math.sin(a)], [dc[0] + 1.7 * Math.cos(a), dc[1] + 1.7 * Math.sin(a)], '#0f766e', .03) + tx(m.X(dc[0] + 1.25 * Math.cos(a)) - .5, m.Y(dc[1] + 1.25 * Math.sin(a)) + .1, [j, j + 6, j + 12, j + 18].join('·'), .2); }
+  o += '<circle cx="' + m.X(dc[0] + 2) + '" cy="' + m.Y(dc[1]) + '" r=".09" fill="#e03131"/>' + tx(m.X(dc[0] + 2.15), m.Y(dc[1]) - .1, 'P', .35, 'fill="#e03131" font-weight="700"') + tx(m.X(dc[0] - .7), m.Y(dc[1] - 2.5), 'κόψε τον δίσκο', .3);
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (κύλιση).</b> Κύκλος ακτίνας 8 cm με χαραγές ανά 15° και δίσκος ακτίνας 2 cm με χαραγές ανά 60°. Κόψε τον δίσκο και μια μικρή εγκοπή στο P. Η πλευρά με τους αριθμούς μένει προς τα πάνω. Στο βήμα k η χαραγή του δίσκου που γράφει το k ακουμπά τη χαραγή k του κύκλου.</div>';
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">⚙️ Κύλιση</span>', con:'ky', t:'Από τον δίσκο που κυλά στην εξίσωση', hint:'Ξεκίνα από το κέντρο του δίσκου, μετά βρες πόσο γύρισε ο δίσκος, και μόνο τότε γράψε το P.', s:[
+    ['Το κέντρο του δίσκου απέχει από το O απόσταση a − a/4 = 3a/4, άρα C = ((3a/4) συν t, (3a/4) ημ t).', 'Το κέντρο C χρειάζεται πριν από οτιδήποτε άλλο.'],
+    ['Κύλιση χωρίς ολίσθηση: a · t = (a/4) · φ, άρα ο δίσκος γυρίζει κατά φ = 4t.', 'Η γωνία του δίσκου βγαίνει από την ισότητα των τόξων.'],
+    ['Ο δίσκος γυρίζει αντίθετα από το κέντρο του, άρα η CP σχηματίζει με τον άξονα x γωνία t − 4t = −3t.', 'Για τη διεύθυνση της CP χρειάζεται πρώτα το φ = 4t.'],
+    ['P = C + (a/4)(συν 3t, −ημ 3t): x = (3a/4) συν t + (a/4) συν 3t, y = (3a/4) ημ t − (a/4) ημ 3t.', 'Γράφουμε το P όταν ξέρουμε το C και τη γωνία της CP.'],
+    ['Με συν 3t = 4συν³t − 3συν t και ημ 3t = 3ημ t − 4ημ³t προκύπτει x = a συν³t, y = a ημ³t.', 'Οι τύποι του 3t απλοποιούν τις συντεταγμένες του P.'],
+    ['Άρα x^(2/3) = a^(2/3) συν²t και y^(2/3) = a^(2/3) ημ²t.', 'Υψώνουμε στο 2/3 μόνο όταν έχουμε το a συν³t.'],
+    ['Προσθέτουμε και χρησιμοποιούμε ημ²t + συν²t = 1: x^(2/3) + y^(2/3) = a^(2/3).', 'Η ταυτότητα διώχνει το t στο τέλος.']]},
+  sk:{tag:'<span class="tag sk">🪜 Σκάλα</span>', con:'sk', t:'Πού ακουμπά η σκάλα την καμπύλη', hint:'Γράψε πρώτα τη σκάλα (άκρα, ευθεία), μετά το Q, την απόσταση και τέλος το ίχνος T.', s:[
+    ['Τα άκρα της σκάλας είναι A(a συνθ, 0) και B(0, a ημθ), και AB = a.', 'Η σκάλα περιγράφεται πρώτα από τα άκρα της.'],
+    ['Η ευθεία AB: x/(a συνθ) + y/(a ημθ) = 1, δηλαδή x ημθ + y συνθ − a ημθ συνθ = 0.', 'Η εξίσωση της ευθείας γράφεται από τα άκρα A και B.'],
+    ['Παίρνουμε το Q(a συνθ, a ημθ), την τέταρτη κορυφή του ορθογωνίου OAQB.', 'Το Q ορίζεται από τα A και B, και χρησιμοποιείται για την απόσταση.'],
+    ['Η απόσταση του Q από την AB είναι d = a ημθ συνθ.', 'Για την απόσταση χρειάζονται και η ευθεία και το Q.'],
+    ['Το (ημθ, συνθ) είναι κάθετο στην AB, άρα το ίχνος της κάθετης από το Q είναι T = Q − d · (ημθ, συνθ).', 'Το ίχνος βρίσκεται αφού ξέρουμε το d.'],
+    ['T = (a συν³θ, a ημ³θ): το σημείο όπου η σκάλα ακουμπά την αστροειδή.', 'Η απλοποίηση με 1 − ημ²θ = συν²θ είναι το τελευταίο βήμα.']]},
+  eq:{tag:'<span class="tag ast">Τριγωνομετρία</span>', con:'', t:'Ο τύπος συν 3t = 4συν³t − 3συν t', hint:'Γράψε το 3t ως 2t + t και χρησιμοποίησε τύπους διπλάσιου τόξου. Στο τέλος αντικατέστησε ημ²t = 1 − συν²t.', s:[
+    ['συν 3t = συν(2t + t) = συν 2t · συν t − ημ 2t · ημ t', 'Πρώτα γράφουμε το 3t ως άθροισμα.'],
+    ['= (2συν²t − 1) συν t − 2ημ t συν t · ημ t', 'Μετά αντικαθιστούμε τους τύπους διπλάσιου τόξου.'],
+    ['= 2συν³t − συν t − 2ημ²t συν t', 'Κάνουμε τις πράξεις.'],
+    ['= 2συν³t − συν t − 2(1 − συν²t) συν t', 'Αντικαθιστούμε ημ²t = 1 − συν²t.'],
+    ['= 4συν³t − 3συν t', 'Το τελικό αποτέλεσμα.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  sk:[
+    ['Όταν η σκάλα στρίβει στη γωνία του διαδρόμου, ποια είναι η δυσκολότερη θέση της; Πού ακουμπούν τα άκρα της;', [['τοιχ', 'εξωτερ', 'ακρ']], 'Σωστά: τα άκρα ακουμπούν τους δύο εξωτερικούς τοίχους. Τότε η σκάλα κινείται όπως η σκάλα που γλιστρά στην αποθήκη.', 'Φαντάσου τη σκάλα να στρίβει όσο πιο «κολλητά» γίνεται στους εξωτερικούς τοίχους. Πού είναι τότε τα δύο άκρα της;'],
+    ['Ποιο σημείο κρίνει αν η σκάλα θα κολλήσει; Γράψε μια συνθήκη για αυτό.', [['γωνι', 'Γ', '(p', 'p'], ['αστροειδ', '2/3', 'εξω', 'μεσα']], 'Ακριβώς: η εσωτερική γωνία Γ(p, q) πρέπει να μένει έξω από την αστροειδή: p^(2/3) + q^(2/3) ≥ a^(2/3).', 'Ποιο σημείο του τοίχου μπορεί να χτυπήσει η σκάλα; Είναι μέσα ή έξω από την περιοχή που σαρώνει;'],
+    ['Έλεγξε με αριθμούς για a = 4, p = q = 1,5. Τι βρίσκεις;', [['2,6', '2.6', '2,62', '2.62', 'περνα', 'ναι']], 'Σωστά: 2 · 1,5^(2/3) ≈ 2,62 ≥ 4^(2/3) ≈ 2,52, άρα η σκάλα περνά.', 'Υπολόγισε το 1,5^(2/3) με το κομπιουτεράκι (1,5 ^ (2 ÷ 3)), διπλασίασέ το και σύγκρινε με το 4^(2/3).']
+  ],
+  ky:[
+    ['Πού βρίσκεται το κέντρο C του δίσκου όταν έχει στραφεί κατά t; Πόσο απέχει από το O;', [['3a/4', '3α/4', '3 a/4', 'a-a/4', 'a − a/4', '3']], 'Σωστά: OC = a − a/4 = 3a/4, άρα C = ((3a/4) συν t, (3a/4) ημ t).', 'Ο δίσκος ακουμπά τον κύκλο από μέσα. Πόσο είναι το OC αν η ακτίνα του κύκλου είναι a και του δίσκου a/4;'],
+    ['Πόσο έχει γυρίσει ο δίσκος όταν το κέντρο του έχει στραφεί κατά t; Γιατί;', [['4t', '4 t', '4·t', 'τεσσερ'], ['τοξ', 'ολισθ', 'ισα', 'ίσα']], 'Σωστά: τα τόξα είναι ίσα (a t = (a/4) φ), άρα φ = 4t.', 'Σκέψου ποια τόξα έρχονται σε επαφή καθώς κυλά ο δίσκος. Είναι ίσα;'],
+    ['Γιατί η γωνία της CP είναι −3t και όχι 4t;', [['αντιθετ', 'αντίθετ', 'αρνητ', 't-4t', 't − 4t', '-3t']], 'Πολύ καλά: ο δίσκος γυρίζει αντίθετα από τη φορά του κέντρου, άρα t − 4t = −3t.', 'Κοίτα στο εργαστήριο: προς τα πού γυρίζει ο δίσκος όταν το κέντρο του προχωρά αντίθετα από τους δείκτες του ρολογιού;']
+  ],
+  eq:[
+    ['Από την x = a συν³t, πόσο κάνει το x^(2/3);', [['συν²', 'συν^2', 'συν2', 'cos'], ['a^(2/3)', 'a2/3', 'α^(2/3)', 'a^2/3']], 'Σωστά: x^(2/3) = a^(2/3) συν²t.', 'Πάρε κυβική ρίζα: ∛x = ∛a · συν t. Μετά ύψωσε στο τετράγωνο.'],
+    ['Πώς φεύγει η παράμετρος t;', [['ημ²', 'ημ^2', 'ταυτοτ', 'ημ2', '=1', '= 1']], 'Ακριβώς: ημ²t + συν²t = 1, οπότε x^(2/3) + y^(2/3) = a^(2/3).', 'Έχεις συν²t και ημ²t. Ποια ταυτότητα τα συνδέει;'],
+    ['Πώς ελέγχεις ότι το (−1, 3√3) ανήκει στην αστροειδή με a = 8;', [['∛', 'κυβικ', '1', '3', '4']], 'Σωστά: (∛(−1))² = 1 και (∛(3√3))² = 3, άθροισμα 4 = 8^(2/3).', 'Υπολόγισε τις κυβικές ρίζες και ύψωσέ τες στο τετράγωνο.']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Β΄ Λυκείου που μελετά την αστροειδή (x^(2/3) + y^(2/3) = a^(2/3)): τη σκάλα που γλιστρά και τον δίσκο που κυλά μέσα σε κύκλο.\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω μόνος/η ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω ένα επιχείρημα που έγραψα για το αν μια σκάλα στρίβει σε μια γωνία διαδρόμου. Μην το ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΤο επιχείρημά μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «κάθε σημείο της σκάλας γράφει τόξο κύκλου»]. Βρες αντιπαράδειγμα με συγκεκριμένους αριθμούς. Αν δεν υπάρχει, εξήγησε γιατί ο ισχυρισμός μάλλον στέκει.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που ελέγχει αριθμητικά τον ισχυρισμό σου για πέντε τιμές του θ ή του t, και πες μου τι τιμές να περιμένω. Αν ο έλεγχος αποτύχει, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Κατασκευή στο GeoGebra', 'Γράψε μου εντολές GeoGebra Classic για [π.χ. σκάλα μήκους 4 με τα άκρα στους άξονες, που αφήνει ίχνος]. Εξήγησε σε μία γραμμή τι κάνει κάθε εντολή. Θα τις δοκιμάσω και θα σου πω αν κάτι δεν δούλεψε.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

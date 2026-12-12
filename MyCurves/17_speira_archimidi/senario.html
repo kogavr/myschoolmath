@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Σπείρα του Αρχιμήδη: πόσο χαλί έχει το ρολό;</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#2b5d34; --park:#c2255c;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#1971c2; --ky:#e8590c; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fdf2ea;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Σπείρα του Αρχιμήδη: πόσο χαλί έχει το ρολό;</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ και τη Γ΄ Λυκείου. Ένα τυλιγμένο χαλί, ένα ρολό χαρτί, ένας δίσκος βινυλίου: όλα κρύβουν τη σπείρα r = a + bθ, όπου η απόσταση από το κέντρο μεγαλώνει ίσα με κάθε ίση στροφή. Με αυτήν, χωρίς να ξετυλίξουμε τίποτα, βρίσκουμε μήκη, και ο Αρχιμήδης χώρισε γωνίες.</p>
+    <div class="meta">
+      <span class="chip">Β΄–Γ΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Πολικές · Αριθμητική πρόοδος · Ιστορία</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">🧻 Ρολό</button><button type="button" class="conb" data-c="sk" aria-pressed="true">📐 Δύο κινήσεις</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: φτάνει το χαλί για τον διάδρομο;</h2>
+  <div class="probText">
+  <p>Για την τελετή αποφοίτησης, ο σύλλογος γονέων θέλει να στρώσει κόκκινο χαλί στον διάδρομο του σχολείου, μήκους 22 m. Στην αποθήκη βρίσκουν ένα τυλιγμένο χαλί. Το ρολό έχει διάμετρο 40 cm, και στη μέση υπάρχει ένας χάρτινος σωλήνας διαμέτρου 10 cm. Το χαλί έχει πάχος 0,5 cm.</p>
+  <p>Το ρολό είναι βαρύ, και κανείς δεν θέλει να το ξετυλίξει για να το μετρήσει, και μετά να το ξανατυλίξει. Η Δέσποινα κοιτάζει την άκρη του ρολού: «Είναι μια σπείρα. Κάθε στροφή απέχει από την προηγούμενη όσο το πάχος του χαλιού».</p>
+  <ol>
+    <li>Πόσες στροφές έχει το ρολό;</li>
+    <li>Πόσα μέτρα χαλί υπάρχουν; Φτάνουν για τον διάδρομο;</li>
+    <li>Τι σχήμα έχει ακριβώς η άκρη του ρολού, και πώς σχεδιάζεται;</li>
+  </ol>
+  <p>Η καμπύλη στην άκρη του ρολού είναι η <b>σπείρα του Αρχιμήδη</b>, r = a + bθ: σε κάθε πλήρη στροφή η απόσταση από το κέντρο μεγαλώνει κατά το ίδιο ποσό, 2πb.</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ ή Γ΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί τις πολικές συντεταγμένες, την αριθμητική πρόοδο και το άθροισμά της, το μήκος κύκλου, το εμβαδόν κυκλικού δακτυλίου, την ομαλή κίνηση, και για το ακριβές μήκος ένα ολοκλήρωμα (Γ΄ Λυκείου, προαιρετικά).</td></tr>
+    <tr><th>Η ιδέα</th><td>Ένα πρακτικό ερώτημα (πόσο χαλί έχει ένα ρολό) λύνεται χωρίς ξετύλιγμα, με τρεις τρόπους που συμφωνούν: άθροισμα κύκλων (αριθμητική πρόοδος), εμβαδόν δακτυλίου διά πάχος, και το ακριβές μήκος της σπείρας. Οι μαθητές σχεδιάζουν τη σπείρα ως αποτέλεσμα δύο ομαλών κινήσεων (μια ακτίνα που γυρίζει, ένα σημείο που προχωρά πάνω της), μετρούν στροφές και αποστάσεις, και στο τέλος τη χρησιμοποιούν, όπως ο Αρχιμήδης, για να χωρίσουν μια γωνία σε ίσα μέρη.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από το ρολό και μισές από τις δύο κινήσεις.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Ένα ρολό χαρτί κουζίνας ή υγείας (ή χαρτοταινία), χάρακας, μεζούρα ή σπάγκος, διαβήτης, μοιρογνωμόνιο, τα φύλλα Υ1–Υ3. Προαιρετικά, ένας παλιός δίσκος βινυλίου.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Σπείρα, Ρολό, Δύο κινήσεις, Διαίρεση γωνίας), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να περιγράφουν τη σπείρα του Αρχιμήδη ως ίχνος δύο ομαλών κινήσεων και να τη σχεδιάζουν σε πολικό πλέγμα·</li>
+    <li>να εξηγούν γιατί οι διαδοχικές στροφές απέχουν πάντα 2πb, και να συνδέουν το b με το πάχος ενός τυλιγμένου υλικού·</li>
+    <li>να υπολογίζουν το μήκος ενός ρολού με τρεις τρόπους (άθροισμα κύκλων, εμβαδόν διά πάχος, ακριβές μήκος) και να συγκρίνουν·</li>
+    <li>να χωρίζουν μια γωνία σε ίσα μέρη με τη σπείρα, όπως ο Αρχιμήδης·</li>
+    <li>να διηγούνται την ιστορία της καμπύλης και να ελέγχουν επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Πολικές συντεταγμένες, ακτίνια, μήκος κύκλου και εμβαδόν κυκλικού δίσκου, αριθμητική πρόοδος και άθροισμα n όρων, διαίρεση τμήματος σε ίσα μέρη.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Το βαρύ ρολό που κανείς δεν θέλει να ξετυλίξει δίνει πραγματικό κίνητρο για μοντελοποίηση. Η μετάφρασή του σε «στροφές που απέχουν όσο το πάχος» είναι η οριζόντια μαθηματικοποίηση. Η εξίσωση r = a + bθ, το άθροισμα της προόδου και το ακριβές μήκος είναι η κάθετη.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> το ρολό χαρτί, ο σπάγκος πάνω στη σπείρα, ο χάρακας που γυρίζει. <i>Εικονική:</i> η άκρη του ρολού, το πολικό πλέγμα, οι ομόκεντροι κύκλοι. <i>Συμβολική:</i> r = a + bθ, 2πb, π(R² − r₀²)/t.</div>
+  </div>
+  <div class="box"><b>Τρεις δρόμοι, ένα αποτέλεσμα.</b> Το ότι οι κύκλοι, το εμβαδόν και το ακριβές μήκος δίνουν σχεδόν τον ίδιο αριθμό (23,56 m) δεν είναι σύμπτωση: οι μαθητές βλέπουν γιατί, και πότε η προσέγγιση είναι αρκετή.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(25΄)</td><td>Το χαλί: στροφές, πρώτη εκτίμηση του μήκους. Το πρότυπο (Υ1).</td><td>Ενεργητική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Μέτρηση στροφών και μήκους με σπάγκο (Υ2) ή σχεδίαση με δύο κινήσεις (Υ3). Η σταθερή απόσταση. Η γωνία της εφαπτομένης.</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(30΄)</td><td>Σπείρες με κάθε a, b, το ρολό, οι δύο κινήσεις, η διαίρεση γωνίας.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Η εξίσωση, η σταθερή απόσταση, τα τρία μήκη, η τριχοτόμηση του Αρχιμήδη, το εμβαδόν της πρώτης στροφής. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Ο δίσκος βινυλίου, τα εκκεντροφόρα, η σπείρα και τα κλασικά προβλήματα.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Επιχείρημα προς τον σύλλογο γονέων, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Ρολό ή δύο κινήσεις;</b> Τα κουμπιά «🧻 Ρολό» και «📐 Δύο κινήσεις» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, το πρότυπο, η σταθερή απόσταση, οι εξισώσεις και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί οι στροφές είναι 30;» Μετά τη φάση Β: «Πόσο απέχουν δύο διαδοχικές στροφές, και γιατί;» Μετά τη φάση Δ: «Γιατί τα τρία μήκη συμφωνούν;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>Μετρούν τις στροφές με τη διάμετρο: (40 − 10)/0,5 = 60.</td><td>Κάθε στροφή προσθέτει ένα πάχος <i>σε κάθε πλευρά</i>· μετράμε την ακτίνα: (20 − 5)/0,5 = 30.</td></tr>
+    <tr><td>Υπολογίζουν το μήκος με την εξωτερική ακτίνα για όλες τις στροφές.</td><td>Οι στροφές μεγαλώνουν σιγά-σιγά· χρησιμοποιούμε τη μέση ακτίνα, ή το άθροισμα της αριθμητικής προόδου.</td></tr>
+    <tr><td>Συγχέουν το b με το πάχος.</td><td>Το πάχος είναι η αύξηση σε μια ολόκληρη στροφή (2π rad): t = 2πb.</td></tr>
+    <tr><td>«Όλες οι σπείρες είναι ίδιες.»</td><td>Το κέλυφος του ναυτίλου είναι λογαριθμική σπείρα: εκεί οι στροφές απέχουν όλο και περισσότερο.</td></tr>
+    <tr><td>Κομπιουτεράκι σε μοίρες ενώ το θ είναι σε ακτίνια.</td><td>Στο r = a + bθ το θ είναι σε ακτίνια· μία στροφή είναι 2π ≈ 6,28.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Φέρτε ένα ρολό χαρτί κουζίνας: οι μαθητές μπορούν να μετρήσουν διάμετρο, πυρήνα και πάχος (με τη μέθοδο «μέτρα 10 φύλλα μαζί»), και να ελέγξουν με το μήκος που γράφει η συσκευασία.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: πόσο χαλί έχει το ρολό;</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Το ρολό του χαλιού</h3>
+    <p>Πρώτα δοκίμασε: κοίτα την άκρη ενός ρολού χαρτί κουζίνας ή μιας χαρτοταινίας. Σχεδίασε τι βλέπεις. Είναι κύκλοι ή κάτι άλλο; …………</p>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+    <div data-q="m3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Α2. Το πρότυπο</h3>
+    <p>Στο φύλλο Υ1 είναι τυπωμένη μια σπείρα του Αρχιμήδη, r = 0,5 + θ/(2π) cm, με επτά στροφές, και ο άξονας Ox με υποδιαιρέσεις.</p>
+    <div data-q="m4"></div>
+    <div data-q="m5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">🧻 Ρολό</span>Β1. Μετρώ στροφές και μήκη</h3>
+    <p>Στο φύλλο Υ2 υπάρχει η σπείρα r = 0,5 + 0,5 · θ/(2π) cm με 12 στροφές: ένα «ρολό» με πάχος 0,5 cm.</p>
+    <ol>
+      <li>Μέτρησε πάνω στον θετικό ημιάξονα Ox την ακτίνα κάθε στροφής. Συμπλήρωσε τον πίνακα του Υ2.</li>
+      <li>Βάλε έναν σπάγκο πάνω στην πρώτη στροφή και μέτρησε το μήκος της.</li>
+      <li>Υπολόγισε το μήκος όλων των στροφών, θεωρώντας κάθε στροφή κύκλο με τη μέση ακτίνα της.</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">📐 Δύο κινήσεις</span>Β2. Ο χάρακας που γυρίζει</h3>
+    <p>Ο Αρχιμήδης ορίζει τη σπείρα έτσι: μια ημιευθεία γυρίζει ομαλά γύρω από την άκρη της, και ένα σημείο κινείται πάνω της ομαλά, ξεκινώντας από την άκρη. Στο φύλλο Υ3 υπάρχει πολικό πλέγμα με ακτίνες ανά 30° και κύκλους ανά 0,5 cm.</p>
+    <ol>
+      <li>Σε κάθε «βήμα» ο χάρακας γυρίζει 30° και το σημείο προχωρά 0,5 cm. Σημείωσε τα σημεία για 18 βήματα.</li>
+      <li>Ένωσέ τα με μια ομαλή καμπύλη.</li>
+      <li>Μέτρησε πόσο απέχουν οι δύο στροφές πάνω στην ίδια ακτίνα.</li>
+    </ol>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Σταθερή απόσταση</h3>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Πώς τέμνει η σπείρα τις ακτίνες;</h3>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο της σπείρας του Αρχιμήδη">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο της σπείρας του Αρχιμήδη"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Σπείρες με κάθε a και b</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">🧻 Ρολό</span>Γ4. Τρεις τρόποι για το μήκος</h3>
+    <div data-q="g4"></div>
+    <table class="ws-tab"><tr><th>Τρόπος</th><th>Μήκος (m)</th></tr><tr><td>άθροισμα κύκλων</td><td></td></tr><tr><td>εμβαδόν δακτυλίου / πάχος</td><td></td></tr><tr><td>ακριβές μήκος σπείρας</td><td></td></tr></table>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">📐 Δύο κινήσεις</span>Γ5. Η γωνία της εφαπτομένης</h3>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Αρχιμήδης</span>Γ6–Γ7. Διαίρεση γωνίας</h3>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ1. Η εξίσωση και η σταθερή απόσταση</h3>
+    <p>Αν η ημιευθεία γυρίζει με γωνιακή ταχύτητα ω και το σημείο προχωρά με ταχύτητα v, τη στιγμή t είναι θ = ωt και r = a + vt. Βγάζοντας το t:</p>
+    <div class="eqn">r = a + bθ, &nbsp; b = v/ω</div>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <div data-q="d3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Δ2. Το μήκος του ρολού και η τριχοτόμηση <span class="lv E">Ε</span></h3>
+    <p>Αν το ρολό έχει πυρήνα ακτίνας r₀, εξωτερική ακτίνα R και πάχος t, οι στροφές είναι N = (R − r₀)/t, και οι ακτίνες τους σχηματίζουν αριθμητική πρόοδο. Έτσι το μήκος είναι περίπου N · 2π · (R + r₀)/2 = π(R² − r₀²)/t: το εμβαδόν του δακτυλίου διά το πάχος.</p>
+    <p>Για την τριχοτόμηση, ο Αρχιμήδης παίρνει τη σπείρα r = bθ. Αν η πλευρά της γωνίας φ τέμνει τη σπείρα στο P, τότε OP = bφ. Χωρίζουμε το OP σε τρία, και ο κύκλος ακτίνας OP/3 τέμνει τη σπείρα στο σημείο με γωνία φ/3.</p>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+    <div data-q="d6"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Ο δίσκος βινυλίου</h3>
+    <p>Ένας δίσκος βινυλίου γυρίζει με 33⅓ στροφές το λεπτό. Η βελόνα ξεκινά σε ακτίνα 14,6 cm και τελειώνει σε ακτίνα 6 cm, και κάθε πλευρά παίζει 20 λεπτά. Το αυλάκι είναι μια σπείρα.</p>
+    <div data-q="e1"></div>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Ιστορία</span>Ε2. Η σπείρα και τα κλασικά προβλήματα <span class="lv E">Ε</span></h3>
+    <div data-q="e3"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Γράψε σε 3 ή 4 προτάσεις στον σύλλογο γονέων πόσα μέτρα χαλί έχει το ρολό, πώς το βρήκες χωρίς να το ξετυλίξεις, και πόσο σίγουρος/η είσαι για το αποτέλεσμα. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="ky">Το μήκος του ρολού</option><option value="sk">Η σπείρα από δύο κινήσεις</option><option value="eq">Η τριχοτόμηση του Αρχιμήδη</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Στη σπείρα r = a + bθ, δύο διαδοχικές στροφές απέχουν πάντα 2πb. Το κέλυφος του ναυτίλου είναι σπείρα του Αρχιμήδη. Με τη σπείρα του Αρχιμήδη μπορούμε να χωρίσουμε οποιαδήποτε γωνία σε όσα ίσα μέρη θέλουμε. Η γωνία ανάμεσα στην εφαπτομένη και στην ακτίνα είναι η ίδια σε όλα τα σημεία.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος έλεγχος στηρίζει κάθε ισχυρισμό σου;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές το σχέδιό σου στο Α1. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>περιγράψω τη σπείρα του Αρχιμήδη ως ίχνος δύο κινήσεων</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω γιατί οι στροφές απέχουν πάντα 2πb</td><td></td><td></td><td></td></tr>
+    <tr><td>υπολογίσω το μήκος ενός ρολού με δύο τρόπους</td><td></td><td></td><td></td></tr>
+    <tr><td>χωρίσω μια γωνία σε ίσα μέρη με τη σπείρα</td><td></td><td></td><td></td></tr>
+    <tr><td>διακρίνω τη σπείρα του Αρχιμήδη από τη λογαριθμική</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+  <div class="sheet" id="sheetY3" data-con="sk"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Στροφές: (20 − 5)/0,5 = 30. Μήκος με μέση ακτίνα 12,5 cm: 30 · 2π · 12,5 ≈ 2356 cm ≈ 23,56 m. Φτάνει, και περισσεύει περίπου 1,5 m.</li>
+      <li><b>Α2.</b> Στο Υ1 οι στροφές απέχουν 1 cm. Η σπείρα του Αρχιμήδη έχει ίσες αποστάσεις ανάμεσα στις στροφές.</li>
+      <li data-con="ky"><b>Β1.</b> Ακτίνες στον Ox: 0,5 · 1 · 1,5 · … · 6,5 cm (μετά από 6 στροφές: 3,5 cm). Πρώτη στροφή ≈ 2π · 0,75 ≈ 4,7 cm. Όλες μαζί: 2π · 42 ≈ 264 cm.</li>
+      <li data-con="sk"><b>Β2.</b> Μετά από 12 βήματα r = 6 cm. b = 0,5/(π/6) ≈ 0,955 cm ανά ακτίνιο. Οι στροφές απέχουν 6 cm.</li>
+      <li><b>Β3.</b> Απόσταση στροφών 2πb = 6 cm για το Υ3. Είναι σταθερή γιατί r(θ + 2π) − r(θ) = 2πb.</li>
+      <li><b>Β4.</b> Η γωνία με την ακτίνα πλησιάζει τις 90° (εφψ = r/b), γι’ αυτό οι εξωτερικές στροφές μοιάζουν με κύκλους.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> a = 0, b = 1: r(2π) ≈ 6,28. b = 0,5: απόσταση π ≈ 3,14. Το a είναι η αρχική απόσταση (ο πυρήνας) και δεν αλλάζει την απόσταση των στροφών.</li>
+      <li data-con="ky"><b>Γ4.</b> Άθροισμα κύκλων 23,562 m, εμβαδόν/πάχος 23,562 m, ακριβές μήκος 23,562 m (διαφορά κάτω από 1 mm).</li>
+      <li data-con="sk"><b>Γ5.</b> a = 0, b = 1, θ = 360°: εφψ = 2π, ψ ≈ 81°.</li>
+      <li><b>Γ6–Γ7.</b> φ = 60°, b = 1: OP = π/3 ≈ 1,047, κύκλος ακτίνας ≈ 0,35, γωνία 20°.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>r = 2 + θ στο θ = π/2: y = r ≈ 3,57. Παραμετρικά: x = (a + bθ)συνθ, y = (a + bθ)ημθ. Για r = 1 + 0,25θ η απόσταση των στροφών είναι π/2 ≈ 1,57. Η τριχοτόμηση δουλεύει γιατί στην r = bθ το r είναι ανάλογο του θ. Μήκος χαλιού: π(400 − 25)/0,5 ≈ 2356 cm. Εμβαδόν πρώτης στροφής για b = 1/(2π): π/3 ≈ 1,05. Γενικά, ½ ∫₀^{2π} b²θ² dθ = (4/3)π³b², που είναι το 1/3 του π(2πb)².</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> Δίσκος βινυλίου: 33⅓ · 20 ≈ 667 στροφές, απόσταση αυλακιών ≈ 0,13 mm, μήκος ≈ 667 · 2π · 10,3 cm ≈ 431 m.</li>
+      <li><b>Ε2.</b> Όχι· η σπείρα είναι πρόσθετο εργαλείο πέρα από κανόνα και διαβήτη.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό επιχείρημα: η άκρη του ρολού είναι σπείρα του Αρχιμήδη, γιατί κάθε στροφή απέχει από την προηγούμενη όσο το πάχος του χαλιού, 0,5 cm. Από τον πυρήνα (ακτίνα 5 cm) ως την άκρη (20 cm) χωράνε 30 στροφές. Αν θεωρήσουμε κάθε στροφή κύκλο, οι ακτίνες τους είναι αριθμητική πρόοδος με μέση τιμή 12,5 cm, άρα το μήκος είναι 30 · 2π · 12,5 ≈ 2356 cm ≈ 23,6 m. Το ίδιο δίνει και το εμβαδόν του δακτυλίου διά το πάχος, και το ακριβές μήκος της σπείρας διαφέρει λιγότερο από 1 mm. Το χαλί φτάνει για τους 22 m, με περιθώριο περίπου 1,5 m· το μόνο που μπορεί να μας ξεγελάσει είναι αν το πάχος δεν είναι ακριβώς 0,5 cm.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: σωστή. 2η: λάθος (λογαριθμική). 3η: σωστή. 4η: λάθος.</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Ομόκεντροι κύκλοι.</b> Ξεκινάμε με 30 ομόκεντρους κύκλους ως μοντέλο του ρολού, και μόνο μετά περνάμε στη σπείρα.</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο το ρολό (κουμπί «🧻 Ρολό»).</li>
+    <li><b>Σκονάκι.</b> Άθροισμα αριθμητικής προόδου: πλήθος × (πρώτος + τελευταίος)/2 · μήκος κύκλου 2πr · εμβαδόν δακτυλίου π(R² − r²) · 2π rad = 360°.</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Ακριβές μήκος.</b> Για r = bθ, το μήκος από 0 ως θ είναι (b/2)[θ√(1 + θ²) + ln(θ + √(1 + θ²))]. Ελέγξτε με το εργαστήριο.</li>
+    <li><b>Ο τετραγωνισμός του Αρχιμήδη.</b> Στο τέλος της πρώτης στροφής (σημείο P), η εφαπτομένη τέμνει την κάθετη στην OP σε σημείο T, και το OT ισούται με την περιφέρεια του κύκλου ακτίνας OP. Σε συνδυασμό με το «Κύκλου μέτρησις», δίνει τον τετραγωνισμό.</li>
+    <li><b>Λογαριθμική σπείρα.</b> Συγκρίνετε με την r = e^(kθ): εκεί η γωνία με την ακτίνα είναι σταθερή, και οι στροφές μεγαλώνουν γεωμετρικά.</li>
+    <li><b>Το εκκεντροφόρο.</b> Ένας δίσκος με περίγραμμα σπείρας του Αρχιμήδη, που γυρίζει ομαλά, σπρώχνει ένα έμβολο με σταθερή ταχύτητα. Εξηγήστε γιατί.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Μετρήστε ένα ρολό χαρτί κουζίνας (διάμετροι, πάχος με 10 φύλλα μαζί) και ελέγξτε το μήκος που γράφει η συσκευασία.</li>
+    <li>Ψάξτε σπείρες γύρω σας: ελατήρια ρολογιών, φιδάκια για τα κουνούπια, τυλιγμένα σχοινιά, δίσκοι βινυλίου. Ποιες είναι του Αρχιμήδη και ποιες λογαριθμικές;</li>
+    <li>Φτιάξτε στο Scratch έναν «χάρακα που γυρίζει» και σχεδιάστε σπείρες με διαφορετικά a, b.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με τη σπείρα του Αρχιμήδη</th></tr>
+    <tr><td><b>Καθημερινή ζωή</b></td><td>Ρολά χαρτιού, χαλιά, ταινίες, λάστιχα ποτίσματος, φιδάκια για τα κουνούπια, δίσκοι βινυλίου.</td></tr>
+    <tr><td><b>Τεχνολογία</b></td><td>Εκκεντροφόρα που μετατρέπουν ομαλή περιστροφή σε ομαλή ευθύγραμμη κίνηση, σπειροειδή ελατήρια, αντλίες και συμπιεστές με σπείρες.</td></tr>
+    <tr><td><b>Φυσική</b></td><td>Σύνθεση ομαλής περιστροφής και ομαλής μετατόπισης, γωνιακή ταχύτητα.</td></tr>
+    <tr><td><b>Μαθηματικά</b></td><td>Πολικές συντεταγμένες, αριθμητική πρόοδος, εμβαδόν δακτυλίου, μήκος καμπύλης, τα κλασικά προβλήματα.</td></tr>
+    <tr><td><b>Ιστορία</b></td><td>Ο Κόνων από τη Σάμο, ο Αρχιμήδης, το «Περί ελίκων».</td></tr>
+  </table>
+  <h3>Β.1 Python</h3>
+  <pre>import math
+
+r0, R, t = 5, 20, 0.5          # cm
+N = (R - r0) / t
+b = t / (2 * math.pi)
+
+circles = N * 2 * math.pi * (r0 + R) / 2
+area = math.pi * (R*R - r0*r0) / t
+# ακριβές μήκος με πολλά μικρά τμήματα
+M = 200000
+pts = [((r0 + b*th) * math.cos(th), (r0 + b*th) * math.sin(th))
+       for th in (2*math.pi*N*i/M for i in range(M + 1))]
+exact = sum(math.dist(pts[i], pts[i+1]) for i in range(M))
+print(N, round(circles/100, 4), round(area/100, 4), round(exact/100, 4))
+
+# Τριχοτόμηση με τη σπείρα r = θ
+phi = math.radians(75)
+print(math.degrees(phi / 3))   # ο κύκλος ακτίνας phi/3 τέμνει τη σπείρα στις 25°</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Κόνων από τη Σάμο</b><br>3ος αι. π.Χ.</td><td>Φίλος του Αρχιμήδη, μελέτησε πρώτος τη σπείρα.</td></tr>
+    <tr><td><b>Αρχιμήδης</b><br>περίπου 225 π.Χ.</td><td>Στο «Περί ελίκων» ορίζει τη σπείρα ως ίχνος σημείου που κινείται ομαλά πάνω σε ημιευθεία που γυρίζει ομαλά. Βρίσκει εφαπτόμενες και εμβαδά, και τη χρησιμοποιεί για να τετραγωνίσει τον κύκλο και να τριχοτομήσει τη γωνία. Το έργο ξεκινά με μήνυμα προς τον Δοσίθεο, όπου θρηνεί τον θάνατο του Κόνωνα.</td></tr>
+    <tr><td><b>Σύγχρονη τεχνολογία</b></td><td>Η σπείρα χρησιμοποιείται ως εκκεντροφόρο, που μετατρέπει ομαλή περιστροφή σε ομαλή ευθύγραμμη κίνηση.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Συγκρίνετε τους τρεις τρόπους τριχοτόμησης που είδαμε στη συλλογή: κογχοειδής, τετραγωνίζουσα, σπείρα. Ποιος είναι ο πιο απλός;</li>
+    <li>Ψάξτε τι άλλο έγραψε ο Αρχιμήδης για τους κύκλους και τις σφαίρες.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Η σπείρα</h3>
+  <pre>a = Slider(0, 3, 0.1)
+b = Slider(0.1, 1, 0.05)
+n = Slider(1, 8, 1)
+Curve((a + b t) cos(t), (a + b t) sin(t), t, 0, 2π n)
+Sequence((a + 2π b k, 0), k, 0, n)</pre>
+  <div data-con="ky">
+  <h3><span class="tag ky">🧻 Ρολό</span></h3>
+  <pre>r_0 = 5
+τ = 0.5
+N = 30
+c = Curve((r_0 + τ / (2π) t) cos(t), (r_0 + τ / (2π) t) sin(t), t, 0, 2π N)
+Length(c, 0, 2π N)
+π (( r_0 + N τ)^2 - r_0^2) / τ</pre>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">📐 Δύο κινήσεις</span></h3>
+  <pre>θ = Slider(0, 4π, 0.01)
+ημιευθεία = Ray((0, 0), (cos(θ), sin(θ)))
+P = ((a + b θ) cos(θ), (a + b θ) sin(θ))
+SetTrace(P, true)</pre>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Σπείρα του Αρχιμήδη: πόσο χαλί έχει το ρολό; · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Πόσες στροφές έχει το ρολό του χαλιού (πυρήνας ακτίνας 5 cm, εξωτερική ακτίνα 20 cm, πάχος 0,5 cm);', type:'num', ans:30, tol:.01, unit:'',
+   ok:'Σωστά: (20 − 5)/0,5 = 30 στροφές.', fb:[[v=>v===60, 'Μέτρησες με τις διαμέτρους. Κάθε στροφή μεγαλώνει την ακτίνα κατά ένα πάχος, όχι τη διάμετρο.'], [v=>v===40, 'Αυτό είναι το 20/0,5. Αφαίρεσε πρώτα τον πυρήνα.']], no:'Πόσα πάχη χωράνε από τον πυρήνα ως την άκρη, κατά μήκος μιας ακτίνας;', help:['Από ακτίνα 5 σε ακτίνα 20 cm.', '15 cm.', '15 : 0,5.'], sol:'30'},
+ m2:{lv:'Μ', q:'Αν κάθε στροφή ήταν κύκλος με ακτίνα όσο η μέση ακτίνα του ρολού (12,5 cm), πόσα μέτρα χαλί θα είχαμε; (δύο δεκαδικά)', type:'num', ans:23.562, tol:.05, unit:'m',
+   ok:'Σωστά: 30 · 2π · 12,5 ≈ 2356 cm ≈ 23,56 m.', fb:[[v=>Math.abs(v-37.7)<.1, 'Χρησιμοποίησες την εξωτερική ακτίνα για όλες τις στροφές. Οι εσωτερικές είναι μικρότερες.'], [v=>Math.abs(v-2356.2)<5, 'Αυτό είναι σε cm. Μετάτρεψε σε m.']], no:'Στροφές × μήκος μιας στροφής μέσης ακτίνας.', help:['Μέση ακτίνα (5 + 20)/2 = 12,5 cm.', 'Μια στροφή: 2π · 12,5 ≈ 78,5 cm.', '30 · 78,5 cm.'], sol:'≈ 23,56 m'},
+ m3:{lv:'Β', q:'Φτάνει το χαλί για τον διάδρομο των 22 m;', type:'choice', opts:[
+     T('Ναι, περισσεύει περίπου 1,5 m', 1, 'Σωστά: 23,56 − 22 ≈ 1,56 m. Ακόμα κι αν η εκτίμηση έχει μικρό σφάλμα, το περιθώριο είναι αρκετό.'),
+     T('Όχι, λείπουν περίπου 14 m', 0, 'Αυτό θα έβγαινε με λάθος υπολογισμό. Ξαναδές το Α1.'),
+     T('Δεν μπορούμε να ξέρουμε χωρίς να το ξετυλίξουμε', 0, 'Μπορούμε: οι στροφές και οι ακτίνες τους δίνουν το μήκος.')],
+   help:['Πόσα m βρήκες;', 'Σύγκρινε με 22.', 'Περισσεύει;'], sol:'Ναι'},
+ m4:{lv:'Β', q:'Στο Υ1, πόσο απέχουν δύο διαδοχικές στροφές, μετρημένες πάνω στον θετικό ημιάξονα Ox; (cm)', type:'num', ans:1, tol:.1, unit:'cm',
+   ok:'Σωστά: 1 cm, σε κάθε ζευγάρι στροφών. Είναι 2πb, με b = 1/(2π).', fb:[[v=>Math.abs(v-.5)<.05, 'Αυτή είναι η αρχική ακτίνα a. Μέτρα από στροφή σε στροφή.']], no:'Μέτρα πάνω στον Ox από μία στροφή στην επόμενη.', help:['Τα σημεία τομής με τον Ox είναι 0,5 · 1,5 · 2,5 …', 'Η διαφορά τους.', '1 cm.'], sol:'1 cm'},
+ m5:{lv:'Μ', q:'Τι ξεχωρίζει τη σπείρα του Αρχιμήδη;', type:'choice', opts:[
+     T('Οι διαδοχικές στροφές απέχουν πάντα το ίδιο', 1, 'Σωστά: η ακτίνα αυξάνεται κατά 2πb σε κάθε στροφή, όπως οι όροι μιας αριθμητικής προόδου.'),
+     T('Οι στροφές απέχουν όλο και περισσότερο', 0, 'Αυτό γίνεται στη λογαριθμική σπείρα (π.χ. ναυτίλος), όχι στου Αρχιμήδη.'),
+     T('Είναι ομόκεντροι κύκλοι', 0, 'Οι ομόκεντροι κύκλοι δεν ενώνονται. Η σπείρα είναι μία συνεχής γραμμή.')],
+   help:['Μέτρα στο Υ1 τις αποστάσεις.', 'Είναι ίδιες;', 'Ναι.'], sol:'Ίσες αποστάσεις'},
+
+ c1:{lv:'Β', q:'Στο Υ2 (r = 0,5 + 0,5 · θ/(2π) cm), ποια είναι η ακτίνα στον Ox μετά από 6 πλήρεις στροφές; (cm)', type:'num', ans:3.5, tol:.1, unit:'cm',
+   ok:'Σωστά: 0,5 + 6 · 0,5 = 3,5 cm.', fb:[[v=>Math.abs(v-3)<.1, 'Ξέχασες την αρχική ακτίνα 0,5.']], no:'Αρχική ακτίνα + 6 φορές το πάχος.', help:['a = 0,5.', 'Κάθε στροφή +0,5.', '0,5 + 3.'], sol:'3,5 cm'},
+ c2:{lv:'Β', q:'Πόσο μήκος έχει η πρώτη στροφή (από ακτίνα 0,5 ως 1 cm); Μέτρησέ το με σπάγκο. (cm, ένα δεκαδικό)', type:'num', ans:4.75, tol:.35, unit:'cm',
+   ok:'Σωστά: περίπου 4,7 cm, δηλαδή σχεδόν 2π · 0,75 (κύκλος με τη μέση ακτίνα).', fb:[[v=>Math.abs(v-6.28)<.3, 'Αυτός είναι κύκλος ακτίνας 1 cm. Η στροφή ξεκινά από ακτίνα 0,5.']], no:'Βάλε τον σπάγκο προσεκτικά πάνω στη γραμμή.', help:['Η μέση ακτίνα είναι 0,75 cm.', 'Κύκλος 2π · 0,75.', '≈ 4,7.'], sol:'≈ 4,7 cm'},
+ c3:{lv:'Μ', q:'Με «κύκλους μέσης ακτίνας», πόσο μήκος έχουν και οι 12 στροφές; (cm, ακέραιος)', type:'num', ans:263.9, tol:3, unit:'cm',
+   ok:'Σωστά: οι μέσες ακτίνες 0,75, 1,25, …, 6,25 έχουν άθροισμα 12 · 3,5 = 42, άρα 2π · 42 ≈ 264 cm.', fb:[[v=>Math.abs(v-245)<3, 'Πήρες τις αρχικές ακτίνες κάθε στροφής. Πάρε τις μέσες.']], no:'Άθροισμα αριθμητικής προόδου: πλήθος × μέσος όρος.', help:['Μέσες ακτίνες: 0,75, 1,25, …, 6,25.', 'Άθροισμα: 12 · (0,75 + 6,25)/2 = 42.', '2π · 42.'], sol:'≈ 264 cm'},
+ n1:{lv:'Β', q:'Στο Υ3, μετά από 12 βήματα (μία ολόκληρη στροφή του χάρακα), πόσο απέχει το σημείο από το κέντρο; (cm)', type:'num', ans:6, tol:.05, unit:'cm',
+   ok:'Σωστά: 12 · 0,5 = 6 cm. Αυτή είναι και η απόσταση ανάμεσα σε δύο στροφές.', fb:[[v=>Math.abs(v-.5)<.05, 'Αυτό είναι ένα βήμα. Σε 12 βήματα;']], no:'0,5 cm σε κάθε βήμα.', help:['12 βήματα.', '0,5 cm το καθένα.', '12 · 0,5.'], sol:'6 cm'},
+ n2:{lv:'Μ', q:'Πόσο είναι το b (cm ανά ακτίνιο) για τη σπείρα του Υ3; (δύο δεκαδικά)', type:'num', ans:.9549, tol:.01, unit:'cm',
+   ok:'Σωστά: 0,5 cm ανά 30° = 0,5/(π/6) ≈ 0,95 cm ανά ακτίνιο.', fb:[[v=>Math.abs(v-.5)<.01, 'Αυτό είναι ανά 30°, όχι ανά ακτίνιο.'], [v=>Math.abs(v-6)<.01, 'Αυτό είναι ανά στροφή (2π).']], no:'b = (αύξηση του r) / (γωνία σε ακτίνια).', help:['30° = π/6 ≈ 0,5236 rad.', '0,5 / 0,5236.', '≈ 0,95.'], sol:'≈ 0,95'},
+ k1:{lv:'Β', q:'Για τη σπείρα του Υ3 (b ≈ 0,955 cm/rad), πόσο απέχουν δύο διαδοχικές στροφές; (cm, ένα δεκαδικό)', type:'num', ans:6, tol:.05, unit:'cm',
+   ok:'Σωστά: 2πb = 2π · 0,955 = 6 cm.', fb:[], no:'Απόσταση στροφών = 2πb.', help:['Μία στροφή = 2π rad.', 'Η ακτίνα μεγαλώνει b ανά rad.', '2π · 0,955.'], sol:'6 cm'},
+ k2:{lv:'Μ', q:'Γιατί η απόσταση των στροφών είναι η ίδια παντού;', type:'choice', opts:[
+     T('Γιατί r(θ + 2π) − r(θ) = 2πb, που δεν εξαρτάται από το θ', 1, 'Σωστά: η αύξηση σε μία στροφή είναι πάντα η ίδια, όπως η διαφορά μιας αριθμητικής προόδου.'),
+     T('Γιατί η σπείρα είναι κύκλος', 0, 'Ο κύκλος έχει σταθερό r. Εδώ το r μεγαλώνει.'),
+     T('Γιατί το b είναι μικρό', 0, 'Για κάθε b, η απόσταση είναι σταθερή (2πb), μεγάλη ή μικρή.')],
+   help:['Υπολόγισε r(θ + 2π).', 'a + b(θ + 2π).', 'Αφαίρεσε r(θ).'], sol:'r(θ + 2π) − r(θ) = 2πb'},
+ f1:{lv:'Ε', q:'Τι γωνία σχηματίζει η σπείρα με την ακτίνα OP, όσο απομακρυνόμαστε από το κέντρο;', type:'choice', opts:[
+     T('Πλησιάζει τις 90°: μακριά από το κέντρο οι στροφές μοιάζουν όλο και περισσότερο με κύκλους', 1, 'Σωστά: εφψ = r/b μεγαλώνει με το r. Γι’ αυτό το εξωτερικό ενός ρολού μοιάζει με ομόκεντρους κύκλους.'),
+     T('Μένει σταθερή', 0, 'Αυτό ισχύει στη λογαριθμική σπείρα, όχι σε αυτήν.'),
+     T('Πλησιάζει τις 0°', 0, 'Τότε η καμπύλη θα έφευγε κατά μήκος της ακτίνας. Κοίτα το Υ1: στα εξωτερικά σχεδόν «γυρίζει» γύρω-γύρω.')],
+   help:['Κοίτα τις εξωτερικές στροφές στο Υ1.', 'Μοιάζουν με κύκλους;', 'Ο κύκλος τέμνει τις ακτίνες κάθετα.'], sol:'Πλησιάζει τις 90°'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Σπείρα» με a = 0 και b = 1: πόσο είναι το r μετά από μία στροφή (θ = 2π); (δύο δεκαδικά)', type:'num', ans:6.2832, tol:.01, unit:'',
+   ok:'Σωστά: r = 2π ≈ 6,28.', fb:[[v=>Math.abs(v-360)<1, 'Το θ είναι σε ακτίνια: 2π, όχι 360.']], no:'r = bθ με θ = 2π.', help:['θ = 2π ≈ 6,283.', 'r = 1 · θ.', '6,28.'], sol:'2π ≈ 6,28'},
+ g2:{lv:'Β', q:'Με b = 0,5, πόσο απέχουν δύο διαδοχικές στροφές; (δύο δεκαδικά)', type:'num', ans:3.1416, tol:.01, unit:'',
+   ok:'Σωστά: 2π · 0,5 = π ≈ 3,14.', fb:[[v=>Math.abs(v-.5)<.01, 'Αυτό είναι το b. Η απόσταση είναι 2πb.']], no:'2πb.', help:['2π · 0,5.', '= π.', '3,14.'], sol:'π ≈ 3,14'},
+ g3:{lv:'Μ', q:'Τι κάνει το a στη σπείρα r = a + bθ;', type:'choice', opts:[
+     T('Είναι η απόσταση από το κέντρο στην αρχή (θ = 0), δηλαδή ο «πυρήνας» του ρολού', 1, 'Σωστά. Δεν αλλάζει την απόσταση των στροφών.'),
+     T('Είναι η απόσταση των στροφών', 0, 'Η απόσταση των στροφών είναι 2πb· το a δεν την αλλάζει.'),
+     T('Αλλάζει τη φορά περιστροφής', 0, 'Τη φορά την αλλάζει το πρόσημο του b.')],
+   help:['Βάλε θ = 0.', 'r = a.', 'Η αρχή της σπείρας.'], sol:'Η αρχική απόσταση'},
+ g4:{lv:'Μ', q:'Στην καρτέλα «Ρολό» (r₀ = 5, t = 0,5, N = 30): πόσο είναι το ακριβές μήκος της σπείρας; (m, δύο δεκαδικά)', type:'num', ans:23.562, tol:.05, unit:'m',
+   ok:'Σωστά: ≈ 23,56 m. Σχεδόν ίσο με το άθροισμα των κύκλων και το π(R² − r₀²)/t: η διαφορά είναι μικρότερη από 1 mm.', fb:[], no:'Διάβασε το ακριβές μήκος στις ενδείξεις.', help:['Το εργαστήριο το υπολογίζει.', 'Σύγκρινε με το Α1.', '≈ 23,56.'], sol:'≈ 23,56 m'},
+ g5:{lv:'Ε', q:'Στην καρτέλα «Δύο κινήσεις» με a = 0, b = 1 και θ = 360°: πόση είναι η γωνία ψ ανάμεσα στην εφαπτομένη και στην ακτίνα; (°, ακέραιος)', type:'num', ans:80.96, tol:1, unit:'°',
+   ok:'Σωστά: εφψ = r/b = 2π, άρα ψ ≈ 81°.', fb:[[v=>Math.abs(v-45)<1, 'Αυτό είναι για r = b, δηλαδή θ = 1 rad.']], no:'εφψ = r/b.', help:['r = 2π.', 'εφψ = 2π ≈ 6,28.', 'τοξεφ(6,28).'], sol:'≈ 81°'},
+ g6:{lv:'Μ', q:'Στην καρτέλα «Διαίρεση γωνίας», με b = 1, φ = 60° και n = 3: ποια είναι η ακτίνα του κύκλου που κόβει τη σπείρα στο 1/3 της γωνίας; (δύο δεκαδικά)', type:'num', ans:.349, tol:.01, unit:'',
+   ok:'Σωστά: OP = bφ = π/3 ≈ 1,047, και OP/3 ≈ 0,35.', fb:[[v=>Math.abs(v-1.047)<.01, 'Αυτό είναι το OP. Το χωρίζουμε σε τρία.']], no:'OP = bφ (φ σε ακτίνια), μετά /3.', help:['60° = π/3 ≈ 1,047 rad.', 'OP = 1,047.', '1,047 / 3.'], sol:'≈ 0,35'},
+ g7:{lv:'Β', q:'Τι γωνία δίνει ο κύκλος αυτός; (°)', type:'num', ans:20, tol:.1, unit:'°',
+   ok:'Σωστά: 20° = 60°/3.', fb:[], no:'Το r είναι ανάλογο του θ.', help:['r = bθ.', 'Το 1/3 του r δίνει το 1/3 του θ.', '20°.'], sol:'20°'},
+
+ d1:{lv:'Β', q:'Για τη σπείρα r = 2 + θ, ποιο είναι το y του σημείου με θ = π/2; (δύο δεκαδικά)', type:'num', ans:3.5708, tol:.01, unit:'',
+   ok:'Σωστά: r = 2 + π/2 ≈ 3,57, και στη γωνία 90° το y = r.', fb:[[v=>Math.abs(v-92)<1, 'Το θ είναι σε ακτίνια: π/2 ≈ 1,571, όχι 90.']], no:'x = r συνθ, y = r ημθ.', help:['r = 2 + 1,571.', 'ημ90° = 1.', 'y = r.'], sol:'≈ 3,57'},
+ d2:{lv:'Μ', q:'Ποιες είναι οι παραμετρικές εξισώσεις της σπείρας r = a + bθ;', type:'choice', opts:[
+     T('x = (a + bθ) συνθ, y = (a + bθ) ημθ', 1, 'Σωστά.'),
+     T('x = a + b συνθ, y = a + b ημθ', 0, 'Αυτός είναι κύκλος ακτίνας b με κέντρο (a, a).'),
+     T('x = a συνθ + bθ, y = a ημθ', 0, 'Αυτό ανακατεύει πολικές και καρτεσιανές.')],
+   help:['x = r συνθ.', 'r = a + bθ.', 'Αντικατέστησε.'], sol:'x = (a + bθ)συνθ, y = (a + bθ)ημθ'},
+ d3:{lv:'Β', q:'Για τη σπείρα r = 1 + 0,25θ, πόσο απέχουν δύο διαδοχικές στροφές; (δύο δεκαδικά)', type:'num', ans:1.5708, tol:.01, unit:'',
+   ok:'Σωστά: 2π · 0,25 = π/2 ≈ 1,57.', fb:[[v=>Math.abs(v-.25)<.01, 'Αυτό είναι το b. Πολλαπλασίασε με 2π.']], no:'2πb.', help:['b = 0,25.', '2π · 0,25.', 'π/2.'], sol:'π/2 ≈ 1,57'},
+ d4:{lv:'Ε', q:'Γιατί η κατασκευή του Αρχιμήδη χωρίζει τη γωνία ακριβώς σε τρία;', type:'choice', opts:[
+     T('Γιατί στη σπείρα r = bθ η απόσταση είναι ανάλογη της γωνίας: το 1/3 της απόστασης αντιστοιχεί στο 1/3 της γωνίας', 1, 'Σωστά. Και ένα τμήμα χωρίζεται σε ίσα μέρη με κανόνα και διαβήτη. Έτσι γίνεται και για n μέρη.'),
+     T('Γιατί ο κύκλος χωρίζει πάντα τις γωνίες σε τρία', 0, 'Ο κύκλος από μόνος του δεν χωρίζει γωνίες· η σπείρα μεταφέρει τη διαίρεση από το μήκος στη γωνία.'),
+     T('Γιατί η σπείρα κάνει τρεις στροφές', 0, 'Ο αριθμός των στροφών δεν παίζει ρόλο· η αναλογία r προς θ παίζει.')],
+   help:['Τι σχέση έχουν r και θ;', 'r = bθ: ανάλογα.', 'Διαίρεση του r ⇒ διαίρεση του θ.'], sol:'r ανάλογο του θ'},
+ d5:{lv:'Μ', q:'Με τον τύπο π(R² − r₀²)/t, πόσο είναι το μήκος του χαλιού (R = 20, r₀ = 5, t = 0,5, σε cm); (ακέραιος)', type:'num', ans:2356.2, tol:3, unit:'cm',
+   ok:'Σωστά: π · 375 / 0,5 ≈ 2356 cm. Ίδιο με το άθροισμα των κύκλων.', fb:[[v=>Math.abs(v-1178)<3, 'Διαίρεσες με 1 αντί για 0,5;'], [v=>Math.abs(v-2513)<3, 'Ξέχασες να αφαιρέσεις τον πυρήνα (π · 5²).']], no:'Εμβαδόν δακτυλίου διά πάχος.', help:['R² − r₀² = 400 − 25 = 375.', 'π · 375 ≈ 1178.', '/ 0,5.'], sol:'≈ 2356 cm'},
+ d6:{lv:'Ε', q:'Ο Αρχιμήδης βρήκε ότι το εμβαδόν που περικλείει η πρώτη στροφή της r = bθ είναι το 1/3 του κύκλου με ακτίνα 2πb. Για b = 1/(2π), πόσο είναι; (δύο δεκαδικά)', type:'num', ans:1.0472, tol:.01, unit:'',
+   ok:'Σωστά: ο κύκλος έχει ακτίνα 1 και εμβαδόν π, άρα π/3 ≈ 1,05.', fb:[[v=>Math.abs(v-3.14)<.02, 'Αυτός είναι ολόκληρος ο κύκλος. Θέλουμε το 1/3.']], no:'(1/3) · π · (2πb)².', help:['2πb = 1.', 'Κύκλος: π.', 'π/3.'], sol:'π/3 ≈ 1,05'},
+
+ e1:{lv:'Β', q:'Πόσες στροφές κάνει ο δίσκος βινυλίου σε 20 λεπτά; (ακέραιος)', type:'num', ans:666.67, tol:1, unit:'',
+   ok:'Σωστά: 33⅓ · 20 ≈ 667 στροφές, άρα το αυλάκι έχει 667 στροφές, που απέχουν (14,6 − 6)/667 ≈ 0,13 mm.', fb:[], no:'Στροφές ανά λεπτό × λεπτά.', help:['33,33 · 20.', '≈ 666,7.', '667.'], sol:'≈ 667'},
+ e2:{lv:'Μ', q:'Πόσο μακρύ είναι το αυλάκι μιας πλευράς; (m, ακέραιος)', type:'num', ans:431.4, tol:3, unit:'m',
+   ok:'Σωστά: 667 στροφές μέσης ακτίνας 10,3 cm: 667 · 2π · 10,3 ≈ 43 150 cm ≈ 431 m.', fb:[[v=>Math.abs(v-43145)<200, 'Αυτό είναι σε cm. Μετάτρεψε σε m.']], no:'Στροφές × 2π × μέση ακτίνα.', help:['Μέση ακτίνα (14,6 + 6)/2 = 10,3 cm.', 'Μία στροφή ≈ 64,7 cm.', '667 · 64,7 cm.'], sol:'≈ 431 m'},
+ e3:{lv:'Ε', q:'Ο Αρχιμήδης χρησιμοποίησε τη σπείρα για να τριχοτομήσει γωνία και να τετραγωνίσει τον κύκλο. Αυτό αναιρεί την αδυναμία τους με κανόνα και διαβήτη;', type:'choice', opts:[
+     T('Όχι· η σπείρα είναι πρόσθετο εργαλείο, που δεν σχεδιάζεται ολόκληρη με κανόνα και διαβήτη', 1, 'Σωστά, όπως και με την τετραγωνίζουσα του Ιππία και την κογχοειδή του Νικομήδη.'),
+     T('Ναι, άρα οι αποδείξεις αδυναμίας είναι λάθος', 0, 'Οι αποδείξεις αφορούν μόνο κανόνα και διαβήτη.'),
+     T('Ναι, γιατί η σπείρα σχεδιάζεται με διαβήτη', 0, 'Ο διαβήτης δίνει μόνο κύκλους. Η σπείρα χρειάζεται δύο συγχρονισμένες κινήσεις.')],
+   help:['Ποια εργαλεία επιτρέπει το κλασικό πρόβλημα;', 'Κανόνα και διαβήτη.', 'Η σπείρα δεν είναι ένα από αυτά.'], sol:'Όχι, άλλο εργαλείο'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Στη σπείρα r = a + bθ, οι διαδοχικές στροφές απέχουν πάντα 2πb.»','Σωστή','r(θ + 2π) − r(θ) = 2πb.'],
+     ['«Το κέλυφος του ναυτίλου είναι σπείρα του Αρχιμήδη.»','Λάθος','Είναι λογαριθμική σπείρα· οι στροφές του απέχουν όλο και περισσότερο.'],
+     ['«Με τη σπείρα του Αρχιμήδη χωρίζουμε κάθε γωνία σε όσα ίσα μέρη θέλουμε.»','Σωστή','Γιατί το r είναι ανάλογο του θ (για a = 0).'],
+     ['«Η γωνία της εφαπτομένης με την ακτίνα είναι παντού ίδια.»','Λάθος','εφψ = r/b, μεγαλώνει προς τα έξω.']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {tr:'#c2255c', ky:'#e8590c', sk:'#1971c2', eq:'#2b5d34'};
+const L = {tab:'tr', play:false,
+  tr:{a:.5, b:.5, turns:6},
+  ky:{r0:5, t:.5, N:30},
+  sk:{a:0, b:1, th:300, trace:true},
+  eq:{b:1, phi:60, n:3}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+function Rview(){ const T = L.tr, K = L.ky, S = L.sk, E = L.eq;
+  return {tr:T.a + T.b * 2 * Math.PI * T.turns, ky:K.r0 + K.N * K.t, sk:S.a + S.b * 4 * Math.PI, eq:E.b * Math.max(E.phi * RAD, 1.2) * 1.15}[L.tab]; }
+function vw(){ const R = Math.max(1, Rview()), s = H / (2.3 * R); return {x0:-W / 2 / s, s:s, y0:-H / 2 / s, sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- η σπείρα του Αρχιμήδη --- */
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+const sp = (a, b, th) => { const r = a + b * th; return [r * Math.cos(th), r * Math.sin(th)]; };
+function spPath(a, b, t0, t1, col, w){ const N = Math.max(100, Math.ceil((t1 - t0) / RAD * 2)), p = []; for(let i = 0; i <= N; i++) p.push(sp(a, b, t0 + (t1 - t0) * i / N)); path(p, col, w); }
+function spLen(a, b, th){ const N = Math.max(200, Math.ceil(th * 40)); let s = 0, q = sp(a, b, 0); for(let i = 1; i <= N; i++){ const p = sp(a, b, th * i / N); s += dd(p, q); q = p; } return s; }
+function niceStep(R){ const raw = R / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : 5) * p; }
+/* --- Σπείρα --- */
+function drawTr(){
+  const T = L.tr, th1 = 2 * Math.PI * T.turns; grid(niceStep(Rview()));
+  spPath(T.a, T.b, 0, th1, AC.tr, 2.6);
+  const gap = 2 * Math.PI * T.b; let marks = '';
+  for(let k = 0; k <= T.turns; k++){ const x = T.a + gap * k; dt([x, 0], '#16213a', 4); if(k < 4) marks += (marks ? ', ' : '') + fmt(x, 2); }
+  for(let k = 0; k < T.turns; k++){ const x0 = T.a + gap * k; ln([x0, -.08 * Rview()], [x0 + gap, -.08 * Rview()], k % 2 ? '#f08c00' : '#2f9e44', 4); }
+  let h = '<div>r = a + bθ με a = <b>' + fmt(T.a, 2) + '</b>, b = <b>' + fmt(T.b, 2) + '</b> · ' + T.turns + (T.turns === 1 ? ' στροφή' : ' στροφές') + '</div><div>Τομές με τον θετικό ημιάξονα Ox: ' + marks + ', …</div>';
+  h += '<div class="big" style="color:' + AC.tr + '">απόσταση στροφών 2πb = ' + fmt(gap, 3) + '</div><div>Εξωτερική ακτίνα a + 2πb · N = ' + fmt(Rview(), 2) + ' · μήκος ≈ ' + fmt(spLen(T.a, T.b, th1), 2) + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'r = a + bθ'; $('#labEq').style.color = AC.tr;
+}
+/* --- Ρολό --- */
+function drawKy(){
+  const K = L.ky, N = Math.round(K.N), b = K.t / (2 * Math.PI), R = K.r0 + N * K.t; grid(niceStep(R));
+  g.beginPath(); g.arc(SX(0), SY(0), R * vw().s, 0, 7); g.fillStyle = 'rgba(201,42,42,.12)'; g.fill();
+  circ([0, 0], K.r0, '#8d5a3b', 2, 'rgba(234,213,182,.9)');
+  spPath(K.r0, b, 0, 2 * Math.PI * N, '#c92a2a', Math.max(1, Math.min(3, K.t * vw().s * .6)));
+  const circles = N * 2 * Math.PI * (K.r0 + R) / 2, area = Math.PI * (R * R - K.r0 * K.r0) / K.t, exact = spLen(K.r0, b, 2 * Math.PI * N);
+  let h = '<div>Πυρήνας r₀ = <b>' + fmt(K.r0, 1) + ' cm</b> · πάχος t = <b>' + fmt(K.t, 2) + ' cm</b> · στροφές N = <b>' + N + '</b></div><div>Εξωτερική ακτίνα R = r₀ + N t = ' + fmt(R, 2) + ' cm (διάμετρος ' + fmt(2 * R, 1) + ')</div>';
+  h += '<div>Άθροισμα κύκλων: N · 2π · (r₀ + R)/2 = <b>' + fmt(circles / 100, 3) + ' m</b></div><div>Εμβαδόν / πάχος: π(R² − r₀²)/t = <b>' + fmt(area / 100, 3) + ' m</b></div>';
+  h += '<div class="big" style="color:' + AC.ky + '">ακριβές μήκος σπείρας: ' + fmt(exact / 100, 3) + ' m</div><div style="color:var(--mut)">Διαφορά από τους κύκλους: ' + fmt(Math.abs(exact - circles) * 10, 2) + ' mm</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'μήκος ≈ π(R² − r₀²)/t'; $('#labEq').style.color = AC.ky;
+}
+/* --- Δύο κινήσεις --- */
+function drawSk(){
+  const S = L.sk, th = S.th * RAD, r = S.a + S.b * th; grid(niceStep(Rview()));
+  if(S.trace) spPath(S.a, S.b, 0, th, AC.sk, 3); else spPath(S.a, S.b, 0, 4 * Math.PI, 'rgba(25,113,194,.25)', 2);
+  const u = [Math.cos(th), Math.sin(th)], P = [r * u[0], r * u[1]], R = Rview();
+  g.save(); g.lineCap = 'butt'; ln([0, 0], [R * 1.05 * u[0], R * 1.05 * u[1]], 'rgba(255,212,59,.85)', 7); g.restore();
+  const d = [S.b * u[0] - r * u[1], S.b * u[1] + r * u[0]], n = Math.hypot(d[0], d[1]), L2 = .35 * R;
+  ln([P[0] - L2 * d[0] / n, P[1] - L2 * d[1] / n], [P[0] + L2 * d[0] / n, P[1] + L2 * d[1] / n], '#e8590c', 1.8, [6, 4]);
+  const psi = Math.atan2(r, S.b);
+  dt([0, 0], '#16213a', 4, 'O', -16, 16); dt(P, '#e03131', 7, 'P', 8, -8);
+  let h = '<div>Η ημιευθεία γυρίζει: θ = <b>' + fmt(S.th, 0) + '°</b> = ' + fmt(th, 3) + ' rad</div><div>Το σημείο προχωρά: r = a + bθ = <b>' + fmt(r, 3) + '</b> (a = ' + fmt(S.a, 1) + ', b = ' + fmt(S.b, 2) + ')</div>';
+  h += '<div>Γωνία εφαπτομένης και ακτίνας: εφψ = r/b = ' + fmt(r / S.b, 3) + '</div><div class="big" style="color:' + AC.sk + '">ψ = ' + fmt(psi / RAD, 1) + '°</div><div style="color:var(--mut)">Όσο μακραίνει το r, το ψ πλησιάζει τις 90°: η σπείρα μοιάζει με κύκλο.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'εφψ = r/b'; $('#labEq').style.color = AC.sk;
+}
+/* --- Διαίρεση γωνίας --- */
+function drawEq(){
+  const E = L.eq, b = E.b, n = Math.round(E.n), f = E.phi * RAD, R = Rview(); grid(niceStep(R));
+  spPath(0, b, 0, Math.min(2 * Math.PI, 1.6 * R / b), AC.eq, 2.8);
+  const OP = b * f, P = [OP * Math.cos(f), OP * Math.sin(f)];
+  ln([0, 0], [R * 1.05 * Math.cos(f), R * 1.05 * Math.sin(f)], '#16213a', 2); ln([0, 0], [R * 1.05, 0], '#16213a', 2);
+  g.save(); g.lineCap = 'butt'; ln([0, 0], P, 'rgba(255,212,59,.9)', 7); g.restore();
+  let list = '';
+  for(let k = 1; k < n; k++){ const rk = OP * k / n, tk = rk / b, Q = [rk * Math.cos(tk), rk * Math.sin(tk)], T = [rk * Math.cos(f), rk * Math.sin(f)];
+    dt(T, '#b08900', 3.5); circ([0, 0], rk, 'rgba(73,80,87,.45)', 1.2, '', [4, 4]); ln([0, 0], [R * Math.cos(tk), R * Math.sin(tk)], '#e03131', 1.8); dt(Q, '#e03131', 5); list += (list ? ' · ' : '') + fmt(tk / RAD, 2) + '°'; }
+  dt([0, 0], '#16213a', 4, 'O', -16, 16); dt(P, '#16213a', 6, 'P', 8, -8);
+  let h = '<div>Σπείρα r = bθ, b = ' + fmt(b, 2) + ' · γωνία φ = <b>' + fmt(E.phi, 0) + '°</b> · n = <b>' + n + '</b></div><div>OP = bφ = ' + fmt(OP, 3) + ' · χωρίζεται σε ' + n + ' ίσα τμήματα των ' + fmt(OP / n, 3) + '</div>';
+  h += '<div>Οι κύκλοι ακτίνας k · OP/n τέμνουν τη σπείρα στις γωνίες: ' + list + '</div><div class="big" style="color:' + AC.eq + '">κάθε κομμάτι: ' + fmt(E.phi / n, 2) + '° = φ/' + n + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'r ανάλογο του θ'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ ({tr:drawTr, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); }
+const CTL = {
+  tr:[['r', 'a', 'a', 0, 3, .1], ['r', 'b', 'b', .1, 1, .05], ['r', 'turns', 'Στροφές', 1, 8, 1]],
+  ky:[['r', 'r0', 'Πυρήνας r₀ (cm)', 1, 10, .5], ['r', 't', 'Πάχος t (cm)', .1, 1, .05], ['r', 'N', 'Στροφές N', 1, 60, 1], ['b', 'N', 'N = 30', 30]],
+  sk:[['r', 'a', 'a', 0, 2, .1], ['r', 'b', 'b', .2, 1.5, .05], ['r', 'th', 'Γωνία θ (°)', 0, 720, 1], ['c', 'trace', 'Δείξε το ίχνος']],
+  eq:[['r', 'b', 'b', .5, 2, .1], ['r', 'phi', 'Γωνία φ (°)', 10, 350, 1], ['r', 'n', 'Πλήθος κομματιών n', 2, 8, 1], ['b', 'n', 'n = 3', 3]]
+};
+const HINT = {tr:'Άλλαξε a και b: ποιο αλλάζει την απόσταση των στροφών;', ky:'Άλλαξε το πάχος και τις στροφές· σύγκρινε τα τρία μήκη.', sk:'Πάτησε «Κίνηση» ή σύρε στον καμβά.', eq:'Σύρε στον καμβά για να αλλάξεις τη γωνία φ.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['tr', '🌀 Σπείρα'], ['ky', '🧻 Ρολό'], ['sk', '📐 Δύο κινήσεις'], ['eq', '✂ Διαίρεση γωνίας']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return;
+    if(L.tab === 'tr') L.tr.b = L.tr.b >= 1 ? .1 : Math.round((L.tr.b + .005) * 1000) / 1000;
+    else if(L.tab === 'ky') L.ky.N = L.ky.N >= 60 ? 1 : L.ky.N + .25;
+    else if(L.tab === 'sk') L.sk.th = L.sk.th >= 720 ? 0 : L.sk.th + 3;
+    else L.eq.phi = L.eq.phi >= 350 ? 10 : L.eq.phi + 1;
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), 30); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'tr') L.tr.turns = 1; if(L.tab === 'ky') L.ky.N = 1; if(L.tab === 'sk') L.sk.th = 0; if(L.tab === 'eq') L.eq.phi = 10; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  const pick = e => { const w = toW(e), d = ((Math.atan2(w[1], w[0]) / RAD) + 360) % 360;
+    if(L.tab === 'eq') L.eq.phi = Math.max(10, Math.min(350, Math.round(d)));
+    else if(L.tab === 'sk'){ const base = Math.floor(L.sk.th / 360) * 360; L.sk.th = Math.min(720, base + Math.round(d)); }
+    else return;
+    syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { if(L.tab === 'tr' || L.tab === 'ky') return; drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault();
+    if(L.tab === 'tr') L.tr.turns = Math.max(1, Math.min(8, L.tr.turns + d)); else if(L.tab === 'ky') L.ky.N = Math.max(1, Math.min(60, L.ky.N + d)); else if(L.tab === 'sk') L.sk.th = Math.max(0, Math.min(720, L.sk.th + d * 5)); else L.eq.phi = Math.max(10, Math.min(350, L.eq.phi + d)); syncCtl(); draw(); });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['tr', {a:.5, b:.5, turns:6}, 'Σπείρα r = 0,5 + 0,5θ: ίσες αποστάσεις στροφών', ''], ['ky', {r0:5, t:.5, N:30}, 'Το ρολό του χαλιού: 30 στροφές', 'ky'], ['sk', {a:0, b:1, th:300}, 'Η ημιευθεία γυρίζει, το σημείο προχωρά', 'sk'], ['eq', {b:1, phi:60, n:3}, 'Τριχοτόμηση των 60° με τη σπείρα', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('tr');
+})();
+
+/* ============ ΣΧΗΜΑΤΑ ΚΑΙ ΦΥΛΛΑ ΓΙΑ ΕΚΤΥΠΩΣΗ ============ */
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  const spP = (a, b, th1, n) => { const p = []; for(let i = 0; i <= n; i++) p.push(sp(a, b, th1 * i / n)); return p; };
+  // Πρόβλημα: το ρολό και ο διάδρομος
+  let b = {x0:-2.6, x1:2.6, y0:-2.6, y1:2.6}, m = mk(b, 1.05, .1), o = '';
+  o += ciS(m, [0, 0], 2.05, '#862e2e', .04, '#e03131') + ciS(m, [0, 0], .5, '#8d5a3b', .04, '#e9d8c4') + polyS(m, spP(.5, .05 / (2 * Math.PI), 2 * Math.PI * 30, 3000), '#7b1d1d', .015);
+  o += tx(m.X(-2.4), m.Y(-2.45), 'Ø 40 cm', .3, 'fill="#495057"');
+  let svg1 = svgW(m, o, 'Η άκρη του ρολού');
+  b = {x0:-.3, x1:9.5, y0:-.6, y1:2.8}; m = mk(b, .55, .1); o = '<rect x="' + m.X(0) + '" y="' + m.Y(2.2) + '" width="' + (9 * m.s) + '" height="' + (2.2 * m.s) + '" fill="#f1f3f5" stroke="#adb5bd" stroke-width=".04"/>';
+  o += '<rect x="' + m.X(.2) + '" y="' + m.Y(1.4) + '" width="' + (7.6 * m.s) + '" height="' + (.8 * m.s) + '" fill="#e03131" fill-opacity=".8"/>' + '<circle cx="' + m.X(8.15) + '" cy="' + m.Y(1) + '" r="' + (.42 * m.s) + '" fill="#c92a2a"/>' + tx(m.X(3), m.Y(-.3), 'διάδρομος 22 m', .4, 'fill="#495057"');
+  $('.probFig').innerHTML = '<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center">' + svg1 + svgW(m, o, 'Ο διάδρομος') + '</div><div class="cap">Η άκρη του ρολού: μια σπείρα με 30 στροφές. Φτάνει για τον διάδρομο των 22 m;</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  const axis = (m, R, step, lab) => { let s = lnS(m, [-R, 0], [R, 0], '#adb5bd', .015) + lnS(m, [0, -R], [0, R], '#adb5bd', .015); for(let x = step; x <= R + 1e-9; x += step){ s += lnS(m, [x, -.1], [x, .1], '#555', .02); if(lab && Math.abs(x - Math.round(x)) < 1e-9) s += tx(m.X(x) - .08, m.Y(0) + .38, Math.round(x), .2, 'fill="#555"'); } return s; };
+  // Υ1: r = 0,5 + θ/(2π), 7 στροφές
+  b = {x0:-8, x1:8, y0:-8, y1:8}; m = mk(b, 1, .3); o = axis(m, 7.9, .5, true) + polyS(m, spP(.5, 1 / (2 * Math.PI), 2 * Math.PI * 7, 2000), '#c2255c', .04);
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".07"/>' + tx(m.X(-.5), m.Y(-.45), 'O', .3, 'font-weight="700"');
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (το πρότυπο).</b> Η σπείρα r = 0,5 + θ/(2π) cm, επτά στροφές. Οι γραμμούλες στον άξονα Ox είναι ανά 0,5 cm.</div>';
+  // Υ2: r = 0,5 + 0,5θ/(2π), 12 στροφές
+  b = {x0:-7, x1:7, y0:-7, y1:7}; m = mk(b, 1, .3); o = axis(m, 6.9, .5, true) + polyS(m, spP(.5, .5 / (2 * Math.PI), 2 * Math.PI * 12, 3000), '#e8590c', .035);
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".07"/>';
+  const tab = '<table class="ws-tab" style="font-size:8pt;margin-top:.2cm"><tr><td>στροφές</td>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(k => '<td>' + k + '</td>').join('') + '</tr><tr><td>r στον Ox (cm)</td>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(k => '<td>' + (k < 2 ? fmt(.5 + .5 * k, 1) : '') + '</td>').join('') + '</tr></table>';
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (το ρολό).</b> Σπείρα r = 0,5 + 0,5 · θ/(2π) cm, 12 στροφές: σαν ρολό με πάχος 0,5 cm. Μέτρα την ακτίνα κάθε στροφής πάνω στον θετικό ημιάξονα Ox.</div>' + tab;
+  // Υ3: πολικό πλέγμα
+  b = {x0:-9.3, x1:9.3, y0:-9.3, y1:9.3}; m = mk(b, 1, .2); o = '';
+  for(let r = .5; r <= 9 + 1e-9; r += .5) o += ciS(m, [0, 0], r, Math.abs(r - Math.round(r)) < 1e-9 ? '#ced4da' : '#eef1f4', .012);
+  for(let d = 0; d < 360; d += 30){ const u = d * RAD; o += lnS(m, [0, 0], [9.1 * Math.cos(u), 9.1 * Math.sin(u)], '#adb5bd', .015) + tx(m.X(8.6 * Math.cos(u)) - .25, m.Y(8.6 * Math.sin(u)) + .1, d + '°', .22, 'fill="#868e96"'); }
+  for(let r = 1; r <= 9; r++) o += tx(m.X(r) - .07, m.Y(0) + .32, r, .18, 'fill="#868e96"');
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".07"/>';
+  const st = []; for(let k = 0; k <= 18; k++) st.push(k);
+  const tab3 = '<table class="ws-tab" style="font-size:7pt;margin-top:.2cm"><tr><td>βήμα</td>' + st.map(k => '<td>' + k + '</td>').join('') + '</tr><tr><td>θ</td>' + st.map(k => '<td>' + 30 * k + '°</td>').join('') + '</tr><tr><td>r (cm)</td>' + st.map(k => '<td>' + (k < 2 ? fmt(.5 * k, 1) : '') + '</td>').join('') + '</tr></table>';
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (δύο κινήσεις).</b> Ακτίνες ανά 30°, κύκλοι ανά 0,5 cm. Σε κάθε βήμα: +30° και +0,5 cm.</div>' + tab3;
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">🧻 Ρολό</span>', con:'ky', t:'Πόσο μήκος έχει ένα ρολό', hint:'Στροφές, μετά κάθε στροφή ως κύκλος, αριθμητική πρόοδος, άθροισμα, και απλοποίηση.', s:[
+    ['Το πάχος t είναι η αύξηση της ακτίνας σε μία στροφή.', 'Το πάχος.'],
+    ['Οι στροφές είναι N = (R − r₀)/t.', 'Οι στροφές.'],
+    ['Η k-οστή στροφή μοιάζει με κύκλο ακτίνας r₀ + (k − ½)t.', 'Μία στροφή.'],
+    ['Οι ακτίνες αυτές σχηματίζουν αριθμητική πρόοδο με διαφορά t.', 'Η πρόοδος.'],
+    ['Το άθροισμα των μηκών είναι N · 2π · (r₀ + R)/2.', 'Το άθροισμα.'],
+    ['Αυτό ισούται με π(R² − r₀²)/t: το εμβαδόν του δακτυλίου διά το πάχος.', 'Η απλοποίηση.']]},
+  eq:{tag:'<span class="tag ast">Αρχιμήδης</span>', con:'', t:'Η τριχοτόμηση του Αρχιμήδη', hint:'Σπείρα στην κορυφή, το P, η διαίρεση του OP, ο κύκλος, και το συμπέρασμα.', s:[
+    ['Βάζουμε τη σπείρα r = bθ με αρχή την κορυφή O της γωνίας και αρχική ημιευθεία τη μία πλευρά.', 'Η σπείρα.'],
+    ['Η άλλη πλευρά (γωνία φ) τέμνει τη σπείρα στο P, με OP = bφ.', 'Το P.'],
+    ['Χωρίζουμε το OP σε τρία ίσα μέρη: OP/3 = bφ/3.', 'Η διαίρεση του τμήματος.'],
+    ['Γράφουμε κύκλο με κέντρο O και ακτίνα OP/3.', 'Ο κύκλος.'],
+    ['Ο κύκλος τέμνει τη σπείρα σε σημείο Q με bθ = bφ/3.', 'Το Q.'],
+    ['Άρα η γωνία του Q είναι θ = φ/3.', 'Το συμπέρασμα.']]},
+  sk:{tag:'<span class="tag sk">📐 Δύο κινήσεις</span>', con:'sk', t:'Από τις δύο κινήσεις στην εξίσωση', hint:'Γράψε τις δύο κινήσεις, βγάλε τον χρόνο, και ονόμασε τη σταθερά.', s:[
+    ['Η ημιευθεία γυρίζει ομαλά: θ = ωt.', 'Η περιστροφή.'],
+    ['Το σημείο κινείται πάνω της ομαλά: r = a + vt.', 'Η μετατόπιση.'],
+    ['Από την πρώτη σχέση: t = θ/ω.', 'Ο χρόνος.'],
+    ['Αντικαθιστούμε: r = a + (v/ω)θ.', 'Η αντικατάσταση.'],
+    ['Θέτουμε b = v/ω: r = a + bθ.', 'Η εξίσωση.'],
+    ['Σε μία στροφή (Δθ = 2π) το r αυξάνεται κατά 2πb, πάντα το ίδιο.', 'Η σταθερή απόσταση.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  ky:[
+    ['Πόσες στροφές έχει ένα ρολό με πυρήνα 5 cm, ακτίνα 20 cm και πάχος 0,5 cm;', [['30', 'τριαντα']], 'Σωστά: (20 − 5)/0,5 = 30.', 'Πόσα πάχη χωράνε από τον πυρήνα ως την άκρη, κατά μήκος μιας ακτίνας;'],
+    ['Ποια ακτίνα παίρνουμε για να υπολογίσουμε το μήκος μιας «μέσης» στροφής;', [['12,5', '12.5', 'μεση', 'μεσο']], 'Ακριβώς: τη μέση ακτίνα, (5 + 20)/2 = 12,5 cm.', 'Οι στροφές μεγαλώνουν ομαλά. Ποια είναι η μέση τους τιμή;'],
+    ['Γιατί το μήκος ισούται με το εμβαδόν του δακτυλίου διά το πάχος;', [['εμβαδ', 'λωριδ', 'ταινι', 'επιφαν']], 'Σωστά: αν «ξετυλίξεις» το χαλί, γίνεται μια λωρίδα μήκους L και πλάτους t, με το ίδιο εμβαδόν.', 'Σκέψου τι εμβαδόν έχει το χαλί αν το δεις από την άκρη, και τι εμβαδόν έχει ξετυλιγμένο.']
+  ],
+  sk:[
+    ['Ποιες δύο κινήσεις γεννούν τη σπείρα;', [['γυριζ', 'περιστρ', 'στροφ'], ['προχωρ', 'κινει', 'μετατοπ', 'ευθεια']], 'Σωστά: μια ημιευθεία γυρίζει ομαλά, και ένα σημείο προχωρά πάνω της ομαλά.', 'Σκέψου τον χάρακα του Υ3: τι κάνει ο χάρακας και τι το σημείο;'],
+    ['Πόσο αυξάνεται το r σε μία ολόκληρη στροφή;', [['2πb', '2π b', '2πβ']], 'Ακριβώς: 2πb, σε κάθε στροφή.', 'Υπολόγισε r(θ + 2π) − r(θ).'],
+    ['Η γωνία της σπείρας με την ακτίνα μένει σταθερή;', [['οχι', 'μεγαλων', 'αυξαν', '90']], 'Σωστά: όχι, πλησιάζει τις 90° καθώς μεγαλώνει το r.', 'Κοίτα τις εξωτερικές στροφές: μοιάζουν με κύκλους;']
+  ],
+  eq:[
+    ['Στη σπείρα r = bθ, τι σχέση έχουν το r και το θ;', [['αναλογ', 'αναλογα']], 'Σωστά: είναι ανάλογα.', 'Αν διπλασιάσεις τη γωνία, τι γίνεται με την απόσταση;'],
+    ['Πώς χωρίζεις σε τρία το τμήμα OP;', [['θαλη', 'παραλλ', 'κανον', 'διαβητ']], 'Ακριβώς: με κανόνα και διαβήτη (Θαλής).', 'Θυμήσου πώς χωρίζεις ένα τμήμα σε ίσα μέρη.'],
+    ['Γιατί ο κύκλος ακτίνας OP/3 δίνει το 1/3 της γωνίας;', [['αναλογ', 'bθ', 'r = bθ', 'r=bθ']], 'Σωστά: αφού r = bθ, το 1/3 του r αντιστοιχεί στο 1/3 του θ.', 'Χρησιμοποίησε την αναλογία r και θ.']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Λυκείου που μελετά τη σπείρα του Αρχιμήδη r = a + bθ, με αφορμή ένα τυλιγμένο χαλί (πυρήνας ακτίνας 5 cm, ακτίνα 20 cm, πάχος 0,5 cm) που πρέπει να καλύψει διάδρομο 22 m.\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω το επιχείρημα που έγραψα για το μήκος του χαλιού στο ρολό. Μην το ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΤο επιχείρημά μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «το μήκος ενός ρολού είναι στροφές × περίμετρος της εξωτερικής στροφής»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που υπολογίζει το μήκος της σπείρας r = 5 + (0,5/(2π))θ για 30 στροφές με πολλά μικρά ευθύγραμμα τμήματα, και σύγκρινέ το με το π(20² − 5²)/0,5. Πες μου τι τιμές να περιμένω. Αν ο έλεγχος δεν συμφωνεί με αυτό που είπες, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Ιστορία', 'Ρώτησέ με τρεις ερωτήσεις για τη σπείρα του Αρχιμήδη, τον Κόνωνα και το «Περί ελίκων». Μετά από κάθε απάντησή μου, πες μου αν είναι ακριβής και πού μπορώ να το επιβεβαιώσω σε αξιόπιστη πηγή.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

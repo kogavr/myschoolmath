@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Δελτοειδής: το κοντάρι και το γρανάζι</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#1f4e5f; --park:#6741d9;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#e8590c; --ky:#2f9e44; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fdf2ea;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Δελτοειδής: το κοντάρι και το γρανάζι</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ και τη Γ΄ Λυκείου. Πώς γυρίζεις ανάποδα ένα κοντάρι 4 m σε μια μικρή αυλή; Και τι γράφει ένα γρανάζι που κυλά μέσα σε δαχτυλίδι τριπλάσιας ακτίνας; Η απάντηση και στα δύο είναι η καμπύλη x = a(2συνt + συν2t), y = a(2ημt − ημ2t).</p>
+    <div class="meta">
+      <span class="chip">Β΄–Γ΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Παραμετρικές εξισώσεις · Γεωμετρία · Ιστορία</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">⚙ Γρανάζι</button><button type="button" class="conb" data-c="sk" aria-pressed="true">📏 Κοντάρι</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: γύρνα το κοντάρι ανάποδα</h2>
+  <div class="probText">
+  <p>Μετά την παρέλαση, το κοντάρι της σημαίας, μήκους 4 m, βρίσκεται ξαπλωμένο στο πλακόστρωτο ενός μικρού αιθρίου. Ο κύριος Παύλος πρέπει να το γυρίσει ανάποδα, ώστε η μύτη να έρθει εκεί που ήταν η βάση, σέρνοντάς το στο έδαφος χωρίς να το σηκώσει. Τα παρτέρια γύρω-γύρω δεν πρέπει να πατηθούν.</p>
+  <p>Ο πιο απλός τρόπος είναι να το γυρίσει γύρω από τη μέση του. Η Μυρτώ, όμως, που τον βοηθά, λέει ότι αν το σέρνει «σαν να παρκάρει», με μικρές διορθώσεις, χρειάζεται πολύ λιγότερο χώρο.</p>
+  <p>Την ίδια μέρα, στο εργαστήριο Τεχνολογίας, ο Άγγελος βάζει ένα γρανάζι να κυλά μέσα σε ένα οδοντωτό δαχτυλίδι με τριπλάσια ακτίνα. Ένα σημάδι στο γρανάζι γράφει ένα τρίγωνο με κυρτές προς τα μέσα πλευρές.</p>
+  <ol>
+    <li>Πόσο χώρο χρειάζεται ο απλός τρόπος; Πόσο ο τρόπος της Μυρτώς;</li>
+    <li>Πόσες στροφές κάνει το γρανάζι για να γυρίσει μία φορά μέσα στο δαχτυλίδι;</li>
+    <li>Τι σχέση έχει το «τρίγωνο» του γραναζιού με το κοντάρι;</li>
+  </ol>
+  <p>Και τα δύο οδηγούν στη <b>δελτοειδή</b>, την καμπύλη με τρεις μύτες που πήρε το όνομά της από το κεφαλαίο γράμμα Δ: την υποκυκλοειδή που γράφει κύκλος ακτίνας a όταν κυλά μέσα σε κύκλο ακτίνας 3a.</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ ή Γ΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί την τριγωνομετρία (ακτίνια, τύποι διπλάσιου τόξου), το μήκος τόξου, τις παραμετρικές εξισώσεις, την εφαπτομένη καμπύλης και το εμβαδόν κύκλου.</td></tr>
+    <tr><th>Η ιδέα</th><td>Ένα πρακτικό πρόβλημα χώρου (πώς γυρίζεις ένα κοντάρι σε λίγο χώρο) και ένα μηχανικό (γρανάζι μέσα σε δαχτυλίδι) οδηγούν στην ίδια καμπύλη. Οι μαθητές κυλούν χάρτινο δίσκο μέσα σε δαχτυλίδι και μετρούν στροφές (δύο, όχι τρεις). Σέρνουν μια χάρτινη λωρίδα 8 cm μέσα στο πρότυπο, πάντα εφαπτόμενη, με τα άκρα πάνω στην καμπύλη, και τη γυρίζουν ανάποδα. Στο τέλος βρίσκουν τις εξισώσεις και επαληθεύουν ότι το εφαπτόμενο τμήμα έχει πάντα μήκος 4a, ενώ η δελτοειδής έχει το μισό εμβαδόν από τον κύκλο με διάμετρο 4a.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από το γρανάζι και μισές από το κοντάρι.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Χαρτόνι, ψαλίδι ή κοπίδι (για το δαχτυλίδι, με προσοχή), πινέζα, μολύβι, χάρακας, μοιρογνωμόνιο, τα φύλλα Υ1–Υ3. Προαιρετικά, ένα παιχνίδι με γρανάζια για σχέδια.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Κύλιση, Γρανάζια, Κοντάρι, Εξίσωση), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να περιγράφουν τη δελτοειδή ως υποκυκλοειδή (κύκλος a μέσα σε κύκλο 3a) και να εξηγούν τις τρεις μύτες της·</li>
+    <li>να υπολογίζουν τις στροφές ενός κύκλου r που κυλά μέσα σε κύκλο R: (R − r)/r, με αντίθετη φορά·</li>
+    <li>να βρίσκουν τις εξισώσεις x = a(2συνt + συν2t), y = a(2ημt − ημ2t), το μήκος 16a και το εμβαδόν 2πa²·</li>
+    <li>να επαληθεύουν ότι το εφαπτόμενο τμήμα μέσα στη δελτοειδή έχει σταθερό μήκος 4a και να το συνδέουν με το πρόβλημα του κονταριού (πρόβλημα του Kakeya)·</li>
+    <li>να διηγούνται την ιστορία της καμπύλης και να ελέγχουν επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Ημίτονο και συνημίτονο σε ακτίνια, ημ2t και συν2t, μήκος τόξου s = rθ, εμβαδόν κύκλου, απόσταση δύο σημείων, η έννοια της εφαπτομένης.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Το κοντάρι στο αίθριο είναι ένα πρόβλημα που οι μαθητές μπορούν να παίξουν με ένα χάρακα πάνω στο θρανίο. Η μετάφρασή του σε «περιοχή όπου ένα τμήμα γυρίζει 180°» είναι η οριζόντια μαθηματικοποίηση. Οι εξισώσεις και η απόδειξη ότι το μήκος μένει σταθερό είναι η κάθετη.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> ο δίσκος μέσα στο δαχτυλίδι, η λωρίδα που σέρνεται. <i>Εικονική:</i> το πρότυπο, οι διαδοχικές θέσεις του κονταριού. <i>Συμβολική:</i> x = a(2συνt + συν2t), (R − r)/r, 4a, 2πa².</div>
+  </div>
+  <div class="box"><b>Πρόβλεψη πριν από το πείραμα.</b> «Τρεις στροφές, αφού η ακτίνα είναι τριπλάσια» μοιάζει αυτονόητο. Στο σενάριο της νεφροειδούς οι μαθητές είδαν ότι απ’ έξω προστίθεται μία στροφή· εδώ, από μέσα, αφαιρείται.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(25΄)</td><td>Το κοντάρι: πόσος χώρος με τον απλό τρόπο. Πρόβλεψη για το γρανάζι. Το πρότυπο (Υ1).</td><td>Ενεργητική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Ο δίσκος μέσα στο δαχτυλίδι (Υ2) ή η λωρίδα μέσα στο πρότυπο (Υ3). Ο κανόνας των στροφών «από μέσα». Γιατί τρεις μύτες.</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(30΄)</td><td>Κύλιση με ίχνος, γρανάζια με κάθε λόγο (ευθεία, δελτοειδής, αστροειδής), το κοντάρι σε κίνηση, η εξίσωση.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Οι εξισώσεις, η καρτεσιανή μορφή, το εφαπτόμενο τμήμα σταθερού μήκους. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Κοντάρι 6 m, το ζεύγος του Τουσί, υπάρχει ακόμα μικρότερη περιοχή;</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Επιχείρημα για τον κύριο Παύλο, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Γρανάζι ή κοντάρι;</b> Τα κουμπιά «⚙ Γρανάζι» και «📏 Κοντάρι» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, το πρότυπο, ο κανόνας των στροφών, οι εξισώσεις και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί ο απλός τρόπος χρειάζεται κύκλο διαμέτρου 4 m;» Μετά τη φάση Β: «Γιατί το γρανάζι κάνει δύο στροφές και όχι τρεις;» Μετά τη φάση Δ: «Γιατί η δελτοειδής χωράει ένα κοντάρι μήκους 4a;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>«Το γρανάζι κάνει τρεις στροφές.»</td><td>Το πείραμα με βελάκι. Το κέντρο του κινείται σε κύκλο ακτίνας R − r = 2a, άρα 2πa · 2 / 2πa = 2 στροφές, με αντίθετη φορά.</td></tr>
+    <tr><td>Συγχέουν την περιοχή που χρειάζεται το κοντάρι με την περιοχή που «σαρώνει» με τον απλό τρόπο.</td><td>Με τον απλό τρόπο σαρώνει όλο τον κύκλο διαμέτρου 4 m. Στη δελτοειδή κάθε σημείο της περιοχής καλύπτεται, αλλά η περιοχή είναι μισή.</td></tr>
+    <tr><td>Στο Υ3 κρατούν τη λωρίδα με τα άκρα στην καμπύλη, αλλά όχι εφαπτόμενη.</td><td>Η λωρίδα πρέπει να «φιλά» την καμπύλη σε ένα σημείο. Τότε και μόνο τότε τα άκρα πέφτουν ακριβώς πάνω της.</td></tr>
+    <tr><td>«Η δελτοειδής είναι τρίγωνο.»</td><td>Οι πλευρές της είναι καμπύλες, κοίλες προς τα έξω. Έχει μύτες, όχι γωνίες τριγώνου.</td></tr>
+    <tr><td>Ξεχνούν το μείον στο y = a(2ημt − ημ2t).</td><td>Έλεγχος στο t = 120°: πρέπει να βγει μύτη, σε απόσταση 3a από το κέντρο.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Το δαχτυλίδι του Υ2 κόβεται καλύτερα με κοπίδι πάνω σε επιφάνεια κοπής. Αν δεν θέλετε κοπίδι, κολλήστε το Υ2 σε χαρτόνι και τρυπήστε το κέντρο του κύκλου με πινέζα: ο δίσκος μπορεί να κυλά με το χείλος του να ακουμπά στον τυπωμένο κύκλο, με λίγη προσοχή.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: το κοντάρι και το γρανάζι</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Το κοντάρι</h3>
+    <p>Πρώτα δοκίμασε: βάλε έναν χάρακα 20 cm στο θρανίο και γύρνα τον ανάποδα, σέρνοντάς τον. Σημείωσε με το μολύβι πόσο χώρο «πάτησε». Μπορείς να τα καταφέρεις σε λιγότερο χώρο από τον κύκλο; …………</p>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+    <div data-q="m3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Α2. Το γρανάζι</h3>
+    <p>Γράψε την πρόβλεψή σου πριν κάνεις οτιδήποτε: πόσες στροφές θα κάνει το γρανάζι για να γυρίσει μία φορά μέσα στο δαχτυλίδι; …………</p>
+    <div data-q="m4"></div>
+    <p><b>Το πρότυπο.</b> Στο φύλλο Υ1 είναι τυπωμένη μια δελτοειδής με a = 2 cm, μαζί με τον σταθερό κύκλο (ακτίνα 6 cm) και μερικά εφαπτόμενα τμήματα.</p>
+    <div data-q="m5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">⚙ Γρανάζι</span>Β1. Δίσκος μέσα σε δαχτυλίδι</h3>
+    <p>Στο φύλλο Υ2 υπάρχουν ένα δαχτυλίδι (εσωτερική ακτίνα 6 cm) και ένας δίσκος (r = 2 cm) με βελάκι και τρύπα P στο χείλος.</p>
+    <ol>
+      <li>Κόλλησε το Υ2 σε χαρτόνι. Κόψε τον δίσκο και άδειασε το εσωτερικό του δαχτυλιδιού. Στερέωσε το δαχτυλίδι με χαρτοταινία σε ένα λευκό χαρτί.</li>
+      <li>Βάλε τον δίσκο μέσα, ακουμπισμένο στο χείλος, με το P πάνω στο δαχτυλίδι. Κύλισέ τον γύρω-γύρω χωρίς να γλιστρά και μέτρα τις στροφές του βέλους. Πρόσεξε και τη φορά.</li>
+      <li>Ξανακάνε τη διαδρομή σημειώνοντας κάθε λίγο από την τρύπα P. Ένωσε τα σημεία.</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">📏 Κοντάρι</span>Β2. Η λωρίδα μέσα στη δελτοειδή</h3>
+    <p>Στο φύλλο Υ3 υπάρχει μια μεγάλη δελτοειδής (a = 2 cm) και μια λωρίδα-κοντάρι για να κόψεις.</p>
+    <ol>
+      <li>Βάλε τη λωρίδα μέσα στη δελτοειδή ώστε να ακουμπά (να εφάπτεται) την καμπύλη σε ένα σημείο. Πού πέφτουν τα δύο άκρα της;</li>
+      <li>Σύρε τη λωρίδα σιγά-σιγά, κρατώντας την εφαπτόμενη. Κάθε λίγο σημείωσε τη θέση της με το μολύβι.</li>
+      <li>Συνέχισε ώσπου η λωρίδα να γυρίσει ανάποδα. Πόσες φορές πέρασε από μια «μύτη» το σημείο επαφής;</li>
+    </ol>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Ο κανόνας των στροφών «από μέσα»</h3>
+    <p>Το κέντρο του μικρού κύκλου (ακτίνα r) κινείται μέσα στον μεγάλο (ακτίνα R) σε απόσταση R − r από το κέντρο του. Σε κάθε στροφή του μικρού, το κέντρο του προχωρά 2πr.</p>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Γιατί τρεις μύτες;</h3>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο της δελτοειδούς">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο της δελτοειδούς"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Η κύλιση</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">⚙ Γρανάζι</span>Γ4. Κάθε λόγος ακτίνων</h3>
+    <div data-q="g4"></div>
+    <table class="ws-tab"><tr><th>R/r</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>στροφές</td><td></td><td></td><td></td><td></td></tr><tr><td>μύτες</td><td></td><td></td><td></td><td></td></tr></table>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">📏 Κοντάρι</span>Γ5. Το κοντάρι σε κίνηση</h3>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Γ6–Γ7. Μήκος και εμβαδόν</h3>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ1. Από την κύλιση στις εξισώσεις</h3>
+    <p>Ο σταθερός κύκλος έχει ακτίνα 3a και κέντρο O. Όταν το κέντρο K του μικρού κύκλου (ακτίνα a) έχει γωνία t, απέχει 2a από το O. Ο μικρός κύκλος έχει ξετυλίξει πάνω στον μεγάλο τόξο 3a · t, άρα έχει γυρίσει γύρω από το K κατά 3t ως προς την ακτίνα OK, προς την αντίθετη φορά: συνολικά κατά −2t.</p>
+    <div class="eqn">x = a(2συνt + συν2t), &nbsp; y = a(2ημt − ημ2t)</div>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <p>Με απαλοιφή του t προκύπτει η καρτεσιανή εξίσωση <b>(x² + y²)² + 18a²(x² + y²) − 27a⁴ = 8a(x³ − 3xy²)</b>, τέταρτου βαθμού.</p>
+    <div data-q="d3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Δ2. Το κοντάρι σταθερού μήκους <span class="lv E">Ε</span></h3>
+    <p>Η εφαπτομένη στο σημείο P(t) κόβει τη δελτοειδή ξανά στα σημεία με παραμέτρους −t/2 και 180° − t/2. Αυτά απέχουν πάντα 4a, και η εφαπτομένη έχει διεύθυνση γωνίας 180° − t/2.</p>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+    <div data-q="d6"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Άλλα κοντάρια, άλλα γρανάζια</h3>
+    <div data-q="e1"></div>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Γεωμετρία</span>Ε2. Υπάρχει ακόμα λιγότερος χώρος; <span class="lv E">Ε</span></h3>
+    <div data-q="e3"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Εξήγησε σε 3 ή 4 προτάσεις στον κύριο Παύλο πώς να γυρίσει το κοντάρι σε λιγότερο χώρο και γιατί αρκεί μια δελτοειδής με a = 1 m. Πρόσθεσε μία πρόταση για το γρανάζι του Άγγελου. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="ky">Το γρανάζι στο δαχτυλίδι</option><option value="sk">Το κοντάρι</option><option value="eq">Οι εξισώσεις</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Η δελτοειδής έχει τρεις μύτες. Ένα γρανάζι που κυλά μέσα σε δαχτυλίδι τριπλάσιας ακτίνας κάνει τρεις στροφές. Κάθε εφαπτόμενο τμήμα της με άκρα πάνω στην καμπύλη έχει το ίδιο μήκος, 4a. Το εμβαδόν της είναι τριπλάσιο από τον κυλιόμενο κύκλο.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος έλεγχος στηρίζει κάθε ισχυρισμό σου;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές την πρόβλεψή σου στο Α2 και τη δοκιμή με τον χάρακα στο Α1. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>περιγράψω πώς γεννιέται η δελτοειδής από δύο κύκλους</td><td></td><td></td><td></td></tr>
+    <tr><td>υπολογίσω τις στροφές ενός κύκλου που κυλά μέσα σε άλλον</td><td></td><td></td><td></td></tr>
+    <tr><td>γυρίσω ανάποδα μια λωρίδα μέσα στη δελτοειδή</td><td></td><td></td><td></td></tr>
+    <tr><td>βρω τις εξισώσεις της καμπύλης</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω γιατί το εφαπτόμενο τμήμα έχει πάντα μήκος 4a</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+  <div class="sheet" id="sheetY3" data-con="sk"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Γύρω από τη μέση του το κοντάρι σαρώνει κύκλο ακτίνας 2 m: 4π ≈ 12,57 m². Η δελτοειδής με a = 1 m έχει 2π ≈ 6,28 m², δηλαδή 50%. Το κοντάρι γυρίζει και σε μικρότερη περιοχή από τον κύκλο.</li>
+      <li><b>Α2.</b> Το γρανάζι κάνει 2 στροφές, αντίθετα από τον γύρο. Στο Υ1 οι μύτες απέχουν 3a = 6 cm από το O.</li>
+      <li data-con="ky"><b>Β1.</b> Το κέντρο του δίσκου διανύει κύκλο ακτίνας 4 cm: 8π ≈ 25,13 cm. Η καμπύλη έχει 3 μύτες. Ο δίσκος γυρίζει αντίθετα από τον γύρο.</li>
+      <li data-con="sk"><b>Β2.</b> Η λωρίδα έχει μήκος 4a = 8 cm. Όταν το σημείο επαφής κάνει έναν γύρο, η λωρίδα έχει γυρίσει 180° και τα άκρα της έχουν ανταλλάξει θέσεις.</li>
+      <li><b>Β3.</b> (R − r)/r: για R = 4, r = 1 είναι 3 (αστροειδής)· για R = 2, r = 1 είναι 1, και το σημάδι κινείται σε ευθεία (ζεύγος του Τουσί).</li>
+      <li><b>Β4.</b> Τρεις μύτες, γιατί η περίμετρος του μεγάλου κύκλου χωράει τρεις φορές την περίμετρο του μικρού.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> a = 1: για t = 60°, x = 0,5· για t = 180°, P = (−1 ; 0), σε απόσταση 1 από το O. Οι 2 στροφές: το κέντρο κινείται σε κύκλο 2a.</li>
+      <li data-con="ky"><b>Γ4.</b> R/r = 2, 3, 4, 5: στροφές 1, 2, 3, 4 και μύτες 2 (τα άκρα του τμήματος), 3, 4, 5. Για R/r = 4: 4 μύτες (αστροειδής).</li>
+      <li data-con="sk"><b>Γ5.</b> Το μήκος είναι πάντα 4.</li>
+      <li><b>Γ6–Γ7.</b> Μήκος 16, εμβαδόν 2π ≈ 6,28.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>Για a = 2, t = 120°: P = (−3 ; 5,196), σε απόσταση 6 (μύτη). Το κέντρο είναι στο (2a συνt, 2a ημt). Στη μύτη (3 ; 0) με a = 1: 81 + 162 − 27 = 216 = 8 · 27. Η διεύθυνση του κονταριού είναι 180° − t/2, άρα σε έναν γύρο γυρίζει 180°. Το μέσο του απέχει a από το O (εγγεγραμμένος κύκλος). Με a = 1 m κερδίζουμε 4π − 2π = 2π ≈ 6,28 m². Έλεγχος του μήκους: τα άκρα είναι D(−t/2) και D(180° − t/2), με διαφορά a(4συν(t/2) ; −4ημ(t/2))· το μήκος είναι 4a.</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> Κοντάρι 6 m: a = 1,5, εμβαδόν 2π · 2,25 ≈ 14,14 m² (κύκλος 28,27). Ζεύγος του Τουσί με R = 2: ευθύγραμμο τμήμα μήκους 4.</li>
+      <li><b>Ε2.</b> Όχι. Το ερώτημα του Kakeya απαντήθηκε αρνητικά: υπάρχουν περιοχές με όσο μικρό εμβαδόν θέλουμε όπου η «βελόνα» γυρίζει ανάποδα.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό επιχείρημα: αντί να γυρίσει το κοντάρι γύρω από τη μέση του (κύκλος 4π ≈ 12,57 m²), ο κύριος Παύλος το σέρνει μέσα σε μια δελτοειδή με a = 1 m, κρατώντας το να ακουμπά την καμπύλη σε ένα σημείο. Σε κάθε τέτοια θέση τα άκρα του πέφτουν πάνω στην καμπύλη, γιατί το εφαπτόμενο τμήμα έχει πάντα μήκος 4a = 4 m. Όταν το σημείο επαφής κάνει έναν γύρο, το κοντάρι έχει γυρίσει ανάποδα, και η δελτοειδής έχει εμβαδόν μόνο 2π ≈ 6,28 m². Την ίδια καμπύλη γράφει ένα σημάδι στο γρανάζι του Άγγελου, που κάνει δύο στροφές σε κάθε γύρο.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: σωστή. 2η: λάθος (δύο στροφές). 3η: σωστή. 4η: λάθος (διπλάσιο).</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Πίνακας τιμών.</b> Δίνουμε πίνακα για t = 0°, 30°, …, 360° και οι μαθητές υπολογίζουν x, y και σχεδιάζουν την καμπύλη σημείο προς σημείο.</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο το κοντάρι (κουμπί «📏 Κοντάρι»).</li>
+    <li><b>Σκονάκι.</b> ημ2t = 2ημt συνt · συν2t = συν²t − ημ²t · απόσταση √((x₁ − x₂)² + (y₁ − y₂)²) · εμβαδόν κύκλου πρ².</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Το μήκος 4a.</b> Δείξτε με τους τύπους της τριγωνομετρίας ότι D(−t/2) − D(180° − t/2) = 4a(συν(t/2), −ημ(t/2)).</li>
+    <li><b>Η οικογένεια των υποκυκλοειδών.</b> Για R/r = k ακέραιο, η καμπύλη έχει k μύτες. Συγκρίνετε με τις επικυκλοειδείς (νεφροειδής, καρδιοειδής): εκεί οι στροφές είναι k + 1, εδώ k − 1.</li>
+    <li><b>Οι ευθείες του Simson.</b> Για ένα τρίγωνο και ένα σημείο του περιγεγραμμένου κύκλου, οι προβολές του σημείου στις πλευρές είναι συνευθειακές. Καθώς το σημείο κινείται, οι ευθείες αυτές περιβάλλουν μια δελτοειδή (του Steiner). Δοκιμάστε το στο GeoGebra.</li>
+    <li><b>Μήκος με ολοκλήρωμα.</b> Δείξτε ότι √(x′² + y′²) = 4a|ημ(3t/2)| και ολοκληρώστε από 0 ως 2π.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Με κιμωλία στην αυλή, σχεδιάστε μια δελτοειδή με a = 0,5 m και γυρίστε ανάποδα ένα κοντάρι 2 m χωρίς να βγείτε από αυτήν.</li>
+    <li>Με ένα παιχνίδι με γρανάζια για σχέδια, βρείτε ζεύγη με λόγο 3, 4, 5 και συγκρίνετε τα σχέδια με το εργαστήριο.</li>
+    <li>Ψάξτε για τον μηχανισμό του Τουσί και πώς χρησιμοποιήθηκε στην αστρονομία.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με τη δελτοειδή</th></tr>
+    <tr><td><b>Καθημερινή ζωή</b></td><td>Πώς γυρίζεις κάτι μακρύ σε στενό χώρο (κοντάρια, σκάλες, έπιπλα σε διάδρομο), γρανάζια, παιχνίδια με γρανάζια για σχέδια.</td></tr>
+    <tr><td><b>Τεχνολογία</b></td><td>Πλανητικά γρανάζια, μηχανισμοί που μετατρέπουν περιστροφή σε ευθύγραμμη κίνηση (ζεύγος του Τουσί).</td></tr>
+    <tr><td><b>Μαθηματικά</b></td><td>Παραμετρικές εξισώσεις, υποκυκλοειδείς, εφαπτομένη, το πρόβλημα του Kakeya, οι ευθείες του Simson.</td></tr>
+    <tr><td><b>Φυσική</b></td><td>Σύνθεση περιστροφών, σχετική κίνηση· η καυστική της δελτοειδούς για παράλληλο φως είναι αστροειδής.</td></tr>
+    <tr><td><b>Ιστορία</b></td><td>Ο Euler και η οπτική, ο Steiner και η γεωμετρία του τριγώνου, ο Kakeya.</td></tr>
+  </table>
+  <h3>Β.1 Python</h3>
+  <pre>import math
+
+def D(a, t):
+    return a*(2*math.cos(t) + math.cos(2*t)), a*(2*math.sin(t) - math.sin(2*t))
+
+# Έλεγχος της καρτεσιανής εξίσωσης
+a = 1
+for t in (0.4, 1.3, 2.9, 5.0):
+    x, y = D(a, t)
+    r2 = x*x + y*y
+    print(round(r2*r2 + 18*a*a*r2 - 27*a**4 - 8*a*(x**3 - 3*x*y*y), 9))   # 0
+
+# Το κοντάρι: τα άκρα D(-t/2), D(π - t/2)
+for deg in (0, 40, 100, 250, 359):
+    t = math.radians(deg)
+    E1, E2 = D(a, math.pi - t/2), D(a, -t/2)
+    M = ((E1[0] + E2[0])/2, (E1[1] + E2[1])/2)
+    print(deg, round(math.dist(E1, E2), 9), round(math.hypot(*M), 9))   # 4, 1
+
+# Μήκος με μικρά τμήματα
+pts = [D(1, 2*math.pi*i/100000) for i in range(100001)]
+print(sum(math.dist(pts[i], pts[i+1]) for i in range(100000)))        # ≈ 16</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Nasir al-Din al-Tusi</b><br>13ος αι.</td><td>Το «ζεύγος του Τουσί»: κύκλος μέσα σε κύκλο διπλάσιας ακτίνας, όπου ένα σημείο κινείται σε ευθεία. Είναι η υποκυκλοειδής με R/r = 2.</td></tr>
+    <tr><td><b>Leonhard Euler</b><br>1745</td><td>Μελετά πρώτος τη δελτοειδή, με αφορμή ένα πρόβλημα οπτικής.</td></tr>
+    <tr><td><b>Jakob Steiner</b><br>1856</td><td>Τη μελετά σε βάθος και περιγράφει τη συμμετρία της· τη συναντά ως περίβλημα των ευθειών του Simson ενός τριγώνου. Γι’ αυτό λέγεται και «υποκυκλοειδής του Steiner».</td></tr>
+    <tr><td><b>Sōichi Kakeya</b><br>1917</td><td>Ρωτά ποια είναι η μικρότερη περιοχή όπου μια βελόνα μήκους 1 μπορεί να γυρίσει κατά 180°. Η δελτοειδής είναι μια φυσική υποψήφια.</td></tr>
+    <tr><td><b>Abram Besicovitch</b><br>1928</td><td>Αποδεικνύει ότι δεν υπάρχει ελάχιστο θετικό εμβαδόν: η βελόνα γυρίζει σε περιοχές με όσο μικρό εμβαδόν θέλουμε.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Πώς βοήθησε το ζεύγος του Τουσί τους αστρονόμους της εποχής του;</li>
+    <li>Γιατί ένα απλό ερώτημα, όπως του Kakeya, μπορεί να οδηγήσει σε βαθιά μαθηματικά;</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Η κύλιση</h3>
+  <pre>a = 1
+t = Slider(0, 2π, 0.01)
+c = Circle((0, 0), 3a)
+K = (2a cos(t), 2a sin(t))
+k = Circle(K, a)
+P = (a (2cos(t) + cos(2t)), a (2sin(t) - sin(2t)))
+Segment(K, P)
+SetTrace(P, true)
+δ = Curve(a (2cos(s) + cos(2s)), a (2sin(s) - sin(2s)), s, 0, 2π)</pre>
+  <div data-con="ky">
+  <h3><span class="tag ky">⚙ Γρανάζι</span></h3>
+  <pre>m = Slider(2, 8, 0.5)
+R_1 = 3
+r_1 = R_1 / m
+Curve((R_1 - r_1) cos(s) + r_1 cos((R_1 - r_1) / r_1 s), (R_1 - r_1) sin(s) - r_1 sin((R_1 - r_1) / r_1 s), s, 0, 2π)</pre>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">📏 Κοντάρι</span></h3>
+  <pre>u = Slider(0, 2π, 0.01)
+E_1 = (a (2cos(π - u/2) + cos(2π - u)), a (2sin(π - u/2) - sin(2π - u)))
+E_2 = (a (2cos(-u/2) + cos(-u)), a (2sin(-u/2) - sin(-u)))
+κ = Segment(E_1, E_2)
+Distance(E_1, E_2)</pre>
+  <p>Η απόσταση μένει 4a για κάθε u. Πατήστε «Κίνηση» στον δρομέα u και ενεργοποιήστε το ίχνος του κ.</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Δελτοειδής: το κοντάρι και το γρανάζι · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Αν το κοντάρι (4 m) γυρίσει γύρω από τη μέση του, πόσο εμβαδόν «σαρώνει»; (m², δύο δεκαδικά)', type:'num', ans:12.566, tol:.05, unit:'m²',
+   ok:'Σωστά: κύκλος ακτίνας 2 m, εμβαδόν 4π ≈ 12,57 m².', fb:[[v=>Math.abs(v-50.27)<.1, 'Πήρες ακτίνα 4 m. Το κοντάρι γυρίζει γύρω από τη μέση του, άρα η ακτίνα είναι 2 m.']], no:'Κύκλος με διάμετρο όσο το κοντάρι.', help:['Τα άκρα γράφουν κύκλο.', 'Ακτίνα 2 m.', 'π · 2².'], sol:'4π ≈ 12,57 m²'},
+ m2:{lv:'Β', q:'Ο τρόπος της Μυρτώς χρειάζεται μια δελτοειδή με εμβαδόν 2π m². Τι ποσοστό του κύκλου είναι; (%)', type:'num', ans:50, tol:.5, unit:'%',
+   ok:'Σωστά: 2π/4π = 50%. Ο μισός χώρος.', fb:[[v=>Math.abs(v-200)<1, 'Διαίρεσες ανάποδα: δελτοειδής προς κύκλο.']], no:'2π : 4π.', help:['Δελτοειδής: 2π.', 'Κύκλος: 4π.', '2/4.'], sol:'50%'},
+ m3:{lv:'Μ', q:'Τι από τα παρακάτω ισχύει για το κοντάρι;', type:'choice', opts:[
+     T('Γυρίζει ανάποδα και σε περιοχή μικρότερη από τον κύκλο, αν το σέρνουμε με μικρές διορθώσεις', 1, 'Σωστά. Η δελτοειδής είναι ένα τέτοιο σχήμα, με το μισό εμβαδόν.'),
+     T('Ο κύκλος είναι η μικρότερη δυνατή περιοχή, γιατί είναι το πιο «στρογγυλό» σχήμα', 0, 'Η δοκιμή με τον χάρακα στο θρανίο δείχνει ότι δεν χρειάζεται όλος ο κύκλος.'),
+     T('Αρκεί ένα τετράγωνο με πλευρά 2 m', 0, 'Η διαγώνιος ενός τέτοιου τετραγώνου είναι περίπου 2,83 m: το κοντάρι των 4 m δεν χωράει καν.')],
+   help:['Δοκίμασε με τον χάρακα στο θρανίο.', 'Χρειάζεται να γυρίσει γύρω από ένα σταθερό σημείο;', 'Όχι· μπορεί να γλιστράει και να γυρίζει μαζί.'], sol:'Ναι, σε μικρότερη περιοχή'},
+ m4:{lv:'Β', q:'Κάνε το πείραμα (ή φαντάσου το): δίσκος r = 2 cm κυλά μέσα σε δαχτυλίδι R = 6 cm. Πόσες στροφές κάνει για έναν γύρο;', type:'num', ans:2, tol:.01, unit:'',
+   ok:'Σωστά: δύο, και μάλιστα με αντίθετη φορά από τον γύρο.', fb:[[v=>v===3, 'Αυτή είναι η «προφανής» απάντηση, R/r. Ζωγράφισε βελάκι στον δίσκο και μέτρα.'], [v=>v===4, 'Αυτό θα ήταν απ’ έξω, (R + r)/r. Από μέσα η στροφή αφαιρείται.']], no:'Μέτρα με ένα βελάκι ζωγραφισμένο στον δίσκο.', help:['Κάνε το πείραμα με βελάκι.', 'Είναι μία λιγότερη από όσο περιμένεις.', 'R/r − 1.'], sol:'2'},
+ m5:{lv:'Β', q:'Στο Υ1 (a = 2 cm), πόσο απέχει κάθε μύτη από το κέντρο O; (cm)', type:'num', ans:6, tol:.2, unit:'cm',
+   ok:'Σωστά: 3a = 6 cm. Οι μύτες είναι πάνω στον σταθερό κύκλο.', fb:[[v=>Math.abs(v-2)<.15, 'Τόσο απέχει το πιο κοντινό σημείο της καμπύλης από το O, όχι οι μύτες.']], no:'Μέτρα από το O ως μια μύτη.', help:['Οι μύτες ακουμπούν τον μεγάλο κύκλο.', 'Ο μεγάλος κύκλος έχει ακτίνα 3a.', '3 · 2.'], sol:'6 cm'},
+
+ c1:{lv:'Μ', q:'Πόσο μήκος διανύει το κέντρο του δίσκου (r = 2 cm) σε έναν γύρο μέσα στο δαχτυλίδι (R = 6 cm); (cm, δύο δεκαδικά)', type:'num', ans:25.133, tol:.1, unit:'cm',
+   ok:'Σωστά: κύκλος ακτίνας R − r = 4 cm, μήκος 8π ≈ 25,13 cm. Διαιρεμένο με 2π · 2 δίνει 2 στροφές.', fb:[[v=>Math.abs(v-37.7)<.1, 'Αυτή είναι η περίμετρος του δαχτυλιδιού. Το κέντρο του δίσκου κινείται πιο μέσα.']], no:'Το κέντρο απέχει R − r από το κέντρο του δαχτυλιδιού.', help:['R − r = 4 cm.', 'Μήκος κύκλου 2π · 4.', '≈ 25,13.'], sol:'8π ≈ 25,13 cm'},
+ c2:{lv:'Β', q:'Πόσες μύτες έχει η καμπύλη που σχεδίασες;', type:'num', ans:3, tol:.01, unit:'',
+   ok:'Σωστά: τρεις. Η περίμετρος του δαχτυλιδιού είναι τριπλάσια από του δίσκου, άρα το P ακουμπά το δαχτυλίδι τρεις φορές.', fb:[[v=>v===2, 'Δύο είναι οι στροφές. Οι μύτες είναι όσες φορές το P ακουμπά το δαχτυλίδι.']], no:'Μέτρα πόσες φορές το P ακούμπησε το δαχτυλίδι.', help:['Μύτη = το P στο δαχτυλίδι.', '2π · 6 / 2π · 2.', '3.'], sol:'3'},
+ c3:{lv:'Μ', q:'Ο δίσκος κάνει τον γύρο αντίθετα από τους δείκτες του ρολογιού. Προς ποια φορά γυρίζει γύρω από τον εαυτό του;', type:'choice', opts:[
+     T('Με τη φορά των δεικτών του ρολογιού, δηλαδή αντίθετα από τον γύρο', 1, 'Σωστά. Από μέσα, ο δίσκος «κυλά πίσω» σε σχέση με τον γύρο, γι’ αυτό η στροφή του γύρου αφαιρείται: 3 − 1 = 2.'),
+     T('Με την ίδια φορά με τον γύρο', 0, 'Αυτό συμβαίνει όταν ο δίσκος κυλά απ’ έξω. Κοίτα το βελάκι.'),
+     T('Δεν γυρίζει καθόλου', 0, 'Το βελάκι γυρίζει δύο φορές· κοίτα ξανά.')],
+   help:['Κοίτα το βελάκι.', 'Σύγκρινε με τη φορά του γύρου.', 'Αντίθετα.'], sol:'Αντίθετα από τον γύρο'},
+ n1:{lv:'Β', q:'Στο Υ3 (a = 2 cm), πόσο μακριά πρέπει να είναι η λωρίδα, ώστε, εφαπτόμενη, να έχει τα άκρα της πάνω στην καμπύλη; (cm)', type:'num', ans:8, tol:.2, unit:'cm',
+   ok:'Σωστά: 4a = 8 cm, σε κάθε θέση.', fb:[[v=>Math.abs(v-12)<.2, 'Αυτή είναι η διάμετρος του σταθερού κύκλου. Η λωρίδα είναι πιο κοντή.']], no:'Μέτρα την απόσταση των δύο άκρων όταν η λωρίδα εφάπτεται.', help:['Δες τα εφαπτόμενα τμήματα στο Υ1.', 'Είναι όλα ίσα.', '4a.'], sol:'8 cm'},
+ n2:{lv:'Μ', q:'Όταν το σημείο επαφής κάνει έναν ολόκληρο γύρο της δελτοειδούς, πόσες μοίρες έχει γυρίσει η λωρίδα;', type:'num', ans:180, tol:1, unit:'°',
+   ok:'Σωστά: 180°. Η λωρίδα γύρισε ανάποδα· για να γυρίσει 360°, το σημείο επαφής κάνει δύο γύρους.', fb:[[v=>Math.abs(v-360)<1, 'Κοίτα τα άκρα: έχουν απλώς ανταλλάξει θέσεις. Αυτό είναι μισή στροφή.']], no:'Σύγκρινε την αρχική και την τελική θέση της λωρίδας.', help:['Πού είναι τα άκρα στο τέλος;', 'Έχουν ανταλλάξει θέσεις.', 'Μισή στροφή.'], sol:'180°'},
+ k1:{lv:'Β', q:'Κύκλος r = 1 κυλά μέσα σε κύκλο R = 4. Πόσες στροφές κάνει;', type:'num', ans:3, tol:.01, unit:'',
+   ok:'Σωστά: (R − r)/r = 3. Η καμπύλη είναι η αστροειδής, με 4 μύτες.', fb:[[v=>v===4, 'Αυτό είναι το R/r. Από μέσα αφαιρείται μία στροφή.'], [v=>v===5, 'Αυτό θα ήταν απ’ έξω.']], no:'(R − r)/r.', help:['Το κέντρο διανύει 2π(R − r).', 'Μία στροφή = 2πr.', '(4 − 1)/1.'], sol:'3'},
+ k2:{lv:'Μ', q:'Κύκλος r = 1 κυλά μέσα σε κύκλο R = 2. Πόσες στροφές κάνει;', type:'num', ans:1, tol:.01, unit:'',
+   ok:'Σωστά: (2 − 1)/1 = 1. Και κάτι εκπληκτικό: το σημάδι κινείται πάνω σε μια διάμετρο, σε ευθεία γραμμή (ζεύγος του Τουσί).', fb:[[v=>v===2, 'Αυτό είναι το R/r. Από μέσα αφαιρείται μία στροφή.']], no:'(R − r)/r με R = 2, r = 1.', help:['R − r = 1.', '1/1.', '1.'], sol:'1'},
+ f1:{lv:'Μ', q:'Γιατί η δελτοειδής έχει τρεις μύτες;', type:'choice', opts:[
+     T('Γιατί η περίμετρος του μεγάλου κύκλου (2π · 3a) χωράει τρεις φορές την περίμετρο του μικρού (2πa)· κάθε φορά το σημάδι ακουμπά τον μεγάλο κύκλο', 1, 'Σωστά. Ο αριθμός των μυτών είναι R/r· ο αριθμός των στροφών είναι (R − r)/r.'),
+     T('Γιατί ο μικρός κύκλος κάνει τρεις στροφές', 0, 'Κάνει δύο. Οι μύτες μετρούν κάτι άλλο: πόσες φορές ακουμπά το σημάδι τον μεγάλο κύκλο.'),
+     T('Γιατί το Δ έχει τρεις κορυφές', 0, 'Το όνομα ήρθε από το σχήμα, όχι το αντίθετο.')],
+   help:['Πότε σχηματίζεται μύτη;', 'Όταν το σημάδι ακουμπά τον μεγάλο κύκλο.', 'Πόσες περίμετροι του μικρού χωράνε στον μεγάλο;'], sol:'R/r = 3'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Κύλιση» με a = 1, βάλε t = 60°. Πόσο είναι το x του σημείου;', type:'num', ans:.5, tol:.01, unit:'',
+   ok:'Σωστά: x = 2συν60° + συν120° = 1 − 0,5 = 0,5.', fb:[[v=>Math.abs(v-1.5)<.01, 'Πήρες συν120° = 0,5. Είναι −0,5.']], no:'x = a(2συνt + συν2t).', help:['συν60° = 0,5.', 'συν120° = −0,5.', '1 + (−0,5).'], sol:'0,5'},
+ g2:{lv:'Β', q:'Για t = 180°, πόσο απέχει το σημείο από το O;', type:'num', ans:1, tol:.01, unit:'',
+   ok:'Σωστά: P = (−2 + 1 ; 0) = (−1 ; 0), απόσταση 1 = a. Είναι το πιο κοντινό σημείο στο κέντρο.', fb:[[v=>Math.abs(v-3)<.01, 'Πήρες συν360° = −1. Είναι 1.']], no:'x = 2συν180° + συν360°, y = 0.', help:['συν180° = −1, συν360° = 1.', 'x = −2 + 1.', '|−1|.'], sol:'1'},
+ g3:{lv:'Μ', q:'Γιατί ο μικρός κύκλος κάνει 2 στροφές και όχι 3;', type:'choice', opts:[
+     T('Γιατί το κέντρο του διανύει κύκλο ακτίνας 2a (όχι 3a) και κάθε στροφή αντιστοιχεί σε 2πa', 1, 'Σωστά: 2π · 2a / 2πa = 2. Η στροφή του γύρου αφαιρείται, γιατί ο κύκλος κυλά από μέσα.'),
+     T('Γιατί γλιστρά λίγο', 0, 'Και στο εργαστήριο, όπου δεν γλιστρά, κάνει 2.'),
+     T('Γιατί η δελτοειδής έχει 3 μύτες', 0, 'Οι μύτες είναι 3, οι στροφές 2. Είναι διαφορετικά πράγματα.')],
+   help:['Πόση διαδρομή κάνει το κέντρο του μικρού;', '2π · 2a.', 'Πόσες περίμετροι του μικρού χωράνε;'], sol:'Κέντρο σε κύκλο 2a'},
+ g4:{lv:'Β', q:'Στην καρτέλα «Γρανάζια» βάλε R/r = 4. Πόσες μύτες έχει η καμπύλη;', type:'num', ans:4, tol:.01, unit:'',
+   ok:'Σωστά: 4 μύτες και 3 στροφές. Είναι η αστροειδής. Για R/r = 2 παίρνουμε ευθύγραμμο τμήμα.', fb:[[v=>v===3, 'Αυτές είναι οι στροφές.']], no:'Μέτρα τις μύτες.', help:['Μύτες = R/r.', 'R/r = 4.', '4.'], sol:'4'},
+ g5:{lv:'Β', q:'Στην καρτέλα «Κοντάρι» (a = 1), πόσο είναι το μήκος του κονταριού σε κάθε θέση;', type:'num', ans:4, tol:.01, unit:'',
+   ok:'Σωστά: πάντα 4 = 4a.', fb:[], no:'Διάβασε το μήκος στις ενδείξεις.', help:['Άλλαξε το t και κοίτα.', 'Δεν αλλάζει.', '4a.'], sol:'4'},
+ g6:{lv:'Β', q:'Στην καρτέλα «Εξίσωση» με a = 1: πόσο είναι το μήκος της δελτοειδούς;', type:'num', ans:16, tol:.05, unit:'',
+   ok:'Σωστά: 16a = 16.', fb:[[v=>Math.abs(v-18.85)<.05, 'Αυτή είναι η περίμετρος του σταθερού κύκλου (6π).']], no:'Μήκος 16a.', help:['Το εργαστήριο το δείχνει.', 'Τρεις καμάρες.', '16.'], sol:'16'},
+ g7:{lv:'Μ', q:'Με a = 1: πόσο είναι το εμβαδόν της δελτοειδούς; (δύο δεκαδικά)', type:'num', ans:6.2832, tol:.03, unit:'',
+   ok:'Σωστά: 2πa² ≈ 6,28, το διπλάσιο του κυλιόμενου κύκλου.', fb:[[v=>Math.abs(v-28.27)<.05, 'Αυτό είναι το εμβαδόν του σταθερού κύκλου (9π).'], [v=>Math.abs(v-9.42)<.05, 'Τριπλάσιο θα ήταν· η δελτοειδής είναι το διπλάσιο του μικρού κύκλου.']], no:'2πa².', help:['2π.', '2 · 3,1416.', '6,28.'], sol:'2π ≈ 6,28'},
+
+ d1:{lv:'Β', q:'Με a = 2 και t = 120°, πόσο απέχει το σημείο από το O;', type:'num', ans:6, tol:.01, unit:'',
+   ok:'Σωστά: P = (−3 ; 5,196), απόσταση 6 = 3a. Είναι μύτη.', fb:[], no:'Υπολόγισε x, y και μετά √(x² + y²).', help:['x = 2(2συν120° + συν240°) = 2(−1 − 0,5) = −3.', 'y = 2(2ημ120° − ημ240°) ≈ 5,196.', '√(9 + 27).'], sol:'6'},
+ d2:{lv:'Μ', q:'Πού είναι το κέντρο K του μικρού κύκλου τη στιγμή t;', type:'choice', opts:[
+     T('Στο (2a συνt, 2a ημt)', 1, 'Σωστά: σε απόσταση 3a − a = 2a από το O.'),
+     T('Στο (3a συνt, 3a ημt)', 0, 'Αυτό είναι πάνω στον σταθερό κύκλο. Το κέντρο του μικρού είναι πιο μέσα.'),
+     T('Στο (4a συνt, 4a ημt)', 0, 'Αυτό θα ήταν αν ο μικρός κύκλος ήταν απ’ έξω.')],
+   help:['Πόσο απέχει το K από το O;', '3a − a.', 'Σε γωνία t.'], sol:'(2a συνt, 2a ημt)'},
+ d3:{lv:'Μ', q:'Με a = 1, υπολόγισε το αριστερό μέλος (x² + y²)² + 18(x² + y²) − 27 για τη μύτη (3 ; 0).', type:'num', ans:216, tol:.5, unit:'',
+   ok:'Σωστά: 81 + 162 − 27 = 216, και το δεξί μέλος είναι 8 · 27 = 216.', fb:[[v=>Math.abs(v-243)<.5, 'Ξέχασες το − 27.']], no:'x² + y² = 9.', help:['9² = 81.', '18 · 9 = 162.', '81 + 162 − 27.'], sol:'216'},
+ d4:{lv:'Ε', q:'Η εφαπτομένη στο P(t) έχει διεύθυνση γωνίας 180° − t/2. Τι σημαίνει αυτό για το κοντάρι;', type:'choice', opts:[
+     T('Όταν το σημείο επαφής κάνει έναν γύρο (t από 0° ως 360°), το κοντάρι γυρίζει κατά 180°', 1, 'Σωστά: η γωνία αλλάζει κατά t/2. Γι’ αυτό ο κύριος Παύλος χρειάζεται έναν γύρο της δελτοειδούς.'),
+     T('Το κοντάρι γυρίζει με την ίδια ταχύτητα με το σημείο επαφής', 0, 'Η γωνία του κονταριού αλλάζει με το μισό ρυθμό: t/2.'),
+     T('Το κοντάρι δεν γυρίζει ποτέ', 0, 'Η γωνία 180° − t/2 αλλάζει όσο αλλάζει το t.')],
+   help:['Πόσο αλλάζει το 180° − t/2 όταν το t αλλάζει κατά 360°;', 'Κατά 180°.', 'Μισή στροφή.'], sol:'Μισή στροφή ανά γύρο'},
+ d5:{lv:'Μ', q:'Με a = 1, πόσο απέχει το μέσο του κονταριού από το O, σε κάθε θέση;', type:'num', ans:1, tol:.01, unit:'',
+   ok:'Σωστά: 1 = a. Το μέσο κινείται πάνω στον εγγεγραμμένο κύκλο της δελτοειδούς.', fb:[[v=>Math.abs(v-2)<.01, 'Αυτό είναι το μισό μήκος του κονταριού.']], no:'Το εργαστήριο δείχνει το μέσο M.', help:['Δες την καρτέλα «Κοντάρι».', 'Το M είναι πάνω σε κύκλο.', 'Ακτίνα a.'], sol:'1'},
+ d6:{lv:'Β', q:'Πόσο χώρο γλιτώνει ο κύριος Παύλος με τη δελτοειδή (a = 1 m) αντί για τον κύκλο; (m², δύο δεκαδικά)', type:'num', ans:6.2832, tol:.03, unit:'m²',
+   ok:'Σωστά: 4π − 2π = 2π ≈ 6,28 m².', fb:[[v=>Math.abs(v-12.57)<.05, 'Αυτό είναι όλος ο κύκλος. Αφαίρεσε τη δελτοειδή.']], no:'Κύκλος − δελτοειδής.', help:['Κύκλος 4π.', 'Δελτοειδής 2π.', '4π − 2π.'], sol:'2π ≈ 6,28 m²'},
+
+ e1:{lv:'Μ', q:'Ένα κοντάρι 6 m: ποια δελτοειδής χρειάζεται και πόσο εμβαδόν έχει; (m², δύο δεκαδικά)', type:'num', ans:14.137, tol:.05, unit:'m²',
+   ok:'Σωστά: 4a = 6, άρα a = 1,5 και εμβαδόν 2π · 1,5² ≈ 14,14 m² (ο κύκλος θα ήταν 9π ≈ 28,27).', fb:[[v=>Math.abs(v-28.27)<.05, 'Αυτός είναι ο κύκλος. Θέλουμε τη δελτοειδή.'], [v=>Math.abs(v-56.55)<.1, 'Πήρες a = 3. Από το 4a = 6, a = 1,5.']], no:'4a = 6 ⇒ a = 1,5, εμβαδόν 2πa².', help:['a = 6/4.', 'a² = 2,25.', '2π · 2,25.'], sol:'≈ 14,14 m²'},
+ e2:{lv:'Μ', q:'Ζεύγος του Τουσί: κύκλος r = 1 μέσα σε κύκλο R = 2. Το σημάδι κινείται πάνω σε ευθύγραμμο τμήμα. Πόσο μήκος έχει;', type:'num', ans:4, tol:.01, unit:'',
+   ok:'Σωστά: είναι μια διάμετρος του μεγάλου κύκλου, 2R = 4. Έτσι μια περιστροφή γίνεται παλινδρόμηση.', fb:[[v=>Math.abs(v-2)<.01, 'Αυτή είναι η ακτίνα. Το σημάδι διασχίζει όλη τη διάμετρο.']], no:'Δοκίμασέ το στην καρτέλα «Γρανάζια» με R/r = 2.', help:['R/r = 2 στο εργαστήριο.', 'Το ίχνος είναι διάμετρος.', '2R.'], sol:'4'},
+ e3:{lv:'Ε', q:'Είναι η δελτοειδής η μικρότερη περιοχή όπου ένα κοντάρι μήκους 4a γυρίζει ανάποδα;', type:'choice', opts:[
+     T('Όχι· αυτό ήταν το ερώτημα του Kakeya, και αποδείχθηκε ότι υπάρχουν περιοχές με όσο μικρό εμβαδόν θέλουμε, με πολύ περίπλοκα σχήματα', 1, 'Σωστά. Για πρακτική χρήση, όμως, η δελτοειδής είναι απλή και καλή λύση.'),
+     T('Ναι, η δελτοειδής είναι η μικρότερη δυνατή', 0, 'Έτσι πίστευαν κάποτε, αλλά αποδείχθηκε ότι γίνεται και με μικρότερο εμβαδόν.'),
+     T('Ναι, γιατί έχει το μισό εμβαδόν από τον κύκλο', 0, 'Το ότι είναι μικρότερη από τον κύκλο δεν σημαίνει ότι είναι η μικρότερη.')],
+   help:['Το πρόβλημα λέγεται «πρόβλημα της βελόνας του Kakeya».', 'Η απάντηση εκπλήσσει.', 'Δεν υπάρχει ελάχιστο θετικό εμβαδόν.'], sol:'Όχι'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Η δελτοειδής έχει τρεις μύτες.»','Σωστή','R/r = 3 μύτες.'],
+     ['«Γρανάζι μέσα σε δαχτυλίδι τριπλάσιας ακτίνας κάνει τρεις στροφές.»','Λάθος','Κάνει δύο: (R − r)/r = 2.'],
+     ['«Κάθε εφαπτόμενο τμήμα με άκρα πάνω στην καμπύλη έχει μήκος 4a.»','Σωστή','Γι’ αυτό το κοντάρι γυρίζει μέσα της.'],
+     ['«Το εμβαδόν της είναι τριπλάσιο από τον κυλιόμενο κύκλο.»','Λάθος','Είναι διπλάσιο: 2πa².']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {tr:'#6741d9', ky:'#2f9e44', sk:'#e8590c', eq:'#c92a2a'};
+const L = {tab:'tr', play:false,
+  tr:{t:100, trace:true},
+  ky:{k:3, t:360},
+  sk:{t:40, ghost:true},
+  eq:{a:1, t:60}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+const VIEWS = {tr:[-4, 4, 0], ky:[-4, 4, 0], sk:[-3.7, 3.7, 0], eq:[-5, 5, 0]};
+function vw(){ const v = VIEWS[L.tab]; const s = W / (v[1] - v[0]); return {x0:v[0], s:s, y0:v[2] - H / s / 2, sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- η δελτοειδής --- */
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+const del = (a, t) => [a * (2 * Math.cos(t) + Math.cos(2 * t)), a * (2 * Math.sin(t) - Math.sin(2 * t))];
+const hyp = (R, r, t) => { const m = (R - r) / r; return [(R - r) * Math.cos(t) + r * Math.cos(m * t), (R - r) * Math.sin(t) - r * Math.sin(m * t)]; };
+function arrowPx(p, d, col){ const q = [p[0] + d[0], p[1] + d[1]]; ln(p, q, col, 2.4); const an = Math.atan2(-(SY(q[1]) - SY(p[1])), SX(q[0]) - SX(p[0])), X = SX(q[0]), Y = SY(q[1]); g.beginPath(); g.moveTo(X, Y); g.lineTo(X - 10 * Math.cos(an - .45), Y + 10 * Math.sin(an - .45)); g.lineTo(X - 10 * Math.cos(an + .45), Y + 10 * Math.sin(an + .45)); g.closePath(); g.fillStyle = col; g.fill(); }
+function rolling(R, r, t, col, trace){
+  const m = (R - r) / r, K = [(R - r) * Math.cos(t), (R - r) * Math.sin(t)], P = hyp(R, r, t);
+  circ([0, 0], R, '#495057', 2.4, 'rgba(134,142,150,.07)');
+  if(trace !== false){ const N = Math.max(60, Math.ceil(500 * t / (2 * Math.PI))), p = []; for(let i = 0; i <= N; i++) p.push(hyp(R, r, t * i / N)); path(p, col, 3); }
+  circ(K, r, '#343a40', 2, 'rgba(255,255,255,.65)');
+  const aDir = -m * t + Math.PI / 2; arrowPx(K, [r * .75 * Math.cos(aDir), r * .75 * Math.sin(aDir)], '#1971c2');
+  ln(K, P, '#e8590c', 1.8); dt(K, '#343a40', 3.5); dt(P, '#e03131', 6.5, 'P', 8, -8);
+  return {K:K, P:P, turns:m * t / (2 * Math.PI)};
+}
+/* --- Κύλιση --- */
+function drawTr(){
+  const T = L.tr, a = 1, t = T.t * RAD; grid(1);
+  if(!T.trace){ const p = []; for(let i = 0; i <= 400; i++) p.push(del(a, 2 * Math.PI * i / 400)); path(p, 'rgba(103,65,217,.3)', 2); }
+  const o = rolling(3 * a, a, t, AC.tr, T.trace);
+  let h = '<div>Γωνία t = <b>' + fmt(T.t, 0) + '°</b> · σταθερός κύκλος 3a = 3 · κυλιόμενος a = 1</div><div>Κέντρο K = (2συνt ; 2ημt) = (' + fmt(o.K[0], 3) + ' ; ' + fmt(o.K[1], 3) + ')</div>';
+  h += '<div class="big" style="color:#e03131">P = (' + fmt(o.P[0], 3) + ' ; ' + fmt(o.P[1], 3) + ')</div><div>Στροφές του μικρού κύκλου ως τώρα: <b>' + fmt(o.turns, 2) + '</b>, αντίθετα από τον γύρο (σε ολόκληρο γύρο: 2)</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'x = a(2συνt + συν2t), y = a(2ημt − ημ2t)'; $('#labEq').style.color = AC.tr;
+}
+/* --- Γρανάζια --- */
+function drawKy(){
+  const K = L.ky, R = 3, r = R / K.k, t = K.t * RAD; grid(1);
+  const o = rolling(R, r, t, AC.ky);
+  const isInt = Math.abs(K.k - Math.round(K.k)) < 1e-9, nm = {2:' (ζεύγος του Τουσί: ευθύγραμμο τμήμα)', 3:' (δελτοειδής)', 4:' (αστροειδής)'}[Math.round(K.k)] || '';
+  let h = '<div>R/r = <b>' + fmt(K.k, 1) + '</b>' + (isInt ? nm : '') + ' · R = 3, r = ' + fmt(r, 3) + '</div><div>Γύρος: ' + fmt(K.t, 0) + '° · στροφές του μικρού ως τώρα: <b>' + fmt(o.turns, 2) + '</b></div>';
+  h += '<div class="big" style="color:' + AC.ky + '">σε ολόκληρο γύρο: (R − r)/r = ' + fmt(K.k - 1, 1) + ' στροφές</div><div>' + (isInt ? 'Μύτες: <b>' + Math.round(K.k) + '</b> · η καμπύλη κλείνει μετά από έναν γύρο' : 'Το R/r δεν είναι ακέραιος: η καμπύλη δεν κλείνει μετά από έναν γύρο') + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'στροφές = (R − r)/r'; $('#labEq').style.color = AC.ky;
+}
+/* --- Κοντάρι --- */
+function drawSk(){
+  const S = L.sk, a = 1, t = S.t * RAD; grid(1);
+  circ([0, 0], 2 * a, 'rgba(134,142,150,.5)', 1.2, 'rgba(134,142,150,.06)', [6, 5]); circ([0, 0], a, 'rgba(103,65,217,.6)', 1.2, '', [4, 4]);
+  g.beginPath(); for(let i = 0; i <= 400; i++){ const q = del(a, 2 * Math.PI * i / 400); i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1])); } g.closePath(); g.fillStyle = 'rgba(232,89,12,.08)'; g.fill(); g.strokeStyle = '#c92a2a'; g.lineWidth = 3; g.stroke();
+  if(S.ghost) for(let d = 0; d < S.t; d += 15){ const u = d * RAD; ln(del(a, Math.PI - u / 2), del(a, -u / 2), 'rgba(232,89,12,.28)', 2); }
+  const E1 = del(a, Math.PI - t / 2), E2 = del(a, -t / 2), P = del(a, t), M = [(E1[0] + E2[0]) / 2, (E1[1] + E2[1]) / 2];
+  g.save(); g.lineCap = 'butt'; ln(E1, E2, 'rgba(156,99,48,.9)', 8); g.restore();
+  dt(E1, '#16213a', 5, 'βάση', 6, -6); dt(E2, '#e8590c', 6, 'μύτη', 6, -6); dt(P, '#2f9e44', 5.5, 'επαφή', 8, 14); dt(M, '#6741d9', 4.5, 'M', -16, -6); dt([0, 0], '#16213a', 3.5, 'O', -16, 16);
+  const ang = ((180 - S.t / 2) % 360 + 360) % 360;
+  let h = '<div>Σημείο επαφής: t = <b>' + fmt(S.t, 0) + '°</b> · a = 1</div><div>Μήκος κονταριού: <b>' + fmt(dd(E1, E2), 4) + '</b> = 4a · μέσο M σε απόσταση ' + fmt(Math.hypot(M[0], M[1]), 4) + ' από το O</div>';
+  h += '<div>Διεύθυνση κονταριού: 180° − t/2 = ' + fmt(ang, 1) + '° · έχει γυρίσει <b>' + fmt(S.t / 2, 1) + '°</b></div>';
+  h += '<div class="big" style="color:' + AC.sk + '">' + (S.t >= 360 ? 'Γύρισε ανάποδα: 180°' : 'Για 180° χρειάζεται t = 360°') + '</div><div style="color:var(--mut)">Δελτοειδής 2πa² ≈ 6,283 · κύκλος διαμέτρου 4a: 4πa² ≈ 12,566</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'μήκος 4a, σε κάθε θέση'; $('#labEq').style.color = AC.sk;
+}
+/* --- Εξίσωση --- */
+function drawEq(){
+  const E = L.eq, a = E.a, t = E.t * RAD; grid(1);
+  circ([0, 0], 3 * a, '#adb5bd', 1.4, '', [5, 4]);
+  const p = []; for(let i = 0; i <= 400; i++) p.push(del(a, 2 * Math.PI * i / 400)); path(p, AC.eq, 3);
+  const P = del(a, t), x = P[0], y = P[1]; dt(P, '#e03131', 6.5, 'P', 8, -8);
+  [0, 120, 240].forEach(d => dt(del(a, d * RAD), '#16213a', 4));
+  const r2 = x * x + y * y, lhs = r2 * r2 + 18 * a * a * r2 - 27 * Math.pow(a, 4), rhs = 8 * a * (x * x * x - 3 * x * y * y);
+  let h = '<div>a = ' + fmt(a, 2) + ' · t = <b>' + fmt(E.t, 0) + '°</b></div><div class="big" style="color:#e03131">P = (' + fmt(x, 3) + ' ; ' + fmt(y, 3) + ')</div>';
+  h += '<div style="color:var(--mut)">(x² + y²)² + 18a²(x² + y²) − 27a⁴ = ' + fmt(lhs, 3) + ' · 8a(x³ − 3xy²) = ' + fmt(rhs, 3) + '</div>';
+  h += '<div>Μύτες σε απόσταση 3a = ' + fmt(3 * a, 2) + ' · μήκος 16a = ' + fmt(16 * a, 2) + ' · εμβαδόν 2πa² = ' + fmt(2 * Math.PI * a * a, 3) + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = '(x² + y²)² + 18a²(x² + y²) − 27a⁴ = 8a(x³ − 3xy²)'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ ({tr:drawTr, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); }
+const CTL = {
+  tr:[['r', 't', 'Γωνία t (°)', 0, 360, 1], ['c', 'trace', 'Δείξε το ίχνος'], ['b', 't', 't = 120°', 120], ['b', 't', 't = 180°', 180], ['b', 't', 't = 360°', 360]],
+  ky:[['r', 'k', 'Λόγος R/r', 2, 8, .5], ['r', 't', 'Γύρος (°)', 0, 360, 1], ['b', 'k', 'R/r = 2', 2], ['b', 'k', 'R/r = 3', 3], ['b', 'k', 'R/r = 4', 4]],
+  sk:[['r', 't', 'Θέση του σημείου επαφής t (°)', 0, 360, 1], ['c', 'ghost', 'Δείξε τις προηγούμενες θέσεις']],
+  eq:[['r', 'a', 'a', .5, 1.5, .05], ['r', 't', 'Παράμετρος t (°)', 0, 360, 1]]
+};
+const HINT = {tr:'Σύρε στον καμβά για να κυλήσεις τον μικρό κύκλο.', ky:'Άλλαξε τον λόγο R/r και πάτησε «Κίνηση».', sk:'Πάτησε «Κίνηση»: το κοντάρι γυρίζει ανάποδα.', eq:'Σύρε το P πάνω στην καμπύλη.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['tr', '〰 Κύλιση'], ['ky', '⚙ Γρανάζια'], ['sk', '📏 Κοντάρι'], ['eq', 'Εξίσωση']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return;
+    if(L.tab === 'tr') L.tr.t = L.tr.t >= 360 ? 0 : L.tr.t + 1;
+    else if(L.tab === 'ky') L.ky.t = L.ky.t >= 360 ? 0 : L.ky.t + 1;
+    else if(L.tab === 'sk') L.sk.t = L.sk.t >= 360 ? 0 : L.sk.t + 1;
+    else L.eq.t = L.eq.t >= 360 ? 0 : L.eq.t + 1;
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), 30); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'tr') L.tr.t = 0; if(L.tab === 'ky') L.ky.t = 0; if(L.tab === 'sk') L.sk.t = 0; if(L.tab === 'eq') L.eq.t = 0; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  const pick = e => { const w = toW(e), d = Math.atan2(w[1], w[0]) / RAD, d360 = Math.round((d + 360) % 360);
+    L[L.tab].t = d360;
+    syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault();
+    L[L.tab].t = Math.max(0, Math.min(360, L[L.tab].t + d)); syncCtl(); draw(); });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['tr', {t:250}, 'Κύλιση: κύκλος a μέσα σε κύκλο 3a', ''], ['ky', {k:4, t:360}, 'R/r = 4: τέσσερις μύτες, τρεις στροφές', 'ky'], ['sk', {t:200}, 'Το κοντάρι σε διαδοχικές θέσεις', 'sk'], ['eq', {a:1, t:60}, 'Η δελτοειδής και ο σταθερός κύκλος', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('tr');
+})();
+
+/* ============ ΣΧΗΜΑΤΑ ΚΑΙ ΦΥΛΛΑ ΓΙΑ ΕΚΤΥΠΩΣΗ ============ */
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  const fullD = (a, n) => { const p = []; for(let i = 0; i <= n; i++) p.push(del(a, 2 * Math.PI * i / n)); return p; };
+  const dPath = (m, a) => { let s = ''; fullD(a, 300).forEach((q, i) => { s += (i ? ' L ' : 'M ') + m.X(q[0]).toFixed(3) + ' ' + m.Y(q[1]).toFixed(3); }); return s + ' Z'; };
+  const stick = (a, t) => [del(a, Math.PI - t / 2), del(a, -t / 2)];
+  // Πρόβλημα: το αίθριο και το γρανάζι
+  let b = {x0:-3.3, x1:3.3, y0:-3.3, y1:3.3}, m = mk(b, .75, .1), o = '';
+  for(let x = -3; x <= 3; x++) o += lnS(m, [x, -3.3], [x, 3.3], '#e9ecef', .02) + lnS(m, [-3.3, x], [3.3, x], '#e9ecef', .02);
+  o += ciS(m, [0, 0], 2, '#c92a2a', .04, 'rgba(201,42,42,.05)') + '<path d="' + dPath(m, 1) + '" fill="rgba(232,89,12,.18)" stroke="#e8590c" stroke-width=".05"/>';
+  [20, 110, 200, 290].forEach((d, i) => { const s = stick(1, d * RAD); o += lnS(m, s[0], s[1], i === 0 ? '#9c6330' : 'rgba(156,99,48,.45)', .09); });
+  o += tx(m.X(-3.1), m.Y(2.9), 'κύκλος: 4π m²', .28, 'fill="#c92a2a"') + tx(m.X(.5), m.Y(-2.9), 'δελτοειδής: 2π m²', .28, 'fill="#e8590c"');
+  let svg1 = svgW(m, o, 'Το κοντάρι στο αίθριο');
+  b = {x0:-3.3, x1:3.3, y0:-3.3, y1:3.3}; m = mk(b, .75, .1); o = '';
+  o += ciS(m, [0, 0], 3.25, '#868e96', .5, '') + ciS(m, [0, 0], 3, '#495057', .04, '#f8f9fa');
+  for(let k = 0; k < 36; k++){ const u = k * 10 * RAD; o += lnS(m, [3 * Math.cos(u), 3 * Math.sin(u)], [2.82 * Math.cos(u), 2.82 * Math.sin(u)], '#495057', .05); }
+  const tq = 1.1, K = [2 * Math.cos(tq), 2 * Math.sin(tq)]; o += ciS(m, K, 1, '#2f9e44', .05, 'rgba(47,158,68,.15)');
+  const tp = []; for(let i = 0; i <= 80; i++) tp.push(del(1, tq * i / 80)); o += polyS(m, tp, '#e03131', .07) + polyS(m, fullD(1, 200), '#e03131', .025, '', '.12 .1');
+  $('.probFig').innerHTML = '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center">' + svg1 + svgW(m, o, 'Το γρανάζι στο δαχτυλίδι') + '</div><div class="cap">Αριστερά: το κοντάρι γυρίζει ανάποδα μέσα σε μια δελτοειδή, με το μισό εμβαδόν από τον κύκλο. Δεξιά: γρανάζι μέσα σε δαχτυλίδι τριπλάσιας ακτίνας.</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  // Υ1: το πρότυπο (a = 2 cm)
+  b = {x0:-6.5, x1:6.5, y0:-6.5, y1:6.5}; m = mk(b, 1, .3); o = '';
+  o += ciS(m, [0, 0], 6, '#adb5bd', .02) + ciS(m, [0, 0], 2, '#b197fc', .02) + '<path d="' + dPath(m, 2) + '" fill="none" stroke="#6741d9" stroke-width=".06"/>';
+  const cols = ['#e8590c', '#1971c2', '#2f9e44', '#c2255c'];
+  [40, 130, 220, 300].forEach((d, i) => { const s = stick(2, d * RAD); o += lnS(m, s[0], s[1], cols[i], .04) + '<circle cx="' + m.X(del(2, d * RAD)[0]).toFixed(3) + '" cy="' + m.Y(del(2, d * RAD)[1]).toFixed(3) + '" r=".08" fill="' + cols[i] + '"/>'; });
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".08"/>' + tx(m.X(0) - .45, m.Y(0) + .4, 'O', .32, 'font-weight="700"');
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (το πρότυπο).</b> Δελτοειδής με a = 2 cm (μωβ), ο σταθερός κύκλος ακτίνας 6 cm και ο εγγεγραμμένος κύκλος ακτίνας 2 cm (διακεκομμένοι), και τέσσερα εφαπτόμενα τμήματα με τελεία στο σημείο επαφής.</div>';
+  // Υ2: δαχτυλίδι και δίσκος
+  b = {x0:-7.3, x1:7.3, y0:-12, y1:7.3}; m = mk(b, 1, .3); o = '';
+  o += ciS(m, [0, 0], 7, '#222', .04, '#f1f3f5') + ciS(m, [0, 0], 6, '#222', .05, '#fff') + lnS(m, [-.25, 0], [.25, 0], '#222', .02) + lnS(m, [0, -.25], [0, .25], '#222', .02);
+  for(let k = 0; k < 12; k++){ const u = k * 30 * RAD; o += lnS(m, [6 * Math.cos(u), 6 * Math.sin(u)], [6.4 * Math.cos(u), 6.4 * Math.sin(u)], '#555', .025); }
+  o += tx(m.X(-1.7), m.Y(3), 'άδειασε το εσωτερικό', .3, 'fill="#868e96"') + tx(m.X(-1), m.Y(-6.65), 'R = 6 cm', .28);
+  const C2 = [0, -9.6]; o += ciS(m, C2, 2, '#222', .04, '#fff') + lnS(m, C2, [0, -8.1], '#1971c2', .06) + '<polygon points="' + m.X(0) + ',' + m.Y(-7.8) + ' ' + m.X(-.2) + ',' + m.Y(-8.2) + ' ' + m.X(.2) + ',' + m.Y(-8.2) + '" fill="#1971c2"/>' + '<circle cx="' + m.X(1.8) + '" cy="' + m.Y(-9.6) + '" r=".09" fill="#e03131"/>' + tx(m.X(1.95), m.Y(-9.5), 'P', .32, 'font-weight="700" fill="#e03131"') + tx(m.X(2.6), m.Y(-10.8), 'r = 2 cm', .3);
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (δαχτυλίδι και δίσκος).</b> Κόλλησε σε χαρτόνι. Κόψε τον δίσκο και άδειασε τον εσωτερικό κύκλο του δαχτυλιδιού (ακτίνα 6 cm). Στον δίσκο άνοιξε τρύπα στο P· το βελάκι δείχνει τις στροφές. Οι γραμμούλες ανά 30° βοηθούν να μετράς τον γύρο.</div>';
+  // Υ3: η λωρίδα μέσα στη δελτοειδή (a = 2 cm)
+  b = {x0:-6.5, x1:6.5, y0:-8.6, y1:6.5}; m = mk(b, 1, .3); o = '';
+  o += '<path d="' + dPath(m, 2) + '" fill="#fff4e6" stroke="#e8590c" stroke-width=".07"/>' + '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".08"/>' + tx(m.X(0) - .45, m.Y(0) + .4, 'O', .32, 'font-weight="700"');
+  o += '<rect x="' + m.X(-4) + '" y="' + m.Y(-7.4) + '" width="8" height=".8" fill="#e9d8c4" stroke="#9c6330" stroke-width=".03"/>' + tx(m.X(-3.9), m.Y(-7.85), 'βάση', .24, 'fill="#5c3d2e"') + tx(m.X(3.1), m.Y(-7.85), 'μύτη', .24, 'fill="#5c3d2e"') + tx(m.X(-.9), m.Y(-6.35), '8 cm', .26);
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (το κοντάρι).</b> Δελτοειδής με a = 2 cm και μια λωρίδα-κοντάρι 8 cm για να κόψεις. Κράτα τη λωρίδα εφαπτόμενη στην καμπύλη, με τα άκρα πάνω της, και σύρε τη ώσπου η «μύτη» να βρεθεί εκεί που ήταν η «βάση».</div>';
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">⚙ Γρανάζι</span>', con:'ky', t:'Γιατί ο κύκλος που κυλά από μέσα κάνει (R − r)/r στροφές', hint:'Ξεκίνα από το κέντρο του μικρού κύκλου, βρες τη διαδρομή του, και μετά διαίρεσε.', s:[
+    ['Το κέντρο του μικρού κύκλου απέχει πάντα R − r από το κέντρο του μεγάλου.', 'Πού κινείται το κέντρο.'],
+    ['Σε έναν γύρο, το κέντρο διανύει κύκλο μήκους 2π(R − r).', 'Η διαδρομή.'],
+    ['Χωρίς ολίσθηση, κάθε στροφή του μικρού γύρω από το κέντρο του αντιστοιχεί σε μετακίνηση του κέντρου κατά 2πr.', 'Μία στροφή.'],
+    ['Άρα οι στροφές είναι 2π(R − r)/(2πr) = (R − r)/r.', 'Η διαίρεση.'],
+    ['Για R = 3r: (3r − r)/r = 2 στροφές, αντίθετα από τον γύρο.', 'Το γρανάζι του Άγγελου.'],
+    ['Από μέσα η στροφή του γύρου αφαιρείται, ενώ απ’ έξω προστίθεται.', 'Σύγκριση με την κύλιση απ’ έξω.']]},
+  eq:{tag:'<span class="tag ast">Εξίσωση</span>', con:'', t:'Από την κύλιση στις παραμετρικές εξισώσεις', hint:'Πρώτα το κέντρο K, μετά πόσο έχει γυρίσει ο μικρός κύκλος, και στο τέλος η θέση του P.', s:[
+    ['Το κέντρο K του μικρού κύκλου έχει γωνία t και απέχει 2a από το O: K = (2a συνt, 2a ημt).', 'Το κέντρο.'],
+    ['Το τόξο που ξετυλίχτηκε πάνω στον μεγάλο κύκλο είναι 3a · t.', 'Χωρίς ολίσθηση.'],
+    ['Το ίδιο τόξο ξετυλίχτηκε στον μικρό κύκλο, άρα αυτός γύρισε κατά 3t ως προς την ακτίνα OK, αντίθετα.', 'Η στροφή ως προς την OK.'],
+    ['Συνολικά, η ακτίνα KP έχει γυρίσει κατά t − 3t = −2t.', 'Η συνολική στροφή.'],
+    ['Το P ξεκίνησε στο (3a, 0), δηλαδή «έξω» από το K: KP = a(συν2t, −ημ2t).', 'Η θέση ως προς το K.'],
+    ['Άρα x = a(2συνt + συν2t) και y = a(2ημt − ημ2t).', 'Οι εξισώσεις.']]},
+  sk:{tag:'<span class="tag sk">📏 Κοντάρι</span>', con:'sk', t:'Γιατί το κοντάρι γυρίζει ανάποδα μέσα στη δελτοειδή', hint:'Η εφαπτομένη, τα δύο άκρα, το μήκος, και μετά η διεύθυνση.', s:[
+    ['Στο σημείο P(t) φέρνουμε την εφαπτομένη της δελτοειδούς.', 'Η εφαπτομένη.'],
+    ['Η εφαπτομένη ξανακόβει την καμπύλη στα σημεία με παραμέτρους −t/2 και 180° − t/2.', 'Τα άκρα.'],
+    ['Η απόστασή τους είναι πάντα 4a: εκεί χωράει ακριβώς το κοντάρι.', 'Το μήκος.'],
+    ['Η διεύθυνση του κονταριού είναι 180° − t/2.', 'Η γωνία.'],
+    ['Καθώς το t πάει από 0° σε 360°, η διεύθυνση αλλάζει κατά 180°.', 'Η μισή στροφή.'],
+    ['Τα άκρα ανταλλάσσουν θέσεις: το κοντάρι γύρισε ανάποδα χωρίς να βγει από τη δελτοειδή.', 'Το συμπέρασμα.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  ky:[
+    ['Σε τι απόσταση από το κέντρο του δαχτυλιδιού κινείται το κέντρο του γραναζιού;', [['R - r', 'R − r', 'R-r', '2r', '2 r', '2a', 'διαφορ']], 'Σωστά: R − r, δηλαδή 2r όταν R = 3r.', 'Το γρανάζι ακουμπά το δαχτυλίδι από μέσα. Πόσο απέχουν τα κέντρα;'],
+    ['Πόσο προχωρά το κέντρο του γραναζιού σε μία στροφή του;', [['2πr', '2π r', 'περιμετρ']], 'Ακριβώς: όσο η περίμετρός του, 2πr.', 'Χωρίς ολίσθηση, μία στροφή «ξετυλίγει» όλη την περίμετρο.'],
+    ['Πόσες στροφές κάνει λοιπόν σε έναν γύρο;', [['2', 'δυο']], 'Σωστά: 2π · 2r / 2πr = 2, αντίθετα από τον γύρο.', 'Διαίρεσε τη διαδρομή του κέντρου με το μήκος μιας στροφής.']
+  ],
+  sk:[
+    ['Πόσο χώρο σαρώνει το κοντάρι των 4 m αν γυρίσει γύρω από τη μέση του;', [['4π', '12,5', '12.5', '12,6', '12.6']], 'Σωστά: κύκλο ακτίνας 2, εμβαδόν 4π ≈ 12,57 m².', 'Τα άκρα γράφουν κύκλο. Ποια είναι η ακτίνα του;'],
+    ['Τι μήκος έχει κάθε εφαπτόμενο τμήμα της δελτοειδούς με τα άκρα πάνω στην καμπύλη;', [['4a', '4 a', '4α', '4']], 'Ακριβώς: πάντα 4a.', 'Μέτρησε στο Υ1 ή στην καρτέλα «Κοντάρι».'],
+    ['Πόσο γυρίζει το κοντάρι όταν το σημείο επαφής κάνει έναν γύρο;', [['180', 'μισ', 'αναποδ']], 'Σωστά: 180°, δηλαδή γυρίζει ανάποδα.', 'Η διεύθυνση είναι 180° − t/2. Πόσο αλλάζει όταν το t αλλάζει κατά 360°;']
+  ],
+  eq:[
+    ['Πού είναι το κέντρο του μικρού κύκλου τη στιγμή t;', [['2a', '2 a', '2α']], 'Σωστά: στο (2a συνt, 2a ημt).', 'Ακτίνες 3a και a, ο μικρός μέσα στον μεγάλο.'],
+    ['Κατά πόσο έχει γυρίσει συνολικά ο μικρός κύκλος;', [['2t', '2 t']], 'Ακριβώς: κατά 2t, αντίθετα από τον γύρο (−2t).', 'Το τόξο 3at ξετυλίγεται στον μικρό κύκλο προς την αντίθετη φορά. Πρόσθεσε και τη γωνία t της ακτίνας OK.'],
+    ['Γράψε τις εξισώσεις της δελτοειδούς.', [['συν2t', 'συν 2t', 'cos2t', 'cos(2t)', 'συν(2t)'], ['ημ2t', 'ημ 2t', 'sin2t', 'sin(2t)', 'ημ(2t)']], 'Σωστά: x = a(2συνt + συν2t), y = a(2ημt − ημ2t).', 'Θέση του κέντρου συν a(συν2t, −ημ2t).']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Λυκείου που μελετά τη δελτοειδή x = a(2συνt + συν2t), y = a(2ημt − ημ2t), με αφορμή ένα κοντάρι 4 m που πρέπει να γυρίσει ανάποδα σε μικρό χώρο και ένα γρανάζι που κυλά μέσα σε δαχτυλίδι τριπλάσιας ακτίνας.\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω το επιχείρημα που έγραψα για το πώς γυρίζει ένα κοντάρι ανάποδα μέσα σε μια δελτοειδή. Μην το ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΤο επιχείρημά μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «ένα κοντάρι μήκους d χρειάζεται τουλάχιστον έναν κύκλο διαμέτρου d για να γυρίσει ανάποδα»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που, για τη δελτοειδή με a = 1, υπολογίζει την απόσταση των σημείων με παραμέτρους −t/2 και π − t/2 για πέντε τιμές του t, και πες μου τι τιμές να περιμένω. Αν ο έλεγχος αποτύχει, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Ιστορία', 'Ρώτησέ με τρεις ερωτήσεις για την ιστορία της δελτοειδούς (Euler, Steiner, Kakeya). Μετά από κάθε απάντησή μου, πες μου αν είναι ακριβής και πού μπορώ να το επιβεβαιώσω σε αξιόπιστη πηγή.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

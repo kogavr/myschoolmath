@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Κογχοειδής του Νικομήδη: τρία ίσα κομμάτια τάρτας</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#12355b; --park:#c26b3a;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#d6336c; --ky:#0b7285; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fdf2ea;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Κογχοειδής του Νικομήδη: τρία ίσα κομμάτια τάρτας</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ Λυκείου. Ένα κομμάτι τάρτας, μια χάρτινη λωρίδα και ένας σημαδεμένος χάρακας οδηγούν στην καμπύλη (x − a)²(x² + y²) = b²x² και στην τριχοτόμηση της γωνίας.</p>
+    <div class="meta">
+      <span class="chip">Β΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Αναλυτική Γεωμετρία · Ιστορία</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">📏 Όργανο</button><button type="button" class="conb" data-c="sk" aria-pressed="true">🧷 Νεύσις</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: τρία ίσα κομμάτια χωρίς μοιρογνωμόνιο</h2>
+  <div class="probText">
+  <p>Στο bazaar του σχολείου έμεινε ένα τελευταίο κομμάτι τάρτας, με γωνία 75° στη μύτη. Τρεις φίλοι θέλουν να το μοιράσουν δίκαια, σε τρία κομμάτια με ίσες γωνίες. Έχουν μόνο ένα μαχαίρι, ένα χάρακα, ένα διαβήτη και χαρτί για σχέδιο· μοιρογνωμόνιο όχι.</p>
+  <p>Η Ελένη θυμάται ότι στα δύο το κομμάτι χωρίζεται εύκολα, με τη διχοτόμο. Για τρία κομμάτια, όμως, κανείς δεν ξέρει τι να κάνει.</p>
+  <ol>
+    <li>Πόσες μοίρες πρέπει να έχει κάθε κομμάτι;</li>
+    <li>Μπορούμε να χαράξουμε αυτή τη γωνία με κανόνα και διαβήτη, όπως τη διχοτόμο;</li>
+    <li>Αν όχι, τι άλλο εργαλείο χρειαζόμαστε;</li>
+  </ol>
+  <p>Η <b>τριχοτόμηση της γωνίας</b> είναι ένα από τα τρία μεγάλα προβλήματα της αρχαίας ελληνικής γεωμετρίας. Ο Νικομήδης το έλυσε με μια καμπύλη που θυμίζει κοχύλι: την <b>κογχοειδή</b>, (x − a)²(x² + y²) = b²x².</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί την Ευκλείδεια Γεωμετρία (ισοσκελές τρίγωνο, εξωτερική γωνία, διάμεσος ορθογωνίου τριγώνου, παράλληλες), την Αναλυτική Γεωμετρία (ευθεία, απόσταση, ασύμπτωτη) και την τριγωνομετρία (συνθ).</td></tr>
+    <tr><th>Η ιδέα</th><td>Ένα καθημερινό πρόβλημα μοιρασιάς οδηγεί σε ένα από τα τρία κλασικά προβλήματα. Οι μαθητές βλέπουν ότι η διχοτόμηση είναι εύκολη ενώ η τριχοτόμηση όχι. Χρησιμοποιούν ένα πρότυπο της κογχοειδούς, μετά έναν σημαδεμένο χάρακα, και αποδεικνύουν με απλή γεωμετρία ότι η γωνία που βγαίνει είναι ακριβώς το ένα τρίτο. Στο τέλος κατασκευάζουν την καμπύλη με το όργανο του Νικομήδη και βρίσκουν την εξίσωσή της.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από το όργανο και μισές από τον σημαδεμένο χάρακα.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Χάρακας, διαβήτης, μοιρογνωμόνιο (μόνο για έλεγχο), ψαλίδι, πινέζα, χαρτόνι, τα φύλλα Υ1–Υ3. Προαιρετικά, μια πραγματική τάρτα ή πίτσα για το τέλος.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Τριχοτόμηση, Όργανο, Νεύσις, Εξίσωση), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να διακρίνουν τη διχοτόμηση (κατασκευάσιμη) από την τριχοτόμηση (γενικά όχι μόνο με κανόνα και διαβήτη)·</li>
+    <li>να κατασκευάζουν την κογχοειδή με το όργανο του Νικομήδη και να την περιγράφουν σε πολικές: r = a/συνθ ± b·</li>
+    <li>να τριχοτομούν μια γωνία με νεύση (σημαδεμένος χάρακας) και με την κογχοειδή, και να αποδεικνύουν ότι φ = 3ψ·</li>
+    <li>να βρίσκουν την καρτεσιανή εξίσωση (x − a)²(x² + y²) = b²x², την ασύμπτωτη x = a και τις τρεις μορφές (b &lt; a, b = a, b &gt; a)·</li>
+    <li>να διηγούνται την ιστορία των κλασικών προβλημάτων και να ελέγχουν επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Ισοσκελές τρίγωνο, εξωτερική γωνία τριγώνου, εντός εναλλάξ γωνίες, διάμεσος ορθογωνίου τριγώνου προς την υποτείνουσα, συνημίτονο σε ορθογώνιο τρίγωνο, x = r συνθ.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Η δίκαιη μοιρασιά ενός κομματιού είναι κάτι που όλοι καταλαβαίνουν. Η μετάφρασή της σε «τρίτο μιας γωνίας» και η αναζήτηση εργαλείου είναι η οριζόντια μαθηματικοποίηση. Η απόδειξη ότι η νεύση δίνει ακριβώς το ένα τρίτο και η εξίσωση της καμπύλης είναι η κάθετη.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> δίπλωση χαρτιού, χάρτινη λωρίδα, σημαδεμένος χάρακας γύρω από πινέζα. <i>Εικονική:</i> το πρότυπο της κογχοειδούς, οι τρεις μορφές της καμπύλης. <i>Συμβολική:</i> r = a/συνθ ± b, (x − a)²(x² + y²) = b²x², φ = 3ψ.</div>
+  </div>
+  <div class="box"><b>Εποπτεία πριν από την τυπικότητα.</b> Οι μαθητές τριχοτομούν πρώτα με το πρότυπο και με τη λωρίδα, και μετρούν 25° με το μοιρογνωμόνιο. Η απόδειξη έρχεται να απαντήσει στο «γιατί βγήκε ακριβώς 25°;».</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(25΄)</td><td>Η τάρτα. Δίπλωση: διχοτόμηση εύκολη, τριχοτόμηση όχι. Το πρότυπο της κογχοειδούς (Υ1).</td><td>Ενεργητική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Το όργανο του Νικομήδη στο Υ2 (όργανο). Ο σημαδεμένος χάρακας στο Υ3 (νεύσις). Γιατί δουλεύει: διάμεσος και ισοσκελές. Δίπλωση.</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(30΄)</td><td>Τριχοτόμηση για κάθε γωνία, οι τρεις μορφές, ο χάρακας σε κίνηση, η εξίσωση.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Πολική και καρτεσιανή εξίσωση, απόδειξη της τριχοτόμησης. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Άλλες γωνίες, ο διπλασιασμός του κύβου, γιατί η κογχοειδής δεν «καταρρίπτει» την αδυναμία.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Επιχείρημα προς τους φίλους, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Όργανο ή νεύσις;</b> Τα κουμπιά «📏 Όργανο» και «🧷 Νεύσις» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, το πρότυπο, η απόδειξη, η εξίσωση και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί η δίπλωση δεν δίνει τρία ίσα κομμάτια;» Μετά τη φάση Β: «Γιατί το AM είναι ίσο με το OA;» Μετά τη φάση Δ: «Πώς θα τριχοτομούσες γωνία 50°;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>«Χωρίζω τη χορδή του κομματιού σε τρία ίσα τμήματα.»</td><td>Δοκιμή με μεγάλη γωνία (π.χ. 150°): τα τρία κομμάτια δεν βγαίνουν ίσα. Ίσα τμήματα χορδής δεν δίνουν ίσες γωνίες.</td></tr>
+    <tr><td>Μετρούν τη γωνία AOR αντί για τη ROx.</td><td>Η ανατροφοδότηση αναγνωρίζει την τιμή 50° και εξηγεί.</td></tr>
+    <tr><td>Βάζουν στον χάρακα απόσταση σημαδιών ίση με OA.</td><td>Το Γ3 δείχνει στο εργαστήριο ότι τότε η γωνία δεν βγαίνει το ένα τρίτο.</td></tr>
+    <tr><td>«Αφού η κογχοειδής τριχοτομεί, η απόδειξη αδυναμίας είναι λάθος.»</td><td>Το Ε2: η αδυναμία αφορά μόνο κανόνα χωρίς σημάδια και διαβήτη.</td></tr>
+    <tr><td>Ξεχνούν τον εσωτερικό κλάδο.</td><td>Η λωρίδα του οργάνου δίνει πάντα δύο σημεία σε κάθε ακτίνα.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: τρία ίσα κομμάτια τάρτας</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα της τάρτας βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Δύο ή τρία κομμάτια;</h3>
+    <p>Πρώτα δοκίμασε: κόψε ένα χάρτινο κομμάτι με γωνία 75° (υπάρχει στο Υ1) και προσπάθησε να το χωρίσεις σε τρία ίσα κομμάτια μόνο με δίπλωση. Τι πετυχαίνεις; …………</p>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+    <div data-q="m3"></div>
+    <p><b>Το πρότυπο.</b> Στο φύλλο Υ1 η γωνία των 75° έχει κορυφή O και OA = 4 cm. Από το A περνούν μια κατακόρυφη και μια οριζόντια ευθεία. Είναι τυπωμένη και μια καμπύλη, μια κογχοειδής. Βρες το σημείο R όπου η καμπύλη κόβει την οριζόντια ευθεία και χάραξε την OR. Μέτρα τη γωνία ROx με το μοιρογνωμόνιο: …………</p>
+    <div data-q="m4"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">📏 Όργανο</span>Β1. Το όργανο του Νικομήδη</h3>
+    <p>Στο φύλλο Υ2 υπάρχουν το σημείο O, η κατακόρυφη ευθεία x = 3 cm και ακτίνες από το O ανά 15°. Κόψε τη χάρτινη λωρίδα του Υ2: έχει μια χαραγή Q στη μέση και δύο χαραγές 2 cm δεξιά και αριστερά (b = 2 cm).</p>
+    <ol>
+      <li>Για κάθε ακτίνα, βρες το Q όπου κόβει την ευθεία x = 3.</li>
+      <li>Βάλε τη λωρίδα πάνω στην ακτίνα με τη μεσαία χαραγή στο Q, και σημείωσε τα δύο σημεία των άκρων.</li>
+      <li>Ένωσε τα εξωτερικά σημεία μεταξύ τους, και χωριστά τα εσωτερικά.</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🧷 Νεύσις</span>Β2. Ο σημαδεμένος χάρακας</h3>
+    <p>Στο φύλλο Υ3 είναι η ίδια γωνία των 75°, με τις δύο ευθείες από το A, αλλά χωρίς την καμπύλη. Κόψε τη λωρίδα-χάρακα του Υ3: έχει δύο σημάδια Q και R σε απόσταση 8 cm.</p>
+    <ol>
+      <li>Βάλε μια πινέζα στο O και ακούμπησε πάνω της την άκρη της λωρίδας, ώστε η λωρίδα να περνά πάντα από το O.</li>
+      <li>Γύρνα και σύρε τη λωρίδα μέχρι το σημάδι Q να πέσει στην κατακόρυφη ευθεία και το σημάδι R στην οριζόντια. Αυτή η κίνηση λέγεται «νεύσις».</li>
+      <li>Χάραξε την ευθεία κατά μήκος της λωρίδας.</li>
+    </ol>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Γιατί δουλεύει;</h3>
+    <p>Στο σχήμα σου σημείωσε το μέσο M του QR και ένωσέ το με το A. Το τρίγωνο QAR έχει ορθή γωνία στο A.</p>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Η δίπλωση</h3>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο της κογχοειδούς του Νικομήδη">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο της κογχοειδούς του Νικομήδη"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Η τριχοτόμηση</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">📏 Όργανο</span>Γ4. Τρεις μορφές</h3>
+    <div data-q="g4"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🧷 Νεύσις</span>Γ5. Ο χάρακας σε κίνηση</h3>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Γ6–Γ7. Ασύμπτωτη και βρόχος</h3>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+    <table class="ws-tab"><tr><th>b &lt; a</th><th>b = a</th><th>b &gt; a</th></tr><tr><td>εσωτερικός κλάδος χωρίς βρόχο</td><td>μύτη στο O</td><td>βρόχος στο O</td></tr></table>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ1. Από το όργανο στην εξίσωση</h3>
+    <p>Η ακτίνα με γωνία θ κόβει την ευθεία x = a στο Q, με OQ = a/συνθ. Τα σημεία του οργάνου απέχουν από το O:</p>
+    <div class="eqn">r = <span class="fr"><span>a</span><span>συνθ</span></span> ± b</div>
+    <div data-q="d1"></div>
+    <p>Αφού r συνθ = x: (r − b)συνθ = a ⇒ x − a = ±b συνθ = ±b x/r ⇒ (x − a)² r² = b² x², δηλαδή <b>(x − a)²(x² + y²) = b²x²</b>.</p>
+    <div data-q="d2"></div>
+    <div data-q="d3"></div>
+    <div data-q="d4"></div>
+  </div>
+  <div class="act gen">
+    <h3>Δ2. Η απόδειξη της τριχοτόμησης</h3>
+    <p>Η OR σχηματίζει γωνία ψ με τον άξονα x. Αφού η οριζόντια από το A είναι παράλληλη στον άξονα x, η γωνία ARM = ψ (εντός εναλλάξ).</p>
+    <div data-q="d5"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Άλλες γωνίες, άλλα προβλήματα</h3>
+    <div data-q="e1"></div>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Ε2. Αδύνατο ή δυνατό; <span class="lv E">Ε</span></h3>
+    <div data-q="e3"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Εξήγησε σε 3 ή 4 προτάσεις στους φίλους σου πώς χαράζεις με το πρότυπο της κογχοειδούς τη γωνία των 25°, και γιατί είναι ακριβώς το ένα τρίτο των 75°. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="sk">Η τριχοτόμηση</option><option value="ky">Το όργανο του Νικομήδη</option><option value="eq">Η εξίσωση</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Η κογχοειδής του Νικομήδη (x − a)²(x² + y²) = b²x² έχει ασύμπτωτη την ευθεία x = a. Για b > a ο εσωτερικός κλάδος σχηματίζει βρόχο. Με αυτήν τριχοτομείται μόνο η ορθή γωνία. Είναι συμμετρική ως προς τον άξονα y.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος έλεγχος στηρίζει κάθε ισχυρισμό σου;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές τη δοκιμή σου με τη δίπλωση στο Μέρος Α. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>εξηγήσω γιατί η τριχοτόμηση είναι δυσκολότερη από τη διχοτόμηση</td><td></td><td></td><td></td></tr>
+    <tr><td>κατασκευάσω κογχοειδή με το όργανο του Νικομήδη</td><td></td><td></td><td></td></tr>
+    <tr><td>τριχοτομήσω μια γωνία με τον σημαδεμένο χάρακα ή με το πρότυπο</td><td></td><td></td><td></td></tr>
+    <tr><td>αποδείξω γιατί η τριχοτόμηση είναι ακριβής</td><td></td><td></td><td></td></tr>
+    <tr><td>βρω την εξίσωση και τις μορφές της καμπύλης</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+  <div class="sheet" id="sheetY3" data-con="sk"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Με δίπλωση το κομμάτι χωρίζεται εύκολα σε δύο (37,5°), σε τέσσερα, σε οκτώ, αλλά όχι ακριβώς σε τρία. Κάθε κομμάτι πρέπει να έχει 25°. Η διχοτόμηση γίνεται με κανόνα και διαβήτη για κάθε γωνία· η τριχοτόμηση γενικά όχι. Στο πρότυπο: R ≈ (8,28 ; 3,86), γωνία ROx = 25°. Ο χάρακας χρειάζεται σημάδια σε απόσταση 2 · OA = 8 cm.</li>
+      <li data-con="ky"><b>Β1.</b> Στις 0°: σημεία στα 5 και 1 cm. Στις 60°: OQ = 6, άρα 8 και 4 cm. Όσο η ακτίνα πλησιάζει την κατακόρυφη, τα σημεία απομακρύνονται και πλησιάζουν την ευθεία x = 3, την ασύμπτωτη. Με b = 2 &lt; a = 3 ο εσωτερικός κλάδος δεν φτάνει στο O.</li>
+      <li data-con="sk"><b>Β2.</b> Όταν τα σημάδια πέφτουν στις δύο ευθείες, η γωνία ROx είναι 25° και QR = 8 cm.</li>
+      <li><b>Β3.</b> Στο ορθογώνιο τρίγωνο QAR η διάμεσος AM είναι το μισό της υποτείνουσας: AM = 4 = OA. Άρα το OAM είναι ισοσκελές.</li>
+      <li><b>Β4.</b> Συμμετρία ως προς τον άξονα x.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> 60° → 20°· 90° → 30°. Η απόσταση της κογχοειδούς πρέπει να είναι b = 2 · OA.</li>
+      <li data-con="ky"><b>Γ4.</b> Μύτη στο O για b = a = 3. Για b &gt; a ο εσωτερικός κλάδος κάνει βρόχο.</li>
+      <li data-con="sk"><b>Γ5.</b> Για 45° ο χάρακας «κάθεται» στις ευθείες όταν ψ = 15°.</li>
+      <li><b>Γ6–Γ7.</b> Ασύμπτωτη x = a = 3. Για b &gt; a: βρόχος στο O.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>r = a/συνθ ± b. Για a = 3, b = 2, θ = 60°: r = 8, σημείο (4 ; 6,93): (x − a)²(x² + y²) = 1 · 64 = 64 = b²x² = 4 · 16. Συμμετρία ως προς τον άξονα x (μόνο y²). Άξονας x: x = a ± b, δηλαδή 5 και 1. Απόδειξη της τριχοτόμησης: AM = OA, ARM = ψ, AMO = 2ψ (εξωτερική), AOM = AMO = 2ψ, άρα φ = 3ψ. Για ψ = 25°: AOR = 50°.</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> 135° → 45°. Ο Νικομήδης έλυσε με την κογχοειδή και τον διπλασιασμό του κύβου.</li>
+      <li><b>Ε2.</b> Η αδυναμία (Wantzel, 1837) αφορά μόνο κανόνα χωρίς σημάδια και διαβήτη. Η κογχοειδής και ο σημαδεμένος χάρακας είναι πρόσθετα εργαλεία.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό επιχείρημα: πάνω στη μία πλευρά του κομματιού παίρνουμε A με OA = 4 cm και φέρνουμε από το A κατακόρυφη και οριζόντια. Η κογχοειδής του προτύπου κόβει την οριζόντια στο R. Η OR σχηματίζει με την κάτω πλευρά γωνία 25°. Είναι ακριβώς το ένα τρίτο: αν M είναι το μέσο του QR, τότε AM = QR/2 = OA, άρα δύο ισοσκελή τρίγωνα δίνουν AOR = 2 · ROx. Οπότε 75° = 3 · ROx.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: σωστή. 2η: σωστή. 3η: λάθος (τριχοτομείται κάθε οξεία γωνία). 4η: λάθος (άξονας x).</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Έτοιμο σχήμα απόδειξης.</b> Δίνουμε το σχήμα της νεύσης με σημειωμένα τα M, ψ, 2ψ και οι μαθητές συμπληρώνουν τις αιτιολογήσεις.</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο τη νεύση (κουμπί «🧷 Νεύσις»).</li>
+    <li><b>Σκονάκι.</b> Εξωτερική γωνία τριγώνου = άθροισμα των δύο απέναντι εσωτερικών · διάμεσος προς την υποτείνουσα = μισό της · x = r συνθ.</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Η νεύσις του Αρχιμήδη.</b> Ο Αρχιμήδης έδωσε μια άλλη νεύση για την τριχοτόμηση, με κύκλο. Συγκρίνετε.</li>
+    <li><b>Τριχοτόμηση με origami.</b> Η μέθοδος του Hisashi Abe τριχοτομεί κάθε οξεία γωνία με διπλώσεις. Η δίπλωση χαρτιού είναι «ισχυρότερη» από τον κανόνα και τον διαβήτη.</li>
+    <li><b>Γιατί δεν γίνεται με κανόνα και διαβήτη.</b> Για γωνία 60°, το συν20° είναι ρίζα της 8x³ − 6x − 1 = 0, μιας κυβικής χωρίς ρητές ρίζες. Οι κανόνας και διαβήτης δίνουν μόνο τετραγωνικές ρίζες.</li>
+    <li><b>Διπλασιασμός του κύβου με την κογχοειδή.</b> Ο Νικομήδης βρήκε τις δύο μέσες αναλόγους με μια νεύση σε κογχοειδή.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Φτιάξτε από χαρτόνι και πινέζες το όργανο του Νικομήδη: μια ράγα (η ευθεία), ένας πείρος (το O) και ένας κανόνας με σχισμή.</li>
+    <li>Τριχοτομήστε με τον σημαδεμένο χάρακα γωνίες 30°, 45°, 80° και ελέγξτε με μοιρογνωμόνιο.</li>
+    <li>Αναζητήστε στη φύση κοχύλια με περίγραμμα που θυμίζει κογχοειδή.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με την κογχοειδή του Νικομήδη</th></tr>
+    <tr><td><b>Καθημερινή ζωή</b></td><td>Δίκαιη μοιρασιά, σχέδια με ίσες γωνίες (βεντάλιες, ρόδες, λογότυπα).</td></tr>
+    <tr><td><b>Ευκλείδεια Γεωμετρία</b></td><td>Ισοσκελή τρίγωνα, εξωτερική γωνία, παράλληλες, διάμεσος ορθογωνίου τριγώνου.</td></tr>
+    <tr><td><b>Αναλυτική Γεωμετρία</b></td><td>Πολικές και καρτεσιανές εξισώσεις, ασύμπτωτες, καμπύλες τέταρτου βαθμού.</td></tr>
+    <tr><td><b>Άλγεβρα</b></td><td>Κυβικές εξισώσεις, κατασκευάσιμοι αριθμοί.</td></tr>
+    <tr><td><b>Τεχνολογία</b></td><td>Μηχανισμοί με ράγα και πείρο, που σχεδιάζουν καμπύλες.</td></tr>
+    <tr><td><b>Ιστορία</b></td><td>Τα τρία κλασικά προβλήματα, ο Πάππος, η αρχαία ελληνική γεωμετρία των οργάνων.</td></tr>
+  </table>
+  <h3>Β.1 Python</h3>
+  <pre>import math
+
+# Τριχοτόμηση με την κογχοειδή: QR = 2·OA δίνει ψ = φ/3
+d = 4
+for phi in (30, 45, 60, 75, 85):
+    f = math.radians(phi)
+    A = (d*math.cos(f), d*math.sin(f))
+    s = f / 3
+    Q = (A[0], A[0]*math.tan(s))
+    R = (A[1]/math.tan(s), A[1])
+    print(phi, round(math.dist(Q, R), 6))     # πάντα 8
+
+# Έλεγχος της εξίσωσης για a = 3, b = 2
+a, b = 3, 2
+for deg in (0, 30, 60, -45):
+    t = math.radians(deg)
+    for sg in (1, -1):
+        r = a/math.cos(t) + sg*b
+        x, y = r*math.cos(t), r*math.sin(t)
+        print(deg, sg, round((x-a)**2*(x*x+y*y) - b*b*x*x, 9))</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Νικομήδης</b><br>περίπου 280–210 π.Χ.</td><td>Για τη ζωή του δεν ξέρουμε σχεδόν τίποτα. Στο έργο του «Περί κογχοειδών γραμμών» περιγράφει την «πρώτη κογχοειδή» και ένα μηχανικό όργανο για να τη σχεδιάζει. Τη χρησιμοποίησε για την τριχοτόμηση της γωνίας και για τον διπλασιασμό του κύβου.</td></tr>
+    <tr><td><b>Ερατοσθένης</b></td><td>Ο Νικομήδης επέκρινε τη μέθοδο του Ερατοσθένη για τον διπλασιασμό του κύβου· έτσι ξέρουμε ότι έζησε μετά από αυτόν.</td></tr>
+    <tr><td><b>Απολλώνιος</b></td><td>Ονόμασε μια καμπύλη του «αδελφή της κογχοειδούς», ίσως προς τιμήν του Νικομήδη.</td></tr>
+    <tr><td><b>Πάππος</b><br>4ος αι. μ.Χ.</td><td>Στη «Συναγωγή» του αναφέρει ότι ο Νικομήδης εισήγαγε την κογχοειδή και την χρησιμοποίησε για την τριχοτόμηση.</td></tr>
+    <tr><td><b>Pierre Wantzel</b><br>1837</td><td>Αποδεικνύει ότι η τριχοτόμηση και ο διπλασιασμός είναι αδύνατοι μόνο με κανόνα και διαβήτη.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Ποια είναι τα τρία κλασικά προβλήματα της αρχαιότητας; Ποια λύθηκαν με «άλλα» εργαλεία και πώς;</li>
+    <li>Γιατί οι αρχαίοι Έλληνες ξεχώριζαν τις κατασκευές με κανόνα και διαβήτη από τις «μηχανικές»;</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Η τριχοτόμηση</h3>
+  <pre>φ = Slider(10°, 89°, 0.5°)
+A = (4; φ)
+v = Line(A, A + (0, 1))
+h = Line(A, A + (1, 0))
+a = x(A)
+con = (x - a)^2 (x^2 + y^2) = 64 x^2
+R = Intersect(con, h)
+ψ = Angle((1, 0), (0, 0), R)</pre>
+  <p>Το (4; φ) είναι σημείο σε πολικές συντεταγμένες. Αν η Intersect δώσει περισσότερα σημεία, κρατήστε αυτό με x &gt; x(A).</p>
+  <div data-con="ky">
+  <h3><span class="tag ky">📏 Όργανο</span></h3>
+  <pre>a_1 = Slider(1, 5, 0.1)
+b_1 = Slider(0.5, 6, 0.1)
+θ = Slider(-85°, 85°, 1°)
+Q = (a_1, a_1 tan(θ))
+P = Q + b_1 (cos(θ), sin(θ))
+P' = Q - b_1 (cos(θ), sin(θ))
+SetTrace(P, true)
+SetTrace(P', true)</pre>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">🧷 Νεύσις</span></h3>
+  <pre>ψ_1 = Slider(3°, 60°, 0.1°)
+Q_1 = (x(A), x(A) tan(ψ_1))
+E = Q_1 + 8 (cos(ψ_1), sin(ψ_1))
+SetTrace(E, true)
+Text("απόσταση από την οριζόντια: " + (y(E) - y(A)), (6, -1))</pre>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Κογχοειδής του Νικομήδη: τρία ίσα κομμάτια τάρτας · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Αν το κομμάτι των 75° μοιραζόταν σε δύο, πόσες μοίρες θα είχε το καθένα;', type:'num', ans:37.5, tol:.01, unit:'°',
+   ok:'Σωστά: 37,5°. Αυτό γίνεται εύκολα, διπλώνοντας το χαρτί ή με κανόνα και διαβήτη (διχοτόμος).', fb:[], no:'75/2.', help:['Μοιράζουμε σε δύο ίσα.', '75 : 2.', '37,5.'], sol:'37,5°'},
+ m2:{lv:'Β', q:'Πόσες μοίρες πρέπει να έχει το καθένα από τα τρία κομμάτια;', type:'num', ans:25, tol:.01, unit:'°',
+   ok:'Σωστά: 25°. Το δύσκολο είναι να χαράξεις τη γωνία των 25° χωρίς μοιρογνωμόνιο.', fb:[], no:'75/3.', help:['Τρία ίσα κομμάτια.', '75 : 3.', '25.'], sol:'25°'},
+ m3:{lv:'Μ', q:'Γιατί η διχοτόμηση είναι εύκολη ενώ η τριχοτόμηση όχι;', type:'choice', opts:[
+     T('Η διχοτόμος κατασκευάζεται με κανόνα και διαβήτη για κάθε γωνία· η τριχοτόμηση γενικά δεν γίνεται μόνο με αυτά τα εργαλεία', 1, 'Σωστά: αυτό αποδείχθηκε τον 19ο αιώνα. Χρειάζεται ένα επιπλέον εργαλείο, όπως η κογχοειδής.'),
+     T('Γιατί το 3 είναι περιττός αριθμός', 0, 'Η τριχοτόμηση της ορθής γωνίας (30°) γίνεται με κανόνα και διαβήτη. Το πρόβλημα είναι η γενική γωνία.'),
+     T('Δεν υπάρχει διαφορά, απλώς θέλει περισσότερη προσοχή', 0, 'Για αιώνες γεωμέτρες προσπαθούσαν χωρίς επιτυχία. Δεν είναι θέμα προσοχής.')],
+   help:['Πώς διχοτομείς μια γωνία με διαβήτη;', 'Υπάρχει παρόμοια κατασκευή για τρία κομμάτια;', 'Αποδείχθηκε ότι γενικά δεν υπάρχει.'], sol:'Αδύνατο μόνο με κανόνα και διαβήτη'},
+ m4:{lv:'Β', q:'Στο σχέδιο OA = 4 cm. Πόσο μήκος πρέπει να έχει το «σημαδεμένο» κομμάτι QR του χάρακα; (cm)', type:'num', ans:8, tol:.01, unit:'cm',
+   ok:'Σωστά: QR = 2 · OA = 8 cm.', fb:[[v=>v===4, 'Το QR είναι διπλάσιο από το OA.']], no:'QR = 2 · OA.', help:['Ο κανόνας λέει: QR = 2 · OA.', 'OA = 4.', '8.'], sol:'8 cm'},
+
+ c1:{lv:'Β', q:'Στο Υ2 (ευθεία x = 3 cm, b = 2 cm), για την ακτίνα στις 0°: πόσο απέχει από το O το μακρινό σημείο;', type:'num', ans:5, tol:.05, unit:'cm',
+   ok:'Σωστά: OQ = 3 και 2 cm πιο πέρα: 5 cm.', fb:[[v=>v===1, 'Αυτό είναι το κοντινό σημείο (3 − 2).']], no:'OQ = 3, και προσθέτεις b = 2.', help:['Για 0°, το Q είναι στο (3, 0).', 'Προσθέτεις 2.', '5.'], sol:'5 cm'},
+ c2:{lv:'Μ', q:'Για την ακτίνα στις 60°, πόσο απέχει από το O το μακρινό σημείο; (cm)', type:'num', ans:8, tol:.05, unit:'cm',
+   ok:'Σωστά: OQ = 3/συν60° = 6, άρα OP = 6 + 2 = 8.', fb:[[v=>Math.abs(v-6)<.05, 'Αυτό είναι το OQ. Πρόσθεσε το b = 2.']], no:'OQ = 3/συν60°.', help:['Στο ορθογώνιο τρίγωνο, OQ = 3/συνθ.', 'συν60° = 0,5, άρα OQ = 6.', '6 + 2.'], sol:'8 cm'},
+ c3:{lv:'Μ', q:'Τι γίνεται με τα σημεία όταν η ακτίνα πλησιάζει την κατακόρυφη;', type:'choice', opts:[
+     T('Απομακρύνονται απεριόριστα και πλησιάζουν την ευθεία x = 3', 1, 'Σωστά: η ευθεία x = a είναι ασύμπτωτη και για τους δύο κλάδους.'),
+     T('Πλησιάζουν το O', 0, 'Το Q ανεβαίνει πολύ ψηλά στην ευθεία x = 3. Και τα σημεία μαζί του.'),
+     T('Σταματούν σε μια κορυφή', 0, 'Δοκίμασε ακτίνα στις 80°: το Q είναι πολύ ψηλά.')],
+   help:['Πού πάει το Q για ακτίνα στις 85°;', 'Πολύ ψηλά πάνω στην x = 3.', 'Τα σημεία είναι 2 cm από το Q.'], sol:'Ασύμπτωτη x = a'},
+ n1:{lv:'Β', q:'Στο Υ3, σύρε τον σημαδεμένο χάρακα ως τη θέση όπου Q και R πέφτουν στις δύο ευθείες. Μέτρα τη γωνία ROx. Πόσες μοίρες είναι;', type:'num', ans:25, tol:1.5, unit:'°',
+   ok:'Σωστά: περίπου 25°, το ένα τρίτο των 75°.', fb:[[v=>Math.abs(v-50)<2, 'Αυτή είναι η γωνία AOR. Μέτρα τη γωνία ανάμεσα στον χάρακα και στον άξονα x.']], no:'Μέτρα με το μοιρογνωμόνιο τη γωνία ανάμεσα στον χάρακα και στην Ox.',
+   help:['Η γωνία είναι ανάμεσα στον χάρακα και στην οριζόντια ημιευθεία Ox.', 'Πρέπει να είναι αρκετά μικρότερη από τη μισή γωνία.', 'Κοντά στο 25.'], sol:'25°'},
+ n2:{lv:'Β', q:'Πόσο είναι τότε το QR;', type:'num', ans:8, tol:.1, unit:'cm',
+   ok:'Σωστά: 8 cm, όσο η απόσταση των σημαδιών.', fb:[], no:'Τα σημάδια του χάρακα απέχουν 8 cm.', help:['Τα σημάδια απέχουν 2 · OA.', 'OA = 4.', '8.'], sol:'8 cm'},
+ k1:{lv:'Β', q:'Το M είναι το μέσο του QR. Αν QR = 8, πόσο είναι το AM;', type:'num', ans:4, tol:.01, unit:'cm',
+   ok:'Σωστά: στο ορθογώνιο τρίγωνο QAR, η διάμεσος προς την υποτείνουσα είναι το μισό της: AM = 4 = OA.', fb:[[v=>v===8, 'Το AM είναι διάμεσος, όχι η υποτείνουσα.']], no:'Διάμεσος ορθογωνίου τριγώνου προς την υποτείνουσα = μισό της υποτείνουσας.', help:['Η γωνία QAR είναι ορθή.', 'Το M είναι το κέντρο του περιγεγραμμένου κύκλου.', 'AM = QR/2.'], sol:'4'},
+ k2:{lv:'Μ', q:'Αφού AM = OA, τι είδους τρίγωνο είναι το OAM;', type:'choice', opts:[
+     T('Ισοσκελές, άρα οι γωνίες AOM και AMO είναι ίσες', 1, 'Σωστά: αυτό είναι το κλειδί της απόδειξης.'),
+     T('Ισόπλευρο', 0, 'Το OM δεν είναι ίσο με τα άλλα δύο.'),
+     T('Ορθογώνιο', 0, 'Η ορθή γωνία είναι στο QAR, όχι στο OAM.')],
+   help:['Δύο πλευρές του είναι ίσες: OA = AM.', 'Τι ξέρουμε για τις γωνίες απέναντι από ίσες πλευρές;', 'Ισοσκελές.'], sol:'Ισοσκελές'},
+ f1:{lv:'Β', q:'Δίπλωσε το Υ2 κατά τον άξονα x. Τι παρατηρείς;', type:'choice', opts:[
+     T('Η καμπύλη πέφτει πάνω στον εαυτό της: είναι συμμετρική ως προς τον άξονα x', 1, 'Σωστά: η ακτίνα στις θ και στις −θ δίνει συμμετρικά σημεία.'),
+     T('Ταιριάζει με δίπλωση κατά τον άξονα y', 0, 'Η ευθεία x = 3 είναι μόνο δεξιά. Δοκίμασε τον άξονα x.'),
+     T('Δεν ταιριάζει με καμία δίπλωση', 0, 'Δοκίμασε τον άξονα x.')],
+   help:['Σύγκρινε τις ακτίνες στις 30° και −30°.', 'Το OQ είναι το ίδιο.', 'Τα σημεία είναι συμμετρικά.'], sol:'Άξονας x'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Τριχοτόμηση», για γωνία 60°: πόσο είναι το ένα τρίτο που δίνει η κογχοειδής;', type:'num', ans:20, tol:.1, unit:'°',
+   ok:'Σωστά: 20°. (Η γωνία των 60° δεν τριχοτομείται με κανόνα και διαβήτη.)', fb:[], no:'Βάλε φ = 60° και διάβασε τη γωνία της OR.', help:['φ = 60°.', 'Διάβασε την ψ.', '20.'], sol:'20°'},
+ g2:{lv:'Β', q:'Και για γωνία 90°;', type:'num', ans:30, tol:.1, unit:'°', ok:'Σωστά: 30°.', fb:[], no:'Βάλε φ = 90°.', help:['φ = 90°.', 'ψ = ;', '30.'], sol:'30°'},
+ g3:{lv:'Μ', q:'Τι πρέπει να ισχύει για την «απόσταση» b της κογχοειδούς, για να δουλέψει η τριχοτόμηση;', type:'choice', opts:[
+     T('b = 2 · OA', 1, 'Σωστά: αλλιώς το AM δεν θα ήταν ίσο με το OA.'),
+     T('b = OA', 0, 'Δοκίμασε στο εργαστήριο: η γωνία δεν βγαίνει το ένα τρίτο.'),
+     T('Οποιοδήποτε b', 0, 'Η απόδειξη χρειάζεται AM = OA, άρα QR = 2 · OA.')],
+   help:['Θυμήσου το Β3: AM = QR/2.', 'Θέλουμε AM = OA.', 'QR = 2 · OA.'], sol:'b = 2 · OA'},
+ g4:{lv:'Β', q:'Στην καρτέλα «Όργανο» με a = 3: για ποιο b ο εσωτερικός κλάδος αποκτά «μύτη» στο O;', type:'num', ans:3, tol:.05,
+   ok:'Σωστά: b = a = 3.', fb:[], no:'Άλλαξε το b και δες πότε ο εσωτερικός κλάδος αγγίζει το O.', help:['Για b < a ο κλάδος δεν φτάνει στο O.', 'Για b > a κάνει βρόχο.', 'Ανάμεσα: b = a.'], sol:'3'},
+ g5:{lv:'Μ', q:'Στην καρτέλα «Νεύσις», για γωνία 45°: σε ποια γωνία ψ το QR γίνεται ακριβώς 8;', type:'num', ans:15, tol:.6, unit:'°',
+   ok:'Σωστά: 15° = 45°/3.', fb:[], no:'Γύρισε τον χάρακα μέχρι το QR να γίνει 8.', help:['Ξεκίνα από ψ = 30° και μίκραινε.', 'Το QR μεγαλώνει όσο μικραίνει η ψ.', '45/3.'], sol:'15°'},
+ g6:{lv:'Β', q:'Στην καρτέλα «Εξίσωση», για a = 3, ποια είναι η ασύμπτωτη; (x = ;)', type:'num', ans:3, tol:.01, ok:'Σωστά: x = a = 3.', fb:[], no:'Η ευθεία του οργάνου.', help:['Η ασύμπτωτη είναι η ευθεία του οργάνου.', 'x = a.', '3.'], sol:'3'},
+ g7:{lv:'Μ', q:'Τι συμβαίνει όταν b > a;', type:'choice', opts:[
+     T('Ο εσωτερικός κλάδος σχηματίζει βρόχο που περνά από το O', 1, 'Σωστά.'),
+     T('Η καμπύλη γίνεται κύκλος', 0, 'Η ασύμπτωτη x = a υπάρχει πάντα: η καμπύλη δεν κλείνει.'),
+     T('Ο εξωτερικός κλάδος εξαφανίζεται', 0, 'Ο εξωτερικός κλάδος υπάρχει για κάθε b > 0.')],
+   help:['Βάλε a = 2, b = 4.', 'Κοίτα τον κλάδο αριστερά από την ευθεία.', 'Περνά από το O και κάνει βρόχο.'], sol:'Βρόχος'},
+
+ d1:{lv:'Β', q:'Με r = a/συνθ + b, για a = 3, b = 2, θ = 60°: πόσο είναι το r;', type:'num', ans:8, tol:.01, ok:'Σωστά: 6 + 2 = 8.', fb:[], no:'3/0,5 + 2.', help:['συν60° = 0,5.', '3/0,5 = 6.', '6 + 2.'], sol:'8'},
+ d2:{lv:'Μ', q:'Το σημείο είναι (4 ; 6,93). Πόσο κάνει το (x − a)²(x² + y²);', type:'num', ans:64, tol:.1,
+   ok:'Σωστά: 1 · 64 = 64 = b²x² = 4 · 16.', fb:[[v=>Math.abs(v-1)<.01, 'Αυτό είναι μόνο το (x − a)². Πολλαπλασίασε με x² + y² = 64.']], no:'(4 − 3)² = 1 και x² + y² = 64.', help:['x − a = 1.', 'x² + y² = r² = 64.', '1 · 64.'], sol:'64'},
+ d3:{lv:'Β', q:'Γιατί η εξίσωση (x − a)²(x² + y²) = b²x² δείχνει συμμετρία ως προς τον άξονα x;', type:'choice', opts:[
+     T('Γιατί το y εμφανίζεται μόνο ως y²', 1, 'Σωστά.'),
+     T('Γιατί το x εμφανίζεται μόνο ως x²', 0, 'Το (x − a)² περιέχει και το x στην πρώτη δύναμη.'),
+     T('Γιατί a > 0', 0, 'Η συμμετρία ισχύει για κάθε a.')],
+   help:['Βάλε −y στη θέση του y.', 'Τι γίνεται το y²;', 'Μένει ίδιο.'], sol:'Μόνο y²'},
+ d4:{lv:'Β', q:'Για a = 3, b = 2, πού τέμνει ο εσωτερικός κλάδος τον άξονα x; (x = ;)', type:'num', ans:1, tol:.01,
+   ok:'Σωστά: x = a − b = 1.', fb:[[v=>v===5, 'Αυτό είναι ο εξωτερικός κλάδος (a + b).']], no:'x = a ± b.', help:['Για θ = 0: r = a ± b.', 'Ο εσωτερικός: a − b.', '1.'], sol:'1'},
+ d5:{lv:'Μ', q:'Στην απόδειξη της τριχοτόμησης, αν η γωνία ROx είναι ψ = 25°, πόση είναι η γωνία AOR;', type:'num', ans:50, tol:.01, unit:'°',
+   ok:'Σωστά: AOR = AMO = 2ψ = 50°, και φ = ψ + 2ψ = 75°.', fb:[[v=>v===25, 'Η γωνία AOR είναι διπλάσια της ψ.']], no:'AOR = AMO = 2ψ.', help:['Η AMO είναι εξωτερική γωνία του τριγώνου AMR.', 'AMO = 2 · ARM = 2ψ.', 'AOR = AMO.'], sol:'50°'},
+
+ e1:{lv:'Β', q:'Μια άλλη τάρτα έχει κομμάτι 135°. Πόσες μοίρες θα έχει κάθε τρίτο;', type:'num', ans:45, tol:.01, unit:'°', ok:'Σωστά: 45°.', fb:[], no:'135/3.', help:['135 : 3.', '45.', '45.'], sol:'45°'},
+ e2:{lv:'Μ', q:'Ποιο άλλο κλασικό πρόβλημα έλυσε ο Νικομήδης με την ίδια καμπύλη;', type:'choice', opts:[
+     T('Τον διπλασιασμό του κύβου', 1, 'Σωστά: βρήκε με την κογχοειδή τις δύο μέσες αναλόγους.'),
+     T('Τον υπολογισμό του π', 0, 'Τον τετραγωνισμό του κύκλου τον προσέγγισε με άλλη καμπύλη, την τετραγωνίζουσα.'),
+     T('Το Πυθαγόρειο θεώρημα', 0, 'Αυτό ήταν γνωστό αιώνες πριν.')],
+   help:['Θυμήσου το σενάριο της κισσοειδούς.', 'Το Δήλιο πρόβλημα.', 'Διπλασιασμός του κύβου.'], sol:'Διπλασιασμός του κύβου'},
+ e3:{lv:'Ε', q:'Η κογχοειδής λύνει την τριχοτόμηση. Γιατί αυτό δεν «καταρρίπτει» την απόδειξη ότι η τριχοτόμηση είναι αδύνατη;', type:'choice', opts:[
+     T('Γιατί η απόδειξη αφορά μόνο κανόνα (χωρίς σημάδια) και διαβήτη· η κογχοειδής είναι επιπλέον εργαλείο', 1, 'Σωστά: το ίδιο ισχύει και για τον σημαδεμένο χάρακα της νεύσης.'),
+     T('Γιατί η κογχοειδής δίνει μόνο κατά προσέγγιση το ένα τρίτο', 0, 'Η απόδειξη του Β3 είναι ακριβής, όχι προσεγγιστική.'),
+     T('Γιατί η απόδειξη είναι λάθος', 0, 'Η απόδειξη του 1837 είναι σωστή. Το θέμα είναι ποια εργαλεία επιτρέπονται.')],
+   help:['Τι εργαλεία επιτρέπει το «κλασικό» πρόβλημα;', 'Κανόνα χωρίς σημάδια και διαβήτη.', 'Η κογχοειδής δεν είναι ένα από αυτά.'], sol:'Άλλα εργαλεία'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Η κογχοειδής έχει ασύμπτωτη την ευθεία x = a.»','Σωστή','Και οι δύο κλάδοι πλησιάζουν την ευθεία του οργάνου.'],
+     ['«Για b > a ο εσωτερικός κλάδος σχηματίζει βρόχο.»','Σωστή','Ο κλάδος περνά από το O και κάνει βρόχο.'],
+     ['«Με την κογχοειδή τριχοτομείται μόνο η ορθή γωνία.»','Λάθος','Τριχοτομείται οποιαδήποτε οξεία γωνία, με b = 2 · OA.'],
+     ['«Η κογχοειδής είναι συμμετρική ως προς τον άξονα y.»','Λάθος','Είναι συμμετρική ως προς τον άξονα x.']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {tr:'#c26b3a', ky:'#0b7285', sk:'#d6336c', eq:'#c92a2a'};
+const L = {tab:'tr', play:false,
+  tr:{phi:75, proof:true},
+  ky:{a:3, b:2, th:30},
+  sk:{phi:75, psi:35, trace:true},
+  eq:{a:3, b:2, th:40, inner:false}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+const OA = 4;
+function vw(){ let v;
+  if(L.tab === 'tr' || L.tab === 'sk') v = [-1.5, 13, 3.4]; else if(L.tab === 'ky') { const X = L.ky.a + L.ky.b; v = [-Math.max(2.5, L.ky.b - L.ky.a + 1.5), Math.max(9, X + 3), 0]; } else { const X = L.eq.a + L.eq.b; v = [-Math.max(2.5, L.eq.b - L.eq.a + 1.5), Math.max(9, X + 3), 0]; }
+  const s = W / (v[1] - v[0]); return {x0:v[0], s:s, y0:v[2] - H / s / 2, sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- η κογχοειδής --- */
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+function branch(a, b, sgn, R){ R = R || 60; const segs = []; let cur = []; for(let i = 0; i <= 2000; i++){ const t = (-89.8 + 179.6 * i / 2000) * RAD, r = a / Math.cos(t) + sgn * b; const p = [r * Math.cos(t), r * Math.sin(t)]; if(Math.abs(p[1]) < R){ cur.push(p); } else if(cur.length){ segs.push(cur); cur = []; } } if(cur.length) segs.push(cur); return segs; }
+function conch(a, b, colO, colI, w){ branch(a, b, 1).forEach(s => path(s, colO, w)); branch(a, b, -1).forEach(s => path(s, colI, w)); }
+function kind(a, b){ return Math.abs(a - b) < 1e-6 ? 'μύτη στο O (b = a)' : b < a ? 'εσωτερικός κλάδος χωρίς βρόχο (b < a)' : 'βρόχος στο O (b > a)'; }
+function viewX(){ const v = vw(); return [v.x0, v.x0 + W / v.s]; }
+
+/* --- Τριχοτόμηση --- */
+function drawTr(){
+  const T = L.tr, f = T.phi * RAD, ps = f / 3, A = [OA * Math.cos(f), OA * Math.sin(f)], a = A[0]; grid(1);
+  const R = [A[1] / Math.tan(ps), A[1]], Q = [a, a * Math.tan(ps)], M = [(Q[0] + R[0]) / 2, (Q[1] + R[1]) / 2], far = 30;
+  const wedge = (t0, t1, col) => { g.beginPath(); g.moveTo(SX(0), SY(0)); for(let i = 0; i <= 30; i++){ const t = t0 + (t1 - t0) * i / 30; g.lineTo(SX(3 * Math.cos(t)), SY(3 * Math.sin(t))); } g.closePath(); g.fillStyle = col; g.fill(); };
+  wedge(0, ps, 'rgba(194,107,58,.35)'); wedge(ps, 2 * ps, 'rgba(194,107,58,.22)'); wedge(2 * ps, f, 'rgba(194,107,58,.35)');
+  ln([a, -20], [a, 20], '#868e96', 1.6); ln([-20, A[1]], [30, A[1]], '#868e96', 1.6);
+  branch(a, 2 * OA, 1).forEach(s => path(s, 'rgba(194,107,58,.85)', 2.6));
+  ln([0, 0], [far * Math.cos(f), far * Math.sin(f)], '#16213a', 2); ln([0, 0], [30, 0], '#16213a', 2); ln([0, 0], [far * Math.cos(ps), far * Math.sin(ps)], '#e03131', 2); ln([0, 0], [far * Math.cos(2 * ps), far * Math.sin(2 * ps)], 'rgba(224,49,49,.5)', 1.4, [5, 4]);
+  if(T.proof){ ln(A, M, '#1971c2', 2); g.save(); ln(Q, R, 'rgba(214,51,108,.6)', 6); g.restore(); dt(M, '#1971c2', 5, 'M'); }
+  dt([0, 0], '#16213a', 4, 'O', -18, 16); dt(A, '#16213a', 5, 'A', -16, -6); dt(Q, '#d6336c', 5, 'Q', 8, 14); dt(R, '#e03131', 6.5, 'R', 6, -8);
+  let h = '<div>Γωνία του κομματιού φ = <b>' + fmt(T.phi, 1) + '°</b> · OA = 4</div><div>Κογχοειδής: πόλος O, ευθεία x = ' + fmt(a, 2) + ', b = 2 · OA = 8</div>';
+  h += '<div>Τέμνει την οριζόντια από το A στο R = (' + fmt(R[0], 2) + ' ; ' + fmt(R[1], 2) + ')</div><div class="big" style="color:#e03131">γωνία ROx = <b>' + fmt(ps / RAD, 2) + '°</b> = φ/3</div>';
+  h += '<div style="color:var(--mut)">QR = ' + fmt(dd(Q, R), 3) + ' · AM = ' + fmt(dd(A, M), 3) + ' = OA</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'φ = 3ψ'; $('#labEq').style.color = AC.tr;
+}
+/* --- Όργανο --- */
+function drawKy(){
+  const K = L.ky, a = K.a, b = K.b, t = K.th * RAD, u = [Math.cos(t), Math.sin(t)]; grid(1);
+  ln([a, -50], [a, 50], '#495057', 2.2);
+  conch(a, b, 'rgba(11,114,133,.55)', 'rgba(214,51,108,.55)', 2);
+  const c = a / Math.cos(t), Q = [c * u[0], c * u[1]], P1 = [(c + b) * u[0], (c + b) * u[1]], P2 = [(c - b) * u[0], (c - b) * u[1]];
+  ln([-40 * u[0], -40 * u[1]], [40 * u[0], 40 * u[1]], '#adb5bd', 1.2);
+  g.save(); g.lineCap = 'butt'; ln(P2, P1, 'rgba(255,212,59,.9)', 10); g.restore();
+  dt([0, 0], '#16213a', 4, 'O', -18, 16); dt(Q, '#16213a', 5.5, 'Q'); dt(P1, '#0b7285', 6.5, 'P', 8, -8); dt(P2, '#d6336c', 6.5, 'P΄', 8, -8);
+  let h = '<div>a = ' + fmt(a, 1) + ' (ευθεία x = a) · b = ' + fmt(b, 1) + '</div><div>Ακτίνα θ = <b>' + fmt(K.th, 0) + '°</b> · OQ = a/συνθ = ' + fmt(c, 2) + '</div>';
+  h += '<div>OP = ' + fmt(c + b, 2) + ' · OP΄ = ' + fmt(c - b, 2) + '</div><div class="big" style="color:' + AC.ky + '"><b>' + kind(a, b) + '</b></div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'r = a/συνθ ± b'; $('#labEq').style.color = AC.ky;
+}
+/* --- Νεύσις --- */
+function drawSk(){
+  const S = L.sk, f = S.phi * RAD, ps = S.psi * RAD, A = [OA * Math.cos(f), OA * Math.sin(f)], a = A[0], u = [Math.cos(ps), Math.sin(ps)]; grid(1);
+  ln([a, -20], [a, 20], '#868e96', 1.6); ln([-20, A[1]], [30, A[1]], '#868e96', 1.6); ln([0, 0], [30 * Math.cos(f), 30 * Math.sin(f)], '#16213a', 2); ln([0, 0], [30, 0], '#16213a', 2);
+  if(S.trace){ const p = []; for(let d = 1; d <= 80; d += .25){ const t = d * RAD, c = a / Math.cos(t); p.push([(c + 2 * OA) * Math.cos(t), (c + 2 * OA) * Math.sin(t)]); } path(p, 'rgba(194,107,58,.7)', 2, [5, 4]); }
+  const c = a / Math.cos(ps), Q = [c * u[0], c * u[1]], E = [(c + 2 * OA) * u[0], (c + 2 * OA) * u[1]], R = [A[1] / Math.tan(ps), A[1]];
+  g.save(); g.lineCap = 'butt'; ln([0, 0], [E[0] + .6 * u[0], E[1] + .6 * u[1]], 'rgba(255,212,59,.85)', 12); g.restore(); ln([0, 0], [E[0] + .6 * u[0], E[1] + .6 * u[1]], '#b08900', 1);
+  const ok = Math.abs(dd(Q, R) - 2 * OA) < .05;
+  dt([0, 0], '#16213a', 4, 'O', -18, 16); dt(A, '#16213a', 5, 'A', -16, -6); dt(Q, '#d6336c', 6, 'σημάδι 1'); dt(E, ok ? '#2f9e44' : '#d6336c', 6, 'σημάδι 2'); dt(R, '#e03131', 5, 'R', 6, 16);
+  let h = '<div>Γωνία φ = ' + fmt(S.phi, 0) + '° · ο χάρακας σχηματίζει ψ = <b>' + fmt(S.psi, 1) + '°</b> με την Ox</div><div>Σημάδια σε απόσταση 2 · OA = 8. Το σημάδι 1 είναι πάνω στην κατακόρυφη.</div>';
+  h += '<div>Το σημάδι 2 απέχει από την οριζόντια ' + fmt(E[1] - A[1], 2) + ' · QR = ' + fmt(dd(Q, R), 2) + '</div>';
+  h += '<div style="margin-top:4px;padding:5px 8px;border-radius:7px;background:' + (ok ? '#e3f6e8' : '#fff3d9') + '">' + (ok ? '✔ Και τα δύο σημάδια είναι στις ευθείες: ψ = ' + fmt(S.psi, 1) + '° = φ/3.' : 'Γύρνα τον χάρακα μέχρι το σημάδι 2 να πέσει στην οριζόντια ευθεία.') + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'QR = 2 · OA'; $('#labEq').style.color = AC.sk;
+}
+/* --- Εξίσωση --- */
+function drawEq(){
+  const E = L.eq, a = E.a, b = E.b, t = E.th * RAD; grid(1);
+  ln([a, -50], [a, 50], '#e8590c', 1.6, [7, 5]); conch(a, b, AC.eq, '#7048e8', 3);
+  const r = a / Math.cos(t) + (E.inner ? -b : b), P = [r * Math.cos(t), r * Math.sin(t)];
+  dt([0, 0], '#16213a', 4, 'O', -18, 16); dt(P, '#e03131', 6.5, 'P', 8, -8); dt([a + b, 0], '#f59f00', 4.5); dt([a - b, 0], '#f59f00', 4.5);
+  const x = P[0], y = P[1];
+  let h = '<div>a = ' + fmt(a, 1) + ', b = ' + fmt(b, 1) + ' · <b>' + kind(a, b) + '</b></div><div>Ασύμπτωτη x = ' + fmt(a, 1) + ' · άξονας x: ' + fmt(a + b, 1) + ' και ' + fmt(a - b, 1) + '</div>';
+  h += '<div>θ = ' + fmt(E.th, 0) + '° · ' + (E.inner ? 'εσωτερικός' : 'εξωτερικός') + ' κλάδος · r = ' + fmt(r, 3) + '</div><div>P = (' + fmt(x, 3) + ' ; ' + fmt(y, 3) + ')</div>';
+  h += '<div style="color:var(--mut)">(x − a)²(x² + y²) = ' + fmt((x - a) ** 2 * (x * x + y * y), 3) + ' · b²x² = ' + fmt(b * b * x * x, 3) + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = '(x − a)²(x² + y²) = b²x²'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ ({tr:drawTr, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); }
+const CTL = {
+  tr:[['r', 'phi', 'Γωνία φ (°)', 10, 89, .5], ['b', 'phi', '75°', 75], ['b', 'phi', '60°', 60], ['b', 'phi', '90°', 89.999], ['c', 'proof', 'Δείξε το μέσο M και το AM']],
+  ky:[['r', 'a', 'a (απόσταση ευθείας)', 1, 5, .1], ['r', 'b', 'b (μισό μήκος λωρίδας)', .5, 6, .1], ['r', 'th', 'Γωνία ακτίνας θ (°)', -85, 85, 1]],
+  sk:[['r', 'phi', 'Γωνία φ (°)', 20, 85, 1], ['r', 'psi', 'Γωνία του χάρακα ψ (°)', 3, 60, .1], ['c', 'trace', 'Δείξε τη διαδρομή του σημαδιού 2']],
+  eq:[['r', 'a', 'a', .5, 5, .1], ['r', 'b', 'b', .5, 6, .1], ['r', 'th', 'Γωνία θ (°)', -85, 85, 1], ['c', 'inner', 'Εσωτερικός κλάδος']]
+};
+const HINT = {tr:'Άλλαξε τη γωνία φ και δες την OR.', ky:'Σύρε στον καμβά για να γυρίσεις την ακτίνα.', sk:'Γύρνα τον χάρακα με το ψ ή σύροντας στον καμβά.', eq:'Σύρε το P πάνω στην καμπύλη.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['tr', '🍕 Τριχοτόμηση'], ['ky', '📏 Όργανο'], ['sk', '🧷 Νεύσις'], ['eq', 'Εξίσωση']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return;
+    if(L.tab === 'tr') L.tr.phi = L.tr.phi >= 89 ? 10 : L.tr.phi + .5;
+    else if(L.tab === 'ky') L.ky.th = L.ky.th >= 85 ? -85 : L.ky.th + 1;
+    else if(L.tab === 'sk') L.sk.psi = L.sk.psi >= 60 ? 3 : Math.round((L.sk.psi + .1) * 10) / 10;
+    else L.eq.th = L.eq.th >= 85 ? -85 : L.eq.th + 1;
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), 30); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'tr') L.tr.phi = 10; if(L.tab === 'ky') L.ky.th = -85; if(L.tab === 'sk') L.sk.psi = 60; if(L.tab === 'eq') L.eq.th = -85; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  const pick = e => { const w = toW(e), d = Math.atan2(w[1], Math.max(.01, w[0])) / RAD;
+    if(L.tab === 'ky') L.ky.th = Math.max(-85, Math.min(85, Math.round(d)));
+    else if(L.tab === 'sk') L.sk.psi = Math.max(3, Math.min(60, Math.round(d * 10) / 10));
+    else if(L.tab === 'eq') L.eq.th = Math.max(-85, Math.min(85, Math.round(d)));
+    else return;
+    syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { if(L.tab === 'tr') return; drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault();
+    if(L.tab === 'tr') L.tr.phi = Math.max(10, Math.min(89, L.tr.phi + d)); else if(L.tab === 'ky') L.ky.th = Math.max(-85, Math.min(85, L.ky.th + d)); else if(L.tab === 'sk') L.sk.psi = Math.max(3, Math.min(60, Math.round((L.sk.psi + d * .1) * 10) / 10)); else L.eq.th = Math.max(-85, Math.min(85, L.eq.th + d)); syncCtl(); draw(); });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['tr', {phi:75}, 'Τριχοτόμηση των 75° με την κογχοειδή', ''], ['ky', {a:3, b:2, th:30}, 'Το όργανο του Νικομήδη: a = 3, b = 2', 'ky'], ['sk', {phi:75, psi:25}, 'Νεύσις: τα σημάδια στις δύο ευθείες', 'sk'], ['eq', {a:2, b:3, th:20}, 'b > a: ο βρόχος στο O', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('tr');
+})();
+
+/* ============ ΣΧΗΜΑΤΑ ΚΑΙ ΦΥΛΛΑ ΓΙΑ ΕΚΤΥΠΩΣΗ ============ */
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  const f = 75 * RAD, A = [OA * Math.cos(f), OA * Math.sin(f)];
+  // Πρόβλημα: το κομμάτι της τάρτας
+  let b = {x0:-.6, x1:7, y0:-.6, y1:6.2}, m = mk(b, .9, .2), o = '';
+  let wp = 'M ' + m.X(0) + ' ' + m.Y(0); for(let i = 0; i <= 40; i++){ const t = f * i / 40; wp += ' L ' + m.X(6 * Math.cos(t)).toFixed(3) + ' ' + m.Y(6 * Math.sin(t)).toFixed(3); } wp += ' Z';
+  o += '<path d="' + wp + '" fill="#f6c992" stroke="#a5622f" stroke-width=".06"/>';
+  for(let i = 0; i < 9; i++){ const t = f * (i + .5) / 9, r = 3 + (i % 3) * .9; o += '<circle cx="' + m.X(r * Math.cos(t)) + '" cy="' + m.Y(r * Math.sin(t)) + '" r=".25" fill="#c92a2a" opacity=".8"/>'; }
+  o += tx(m.X(.8) , m.Y(.35), '75°', .34, 'font-weight="700"') + tx(m.X(3.4), m.Y(5.9), '3 ίσα κομμάτια;', .36, 'fill="#12355b"');
+  $('.probFig').innerHTML = svgW(m, o, 'Το κομμάτι της τάρτας') + '<div class="cap">Το τελευταίο κομμάτι: γωνία 75° στη μύτη. Πώς χωρίζεται σε τρία ίσα κομμάτια;</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  const base = (m, b) => lnS(m, [0, 0], [b.x1, 0], '#16213a', .03) + lnS(m, [0, 0], [(b.y1 - .2) / Math.tan(f), b.y1 - .2], '#16213a', .03) + lnS(m, [A[0], b.y0], [A[0], b.y1], '#868e96', .025) + lnS(m, [b.x0, A[1]], [b.x1, A[1]], '#868e96', .025) + '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".1"/>' + '<circle cx="' + m.X(A[0]) + '" cy="' + m.Y(A[1]) + '" r=".1"/>' + tx(m.X(0) - .4, m.Y(0) + .4, 'O', .3, 'font-weight="700"') + tx(m.X(A[0]) - .5, m.Y(A[1]) - .15, 'A', .3, 'font-weight="700"') + tx(m.X(.75), m.Y(.3), '75°', .28) + tx(m.X(.15), m.Y(1.7), 'OA = 4 cm', .24);
+  // Υ1: το πρότυπο
+  b = {x0:-.8, x1:11, y0:-2, y1:6.5}; m = mk(b, 1, .4); o = base(m, b);
+  const cp = []; for(let d = -10; d <= 70; d += .5){ const t = d * RAD, c = A[0] / Math.cos(t); const p = [(c + 8) * Math.cos(t), (c + 8) * Math.sin(t)]; if(p[1] <= 6.4 && p[1] >= -2 && p[0] <= 11) cp.push(p); }
+  o += polyS(m, cp, '#c26b3a', .05) + tx(m.X(9.2), m.Y(1.2), 'κογχοειδής', .3, 'fill="#c26b3a"');
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (το πρότυπο).</b> Γωνία 75° με κορυφή O, OA = 4 cm, η κατακόρυφη και η οριζόντια από το A, και η κογχοειδή με πόλο O, ευθεία την κατακόρυφη και b = 8 cm. Βρες το R όπου η καμπύλη κόβει την οριζόντια και χάραξε την OR. (Για τη δίπλωση του Α1 κόψε ένα αντίγραφο του κομματιού.)</div>';
+  // Υ2: το όργανο
+  b = {x0:-1, x1:9, y0:-7.6, y1:7.6}; m = mk(b, 1, .3); o = lnS(m, [-1, 0], [9, 0], '#555', .02) + lnS(m, [3, -7.6], [3, 7.6], '#000', .04) + tx(m.X(3) + .1, m.Y(7.2), 'x = 3', .26);
+  for(let d = -75; d <= 75; d += 15){ const t = d * RAD, R = Math.min(8.8 / Math.cos(t), 7.4 / Math.max(.01, Math.abs(Math.sin(t)))); o += lnS(m, [0, 0], [R * Math.cos(t), R * Math.sin(t)], '#0b7285', .015); if(d) o += tx(m.X(1.2 * Math.cos(t)) - .1, m.Y(1.2 * Math.sin(t)) + .08, d + '°', .2, 'fill="#0b7285"'); }
+  o += tx(m.X(0) - .4, m.Y(0) + .4, 'O', .3, 'font-weight="700"');
+  const sy = -6.8; o += '<rect x="' + m.X(4.2) + '" y="' + m.Y(sy + .4) + '" width="4.4" height=".8" fill="#fff3bf" stroke="#b08900" stroke-width=".03"/>';
+  [[4.4, 'P΄'], [6.4, 'Q'], [8.4, 'P']].forEach(q => { o += lnS(m, [q[0], sy - .4], [q[0], sy + .4], '#b08900', .03) + tx(m.X(q[0]) - .12, m.Y(sy) + .12, q[1], .26, 'font-weight="700"'); });
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (το όργανο του Νικομήδη).</b> Το σημείο O, η ευθεία x = 3 cm, ακτίνες από το O ανά 15°. Κόψε τη λωρίδα κάτω δεξιά: QP = QP΄ = b = 2 cm.</div>';
+  // Υ3: νεύσις
+  b = {x0:-.8, x1:11, y0:-3.2, y1:6.5}; m = mk(b, 1, .4); o = base(m, b);
+  const ry = -2.6; o += '<rect x="' + m.X(-.3) + '" y="' + m.Y(ry + .4) + '" width="10.6" height=".8" fill="#fff3bf" stroke="#b08900" stroke-width=".03"/>';
+  [[1, '1'], [9, '2']].forEach(q => { o += lnS(m, [q[0], ry - .4], [q[0], ry + .4], '#d6336c', .04) + tx(m.X(q[0]) + .1, m.Y(ry) + .12, 'σημάδι ' + q[1], .24, 'fill="#d6336c"'); });
+  o += tx(m.X(4.2), m.Y(ry) + .12, '← 8 cm →', .26);
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (νεύσις).</b> Η ίδια γωνία, χωρίς την καμπύλη. Κόψε τη λωρίδα-χάρακα (σημάδια σε απόσταση 8 cm = 2 · OA). Η λωρίδα περνά πάντα από το O· το σημάδι 1 στην κατακόρυφη, το σημάδι 2 στην οριζόντια.</div>';
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">📏 Όργανο</span>', con:'ky', t:'Από το όργανο στην εξίσωση', hint:'Ξεκίνα από την ακτίνα και το Q, μετά τα σημεία της λωρίδας, πέρνα σε x, και ύψωσε στο τετράγωνο.', s:[
+    ['Η ακτίνα με γωνία θ κόβει την ευθεία x = a στο Q, με OQ = a/συνθ.', 'Πρώτα το Q.'],
+    ['Τα σημεία της λωρίδας απέχουν από το O: r = a/συνθ ± b.', 'Προσθέτουμε και αφαιρούμε το b.'],
+    ['Πολλαπλασιάζουμε με συνθ: r συνθ = a ± b συνθ, δηλαδή x − a = ±b συνθ.', 'Εμφανίζεται το x = r συνθ.'],
+    ['Αντικαθιστούμε συνθ = x/r: x − a = ±b x/r.', 'Διώχνουμε τη γωνία.'],
+    ['Υψώνουμε στο τετράγωνο και πολλαπλασιάζουμε με r²: (x − a)² r² = b² x².', 'Φεύγει το ±.'],
+    ['Με r² = x² + y²: (x − a)²(x² + y²) = b²x².', 'Η καρτεσιανή εξίσωση.']]},
+  eq:{tag:'<span class="tag ast">Γεωμετρία</span>', con:'', t:'Γιατί η γωνία ROx είναι το ένα τρίτο', hint:'Ξεκίνα από το ορθογώνιο τρίγωνο QAR, μετά το ισοσκελές OAM, την εξωτερική γωνία, και πρόσθεσε.', s:[
+    ['Το τρίγωνο QAR έχει ορθή γωνία στο A, και QR = 2 · OA.', 'Πρώτα η κατασκευή.'],
+    ['Το μέσο M της υποτείνουσας απέχει ίσο από τις κορυφές: AM = MR = QR/2 = OA.', 'Διάμεσος προς την υποτείνουσα.'],
+    ['Η γωνία ARM είναι ίση με την ψ (εντός εναλλάξ, αφού η AR είναι παράλληλη στην Ox).', 'Η γωνία στο R.'],
+    ['Το τρίγωνο AMR είναι ισοσκελές (MA = MR), άρα η εξωτερική γωνία AMO = 2ψ.', 'Εξωτερική γωνία τριγώνου.'],
+    ['Το τρίγωνο OAM είναι ισοσκελές (OA = AM), άρα η γωνία AOM = AMO = 2ψ.', 'Το δεύτερο ισοσκελές.'],
+    ['Η γωνία AOx είναι φ = ψ + 2ψ = 3ψ, άρα ψ = φ/3.', 'Το συμπέρασμα.']]},
+  sk:{tag:'<span class="tag sk">🧷 Νεύσις</span>', con:'sk', t:'Πώς τριχοτομώ με σημαδεμένο χάρακα', hint:'Πρώτα σχεδιάζεις τις δύο ευθείες από το A, μετά ετοιμάζεις τον χάρακα, και στο τέλος τον γλιστράς.', s:[
+    ['Παίρνω πάνω στη μία πλευρά της γωνίας σημείο A, με OA = d.', 'Πρώτα το A.'],
+    ['Από το A φέρνω κάθετη προς την Ox και παράλληλη προς την Ox.', 'Οι δύο ευθείες.'],
+    ['Σημαδεύω σε έναν χάρακα δύο σημεία σε απόσταση 2d.', 'Ο χάρακας.'],
+    ['Γλιστράω τον χάρακα, που περνά πάντα από το O, ώστε το ένα σημάδι να είναι στην κάθετη και το άλλο στην παράλληλη.', 'Η νεύσις.'],
+    ['Χαράζω την ευθεία του χάρακα.', 'Η ευθεία OR.'],
+    ['Η γωνία της με την Ox είναι το ένα τρίτο της αρχικής γωνίας.', 'Το αποτέλεσμα.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  sk:[
+    ['Πόσες μοίρες πρέπει να έχει κάθε κομμάτι της τάρτας των 75°;', [['25']], 'Σωστά: 75/3 = 25.', 'Μοίρασε τις 75° σε τρία ίσα μέρη.'],
+    ['Πόσο μακριά πρέπει να είναι τα σημάδια του χάρακα, αν OA = 4 cm;', [['8', '2 · oa', '2oa', 'διπλασ']], 'Ακριβώς: 2 · OA = 8 cm.', 'Η απόσταση των σημαδιών είναι διπλάσια από ένα από τα μήκη του σχήματος. Ποιο;'],
+    ['Γιατί το AM είναι ίσο με το OA;', [['διαμεσ', 'διάμεσ', 'υποτειν', 'υποτείν', 'μισο', 'μισό', '4']], 'Σωστά: η διάμεσος προς την υποτείνουσα είναι το μισό της, 8/2 = 4 = OA.', 'Το τρίγωνο QAR έχει ορθή γωνία στο A. Τι ξέρεις για τη διάμεσο προς την υποτείνουσα;']
+  ],
+  ky:[
+    ['Πόσο είναι το OQ για ακτίνα με γωνία θ;', [['a/συνθ', 'a / συνθ', 'συνθ', 'cos']], 'Σωστά: OQ = a/συνθ.', 'Στο ορθογώνιο τρίγωνο με κάθετη πλευρά a, τι είναι το συνθ;'],
+    ['Γιατί η ευθεία x = a είναι ασύμπτωτη;', [['απειρ', 'άπειρ', 'μεγαλων', 'μεγαλών', 'κατακορυφ', 'κατακόρυφ', 'πλησιαζ', 'πλησιάζ']], 'Ακριβώς: όταν η ακτίνα πλησιάζει την κατακόρυφη, το Q και τα σημεία ανεβαίνουν απεριόριστα, πλησιάζοντας την ευθεία.', 'Τι γίνεται με το Q όταν η ακτίνα γίνεται σχεδόν κατακόρυφη;'],
+    ['Πότε ο εσωτερικός κλάδος κάνει βρόχο;', [['b > a', 'b>a', 'μεγαλυτερ', 'μεγαλύτερ']], 'Σωστά: όταν b > a.', 'Δοκίμασε στο εργαστήριο b μικρότερο, ίσο και μεγαλύτερο από το a.']
+  ],
+  eq:[
+    ['Πώς περνάς από το r = a/συνθ + b στο x;', [['συνθ', 'πολλαπλασ', 'x = r']], 'Σωστά: πολλαπλασιάζεις με συνθ: x = a + b συνθ.', 'Θυμήσου: x = r συνθ.'],
+    ['Πώς φεύγει το συνθ από τη σχέση x − a = b συνθ;', [['x/r', 'x / r']], 'Ακριβώς: συνθ = x/r, άρα x − a = b x/r.', 'Γράψε το συνθ με x και r.'],
+    ['Ποια είναι η καρτεσιανή εξίσωση;', [['(x − a)²', '(x-a)²', '(x-a)^2', 'b²x²', 'b^2x^2']], 'Σωστά: (x − a)²(x² + y²) = b²x².', 'Ύψωσε στο τετράγωνο το x − a = ±b x/r και πολλαπλασίασε με r².']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Β΄ Λυκείου που μελετά την κογχοειδή του Νικομήδη (x − a)²(x² + y²) = b²x² και την τριχοτόμηση γωνίας, με αφορμή ένα κομμάτι τάρτας 75° που πρέπει να μοιραστεί σε τρία ίσα κομμάτια.\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος απόδειξης', 'Σου δίνω την απόδειξη που έγραψα ότι η νεύσις με σημαδεμένο χάρακα (QR = 2 · OA) τριχοτομεί τη γωνία. Μην την ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΗ απόδειξή μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «αν χωρίσω τη χορδή ενός κυκλικού τομέα σε τρία ίσα τμήματα, παίρνω τρεις ίσες γωνίες»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που ελέγχει αριθμητικά τον ισχυρισμό σου για πέντε γωνίες, και πες μου τι τιμές να περιμένω. Αν ο έλεγχος αποτύχει, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Ιστορία', 'Ρώτησέ με τρεις ερωτήσεις για τα τρία κλασικά προβλήματα της αρχαιότητας και τον Νικομήδη. Μετά από κάθε απάντησή μου, πες μου αν είναι ακριβής και πού μπορώ να το επιβεβαιώσω σε αξιόπιστη πηγή.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

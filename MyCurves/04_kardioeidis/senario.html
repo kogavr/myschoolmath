@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Καρδιοειδής: το μικρόφωνο της συναυλίας</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#5c1a2b; --park:#a61e4d;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#7c3aed; --ky:#c2410c; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fbeff2;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Καρδιοειδής: το μικρόφωνο της συναυλίας</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ Λυκείου. Ένα μικρόφωνο, δύο κέρματα και μερικές κλωστές φτιάχνουν την ίδια καρδιά: r = a(1 + συνθ).</p>
+    <div class="meta">
+      <span class="chip">Β΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Τριγωνομετρία · Αναλυτική Γεωμετρία</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">🪙 Κύλιση</button><button type="button" class="conb" data-c="sk" aria-pressed="true">🧵 Νήματα</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: «σφυρίζει» το μικρόφωνο!</h2>
+  <div class="probText">
+  <p>Στη χριστουγεννιάτικη συναυλία του σχολείου, στην πρόβα, κάθε φορά που η τραγουδίστρια πλησιάζει το μικρόφωνο ακούγεται ένα δυνατό σφύριγμα. Ο ηχολήπτης εξηγεί: «Το μικρόφωνο ακούει το ηχείο επιστροφής, ο ήχος ξαναβγαίνει από το ηχείο, το μικρόφωνο τον ξανακούει… Γίνεται κύκλος. Πρέπει να βάλουμε το ηχείο εκεί όπου το μικρόφωνο είναι “κουφό”.»</p>
+  <p>Το μικρόφωνο είναι <b>καρδιοειδές</b>. Το φυλλάδιο του κατασκευαστή λέει ότι, αν ο ήχος έρχεται με γωνία θ από τον άξονα του μικροφώνου (θ = 0° είναι ακριβώς μπροστά, εκεί όπου τραγουδά η τραγουδίστρια), το μικρόφωνο «πιάνει» το κλάσμα</p>
+  <div class="eqn">s(θ) = <span class="fr"><span>1 + συνθ</span><span>2</span></span></div>
+  <p>της έντασης που θα έπιανε αν ο ήχος ερχόταν από μπροστά.</p>
+  <ol>
+    <li><b>Πού</b> πρέπει να μπει το ηχείο επιστροφής για να μη σφυρίζει το μικρόφωνο;</li>
+    <li>Αν δεν χωρά εκεί, <b>πόσο χειρότερα</b> είναι στις 90° ή στις 135°;</li>
+    <li>Γιατί λέγεται «καρδιοειδές»; <b>Τι σχήμα</b> παίρνουμε αν σχεδιάσουμε το s(θ) γύρω από το μικρόφωνο;</li>
+  </ol>
+  <div class="sheet probFig" style="margin:10px 0"></div>
+  </div>
+  <div class="cols2">
+    <div class="box"><b>Τι ζητάμε πρώτα από τους μαθητές.</b> Να μαντέψουν πού μπαίνει το ηχείο και να συμπληρώσουν έναν πίνακα τιμών του s(θ) με το κομπιουτεράκι. Το σχήμα που προκύπτει όταν βάλουν τις τιμές σε πολικό χαρτί είναι μια καρδιά.</div>
+    <div class="box kyk"><b>Και δύο εκπλήξεις.</b> Δύο ίσα κέρματα, όταν το ένα κυλά γύρω από το άλλο, ζωγραφίζουν την ίδια καρδιά. Το ίδιο κάνουν και χορδές ενός κύκλου που ενώνουν κάθε σημείο με το «διπλάσιό» του. Θα ανακαλύψουμε γιατί.</div>
+  </div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί την τριγωνομετρία (συνθ σε όλο τον κύκλο, συν2θ, ημ2θ) και την Αναλυτική Γεωμετρία. Οι πολικές συντεταγμένες εισάγονται μέσα από το πρόβλημα, ως «γωνία και απόσταση».</td></tr>
+    <tr><th>Η ιδέα</th><td>Ένα πραγματικό πρόβλημα ήχου σε σχολική εκδήλωση: πού δεν «ακούει» το μικρόφωνο. Οι μαθητές υπολογίζουν τιμές, τις σχεδιάζουν σε πολικό χαρτί και βλέπουν μια καρδιά. Μετά κατασκευάζουν την ίδια καμπύλη με δύο κέρματα και με νήματα, και καταλήγουν στην εξίσωση.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από την κύλιση και μισές από τα νήματα.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Κομπιουτεράκι, μοιρογνωμόνιο, δύο ίσα κέρματα (π.χ. δύο κέρματα του 1 €), χαρτόνι, ψαλίδι, πινέζα, κλωστή ή χρωματιστά μολύβια, τα φύλλα Υ1–Υ3 (στο τέλος του φύλλου εργασίας). Αν υπάρχει καρδιοειδές μικρόφωνο στο σχολείο, φέρτε το στην τάξη.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Μικρόφωνο, Κύλιση, Νήματα, Εξίσωση), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να διαβάζουν και να σχεδιάζουν ένα «πολικό διάγραμμα» (γωνία και απόσταση), όπως αυτά των μικροφώνων·</li>
+    <li>να περιγράφουν την καρδιοειδή με τρεις τρόπους: ως διάγραμμα του s(θ) = (1 + συνθ)/2, ως τροχιά σημείου κύκλου που κυλά γύρω από ίσο κύκλο, και ως περιβάλλουσα χορδών ή κύκλων·</li>
+    <li>να αποδεικνύουν την παραμετρική μορφή x = a συνφ(1 + συνφ), y = a ημφ(1 + συνφ) και την καρτεσιανή εξίσωση (x² + y² − ax)² = a²(x² + y²)·</li>
+    <li>να εξηγούν το «παράδοξο των κερμάτων»: ο κύκλος που κυλά κάνει δύο στροφές, όχι μία·</li>
+    <li>να υπολογίζουν και να ερμηνεύουν τιμές (ευαισθησία μικροφώνου, ντεσιμπέλ, μήκος 8a, εμβαδόν 3πa²/2)·</li>
+    <li>να ελέγχουν και να αναθεωρούν μαθηματικά επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Τριγωνομετρικοί αριθμοί σε όλο τον κύκλο (και αρνητικό συνημίτονο), συν2θ = 2συν²θ − 1, ημ2θ = 2ημθ συνθ, απόσταση σημείων, εξίσωση κύκλου. Δεν χρειάζεται προηγούμενη γνώση πολικών συντεταγμένων.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Το σφύριγμα του μικροφώνου είναι κάτι που οι μαθητές έχουν ακούσει. Το ερώτημα «πού δεν ακούει» μαθηματικοποιείται με έναν τύπο και ένα πολικό διάγραμμα: οριζόντια μαθηματικοποίηση. Η αναγνώριση της ίδιας καμπύλης στα κέρματα και στα νήματα, και η εξίσωση, είναι η κάθετη μαθηματικοποίηση.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> κέρματα που κυλούν, χάρτινος δίσκος, κλωστή σε καρφάκια. <i>Εικονική:</i> πολικό διάγραμμα, ίχνος του σημείου, χορδές που «τυλίγουν» την καμπύλη. <i>Συμβολική:</i> s(θ) = (1 + συνθ)/2, r = a(1 + συνθ), (x² + y² − ax)² = a²(x² + y²).</div>
+  </div>
+  <div class="box"><b>Εποπτεία πριν από την τυπικότητα.</b> Η καρτεσιανή εξίσωση εμφανίζεται τελευταία. Πριν από αυτήν οι μαθητές έχουν σχεδιάσει την καμπύλη με τρεις διαφορετικούς τρόπους και έχουν δει ότι ταιριάζουν.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(20΄)</td><td>Το σφύριγμα του μικροφώνου. Πίνακας τιμών του s(θ) και σχεδίαση σε πολικό χαρτί (Υ3). Πρώτη απάντηση: το ηχείο μπαίνει πίσω από το μικρόφωνο.</td><td>Συμβολική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Δύο κέρματα και ο χάρτινος δίσκος στο Υ2 (κύλιση). Ο «πίνακας του 2» με νήματα στο Υ1 (νήματα).</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(35΄)</td><td>Μικρόφωνα με άλλα σχήματα, κύλιση με άλλους λόγους κύκλων, πίνακες του 3, του 4…, η εξίσωση και η οικογένεια των κοχλιών του Pascal.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Από την κύλιση στην παραμετρική και στην πολική μορφή, από την πολική στην καρτεσιανή. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Θέση των ηχείων με ντεσιμπέλ, μήκος και εμβαδόν, χορδές από τη μύτη.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Επιχείρημα, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Κύλιση ή νήματα;</b> Τα κουμπιά «🪙 Κύλιση» και «🧵 Νήματα» στη γραμμή πλοήγησης κλείνουν τον τρόπο κατασκευής που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα του μικροφώνου, η εξίσωση, οι εφαρμογές και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί το s(180°) είναι 0;» Μετά τη φάση Β: «Πόσες στροφές έκανε το κέρμα;» Μετά τη φάση Δ: «Πού είναι η μύτη στην εξίσωση;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με συνειδητά λάθη.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>Στο πολικό χαρτί σημειώνουν το s(θ) πάνω σε κατακόρυφο άξονα, σαν γραφική παράσταση συνάρτησης.</td><td>Στο Υ3 οι ακτίνες έχουν γωνίες: το s(θ) μετριέται από το κέντρο, πάνω στην ακτίνα της γωνίας θ. Δείχνουμε το ίδιο στην καρτέλα «Μικρόφωνο».</td></tr>
+    <tr><td>«Στις 90° το μικρόφωνο δεν ακούει τίποτα.»</td><td>s(90°) = 1/2: ακούει τη μισή ένταση. «Κουφό» είναι μόνο στις 180°.</td></tr>
+    <tr><td>«Το κέρμα κάνει μία στροφή γύρω από τον εαυτό του.»</td><td>Το δοκιμάζουν με δύο κέρματα, κοιτώντας τον προσανατολισμό του κεφαλιού: κάνει δύο. Η μία οφείλεται στην κύλιση, η άλλη στην περιφορά γύρω από το σταθερό κέρμα.</td></tr>
+    <tr><td>Ξεχνούν το «mod 36» στον πίνακα του 2 (π.χ. το 23 πηγαίνει στο 46).</td><td>Οι αριθμοί στον κύκλο «τυλίγονται»: 46 − 36 = 10. Όπως στο ρολόι.</td></tr>
+    <tr><td>Στην απόδειξη υψώνουν στο τετράγωνο πριν απομονώσουν τη ρίζα.</td><td>Η σειρά βημάτων δείχνει πρώτα x² + y² − ax = a√(x² + y²) και μετά την ύψωση.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3. Ο δίσκος του Υ2 κόβεται, καλύτερα από χαρτόνι.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: το μικρόφωνο της συναυλίας</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα του μικροφώνου βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Πού «ακούει» το μικρόφωνο;</h3>
+    <p>Πρώτα μάντεψε: πού θα έβαζες το ηχείο επιστροφής; ……………………………</p>
+    <p>Συμπλήρωσε τον πίνακα με το κομπιουτεράκι (δύο δεκαδικά). Μετά, στο φύλλο Υ3, σημείωσε για κάθε γωνία θ ένα σημείο πάνω στην ακτίνα της θ, σε απόσταση s(θ) · 8 cm από το κέντρο. Κάνε το ίδιο και για τις αρνητικές γωνίες (−30°, −60°, …), αφού s(−θ) = s(θ). Ένωσε τα σημεία.</p>
+    <table class="ws-tab"><tr><th>θ</th><td>0°</td><td>30°</td><td>60°</td><td>90°</td><td>120°</td><td>150°</td><td>180°</td></tr><tr><th>συνθ</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>s(θ) = (1 + συνθ)/2</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+    <div data-q="m3"></div>
+    <div data-q="m4"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">🪙 Κύλιση</span>Β1. Τα δύο κέρματα</h3>
+    <ol>
+      <li>Βάλε δύο ίσα κέρματα στο θρανίο, να ακουμπούν. Το ένα μένει ακίνητο. Το άλλο το κυλάς γύρω του, χωρίς να γλιστρά, μέχρι να ξαναγυρίσει στη θέση του.</li>
+      <li>Πριν το κάνεις, μάντεψε: πόσες φορές θα γυρίσει το κέρμα γύρω από τον εαυτό του; …………</li>
+      <li>Κάνε το πείραμα, κοιτώντας προς τα πού «δείχνει» το κεφάλι πάνω στο κέρμα.</li>
+    </ol>
+    <div data-q="c1"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">🪙 Κύλιση</span>Β2. Ο χάρτινος δίσκος</h3>
+    <p>Στο φύλλο Υ2 ο σταθερός κύκλος και ο δίσκος έχουν την ίδια ακτίνα, 3 cm, και 12 χαραγές ο καθένας (ανά 30°). Κόψε τον δίσκο και άνοιξε μια τρυπούλα στο P.</p>
+    <ol>
+      <li>Βάλε τον δίσκο έξω από τον κύκλο, να τον ακουμπά, με τη χαραγή 0 του δίσκου (εκεί είναι το P) πάνω στη χαραγή 0 του κύκλου. Σημάδεψε το P.</li>
+      <li>Κύλισε τον δίσκο ώστε να ακουμπούν οι χαραγές 1 και 1, και σημάδεψε το P. Συνέχισε ως το 12.</li>
+      <li>Ένωσε τα σημάδια.</li>
+    </ol>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🧵 Νήματα</span>Β3. Ο «πίνακας του 2»</h3>
+    <p>Στο φύλλο Υ1 ο κύκλος έχει 36 σημεία, αριθμημένα 0 έως 35. Για κάθε σημείο k τράβηξε με τον χάρακα (ή με κλωστή) τη χορδή από το k στο 2k. Αν το 2k ξεπερνά το 35, αφαίρεσε 36. Π.χ. 5 → 10, 20 → 40 − 36 = 4.</p>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Τρεις καρδιές</h3>
+    <p>Σύγκρινε την καμπύλη του μικροφώνου (Υ3), του δίσκου (Υ2) και των νημάτων (Υ1). Τι κοινό έχουν; Πού είναι η «μύτη» σε κάθε μία;</p>
+    <div class="lines"><i></i><i></i></div>
+    <textarea class="free noprint" aria-label="Σύγκριση"></textarea>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο καρδιοειδούς">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο καρδιοειδούς"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ2. Μικρόφωνα</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">🪙 Κύλιση</span>Γ3. Άλλοι κύκλοι</h3>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🧵 Νήματα</span>Γ4. Άλλοι πίνακες</h3>
+    <div data-q="g4"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Γ5–Γ6. Χορδές από τη μύτη</h3>
+    <div data-q="g5"></div>
+    <div data-q="g6"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">🪙 Κύλιση</span>Δ1. Πού είναι το P;</h3>
+    <p>Ο σταθερός κύκλος έχει κέντρο F(a/2, 0) και ακτίνα a/2, και περνά από το O. Ο κύκλος που κυλά έχει την ίδια ακτίνα. Λέμε φ τη γωνία της FC με τον άξονα x. Για φ = 180° ο κύκλος που κυλά είναι αριστερά και το P βρίσκεται στο O, στη μύτη.</p>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <div class="eqn">P = C + <span class="fr"><span>a</span><span>2</span></span>(συν2φ, ημ2φ) ⇒ x = a συνφ (1 + συνφ), &nbsp;y = a ημφ (1 + συνφ)</div>
+    <p>Άρα το P απέχει από το O απόσταση r = a(1 + συνφ), στη διεύθυνση φ. Αυτή είναι η <b>πολική εξίσωση</b> r = a(1 + συνθ). Είναι το ίδιο σχήμα με το s(θ) του μικροφώνου, για a = 1/2.</p>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ2. Πολική και καρτεσιανή μορφή</h3>
+    <p>Στην πολική μορφή κάθε σημείο περιγράφεται με την απόσταση r από το O και τη γωνία θ: x = r συνθ, y = r ημθ, r = √(x² + y²).</p>
+    <div data-q="d3"></div>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+    <div class="eqn">(x² + y² − ax)² = a²(x² + y²)</div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Ηχεία και ντεσιμπέλ</h3>
+    <p>Οι ηχολήπτες μετρούν τη διαφορά έντασης σε ντεσιμπέλ: 20 · log(s). Π.χ. s = 1/2 δίνει περίπου −6 dB.</p>
+    <div data-q="e1"></div>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Ε2. Μήκος και εμβαδόν <span class="lv E">Ε</span></h3>
+    <p>Αποδεικνύεται (με εργαλεία της Γ΄ Λυκείου) ότι η καρδιοειδής r = a(1 + συνθ) έχει μήκος 8a και εμβαδόν 3πa²/2.</p>
+    <div data-q="e3"></div>
+    <div data-q="e4"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Εξήγησε σε 3 ή 4 προτάσεις στον ηχολήπτη γιατί το ηχείο επιστροφής πρέπει να μπει ακριβώς πίσω από το μικρόφωνο, και πόσο χειρότερα είναι αν μπει στις 135°. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="sk">Το μικρόφωνο</option><option value="ky">Τα κέρματα που κυλούν</option><option value="eq">Η εξίσωση</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Η καρδιοειδής r = a(1 + συνθ) έχει δύο μύτες, μία πάνω και μία κάτω. Για θ = 180° είναι r = 0, άρα η καμπύλη περνά από το O. Όταν ένα κέρμα κυλά γύρω από ίσο κέρμα, κάνει μία στροφή γύρω από τον εαυτό του, αφού οι περίμετροι είναι ίσες. Το εμβαδόν της είναι 3πa²/2.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος αριθμητικός έλεγχος στηρίζει το συμπέρασμα;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές την εικασία σου από το Μέρος Α. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>σχεδιάσω ένα πολικό διάγραμμα από πίνακα τιμών</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω πώς προκύπτει η καρδιοειδής από δύο κύκλους</td><td></td><td></td><td></td></tr>
+    <tr><td>κατασκευάσω την καρδιοειδή με νήματα</td><td></td><td></td><td></td></tr>
+    <tr><td>αποδείξω την πολική και την καρτεσιανή εξίσωση</td><td></td><td></td><td></td></tr>
+    <tr><td>συμβουλέψω τον ηχολήπτη με αριθμούς</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY3"></div>
+  <div class="sheet" id="sheetY1" data-con="sk"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> συνθ: 1 · 0,87 · 0,5 · 0 · −0,5 · −0,87 · −1. s(θ): 1 · 0,93 · 0,75 · 0,5 · 0,25 · 0,07 · 0. Το ηχείο μπαίνει ακριβώς πίσω από το μικρόφωνο (θ = 180°), όπου s = 0. Στο πολικό χαρτί τα σημεία σχηματίζουν μια καρδιά με τη «μύτη» στο κέντρο, εκεί όπου βρίσκεται το μικρόφωνο, γυρισμένη προς τα πίσω.</li>
+      <li data-con="ky"><b>Β1.</b> Το κέρμα κάνει <b>δύο</b> στροφές γύρω από τον εαυτό του (το «παράδοξο των κερμάτων»). Μία οφείλεται στην κύλιση πάνω σε περίμετρο ίση με τη δική του και μία στο ότι η ίδια η διαδρομή του κέντρου κάνει έναν πλήρη κύκλο.</li>
+      <li data-con="ky"><b>Β2.</b> Τα σημάδια σχηματίζουν καρδιά με μία μύτη, στη χαραγή 0. Το πιο μακρινό σημείο απέχει από τη μύτη 4 · 3 = 12 cm.</li>
+      <li data-con="sk"><b>Β3.</b> Οι χορδές «τυλίγουν» μια καρδιά που ακουμπά τον κύκλο στο σημείο 0. Η μύτη της είναι πάνω στη διάμετρο προς το σημείο 18, στο 1/3 της ακτίνας από το κέντρο. Το 23 ενώνεται με το 46 − 36 = 10.</li>
+      <li><b>Β4.</b> Και οι τρεις είναι καρδιοειδείς με μία μύτη. Διαφέρουν μόνο στο μέγεθος και στον προσανατολισμό.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1.</b> A = 0: σχήμα «οκτώ» (αμφικατευθυντικό μικρόφωνο). A = 1: κύκλος (πανκατευθυντικό). <b>Γ2.</b> Για A = 0,25 το s μηδενίζεται όταν συνθ = −1/3, δηλαδή θ ≈ 109,5°. Γι’ αυτό στα υπερκαρδιοειδή μικρόφωνα τα ηχεία επιστροφής μπαίνουν λοξά πίσω, όχι ακριβώς πίσω.</li>
+      <li data-con="ky"><b>Γ3.</b> Με σταθερό κύκλο διπλάσιας ακτίνας (k = 2) προκύπτει η νεφροειδής, με 2 μύτες.</li>
+      <li data-con="sk"><b>Γ4.</b> Ο πίνακας του 3 δίνει νεφροειδή με 2 μύτες, του 4 καμπύλη με 3 μύτες. Γενικά ο πίνακας του m δίνει m − 1 μύτες.</li>
+      <li><b>Γ5.</b> Κάθε χορδή που περνά από τη μύτη έχει μήκος 2a: r(θ) + r(θ + 180°) = a(1 + συνθ) + a(1 − συνθ) = 2a. Για a = 3: 6. <b>Γ6.</b> Οι εφαπτόμενες στα άκρα της είναι κάθετες.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <div data-con="ky">
+      <h4>Από την κύλιση</h4>
+      <p>Τα κέντρα των δύο κύκλων απέχουν a/2 + a/2 = a, άρα C = (a/2 + a συνφ, a ημφ). Για a = 4: FC = 4. Η ακτίνα CP σχηματίζει με τον άξονα x γωνία 2φ (για φ = 180° το P είναι στο O· κάθε αύξηση της φ κατά 1° γυρίζει τον κύκλο κατά 2°: 1° από την κύλιση σε ίσα τόξα και 1° από την περιφορά γύρω από το F). Με συν2φ = 2συν²φ − 1 και ημ2φ = 2ημφ συνφ: x = a/2 + a συνφ + (a/2)(2συν²φ − 1) = a συνφ(1 + συνφ) και y = a ημφ + a ημφ συνφ = a ημφ(1 + συνφ).</p>
+      <p>Για φ = 0 βγαίνει P = (2a, 0), η «κορυφή», και για φ = 180° το P = O, η μύτη. Η παραμετρική μορφή καλύπτει όλη την καμπύλη για 0 ≤ φ &lt; 360°.</p>
+    </div>
+    <h4>Πολική και καρτεσιανή μορφή</h4>
+    <p>r = a(1 + συνθ). Για a = 4 και θ = 60°: r = 4 · 1,5 = 6. Για θ = 180°: r = 0, η μύτη. Καρτεσιανή: r = a + a(x/r) ⇒ r² = ar + ax ⇒ x² + y² − ax = a√(x² + y²) ⇒ (x² + y² − ax)² = a²(x² + y²). Για θ = 90°, a = 4: P = (0, 4), (16 − 0)² = 256 = 16 · 16.</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> Στις 135°: s = (1 − 0,707)/2 ≈ 0,146, δηλαδή 20 log(0,146) ≈ −16,7 dB. Στις 60°: s = 0,75, δηλαδή ≈ −2,5 dB: ένας δεύτερος τραγουδιστής εκεί ακούγεται σχεδόν το ίδιο.</li>
+      <li><b>Ε2.</b> Για a = 4: μήκος 32, εμβαδόν 24π ≈ 75,40. Ο σταθερός κύκλος (ακτίνας 2) έχει εμβαδόν 4π, δηλαδή η καρδιά έχει 6 φορές το εμβαδόν του.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό επιχείρημα: το μικρόφωνο πιάνει το κλάσμα s(θ) = (1 + συνθ)/2. Αυτό μηδενίζεται μόνο για θ = 180°, όπου συνθ = −1. Στις 135° είναι ≈ 0,146, περίπου 15% της έντασης (≈ −17 dB), όχι μηδέν. Άρα το ηχείο πρέπει να είναι ακριβώς πίσω.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: λάθος (η καρδιοειδής έχει μία μύτη, στο O). 2η: σωστή. 3η: λάθος (το κέρμα κάνει δύο στροφές). 4η: σωστή.</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Πολικό χαρτί.</b> Το Υ3 έχει έτοιμες ακτίνες ανά 30° και κύκλους ανά 2 cm. Για μαθητές που δυσκολεύονται, δίνουμε συμπληρωμένη την πρώτη στήλη του πίνακα.</li>
+    <li><b>Ένας δρόμος κατασκευής.</b> Μια ομάδα μπορεί να κάνει μόνο τα νήματα (κουμπί «🧵 Νήματα»), όπου η δουλειά είναι μόνο αριθμοί και χάρακας.</li>
+    <li><b>Σκονάκι.</b> συν(180° − θ) = −συνθ · συν2θ = 2συν²θ − 1 · ημ2θ = 2ημθ συνθ · x = r συνθ, y = r ημθ.</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Ο κοχλίας του Pascal.</b> Η οικογένεια r = b + a συνθ: για b &gt; 2a κυρτή, για a &lt; b &lt; 2a με «βαθούλωμα», για b = a καρδιοειδής, για b &lt; a με εσωτερικό βρόχο. Στο εργαστήριο, καρτέλα «Εξίσωση».</li>
+    <li><b>Αντιστροφή.</b> Με κέντρο αντιστροφής τη μύτη, η καρδιοειδής γίνεται παραβολή.</li>
+    <li><b>Καυστική.</b> Αν μια φωτεινή πηγή βρίσκεται πάνω στο τοίχωμα ενός κυκλικού καθρέφτη, οι ανακλώμενες ακτίνες «τυλίγουν» μια καρδιοειδή.</li>
+    <li><b>Το σύνολο Mandelbrot.</b> Το μεγάλο κεντρικό του κομμάτι είναι ακριβώς μια καρδιοειδής.</li>
+    <li><b>Επικυκλοειδείς.</b> Με σταθερό κύκλο k φορές μεγαλύτερο, ο κύκλος που κυλά γράφει καμπύλη με k μύτες.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Ηχογραφήστε έναν ήχο με το κινητό από διάφορες γωνίες γύρω από ένα μικρόφωνο και φτιάξτε πολικό διάγραμμα.</li>
+    <li>Κεντήστε τον πίνακα του 2 σε ξύλο με καρφάκια και κλωστή (string art).</li>
+    <li>Με τον φακό του κινητού δίπλα στο τοίχωμα μιας γυαλιστερής κατσαρόλας, αναζητήστε την καρδιά στον πάτο της.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με την καρδιοειδή</th></tr>
+    <tr><td><b>Φυσική (ακουστική)</b></td><td>Πολικά διαγράμματα μικροφώνων: πανκατευθυντικό (κύκλος), καρδιοειδές, υπερκαρδιοειδές, «οκτώ». Το καρδιοειδές προκύπτει ως άθροισμα ενός πανκατευθυντικού και ενός «οκτώ»: (1 + συνθ)/2.</td></tr>
+    <tr><td><b>Τριγωνομετρία</b></td><td>Τύποι διπλάσιου τόξου, το πρόσημο του συνθ, πολικές συντεταγμένες.</td></tr>
+    <tr><td><b>Αναλυτική Γεωμετρία</b></td><td>Κύκλοι που εφάπτονται, εξισώσεις τέταρτου βαθμού, κοχλίας του Pascal.</td></tr>
+    <tr><td><b>Αριθμητική</b></td><td>Υπόλοιπα (mod 36) στον «πίνακα του 2»: η ίδια αριθμητική με το ρολόι.</td></tr>
+    <tr><td><b>Οπτική</b></td><td>Καυστικές: η καρδιοειδής ως «φωτεινή γραμμή» σε κυκλικό καθρέφτη.</td></tr>
+    <tr><td><b>Μηχανική</b></td><td>Επικυκλοειδή γρανάζια, το παράδοξο των κερμάτων, πλανητικά γρανάζια.</td></tr>
+    <tr><td><b>Τέχνη</b></td><td>String art, σχέδια με Spirograph, το σχήμα της καρδιάς.</td></tr>
+    <tr><td><b>Πληροφορική</b></td><td>Fractals (Mandelbrot), σχεδίαση καμπυλών με κώδικα.</td></tr>
+  </table>
+  <h3>Β.1 Python</h3>
+  <pre>import math
+
+# Ευαισθησία καρδιοειδούς μικροφώνου και ντεσιμπέλ
+for deg in (0, 30, 60, 90, 120, 135, 150, 179):
+    s = (1 + math.cos(math.radians(deg))) / 2
+    print(deg, round(s, 3), round(20 * math.log10(s), 1), "dB")
+
+# Ο «πίνακας του 2» με 36 σημεία
+for k in range(36):
+    print(k, "->", (2 * k) % 36)
+
+# Έλεγχος της καρτεσιανής εξίσωσης
+a = 4
+for deg in (10, 60, 100, 170):
+    t = math.radians(deg)
+    r = a * (1 + math.cos(t))
+    x, y = r * math.cos(t), r * math.sin(t)
+    print(round((x*x + y*y - a*x)**2 - a*a*(x*x + y*y), 9))   # 0</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Étienne Pascal</b><br>1637</td><td>Ο πατέρας του Blaise Pascal μελετά τον «κοχλία» (limaçon), την οικογένεια στην οποία ανήκει η καρδιοειδής.</td></tr>
+    <tr><td><b>Ole Rømer</b><br>1674</td><td>Μελετά επικυκλοειδείς καμπύλες, ανάμεσά τους και την καρδιοειδή, για τα δόντια των γραναζιών.</td></tr>
+    <tr><td><b>Philippe de La Hire</b><br>1708</td><td>Υπολογίζει το μήκος της καμπύλης. Γι’ αυτό θεωρείται από κάποιους ο «ανακαλύπτης» της.</td></tr>
+    <tr><td><b>Johann Castillon (Giovanni Salvemini)</b><br>1741</td><td>Δίνει το όνομα «καρδιοειδής» (από το ελληνικό «καρδιά») σε εργασία του στο <i>Philosophical Transactions</i> της Royal Society.</td></tr>
+    <tr><td><b>20ός αιώνας</b></td><td>Τα καρδιοειδή μικρόφωνα γίνονται τα πιο διαδεδομένα στις ζωντανές εμφανίσεις. Το 1980 εμφανίζονται οι πρώτες εικόνες του συνόλου Mandelbrot, με την καρδιοειδή στο κέντρο του.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Ο Castillon γεννήθηκε στην Ιταλία ως Giovanni Salvemini και άλλαξε όνομα. Βρείτε γιατί.</li>
+    <li>Γιατί οι καμπύλες των γραναζιών απασχόλησαν τόσους μαθηματικούς τον 17ο αιώνα;</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία του μενού.</div>
+  <h3>Το μικρόφωνο και η πολική μορφή</h3>
+  <pre>A = Slider(0, 1, 0.05)
+SetValue(A, 0.5)
+mic = Curve((A + (1 - A) cos(t)) cos(t), (A + (1 - A) cos(t)) sin(t), t, 0, 2π)
+a = Slider(1, 4, 0.1)
+card = Curve(a (1 + cos(t)) cos(t), a (1 + cos(t)) sin(t), t, 0, 2π)</pre>
+  <div data-con="ky">
+  <h3><span class="tag ky">🪙 Κύλιση</span></h3>
+  <pre>a = 4
+φ = Slider(0, 2π, 0.01)
+F = (a / 2, 0)
+c_0 = Circle(F, a / 2)
+C = (a / 2 + a cos(φ), a sin(φ))
+c_1 = Circle(C, a / 2)
+P = C + (a / 2) (cos(2φ), sin(2φ))
+SetTrace(P, true)</pre>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">🧵 Νήματα</span></h3>
+  <pre>n = Slider(12, 200, 1)
+m = Slider(2, 6, 1)
+L = Sequence(Segment((cos(2π k / n), sin(2π k / n)), (cos(2π m k / n), sin(2π m k / n))), k, 0, n - 1)</pre>
+  <p>Με m = 2 εμφανίζεται η καρδιοειδής, με m = 3 η νεφροειδής.</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Καρδιοειδής: το μικρόφωνο της συναυλίας · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Πού πρέπει να μπει το ηχείο επιστροφής για να μη σφυρίζει το μικρόφωνο;', type:'choice', opts:[
+     T('Ακριβώς μπροστά (θ = 0°), δίπλα στην τραγουδίστρια', 0, 'Εκεί s(0°) = 1: το μικρόφωνο ακούει το ηχείο όσο και την τραγουδίστρια.'),
+     T('Στο πλάι (θ = 90°)', 0, 's(90°) = 0,5: το μικρόφωνο ακούει ακόμα τη μισή ένταση.'),
+     T('Ακριβώς πίσω από το μικρόφωνο (θ = 180°)', 1, 'Σωστά: s(180°) = (1 − 1)/2 = 0. Εκεί το μικρόφωνο είναι «κουφό».')],
+   help:['Για ποια γωνία το s(θ) γίνεται 0;', 'Χρειάζεται 1 + συνθ = 0, δηλαδή συνθ = −1.', 'συνθ = −1 για θ = 180°.'], sol:'Πίσω (180°)'},
+ m2:{lv:'Β', q:'Τι ποσοστό της έντασης «πιάνει» το μικρόφωνο από ήχο στις 90°;', type:'num', ans:50, tol:.5, unit:'%',
+   ok:'Σωστά: s(90°) = (1 + 0)/2 = 0,5, δηλαδή 50%.', fb:[[v=>Math.abs(v)<.5, 'Στις 90° το συνθ είναι 0, άρα s = (1 + 0)/2. Δεν είναι μηδέν.']], no:'s(90°) = (1 + συν90°)/2.',
+   help:['Πόσο είναι το συν90°;', 'συν90° = 0.', '(1 + 0)/2 = 0,5 = 50%.'], sol:'50%'},
+ m3:{lv:'Β', q:'Και στις 60°; (σε %)', type:'num', ans:75, tol:.5, unit:'%',
+   ok:'Σωστά: (1 + 0,5)/2 = 0,75.', fb:[[v=>Math.abs(v-50)<.5, 'Το 0,5 είναι το συν60°. Το s είναι (1 + 0,5)/2.']], no:'s(60°) = (1 + συν60°)/2.',
+   help:['Πόσο είναι το συν60°;', 'συν60° = 0,5.', '(1 + 0,5)/2.'], sol:'75%'},
+ m4:{lv:'Β', q:'Τι σχήμα παίρνεις στο πολικό χαρτί Υ3;', type:'choice', opts:[
+     T('Κύκλο με κέντρο το μικρόφωνο', 0, 'Τότε το μικρόφωνο θα άκουγε το ίδιο από παντού. Κοίτα το σημείο των 180°.'),
+     T('Μια «καρδιά» με τη μύτη στο μικρόφωνο, γυρισμένη προς τα πίσω', 1, 'Σωστά. Γι’ αυτό λέγεται καρδιοειδές.'),
+     T('Ένα «οκτώ»', 0, 'Το «οκτώ» θα σήμαινε ότι το μικρόφωνο ακούει και από πίσω. Πόσο είναι το s(180°);')],
+   help:['Πού είναι το σημείο της γωνίας 0°; Της 180°;', 'Στις 0° απέχει 10 cm. Στις 180° είναι πάνω στο κέντρο.', 'Μια καμπύλη με μία μύτη στο κέντρο.'], sol:'Καρδιά'},
+ c1:{lv:'Β', q:'Πόσες φορές γύρισε το κέρμα γύρω από τον εαυτό του;', type:'num', ans:2, tol:0,
+   ok:'Σωστά: δύο. Είναι το «παράδοξο των κερμάτων»: μία στροφή από την κύλιση και μία επειδή το κέντρο του κάνει έναν πλήρη κύκλο.', fb:[[v=>v===1, 'Αυτό περιμένουν οι περισσότεροι. Κοίτα το κεφάλι πάνω στο κέρμα: πόσες φορές είναι όρθιο;']], no:'Επανέλαβε το πείραμα και μέτρα πόσες φορές το κεφάλι ξαναγίνεται όρθιο.',
+   help:['Βάλε το κέρμα με το κεφάλι όρθιο και κύλισέ το μέχρι τη μισή διαδρομή. Πώς είναι το κεφάλι;', 'Στη μισή διαδρομή το κεφάλι είναι ήδη ξανά όρθιο.', 'Σε όλη τη διαδρομή: δύο στροφές.'], sol:'2'},
+ c2:{lv:'Β', q:'Πόσες «μύτες» έχει η καμπύλη του P;', type:'num', ans:1, tol:0,
+   ok:'Σωστά: μία, στη θέση όπου το P ακουμπά τον σταθερό κύκλο.', fb:[[v=>v===2, 'Το P ακουμπά τον σταθερό κύκλο μόνο μία φορά σε όλη τη διαδρομή.']], no:'Μέτρα πόσες φορές το P ακουμπά τον σταθερό κύκλο.',
+   help:['Πότε το P ακουμπά τον σταθερό κύκλο;', 'Όταν η χαραγή 0 του δίσκου ακουμπά τον κύκλο.', 'Αυτό γίνεται μία φορά.'], sol:'1'},
+ c3:{lv:'Μ', q:'Με ακτίνα 3 cm, πόσο απέχει από τη μύτη το πιο μακρινό σημείο της καμπύλης;', type:'num', ans:12, tol:.3, unit:'cm',
+   ok:'Σωστά: 4 · 3 = 12 cm. Όταν ο δίσκος είναι απέναντι από τη μύτη, το P απέχει δύο διαμέτρους.', fb:[[v=>Math.abs(v-6)<.3, 'Αυτή είναι η διάμετρος του ενός κύκλου. Το P φτάνει πιο μακριά.']], no:'Μέτρησε στο Υ2 ή σκέψου πού είναι ο δίσκος όταν το P είναι πιο μακριά.',
+   help:['Πού είναι ο δίσκος όταν το P είναι πιο μακριά από τη μύτη;', 'Ο δίσκος είναι απέναντι, και το P στην εξωτερική άκρη του.', 'Δύο διάμετροι: 2 · 6.'], sol:'12 cm'},
+ n1:{lv:'Β', q:'Στον πίνακα του 2 με 36 σημεία, με ποιο σημείο ενώνεται το 23;', type:'num', ans:10, tol:0,
+   ok:'Σωστά: 2 · 23 = 46, και 46 − 36 = 10.', fb:[[v=>v===46, 'Ο κύκλος έχει μόνο 36 σημεία. Αφαίρεσε 36.']], no:'Υπολόγισε 2 · 23 και αφαίρεσε 36.',
+   help:['Πόσο είναι 2 · 23;', '46. Υπάρχει σημείο 46;', '46 − 36.'], sol:'10'},
+ n2:{lv:'Μ', q:'Κοίτα τις χορδές του Υ1. Πού ακουμπά η καρδιά τον κύκλο;', type:'choice', opts:[
+     T('Στο σημείο 0', 1, 'Σωστά. Η μύτη είναι στη διάμετρο προς το 18, στο 1/3 της ακτίνας από το κέντρο.'), T('Στο σημείο 18', 0, 'Κοίτα πού συγκεντρώνονται οι μικρές χορδές κοντά στον κύκλο.'), T('Σε δύο σημεία, το 9 και το 27', 0, 'Η καρδιά έχει έναν άξονα συμμετρίας. Πού τον τέμνει πάνω στον κύκλο;')],
+   help:['Ποιες χορδές είναι πολύ μικρές;', 'Η χορδή 1 → 2 και η 35 → 34 είναι μικρές. Κοντά σε ποιο σημείο είναι;', 'Κοντά στο σημείο 0.'], sol:'Στο 0'},
+ g1:{lv:'Β', q:'Καρτέλα «Μικρόφωνο»: το ρυθμιστικό A δίνει s(θ) = A + (1 − A) συνθ. Για ποιο A το διάγραμμα γίνεται «οκτώ»;', type:'num', ans:0, tol:.01,
+   ok:'Σωστά: A = 0, s = συνθ. Το μικρόφωνο ακούει μπροστά και πίσω, αλλά όχι στα πλάγια.', fb:[[v=>Math.abs(v-1)<.01, 'A = 1 δίνει κύκλο: ακούει από παντού.'], [v=>Math.abs(v-.5)<.01, 'A = 0,5 είναι το καρδιοειδές.']], no:'Κίνησε το A και κοίτα το σχήμα.',
+   help:['Δοκίμασε A = 1 και A = 0.', 'Ποιο από τα δύο έχει δύο θηλιές;', 'A = 0.'], sol:'0'},
+ g2:{lv:'Ε', q:'Για υπερκαρδιοειδές μικρόφωνο (A = 0,25), σε ποια γωνία (σε μοίρες) το μικρόφωνο είναι «κουφό»; (ένα δεκαδικό)', type:'num', ans:Math.acos(-1/3) * 180 / Math.PI, tol:1, unit:'°',
+   ok:'Σωστά: 0,25 + 0,75 συνθ = 0 ⇒ συνθ = −1/3 ⇒ θ ≈ 109,5°. Γι’ αυτό με τέτοια μικρόφωνα τα ηχεία μπαίνουν λοξά πίσω.', fb:[[v=>Math.abs(v-180)<1, 'Στις 180° το υπερκαρδιοειδές ακούει λίγο (s = −0,5, δηλαδή μισή ένταση με αντίθετη φάση).']], no:'Λύσε την 0,25 + 0,75 συνθ = 0.',
+   help:['Για ποια θ μηδενίζεται το s;', '0,75 συνθ = −0,25.', 'συνθ = −1/3, θ = τοξσυν(−1/3).'], sol:'109,5°'},
+ g3:{lv:'Μ', q:'Καρτέλα «Κύλιση». Με σταθερό κύκλο διπλάσιας ακτίνας (k = 2), πόσες μύτες έχει η καμπύλη;', type:'num', ans:2, tol:0,
+   ok:'Σωστά: 2. Είναι η νεφροειδής («σαν νεφρό»). Γενικά k μύτες.', fb:[[v=>v===1, 'Αυτό ισχύει για ίσους κύκλους. Άλλαξε το k.']], no:'Βάλε k = 2 και μέτρησε.', help:['Βάλε k = 2 και πάτησε «Κίνηση».', 'Πόσες φορές ακουμπά το P τον σταθερό κύκλο;', 'Δύο.'], sol:'2'},
+ g4:{lv:'Μ', q:'Καρτέλα «Νήματα». Με πολλαπλασιαστή m = 3, πόσες μύτες έχει η καμπύλη;', type:'num', ans:2, tol:0,
+   ok:'Σωστά: 2, η νεφροειδής. Ο πίνακας του m δίνει m − 1 μύτες.', fb:[[v=>v===3, 'Μέτρησε προσεκτικά: ο πίνακας του 2 έδωσε 1 μύτη.']], no:'Βάλε m = 3 και πολλά σημεία.', help:['Βάλε m = 3 και n = 200.', 'Μέτρησε τις μύτες.', 'Δύο.'], sol:'2'},
+ g5:{lv:'Μ', q:'Καρτέλα «Εξίσωση», a = 3. Πόσο είναι το μήκος κάθε χορδής που περνά από τη μύτη;', type:'num', ans:6, tol:.05,
+   ok:'Σωστά: 2a = 6, για κάθε διεύθυνση. Λόγος: a(1 + συνθ) + a(1 − συνθ) = 2a.', fb:[[v=>Math.abs(v-3)<.05, 'Το 3 είναι το a. Η χορδή έχει δύο κομμάτια, ένα σε κάθε πλευρά της μύτης.']], no:'Τσέκαρε «Χορδή από τη μύτη» και διάβασε το μήκος.',
+   help:['Τσέκαρε «Χορδή από τη μύτη».', 'Σύρε το P: αλλάζει το μήκος;', 'r(θ) + r(θ + 180°) = 2a.'], sol:'6'},
+ g6:{lv:'Ε', q:'Τι γωνία σχηματίζουν οι εφαπτόμενες στα δύο άκρα μιας χορδής από τη μύτη;', type:'choice', opts:[
+     T('Είναι παράλληλες', 0, 'Κοίτα το σχήμα: τέμνονται.'), T('Είναι κάθετες', 1, 'Σωστά: τέμνονται πάντα με ορθή γωνία.'), T('Εξαρτάται από τη χορδή', 0, 'Σύρε το P και κοίτα την ένδειξη της γωνίας.')],
+   help:['Τσέκαρε «Εφαπτόμενες στα άκρα».', 'Διάβασε τη γωνία στο πλαίσιο.', '90° πάντα.'], sol:'Κάθετες'},
+ d1:{lv:'Β', q:'Για a = 4, πόσο απέχουν τα κέντρα F και C των δύο κύκλων;', type:'num', ans:4, tol:.01,
+   ok:'Σωστά: a/2 + a/2 = a = 4. Άρα C = (a/2 + a συνφ, a ημφ).', fb:[[v=>Math.abs(v-2)<.01, 'Το 2 είναι η ακτίνα του ενός κύκλου. Οι κύκλοι ακουμπούν απ’ έξω.']], no:'Οι κύκλοι εφάπτονται εξωτερικά: απόσταση κέντρων = άθροισμα ακτίνων.',
+   help:['Πόση είναι η ακτίνα κάθε κύκλου;', 'a/2 = 2.', '2 + 2.'], sol:'4'},
+ d2:{lv:'Μ', q:'Τι γωνία σχηματίζει η ακτίνα CP με τον άξονα x;', type:'choice', opts:[
+     T('φ', 0, 'Τότε ο κύκλος δεν θα γύριζε καθόλου ως προς το κέντρο του. Θυμήσου τα κέρματα: πόσες στροφές;'),
+     T('2φ', 1, 'Σωστά: ο κύκλος γυρίζει δύο φορές πιο γρήγορα από το κέντρο του, όπως είδαμε με τα κέρματα.'),
+     T('φ/2', 0, 'Τότε το κέρμα θα έκανε μισή στροφή. Κάνει δύο.')],
+   help:['Πόσες στροφές κάνει ο κύκλος όταν το κέντρο του κάνει μία;', 'Δύο στροφές για μία περιφορά.', 'Άρα γωνία 2φ.'], sol:'2φ'},
+ d3:{lv:'Β', q:'Για a = 4, πόσο είναι το r στη διεύθυνση θ = 60°;', type:'num', ans:6, tol:.01,
+   ok:'Σωστά: 4(1 + 0,5) = 6.', fb:[[v=>Math.abs(v-2)<.01, 'Πρόσεξε: a(1 + συνθ), όχι a · συνθ.']], no:'r = a(1 + συνθ).', help:['Πόσο είναι το συν60°;', '1 + 0,5 = 1,5.', '4 · 1,5.'], sol:'6'},
+ d4:{lv:'Μ', q:'Για a = 4 το σημείο της καμπύλης στις 90° είναι το (0, 4). Πόσο κάνει το (x² + y² − ax)²;', type:'num', ans:256, tol:.5,
+   ok:'Σωστά: (16 − 0)² = 256 = a²(x² + y²) = 16 · 16. Το σημείο ικανοποιεί την εξίσωση.', fb:[[v=>Math.abs(v-16)<.5, 'Το 16 είναι το x² + y² − ax. Ύψωσέ το στο τετράγωνο.']], no:'x = 0, y = 4.', help:['x² + y² = 16.', 'ax = 0.', '16² = ;'], sol:'256'},
+ d5:{lv:'Β', q:'Τι γίνεται για θ = 180°;', type:'choice', opts:[
+     T('r = 2a: το πιο μακρινό σημείο', 0, 'Το πιο μακρινό είναι στις 0°.'), T('r = 0: το σημείο είναι το O, η μύτη', 1, 'Σωστά. Γι’ αυτό το μικρόφωνο δεν ακούει από πίσω.'), T('Η καμπύλη δεν ορίζεται', 0, 'Το 1 + συν180° = 0 είναι αποδεκτή τιμή.')],
+   help:['Πόσο είναι το συν180°;', '1 + (−1) = 0.', 'r = 0.'], sol:'r = 0'},
+ e1:{lv:'Μ', q:'Αν το ηχείο μπει στις 135°, πόσα ντεσιμπέλ πιο χαμηλά ακούγεται; (ένα δεκαδικό, με το πρόσημο)', type:'num', ans:20 * Math.log10((1 + Math.cos(3 * Math.PI / 4)) / 2), tol:.3, unit:'dB',
+   ok:'Σωστά: s ≈ 0,146, 20 log(0,146) ≈ −16,7 dB. Αρκετά καλό, αλλά όχι τόσο όσο στις 180°.', fb:[[v=>Math.abs(v-16.7)<.3, 'Σωστός αριθμός, αλλά είναι μείωση: −16,7 dB.'], [v=>Math.abs(v+8.4)<.4, 'Χρησιμοποίησες 10 · log. Για την ένταση του σήματος οι ηχολήπτες γράφουν 20 · log.']],
+   no:'s(135°) = (1 + συν135°)/2 και μετά 20 · log(s).', help:['συν135° ≈ −0,707.', 's ≈ 0,146.', '20 · log(0,146).'], sol:'−16,7 dB'},
+ e2:{lv:'Μ', q:'Ένας δεύτερος τραγουδιστής στέκεται στις 60° από τον άξονα. Πόσα dB πιο χαμηλά ακούγεται; (ένα δεκαδικό)', type:'num', ans:20 * Math.log10(.75), tol:.2, unit:'dB',
+   ok:'Σωστά: 20 log(0,75) ≈ −2,5 dB: σχεδόν το ίδιο. Δύο τραγουδιστές μπορούν να μοιραστούν ένα καρδιοειδές μικρόφωνο.', fb:[[v=>Math.abs(v-2.5)<.2, 'Είναι μείωση: −2,5 dB.']], no:'s(60°) = 0,75.', help:['Πόσο είναι το s(60°);', '0,75.', '20 · log(0,75).'], sol:'−2,5 dB'},
+ e3:{lv:'Β', q:'Για a = 4, πόσο είναι το μήκος της καρδιοειδούς;', type:'num', ans:32, tol:.01,
+   ok:'Σωστά: 8a = 32.', fb:[[v=>Math.abs(v-8)<.01, 'Το 8 είναι ο συντελεστής. Πολλαπλασίασε με a.']], no:'Μήκος = 8a.', help:['Ο τύπος είναι 8a.', 'a = 4.', '32.'], sol:'32'},
+ e4:{lv:'Μ', q:'Για a = 4, πόσο είναι το εμβαδόν; (δύο δεκαδικά)', type:'num', ans:24 * Math.PI, tol:.05,
+   ok:'Σωστά: 3π · 16/2 = 24π ≈ 75,40.', fb:[[v=>Math.abs(v-16*Math.PI)<.1, 'Αυτό είναι πa². Ο τύπος είναι 3πa²/2.']], no:'Εμβαδόν = 3πa²/2.', help:['Ο τύπος είναι 3πa²/2.', 'a² = 16.', '24π.'], sol:'75,40'},
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Η καρδιοειδής έχει δύο μύτες, μία πάνω και μία κάτω.»','Λάθος','Έχει μία μύτη, στο O (θ = 180°). Πάνω και κάτω είναι απλώς καμπύλη.'],
+     ['«Για θ = 180° είναι r = 0, άρα η καμπύλη περνά από το O.»','Σωστή','1 + συν180° = 0.'],
+     ['«Το κέρμα κάνει μία στροφή γύρω από τον εαυτό του.»','Λάθος','Κάνει δύο: μία από την κύλιση και μία από την περιφορά γύρω από το σταθερό κέρμα.'],
+     ['«Το εμβαδόν της είναι 3πa²/2.»','Σωστή','Για a = 4 βγαίνει 24π ≈ 75,40.']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {mic:'#a61e4d', sk:'#7c3aed', ky:'#c2410c', ast:'#c92a2a'};
+const L = {tab:'mic', play:false,
+  mic:{A:.5, sa:150, sr:1.15, dots:true},
+  ky:{k:1, phi:200, trace:true, card:false},
+  sk:{n:36, m:2, nums:true, env:false, circ:false},
+  eq:{a:2, b:2, th:50, chord:true, tan:true, cart:true}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+const VIEW = {mic:[-1.5, 1.7], ky:[-3.6, 3.6], sk:[-3, 3], eq:[-2.6, 4.8]};
+function vw(){ const v = VIEW[L.tab], s = W / (v[1] - v[0]); return {x0:v[0], s:s, y0:-H / s / 2}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().s;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = -v.y0; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+function cardPts(a, ox){ const p = []; for(let i = 0; i <= 720; i++){ const t = i / 720 * 2 * Math.PI, r = a * (1 + Math.cos(t)); p.push([(ox || 0) + r * Math.cos(t), r * Math.sin(t)]); } return p; }
+
+/* --- Μικρόφωνο --- */
+const sens = (A, t) => A + (1 - A) * Math.cos(t);
+function drawMic(){
+  const M = L.mic, A = M.A;
+  g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H);
+  g.font = '11px "Segoe UI",sans-serif';
+  [.25, .5, .75, 1].forEach(r => { circ([0, 0], r, r === 1 ? '#94a3b8' : '#e2e8f0', 1); g.fillStyle = '#7d8a99'; g.fillText(fmt(r * 100, 0) + '%', SX(r) + 3, SY(0) - 3); });
+  for(let d = 0; d < 360; d += 30){ const t = d * RAD; ln([0, 0], [1.08 * Math.cos(t), 1.08 * Math.sin(t)], '#e2e8f0', 1); g.fillStyle = '#7d8a99'; g.fillText(d + '°', SX(1.17 * Math.cos(t)) - 10, SY(1.17 * Math.sin(t)) + 4); }
+  const pos = [], neg = []; for(let i = 0; i <= 720; i++){ const t = i / 720 * 2 * Math.PI, s = sens(A, t); (s >= 0 ? pos : neg).push(s >= 0 ? [s * Math.cos(t), s * Math.sin(t)] : null); if(s < 0) neg[neg.length - 1] = [-s * Math.cos(t), -s * Math.sin(t)]; }
+  const draw2 = (arr, col, dash) => { let seg = []; arr.forEach(p => { if(p) seg.push(p); else { if(seg.length > 1) path(seg, col, 3.2, dash); seg = []; } }); if(seg.length > 1) path(seg, col, 3.2, dash); };
+  const P = [], N = []; for(let i = 0; i <= 720; i++){ const t = i / 720 * 2 * Math.PI, s = sens(A, t); P.push(s >= 0 ? [s * Math.cos(t), s * Math.sin(t)] : null); N.push(s < 0 ? [-s * Math.cos(t), -s * Math.sin(t)] : null); }
+  draw2(P, AC.mic); draw2(N, '#7048e8', [6, 4]);
+  if(M.dots) for(let d = 0; d < 360; d += 30){ const t = d * RAD, s = sens(A, t); if(s >= 0) dt([s * Math.cos(t), s * Math.sin(t)], '#f59f00', 3.5); }
+  // μικρόφωνο
+  const x = SX(0), y = SY(0); g.fillStyle = '#343a40'; g.fillRect(x - 26, y - 5, 22, 10); g.beginPath(); g.arc(x, y, 8, 0, 7); g.fillStyle = '#868e96'; g.fill();
+  g.font = '22px sans-serif'; g.fillText('🎤', SX(1.32) - 12, SY(0) + 8); g.font = '12px "Segoe UI",sans-serif'; g.fillStyle = '#16213a'; g.fillText('τραγουδίστρια', SX(1.2) - 30, SY(0) + 26);
+  const t = M.sa * RAD, S = [M.sr * Math.cos(t), M.sr * Math.sin(t)], s = sens(A, t);
+  ln([0, 0], S, '#adb5bd', 1.4, [4, 4]); g.font = '22px sans-serif'; g.fillText('🔊', SX(S[0]) - 11, SY(S[1]) + 8);
+  const pct = Math.max(0, Math.abs(s)) * 100, db = Math.abs(s) > 1e-4 ? 20 * Math.log10(Math.abs(s)) : -Infinity;
+  const kind = Math.abs(A - .5) < .01 ? 'καρδιοειδές' : Math.abs(A) < .01 ? '«οκτώ» (αμφικατευθυντικό)' : Math.abs(A - 1) < .01 ? 'πανκατευθυντικό' : A < .5 ? 'υπερκαρδιοειδές (περίπου)' : 'υποκαρδιοειδές (περίπου)';
+  let h = '<div class="big" style="color:' + AC.mic + '"><b>' + kind + '</b></div><div>Ηχείο στη γωνία θ = <b>' + fmt(M.sa, 0) + '°</b></div><div>s(θ) = ' + fmt(A, 2) + ' + ' + fmt(1 - A, 2) + ' · συνθ = <b>' + fmt(s, 3) + '</b></div>';
+  h += '<div>Το μικρόφωνο «πιάνει» <b>' + fmt(pct, 1) + '%</b> · ' + (isFinite(db) ? '<b>' + fmt(db, 1) + ' dB</b>' : '<b>τίποτα</b> (−∞ dB)') + (s < -1e-4 ? ' <span style="color:#7048e8">(αντίθετη φάση)</span>' : '') + '</div>';
+  h += '<div style="margin-top:4px;padding:5px 8px;border-radius:7px;background:' + (pct < 10 ? '#e3f6e8' : pct < 40 ? '#fff3d9' : '#fdeaea') + '">' + (pct < 10 ? '✔ Καλή θέση: μικρός κίνδυνος για σφύριγμα.' : pct < 40 ? '⚠ Μέτρια θέση.' : '✘ Το μικρόφωνο ακούει πολύ το ηχείο: κίνδυνος για σφύριγμα.') + '</div>';
+  $('#labRead').innerHTML = h; $('#labEq').innerHTML = 's(θ) = ' + fmt(A, 2) + ' + ' + fmt(1 - A, 2) + ' συνθ'; $('#labEq').style.color = AC.mic;
+}
+/* --- Κύλιση --- */
+function epi(k, phi){ const r = 3 / (k + 2), R = k * r, m = (R + r) / r, F = [0, 0]; return {r:r, R:R, F:F, C:[-(R + r) * Math.cos(phi), (R + r) * Math.sin(phi)], P:[-((R + r) * Math.cos(phi) - r * Math.cos(m * phi)), (R + r) * Math.sin(phi) - r * Math.sin(m * phi)], K:[-R * Math.cos(phi), R * Math.sin(phi)], rot:-(m * phi)}; }
+function drawKy(){
+  const K = L.ky, k = K.k, phi = K.phi * RAD, e = epi(k, phi);
+  grid(1);
+  circ(e.F, e.R, '#343a40', 3, 'rgba(52,58,64,.06)');
+  for(let i = 0; i < 12 * k; i++){ const a = i / (12 * k) * 2 * Math.PI; ln([e.R * Math.cos(a), e.R * Math.sin(a)], [(e.R - .12) * Math.cos(a), (e.R - .12) * Math.sin(a)], '#868e96', 1.2); }
+  if(K.card && k === 1) path(cardPts(2 * e.R, -e.R), AC.ast, 2, [6, 4]);
+  if(K.trace){ const pts = [], n = Math.max(2, Math.round(K.phi * 2)); for(let i = 0; i <= n; i++) pts.push(epi(k, i / n * phi).P); path(pts, AC.ky, 3.2); }
+  circ(e.C, e.r, AC.ky, 2, 'rgba(194,65,12,.12)');
+  const ang = Math.atan2(e.P[1] - e.C[1], e.P[0] - e.C[0]);
+  for(let j = 0; j < 12; j++){ const a = ang + j * Math.PI / 6; ln([e.C[0] + .8 * e.r * Math.cos(a), e.C[1] + .8 * e.r * Math.sin(a)], [e.C[0] + e.r * Math.cos(a), e.C[1] + e.r * Math.sin(a)], 'rgba(194,65,12,.6)', 1.2); }
+  // «κεφάλι» στο κέρμα
+  const hx = e.C[0] + .45 * e.r * Math.cos(ang + Math.PI), hy = e.C[1] + .45 * e.r * Math.sin(ang + Math.PI); ln(e.C, [hx, hy], '#5c3d1e', 3);
+  ln(e.F, e.C, '#adb5bd', 1.2, [4, 4]); ln(e.C, e.P, '#16213a', 2);
+  dt(e.F, '#16213a', 3.5, 'F', 6, 14); dt(e.C, AC.ky, 4, 'C'); dt(e.K, '#f59f00', 4); dt(e.P, '#e03131', 6.5, 'P', 8, -8);
+  const turns = (k + 1) * K.phi / 360;
+  let h = '<div>Γωνία του κέντρου φ = <b>' + fmt(K.phi, 0) + '°</b> (k = ' + k + ')</div><div>Ο κύκλος που κυλά έχει γυρίσει <b>' + fmt(turns, 2) + '</b> στροφές γύρω από τον εαυτό του</div><div style="color:var(--mut)">Για μία περιφορά: ' + (k + 1) + ' στροφές (k + 1)</div>';
+  if(k === 1){ const a = 2 * e.R, Q = [e.P[0] + e.R, e.P[1]], r = Math.hypot(Q[0], Q[1]), th = Math.atan2(Q[1], Q[0]); h += r < 1e-6 ? '<div>Το P είναι πάνω στη μύτη (r = 0).</div>' : '<div>Από τη μύτη: r = <b>' + fmt(r) + '</b>, a(1 + συνθ) = <b>' + fmt(a * (1 + Math.cos(th))) + '</b></div>'; }
+  $('#labRead').innerHTML = h; $('#labEq').innerHTML = k === 1 ? 'καρδιοειδής: μία μύτη' : k === 2 ? 'νεφροειδής: δύο μύτες' : k + ' μύτες'; $('#labEq').style.color = AC.ky;
+}
+/* --- Νήματα --- */
+function drawSk(){
+  const S = L.sk, n = S.n, m = S.m, R = 2.4, pt = k => [R * Math.cos(2 * Math.PI * k / n + Math.PI), R * Math.sin(2 * Math.PI * k / n + Math.PI)];
+  g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H);
+  circ([0, 0], R, '#343a40', 2);
+  if(S.circ){ const A = [-R / 3, 0]; for(let i = 0; i < 48; i++){ const t = i / 48 * 2 * Math.PI, Q = [R / 3 * Math.cos(t), R / 3 * Math.sin(t)]; circ(Q, dd(Q, A), 'rgba(194,65,12,.35)', 1); } circ([0, 0], R / 3, '#c2410c', 2); dt(A, '#c2410c', 4, 'A', -18, -6); }
+  else { for(let k = 0; k < n; k++){ ln(pt(k), pt((m * k) % n), 'rgba(124,58,237,.55)', 1); } }
+  if(S.env){ const p = []; for(let i = 0; i <= 720; i++){ const a = i / 720 * 2 * Math.PI, x = -(m * Math.cos(a) + Math.cos(m * a)) / (m + 1), y = -(m * Math.sin(a) + Math.sin(m * a)) / (m + 1); p.push([R * x, R * y]); } if(!S.circ) path(p, AC.ast, 2.4, [6, 4]); else path(cardPts(2 * R / 3, -R / 3), AC.ast, 2.4, [6, 4]); }
+  if(S.nums && !S.circ && n <= 40){ g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#16213a'; for(let k = 0; k < n; k++){ const p = pt(k), q = [p[0] * 1.1, p[1] * 1.1]; dt(p, '#7c3aed', 2.5); g.fillStyle = '#16213a'; g.fillText(k, SX(q[0]) - 6, SY(q[1]) + 4); } }
+  const cusps = S.circ ? 1 : m - 1;
+  let h = S.circ ? '<div>Κύκλοι με κέντρο πάνω στον πορτοκαλί κύκλο, που περνούν όλοι από το A.</div><div>Τυλίγουν μια καρδιοειδή με μύτη στο A.</div>' : '<div>Σημεία: <b>' + n + '</b> · κάθε k ενώνεται με το <b>' + m + 'k</b> (mod ' + n + ')</div><div>Π.χ. ' + (n > 23 ? '23 → ' + ((m * 23) % n) : '5 → ' + ((m * 5) % n)) + '</div><div>Μύτες της καμπύλης: <b>' + cusps + '</b></div>';
+  $('#labRead').innerHTML = h; $('#labEq').innerHTML = S.circ ? 'περιβάλλουσα κύκλων' : 'k → ' + m + 'k (mod ' + n + ')'; $('#labEq').style.color = AC.sk;
+}
+/* --- Εξίσωση --- */
+function drawEq(){
+  const E = L.eq, a = E.a, b = E.b, t = E.th * RAD, rr = th => b + a * Math.cos(th);
+  grid(1);
+  const pts = []; for(let i = 0; i <= 720; i++){ const th = i / 720 * 2 * Math.PI, r = rr(th); pts.push([r * Math.cos(th), r * Math.sin(th)]); } path(pts, AC.ast, 3.4);
+  const P = [rr(t) * Math.cos(t), rr(t) * Math.sin(t)], t2 = t + Math.PI, P2 = [rr(t2) * Math.cos(t2), rr(t2) * Math.sin(t2)];
+  const tang = th => { const e = 1e-4, A = [rr(th - e) * Math.cos(th - e), rr(th - e) * Math.sin(th - e)], B = [rr(th + e) * Math.cos(th + e), rr(th + e) * Math.sin(th + e)], L2 = dd(A, B); return [(B[0] - A[0]) / L2, (B[1] - A[1]) / L2]; };
+  let h = '<div>θ = <b>' + fmt(E.th, 0) + '°</b> · r = ' + fmt(b, 1) + ' + ' + fmt(a, 1) + ' συνθ = <b>' + fmt(rr(t)) + '</b></div><div>P = (' + fmt(P[0]) + ' ; ' + fmt(P[1]) + ')</div>';
+  if(E.chord){ ln(P2, P, '#1971c2', 2.2); dt(P2, '#1971c2', 5, 'P΄', 8, -6); h += '<div>Χορδή από το O: PP΄ = r(θ) + r(θ + 180°) = <b>' + fmt(Math.abs(rr(t)) + Math.abs(rr(t2))) + '</b></div>'; }
+  if(E.tan){ const u1 = tang(t), u2 = tang(t2); ln([P[0] - 4 * u1[0], P[1] - 4 * u1[1]], [P[0] + 4 * u1[0], P[1] + 4 * u1[1]], 'rgba(224,49,49,.55)', 1.4); ln([P2[0] - 4 * u2[0], P2[1] - 4 * u2[1]], [P2[0] + 4 * u2[0], P2[1] + 4 * u2[1]], 'rgba(224,49,49,.55)', 1.4);
+    const ang = Math.acos(Math.min(1, Math.abs(u1[0] * u2[0] + u1[1] * u2[1]))) / RAD; h += '<div>Γωνία των εφαπτόμενων στα P, P΄: <b>' + fmt(ang, 1) + '°</b></div>'; }
+  if(E.cart){ const x = P[0], y = P[1], l = Math.pow(x * x + y * y - a * x, 2), rgt = a * a * (x * x + y * y); h += '<div style="color:var(--mut)">(x² + y² − ax)² = ' + fmt(l, 2) + ' · a²(x² + y²) = ' + fmt(rgt, 2) + (Math.abs(b - a) > .01 ? ' (ισχύει μόνο για b = a)' : '') + '</div>'; }
+  dt([0, 0], '#16213a', 4, 'O', -16, 16); dt(P, '#e03131', 6.5, 'P', 8, -8);
+  const kind = Math.abs(b - a) < .01 ? 'καρδιοειδής (b = a)' : b > 2 * a - .01 ? 'κυρτός κοχλίας (b ≥ 2a)' : b > a ? 'κοχλίας με «βαθούλωμα» (a < b < 2a)' : 'κοχλίας με εσωτερικό βρόχο (b < a)';
+  $('#labRead').innerHTML = '<div class="big" style="color:' + AC.ast + '"><b>' + kind.replace('<', '&lt;') + '</b></div>' + h; $('#labEq').innerHTML = 'r = ' + fmt(b, 1) + ' + ' + fmt(a, 1) + ' συνθ'; $('#labEq').style.color = AC.ast;
+}
+function draw(){ ({mic:drawMic, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); }
+const CTL = {
+  mic:[['r', 'A', 'A στο s(θ) = A + (1 − A) συνθ', 0, 1, .05], ['b', 'A', 'Καρδιοειδές', .5], ['b', 'A', 'Υπερκαρδιοειδές', .25], ['b', 'A', 'Οκτώ', 0], ['b', 'A', 'Πανκατευθυντικό', 1], ['r', 'sa', 'Γωνία του ηχείου θ (°)', 0, 360, 1], ['c', 'dots', 'Οι τιμές του πίνακα (ανά 30°)']],
+  ky:[['r', 'k', 'k = ακτίνα σταθερού / ακτίνα κύκλου που κυλά', 1, 4, 1], ['r', 'phi', 'Γωνία του κέντρου φ (°)', 0, 360, 1], ['c', 'trace', 'Ίχνος του P'], ['c', 'card', 'Δείξε την καρδιοειδή (k = 1)']],
+  sk:[['r', 'n', 'Πλήθος σημείων n', 12, 300, 1], ['r', 'm', 'Πολλαπλασιαστής m', 2, 6, 1], ['c', 'nums', 'Αριθμοί (για n ≤ 40)'], ['c', 'env', 'Δείξε την καμπύλη'], ['c', 'circ', 'Άλλος τρόπος: κύκλοι από ένα σημείο']],
+  eq:[['r', 'a', 'a', 1, 2.2, .1], ['r', 'b', 'b (κοχλίας r = b + a συνθ)', .4, 4.4, .1], ['b', 'b', 'b = a (καρδιοειδής)', 'a'], ['r', 'th', 'Γωνία θ του P (°)', 0, 360, 1], ['c', 'chord', 'Χορδή από το O'], ['c', 'tan', 'Εφαπτόμενες στα άκρα'], ['c', 'cart', 'Έλεγχος της καρτεσιανής εξίσωσης']]
+};
+const HINT = {mic:'Σύρε το ηχείο 🔊 γύρω από το μικρόφωνο.', ky:'Σύρε στον καμβά ή πάτησε «Κίνηση» για να κυλήσει ο κύκλος. Το καφέ «κεφάλι» δείχνει πόσες στροφές κάνει.', sk:'Άλλαξε το πλήθος των σημείων και τον πολλαπλασιαστή.', eq:'Σύρε το P πάνω στην καμπύλη.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t === 'eq' ? 'ast' : t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['mic', '🎤 Μικρόφωνο'], ['ky', '🪙 Κύλιση'], ['sk', '🧵 Νήματα'], ['eq', 'Εξίσωση']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return; if(L.tab === 'mic') L.mic.sa = (L.mic.sa + .6) % 360; else if(L.tab === 'ky'){ L.ky.phi += .8; if(L.ky.phi > 360) L.ky.phi = 0; } else if(L.tab === 'sk'){ L.sk.n = L.sk.n >= 300 ? 12 : L.sk.n + 1; } else L.eq.th = (L.eq.th + .6) % 360; syncCtl(); draw(); requestAnimationFrame(step); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'ky') L.ky.phi = 0; if(L.tab === 'sk') L.sk.n = 12; if(L.tab === 'mic') L.mic.sa = 0; if(L.tab === 'eq') L.eq.th = 0; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.s]; };
+  const pick = e => { const w = toW(e), ang = (x, y) => { let a = Math.atan2(y, x) / RAD; return a < 0 ? a + 360 : a; };
+    if(L.tab === 'mic'){ L.mic.sa = Math.round(ang(w[0], w[1])); L.mic.sr = Math.max(.3, Math.min(1.25, Math.hypot(w[0], w[1]))); }
+    else if(L.tab === 'ky'){ L.ky.phi = Math.round((540 - ang(w[0], w[1])) % 360); }
+    else if(L.tab === 'eq'){ L.eq.th = Math.round(ang(w[0], w[1])); }
+    syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { if(L.tab === 'sk') return; drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault(); if(L.tab === 'mic') L.mic.sa = (L.mic.sa + d * 5 + 360) % 360; else if(L.tab === 'ky') L.ky.phi = Math.max(0, Math.min(360, L.ky.phi + d * 5)); else if(L.tab === 'sk') L.sk.n = Math.max(12, Math.min(300, L.sk.n + d)); else L.eq.th = (L.eq.th + d * 5 + 360) % 360; syncCtl(); draw(); });
+  const save = JSON.parse(JSON.stringify(L)); let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">';
+  [['mic', {sa:180}, 'Το καρδιοειδές μικρόφωνο', ''], ['ky', {phi:250}, 'Ο κύκλος που κυλά γύρω από ίσο κύκλο', 'ky'], ['sk', {n:120, m:2}, 'Ο «πίνακας του 2» με 120 σημεία', 'sk'], ['eq', {th:50}, 'Η καρδιοειδής, χορδή από τη μύτη και εφαπτόμενες', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8cm;height:6.4cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>'; L[f[0]] = JSON.parse(JSON.stringify(save[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('mic');
+})();
+
+/* ============ ΣΧΗΜΑΤΑ ΚΑΙ ΦΥΛΛΑ ΓΙΑ ΕΚΤΥΠΩΣΗ ============ */
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+(function(){
+  // Πρόβλημα: σκηνή από πάνω
+  let b = {x0:-5, x1:7, y0:-3.2, y1:3.2}, m = mk(b, .75, .2), o = '';
+  const pts = []; for(let i = 0; i <= 200; i++){ const t = i / 200 * 2 * Math.PI, s = 3 * (1 + Math.cos(t)) / 2; pts.push(m.X(s * Math.cos(t)).toFixed(3) + ',' + m.Y(s * Math.sin(t)).toFixed(3)); }
+  o += '<polyline points="' + pts.join(' ') + '" fill="rgba(166,30,77,.08)" stroke="#a61e4d" stroke-width=".05" stroke-dasharray=".15 .1"/>';
+  o += '<rect x="' + (m.X(-.6)) + '" y="' + (m.Y(.15)) + '" width="' + .6 * m.s + '" height="' + .3 * m.s + '" fill="#343a40"/><circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".18" fill="#868e96"/>';
+  o += tx(m.X(3.6), m.Y(-.1), '🎤 τραγουδίστρια (θ = 0°)', .34) + tx(m.X(-4.8), m.Y(.6), '🔊 ηχείο;', .4) + tx(m.X(-.5), m.Y(-.55), 'μικρόφωνο', .3);
+  o += lnS(m, [0, 0], [3.4, 0], '#999', .02, '.1 .08') + tx(m.X(1.5), m.Y(2.4), 'περιοχή που «ακούει»', .3, 'fill="#a61e4d"');
+  $('.probFig').innerHTML = svgW(m, o, 'Το μικρόφωνο και το ηχείο από πάνω') + '<div class="cap">Η σκηνή από πάνω. Το μικρόφωνο «κοιτά» την τραγουδίστρια. Πού να μπει το ηχείο επιστροφής;</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  // Υ3: πολικό χαρτί
+  b = {x0:-8.8, x1:8.8, y0:-8.8, y1:8.8}; m = mk(b, 1, .3); o = '';
+  for(let r = 2; r <= 8; r += 2){ o += ciS(m, [0, 0], r, r === 8 ? '#555' : '#bbb', .02); o += tx(m.X(r) + .05, m.Y(0) - .1, fmt(r / 8, 2), .26, 'fill="#666"'); }
+  for(let d = 0; d < 360; d += 15){ const t = d * RAD; o += lnS(m, [0, 0], [8 * Math.cos(t), 8 * Math.sin(t)], d % 30 ? '#e5e5e5' : '#bbb', d % 30 ? .01 : .018); if(d % 30 === 0) o += tx(m.X(8.45 * Math.cos(t)) - .3, m.Y(8.45 * Math.sin(t)) + .1, (d > 180 ? (d - 360) : d) + '°', .3); }
+  o += '<rect x="' + (m.X(-.8)) + '" y="' + (m.Y(.12)) + '" width=".8" height=".24" fill="#343a40"/>' + tx(m.X(.3), m.Y(-.45), 'μικρόφωνο → 0°', .28);
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (πολικό χαρτί).</b> Ο εξωτερικός κύκλος (8 cm) αντιστοιχεί σε s = 1. Για κάθε γωνία θ σημείωσε σημείο σε απόσταση s(θ) · 8 cm από το κέντρο.</div>';
+  // Υ1: 36 σημεία
+  b = {x0:-8.9, x1:8.9, y0:-8.9, y1:8.9}; m = mk(b, 1, .3); o = ciS(m, [0, 0], 8, '#555', .02);
+  for(let k = 0; k < 36; k++){ const t = 2 * Math.PI * k / 36 + Math.PI, p = [8 * Math.cos(t), 8 * Math.sin(t)]; o += '<circle cx="' + m.X(p[0]) + '" cy="' + m.Y(p[1]) + '" r=".08" fill="#7c3aed"/>' + tx(m.X(8.5 * Math.cos(t)) - .18, m.Y(8.5 * Math.sin(t)) + .12, k, .32, 'font-weight="700"'); }
+  o += lnS(m, [8 * Math.cos(Math.PI + 2 * Math.PI * 5 / 36), 8 * Math.sin(Math.PI + 2 * Math.PI * 5 / 36)], [8 * Math.cos(Math.PI + 2 * Math.PI * 10 / 36), 8 * Math.sin(Math.PI + 2 * Math.PI * 10 / 36)], '#7c3aed', .025, '.15 .1');
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (νήματα).</b> 36 σημεία ανά 10°. Ένωσε κάθε k με το 2k (αν ξεπερνά το 35, αφαίρεσε 36). Η διακεκομμένη είναι το παράδειγμα 5 → 10.</div>';
+  // Υ2: σταθερός κύκλος και δίσκος
+  b = {x0:-2.2, x1:12.6, y0:-14.6, y1:8.2}; m = mk(b, 1, .3); o = '';
+  const F = [3, 0]; o += ciS(m, F, 3, '#000', .04, '#f8f9fa');
+  for(let k = 0; k < 12; k++){ const t = Math.PI + k * Math.PI / 6, p = [F[0] + 3 * Math.cos(t), F[1] + 3 * Math.sin(t)], q = [F[0] + 2.6 * Math.cos(t), F[1] + 2.6 * Math.sin(t)], l = [F[0] + 2.2 * Math.cos(t), F[1] + 2.2 * Math.sin(t)]; o += lnS(m, p, q, '#000', .03) + tx(m.X(l[0]) - .12, m.Y(l[1]) + .12, k, .3, 'font-weight="700"'); }
+  o += '<circle cx="' + m.X(F[0]) + '" cy="' + m.Y(F[1]) + '" r=".06"/>' + tx(m.X(F[0]) + .12, m.Y(F[1]) - .1, 'F', .3) + tx(m.X(-.3) - .5, m.Y(0) - .3, 'μύτη', .28, 'fill="#c92a2a"');
+  const D = [5.2, -11.2]; o += ciS(m, D, 3, '#c2410c', .04, '#fff4e6');
+  for(let j = 0; j < 12; j++){ const t = Math.PI - j * Math.PI / 6, p = [D[0] + 3 * Math.cos(t), D[1] + 3 * Math.sin(t)], q = [D[0] + 2.6 * Math.cos(t), D[1] + 2.6 * Math.sin(t)], l = [D[0] + 2.2 * Math.cos(t), D[1] + 2.2 * Math.sin(t)]; o += lnS(m, p, q, '#c2410c', .03) + tx(m.X(l[0]) - .12, m.Y(l[1]) + .12, j === 0 ? '0/12' : j, .28, 'font-weight="700" fill="#c2410c"'); }
+  o += '<circle cx="' + m.X(D[0] - 3) + '" cy="' + m.Y(D[1]) + '" r=".1" fill="#e03131"/>' + tx(m.X(D[0] - 3) - .1, m.Y(D[1]) - .25, 'P', .35, 'fill="#e03131" font-weight="700"') + tx(m.X(D[0] - 1.6), m.Y(D[1] - 3.5), 'κόψε τον δίσκο', .3);
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (κύλιση).</b> Δύο κύκλοι ακτίνας 3 cm με 12 χαραγές. Ο δίσκος κόβεται. Στο βήμα k η χαραγή k του δίσκου ακουμπά τη χαραγή k του σταθερού κύκλου, με τον δίσκο απ’ έξω. Η καρδιά θα σχηματιστεί στον χώρο γύρω από τον κύκλο (φτάνει 12 cm δεξιά της μύτης).</div>';
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">🪙 Κύλιση</span>', con:'ky', t:'Από τον κύκλο που κυλά στην πολική εξίσωση', hint:'Ξεκίνα από τους δύο κύκλους, βρες το κέντρο C, μετά τη γωνία της CP, και τέλος το P.', s:[
+    ['Ο σταθερός κύκλος έχει κέντρο F(a/2, 0) και ακτίνα a/2. Ο κύκλος που κυλά έχει την ίδια ακτίνα.', 'Πρώτα περιγράφουμε τους δύο κύκλους.'],
+    ['Τα κέντρα απέχουν a/2 + a/2 = a, άρα C = (a/2 + a συνφ, a ημφ).', 'Το C βρίσκεται όταν ξέρουμε τις ακτίνες.'],
+    ['Ο κύκλος γυρίζει δύο φορές πιο γρήγορα από το κέντρο του, άρα η CP σχηματίζει γωνία 2φ με τον άξονα x.', 'Μετά το C βρίσκουμε τη διεύθυνση της CP.'],
+    ['P = C + (a/2)(συν2φ, ημ2φ).', 'Γράφουμε το P από το C και τη γωνία της CP.'],
+    ['Με συν2φ = 2συν²φ − 1 και ημ2φ = 2ημφ συνφ: x = a συνφ(1 + συνφ), y = a ημφ(1 + συνφ).', 'Οι τύποι του διπλάσιου τόξου απλοποιούν τις συντεταγμένες.'],
+    ['Άρα OP = a(1 + συνφ) στη διεύθυνση φ: r = a(1 + συνθ).', 'Η πολική μορφή διαβάζεται από την παραμετρική.']]},
+  eq:{tag:'<span class="tag ast">Εξίσωση</span>', con:'', t:'Από την πολική στην καρτεσιανή εξίσωση', hint:'Γράψε το συνθ ως x/r, πολλαπλασίασε με r, απομόνωσε τη ρίζα και μετά ύψωσε στο τετράγωνο.', s:[
+    ['Ξεκινάμε από r = a(1 + συνθ), με r = √(x² + y²) και συνθ = x/r.', 'Πρώτα οι σχέσεις πολικών και καρτεσιανών.'],
+    ['r = a + a · x / r.', 'Αντικαθιστούμε το συνθ.'],
+    ['Πολλαπλασιάζουμε με r: r² = a r + a x.', 'Για να φύγει ο παρονομαστής.'],
+    ['Απομονώνουμε τη ρίζα: x² + y² − ax = a√(x² + y²).', 'Πριν από την ύψωση, η ρίζα μένει μόνη της.'],
+    ['Υψώνουμε στο τετράγωνο: (x² + y² − ax)² = a²(x² + y²).', 'Η ύψωση είναι το τελευταίο βήμα.']]},
+  sk:{tag:'<span class="tag sk">🧵 Νήματα</span>', con:'sk', t:'Πώς φτιάχνω την καρδιά με νήματα', hint:'Ξεκίνα από τα σημεία του κύκλου, μετά ο κανόνας, και στο τέλος η παρατήρηση.', s:[
+    ['Χωρίζω τον κύκλο σε 36 ίσα τόξα (ανά 10°) και αριθμώ τα σημεία από 0 έως 35.', 'Πρώτα χρειάζονται τα σημεία.'],
+    ['Για κάθε σημείο k υπολογίζω το 2k.', 'Ο κανόνας «πίνακας του 2».'],
+    ['Αν το 2k ξεπερνά το 35, αφαιρώ 36 (π.χ. 23 → 46 − 36 = 10).', 'Μετά τον υπολογισμό ελέγχω αν «τυλίγεται».'],
+    ['Τραβώ τη χορδή από το k στο 2k, για όλα τα k.', 'Οι χορδές μπαίνουν όταν ξέρω τα ζευγάρια.'],
+    ['Οι χορδές «τυλίγουν» μια καρδιοειδή που ακουμπά τον κύκλο στο σημείο 0.', 'Η παρατήρηση έρχεται στο τέλος.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  sk:[
+    ['Για ποια γωνία θ το μικρόφωνο δεν ακούει καθόλου; Πώς το βρήκες;', [['180', 'πισω', 'πίσω'], ['συν', '−1', '-1', '0']], 'Σωστά: s(θ) = 0 όταν συνθ = −1, δηλαδή θ = 180°.', 'Λύσε την (1 + συνθ)/2 = 0. Για ποια γωνία είναι συνθ = −1;'],
+    ['Στις 135° το μικρόφωνο ακούει λίγο ή καθόλου; Δώσε αριθμό.', [['0,14', '0.14', '0,15', '0.15', '14', '15', '16,7', '17']], 'Ακριβώς: περίπου 15% (≈ −17 dB). Λίγο, αλλά όχι μηδέν.', 'Υπολόγισε (1 + συν135°)/2 με το κομπιουτεράκι. συν135° ≈ −0,707.'],
+    ['Γιατί λέμε το μικρόφωνο «καρδιοειδές»;', [['καρδι', 'σχημα', 'σχήμα', 'διαγραμμ']], 'Σωστά: το πολικό του διάγραμμα, το s(θ) γύρω από το μικρόφωνο, έχει σχήμα καρδιάς.', 'Σχεδίασε τα σημεία του πίνακα σε πολικό χαρτί. Τι σχήμα βγαίνει;']
+  ],
+  ky:[
+    ['Πόσες στροφές κάνει το κέρμα που κυλά γύρω από ίσο κέρμα; Γιατί;', [['δυο', 'δύο', '2']], 'Σωστά: δύο. Μία από την κύλιση και μία από την περιφορά γύρω από το σταθερό κέρμα.', 'Κάνε το πείραμα κοιτώντας το κεφάλι πάνω στο κέρμα. Πώς είναι στη μισή διαδρομή;'],
+    ['Πόσο απέχουν τα κέντρα των δύο κύκλων;', [['a', 'α', 'αθροισμα', 'άθροισμα', 'διαμετρ']], 'Ακριβώς: a/2 + a/2 = a, γιατί οι κύκλοι εφάπτονται απ’ έξω.', 'Οι κύκλοι ακουμπούν απ’ έξω. Πώς σχετίζεται η απόσταση των κέντρων με τις ακτίνες;'],
+    ['Πώς προκύπτει το r = a(1 + συνθ) από τις x = a συνφ(1 + συνφ), y = a ημφ(1 + συνφ);', [['κοιν', 'παραγοντ', '(1 + συνφ)', '1+συνφ', 'ριζ', 'r²']], 'Σωστά: βγάζεις κοινό παράγοντα το a(1 + συνφ): το P είναι σε απόσταση a(1 + συνφ) στη διεύθυνση φ.', 'Κοίτα τι κοινό έχουν οι δύο συντεταγμένες. Ποιος παράγοντας πολλαπλασιάζει το (συνφ, ημφ);']
+  ],
+  eq:[
+    ['Πώς γράφεις το συνθ με x και r;', [['x/r', 'x / r', 'x:r']], 'Σωστά: συνθ = x/r, γιατί x = r συνθ.', 'Θυμήσου: x = r συνθ. Λύσε ως προς συνθ.'],
+    ['Γιατί απομονώνουμε τη ρίζα πριν υψώσουμε στο τετράγωνο;', [['ριζ', 'ρίζ', 'φυγ', 'μονη', 'μόνη']], 'Ακριβώς: αν η ρίζα δεν είναι μόνη της, μετά την ύψωση εμφανίζεται ξανά σε γινόμενο.', 'Δοκίμασε να υψώσεις στο τετράγωνο το r² = ar + ax όπως είναι. Φεύγει η ρίζα;'],
+    ['Πώς ελέγχεις ότι το (0, 4) ανήκει στην καρδιοειδή με a = 4;', [['256', '16']], 'Σωστά: (16 − 0)² = 256 = 16 · 16.', 'Βάλε x = 0, y = 4 και στα δύο μέλη της (x² + y² − ax)² = a²(x² + y²).']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Β΄ Λυκείου που μελετά την καρδιοειδή r = a(1 + συνθ), με αφορμή το καρδιοειδές μικρόφωνο, τα κέρματα που κυλούν και τον «πίνακα του 2».\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω ένα επιχείρημα που έγραψα για τη θέση του ηχείου επιστροφής σε σχέση με ένα καρδιοειδές μικρόφωνο. Μην το ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΤο επιχείρημά μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «ένα κέρμα που κυλά γύρω από ίσο κέρμα κάνει μία στροφή»]. Βρες αντιπαράδειγμα ή πείραμα που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που ελέγχει αριθμητικά τον ισχυρισμό σου για πέντε γωνίες, και πες μου τι τιμές να περιμένω. Αν ο έλεγχος αποτύχει, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Κατασκευή στο GeoGebra', 'Γράψε μου εντολές GeoGebra Classic για [π.χ. έναν κύκλο ακτίνας 2 που κυλά γύρω από ίσο κύκλο και αφήνει ίχνος από ένα σημείο του]. Εξήγησε σε μία γραμμή τι κάνει κάθε εντολή. Θα τις δοκιμάσω και θα σου πω αν κάτι δεν δούλεψε.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

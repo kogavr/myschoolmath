@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ελλειπτικές καμπύλες: πώς φτιάχνεται ένα κοινό μυστικό;</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#0b2545; --park:#5c940d;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#1864ab; --ky:#d6336c; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fdf2ea;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Ελλειπτικές καμπύλες: πώς φτιάχνεται ένα κοινό μυστικό;</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ και τη Γ΄ Λυκείου. Κάθε φορά που πληρώνεις με κάρτα ή ανοίγεις μια σελίδα με λουκέτο, δύο υπολογιστές συμφωνούν σε ένα μυστικό κλειδί πάνω από ένα δίκτυο που ακούει ο καθένας. Πολύ συχνά το κάνουν με τα σημεία μιας ελλειπτικής καμπύλης y² = x³ + ax + b, που «προστίθενται» με χορδές και εφαπτομένες.</p>
+    <div class="meta">
+      <span class="chip">Β΄–Γ΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Ευθεία και κυβική · Vieta · Υπόλοιπα (mod) · Κρυπτογραφία</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">➕ Χορδές</button><button type="button" class="conb" data-c="sk" aria-pressed="true">🔢 mod 17</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: ένα μυστικό που όλοι ακούνε</h2>
+  <div class="probText">
+  <p>Η Δανάη και ο Βασίλης θέλουν να ανταλλάσσουν μηνύματα για την εργασία τους χωρίς να τα διαβάζει κανείς άλλος. Για να κρυπτογραφήσουν τα μηνύματα, χρειάζονται ένα κοινό μυστικό κλειδί. Το πρόβλημα: δεν έχουν συναντηθεί, και ό,τι στέλνουν περνά από το σχολικό WiFi, όπου η Εύα «ακούει» τα πάντα.</p>
+  <p>Ο καθηγητής Πληροφορικής τούς προτείνει ένα παιχνίδι. Δημόσια συμφωνούν σε μια καμπύλη, y² = x³ + 2x + 2 «στο ρολόι του 17» (δηλαδή με υπόλοιπα της διαίρεσης με το 17), και σε ένα σημείο της, G = (5, 1). Η Δανάη διαλέγει κρυφά τον αριθμό 3 και στέλνει το 3G = (10, 6). Ο Βασίλης διαλέγει κρυφά τον 5 και στέλνει το 5G = (9, 16). Η Εύα βλέπει και τα δύο.</p>
+  <ol>
+    <li>Τι σημαίνει να «προσθέσεις» δύο σημεία μιας καμπύλης; Τι είναι το 3G;</li>
+    <li>Πώς βρίσκουν η Δανάη και ο Βασίλης το ίδιο μυστικό σημείο, χωρίς να στείλουν ποτέ τους κρυφούς αριθμούς τους;</li>
+    <li>Γιατί η Εύα δεν μπορεί να βρει το μυστικό; Θα μπορούσε σε αυτή τη μικρή καμπύλη;</li>
+  </ol>
+  <p>Οι καμπύλες y² = x³ + ax + b λέγονται <b>ελλειπτικές καμπύλες</b>. Δεν είναι ελλείψεις: πήραν το όνομά τους από τα «ελλειπτικά ολοκληρώματα», με τα οποία υπολογίζεται το μήκος τόξου μιας έλλειψης. Σήμερα αποτελούν τη βάση της κρυπτογραφίας ελλειπτικών καμπυλών (ECC).</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ ή Γ΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί την εξίσωση ευθείας και την κλίση, τις τομές ευθείας με καμπύλη, τις σχέσεις του Vieta για την κυβική, την ακέραιη διαίρεση και τα υπόλοιπα, και προαιρετικά την παράγωγο (εφαπτομένη).</td></tr>
+    <tr><th>Η ιδέα</th><td>Ένα πραγματικό πρόβλημα (κοινό μυστικό σε δημόσιο δίκτυο) οδηγεί σε μια όμορφη γεωμετρική πράξη: η ευθεία από δύο σημεία της καμπύλης την ξανατέμνει σε ένα τρίτο, και με μια συμμετρία παίρνουμε το «άθροισμα». Οι μαθητές το κάνουν με χάρακα στην πραγματική καμπύλη y² = x³ + 17, βγάζουν τον τύπο x_R = λ² − x_P − x_Q από τον Vieta, και μετά μεταφέρουν τους ίδιους τύπους στο «ρολόι του 17». Εκεί η καμπύλη γίνεται 18 σκόρπια σημεία (και ένα «στο άπειρο»), τα πολλαπλάσια του G «πηδούν» απρόβλεπτα, και γεννιέται η ανταλλαγή κλειδιού ECDH.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από τις χορδές και μισές από το ρολόι του 17. Για το παιχνίδι της ανταλλαγής, τρεις ρόλοι: Δανάη, Βασίλης, Εύα.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Χάρακας, μολύβια σε δύο χρώματα, κομπιουτεράκι, τα φύλλα Υ1–Υ3, μικρά χαρτάκια για τα «μυστικά».</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Καμπύλη, Πρόσθεση, mod 17, Μυστικό), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να αναγνωρίζουν μια ελλειπτική καμπύλη y² = x³ + ax + b, τη συμμετρία της και τη συνθήκη 4a³ + 27b² ≠ 0·</li>
+    <li>να προσθέτουν σημεία γεωμετρικά (χορδή, τρίτο σημείο, συμμετρία) και να διπλασιάζουν με την εφαπτομένη·</li>
+    <li>να βγάζουν τον τύπο x_R = λ² − x_P − x_Q με τους τύπους του Vieta·</li>
+    <li>να κάνουν τις ίδιες πράξεις με υπόλοιπα (mod 17) και να υπολογίζουν πολλαπλάσια kG·</li>
+    <li>να εξηγούν την ανταλλαγή κλειδιού ECDH και γιατί είναι ασφαλής (πρόβλημα του διακριτού λογαρίθμου), και να ελέγχουν επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Εξίσωση ευθείας από δύο σημεία, συμμετρία ως προς άξονα, εξισώσεις τρίτου βαθμού και σχέσεις ριζών–συντελεστών (Vieta), ευκλείδεια διαίρεση και υπόλοιπο. Για τον διπλασιασμό: η παράγωγος (ή μόνο ο τύπος).</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Το πρόβλημα του κοινού μυστικού είναι πραγματικό και φαίνεται αδύνατο: πώς συμφωνείς κάτι κρυφό μιλώντας δημόσια; Η οριζόντια μαθηματικοποίηση είναι η ιδέα «μια πράξη εύκολη προς τη μία κατεύθυνση και δύσκολη προς την άλλη». Η κάθετη είναι η πρόσθεση σημείων, οι τύποι της και η μεταφορά τους στα υπόλοιπα.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> οι χορδές με χάρακα, το παιχνίδι ρόλων Δανάη–Βασίλης–Εύα. <i>Εικονική:</i> η πραγματική καμπύλη, το πλέγμα 17 × 17 με τα σκόρπια σημεία. <i>Συμβολική:</i> λ, x_R = λ² − x_P − x_Q, kG, a·(bG) = b·(aG).</div>
+  </div>
+  <div class="box"><b>Μια διευκρίνιση για τον εκπαιδευτικό.</b> Το σενάριο δεν χρειάζεται να αποδείξει ότι η πρόσθεση είναι προσεταιριστική: η απόδειξη είναι δύσκολη. Αρκεί να το ελέγξουν οι μαθητές με παραδείγματα στο εργαστήριο. Επίσης, η καμπύλη του 17 είναι παιχνίδι: οι πραγματικές καμπύλες έχουν p με 256 bit.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(25΄)</td><td>Το κοινό μυστικό, παιχνίδι ρόλων, πρώτα σημεία mod 17, η πρώτη πρόσθεση στο πρότυπο (Υ1).</td><td>Ενεργητική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Χορδές και εφαπτομένες με χάρακα (Υ2) ή όλα τα σημεία mod 17 και το 2G με τον τύπο (Υ3). Η κλίση. Το «σημείο στο άπειρο».</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(30΄)</td><td>Το σχήμα για κάθε a, b, η πρόσθεση με σύρσιμο, τα πολλαπλάσια, το κοινό μυστικό.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Ο τύπος του αθροίσματος, ο διπλασιασμός, ο αντίστροφος mod 17, το όριο του Hasse. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Ιστορία της ECC, μεγέθη κλειδιών, η προέλευση του ονόματος.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Εξήγηση προς τη Δανάη και τον Βασίλη, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Χορδές ή ρολόι;</b> Τα κουμπιά «➕ Χορδές» και «🔢 mod 17» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, το πρότυπο, ο τύπος του αθροίσματος, το κοινό μυστικό και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί το “άθροισμα” παίρνει το συμμετρικό του τρίτου σημείου;» Μετά τη φάση Β: «Τι είναι το “1/2” στο ρολόι του 17;» Μετά τη φάση Δ: «Τι είναι εύκολο και τι δύσκολο για την Εύα;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις. Καλή ευκαιρία να συζητηθεί και η κβαντική απειλή για την ECC (Παράρτημα Α).</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>«Η ελλειπτική καμπύλη είναι έλλειψη.»</td><td>Το όνομα έρχεται από τα ελλειπτικά ολοκληρώματα. Το σχήμα δεν μοιάζει καθόλου με έλλειψη.</td></tr>
+    <tr><td>Προσθέτουν τις συντεταγμένες: (−1, 4) + (2, 5) = (1, 9).</td><td>Το (1, 9) δεν είναι καν σημείο της καμπύλης (1 + 17 = 18 ≠ 81). Η πρόσθεση είναι γεωμετρική.</td></tr>
+    <tr><td>Ξεχνούν τη συμμετρία: παίρνουν ως άθροισμα το τρίτο σημείο R′.</td><td>Χωρίς τη συμμετρία η «πράξη» δεν έχει ουδέτερο στοιχείο ούτε είναι προσεταιριστική. Το P + Q είναι το συμμετρικό του R′.</td></tr>
+    <tr><td>Στο mod 17 διαιρούν «κανονικά»: 77/2 = 38,5.</td><td>Στο ρολόι, «διαίρεση με 2» σημαίνει πολλαπλασιασμό με τον αντίστροφο του 2, δηλαδή το 9 (2 · 9 = 18 ≡ 1).</td></tr>
+    <tr><td>«Αφού η Εύα ξέρει τον τύπο, θα βρει το a.»</td><td>Ο τύπος δίνει το aG από το a εύκολα. Το αντίστροφο, από το aG στο a, δεν έχει γνωστό γρήγορο τρόπο για μεγάλες καμπύλες.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Ετοιμάστε το παιχνίδι ρόλων: σε κάθε ομάδα, η «Δανάη» και ο «Βασίλης» γράφουν το μυστικό τους σε χαρτάκι που δεν δείχνουν· η «Εύα» βλέπει μόνο ό,τι γράφεται στον πίνακα.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: πώς φτιάχνεται ένα κοινό μυστικό;</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Το ρολόι του 17</h3>
+    <p>Στο «ρολόι του 17» κρατάμε μόνο το υπόλοιπο της διαίρεσης με το 17: για παράδειγμα 20 ≡ 3 και 137 ≡ 1. Ένα σημείο (x, y), με x, y από 0 ως 16, ανήκει στην καμπύλη αν y² και x³ + 2x + 2 έχουν το ίδιο υπόλοιπο. Πρώτα μάντεψε: πόσα σημεία έχει η καμπύλη; …………</p>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+    <div data-q="m3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Α2. Η πρώτη πρόσθεση</h3>
+    <p>Για να καταλάβουμε τι σημαίνει G + G + G, πάμε πρώτα σε μια καμπύλη που σχεδιάζεται: y² = x³ + 17 (φύλλο Υ1). Η ευθεία από δύο σημεία P, Q της καμπύλης την ξανατέμνει σε ένα τρίτο σημείο R′. Το άθροισμα P + Q είναι το συμμετρικό του R′ ως προς τον άξονα x.</p>
+    <div data-q="m4"></div>
+    <div data-q="m5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">➕ Χορδές</span>Β1. Χορδές και εφαπτομένες με χάρακα</h3>
+    <p>Στο φύλλο Υ2 είναι η ίδια καμπύλη με τα σημεία P(−1, 4), Q(4, 9), S(2, 5) και S′(2, −5).</p>
+    <ol>
+      <li>Τράβηξε την ευθεία PQ, βρες το τρίτο σημείο τομής R′ και το συμμετρικό του: P + Q.</li>
+      <li>Σχεδίασε όσο πιο προσεκτικά μπορείς την εφαπτομένη στο S. Πού ξανατέμνει την καμπύλη; Το συμμετρικό είναι το 2S.</li>
+      <li>Τράβηξε την ευθεία SS′. Ξανατέμνει την καμπύλη;</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🔢 mod 17</span>Β2. Όλα τα σημεία του ρολογιού</h3>
+    <p>Στο φύλλο Υ3 υπάρχει ο πίνακας των τετραγώνων mod 17. Για κάθε x από 0 ως 16 υπολόγισε το x³ + 2x + 2 mod 17 και κοίτα αν βγαίνει τετράγωνο. Σημείωσε όλα τα σημεία στο πλέγμα. Μετά υπολόγισε το 2G με τους ίδιους τύπους που ισχύουν για τις πραγματικές καμπύλες, αλλά «mod 17».</p>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Η κλίση και η πράξη</h3>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Η κατακόρυφη ευθεία</h3>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο των ελλειπτικών καμπυλών">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο των ελλειπτικών καμπυλών"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Το σχήμα της καμπύλης</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">➕ Χορδές</span>Γ4. Οι ρητοί αριθμοί μεγαλώνουν</h3>
+    <div data-q="g4"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🔢 mod 17</span>Γ5. Τα πολλαπλάσια του G</h3>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">ECDH</span>Γ6–Γ7. Το κοινό μυστικό</h3>
+    <p>Στην καρτέλα «Μυστικό» άλλαξε τα κρυφά a, b. Το S υπολογίζεται με δύο τρόπους: η Δανάη κάνει a · B, ο Βασίλης b · A.</p>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Τύπος</span>Δ1. Ο τύπος του αθροίσματος</h3>
+    <p>Αν η ευθεία από τα P, Q έχει κλίση λ, τότε (Δ3) το τρίτο σημείο έχει x = λ² − x_P − x_Q, και:</p>
+    <div class="eqn">P + Q = (λ² − x_P − x_Q, &nbsp; λ(x_P − x_R) − y_P)</div>
+    <p>Για τον διπλασιασμό, λ = (3x_P² + a) / (2y_P).</p>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <div data-q="d3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Δ2. Στο ρολόι του 17 <span class="lv E">Ε</span></h3>
+    <p>Οι ίδιοι τύποι ισχύουν mod 17, αν η διαίρεση γίνει πολλαπλασιασμός με τον αντίστροφο: ο αντίστροφος του u είναι ο αριθμός v με u · v ≡ 1. Το πλήθος N των σημείων μιας τέτοιας καμπύλης (μαζί με το O) ικανοποιεί το όριο του Hasse: |N − (p + 1)| ≤ 2√p.</p>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+    <div data-q="d6"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Η γέννηση της ECC</h3>
+    <div data-q="e1"></div>
+  </div>
+  <div class="act gen">
+    <h3>Ε2. Μικρότερα κλειδιά</h3>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Όνομα</span>Ε3. Γιατί «ελλειπτικές»; <span class="lv E">Ε</span></h3>
+    <div data-q="e3"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Γράψε σε 3 ή 4 προτάσεις στη Δανάη και στον Βασίλη: πώς φτιάχνουν το κοινό μυστικό, ποιο είναι, και γιατί η Εύα δεν μπορεί να το βρει (και γιατί σε αυτή τη μικρή καμπύλη θα μπορούσε). Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="ky">Η πρόσθεση σημείων</option><option value="sk">Το ρολόι του 17</option><option value="eq">Το κοινό μυστικό</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Μια ελλειπτική καμπύλη είναι μια έλλειψη με ειδική εξίσωση. Αν ξέρεις το G και το aG, είναι εύκολο να βρεις το a, ακόμα και σε μια μεγάλη καμπύλη. Η πρόσθεση σημείων είναι προσεταιριστική: (P + Q) + R = P + (Q + R). Αν δύο σημεία της καμπύλης έχουν ρητές συντεταγμένες, και το άθροισμά τους έχει ρητές συντεταγμένες.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος υπολογισμός ή ποια κατασκευή στηρίζει κάθε ισχυρισμό σου;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές την εκτίμησή σου στο Α1. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>προσθέσω δύο σημεία μιας ελλειπτικής καμπύλης με χάρακα</td><td></td><td></td><td></td></tr>
+    <tr><td>υπολογίσω το άθροισμα με τον τύπο x_R = λ² − x_P − x_Q</td><td></td><td></td><td></td></tr>
+    <tr><td>βρω τα σημεία μιας καμπύλης mod 17</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω πώς η Δανάη και ο Βασίλης βρίσκουν το ίδιο μυστικό</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω γιατί η Εύα δυσκολεύεται σε μια μεγάλη καμπύλη</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+  <div class="sheet" id="sheetY3" data-con="sk"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Για x = 5: 137 ≡ 1, και y² ≡ 1 για y = 1 ή 16. Η Εύα δεν μπορεί να βρει το a σε μεγάλη καμπύλη (διακριτός λογάριθμος).</li>
+      <li><b>Α2.</b> Στο Υ1: λ = 1/2, R′ = (1/4, 33/8), άρα P + Q = (1/4, −33/8). Η συμμετρία δίνει ουδέτερο στοιχείο O.</li>
+      <li data-con="ky"><b>Β1.</b> (−1, 4) + (4, 9): λ = 1, R′ = (−2, 3), αποτέλεσμα (−2, −3). 2 · (2, 5): λ = 6/5, αποτέλεσμα (−64/25, 59/125). (2, 5) + (2, −5) = O.</li>
+      <li data-con="sk"><b>Β2.</b> Τιμές του x³ + 2x + 2 mod 17 για x = 0…16: 2, 5, 14, 1, 6, 1, 9, 2, 3, 1, 2, 12, 3, 15, 3, 7, 16. Τετράγωνα: 1, 2, 4, 8, 9, 13, 15, 16. Σημεία: (0, 6), (0, 11), (3, 1), (3, 16), (5, 1), (5, 16), (6, 3), (6, 14), (7, 6), (7, 11), (9, 1), (9, 16), (10, 6), (10, 11), (13, 7), (13, 10), (16, 4), (16, 13): 18, και το O. 2G = (6, 3).</li>
+      <li><b>Β3.</b> Για P(−1, 4), Q(2, 5): λ = 1/3. Η πράξη είναι προσεταιριστική, γι’ αυτό a(bG) = b(aG).</li>
+      <li><b>Β4.</b> S + S′ = O, το σημείο στο άπειρο.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> a = −3, b = 2: 4a³ + 27b² = 0 (ιδιόμορφη). a = −1, b = 0: δύο κομμάτια. a = −2, b = 2: ρίζα ≈ −1,77.</li>
+      <li data-con="ky"><b>Γ4.</b> (−1, 4) + (2, 5) = (−8/9, −109/27).</li>
+      <li data-con="sk"><b>Γ5.</b> 7G = (0, 6). Όλα τα πολλαπλάσια: 1G (5, 1), 2G (6, 3), 3G (10, 6), 4G (3, 1), 5G (9, 16), 6G (16, 13), 7G (0, 6), 8G (13, 7), 9G (7, 6), 10G (7, 11), 11G (13, 10), 12G (0, 11), 13G (16, 4), 14G (9, 1), 15G (3, 16), 16G (10, 11), 17G (6, 14), 18G (5, 16), 19G = O.</li>
+      <li><b>Γ6–Γ7.</b> a = 3, b = 5: S = 15G = (3, 16). Εδώ η Εύα δοκιμάζει το πολύ 18 πολλαπλάσια· σε καμπύλη 256 bit, περίπου 2¹²⁸ βήματα.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>Διπλασιασμός του (−1, 4): λ = 3/8, 2P = (137/64, −2651/512). Ο τύπος x_R = λ² − x_P − x_Q βγαίνει από τον Vieta. Στο ρολόι: 2⁻¹ ≡ 9, και 2G = (6, 3). Όριο Hasse για p = 17: από 10 ως 26 σημεία.</p>
+    <p>Υπολογισμός του 2G αναλυτικά: λ = (3 · 5² + 2) · (2 · 1)⁻¹ = 77 · 9. Επειδή 77 ≡ 9, λ ≡ 81 ≡ 13. x = 13² − 2 · 5 = 159 ≡ 6, y = 13 · (5 − 6) − 1 = −14 ≡ 3.</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> Koblitz και Miller, ανεξάρτητα, το 1985.</li>
+      <li><b>Ε2.</b> ECC 256 bit ≈ RSA 3072 bit.</li>
+      <li><b>Ε3.</b> Από τα ελλειπτικά ολοκληρώματα (μήκος τόξου έλλειψης).</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Μια καλή εξήγηση: «Στα σημεία της καμπύλης ορίζεται μια πρόσθεση με χορδές και εφαπτομένες, και mod 17 οι ίδιοι τύποι δίνουν πάλι σημεία της καμπύλης. Η Δανάη στέλνει 3G = (10, 6), ο Βασίλης 5G = (9, 16). Η Δανάη υπολογίζει 3 · (9, 16) και ο Βασίλης 5 · (10, 6): και οι δύο βρίσκουν 15G = (3, 16), γιατί 3 · 5 = 5 · 3 και η πράξη είναι προσεταιριστική. Η Εύα ξέρει το G και το (10, 6), αλλά για να βρει το 3 πρέπει να δοκιμάζει G, 2G, 3G, … Εδώ τα πολλαπλάσια είναι μόνο 19, οπότε θα τα κατάφερνε αμέσως· σε μια πραγματική καμπύλη με 2²⁵⁶ σημεία δεν θα τελείωνε ποτέ.»</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: λάθος. 2η: λάθος. 3η: σωστή. 4η: σωστή.</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Πρώτα το ρολόι.</b> Πριν από τις καμπύλες, λίγα λεπτά με την αριθμητική των υπολοίπων: ώρες ενός ρολογιού, ημέρες της εβδομάδας, ο αντίστροφος του 2 mod 17.</li>
+    <li><b>Μόνο γεωμετρία.</b> Η πρόσθεση με χάρακα (Υ1, Υ2) δεν χρειάζεται τύπους. Οι τύποι μπορούν να δοθούν έτοιμοι.</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο τις χορδές (κουμπί «➕ Χορδές»).</li>
+    <li><b>Σκονάκι.</b> λ = (y_Q − y_P)/(x_Q − x_P) ή (3x² + a)/(2y) · x_R = λ² − x_P − x_Q · y_R = λ(x_P − x_R) − y_P · στο ρολόι: διαίρεση = πολλαπλασιασμός με αντίστροφο.</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Διπλασιασμός και πρόσθεση.</b> Για να υπολογίσεις το 1000G δεν χρειάζονται 999 προσθέσεις: 1000 = 512 + 256 + 128 + 64 + 32 + 8, και με διαδοχικούς διπλασιασμούς φτάνεις σε περίπου 15 πράξεις. Γι’ αυτό ο υπολογισμός του aG είναι γρήγορος ακόμα και για a με 77 ψηφία.</li>
+    <li><b>Η κβαντική απειλή.</b> Ο αλγόριθμος του Shor, σε έναν αρκετά μεγάλο κβαντικό υπολογιστή, θα έλυνε το πρόβλημα του διακριτού λογαρίθμου γρήγορα. Γι’ αυτό αναπτύσσεται η «μετακβαντική» κρυπτογραφία. Ψάξτε πού βρίσκεται σήμερα αυτή η μετάβαση.</li>
+    <li><b>Ρητά σημεία.</b> Στην y² = x³ + 17, ξεκινώντας από λίγα σημεία με ακέραιες συντεταγμένες, οι προσθέσεις δίνουν άπειρα ρητά σημεία. Ο Mordell απέδειξε (1922) ότι όλα παράγονται από πεπερασμένα πολλά.</li>
+    <li><b>Το Τελευταίο Θεώρημα του Fermat.</b> Η απόδειξη του Wiles χρησιμοποιεί ελλειπτικές καμπύλες: αν υπήρχε λύση του xⁿ + yⁿ = zⁿ, θα έδινε μια «αδύνατη» ελλειπτική καμπύλη.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Ανοίξτε τις πληροφορίες πιστοποιητικού μιας ιστοσελίδας με λουκέτο (στον φυλλομετρητή). Ψάξτε λέξεις όπως ECDHE, ECDSA, P-256 ή X25519.</li>
+    <li>Γράψτε σε Python την πρόσθεση σημείων mod p και επαναλάβετε το παιχνίδι με p = 97. Πόσα σημεία βρήκατε; Ισχύει το όριο του Hasse;</li>
+    <li>Παίξτε το παιχνίδι Δανάη–Βασίλης–Εύα στην τάξη με διαφορετικά μυστικά.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με τις ελλειπτικές καμπύλες</th></tr>
+    <tr><td><b>Πληροφορική</b></td><td>Ασφαλείς συνδέσεις (TLS/HTTPS), ψηφιακές υπογραφές, εφαρμογές μηνυμάτων, κρυπτονομίσματα.</td></tr>
+    <tr><td><b>Καθημερινή ζωή</b></td><td>Πληρωμές με κάρτα και κινητό, ηλεκτρονική τραπεζική, ηλεκτρονικά διαβατήρια.</td></tr>
+    <tr><td><b>Μαθηματικά</b></td><td>Αναλυτική γεωμετρία, Vieta, αριθμητική υπολοίπων, θεωρία αριθμών, ομάδες, το Τελευταίο Θεώρημα του Fermat.</td></tr>
+    <tr><td><b>Φυσική</b></td><td>Το μήκος τόξου της έλλειψης (τροχιές πλανητών), η περίοδος του εκκρεμούς για μεγάλες γωνίες: εκεί εμφανίστηκαν πρώτα τα ελλειπτικά ολοκληρώματα.</td></tr>
+    <tr><td><b>Κοινωνία</b></td><td>Ιδιωτικότητα, ασφάλεια, η σχέση εμπιστοσύνης με τα πρότυπα που επιλέγουν οι οργανισμοί.</td></tr>
+  </table>
+  <h3>Β.1 Python: το ρολόι του 17 και η ECDH</h3>
+  <pre>p, a, b = 17, 2, 2
+G = (5, 1)
+
+def add(P, Q):
+    if P is None: return Q
+    if Q is None: return P
+    if P[0] == Q[0] and (P[1] + Q[1]) % p == 0:
+        return None                          # το σημείο στο άπειρο O
+    if P == Q:
+        lam = (3 * P[0]**2 + a) * pow(2 * P[1], -1, p) % p
+    else:
+        lam = (Q[1] - P[1]) * pow(Q[0] - P[0], -1, p) % p
+    x = (lam * lam - P[0] - Q[0]) % p
+    return (x, (lam * (P[0] - x) - P[1]) % p)
+
+def mul(k, P):
+    R = None
+    for _ in range(k):
+        R = add(R, P)
+    return R
+
+pts = [(x, y) for x in range(p) for y in range(p) if (y*y - x**3 - a*x - b) % p == 0]
+print(len(pts), 'σημεία + O')
+A, B = mul(3, G), mul(5, G)
+print('A =', A, 'B =', B, 'S =', mul(3, B), mul(5, A))</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Διόφαντος</b><br>3ος αι. μ.Χ.</td><td>Στα «Αριθμητικά» βρίσκει ρητές λύσεις εξισώσεων τρίτου βαθμού με δύο αγνώστους, χρησιμοποιώντας ουσιαστικά τη μέθοδο της χορδής.</td></tr>
+    <tr><td><b>Fagnano, Euler, Legendre</b><br>18ος αι.</td><td>Μελετούν τα ολοκληρώματα που δίνουν το μήκος τόξου της έλλειψης· τα λένε «ελλειπτικά».</td></tr>
+    <tr><td><b>Abel, Jacobi, Weierstrass</b><br>19ος αι.</td><td>Οι αντίστροφες συναρτήσεις τους (ελλειπτικές συναρτήσεις) οδηγούν στις καμπύλες y² = x³ + ax + b, που κράτησαν το όνομα.</td></tr>
+    <tr><td><b>Poincaré, Mordell</b><br>1901, 1922</td><td>Ο Poincaré περιγράφει την πρόσθεση σημείων· ο Mordell αποδεικνύει ότι τα ρητά σημεία παράγονται από πεπερασμένα πολλά.</td></tr>
+    <tr><td><b>Andrew Wiles</b><br>1994</td><td>Αποδεικνύει το Τελευταίο Θεώρημα του Fermat μέσα από ελλειπτικές καμπύλες.</td></tr>
+    <tr><td><b>Neal Koblitz, Victor Miller</b><br>1985</td><td>Προτείνουν, ανεξάρτητα, τη χρήση ελλειπτικών καμπυλών στην κρυπτογραφία.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Μια ιδέα που ξεκίνησε από το μήκος της έλλειψης κατέληξε να προστατεύει τις τραπεζικές συναλλαγές. Ψάξτε ένα ακόμη παράδειγμα «άχρηστων» Μαθηματικών που έγιναν πολύ χρήσιμα.</li>
+    <li>Ψάξτε τι είναι το Diffie–Hellman (1976) και πώς η ECDH το μεταφέρει στις ελλειπτικές καμπύλες.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Η καμπύλη</h3>
+  <pre>a = Slider(-5, 3, 0.1)
+b = Slider(-3, 5, 0.1)
+c: y^2 = x^3 + a x + b
+Δ = 4 a^3 + 27 b^2</pre>
+  <div data-con="ky">
+  <h3><span class="tag ky">➕ Χορδές</span></h3>
+  <pre>e: y^2 = x^3 + 17
+P = Point(e)
+Q = Point(e)
+r = Line(P, Q)
+T = Intersect(e, r)
+λ = Slope(r)
+R = (λ^2 - x(P) - x(Q), -(y(P) + λ (λ^2 - x(P) - x(Q) - x(P))))</pre>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">🔢 mod 17</span></h3>
+  <pre>Σ = Sequence(Sequence(If(Mod(y^2 - x^3 - 2 x - 2, 17) == 0, (x, y)), y, 0, 16), x, 0, 16)
+Σ_1 = RemoveUndefined(Flatten(Σ))</pre>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Ελλειπτικές καμπύλες: πώς φτιάχνεται ένα κοινό μυστικό; · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Για x = 5, πόσο είναι το x³ + 2x + 2 mod 17;', type:'num', ans:1, tol:.01, unit:'',
+   ok:'Σωστά: 125 + 10 + 2 = 137 = 8 · 17 + 1, άρα 1.', fb:[[v=>v===137, 'Αυτό είναι πριν από το mod. Κράτα το υπόλοιπο της διαίρεσης με το 17.'], [v=>v===8, 'Αυτό είναι το πηλίκο. Θέλουμε το υπόλοιπο.']], no:'Υπολόγισε 137 και βρες το υπόλοιπο της διαίρεσης με το 17.', help:['5³ = 125.', '125 + 10 + 2 = 137.', '137 − 136.'], sol:'1'},
+ m2:{lv:'Β', q:'Άρα για x = 5 χρειαζόμαστε y² ≡ 1. Εκτός από το y = 1, ποιο άλλο y από 0 ως 16 κάνει;', type:'num', ans:16, tol:.01, unit:'',
+   ok:'Σωστά: 16² = 256 = 15 · 17 + 1. Στο ρολόι, το 16 είναι το «−1». Έτσι, όπως στις πραγματικές καμπύλες, τα σημεία έρχονται σε ζευγάρια (x, y), (x, −y).', fb:[[v=>v===-1, 'Σωστή ιδέα, αλλά στο ρολόι του 17 το −1 γράφεται 16.']], no:'Ψάξε y με y² mod 17 = 1.', help:['Δοκίμασε το 16.', '16² = 256.', '256 mod 17.'], sol:'16'},
+ m3:{lv:'Μ', q:'Η Εύα βλέπει το G και το A = 3G. Γιατί, σε πραγματικές συνθήκες, δεν μπορεί να βρει τον αριθμό 3;', type:'choice', opts:[
+     T('Γιατί σε μια μεγάλη καμπύλη τα πολλαπλάσια του G «πηδούν» απρόβλεπτα και δεν υπάρχει γνωστός γρήγορος τρόπος να βρεις το a από το aG', 1, 'Σωστά: είναι το πρόβλημα του διακριτού λογαρίθμου. Από το a στο aG είναι εύκολο, το αντίστροφο πρακτικά αδύνατο.'),
+     T('Γιατί δεν ξέρει την εξίσωση της καμπύλης', 0, 'Η καμπύλη είναι δημόσια· η ασφάλεια δεν βασίζεται στη μυστικότητα των κανόνων.'),
+     T('Γιατί το σημείο G είναι μυστικό', 0, 'Το G είναι δημόσιο, το ξέρουν όλοι.')],
+   help:['Τι είναι δημόσιο και τι κρυφό;', 'Δημόσια: καμπύλη, G, A, B.', 'Κρυφά: τα a, b.'], sol:'Διακριτός λογάριθμος'},
+ m4:{lv:'Β', q:'Στο Υ1, ποιο είναι περίπου το x του P + Q; (δύο δεκαδικά)', type:'num', ans:.25, tol:.12, unit:'',
+   ok:'Σωστά: περίπου 0,25. Ακριβώς: P + Q = (1/4, −33/8).', fb:[[v=>Math.abs(v)<.05, 'Πρόσθεσες τα x: −2 + 2. Η πρόσθεση σημείων είναι γεωμετρική.']], no:'Βρες πού η διακεκομμένη ξανακόβει την καμπύλη.', help:['Η διακεκομμένη ξανακόβει την καμπύλη ανάμεσα στα P και Q.', 'Εκεί είναι το R′, λίγο πάνω από το 4.', 'Το x του R′ είναι και το x του P + Q.'], sol:'1/4'},
+ m5:{lv:'Μ', q:'Γιατί παίρνουμε το συμμετρικό του τρίτου σημείου R′ και όχι το ίδιο το R′;', type:'choice', opts:[
+     T('Για να υπάρχει «μηδέν» και η πράξη να συμπεριφέρεται σαν πρόσθεση (P + O = P, προσεταιριστική)', 1, 'Σωστά. Χωρίς τη συμμετρία, η «πράξη» δεν θα είχε ουδέτερο στοιχείο.'),
+     T('Για να είναι το αποτέλεσμα πάντα πάνω από τον άξονα x', 0, 'Το αποτέλεσμα μπορεί να είναι και από κάτω, όπως στο Υ1.'),
+     T('Τυχαία επιλογή', 0, 'Η επιλογή έχει λόγο: δοκίμασε στο εργαστήριο τι γίνεται με το P + (−P).')],
+   help:['Ποιο θα ήταν το «μηδέν» της πράξης;', 'Το σημείο στο άπειρο O.', 'Θέλουμε P + O = P.'], sol:'Για να είναι πρόσθεση'},
+
+ c1:{lv:'Β', q:'Στο Υ2, ποιο είναι το y του P + Q για P(−1, 4), Q(4, 9);', type:'num', ans:-3, tol:.15, unit:'',
+   ok:'Σωστά: λ = 1, x = 1 + 1 − 4 = −2, R′ = (−2, 3), άρα P + Q = (−2, −3). Ακέραιο σημείο!', fb:[[v=>Math.abs(v-3)<.15, 'Αυτό είναι το R′. Πάρε το συμμετρικό.']], no:'Βρες το R′ και άλλαξε το πρόσημο του y.', help:['λ = (9 − 4)/(4 + 1) = 1.', 'x_R = 1 − (−1) − 4 = −2.', 'y_R′ = 4 + 1 · (−2 + 1) = 3.'], sol:'−3'},
+ c2:{lv:'Μ', q:'Πόση είναι η κλίση της εφαπτομένης στο S(2, 5); (ένα δεκαδικό)', type:'num', ans:1.2, tol:.05, unit:'',
+   ok:'Σωστά: λ = (3 · 4 + 0)/(2 · 5) = 12/10 = 1,2.', fb:[[v=>Math.abs(v-2.4)<.05, 'Ξέχασες το 2 στον παρονομαστή: 2y.']], no:'λ = (3x² + a) / (2y), με a = 0.', help:['3x² = 12.', '2y = 10.', '12/10.'], sol:'1,2'},
+ c3:{lv:'Μ', q:'Ποιο είναι το x του 2S; (δύο δεκαδικά)', type:'num', ans:-2.56, tol:.1, unit:'',
+   ok:'Σωστά: 1,44 − 4 = −2,56. Και 2S = (−64/25, 59/125): πολύ κοντά στο αριστερό άκρο της καμπύλης.', fb:[[v=>Math.abs(v-4)<.05, 'Διπλασίασες τις συντεταγμένες. Ο διπλασιασμός είναι γεωμετρικός.']], no:'x = λ² − 2x_S.', help:['λ² = 1,44.', '2x_S = 4.', '1,44 − 4.'], sol:'−2,56'},
+ n1:{lv:'Β', q:'Πόσα σημεία (x, y) με x, y από 0 ως 16 έχει η καμπύλη y² = x³ + 2x + 2 mod 17;', type:'num', ans:18, tol:.01, unit:'',
+   ok:'Σωστά: 18, σε 9 ζευγάρια. Μαζί με το «σημείο στο άπειρο» O γίνονται 19.', fb:[[v=>v===9, 'Μέτρησες τα x. Κάθε x δίνει δύο y.'], [v=>v===19, 'Αυτό μετρά και το O. Θέλουμε μόνο τα σημεία του πλέγματος.']], no:'Μέτρα τα x για τα οποία το x³ + 2x + 2 mod 17 είναι τετράγωνο.', help:['Τετράγωνα mod 17: 0, 1, 2, 4, 8, 9, 13, 15, 16.', 'x = 0, 3, 5, 6, 7, 9, 10, 13, 16.', '9 · 2.'], sol:'18'},
+ n2:{lv:'Ε', q:'Με τους τύπους mod 17, ποιο είναι το x του 2G, G = (5, 1);', type:'num', ans:6, tol:.01, unit:'',
+   ok:'Σωστά: λ = (3 · 25 + 2) · 2⁻¹ = 77 · 9 ≡ 9 · 9 = 81 ≡ 13, x = 169 − 10 = 159 ≡ 6. Και 2G = (6, 3).', fb:[[v=>v===10, 'Διπλασίασες το x. Χρειάζεται ο τύπος x = λ² − 2x_G.']], no:'λ = (3x² + 2) · (2y)⁻¹ mod 17, x = λ² − 2x_G mod 17.', help:['3 · 25 + 2 = 77 ≡ 9.', '2⁻¹ ≡ 9, άρα λ ≡ 81 ≡ 13.', '13² − 10 = 159 ≡ 6.'], sol:'6'},
+ k1:{lv:'Β', q:'Πόση είναι η κλίση λ της ευθείας από τα P(−1, 4) και Q(2, 5); (τρία δεκαδικά)', type:'num', ans:.33333, tol:.002, unit:'',
+   ok:'Σωστά: 1/3.', fb:[[v=>Math.abs(v-3)<.01, 'Αντέστρεψες: λ = Δy / Δx.']], no:'λ = (5 − 4) / (2 − (−1)).', help:['Δy = 1.', 'Δx = 3.', '1/3.'], sol:'1/3'},
+ k2:{lv:'Μ', q:'Ποια ιδιότητα της «πρόσθεσης σημείων» κάνει δυνατή την ανταλλαγή κλειδιού;', type:'choice', opts:[
+     T('Είναι προσεταιριστική, άρα το a·(bG) και το b·(aG) δίνουν το ίδιο σημείο, abG', 1, 'Σωστά: χάρη σε αυτό οι δύο υπολογισμοί συμπίπτουν.'),
+     T('Είναι γρήγορη να αντιστραφεί', 0, 'Το αντίθετο: η ασφάλεια βασίζεται στο ότι είναι δύσκολη να αντιστραφεί.'),
+     T('Δίνει πάντα σημεία πάνω από τον άξονα x', 0, 'Δεν ισχύει, και δεν θα βοηθούσε.')],
+   help:['Τι υπολογίζει η Δανάη και τι ο Βασίλης;', 'a·(bG) και b·(aG).', 'Πότε είναι ίσα;'], sol:'Προσεταιριστική'},
+ f1:{lv:'Μ', q:'Τι είναι το S + S′, για S(2, 5) και S′(2, −5);', type:'choice', opts:[
+     T('Το «σημείο στο άπειρο» O: η κατακόρυφη ευθεία δεν ξανατέμνει την καμπύλη', 1, 'Σωστά: το O παίζει τον ρόλο του μηδενός, και S′ = −S.'),
+     T('Το (4, 0)', 0, 'Δεν προσθέτουμε συντεταγμένες. Και το (4, 0) δεν είναι πάνω στην καμπύλη.'),
+     T('Το (2, 0)', 0, 'Το (2, 0) δεν είναι σημείο της καμπύλης (8 + 17 ≠ 0).')],
+   help:['Τράβηξε την ευθεία SS′.', 'Είναι κατακόρυφη.', 'Ξανατέμνει την καμπύλη;'], sol:'O'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Καμπύλη» με a = −3, b = 2: πόσο είναι το 4a³ + 27b²;', type:'num', ans:0, tol:.01, unit:'',
+   ok:'Σωστά: −108 + 108 = 0. Η καμπύλη έχει «κόμβο» στο (1, 0) και δεν είναι ελλειπτική.', fb:[[v=>Math.abs(v+216)<.1, 'Έλεγξε το πρόσημο: 27b² = 108 > 0.']], no:'4 · (−27) + 27 · 4.', help:['a³ = −27.', '4a³ = −108.', '27b² = 108.'], sol:'0'},
+ g2:{lv:'Β', q:'Με a = −1, b = 0 (y² = x³ − x), σε πόσα κομμάτια χωρίζεται η καμπύλη;', type:'num', ans:2, tol:.01, unit:'',
+   ok:'Σωστά: δύο, ένα κλειστό «αυγό» ανάμεσα στο −1 και στο 0, και ένα ανοιχτό κομμάτι από το 1 και πέρα. Το 4a³ + 27b² = −4 < 0.', fb:[[v=>v===3, 'Οι ρίζες είναι τρεις, αλλά τα κομμάτια της καμπύλης δύο.']], no:'Βάλε a = −1, b = 0 και κοίτα.', help:['Ρίζες: −1, 0, 1.', 'Πού είναι x³ − x ≥ 0;', 'Στο [−1, 0] και στο [1, ∞).'], sol:'2'},
+ g3:{lv:'Μ', q:'Με τις αρχικές τιμές a = −2, b = 2: σε ποιο x τέμνει η καμπύλη τον άξονα x; (δύο δεκαδικά)', type:'num', ans:-1.7693, tol:.01, unit:'',
+   ok:'Σωστά: ≈ −1,77, η μόνη πραγματική ρίζα του x³ − 2x + 2. Εκεί η καμπύλη είναι κατακόρυφη.', fb:[], no:'Διάβασε τη μαύρη τελεία στον άξονα x.', help:['Δοκίμασε x = −1,8.', 'Δοκίμασε x = −1,75.', 'Κάπου ανάμεσα.'], sol:'≈ −1,77'},
+ g4:{lv:'Μ', q:'Στην καρτέλα «Πρόσθεση» (y² = x³ + 17), για P(−1, 4) και Q(2, 5): ποιο είναι το y του P + Q; (τρία δεκαδικά)', type:'num', ans:-4.037, tol:.005, unit:'',
+   ok:'Σωστά: −109/27 ≈ −4,037. Ρητοί αριθμοί, αλλά με όλο και μεγαλύτερους παρονομαστές: αυτό μελέτησε ο Mordell.', fb:[[v=>Math.abs(v-4.037)<.005, 'Αυτό είναι το R′. Πάρε το συμμετρικό.']], no:'Διάβασε το P + Q.', help:['Πάτησε το κουμπί P(−1, 4), Q(2, 5).', 'Διάβασε το y.', '≈ −4,037.'], sol:'−109/27'},
+ g5:{lv:'Β', q:'Στην καρτέλα «mod 17»: για ποιο k είναι kG = (0, 6);', type:'num', ans:7, tol:.01, unit:'',
+   ok:'Σωστά: 7G = (0, 6). Για να το βρεις, έπρεπε να δοκιμάσεις: αυτό κάνει η Εύα.', fb:[[v=>v===12, 'Το 12G = (0, 11) = −7G.']], no:'Αύξησε το k ώσπου να βρεις το (0, 6).', help:['Πάτησε «Κίνηση».', 'Παρακολούθησε τις ενδείξεις.', 'k < 10.'], sol:'7'},
+ g6:{lv:'Β', q:'Στην καρτέλα «Μυστικό» με a = 3, b = 5: ποιο είναι το x του κοινού μυστικού S;', type:'num', ans:3, tol:.01, unit:'',
+   ok:'Σωστά: S = 15G = (3, 16). Η Δανάη το βρίσκει ως 3 · (9, 16), ο Βασίλης ως 5 · (10, 6).', fb:[[v=>v===10||v===9, 'Αυτό είναι ένα από τα δημόσια σημεία A, B.']], no:'Διάβασε το S.', help:['a = 3, b = 5.', 'S = 15G.', 'Διάβασε τις ενδείξεις.'], sol:'3'},
+ g7:{lv:'Μ', q:'Μπορεί η Εύα να βρει το μυστικό σε αυτή τη μικρή καμπύλη;', type:'choice', opts:[
+     T('Ναι: δοκιμάζει G, 2G, 3G, … ώσπου να βρει το A· το πολύ 18 δοκιμές. Σε καμπύλη με 2²⁵⁶ σημεία όμως, αυτό είναι αδύνατο', 1, 'Σωστά: η ασφάλεια έρχεται από το μέγεθος. Οι καλύτεροι γνωστοί αλγόριθμοι θέλουν περίπου 2¹²⁸ βήματα για καμπύλη 256 bit.'),
+     T('Όχι, ποτέ', 0, 'Με 19 σημεία, η Εύα τα δοκιμάζει όλα σε ένα λεπτό.'),
+     T('Ναι, και το ίδιο εύκολα σε κάθε καμπύλη', 0, 'Σε μεγάλη καμπύλη οι δοκιμές είναι αστρονομικά πολλές.')],
+   help:['Πόσα πολλαπλάσια έχει το G εδώ;', '19.', 'Και σε μια καμπύλη με 2²⁵⁶ σημεία;'], sol:'Εδώ ναι, σε μεγάλη όχι'},
+
+ d1:{lv:'Β', q:'Για τον διπλασιασμό του P(−1, 4) στην y² = x³ + 17: πόση είναι η κλίση λ; (τρία δεκαδικά)', type:'num', ans:.375, tol:.002, unit:'',
+   ok:'Σωστά: (3 · 1 + 0)/(2 · 4) = 3/8.', fb:[[v=>Math.abs(v+.375)<.002, 'Το (−1)² είναι θετικό.']], no:'λ = (3x² + a)/(2y).', help:['3x² = 3.', '2y = 8.', '3/8.'], sol:'3/8'},
+ d2:{lv:'Μ', q:'Γιατί το x του τρίτου σημείου είναι λ² − x_P − x_Q;', type:'choice', opts:[
+     T('Γιατί τα x_P, x_Q, x_R είναι οι τρεις ρίζες μιας κυβικής με συντελεστή −λ² στο x², και κατά Vieta αθροίζουν λ²', 1, 'Σωστά. Γι’ αυτό, αν οι συντεταγμένες των P, Q είναι ρητές, είναι ρητό και το R.'),
+     T('Γιατί έτσι ορίζεται', 0, 'Ορίζεται γεωμετρικά. Ο τύπος αποδεικνύεται (Δ3).'),
+     T('Γιατί η καμπύλη είναι συμμετρική', 0, 'Η συμμετρία δίνει το πρόσημο του y, όχι το x.')],
+   help:['Αντικατέστησε y = λx + ν στην καμπύλη.', 'Βγαίνει κυβική ως προς x.', 'Άθροισμα ριζών;'], sol:'Vieta'},
+ d3:{lv:'Μ', q:'Ποιο είναι το x του 2P, για P(−1, 4); (τρία δεκαδικά)', type:'num', ans:2.1406, tol:.005, unit:'',
+   ok:'Σωστά: 9/64 + 2 = 137/64 ≈ 2,141. Και 2P = (137/64, −2651/512).', fb:[[v=>Math.abs(v+2)<.01, 'Διπλασίασες τη συντεταγμένη.']], no:'x = λ² − 2x_P.', help:['λ² = 9/64.', '−2x_P = 2.', '9/64 + 2.'], sol:'137/64'},
+ d4:{lv:'Β', q:'Ποιος είναι ο αντίστροφος του 2 στο ρολόι του 17 (ο αριθμός v με 2v ≡ 1);', type:'num', ans:9, tol:.01, unit:'',
+   ok:'Σωστά: 2 · 9 = 18 ≡ 1. Στο ρολόι, «το μισό» του 1 είναι το 9.', fb:[[v=>Math.abs(v-.5)<.01, 'Στο ρολόι δεν υπάρχουν δεκαδικοί. Ψάξε ακέραιο από 1 ως 16.']], no:'Δοκίμασε 2 · v για v = 1, 2, …', help:['2 · 8 = 16.', '2 · 9 = 18.', '18 mod 17.'], sol:'9'},
+ d5:{lv:'Ε', q:'Ποιο είναι το y του 2G (λ = 13, x = 6);', type:'num', ans:3, tol:.01, unit:'',
+   ok:'Σωστά: y = 13 · (5 − 6) − 1 = −14 ≡ 3. Άρα 2G = (6, 3).', fb:[[v=>v===14, 'Το −14 στο ρολόι είναι 3, όχι 14.']], no:'y = λ(x_G − x) − y_G mod 17.', help:['5 − 6 = −1.', '13 · (−1) − 1 = −14.', '−14 + 17.'], sol:'3'},
+ d6:{lv:'Ε', q:'Σύμφωνα με το όριο του Hasse, ποιο είναι το μέγιστο δυνατό πλήθος σημείων (με το O) μιας ελλειπτικής καμπύλης mod 17; (ακέραιος)', type:'num', ans:26, tol:.01, unit:'',
+   ok:'Σωστά: 18 + 2√17 ≈ 26,25, άρα το πολύ 26. Η δική μας έχει 19, ανάμεσα στο 10 και στο 26.', fb:[[v=>v===27, 'Το 26,25 δεν φτάνει το 27.']], no:'p + 1 + 2√p.', help:['p + 1 = 18.', '2√17 ≈ 8,25.', '26,25.'], sol:'26'},
+
+ e1:{lv:'Μ', q:'Ποιοι πρότειναν τη χρήση ελλειπτικών καμπυλών στην κρυπτογραφία;', type:'choice', opts:[
+     T('Ο Neal Koblitz και ο Victor Miller, ανεξάρτητα, το 1985', 1, 'Σωστά. Η ECC μπήκε σε ευρεία χρήση στα μέσα της δεκαετίας του 2000.'),
+     T('Ο Euler, τον 18ο αιώνα', 0, 'Ο Euler μελέτησε ελλειπτικά ολοκληρώματα, όχι κρυπτογραφία.'),
+     T('Ο Fermat, για να αποδείξει το Τελευταίο Θεώρημα', 0, 'Το θεώρημα αποδείχθηκε (από τον Wiles, το 1994) με ελλειπτικές καμπύλες, αλλά αυτό δεν είναι κρυπτογραφία.')],
+   help:['Δεκαετία του 1980.', 'Δύο ερευνητές, ανεξάρτητα.', 'Koblitz και …'], sol:'Koblitz και Miller, 1985'},
+ e2:{lv:'Μ', q:'Ένα κλειδί ECC 256 bit δίνει περίπου την ίδια ασφάλεια με ένα κλειδί RSA πόσων bit;', type:'num', ans:3072, tol:1, unit:'bit',
+   ok:'Σωστά: περίπου 3072 bit. Δωδεκαπλάσιο μέγεθος για την ίδια ασφάλεια: γι’ αυτό η ECC προτιμάται σε κινητά και κάρτες.', fb:[[v=>v===256, 'Η RSA χρειάζεται πολύ μεγαλύτερα κλειδιά για την ίδια ασφάλεια.']], no:'Ψάξε τις αντιστοιχίες μεγεθών κλειδιών.', help:['Πολύ μεγαλύτερο από 256.', 'Πολλαπλάσιο του 1024.', '3 · 1024.'], sol:'3072'},
+ e3:{lv:'Ε', q:'Από πού πήραν το όνομά τους οι ελλειπτικές καμπύλες;', type:'choice', opts:[
+     T('Από τα ελλειπτικά ολοκληρώματα, που εμφανίζονται στον υπολογισμό του μήκους τόξου μιας έλλειψης', 1, 'Σωστά. Η σύνδεση πέρασε από τις ελλειπτικές συναρτήσεις του Abel και του Jacobi.'),
+     T('Από το ότι μοιάζουν με ελλείψεις', 0, 'Δεν μοιάζουν: κοίτα την καρτέλα «Καμπύλη».'),
+     T('Από τον αστρονόμο Ellipticus', 0, 'Δεν υπάρχει τέτοιο πρόσωπο.')],
+   help:['Τι υπολογίζεται δύσκολα σε μια έλλειψη;', 'Το μήκος της περιμέτρου της.', 'Με ολοκληρώματα.'], sol:'Ελλειπτικά ολοκληρώματα'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Μια ελλειπτική καμπύλη είναι μια έλλειψη με ειδική εξίσωση.»','Λάθος','Το όνομα έρχεται από τα ελλειπτικά ολοκληρώματα.'],
+     ['«Αν ξέρεις το G και το aG, είναι εύκολο να βρεις το a, ακόμα και σε μεγάλη καμπύλη.»','Λάθος','Αυτό είναι το δύσκολο πρόβλημα του διακριτού λογαρίθμου.'],
+     ['«Η πρόσθεση σημείων είναι προσεταιριστική.»','Σωστή','Γι’ αυτό a(bG) = b(aG).'],
+     ['«Αν δύο σημεία έχουν ρητές συντεταγμένες, και το άθροισμά τους έχει.»','Σωστή','Τα λ, x_R, y_R βγαίνουν με πρόσθεση, πολλαπλασιασμό και διαίρεση ρητών.']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {tr:'#5c940d', ky:'#d6336c', sk:'#1864ab', eq:'#e67700'};
+const PM = 17, AM = 2, BM = 2, GM = [5, 1];
+const L = {tab:'tr', play:false,
+  tr:{a:-2, b:2},
+  ky:{xp:-2, xq:2, dp:false, dq:false, dbl:false},
+  sk:{k:3},
+  eq:{a:3, b:5}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+let VBX = null;
+function VB(){ if(VBX) return VBX;
+  if(L.tab === 'tr') return {x0:-3.5, x1:3.5, y0:-4.6, y1:4.6};
+  if(L.tab === 'ky') return {x0:-3.4, x1:4.8, y0:-10, y1:10};
+  return {x0:-1.2, x1:17.2, y0:-1.2, y1:17.2}; }
+function vw(){ const b = VB(), s = Math.min(W / (b.x1 - b.x0), H / (b.y1 - b.y0)); return {x0:(b.x0 + b.x1) / 2 - W / (2 * s), s:s, y0:(b.y0 + b.y1) / 2 - H / (2 * s), sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- ελλειπτικές καμπύλες --- */
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+function niceStep(R){ const raw = R / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : 5) * p; }
+const fE = (a, b, x) => x * x * x + a * x + b;
+function root(a, b, l, r){ for(let i = 0; i < 60; i++){ const m = (l + r) / 2; (fE(a, b, l) < 0) === (fE(a, b, m) < 0) ? l = m : r = m; } return (l + r) / 2; }
+function pieces(a, b, x0, x1){ const N = 1500, out = []; let cur = null;
+  for(let i = 0; i <= N; i++){ const x = x0 + (x1 - x0) * i / N, v = fE(a, b, x);
+    if(v >= 0){ if(!cur){ cur = {l:i ? root(a, b, x0 + (x1 - x0) * (i - 1) / N, x) : x, xs:[]}; cur.xs.push(cur.l); } cur.xs.push(x); }
+    else if(cur){ cur.r = root(a, b, x0 + (x1 - x0) * (i - 1) / N, x); cur.xs.push(cur.r); out.push(cur); cur = null; } }
+  if(cur){ cur.r = null; out.push(cur); }
+  return out.map(c => { const up = c.xs.map(x => [x, Math.sqrt(Math.max(0, fE(a, b, x)))]), lo = c.xs.map(x => [x, -Math.sqrt(Math.max(0, fE(a, b, x)))]); return up.slice().reverse().concat(lo); }); }
+function drawCurve(a, b, col, w){ const v = vw(); pieces(a, b, v.x0, v.x0 + W / v.s).forEach(p => path(p, col, w)); }
+const pt = (p, d) => '(' + fmt(p[0], d == null ? 3 : d) + ', ' + fmt(p[1], d == null ? 3 : d) + ')';
+/* --- Η καμπύλη --- */
+function drawTr(){
+  const T = L.tr, a = T.a, b = T.b; grid(1); drawCurve(a, b, AC.tr, 3);
+  const D = 4 * a * a * a + 27 * b * b;
+  let roots = []; const v = vw(); for(let i = 0; i < 1400; i++){ const x0 = -6 + 12 * i / 1400, x1 = -6 + 12 * (i + 1) / 1400; if((fE(a, b, x0) < 0) !== (fE(a, b, x1) < 0) || fE(a, b, x0) === 0) roots.push(root(a, b, x0, x1)); }
+  roots.forEach(r => dt([r, 0], '#16213a', 4));
+  let h = '<div>y² = x³ + a·x + b με a = <b>' + fmt(a, 1) + '</b>, b = <b>' + fmt(b, 1) + '</b></div><div>4a³ + 27b² = ' + fmt(D, 2) + ' · πραγματικές ρίζες του x³ + ax + b: ' + roots.length + '</div>';
+  h += '<div class="big" style="color:' + AC.tr + '">' + (Math.abs(D) < 1e-6 ? 'ιδιόμορφη: η καμπύλη έχει «κόμβο» ή «ακίδα»' : D < 0 ? 'δύο κομμάτια (ένα ωοειδές και ένα ανοιχτό)' : 'ένα κομμάτι') + '</div><div style="color:var(--mut)">Ελλειπτική καμπύλη είναι μόνο όταν 4a³ + 27b² ≠ 0. Είναι πάντα συμμετρική ως προς τον άξονα x.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'y² = x³ + ax + b'; $('#labEq').style.color = AC.tr;
+}
+/* --- Πρόσθεση (y² = x³ + 17) --- */
+const KA = 0, KB = 17, XMIN = -Math.cbrt(17);
+const kpt = (x, d) => { x = Math.max(XMIN, x); const y = Math.sqrt(Math.max(0, fE(KA, KB, x))); return [x, d ? -y : y]; };
+function addR(P, Q){ if(P === null) return {R:Q}; if(Q === null) return {R:P};
+  let lam; if(Math.abs(P[0] - Q[0]) < 1e-9){ if(Math.abs(P[1] + Q[1]) < 1e-9) return {R:null}; lam = (3 * P[0] * P[0] + KA) / (2 * P[1]); } else lam = (Q[1] - P[1]) / (Q[0] - P[0]);
+  const x = lam * lam - P[0] - Q[0], yl = P[1] + lam * (x - P[0]); return {R:[x, -yl], T:[x, yl], lam:lam}; }
+function drawKy(){
+  const K = L.ky; grid(2); drawCurve(KA, KB, '#868e96', 2.4);
+  const P = kpt(K.xp, K.dp), Q = K.dbl ? P : kpt(K.xq, K.dq), r = addR(P, Q);
+  if(r.R === null){ ln([P[0], -12], [P[0], 12], '#d6336c', 1.8, [6, 4]); dt(P, '#1971c2', 6, 'P', 8, -8); dt(Q, '#2b8a3e', 6, 'Q', 8, 14);
+    $('#labRead').innerHTML = mm('<div>Η ευθεία PQ είναι κατακόρυφη: δεν ξανατέμνει την καμπύλη.</div><div class="big" style="color:' + AC.ky + '">P + Q = O (το «σημείο στο άπειρο»)</div><div>Δηλαδή Q = −P.</div>'); $('#labEq').innerHTML = 'P + (−P) = O'; $('#labEq').style.color = AC.ky; return; }
+  const lam = r.lam, X0 = -4, X1 = 6; ln([X0, P[1] + lam * (X0 - P[0])], [X1, P[1] + lam * (X1 - P[0])], 'rgba(214,51,108,.7)', 2);
+  ln(r.T, r.R, '#495057', 1.4, [5, 4]); dt(r.T, '#868e96', 5, "R′", 8, -8);
+  dt(P, '#1971c2', 6, 'P', -20, -8); if(!K.dbl) dt(Q, '#2b8a3e', 6, 'Q', 8, -8); dt(r.R, AC.ky, 7, K.dbl ? '2P' : 'P + Q', 8, 16);
+  let h = '<div>Καμπύλη y² = x³ + 17 · P = ' + pt(P) + (K.dbl ? ' (διπλασιασμός: εφαπτομένη)' : ' · Q = ' + pt(Q)) + '</div><div>Κλίση λ = ' + fmt(lam, 4) + ' · τρίτο σημείο R′ = ' + pt(r.T) + '</div>';
+  h += '<div class="big" style="color:' + AC.ky + '">' + (K.dbl ? '2P' : 'P + Q') + ' = ' + pt(r.R) + '</div><div style="color:var(--mut)">x = λ² − x_P − x_Q, και y με αντίθετο πρόσημο από το R′.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'x_R = λ² − x_P − x_Q'; $('#labEq').style.color = AC.ky;
+}
+/* --- mod 17 --- */
+const inv = (u, p) => { u = ((u % p) + p) % p; for(let i = 1; i < p; i++) if(u * i % p === 1) return i; return null; };
+function addM(P, Q){ if(P === null) return Q; if(Q === null) return P; const p = PM;
+  if(P[0] === Q[0] && (P[1] + Q[1]) % p === 0) return null;
+  const l = P[0] === Q[0] && P[1] === Q[1] ? (3 * P[0] * P[0] + AM) * inv(2 * P[1], p) % p : ((Q[1] - P[1] + p) % p) * inv(Q[0] - P[0], p) % p;
+  const x = ((l * l - P[0] - Q[0]) % p + 2 * p) % p, y = ((l * (P[0] - x) - P[1]) % p + 2 * p * p) % p; return [x, y]; }
+const mul = k => { let R = null; for(let i = 0; i < k; i++) R = addM(R, GM); return R; };
+const PTS = []; for(let x = 0; x < PM; x++) for(let y = 0; y < PM; y++) if((y * y - (x * x * x + AM * x + BM)) % PM === 0) PTS.push([x, y]);
+function modGrid(){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let i = 0; i < PM; i++){ g.strokeStyle = '#eef1f4'; g.lineWidth = 1; g.beginPath(); g.moveTo(SX(i), SY(0)); g.lineTo(SX(i), SY(16)); g.moveTo(SX(0), SY(i)); g.lineTo(SX(16), SY(i)); g.stroke(); g.fillText(i, SX(i) - 4, SY(-.7)); g.fillText(i, SX(-.95), SY(i) + 4); }
+  ln([0, 8.5], [16, 8.5], 'rgba(73,80,87,.25)', 1, [3, 5]);
+  PTS.forEach(p => dt(p, '#adb5bd', 4)); }
+function drawSk(){
+  const k = Math.round(L.sk.k); modGrid();
+  let R = null; const seq = []; for(let i = 1; i <= k; i++){ R = addM(R, GM); seq.push(R); }
+  for(let i = 1; i < seq.length; i++) if(seq[i] && seq[i - 1]) ln(seq[i - 1], seq[i], 'rgba(24,100,171,.35)', 1.4);
+  seq.forEach((p, i) => { if(p) dt(p, AC.sk, 5, String(i + 1), 6, -6); });
+  dt(GM, '#e03131', 6, 'G', -16, -6);
+  let h = '<div>Καμπύλη y² = x³ + 2x + 2 (mod 17): ' + PTS.length + ' σημεία, και το O: ' + (PTS.length + 1) + ' συνολικά · G = (5, 1)</div><div>Πολλαπλάσια: ' + seq.map((p, i) => (i + 1) + 'G = ' + (p ? '(' + p[0] + ', ' + p[1] + ')' : 'O')).slice(-4).join(' · ') + '</div>';
+  h += '<div class="big" style="color:' + AC.sk + '">' + k + 'G = ' + (R ? '(' + R[0] + ', ' + R[1] + ')' : 'O') + '</div><div style="color:var(--mut)">Τα σημεία μοιάζουν να «πηδούν» στην τύχη: αυτό κάνει δύσκολο να βρεις το k από το kG.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'kG = G + G + … + G'; $('#labEq').style.color = AC.sk;
+}
+/* --- Κοινό μυστικό --- */
+function drawEq(){
+  const E = L.eq, a = Math.round(E.a), b = Math.round(E.b); modGrid();
+  const A = mul(a), B = mul(b), S1 = (() => { let R = null; for(let i = 0; i < a; i++) R = addM(R, B); return R; })(), S2 = (() => { let R = null; for(let i = 0; i < b; i++) R = addM(R, A); return R; })();
+  const lab = p => p ? '(' + p[0] + ', ' + p[1] + ')' : 'O';
+  dt(GM, '#16213a', 6, 'G', -16, -6); if(A) dt(A, '#d6336c', 7, 'A', 8, -8); if(B) dt(B, '#1864ab', 7, 'B', 8, -8); if(S1){ g.beginPath(); g.arc(SX(S1[0]), SY(S1[1]), 12, 0, 7); g.strokeStyle = AC.eq; g.lineWidth = 3; g.stroke(); dt(S1, AC.eq, 6, 'S', 10, 18); }
+  let h = '<div>Δημόσια: η καμπύλη y² = x³ + 2x + 2 (mod 17) και το G = (5, 1).</div><div><span style="color:#d6336c">Δανάη: μυστικό a = <b>' + a + '</b>, στέλνει A = aG = ' + lab(A) + '</span> · <span style="color:#1864ab">Βασίλης: μυστικό b = <b>' + b + '</b>, στέλνει B = bG = ' + lab(B) + '</span></div>';
+  h += '<div>Η Δανάη υπολογίζει a·B = ' + lab(S1) + ' · ο Βασίλης b·A = ' + lab(S2) + '</div><div class="big" style="color:' + AC.eq + '">κοινό μυστικό S = ' + (a * b % 19) + 'G = ' + lab(S1) + '</div><div style="color:var(--mut)">Η Εύα βλέπει G, A, B. Εδώ δοκιμάζει το πολύ 19 πολλαπλάσια. Σε μια πραγματική καμπύλη των 256 bit, θα χρειαζόταν περίπου 2¹²⁸ βήματα.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'a·(bG) = b·(aG)'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ VBX = null; VBX = VB(); ({tr:drawTr, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); VBX = null; }
+const CTL = {
+  tr:[['r', 'a', 'a', -5, 3, .1], ['r', 'b', 'b', -3, 5, .1]],
+  ky:[['r', 'xp', 'x του P', -2.5, 4, .05], ['c', 'dp', 'P στο κάτω μισό'], ['r', 'xq', 'x του Q', -2.5, 4, .05], ['c', 'dq', 'Q στο κάτω μισό'], ['c', 'dbl', 'Διπλασιασμός (Q = P)']],
+  sk:[['r', 'k', 'Πολλαπλάσιο k', 1, 19, 1]],
+  eq:[['r', 'a', 'Μυστικό της Δανάης a', 1, 18, 1], ['r', 'b', 'Μυστικό του Βασίλη b', 1, 18, 1]]
+};
+const HINT = {tr:'Άλλαξε τα a, b. Πότε η καμπύλη σπάει σε δύο κομμάτια;', ky:'Μετακίνησε τα P, Q. Δοκίμασε x_Q = x_P με το Q στο κάτω μισό.', sk:'Πάτησε «Κίνηση»: τα πολλαπλάσια του G περνούν από όλα τα σημεία.', eq:'Άλλαξε τα μυστικά. Το S βγαίνει ίδιο και με τους δύο τρόπους.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .01 ? 3 : c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['tr', '〰 Καμπύλη'], ['ky', '➕ Πρόσθεση'], ['sk', '🔢 mod 17'], ['eq', '🔐 Μυστικό']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  const _bc = buildCtl; buildCtl = function(){ _bc(); const add = (lab, fn) => { const w = document.createElement('div'); w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + lab + '</button>'; $('button', w).addEventListener('click', () => { fn(); buildCtl(); draw(); }); $('#labCtl').appendChild(w); };
+    if(L.tab === 'tr'){ add('a = −3, b = 2 (ιδιόμορφη)', () => { L.tr.a = -3; L.tr.b = 2; }); add('a = −1, b = 0', () => { L.tr.a = -1; L.tr.b = 0; }); }
+    if(L.tab === 'ky'){ add('P(−1, 4), Q(2, 5)', () => Object.assign(L.ky, {xp:-1, xq:2, dp:false, dq:false, dbl:false})); add('P(−2, 3), Q(2, 5)', () => Object.assign(L.ky, {xp:-2, xq:2, dp:false, dq:false, dbl:false})); add('Q = −P', () => Object.assign(L.ky, {xq:L.ky.xp, dq:!L.ky.dp, dbl:false})); } };
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return;
+    if(L.tab === 'tr') L.tr.b = L.tr.b >= 5 ? -3 : Math.round((L.tr.b + .02) * 100) / 100;
+    else if(L.tab === 'ky') L.ky.xq = L.ky.xq >= 4 ? -2.5 : Math.round((L.ky.xq + .02) * 100) / 100;
+    else if(L.tab === 'sk') L.sk.k = L.sk.k >= 19 ? 1 : L.sk.k + 1;
+    else L.eq.a = L.eq.a >= 18 ? 1 : L.eq.a + 1;
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), L.tab === 'sk' || L.tab === 'eq' ? 500 : 40); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'sk') L.sk.k = 1; if(L.tab === 'eq'){ L.eq.a = 1; L.eq.b = 1; } syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = null;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  cv.addEventListener('pointerdown', e => { if(L.tab !== 'ky') return; const w = toW(e), P = kpt(L.ky.xp, L.ky.dp), Q = kpt(L.ky.xq, L.ky.dq); drag = dd(w, P) <= dd(w, Q) || L.ky.dbl ? 'p' : 'q'; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if(!drag) return; const w = toW(e); L.ky['x' + drag] = Math.max(-2.5, Math.min(4, Math.round(w[0] * 20) / 20)); L.ky['d' + drag] = w[1] < 0; syncCtl(); draw(); });
+  cv.addEventListener('pointerup', () => { drag = null; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault();
+    if(L.tab === 'tr') L.tr.b = Math.max(-3, Math.min(5, Math.round((L.tr.b + d * .1) * 10) / 10)); else if(L.tab === 'ky') L.ky.xq = Math.max(-2.5, Math.min(4, Math.round((L.ky.xq + d * .05) * 100) / 100)); else if(L.tab === 'sk') L.sk.k = Math.max(1, Math.min(19, L.sk.k + d)); else L.eq.a = Math.max(1, Math.min(18, L.eq.a + d)); syncCtl(); draw(); });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['tr', {a:-2, b:2}, 'Η ελλειπτική καμπύλη y² = x³ − 2x + 2', ''], ['ky', {xp:-2, xq:2}, 'P + Q στην y² = x³ + 17: χορδή, τρίτο σημείο, συμμετρία', 'ky'], ['sk', {k:7}, 'Τα πολλαπλάσια G, 2G, …, 7G στην καμπύλη mod 17', 'sk'], ['eq', {a:3, b:5}, 'Δανάη (a = 3), Βασίλης (b = 5) και το κοινό μυστικό S', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('tr');
+})();
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  // Πρόβλημα: Δανάη, Βασίλης, Εύα
+  let b = {x0:0, x1:17, y0:0, y1:7}, m = mk(b, .9, .05), o = '';
+  const box = (x, y, w, h, fill, st) => '<rect x="' + m.X(x) + '" y="' + m.Y(y + h) + '" width="' + w * m.s + '" height="' + h * m.s + '" rx=".2" fill="' + fill + '" stroke="' + st + '" stroke-width=".04"/>';
+  o += box(.3, 3.3, 4.4, 3.3, '#fff0f6', '#d6336c') + tx(m.X(.6), m.Y(5.9), '📱 Δανάη', .42, 'font-weight="700" fill="#d6336c"') + tx(m.X(.6), m.Y(5.1), 'μυστικό: a', .36, 'fill="#495057"') + tx(m.X(.6), m.Y(4.3), 'υπολογίζει a·B', .36, 'fill="#495057"');
+  o += box(12.3, 3.3, 4.4, 3.3, '#e7f5ff', '#1864ab') + tx(m.X(12.6), m.Y(5.9), '📱 Βασίλης', .42, 'font-weight="700" fill="#1864ab"') + tx(m.X(12.6), m.Y(5.1), 'μυστικό: b', .36, 'fill="#495057"') + tx(m.X(12.6), m.Y(4.3), 'υπολογίζει b·A', .36, 'fill="#495057"');
+  o += box(5.2, 3.6, 6.6, 2.8, '#f8f9fa', '#adb5bd') + tx(m.X(5.5), m.Y(5.8), 'δημόσιο κανάλι (WiFi)', .34, 'font-weight="700" fill="#495057"') + tx(m.X(5.5), m.Y(5.05), 'y² = x³ + 2x + 2 (mod 17), G = (5, 1)', .3, 'fill="#495057"') + tx(m.X(5.5), m.Y(4.35), 'A = aG →     ← B = bG', .34, 'fill="#495057"');
+  o += lnS(m, [4.7, 4.9], [5.2, 4.9], '#868e96', .04) + lnS(m, [11.8, 4.9], [12.3, 4.9], '#868e96', .04);
+  o += box(6.3, .4, 4.4, 2.2, '#fff9db', '#f08c00') + tx(m.X(6.6), m.Y(1.85), '👀 Εύα', .4, 'font-weight="700" fill="#e67700"') + tx(m.X(6.6), m.Y(1.05), 'βλέπει G, A, B', .34, 'fill="#495057"') + lnS(m, [8.5, 2.6], [8.5, 3.6], '#f08c00', .03, '.1 .08');
+  $('.probFig').innerHTML = svgW(m, o, 'Ανταλλαγή κλειδιού') + '<div class="cap">Η Δανάη και ο Βασίλης στέλνουν μόνο τα A και B. Από αυτά φτιάχνουν και οι δύο το ίδιο μυστικό σημείο. Η Εύα βλέπει ό,τι περνά από το κανάλι.</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  // Υ1, Υ2: πραγματική καμπύλη y² = x³ + 17
+  const real = (marks, lineP, title, cap) => { const bb = {x0:-3.2, x1:4.6, y0:-9.6, y1:9.6}, mm_ = mk(bb, .72, .3); let s = '';
+    for(let x = -3; x <= 4; x++) s += lnS(mm_, [x, bb.y0], [x, bb.y1], x ? '#e9ecef' : '#495057', x ? .015 : .03) + (x ? tx(mm_.X(x) - .08, mm_.Y(0) + .35, x, .22, 'fill="#555"') : '');
+    for(let y = -9; y <= 9; y++) s += lnS(mm_, [bb.x0, y], [bb.x1, y], y ? '#e9ecef' : '#495057', y ? .015 : .03) + (y && y % 2 === 0 ? tx(mm_.X(0) - .45, mm_.Y(y) + .08, y, .22, 'fill="#555"') : '');
+    for(let x = -3; x <= 4.6; x += .5) for(let y = -9.5; y <= 9.6; y += .5) {}
+    pieces(0, 17, bb.x0, bb.x1).forEach(p => s += polyS(mm_, p, '#d6336c', .04));
+    if(lineP){ const l = (lineP[1][1] - lineP[0][1]) / (lineP[1][0] - lineP[0][0]); s += lnS(mm_, [bb.x0, lineP[0][1] + l * (bb.x0 - lineP[0][0])], [bb.x1, lineP[0][1] + l * (bb.x1 - lineP[0][0])], '#1864ab', .025, '.12 .08'); }
+    marks.forEach(f => s += '<circle cx="' + mm_.X(f[0][0]) + '" cy="' + mm_.Y(f[0][1]) + '" r=".09" fill="#16213a"/>' + tx(mm_.X(f[0][0]) + .15, mm_.Y(f[0][1]) - .12, f[1], .32, 'font-weight="700"'));
+    return svgW(mm_, s, title) + '<div class="cap">' + cap + '</div>'; };
+  $('#sheetY1').innerHTML = real([[[-2, 3], 'P'], [[2, 5], 'Q']], [[-2, 3], [2, 5]], 'Φύλλο Υ1', '<b>Φύλλο Υ1 (το πρότυπο).</b> Η καμπύλη y² = x³ + 17 (1 μονάδα = 0,72 cm). Η διακεκομμένη περνά από τα P(−2, 3) και Q(2, 5). Βρες πού ξανατέμνει την καμπύλη (R′) και πάρε το συμμετρικό του ως προς τον άξονα x: αυτό είναι το P + Q.');
+  const tab2 = '<table class="ws-tab" style="font-size:9pt;margin-top:.2cm"><tr><th>άθροισμα</th><th>κλίση λ</th><th>R′ (από το σχήμα)</th><th>αποτέλεσμα</th></tr><tr><td>(−1, 4) + (4, 9)</td><td>1</td><td></td><td></td></tr><tr><td>(2, 5) + (2, 5)</td><td></td><td></td><td></td></tr><tr><td>(2, 5) + (2, −5)</td><td></td><td></td><td></td></tr></table>';
+  $('#sheetY2').innerHTML = real([[[-1, 4], 'P'], [[4, 9], 'Q'], [[2, 5], 'S'], [[2, -5], 'S′']], null, 'Φύλλο Υ2', '<b>Φύλλο Υ2 (χορδές και εφαπτομένες).</b> Η ίδια καμπύλη. Σχεδίασε την ευθεία PQ, την εφαπτομένη στο S και την ευθεία SS′. Συμπλήρωσε τον πίνακα.') + tab2;
+  // Υ3: mod 17
+  b = {x0:-1, x1:16.6, y0:-1, y1:16.6}; m = mk(b, .62, .25); o = '';
+  for(let i = 0; i < 17; i++){ o += lnS(m, [i, 0], [i, 16], '#dee2e6', .012) + lnS(m, [0, i], [16, i], '#dee2e6', .012) + tx(m.X(i) - .1, m.Y(-.6), i, .22, 'fill="#555"') + tx(m.X(-.9), m.Y(i) + .08, i, .22, 'fill="#555"'); }
+  const f = x => (x * x * x + 2 * x + 2) % 17, xs = []; for(let x = 0; x < 17; x++) xs.push(x);
+  const tq = '<table class="ws-tab" style="font-size:8pt;margin-top:.15cm"><tr><td>y</td>' + xs.map(y => '<td>' + y + '</td>').join('') + '</tr><tr><td>y² mod 17</td>' + xs.map(y => '<td>' + (y * y % 17) + '</td>').join('') + '</tr></table>';
+  const tf = '<table class="ws-tab" style="font-size:8pt;margin-top:.15cm"><tr><td>x</td>' + xs.map(x => '<td>' + x + '</td>').join('') + '</tr><tr><td>x³ + 2x + 2 mod 17</td>' + xs.map(x => '<td>' + (x < 2 ? f(x) : '') + '</td>').join('') + '</tr><tr><td>y</td>' + xs.map(() => '<td></td>').join('') + '</tr></table>';
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (το ρολόι του 17).</b> Για κάθε x βρες το x³ + 2x + 2 mod 17. Αν το αποτέλεσμα υπάρχει στη γραμμή «y² mod 17», τα αντίστοιχα y δίνουν σημεία της καμπύλης. Σημείωσέ τα στο πλέγμα.</div>' + tq + tf;
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">➕ Πρόσθεση</span>', con:'ky', t:'Ο διπλασιασμός ενός σημείου', hint:'Η ευθεία που «περνά δύο φορές», η εφαπτομένη, η παράγωγος, η κλίση, το τρίτο σημείο, η συμμετρία.', s:[
+    ['Για το 2P χρειαζόμαστε μια ευθεία που να «περνά δύο φορές» από το P.', 'Η ιδέα.'],
+    ['Αυτή είναι η εφαπτομένη της καμπύλης στο P.', 'Η εφαπτομένη.'],
+    ['Παραγωγίζοντας την y² = x³ + ax + b: 2y · y′ = 3x² + a.', 'Η παράγωγος.'],
+    ['Άρα η κλίση της εφαπτομένης είναι λ = (3x_P² + a) / (2y_P).', 'Η κλίση.'],
+    ['Η εφαπτομένη τέμνει ξανά την καμπύλη στο σημείο με x = λ² − 2x_P.', 'Το τρίτο σημείο.'],
+    ['Το συμμετρικό του ως προς τον άξονα x είναι το 2P.', 'Η συμμετρία.']]},
+  eq:{tag:'<span class="tag ast">Vieta</span>', con:'', t:'Ο τύπος για το x του αθροίσματος', hint:'Η ευθεία, η αντικατάσταση, η κυβική, οι ρίζες, ο Vieta, ο τύπος.', s:[
+    ['Η ευθεία από τα P, Q είναι y = λx + ν, με λ = (y_Q − y_P) / (x_Q − x_P).', 'Η ευθεία.'],
+    ['Αντικαθιστούμε στην καμπύλη: (λx + ν)² = x³ + ax + b.', 'Η αντικατάσταση.'],
+    ['Μεταφέρουμε όλα σε ένα μέλος: x³ − λ²x² + (a − 2λν)x + (b − ν²) = 0.', 'Η κυβική.'],
+    ['Οι τρεις ρίζες της είναι τα x_P, x_Q και το x του τρίτου σημείου R′.', 'Οι ρίζες.'],
+    ['Από τους τύπους του Vieta, το άθροισμα των ριζών ισούται με λ².', 'Ο Vieta.'],
+    ['Άρα x_R = λ² − x_P − x_Q.', 'Ο τύπος.']]},
+  sk:{tag:'<span class="tag sk">🔢 mod 17</span>', con:'sk', t:'Η ανταλλαγή κλειδιού (ECDH)', hint:'Τα δημόσια, τα μυστικά, η αποστολή, οι υπολογισμοί, η ισότητα, η Εύα.', s:[
+    ['Δανάη και Βασίλης συμφωνούν δημόσια σε μια καμπύλη και ένα σημείο G.', 'Τα δημόσια.'],
+    ['Η Δανάη διαλέγει κρυφά έναν αριθμό a, ο Βασίλης κρυφά έναν αριθμό b.', 'Τα μυστικά.'],
+    ['Στέλνουν δημόσια ο ένας στον άλλον τα A = aG και B = bG.', 'Η αποστολή.'],
+    ['Η Δανάη υπολογίζει a·B = abG, ο Βασίλης b·A = baG.', 'Οι υπολογισμοί.'],
+    ['Επειδή ab = ba, βρίσκουν το ίδιο σημείο: το κοινό μυστικό.', 'Η ισότητα.'],
+    ['Η Εύα βλέπει μόνο τα G, A, B· για να βρει το a πρέπει να λύσει το πρόβλημα του διακριτού λογαρίθμου.', 'Η Εύα.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  ky:[
+    ['Τι κάνεις πρώτα για να προσθέσεις δύο σημεία P, Q της καμπύλης;', [['ευθει', 'χορδ']], 'Σωστά: φέρνεις την ευθεία PQ.', 'Δύο σημεία ορίζουν κάτι…'],
+    ['Πόσα σημεία κοινά έχει η ευθεία με την καμπύλη;', [['3', 'τρια']], 'Ακριβώς: τρία (μετρώντας τα P, Q), γιατί η εξίσωση είναι τρίτου βαθμού.', 'Αντικατέστησε y = λx + ν: τι βαθμού εξίσωση προκύπτει;'],
+    ['Τι κάνεις με το τρίτο σημείο;', [['συμμετρ', 'αντιθετ', 'καθρεφ']], 'Σωστά: παίρνεις το συμμετρικό του ως προς τον άξονα x.', 'Θυμήσου τη σύμβαση για το «μηδέν» O.']
+  ],
+  sk:[
+    ['Τι σημαίνει 137 ≡ 1 στο ρολόι του 17;', [['υπολοιπ']], 'Σωστά: το 137 αφήνει υπόλοιπο 1 όταν διαιρεθεί με το 17.', 'Κάνε τη διαίρεση 137 : 17.'],
+    ['Πώς «διαιρείς» με το 2 στο ρολόι του 17;', [['9', 'αντιστροφ']], 'Ακριβώς: πολλαπλασιάζεις με τον αντίστροφο του 2, το 9.', 'Ψάξε αριθμό v με 2v ≡ 1.'],
+    ['Πόσα σημεία έχει η καμπύλη μαζί με το O;', [['19']], 'Σωστά: 19.', 'Μέτρα τα σημεία του Υ3 και πρόσθεσε το O.']
+  ],
+  eq:[
+    ['Τι στέλνει δημόσια η Δανάη;', [['ag', 'a·g', 'a g', '(10, 6)', '(10,6)', '3g']], 'Σωστά: το A = aG, εδώ (10, 6).', 'Το a είναι μυστικό. Τι υπολογίζει από αυτό;'],
+    ['Πώς βρίσκει η Δανάη το κοινό μυστικό;', [['b', 'βασιλ', 'a·b', 'αβ', 'ab']], 'Ακριβώς: πολλαπλασιάζει το B του Βασίλη με το δικό της a.', 'Τι έχει στα χέρια της; Το δικό της a και το δημόσιο B.'],
+    ['Γιατί η Εύα δυσκολεύεται σε μια μεγάλη καμπύλη;', [['διακριτ', 'λογαριθ', 'δοκιμ', 'πολλ', 'δυσκολ']], 'Σωστά: πρέπει να βρει το a από το aG, και δεν υπάρχει γνωστός γρήγορος τρόπος.', 'Τι πρέπει να βρει η Εύα, και από τι;']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Λυκείου που μελετά τις ελλειπτικές καμπύλες y² = x³ + ax + b και την ανταλλαγή κλειδιού ECDH, με παράδειγμα την καμπύλη y² = x³ + 2x + 2 mod 17 και το σημείο G = (5, 1).\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω την εξήγηση που έγραψα για το πώς η Δανάη και ο Βασίλης βρίσκουν κοινό μυστικό με ελλειπτική καμπύλη. Μην την ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΗ εξήγησή μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «το άθροισμα δύο σημείων της καμπύλης είναι το σημείο με συντεταγμένες το άθροισμα των συντεταγμένων τους»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που βρίσκει όλα τα σημεία της y² = x³ + 2x + 2 mod 17 και υπολογίζει τα 3G, 5G και 15G για G = (5, 1). Πες μου τι αποτελέσματα να περιμένω. Αν ο έλεγχος δεν συμφωνεί με αυτό που είπες, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή της εξήγησής μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Ιστορία', 'Ρώτησέ με τρεις ερωτήσεις για την ιστορία των ελλειπτικών καμπυλών: την προέλευση του ονόματος, τον Koblitz και τον Miller, και τη σχέση με το Τελευταίο Θεώρημα του Fermat. Μετά από κάθε απάντησή μου, πες μου αν είναι ακριβής και πού μπορώ να το επιβεβαιώσω σε αξιόπιστη πηγή.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Η «Μάγισσα» της Agnesi: ο λόφος του σχολείου</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#2f1d55; --park:#6741d9;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#d9480f; --ky:#1971c2; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#f3f0ff;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Η «Μάγισσα» της Agnesi: ο λόφος του σχολείου</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ Λυκείου. Ένας λόφος, ένας κύκλος με μια ακτίνα που γυρίζει και ένας χάρακας οδηγούν στην καμπύλη y = 8a³/(x² + 4a²).</p>
+    <div class="meta">
+      <span class="chip">Β΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Αναλυτική Γεωμετρία · Συναρτήσεις</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">⭕ Κατασκευή</button><button type="button" class="conb" data-c="sk" aria-pressed="true">🔺 Εμβαδόν</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: πού θέλει σκαλοπάτια ο λόφος;</h2>
+  <div class="probText">
+  <p>Πίσω από το σχολείο υπάρχει ένας στρογγυλεμένος λόφος. Ο δήμος θέλει να φτιάξει μονοπάτι που ανεβαίνει ευθεία από τη μία πλαγιά ως την κορυφή. Ο μηχανικός λέει ότι, όπου η κλίση ξεπερνά το 50%, χρειάζονται σκαλοπάτια και κάγκελο.</p>
+  <p>Από τοπογραφικές μετρήσεις, η τομή του λόφου περιγράφεται πολύ καλά από τον τύπο</p>
+  <div class="eqn">y = <span class="fr"><span>8000</span><span>x² + 400</span></span></div>
+  <p>όπου x είναι η οριζόντια απόσταση από την κορυφή και y το ύψος, σε μέτρα. Ο μηχανικός ρωτά:</p>
+  <ol>
+    <li>Πόσο ψηλός είναι ο λόφος; Πόσο απέχει από την κορυφή το σημείο του μισού ύψους;</li>
+    <li>Πού είναι η πιο απότομη πλαγιά και πόση είναι η κλίση της;</li>
+    <li>Η μέση κλίση του μονοπατιού από τα 20 m ως την κορυφή είναι 50%. Φτάνει αυτό για να αποφασίσουμε πού μπαίνουν σκαλοπάτια;</li>
+    <li>Πόσο είναι το εμβαδόν της τομής του λόφου, για μια μακέτα;</li>
+  </ol>
+  <p>Η καμπύλη έχει όνομα: είναι η <b>«Μάγισσα» της Agnesi</b>, y = 8a³/(x² + 4a²), εδώ με a = 10. Οι μετεωρολόγοι τη χρησιμοποιούν ως τυπικό σχήμα λόφου, όταν μελετούν πώς ο άνεμος περνά πάνω από βουνά.</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί την Αναλυτική Γεωμετρία (εξίσωση κύκλου, τομή ευθείας και κύκλου, κλίση) και τη μελέτη συνάρτησης χωρίς παραγώγους (μέγιστο, συμμετρία, ασύμπτωτη).</td></tr>
+    <tr><th>Η ιδέα</th><td>Ένας λόφος με σχήμα καμπάνας και ένα πρακτικό ερώτημα: πού είναι η πλαγιά πιο απότομη. Οι μαθητές συμπληρώνουν πίνακα, μετρούν κλίση με χάρακα, και ανακαλύπτουν ότι η πιο απότομη πλαγιά δεν είναι εκεί που περιμένουν. Μετά σχεδιάζουν την ίδια καμπύλη με έναν κύκλο και μια ακτίνα που γυρίζει, όπως την όρισε η Agnesi, και καταλήγουν στην εξίσωση.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από την κατασκευή και μισές από το εμβαδόν.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Κομπιουτεράκι, χάρακας, γνώμονας, μοιρογνωμόνιο, ψαλίδι, χαρτόνι, τα φύλλα Υ1 και Υ3 (στο τέλος του φύλλου εργασίας). Προαιρετικά ζυγαριά κουζίνας ακριβείας.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Λόφος, Κατασκευή, Εμβαδόν, Εξίσωση), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να διαβάζουν από πίνακα τιμών και από γράφημα πού μια καμπύλη είναι πιο απότομη, και να διακρίνουν τη μέση από τη μέγιστη κλίση·</li>
+    <li>να κατασκευάζουν τη Μάγισσα της Agnesi με κύκλο και ακτίνα, και να αποδεικνύουν την εξίσωση y = 8a³/(x² + 4a²) με τομή ευθείας και κύκλου·</li>
+    <li>να αποδεικνύουν χωρίς παραγώγους ότι η καμπύλη έχει μέγιστο 2a, είναι συμμετρική και έχει ασύμπτωτη τον άξονα x·</li>
+    <li>να εκτιμούν εμβαδόν με τετραγωνάκια και να συγκρίνουν με το 4πa²·</li>
+    <li>να ερμηνεύουν τα αποτελέσματα μέσα στο πρόβλημα (μισό ύψος στο 2a, πιο απότομο σημείο στο 2a/√3 με κλίση ≈ 65%, ανεξάρτητη από το a)·</li>
+    <li>να ελέγχουν και να αναθεωρούν μαθηματικά επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Εξίσωση κύκλου, εξίσωση ευθείας y = λx, λύση συστήματος ευθείας–κύκλου, κλίση ως λόγος ύψους προς οριζόντια απόσταση, ποσοστά. Δεν χρειάζονται παράγωγοι: η πιο απότομη πλαγιά βρίσκεται με πίνακα, χάρακα και εργαστήριο.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Το ερώτημα «πού θέλει σκαλοπάτια» είναι συγκεκριμένο και έχει συνέπειες. Η μετάφρασή του σε πίνακα διαφορών και σε κλίση είναι η οριζόντια μαθηματικοποίηση. Η κατασκευή με τον κύκλο και η απόδειξη της εξίσωσης είναι η κάθετη.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> χάρακας-εφαπτόμενη, κατασκευή με γνώμονα, δίπλωση, ζύγισμα χαρτονιού. <i>Εικονική:</i> το προφίλ του λόφου, η ακτίνα που γυρίζει, τα τετραγωνάκια. <i>Συμβολική:</i> y = 8a³/(x² + 4a²), x²y + 4a²y = 8a³, 4πa².</div>
+  </div>
+  <div class="box"><b>Εποπτεία πριν από την τυπικότητα.</b> Η πιο απότομη πλαγιά εντοπίζεται πρώτα από τον πίνακα διαφορών και τον χάρακα. Ο ακριβής τύπος x = 2a/√3 μένει για το εργαστήριο και για τη Γ΄ Λυκείου, ως σημείο καμπής.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(20΄)</td><td>Ο λόφος και το μονοπάτι. Πίνακας τιμών και διαφορών. Πρώτη εικασία για την πιο απότομη πλαγιά.</td><td>Συμβολική → αριθμητική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Κατασκευή με κύκλο και ακτίνες στο Υ1 (κατασκευή). Τετραγωνάκια και ζύγισμα στο Υ3 (εμβαδόν). Χάρακας-εφαπτόμενη. Δίπλωση.</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(35΄)</td><td>Κλίση σε κάθε σημείο του λόφου, η ακτίνα που γυρίζει, το εμβαδόν που πλησιάζει το 4πa², το πλάτος της καμπάνας.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Από την κατασκευή στην εξίσωση, κορυφή, μισό ύψος, ασύμπτωτη. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Μέση και μέγιστη κλίση του μονοπατιού, η μακέτα της διατομής.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Επιχείρημα προς τον μηχανικό, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Κατασκευή ή εμβαδόν;</b> Τα κουμπιά «⭕ Κατασκευή» και «🔺 Εμβαδόν» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, η κλίση, η δίπλωση, η εξίσωση και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί κοντά στην κορυφή ο λόφος είναι σχεδόν επίπεδος;» Μετά τη φάση Β: «Γιατί το P δεν φτάνει ποτέ στον άξονα x;» Μετά τη φάση Δ: «Πώς φαίνεται το μέγιστο 2a από τον τύπο;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>«Η πλαγιά είναι πιο απότομη κοντά στην κορυφή» ή «στο μισό ύψος».</td><td>Ο πίνακας διαφορών του Α1 και ο χάρακας του Β3: η μεγαλύτερη πτώση είναι ανάμεσα στα 10 και 15 m.</td></tr>
+    <tr><td>Υπολογίζουν x αντί για x² (π.χ. 20 + 400).</td><td>Η ανατροφοδότηση το επισημαίνει. Ο πίνακας ξεκινά από εύκολες τιμές.</td></tr>
+    <tr><td>Θεωρούν ότι η καμπύλη κάποτε «ακουμπά» τον άξονα x.</td><td>Υπολογίζουν y για x = 100, 1000: μικραίνει, αλλά μένει θετικό. Στην κατασκευή, το M δεν φτάνει ποτέ στο O.</td></tr>
+    <tr><td>Ταυτίζουν μέση και μέγιστη κλίση.</td><td>Το Ε1 δείχνει μέση κλίση 50% και μέγιστη 65% στο ίδιο κομμάτι.</td></tr>
+    <tr><td>Πιστεύουν ότι το όνομα έχει σχέση με μάγισσες.</td><td>Η ιστορία του Παραρτήματος Γ: το όνομα βγήκε από λάθος μετάφραση.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1 και Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: ο λόφος του σχολείου</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα του λόφου βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Το προφίλ του λόφου</h3>
+    <p>Πρώτα μάντεψε: πού νομίζεις ότι η πλαγιά είναι πιο απότομη; Κοντά στην κορυφή, στη μέση ή κάτω; …………</p>
+    <p>Συμπλήρωσε τον πίνακα με το κομπιουτεράκι (δύο δεκαδικά) για y = 8000/(x² + 400). Στην τελευταία γραμμή γράψε πόσο πέφτει το ύψος από την προηγούμενη στήλη.</p>
+    <table class="ws-tab"><tr><th>x (m)</th><td>0</td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td></tr><tr><th>y (m)</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>πτώση ανά 5 m</th><td>—</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+    <div data-q="m3"></div>
+    <div data-q="m4"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">⭕ Κατασκευή</span>Β1. Ο κύκλος που «γυρίζει» την καμπύλη</h3>
+    <p>Στο φύλλο Υ1 υπάρχει ένας κύκλος με διάμετρο OA = 2a = 4 cm, που ακουμπά τον άξονα x στο O, και η οριζόντια ευθεία από το A. Από το O ξεκινούν ακτίνες ανά 15°. Για κάθε ακτίνα:</p>
+    <ol>
+      <li>Σημείωσε το M, όπου η ακτίνα κόβει τον κύκλο, και το N, όπου κόβει την πάνω ευθεία.</li>
+      <li>Από το N τράβηξε κατακόρυφη και από το M οριζόντια. Εκεί που συναντιούνται είναι το σημείο P της καμπύλης.</li>
+      <li>Κάνε το ίδιο σε όλες τις ακτίνες, και στις δύο μεριές, και ένωσε τα P με ομαλή γραμμή.</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🔺 Εμβαδόν</span>Β2. Πόσος λόφος χωρά στο χαρτί;</h3>
+    <p>Στο φύλλο Υ3 η καμπύλη για a = 1 είναι σχεδιασμένη από x = −4 ως x = 4, πάνω σε πλέγμα με τετραγωνάκια 0,25 × 0,25. Δίπλα είναι ο κύκλος της κατασκευής, με ακτίνα 1.</p>
+    <ol>
+      <li>Μέτρησε τα τετραγωνάκια κάτω από την καμπύλη: τα ολόκληρα χωριστά, τα μισά ή περισσότερο χωριστά.</li>
+      <li>Αν έχετε ζυγαριά ακριβείας: κόψτε την περιοχή κάτω από την καμπύλη και τον κύκλο από το ίδιο χαρτόνι και ζυγίστε τα.</li>
+    </ol>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Ο χάρακας της κλίσης</h3>
+    <p>Βάλε τον χάρακα να ακουμπά την καμπύλη του Υ3 σε ένα μόνο σημείο, σαν εφαπτόμενη. Ξεκίνα από την κορυφή και κατέβαινε. Τι γίνεται με την κλίση του χάρακα; Πού είναι η μεγαλύτερη;</p>
+    <div data-q="k1"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Η δίπλωση</h3>
+    <p>Δίπλωσε το Υ1 (ή το Υ3) κατά τον άξονα y, κοιτώντας στο φως.</p>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο της Μάγισσας της Agnesi">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο της Μάγισσας της Agnesi"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Ο λόφος</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">⭕ Κατασκευή</span>Γ4–Γ5. Η ακτίνα που γυρίζει</h3>
+    <div data-q="g4"></div>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🔺 Εμβαδόν</span>Γ6. Όλη η καμπάνα</h3>
+    <div data-q="g6"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Γ7. Το πλάτος της καμπάνας <span class="lv E">Ε</span></h3>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">⭕ Κατασκευή</span>Δ1. Από τον κύκλο στην εξίσωση</h3>
+    <p>Ο κύκλος έχει κέντρο (0, a) και ακτίνα a, άρα εξίσωση x² + (y − a)² = a², δηλαδή x² + y² = 2ay. Η ακτίνα είναι η ευθεία y = λx.</p>
+    <div class="eqn">N = (<span class="fr"><span>2a</span><span>λ</span></span>, 2a), &nbsp; M = (<span class="fr"><span>2aλ</span><span>1 + λ²</span></span>, <span class="fr"><span>2aλ²</span><span>1 + λ²</span></span>), &nbsp; P = (<span class="fr"><span>2a</span><span>λ</span></span>, <span class="fr"><span>2aλ²</span><span>1 + λ²</span></span>)</div>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <p>Αν x = 2a/λ, τότε λ = 2a/x, και το ύψος του P γίνεται y = 8a³/(x² + 4a²).</p>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ2. Κορυφή, μισό ύψος, ασύμπτωτη</h3>
+    <div data-q="d3"></div>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+    <div data-q="d6"></div>
+    <div class="eqn">y = <span class="fr"><span>8a³</span><span>x² + 4a²</span></span> &nbsp;⇔&nbsp; x²y + 4a²y = 8a³</div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Το μονοπάτι</h3>
+    <p>Ο δήμος σχεδιάζει μονοπάτι που ανεβαίνει ευθεία στη μία πλαγιά, από τα 40 m ως την κορυφή.</p>
+    <div data-q="e1"></div>
+    <div data-q="e2"></div>
+    <div data-q="e3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🔺 Εμβαδόν</span>Ε2. Η μακέτα <span class="lv E">Ε</span></h3>
+    <p>Αποδεικνύεται (με εργαλεία της Γ΄ Λυκείου) ότι το εμβαδόν κάτω από όλη την καμπύλη είναι 4πa², τετραπλάσιο του κύκλου της κατασκευής. Η τάξη φτιάχνει μακέτα της διατομής του λόφου από χαρτόνι.</p>
+    <div data-q="e4"></div>
+    <div data-q="e5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Εξήγησε σε 3 ή 4 προτάσεις στον μηχανικό του δήμου πού είναι η πιο απότομη πλαγιά του λόφου, πόση είναι η κλίση της, και γιατί η μέση κλίση του μονοπατιού δεν αρκεί για να αποφασίσει πού μπαίνουν σκαλοπάτια. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="sk">Ο λόφος</option><option value="ky">Η κατασκευή με τον κύκλο</option><option value="eq">Η εξίσωση</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Η Μάγισσα της Agnesi y = 8a³/(x² + 4a²) έχει μέγιστο ύψος a, στο x = 0. Είναι συμμετρική ως προς τον άξονα y, αφού το x εμφανίζεται μόνο ως x². Μακριά από την κορυφή τέμνει τον άξονα x σε δύο σημεία. Το εμβαδόν κάτω από την καμπύλη είναι τετραπλάσιο του εμβαδού του κύκλου της κατασκευής.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος αριθμητικός έλεγχος στηρίζει κάθε αριθμό που δίνεις στον μηχανικό;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές την εικασία σου από το Μέρος Α. Πόσο κοντά ήταν;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>διαβάσω από πίνακα τιμών πού μια καμπύλη είναι πιο απότομη</td><td></td><td></td><td></td></tr>
+    <tr><td>κατασκευάσω την καμπύλη με τον κύκλο και τις ακτίνες</td><td></td><td></td><td></td></tr>
+    <tr><td>εκτιμήσω εμβαδόν με τετραγωνάκια</td><td></td><td></td><td></td></tr>
+    <tr><td>αποδείξω την εξίσωση, την κορυφή και την ασύμπτωτη</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω τη διαφορά μέσης και μέγιστης κλίσης</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1" data-con="ky"></div>
+  <div class="sheet" id="sheetY3"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> y: 20 · 18,82 · 16 · 12,8 · 10 · 7,80 · 6,15. Πτώση ανά 5 m: 1,18 · 2,82 · 3,2 · 2,8 · 2,2 · 1,65. Η μεγαλύτερη πτώση είναι από τα 10 στα 15 m: εκεί η πλαγιά είναι πιο απότομη. Κοντά στην κορυφή ο λόφος είναι σχεδόν επίπεδος. Ο λόφος έχει ύψος 20 m και μισό ύψος στα 20 m από την κορυφή.</li>
+      <li data-con="ky"><b>Β1.</b> Στις 45°: M = (2, 2), N = (4, 4), P = (4, 2) cm. Στις 90°: P = A = (0, 4), η κορυφή. Όσο η ακτίνα γέρνει προς τον άξονα x, το N φεύγει μακριά και το M πλησιάζει το O: το P απομακρύνεται και χαμηλώνει, χωρίς να φτάνει τον άξονα x. Τα P σχηματίζουν καμπάνα.</li>
+      <li data-con="sk"><b>Β2.</b> Περίπου 142 τετραγωνάκια, δηλαδή 8,86 (ακριβώς 8 · τοξεφ2 ≈ 8,857). Ο κύκλος (3,14) χωρά περίπου 2,8 φορές. Με το ζύγισμα βγαίνει παρόμοιος λόγος.</li>
+      <li><b>Β3.</b> Η κλίση του χάρακα είναι 0 στην κορυφή, μεγαλώνει, γίνεται μέγιστη περίπου στο x = 1,15 (για a = 1), με κλίση ≈ 0,65, και μετά μικραίνει πάλι προς το 0.</li>
+      <li><b>Β4.</b> Οι δύο πλαγιές ταυτίζονται γιατί y(−x) = y(x): το x εμφανίζεται μόνο ως x².</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> Μέγιστη κλίση ≈ 64,95%, στο x = 2a/√3 ≈ 11,55 m, σε ύψος 15 m = 3a/2. Για a = 20 η μέγιστη κλίση μένει ίδια (το σχήμα απλώς μεγεθύνεται). Η κλίση ξεπερνά το 50% περίπου για 5,9 &lt; |x| &lt; 20 m (a = 10· στα 20 m είναι ακριβώς 50%): εκεί χρειάζονται σκαλοπάτια.</li>
+      <li data-con="ky"><b>Γ4–Γ5.</b> Το μισό ύψος αντιστοιχεί σε ακτίνα 45°. Για 30°: P = (2√3 ; 0,5) ≈ (3,46 ; 0,5). Γενικά P = (2a σφθ, 2a ημ²θ).</li>
+      <li data-con="sk"><b>Γ6.</b> Ο λόγος πλησιάζει το 4: για X = 4 είναι 2,82, για X = 10 είναι 3,50, για X = 50 είναι 3,90, για X = 60 περίπου 3,92. Ανεβαίνει αργά, γιατί οι «ουρές» είναι μακριές.</li>
+      <li><b>Γ7.</b> Το μισό ύψος είναι στο x = ±2a, άρα το πλάτος είναι 4a. Για a = 3: 12.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <div data-con="ky">
+      <h4>Από την κατασκευή στην εξίσωση</h4>
+      <p>Κύκλος: x² + y² = 2ay. Με y = λx: x(1 + λ²) = 2aλ, άρα M = (2aλ/(1 + λ²), 2aλ²/(1 + λ²)). N = (2a/λ, 2a). P = (2a/λ, 2aλ²/(1 + λ²)). Για a = 1, λ = 1/2: N = (4, 2), y_M = 0,5/1,25 = 0,4, P = (4 ; 0,4), και 8/(16 + 4) = 0,4. Με λ = 2a/x: y = 8a³/(x² + 4a²).</p>
+    </div>
+    <h4>Κορυφή, μισό ύψος, ασύμπτωτη</h4>
+    <p>x² + 4a² ≥ 4a², άρα y ≤ 2a, με ισότητα για x = 0. Μισό ύψος: 8a³/(x² + 4a²) = a ⇒ x² = 4a² ⇒ x = ±2a (για a = 1: 2). Το y είναι πάντα θετικό και πλησιάζει το 0 όταν το |x| μεγαλώνει: ο άξονας x είναι ασύμπτωτη. Για (2, 1), a = 1: 4 · 1 + 4 · 1 = 8 = 8a³.</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> Από τα 40 ως τα 20 m: (10 − 4)/20 = 30%. Από τα 20 m ως την κορυφή: (20 − 10)/20 = 50%. Η μέση κλίση 50% κρύβει ένα κομμάτι με 65% (γύρω στα 11,5 m) και ένα σχεδόν επίπεδο κοντά στην κορυφή. Άρα σκαλοπάτια χρειάζονται περίπου από τα 20 ως τα 6 m, και από εκεί ως την κορυφή αρκεί μονοπάτι.</li>
+      <li data-con="sk"><b>Ε2.</b> 4πa² = 400π ≈ 1257 m² για a = 10. Η μακέτα από −4a ως 4a κρατά 8,86/12,57 ≈ 70% του συνολικού εμβαδού.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό επιχείρημα: ο λόφος έχει ύψος 20 m. Η πλαγιά είναι πιο απότομη περίπου 11,5 m από την κορυφή, σε ύψος 15 m, με κλίση περίπου 65%. Η μέση κλίση 50% από τα 20 m ως την κορυφή δεν το δείχνει, γιατί κοντά στην κορυφή ο λόφος είναι σχεδόν επίπεδος. Με κριτήριο το 50%, σκαλοπάτια χρειάζονται περίπου από τα 20 ως τα 6 m από την κορυφή.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: λάθος (το μέγιστο είναι 2a). 2η: σωστή. 3η: λάθος (η καμπύλη δεν συναντά ποτέ τον άξονα x). 4η: σωστή.</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Συμπληρωμένος πίνακας.</b> Δίνουμε τις τιμές του y και οι μαθητές υπολογίζουν μόνο τις διαφορές.</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο την κατασκευή (κουμπί «⭕ Κατασκευή»), όπου η δουλειά είναι χάρακας και γνώμονας.</li>
+    <li><b>Σκονάκι.</b> Κλίση = ύψος / οριζόντια απόσταση · κύκλος με κέντρο (0, a): x² + y² = 2ay · 1/(1 + 1/u) = u/(u + 1).</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Σημεία καμπής (Γ΄ Λυκείου).</b> y΄ = −16a³x/(x² + 4a²)², και η y΄΄ μηδενίζεται για x = ±2a/√3: εκεί είναι τα πιο απότομα σημεία, με κλίση ±3√3/8 ≈ ±0,65.</li>
+    <li><b>Εμβαδόν με ολοκλήρωμα.</b> ∫ 8a³/(x² + 4a²) dx = 4a² τοξεφ(x/2a), από −∞ ως +∞: 4πa².</li>
+    <li><b>Η κατανομή Cauchy.</b> Με a = 1/2 η καμπύλη γίνεται y = 1/(x² + 1): η «καμπάνα» της κατανομής Cauchy στη Στατιστική και του συντονισμού στη Φυσική. Μοιάζει με την κανονική κατανομή, αλλά οι ουρές της είναι πολύ πιο «βαριές».</li>
+    <li><b>Σύγκριση με την κανονική καμπύλη.</b> Σχεδιάστε μαζί 1/(1 + x²) και e^(−x²/2) με ίδιο ύψος κορυφής. Πού διαφέρουν;</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Βρείτε το προφίλ ενός λόφου της περιοχής σας σε τοπογραφικό χάρτη και συγκρίνετέ το με τη Μάγισσα της Agnesi. Ποιο a ταιριάζει καλύτερα;</li>
+    <li>Φτιάξτε μια ξύλινη κατασκευή με ράγα για την ακτίνα, ώστε ένα μολύβι να γράφει την καμπύλη.</li>
+    <li>Γράψτε ένα σύντομο κείμενο για τη ζωή της Maria Gaetana Agnesi.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με τη Μάγισσα της Agnesi</th></tr>
+    <tr><td><b>Μετεωρολογία</b></td><td>Τυπικό σχήμα λόφου στα μοντέλα ροής του ανέμου πάνω από βουνά και των «ορεογενών κυμάτων».</td></tr>
+    <tr><td><b>Γεωγραφία, τοπογραφία</b></td><td>Τομές εδάφους, κλίσεις, ισοϋψείς καμπύλες, μονοπάτια και ράμπες.</td></tr>
+    <tr><td><b>Αναλυτική Γεωμετρία</b></td><td>Τομή ευθείας και κύκλου, γεωμετρικοί τόποι, ασύμπτωτες.</td></tr>
+    <tr><td><b>Φυσική</b></td><td>Η καμπύλη συντονισμού (Lorentz), φασματικές γραμμές.</td></tr>
+    <tr><td><b>Στατιστική</b></td><td>Η κατανομή Cauchy: σχήμα καμπάνας χωρίς μέση τιμή.</td></tr>
+    <tr><td><b>Ιστορία, γλώσσα</b></td><td>Πώς μια λάθος μετάφραση έδωσε όνομα σε μια καμπύλη· οι γυναίκες στα Μαθηματικά του 18ου αιώνα.</td></tr>
+    <tr><td><b>Πληροφορική</b></td><td>Αριθμητική ολοκλήρωση με λωρίδες, σχεδίαση γεωμετρικού τόπου.</td></tr>
+  </table>
+  <h3>Β.1 Python</h3>
+  <pre>import math
+
+a = 10
+y = lambda x: 8*a**3 / (x*x + 4*a*a)
+
+# Πίνακας τιμών και πτώση ανά 5 m
+prev = None
+for x in range(0, 45, 5):
+    v = y(x)
+    print(x, round(v, 2), "" if prev is None else round(prev - v, 2))
+    prev = v
+
+# Κλίση με γειτονικά σημεία, και η μέγιστη
+h = 1e-4
+slopes = [(abs(y(x + h) - y(x - h)) / (2*h), x) for x in [i / 100 for i in range(0, 4001)]]
+print(max(slopes))          # ≈ (0.6495, 11.55)
+
+# Εμβαδόν με λωρίδες (a = 1) και λόγος προς τον κύκλο
+for X in (4, 10, 50, 1000):
+    n = 20000
+    w = 2*X / n
+    S = sum(w * 8 / ((-X + (i + .5)*w)**2 + 4) for i in range(n))
+    print(X, round(S / math.pi, 3))</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Pierre de Fermat</b><br>17ος αιώνας</td><td>Μελετά καμπύλες αυτής της μορφής σε εργασία του για τον υπολογισμό εμβαδών. Γράφει ότι την καμπύλη του την πρότεινε «ένας σοφός γεωμέτρης».</td></tr>
+    <tr><td><b>Guido Grandi</b><br>1703 και 1718</td><td>Συζητά την καμπύλη το 1703 και της δίνει το όνομα «versiera» το 1718, από το λατινικό ρήμα που σημαίνει «γυρίζω»: η καμπύλη «γυρίζεται» από την ακτίνα της κατασκευής.</td></tr>
+    <tr><td><b>Maria Gaetana Agnesi</b><br>1748</td><td>Δημοσιεύει στο Μιλάνο τις <i>Instituzioni analitiche</i>, ένα ολόκληρο εγχειρίδιο Απειροστικού Λογισμού για τους νέους. Στο βιβλίο, η versiera είναι ένα από τα πολλά παραδείγματα. Αργότερα αφήνει τα Μαθηματικά και αφιερώνεται στη φροντίδα των φτωχών.</td></tr>
+    <tr><td><b>John Colson</b><br>μετάφραση στα αγγλικά</td><td>Ο καθηγητής του Cambridge, που έμαθε ιταλικά για να μεταφράσει το βιβλίο, διαβάζει «versiera» ως «avversiera», λέξη που σημαίνει δαιμόνισσα ή μάγισσα. Έτσι η καμπύλη έμεινε στα αγγλικά «Witch of Agnesi», η Μάγισσα της Agnesi.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Ο «νόμος του Stigler» λέει ότι καμία ανακάλυψη δεν φέρει το όνομα αυτού που την έκανε πρώτος. Βρείτε άλλα παραδείγματα στα Μαθηματικά.</li>
+    <li>Γιατί ήταν τόσο σπάνιο να γράψει μια γυναίκα βιβλίο Μαθηματικών τον 18ο αιώνα; Τι έκανε η Agnesi διαφορετικό;</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Ο λόφος και η κλίση</h3>
+  <pre>a = Slider(5, 20, 1)
+SetValue(a, 10)
+f(x) = 8 a^3 / (x^2 + 4 a^2)
+W = Point(f)
+t = Tangent(W, f)
+k = Slope(t)
+Text("κλίση: " + (100 abs(k)) + "%", (20, 25))</pre>
+  <div data-con="ky">
+  <h3><span class="tag ky">⭕ Κατασκευή</span></h3>
+  <pre>b = 1
+c = Circle((0, b), b)
+l = Line((0, 2b), (1, 2b))
+θ = Slider(5°, 175°, 0.5°)
+r = Ray((0, 0), (cos(θ), sin(θ)))
+M = Intersect(c, r, 2)
+N = Intersect(l, r)
+P = (x(N), y(M))
+SetTrace(P, true)
+Locus(P, θ)</pre>
+  <p>Το Intersect(c, r, 2) δίνει το δεύτερο σημείο τομής, όχι το O. Αν το GeoGebra δώσει το O, δοκιμάστε Intersect(c, r, 1).</p>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">🔺 Εμβαδόν</span></h3>
+  <pre>g(x) = 8 / (x^2 + 4)
+X = Slider(1, 60, 0.5)
+n = Slider(4, 200, 1)
+S = RectangleSum(g, -X, X, n, 0.5)
+λόγος = S / π</pre>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Η «Μάγισσα» της Agnesi: ο λόφος του σχολείου · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Πόσο ψηλός είναι ο λόφος στην κορυφή (x = 0); (m)', type:'num', ans:20, tol:.01, unit:'m',
+   ok:'Σωστά: 8000/400 = 20 m.', fb:[[v=>v===0, 'Για x = 0 ο αριθμητής μένει 8000. Ο παρονομαστής γίνεται 0² + 400.']], no:'Βάλε x = 0: 8000/(0 + 400).',
+   help:['Βάλε x = 0 στον τύπο.', 'Ο παρονομαστής γίνεται 400.', '8000/400 = ;'], sol:'20 m'},
+ m2:{lv:'Β', q:'Πόσο είναι το ύψος σε οριζόντια απόσταση 20 m από την κορυφή;', type:'num', ans:10, tol:.01, unit:'m',
+   ok:'Σωστά: 8000/(400 + 400) = 10 m, το μισό ύψος.', fb:[[v=>Math.abs(v-19.95)<.1, 'Έβαλες x αντί για x². Το 20² είναι 400.']], no:'8000/(20² + 400).',
+   help:['20² = 400.', 'Παρονομαστής: 400 + 400 = 800.', '8000/800 = ;'], sol:'10 m'},
+ m3:{lv:'Β', q:'Και σε απόσταση 10 m;', type:'num', ans:16, tol:.01, unit:'m',
+   ok:'Σωστά: 8000/500 = 16 m.', fb:[[v=>Math.abs(v-10)<.01, 'Το ύψος δεν πέφτει γραμμικά: κοντά στην κορυφή ο λόφος είναι σχεδόν επίπεδος.']], no:'8000/(100 + 400).',
+   help:['10² = 100.', '100 + 400 = 500.', '8000/500 = ;'], sol:'16 m'},
+ m4:{lv:'Μ', q:'Κοίτα πόσο πέφτει το ύψος σε κάθε 5 m του πίνακα. Πού είναι η πιο απότομη πλαγιά;', type:'choice', opts:[
+     T('Κοντά στην κορυφή (από 0 ως 5 m)', 0, 'Εκεί το ύψος πέφτει μόνο 1,18 m: ο λόφος είναι σχεδόν επίπεδος.'),
+     T('Ανάμεσα στα 10 και 15 m', 1, 'Σωστά: εκεί το ύψος πέφτει 3,2 m σε 5 m, περισσότερο από οπουδήποτε αλλού.'),
+     T('Μακριά από την κορυφή (30–40 m)', 0, 'Εκεί ο λόφος σχεδόν ισιώνει: πέφτει ελάχιστα ανά μέτρο.')],
+   help:['Βρες τις διαφορές: 20 − 18,82, 18,82 − 16, 16 − 12,8, …', 'Η μεγαλύτερη διαφορά δείχνει την πιο απότομη πλαγιά.', 'Είναι 3,2 m.'], sol:'10–15 m'},
+
+ c1:{lv:'Β', q:'Στο Υ1 (a = 2 cm), για την ακτίνα στις 45°: πόσο ψηλά (σε cm) είναι το P;', type:'num', ans:2, tol:.15, unit:'cm',
+   ok:'Σωστά: M = (2, 2), N = (4, 4), άρα P = (4, 2). Ύψος 2 cm = a, το μισό της κορυφής.', fb:[[v=>Math.abs(v-4)<.15, 'Το 4 είναι το ύψος του N. Το P παίρνει το ύψος του M.']], no:'Το P έχει το x του N και το y του M.',
+   help:['Πού κόβει η ακτίνα των 45° τον κύκλο; Στο M.', 'Το M είναι στο ύψος του κέντρου του κύκλου, 2 cm.', 'Το P έχει το ύψος του M.'], sol:'2 cm'},
+ c2:{lv:'Β', q:'Ποιο σημείο της καμπύλης δίνει η κατακόρυφη ακτίνα (90°); Δώσε το ύψος του σε cm.', type:'num', ans:4, tol:.05, unit:'cm',
+   ok:'Σωστά: M = N = A, η κορυφή του κύκλου. Το P είναι η κορυφή της καμπύλης, σε ύψος 2a = 4 cm.', fb:[[v=>v===0, 'Η κατακόρυφη ακτίνα φτάνει στην κορυφή του κύκλου, όχι στο O.']], no:'Η κατακόρυφη ακτίνα κόβει τον κύκλο στην κορυφή του.',
+   help:['Πού κόβει η κατακόρυφη ακτίνα τον κύκλο;', 'Στην κορυφή του, στο ύψος της διαμέτρου.', 'Η διάμετρος είναι 2a = 4 cm.'], sol:'4 cm'},
+ c3:{lv:'Μ', q:'Τι γίνεται με το P όταν η ακτίνα γέρνει πολύ προς τον άξονα x;', type:'choice', opts:[
+     T('Απομακρύνεται και πλησιάζει τον άξονα x, χωρίς να τον φτάνει', 1, 'Σωστά: ο άξονας x είναι ασύμπτωτη της καμπύλης.'),
+     T('Φτάνει στον άξονα x και σταματά', 0, 'Το M δεν φτάνει ποτέ στο O όσο η ακτίνα δεν είναι οριζόντια. Άρα το ύψος μένει θετικό.'),
+     T('Ανεβαίνει ψηλότερα από την κορυφή', 0, 'Το M είναι πάνω στον κύκλο: δεν ανεβαίνει πάνω από 2a.')],
+   help:['Πού είναι το M για ακτίνα στις 10°;', 'Πολύ χαμηλά, κοντά στο O.', 'Και το N πολύ μακριά δεξιά.'], sol:'Ασύμπτωτη y = 0'},
+ n1:{lv:'Β', q:'Μέτρησε στο Υ3 τα τετραγωνάκια κάτω από την καμπύλη από x = −4 ως x = 4 (a = 1). Πόσο είναι περίπου το εμβαδόν;', type:'num', ans:8 * Math.atan(2), tol:.6,
+   ok:'Καλή εκτίμηση. Η ακριβής τιμή είναι περίπου 8,86.', fb:[[v=>v>30, 'Αυτό είναι το πλήθος των τετραγωνακιών. Κάθε τετραγωνάκι είναι 0,25 · 0,25 = 1/16: διαίρεσε με 16.']], no:'Μέτρα τα ολόκληρα, τα μισά ως μισά, και πολλαπλασίασε με 1/16.',
+   help:['Κάθε τετραγωνάκι είναι 0,25 × 0,25.', '16 τετραγωνάκια κάνουν 1.', 'Θα βρεις γύρω στα 140 τετραγωνάκια.'], sol:'≈ 8,9'},
+ n2:{lv:'Μ', q:'Ο κύκλος της κατασκευής έχει εμβαδόν π · 1² ≈ 3,14. Πόσες φορές χωρά στο εμβαδόν του Β2; (ένα δεκαδικό)', type:'num', ans:8 * Math.atan(2) / Math.PI, tol:.25,
+   ok:'Σωστά, περίπου 2,8 φορές. Αν συνεχίσεις την καμπύλη μακρύτερα, ο λόγος μεγαλώνει. Ως πού; Θα το δεις στο Γ6.', fb:[], no:'Διαίρεσε το εμβαδόν σου με 3,14.',
+   help:['Πάρε την εκτίμησή σου από την προηγούμενη ερώτηση.', 'Διαίρεσε με 3,14.', '8,86/3,14.'], sol:'≈ 2,8'},
+ k1:{lv:'Μ', q:'Ακούμπησε τον χάρακα εφαπτόμενο στην καμπύλη του Υ3 και μέτρησε την κλίση (ύψος/οριζόντια απόσταση) εκεί όπου η πλαγιά είναι πιο απότομη. Πόση είναι, σε %;', type:'num', ans:9 / (8 * Math.sqrt(3)) * 100, tol:10, unit:'%',
+   ok:'Καλή μέτρηση. Η ακριβής τιμή είναι περίπου 65%.', fb:[[v=>v<1.5, 'Γράψε την κλίση ως ποσοστό: π.χ. 0,65 = 65%.']], no:'Διάλεξε δύο σημεία πάνω στον χάρακα, μέτρα πόσο ανεβαίνει και πόσο προχωρά, και διαίρεσε.',
+   help:['Η πιο απότομη πλαγιά είναι λίγο πιο κοντά στην κορυφή από το σημείο του μισού ύψους.', 'Στο Υ3 είναι κοντά στο x = 1,15.', 'Για 1 cm οριζόντια, πόσο ανεβαίνει ο χάρακας;'], sol:'≈ 65%'},
+ f1:{lv:'Β', q:'Δίπλωσε το Υ1 κατά τον άξονα y. Γιατί οι δύο πλαγιές πέφτουν η μία πάνω στην άλλη;', type:'choice', opts:[
+     T('Γιατί στον τύπο υπάρχει x², άρα το x και το −x δίνουν το ίδιο ύψος', 1, 'Σωστά: η συνάρτηση είναι άρτια, y(−x) = y(x).'),
+     T('Γιατί ο κύκλος είναι συμμετρικός ως προς τον άξονα x', 0, 'Η δίπλωση είναι κατά τον άξονα y. Τι γίνεται στον τύπο αν βάλεις −x;'),
+     T('Τυχαία, για αυτό το a', 0, 'Δοκίμασε άλλο a: η συμμετρία μένει.')],
+   help:['Βάλε x = 3 και x = −3 στον τύπο.', 'Τι γίνεται το (−3)²;', 'Το x εμφανίζεται μόνο ως x².'], sol:'y(−x) = y(x)'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Λόφος» (a = 10), πόση είναι η μεγαλύτερη κλίση της πλαγιάς, σε %;', type:'num', ans:9 / (8 * Math.sqrt(3)) * 100, tol:1, unit:'%',
+   ok:'Σωστά: περίπου 65%. Είναι πολύ απότομη για ποδήλατο: εκεί θέλει σκαλοπάτια.', fb:[], no:'Μετακίνησε τον πεζοπόρο και δες πότε η κλίση γίνεται μεγαλύτερη.',
+   help:['Ξεκίνα από την κορυφή και κατέβαινε.', 'Η κλίση πρώτα μεγαλώνει, μετά μικραίνει.', 'Γύρω στα 11,5 m.'], sol:'≈ 65%'},
+ g2:{lv:'Μ', q:'Πού βρίσκεται το πιο απότομο σημείο για a = 10; (x σε m, ένα δεκαδικό)', type:'num', ans:20 / Math.sqrt(3), tol:.3, unit:'m',
+   ok:'Σωστά: x = 2a/√3 ≈ 11,5 m, σε ύψος 15 m = 3a/2.', fb:[[v=>Math.abs(v-20)<.3, 'Στα 20 m είναι το μισό ύψος, όχι η μεγαλύτερη κλίση.']], no:'Ενεργοποίησε «Πιο απότομα σημεία».',
+   help:['Ενεργοποίησε την επιλογή «Πιο απότομα σημεία».', 'Είναι πιο κοντά στην κορυφή από το μισό ύψος.', 'Ανάμεσα στα 11 και 12 m.'], sol:'≈ 11,5 m'},
+ g3:{lv:'Μ', q:'Αν ο λόφος γίνει διπλάσιος (a = 20), η μεγαλύτερη κλίση…', type:'choice', opts:[
+     T('μένει ίδια, γύρω στο 65%', 1, 'Σωστά: όλο το σχήμα μεγεθύνεται με λόγο 2. Τα ύψη και οι αποστάσεις διπλασιάζονται, ο λόγος τους μένει.'),
+     T('διπλασιάζεται, γύρω στο 130%', 0, 'Διπλασιάζεται και το ύψος και η οριζόντια απόσταση. Τι γίνεται ο λόγος;'),
+     T('γίνεται μισή', 0, 'Δοκίμασέ το στο εργαστήριο με a = 20.')],
+   help:['Τι γίνεται η κορυφή και το μισό ύψος για a = 20;', 'Κορυφή 40 m, μισό ύψος στα 40 m.', 'Η κλίση είναι ύψος/απόσταση.'], sol:'Μένει ίδια'},
+ g4:{lv:'Β', q:'Στην καρτέλα «Κατασκευή» (a = 1), σε ποια γωνία της ακτίνας το P βρίσκεται στο μισό ύψος (y = 1); (°)', type:'num', ans:45, tol:.6, unit:'°',
+   ok:'Σωστά: στις 45°, όπως και στο Β1.', fb:[], no:'Μετακίνησε την ακτίνα και δες το ύψος του P.',
+   help:['Το μισό ύψος είναι y = a = 1.', 'Τότε το M είναι στο ύψος του κέντρου του κύκλου.', 'Η ακτίνα OM σχηματίζει ορθογώνιο ισοσκελές τρίγωνο.'], sol:'45°'},
+ g5:{lv:'Μ', q:'Στην καρτέλα «Κατασκευή», για γωνία 30°: πόσο είναι το y του P;', type:'num', ans:.5, tol:.01,
+   ok:'Σωστά: y = 2a ημ²θ = 2 · 0,25 = 0,5.', fb:[[v=>Math.abs(v-Math.sqrt(3)*2)<.05, 'Αυτό είναι το x του P. Ζητάμε το ύψος του.']], no:'Διάβασε το y του P για θ = 30°.',
+   help:['Βάλε τη γωνία 30°.', 'Δες τις συντεταγμένες του P.', 'Είναι ένας απλός δεκαδικός.'], sol:'0,5'},
+ g6:{lv:'Μ', q:'Στην καρτέλα «Εμβαδόν», αν μεγαλώνεις το διάστημα [−X, X], σε ποιον αριθμό πλησιάζει ο λόγος εμβαδόν καμπύλης / εμβαδόν κύκλου;', type:'num', ans:4, tol:.05,
+   ok:'Σωστά: σε 4. Το εμβαδόν κάτω από όλη την καμπύλη είναι 4πa², τετραπλάσιο του κύκλου.', fb:[[v=>Math.abs(v-2.8)<.2, 'Αυτό είναι για X = 4. Μεγάλωσε το X πολύ.'], [v=>v>3.5&&v<3.95, 'Αυτή είναι η τιμή για το μεγαλύτερο X του εργαστηρίου. Ο λόγος ανεβαίνει ακόμα: σε ποιον ακέραιο πλησιάζει;']], no:'Βάλε το X στο μέγιστο και δες τον λόγο.',
+   help:['Μεγάλωσε το X.', 'Ο λόγος ανεβαίνει αργά.', 'Είναι ακέραιος.'], sol:'4'},
+ g7:{lv:'Ε', q:'Στην καρτέλα «Εξίσωση», για a = 1 ο λόφος έχει «μισό ύψος» (y = 1) σε x = ±2. Πόσο είναι το πλάτος της καμπάνας στο μισό ύψος για a = 3;', type:'num', ans:12, tol:.01,
+   ok:'Σωστά: το μισό ύψος είναι στο x = ±2a, άρα το πλάτος είναι 4a = 12.', fb:[[v=>v===6, 'Το 6 είναι η μία πλευρά (2a). Το πλάτος είναι από −2a ως 2a.']], no:'Λύσε 8a³/(x² + 4a²) = a.',
+   help:['Μισό ύψος σημαίνει y = a.', '8a³ = a(x² + 4a²), άρα x² = 4a².', 'x = ±2a.'], sol:'12'},
+
+ d1:{lv:'Β', q:'Για a = 1 και κλίση ακτίνας λ = 1/2, πόσο είναι το x του N (όπου η ακτίνα y = λx συναντά την y = 2a);', type:'num', ans:4, tol:.01,
+   ok:'Σωστά: λx = 2 ⇒ x = 2/λ = 4.', fb:[[v=>v===1, 'Λύσε λx = 2a ως προς x: x = 2a/λ.']], no:'x = 2a/λ.',
+   help:['Στο N ισχύει y = 2a = 2.', 'λx = 2.', 'x = 2 / 0,5.'], sol:'4'},
+ d2:{lv:'Μ', q:'Και το y του M = (2aλ/(1 + λ²), 2aλ²/(1 + λ²)); (ένα δεκαδικό)', type:'num', ans:.4, tol:.01,
+   ok:'Σωστά: 2 · 0,25/1,25 = 0,4. Έλεγχος: 8/(4² + 4) = 0,4. Το P = (4 ; 0,4) είναι πάνω στην καμπύλη.', fb:[[v=>Math.abs(v-.8)<.01, 'Αυτό είναι το x του M. Το y έχει λ² στον αριθμητή.']], no:'2aλ²/(1 + λ²) με a = 1, λ = 0,5.',
+   help:['λ² = 0,25.', '2 · 0,25 = 0,5 και 1 + 0,25 = 1,25.', '0,5/1,25.'], sol:'0,4'},
+ d3:{lv:'Β', q:'Για ποια x το ύψος y = 8a³/(x² + 4a²) γίνεται μέγιστο;', type:'choice', opts:[
+     T('Για x = 0, γιατί τότε ο παρονομαστής είναι ο μικρότερος δυνατός', 1, 'Σωστά: x² + 4a² ≥ 4a², άρα y ≤ 2a, με ισότητα μόνο για x = 0.'),
+     T('Για x = 2a', 0, 'Εκεί y = a, το μισό ύψος.'),
+     T('Δεν έχει μέγιστο', 0, 'Το κλάσμα έχει σταθερό αριθμητή. Πότε είναι μεγαλύτερο;')],
+   help:['Ο αριθμητής 8a³ είναι σταθερός.', 'Ένα κλάσμα με σταθερό θετικό αριθμητή μεγαλώνει όταν ο παρονομαστής μικραίνει.', 'Ο μικρότερος παρονομαστής είναι για x = 0.'], sol:'x = 0'},
+ d4:{lv:'Μ', q:'Για a = 1, σε ποιο θετικό x το ύψος είναι το μισό της κορυφής;', type:'num', ans:2, tol:.01,
+   ok:'Σωστά: 8/(x² + 4) = 1 ⇒ x² = 4 ⇒ x = 2 = 2a.', fb:[[v=>v===1, 'Το μισό ύψος είναι y = 1. Λύσε 8/(x² + 4) = 1.']], no:'Λύσε 8/(x² + 4) = 1.',
+   help:['Κορυφή 2, μισό 1.', '8 = x² + 4.', 'x² = 4.'], sol:'2'},
+ d5:{lv:'Β', q:'Γιατί ο άξονας x είναι ασύμπτωτη;', type:'choice', opts:[
+     T('Όσο μεγαλώνει το |x|, ο παρονομαστής μεγαλώνει απεριόριστα, άρα το y πλησιάζει το 0, αλλά μένει θετικό', 1, 'Σωστά.'),
+     T('Γιατί για x = 2a είναι y = 0', 0, 'Για x = 2a είναι y = a. Το y δεν μηδενίζεται ποτέ.'),
+     T('Γιατί ο παρονομαστής μηδενίζεται', 0, 'Το x² + 4a² είναι πάντα θετικό.')],
+   help:['Υπολόγισε y για x = 10a, 100a.', 'Το κλάσμα μικραίνει, αλλά είναι πάντα θετικό;', 'Πλησιάζει το 0 χωρίς να το φτάνει.'], sol:'y → 0, y > 0'},
+ d6:{lv:'Β', q:'Η εξίσωση γράφεται x²y + 4a²y = 8a³. Για a = 1 και το σημείο (2, 1), πόσο κάνει το x²y + 4a²y;', type:'num', ans:8, tol:.01,
+   ok:'Σωστά: 4 + 4 = 8 = 8a³. Το (2, 1) είναι σημείο της καμπύλης. Ο όρος x²y είναι τρίτου βαθμού: γι’ αυτό είναι κυβική.', fb:[], no:'x²y = 4 · 1 και 4a²y = 4 · 1.',
+   help:['x²y = 2² · 1.', '4a²y = 4 · 1 · 1.', '4 + 4.'], sol:'8'},
+
+ e1:{lv:'Β', q:'Το μονοπάτι ανεβαίνει ευθεία από x = 40 m ως x = 20 m. Πόση είναι η μέση κλίση του, σε %;', type:'num', ans:30, tol:.5, unit:'%',
+   ok:'Σωστά: (10 − 4)/20 = 0,3 = 30%.', fb:[[v=>Math.abs(v-.3)<.01, 'Σωστό, αλλά σε ποσοστό: 30%.']], no:'Μέση κλίση = διαφορά ύψους / οριζόντια απόσταση.',
+   help:['Ύψος στα 40 m: 4. Στα 20 m: 10.', 'Ανεβαίνει 6 m σε 20 m.', '6/20.'], sol:'30%'},
+ e2:{lv:'Β', q:'Και από x = 20 m ως την κορυφή;', type:'num', ans:50, tol:.5, unit:'%',
+   ok:'Σωστά: (20 − 10)/20 = 50%.', fb:[], no:'(20 − 10)/20.', help:['Ύψος στα 20 m: 10.', 'Στην κορυφή: 20.', '10/20.'], sol:'50%'},
+ e3:{lv:'Μ', q:'Η μέση κλίση από τα 20 m ως την κορυφή είναι 50%. Σημαίνει ότι πουθενά εκεί η κλίση δεν ξεπερνά το 50%;', type:'choice', opts:[
+     T('Όχι: γύρω στα 11,5 m φτάνει το 65%, ενώ κοντά στην κορυφή είναι σχεδόν 0', 1, 'Σωστά: η μέση τιμή κρύβει το πιο απότομο κομμάτι.'),
+     T('Ναι: η μέση κλίση είναι και η μέγιστη', 0, 'Κοίτα στο εργαστήριο την κλίση στα 11,5 m.'),
+     T('Ναι, γιατί ο λόφος είναι συμμετρικός', 0, 'Η συμμετρία αφορά τις δύο πλαγιές, όχι τα σημεία της ίδιας πλαγιάς.')],
+   help:['Η μέση κλίση είναι σαν ευθεία από το (20, 10) στο (0, 20).', 'Η καμπύλη δεν είναι ευθεία.', 'Δες τη μέγιστη κλίση του Γ1.'], sol:'Όχι'},
+ e4:{lv:'Μ', q:'Για a = 10, πόσο είναι όλο το εμβαδόν κάτω από την καμπύλη, 4πa²; (m², ακέραιος)', type:'num', ans:400 * Math.PI, tol:1, unit:'m²',
+   ok:'Σωστά: 400π ≈ 1257 m².', fb:[[v=>Math.abs(v-100*Math.PI)<1, 'Αυτό είναι πa², ο κύκλος. Η καμπύλη έχει τετραπλάσιο.']], no:'4π · 100.', help:['a² = 100.', '4π · 100 = 400π.', '400 · 3,1416.'], sol:'≈ 1257 m²'},
+ e5:{lv:'Ε', q:'Η διατομή της μακέτας κόβεται από x = −4a ως x = 4a. Τι ποσοστό του συνολικού εμβαδού 4πa² κρατά; (ακέραιο %)', type:'num', ans:8 * Math.atan(2) / (4 * Math.PI) * 100, tol:1, unit:'%',
+   ok:'Σωστά: 8,86a²/12,57a² ≈ 70%. Οι «ουρές» κρατούν σχεδόν το 30%.', fb:[], no:'Διαίρεσε 8,86 με 4π ≈ 12,57.', help:['Από το Β2: 8,86a².', '4π ≈ 12,57.', '8,86/12,57.'], sol:'≈ 70%'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Το μέγιστο ύψος της καμπύλης είναι a.»','Λάθος','Είναι 2a, για x = 0: 8a³/4a² = 2a.'],
+     ['«Η καμπύλη είναι συμμετρική ως προς τον άξονα y.»','Σωστή','Το x εμφανίζεται μόνο ως x².'],
+     ['«Τέμνει τον άξονα x σε δύο σημεία, μακριά από την κορυφή.»','Λάθος','Το y είναι πάντα θετικό: ο άξονας x είναι ασύμπτωτη.'],
+     ['«Το εμβαδόν κάτω από την καμπύλη είναι τετραπλάσιο του εμβαδού του κύκλου.»','Σωστή','4πa² = 4 · πa².']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {lo:'#6741d9', ky:'#1971c2', sk:'#d9480f', eq:'#c92a2a'};
+const L = {tab:'lo', play:false,
+  lo:{a:10, x:25, tan:true, steep:false, half:false},
+  ky:{th:60, trace:true, many:false},
+  sk:{X:4, n:16},
+  eq:{a:1, x:1.5, half:true, par:true}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+function vw(){ let v;
+  if(L.tab === 'sk'){ const X = Math.max(L.sk.X, 3) * 1.08, s = W / (2 * X); return {x0:-X, s:s, y0:-.45, sy:H / 2.95}; }
+  if(L.tab === 'lo'){ const f = L.lo.a / 10; v = [-40 * f, 40 * f, 27 * f]; } else v = {ky:[-5, 5, 1.6], eq:[-6.5, 6.5, 2.4]}[L.tab];
+  const s = W / (v[1] - v[0]); return {x0:v[0], s:s, y0:v[2] - H / s / 2, sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- η καμπύλη --- */
+const wy = (a, x) => 8 * a * a * a / (x * x + 4 * a * a);
+const wd = (a, x) => -16 * a * a * a * x / Math.pow(x * x + 4 * a * a, 2);
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+function wPts(a, x0, x1, n){ const p = []; n = n || 800; for(let i = 0; i <= n; i++){ const x = x0 + (x1 - x0) * i / n; p.push([x, wy(a, x)]); } return p; }
+function viewX(){ const v = vw(); return [v.x0, v.x0 + W / v.s]; }
+function steepZone(a, lim){ // διάστημα x > 0 όπου |κλίση| > lim
+  let s = null, e = null; for(let i = 0; i <= 4000; i++){ const x = i / 4000 * 4 * a; if(-wd(a, x) > lim){ if(s === null) s = x; e = x; } } return s === null ? null : [s, e]; }
+
+/* --- Λόφος --- */
+function drawLo(){
+  const S = L.lo, a = S.a, xr = viewX();
+  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#e7f1fb'); sky.addColorStop(1, '#fbfdfc'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  const v = vw(), st = a >= 15 ? 10 : 5; g.font = '11px "Segoe UI",sans-serif';
+  for(let x = Math.ceil(xr[0] / st) * st; x <= xr[1]; x += st){ ln([x, 0], [x, 80 * a / 10], 'rgba(100,116,139,.12)', 1); g.fillStyle = '#7d8a99'; g.fillText(x, SX(x) - 6, SY(0) + 14); }
+  for(let y = st; y <= 60 * a / 10; y += st){ ln([xr[0], y], [xr[1], y], 'rgba(100,116,139,.12)', 1); g.fillStyle = '#7d8a99'; g.fillText(y + ' m', SX(xr[0]) + 4, SY(y) - 2); }
+  const pts = wPts(a, xr[0], xr[1]);
+  if(S.steep){ const z = steepZone(a, .5); if(z) [[z[0], z[1]], [-z[1], -z[0]]].forEach(r => { g.beginPath(); g.moveTo(SX(r[0]), SY(0)); wPts(a, r[0], r[1], 80).forEach(q => g.lineTo(SX(q[0]), SY(q[1]))); g.lineTo(SX(r[1]), SY(0)); g.closePath(); g.fillStyle = 'rgba(201,42,42,.18)'; g.fill(); }); }
+  g.beginPath(); g.moveTo(SX(xr[0]), SY(0)); pts.forEach(q => g.lineTo(SX(q[0]), SY(q[1]))); g.lineTo(SX(xr[1]), SY(0)); g.closePath(); g.fillStyle = S.steep ? 'rgba(103,65,217,.10)' : 'rgba(103,65,217,.16)'; g.fill();
+  ln([xr[0], 0], [xr[1], 0], '#495057', 2); path(pts, AC.lo, 3.2);
+  if(S.half){ ln([-2 * a, a], [2 * a, a], '#f59f00', 1.6, [5, 4]); dt([-2 * a, a], '#f59f00', 4); dt([2 * a, a], '#f59f00', 4); g.fillStyle = '#b06b00'; g.textAlign = 'center'; g.fillText('μισό ύψος: πλάτος 4a = ' + fmt(4 * a, 0) + ' m', SX(0), SY(a) + 16); g.textAlign = 'left'; }
+  if(S.steep){ const xs = 2 * a / Math.sqrt(3); [xs, -xs].forEach(x => dt([x, 1.5 * a], '#c92a2a', 5)); }
+  const x = S.x, y = wy(a, x), k = wd(a, x), pct = Math.abs(k) * 100;
+  if(S.tan){ const u = [1 / Math.hypot(1, k), k / Math.hypot(1, k)], l = 14 * a / 10; ln([x - l * u[0], y - l * u[1]], [x + l * u[0], y + l * u[1]], 'rgba(25,113,194,.9)', 2); }
+  g.font = '22px sans-serif'; g.fillText('🚶', SX(x) - 11, SY(y) - 2); dt([x, y], '#e03131', 4.5);
+  const z = steepZone(a, .5), xs = 2 * a / Math.sqrt(3);
+  let h = '<div class="big" style="color:' + AC.lo + '"><b>y = ' + fmt(8 * a * a * a, 0) + '/(x² + ' + fmt(4 * a * a, 0) + ')</b></div>';
+  h += '<div>Κορυφή: <b>' + fmt(2 * a, 1) + ' m</b> · μισό ύψος στο x = ±' + fmt(2 * a, 1) + ' m</div>';
+  h += '<div>Πεζοπόρος στο x = <b>' + fmt(x, 1) + ' m</b>, ύψος <b>' + fmt(y, 2) + ' m</b></div><div>Κλίση εκεί: <b>' + fmt(pct, 1) + '%</b></div>';
+  h += '<div style="margin-top:4px;padding:5px 8px;border-radius:7px;background:' + (pct > 50 ? '#fdeaea' : '#e3f6e8') + '">' + (pct > 50 ? '✘ Πάνω από 50%: εδώ θέλει σκαλοπάτια και κάγκελο.' : '✔ Κάτω από 50%: αρκεί μονοπάτι.') + '</div>';
+  if(S.steep) h += '<div>Πιο απότομα σημεία: x = ±' + fmt(xs, 2) + ' m, ύψος ' + fmt(1.5 * a, 1) + ' m, κλίση <b>' + fmt(-wd(a, xs) * 100, 1) + '%</b></div>' + (z ? '<div style="color:var(--mut)">Κλίση πάνω από 50% για ' + fmt(z[0], 1) + ' &lt; |x| &lt; ' + fmt(z[1], 1) + ' m</div>' : '');
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'κλίση = ύψος / οριζόντια απόσταση'; $('#labEq').style.color = AC.lo;
+}
+/* --- Κατασκευή --- */
+function conP(th){ const t = th * RAD, s = Math.sin(t), c = Math.cos(t); return {M:[2 * s * c, 2 * s * s], N:[2 * c / s, 2], P:[2 * c / s, 2 * s * s]}; }
+function drawKy(){
+  const K = L.ky, th = K.th; grid(1);
+  const xr = viewX(); ln([xr[0], 2], [xr[1], 2], '#868e96', 1.6, [6, 4]); g.fillStyle = '#495057'; g.font = '12px "Segoe UI",sans-serif'; g.fillText('y = 2a', SX(xr[1]) - 44, SY(2) - 6);
+  circ([0, 1], 1, '#343a40', 2.2, 'rgba(52,58,64,.05)');
+  if(K.trace){ const lo = Math.min(th, 90), hi = Math.max(th, 90), p = []; for(let d = Math.max(5, Math.min(lo, 175)); d <= hi; d += .5) p.push(conP(d).P); path(p, AC.lo, 3); }
+  path(wPts(1, xr[0], xr[1]), 'rgba(103,65,217,.3)', 1.6, [4, 4]);
+  if(K.many) for(let d = 30; d <= 150; d += 15){ const q = conP(d); ln([0, 0], q.N, 'rgba(25,113,194,.25)', 1); dt(q.P, AC.lo, 3.5); }
+  const q = conP(th), t = th * RAD, far = [12 * Math.cos(t), 12 * Math.sin(t)];
+  ln([0, 0], far, '#1971c2', 2);
+  ln(q.M, q.P, '#e8590c', 1.6, [5, 4]); ln(q.N, q.P, '#e8590c', 1.6, [5, 4]);
+  dt([0, 0], '#16213a', 4, 'O', -18, 16); dt([0, 2], '#16213a', 4, 'A', -18, -6); dt(q.M, '#1971c2', 5, 'M'); dt(q.N, '#1971c2', 5, 'N'); dt(q.P, '#e03131', 6.5, 'P', 8, 16);
+  let h = '<div>Γωνία της ακτίνας: <b>' + fmt(th, 1) + '°</b> · κλίση λ = ' + (Math.abs(th - 90) < .01 ? '∞' : fmt(Math.tan(t), 3)) + '</div>';
+  h += '<div>M = (' + fmt(q.M[0]) + ' ; ' + fmt(q.M[1]) + ') πάνω στον κύκλο</div><div>N = (' + fmt(q.N[0]) + ' ; 2,00) πάνω στην y = 2a</div>';
+  h += '<div>P = (x του N ; y του M) = (<b>' + fmt(q.P[0]) + ' ; ' + fmt(q.P[1]) + '</b>)</div><div style="color:var(--mut)">8/(x² + 4) = ' + fmt(wy(1, q.P[0]), 3) + ' · y = 2ημ²θ = ' + fmt(q.P[1], 3) + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'P = (2a σφθ, 2a ημ²θ)'; $('#labEq').style.color = AC.ky;
+}
+/* --- Εμβαδόν --- */
+function drawSk(){
+  const S = L.sk, X = S.X, n = S.n, w = 2 * X / n, v = vw(), xr = viewX();
+  g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); g.font = '11px "Segoe UI",sans-serif';
+  const st = X > 30 ? 10 : X > 12 ? 5 : X > 5 ? 2 : 1;
+  for(let x = Math.ceil(xr[0] / st) * st; x <= xr[1]; x += st){ ln([x, -.45], [x, 2.6], x === 0 ? '#64748b' : '#e8edf2', x === 0 ? 1.5 : 1); if(x) { g.fillStyle = '#7d8a99'; g.fillText(x, SX(x) - 4, SY(0) + 14); } }
+  for(let y = .5; y <= 2.5; y += .5){ ln([xr[0], y], [xr[1], y], '#e8edf2', 1); g.fillStyle = '#7d8a99'; g.fillText(fmt(y, 1), SX(0) + 4, SY(y) - 2); }
+  ln([xr[0], 0], [xr[1], 0], '#64748b', 1.5);
+  let sum = 0; for(let i = 0; i < n; i++){ const x0 = -X + i * w, h = wy(1, x0 + w / 2); sum += w * h; g.fillStyle = i % 2 ? 'rgba(217,72,15,.16)' : 'rgba(217,72,15,.26)'; g.fillRect(SX(x0), SY(h), w * v.s, h * v.sy); }
+  path(wPts(1, xr[0], xr[1], 1200), AC.lo, 2.6); ln([-X, 0], [-X, 2.4], '#495057', 1.2, [4, 4]); ln([X, 0], [X, 2.4], '#495057', 1.2, [4, 4]);
+  const cp = []; for(let i = 0; i <= 100; i++){ const t = i / 100 * 2 * Math.PI; cp.push([Math.cos(t), 1 + Math.sin(t)]); } g.beginPath(); cp.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.fillStyle = 'rgba(25,113,194,.18)'; g.fill(); path(cp, '#1971c2', 2);
+  const ex = 8 * Math.atan(X / 2);
+  let h = '<div>Διάστημα [−' + fmt(X, 1) + ' ; ' + fmt(X, 1) + '] · λωρίδες: <b>' + n + '</b></div><div>Άθροισμα ορθογωνίων: <b>' + fmt(sum, 3) + '</b></div><div style="color:var(--mut)">ακριβές εμβαδόν σε αυτό το διάστημα: ' + fmt(ex, 3) + '</div>';
+  h += '<div>Κύκλος (μπλε): π · 1² = ' + fmt(Math.PI, 3) + '</div><div>Λόγος καμπύλη / κύκλος: <b>' + fmt(sum / Math.PI, 3) + '</b></div>';
+  if(Math.abs(v.s - v.sy) > 5) h += '<div style="color:var(--mut)">Ο κατακόρυφος άξονας είναι μεγεθυμένος, για να φαίνεται η καμπύλη.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'όλη η καμπύλη: 4πa²'; $('#labEq').style.color = AC.sk;
+}
+/* --- Εξίσωση --- */
+function drawEq(){
+  const E = L.eq, a = E.a, x = E.x, y = wy(a, x); grid(1);
+  const xr = viewX(); path(wPts(a, xr[0], xr[1]), AC.eq, 3.2);
+  if(E.half){ ln([-2 * a, a], [2 * a, a], '#f59f00', 1.6, [5, 4]); dt([0, 2 * a], '#16213a', 4, 'κορυφή (0, 2a)', 8, -6); }
+  if(E.par){ ln([0, 0], [x, 2 * a], 'rgba(25,113,194,.6)', 1.4, [5, 4]); circ([0, a], a, 'rgba(52,58,64,.5)', 1.4); ln([xr[0], 2 * a], [xr[1], 2 * a], 'rgba(134,142,150,.6)', 1.2, [6, 4]); }
+  dt([x, y], '#e03131', 6.5, 'P', 8, -8);
+  const th = Math.atan2(2 * a, x);
+  let h = '<div>a = <b>' + fmt(a, 1) + '</b> · κορυφή 2a = ' + fmt(2 * a, 1) + ' · μισό ύψος στο x = ±' + fmt(2 * a, 1) + '</div>';
+  h += '<div>P = (' + fmt(x, 2) + ' ; <b>' + fmt(y, 3) + '</b>)</div><div style="color:var(--mut)">x²y + 4a²y = ' + fmt(x * x * y + 4 * a * a * y, 3) + ' · 8a³ = ' + fmt(8 * a * a * a, 3) + '</div>';
+  if(E.par) h += '<div>Γωνία της ακτίνας θ = ' + fmt(th / RAD, 1) + '°: 2a σφθ = ' + fmt(2 * a / Math.tan(th), 3) + ', 2a ημ²θ = ' + fmt(2 * a * Math.sin(th) ** 2, 3) + '</div>';
+  h += '<div>Για |x| = 10a: y = ' + fmt(wy(a, 10 * a), 3) + ' · για |x| = 100a: y = ' + fmt(wy(a, 100 * a), 5) + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'y = 8a³/(x² + 4a²)'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ ({lo:drawLo, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); }
+const CTL = {
+  lo:[['r', 'a', 'a (m)', 5, 20, 1], ['r', 'x', 'Θέση του πεζοπόρου x (m)', -45, 45, .5], ['c', 'tan', 'Εφαπτόμενη (κλίση)'], ['c', 'steep', 'Πιο απότομα σημεία και ζώνη πάνω από 50%'], ['c', 'half', 'Μισό ύψος']],
+  ky:[['r', 'th', 'Γωνία της ακτίνας (°)', 5, 175, .5], ['b', 'th', '45°', 45], ['b', 'th', '90°', 90], ['c', 'trace', 'Ίχνος του P'], ['c', 'many', 'Ακτίνες ανά 15° (όπως στο Υ1)']],
+  sk:[['r', 'X', 'Μισό διάστημα X', 1, 60, .5], ['r', 'n', 'Πλήθος λωρίδων', 4, 200, 1]],
+  eq:[['r', 'a', 'a', .5, 3, .1], ['r', 'x', 'x του P', -6, 6, .05], ['c', 'half', 'Κορυφή και μισό ύψος'], ['c', 'par', 'Κύκλος και ακτίνα (θ)']]
+};
+const HINT = {lo:'Σύρε τον πεζοπόρο 🚶 πάνω στον λόφο.', ky:'Σύρε στον καμβά για να γυρίσεις την ακτίνα από το O, ή πάτησε «Κίνηση».', sk:'Μεγάλωσε το διάστημα και τις λωρίδες.', eq:'Σύρε το P πάνω στην καμπύλη.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['lo', '⛰ Λόφος'], ['ky', '⭕ Κατασκευή'], ['sk', '🔺 Εμβαδόν'], ['eq', 'Εξίσωση']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return;
+    if(L.tab === 'lo'){ L.lo.x = L.lo.x <= -45 ? 45 : L.lo.x - .5; }
+    else if(L.tab === 'ky'){ L.ky.th = L.ky.th >= 175 ? 5 : L.ky.th + .5; }
+    else if(L.tab === 'sk'){ L.sk.X = L.sk.X >= 60 ? 1 : L.sk.X + .5; }
+    else { L.eq.x = L.eq.x >= 6 ? -6 : Math.round((L.eq.x + .05) * 100) / 100; }
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), L.tab === 'sk' ? 120 : 30); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'lo') L.lo.x = 45; if(L.tab === 'ky') L.ky.th = 5; if(L.tab === 'sk') L.sk.X = 1; if(L.tab === 'eq') L.eq.x = -6; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  const pick = e => { const w = toW(e);
+    if(L.tab === 'lo') L.lo.x = Math.max(-45, Math.min(45, Math.round(w[0] * 2) / 2));
+    else if(L.tab === 'ky'){ const d = Math.atan2(w[1], w[0]) / RAD; L.ky.th = Math.max(5, Math.min(175, Math.round(d * 2) / 2)); }
+    else if(L.tab === 'eq') L.eq.x = Math.max(-6, Math.min(6, Math.round(w[0] * 20) / 20));
+    else return;
+    syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { if(L.tab === 'sk') return; drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault();
+    if(L.tab === 'lo') L.lo.x = Math.max(-45, Math.min(45, L.lo.x + d * .5));
+    else if(L.tab === 'ky') L.ky.th = Math.max(5, Math.min(175, L.ky.th - d));
+    else if(L.tab === 'sk') L.sk.n = Math.max(4, Math.min(200, L.sk.n + d));
+    else L.eq.x = Math.max(-6, Math.min(6, Math.round((L.eq.x + d * .05) * 100) / 100)); syncCtl(); draw(); });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['lo', {x:11.5, steep:true, half:true}, 'Ο λόφος: πιο απότομα σημεία και μισό ύψος (a = 10)', ''], ['ky', {th:45, many:true}, 'Η κατασκευή με τον κύκλο (a = 1)', 'ky'], ['sk', {X:10, n:40}, 'Λωρίδες κάτω από την καμπύλη και ο κύκλος (a = 1)', 'sk'], ['eq', {x:2}, 'Κορυφή, μισό ύψος και η ακτίνα (a = 1)', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('lo');
+})();
+
+/* ============ ΣΧΗΜΑΤΑ ΚΑΙ ΦΥΛΛΑ ΓΙΑ ΕΚΤΥΠΩΣΗ ============ */
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  // Πρόβλημα: η τομή του λόφου
+  let b = {x0:-45, x1:45, y0:-3, y1:24}, m = mk(b, .17, .2), o = '';
+  const hp = wPts(10, -45, 45, 300);
+  o += '<polygon points="' + [[-45, 0]].concat(hp).concat([[45, 0]]).map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="rgba(103,65,217,.15)" stroke="#6741d9" stroke-width=".05"/>';
+  o += lnS(m, [-45, 0], [45, 0], '#495057', .04);
+  o += lnS(m, [0, 0], [0, 20], '#888', .02, '.1 .08') + tx(m.X(0) + .1, m.Y(10), '20 m', .26);
+  o += lnS(m, [0, -1.5], [20, -1.5], '#888', .02) + tx(m.X(8), m.Y(-1.5) + .32, '20 m', .24) + lnS(m, [20, 0], [20, 10], '#f59f00', .02, '.1 .08') + tx(m.X(20) + .1, m.Y(10) - .05, 'μισό ύψος', .24, 'fill="#b06b00"');
+  o += lnS(m, [40, 4], [0, 20], '#e8590c', .03, '.15 .1') + tx(m.X(26), m.Y(13), 'μονοπάτι;', .28, 'fill="#e8590c"');
+  o += tx(m.X(-40), m.Y(3.5), '🏫 σχολείο', .34) + tx(m.X(-1.5), m.Y(21.5), '⛳', .34);
+  $('.probFig').innerHTML = svgW(m, o, 'Η τομή του λόφου') + '<div class="cap">Η τομή του λόφου (οριζόντια και κατακόρυφη κλίμακα ίδιες). Πού είναι η πλαγιά πιο απότομη;</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  // Υ1: κατασκευή (a = 2 cm)
+  b = {x0:-8.6, x1:8.6, y0:-.6, y1:5.2}; m = mk(b, 1, .3); o = '';
+  o += lnS(m, [-8.6, 0], [8.6, 0], '#333', .03) + lnS(m, [0, -.6], [0, 5.2], '#333', .03) + lnS(m, [-8.6, 4], [8.6, 4], '#555', .025, '.15 .1');
+  o += ciS(m, [0, 2], 2, '#000', .03);
+  for(let d = 30; d <= 150; d += 15){ const t = d * RAD, R = Math.min(4 / Math.sin(t) + .6, 9.5); o += lnS(m, [0, 0], [R * Math.cos(t), R * Math.sin(t)], '#1971c2', .018) + tx(m.X(.75 * Math.cos(t)) - .15, m.Y(.75 * Math.sin(t)) + .08, d + '°', .22, 'fill="#1971c2"'); }
+  o += tx(m.X(0) - .45, m.Y(0) + .4, 'O', .32, 'font-weight="700"') + tx(m.X(0) + .12, m.Y(4) - .12, 'A', .32, 'font-weight="700"') + tx(m.X(5.8), m.Y(4) - .15, 'y = 2a = 4 cm', .26);
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (κατασκευή).</b> Κύκλος με διάμετρο OA = 4 cm (a = 2 cm) και η ευθεία y = 4 cm. Ακτίνες από το O ανά 15°. Για κάθε ακτίνα: M στον κύκλο, N στην πάνω ευθεία, P = (x του N, y του M).</div>';
+  // Υ3: τετραγωνάκια (a = 1, 2 cm ανά μονάδα)
+  b = {x0:-4, x1:4, y0:0, y1:2.25}; m = mk(b, 2, .6); o = gridS(m, b, .25, 1, true);
+  o += polyS(m, wPts(1, -4, 4, 400), '#6741d9', .045) + ciS(m, [0, 1], 1, '#1971c2', .03) + tx(m.X(.2), m.Y(1), 'κύκλος, ακτίνα 1', .24, 'fill="#1971c2"');
+  o += tx(m.X(0) - .4, m.Y(0) + .45, 'O', .3, 'font-weight="700"');
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (εμβαδόν και κλίση).</b> Η καμπύλη για a = 1, από x = −4 ως x = 4. Κάθε τετραγωνάκι είναι 0,25 × 0,25 (16 τετραγωνάκια = 1). Ο κύκλος της κατασκευής, με ακτίνα 1, χωρά ακριβώς κάτω από την κορυφή.</div>';
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">⭕ Κατασκευή</span>', con:'ky', t:'Από την κατασκευή στην εξίσωση', hint:'Ξεκίνα από τον κύκλο και την ακτίνα, βρες το M και το N, φτιάξε το P, και στο τέλος διώξε το λ.', s:[
+    ['Ο κύκλος έχει κέντρο (0, a) και ακτίνα a: x² + y² = 2ay. Η ακτίνα είναι y = λx.', 'Πρώτα οι δύο εξισώσεις.'],
+    ['Αντικαθιστούμε y = λx στον κύκλο: x²(1 + λ²) = 2aλx, άρα M = (2aλ/(1 + λ²), 2aλ²/(1 + λ²)).', 'Η τομή ακτίνας και κύκλου δίνει το M.'],
+    ['Η ακτίνα συναντά την y = 2a όταν λx = 2a: N = (2a/λ, 2a).', 'Μετά το N.'],
+    ['Το P έχει το x του N και το y του M: P = (2a/λ, 2aλ²/(1 + λ²)).', 'Το P φτιάχνεται από τα M και N.'],
+    ['Από x = 2a/λ βρίσκουμε λ = 2a/x.', 'Για να φύγει το λ, το γράφουμε με το x.'],
+    ['Αντικαθιστούμε: y = 2a(4a²/x²)/(1 + 4a²/x²) = 8a³/(x² + 4a²).', 'Η τελική απλοποίηση.']]},
+  eq:{tag:'<span class="tag ast">Εξίσωση</span>', con:'', t:'Κορυφή και ασύμπτωτη', hint:'Ξεκίνα από το x² ≥ 0, φτάσε στο φράγμα y ≤ 2a, και μετά δες τι γίνεται για μεγάλα |x|.', s:[
+    ['Για κάθε x ισχύει x² ≥ 0.', 'Το πιο απλό γεγονός πρώτα.'],
+    ['Άρα x² + 4a² ≥ 4a² > 0: ο παρονομαστής είναι πάντα θετικός.', 'Προσθέτουμε 4a².'],
+    ['Επομένως y = 8a³/(x² + 4a²) ≤ 8a³/(4a²) = 2a, με ισότητα μόνο για x = 0: η κορυφή είναι (0, 2a).', 'Μικρότερος παρονομαστής, μεγαλύτερο κλάσμα.'],
+    ['Επίσης y > 0 για κάθε x: η καμπύλη δεν συναντά ποτέ τον άξονα x.', 'Αριθμητής και παρονομαστής θετικοί.'],
+    ['Όσο μεγαλώνει το |x|, ο παρονομαστής μεγαλώνει απεριόριστα, άρα το y πλησιάζει το 0.', 'Τώρα κοιτάμε μακριά από την κορυφή.'],
+    ['Άρα ο άξονας x (y = 0) είναι ασύμπτωτη της καμπύλης.', 'Το συμπέρασμα.']]},
+  sk:{tag:'<span class="tag sk">🔺 Εμβαδόν</span>', con:'sk', t:'Πώς εκτιμώ το εμβαδόν με λωρίδες', hint:'Πρώτα το διάστημα, μετά οι λωρίδες, μετά το άθροισμα, και στο τέλος τι αλλάζω για να βελτιώσω.', s:[
+    ['Διαλέγω ένα διάστημα [−X, X] γύρω από την κορυφή.', 'Πρώτα πού μετράμε.'],
+    ['Το χωρίζω σε n λωρίδες με πλάτος 2X/n.', 'Μετά οι λωρίδες.'],
+    ['Για κάθε λωρίδα παίρνω ως ύψος το y στη μέση της και υπολογίζω πλάτος × ύψος.', 'Το εμβαδόν κάθε ορθογωνίου.'],
+    ['Προσθέτω τα εμβαδά όλων των ορθογωνίων.', 'Το άθροισμα.'],
+    ['Αυξάνω το n (τα ορθογώνια «ταιριάζουν» καλύτερα) και το X (μπαίνουν και οι «ουρές»).', 'Πώς βελτιώνω την εκτίμηση.'],
+    ['Διαιρώ με το εμβαδόν του κύκλου, πa²: ο λόγος πλησιάζει το 4.', 'Η σύγκριση στο τέλος.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  sk:[
+    ['Πού είναι η πιο απότομη πλαγιά του λόφου; Πώς το βρήκες;', [['10', '11', '12', '15', 'διαφορ', 'πινακ', 'πίνακ']], 'Σωστά: ανάμεσα στα 10 και 15 m από την κορυφή, εκεί όπου το ύψος πέφτει περισσότερο ανά 5 m (ακριβώς στα 11,5 m).', 'Συμπλήρωσε τον πίνακα του Α1 και υπολόγισε πόσο πέφτει το ύψος σε κάθε 5 m.'],
+    ['Πόση είναι η μεγαλύτερη κλίση, σε %;', [['65', '64', '0,65', '0.65']], 'Ακριβώς: περίπου 65%. Είναι πολύ απότομη: εκεί θέλει σκαλοπάτια.', 'Ακούμπησε τον χάρακα εφαπτόμενο στο πιο απότομο σημείο και μέτρησε ύψος/οριζόντια απόσταση.'],
+    ['Η μέση κλίση από τα 20 m ως την κορυφή είναι 50%. Γιατί δεν αρκεί για να αποφασίσουμε;', [['μεση', 'μέση', 'μεγιστ', 'κορυφ', 'επιπεδ', 'επίπεδ', '65']], 'Σωστά: η μέση κλίση κρύβει ένα κομμάτι με 65% και ένα σχεδόν επίπεδο κοντά στην κορυφή.', 'Σύγκρινε την κλίση κοντά στην κορυφή με την κλίση στα 11,5 m.']
+  ],
+  ky:[
+    ['Πώς βρίσκεις το P από μια ακτίνα;', [['κατακορυφ', 'οριζοντ', 'του n', 'του m']], 'Σωστά: το P έχει το x του N (πάνω ευθεία) και το y του M (κύκλος).', 'Η ακτίνα κόβει τον κύκλο στο M και την πάνω ευθεία στο N. Τι παίρνεις από το καθένα;'],
+    ['Για ποια γωνία της ακτίνας το P είναι στο μισό ύψος;', [['45']], 'Ακριβώς: στις 45°, όπου το M είναι στο ύψος του κέντρου.', 'Το μισό ύψος είναι a, όσο το ύψος του κέντρου του κύκλου. Πότε το M είναι εκεί;'],
+    ['Γιατί το P δεν φτάνει ποτέ στον άξονα x;', [['οριζοντ', 'ασυμπτ', 'θετικ', 'ποτε', 'μηδεν']], 'Σωστά: το M φτάνει στο O μόνο αν η ακτίνα είναι οριζόντια, και τότε δεν υπάρχει N. Άρα το ύψος μένει θετικό.', 'Πού πηγαίνει το M όταν η ακτίνα γέρνει πολύ; Και το N;']
+  ],
+  eq:[
+    ['Γιατί το μέγιστο ύψος είναι 2a;', [['x²', 'x^2', 'παρονομαστ', '4a²', 'x = 0', 'x=0']], 'Σωστά: x² + 4a² ≥ 4a², άρα y ≤ 8a³/4a² = 2a, με ισότητα για x = 0.', 'Πότε ο παρονομαστής x² + 4a² γίνεται ο μικρότερος δυνατός;'],
+    ['Σε ποιο x το ύψος είναι το μισό;', [['2a', '2α', '±2']], 'Ακριβώς: x = ±2a.', 'Λύσε 8a³/(x² + 4a²) = a.'],
+    ['Γιατί η καμπύλη είναι συμμετρική ως προς τον άξονα y;', [['x²', 'x^2', '−x', '-x', 'αρτι', 'άρτι']], 'Σωστά: το x εμφανίζεται μόνο ως x², άρα y(−x) = y(x).', 'Βάλε −x στη θέση του x. Αλλάζει κάτι;']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Β΄ Λυκείου που μελετά τη Μάγισσα της Agnesi y = 8a³/(x² + 4a²), με αφορμή έναν λόφο με τομή y = 8000/(x² + 400) (σε μέτρα).\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω ένα επιχείρημα που έγραψα για τον μηχανικό του δήμου: πού είναι η πιο απότομη πλαγιά ενός λόφου με τομή y = 8000/(x² + 400) και πού χρειάζονται σκαλοπάτια. Μην το ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΤο επιχείρημά μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «η πλαγιά ενός λόφου σε σχήμα καμπάνας είναι πιο απότομη στο μισό ύψος»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που ελέγχει αριθμητικά τον ισχυρισμό σου για πέντε σημεία της καμπύλης, και πες μου τι τιμές να περιμένω. Αν ο έλεγχος αποτύχει, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Κατασκευή στο GeoGebra', 'Γράψε μου εντολές GeoGebra Classic για [π.χ. έναν κύκλο ακτίνας 1 που ακουμπά τον άξονα x στο O, μια ακτίνα από το O που γυρίζει, και το σημείο P που γράφει τη Μάγισσα της Agnesi]. Εξήγησε σε μία γραμμή τι κάνει κάθε εντολή. Θα τις δοκιμάσω και θα σου πω αν κάτι δεν δούλεψε.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Νεφροειδής: το φως στο φλιτζάνι και τα δύο κέρματα</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#5c3d2e; --park:#e67700;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#c2255c; --ky:#1971c2; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fdf2ea;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Νεφροειδής: το φως στο φλιτζάνι και τα δύο κέρματα</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ και τη Γ΄ Λυκείου. Μια φωτεινή καμπύλη στον πάτο μιας κούπας και ένα κέρμα που κυλά γύρω από ένα διπλάσιο οδηγούν στην ίδια καμπύλη: x = a(3συνt − συν3t), y = a(3ημt − ημ3t).</p>
+    <div class="meta">
+      <span class="chip">Β΄–Γ΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Παραμετρικές εξισώσεις · Οπτική · Ιστορία</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">🪙 Κέρματα</button><button type="button" class="conb" data-c="sk" aria-pressed="true">☕ Φως</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: ένα φωτεινό «νεφρό» στο γάλα</h2>
+  <div class="probText">
+  <p>Πρωινό στο κυλικείο. Ο ήλιος μπαίνει χαμηλά από το παράθυρο, και η Ζωή βλέπει στον πάτο της κούπας της με το γάλα μια φωτεινή καμπύλη: δύο τόξα που ενώνονται σε μια λαμπερή μύτη. Η κούπα έχει εσωτερική ακτίνα 4 cm.</p>
+  <p>Στο διπλανό τραπέζι ο Στέλιος παίζει με δύο κέρματα: ένα μικρό και ένα με διπλάσια ακτίνα. Κρατά το μεγάλο ακίνητο και κυλά το μικρό γύρω του, χωρίς να γλιστρά, ώσπου να επιστρέψει στη θέση του. «Πόσες φορές γύρισε γύρω από τον εαυτό του;» ρωτά. Η Ζωή λέει «δύο, αφού η περίμετρος του μεγάλου είναι διπλάσια».</p>
+  <ol>
+    <li>Πού βρίσκεται η λαμπερή μύτη στην κούπα; Γιατί σχηματίζεται εκεί;</li>
+    <li>Πόσες στροφές κάνει στ’ αλήθεια το μικρό κέρμα;</li>
+    <li>Ένα σημάδι στο χείλος του μικρού κέρματος γράφει μια καμπύλη. Τι σχέση έχει με τη φωτεινή καμπύλη της κούπας;</li>
+  </ol>
+  <p>Και οι δύο καμπύλες είναι η <b>νεφροειδής</b> («σε σχήμα νεφρού»): η επικυκλοειδής που γράφει κύκλος ακτίνας a όταν κυλά εξωτερικά σε κύκλο ακτίνας 2a.</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ ή Γ΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί την τριγωνομετρία (ακτίνια, τύποι τριπλάσιου τόξου), το μήκος τόξου, τις παραμετρικές εξισώσεις, τον νόμο της ανάκλασης και το ισοσκελές τρίγωνο που σχηματίζουν δύο ακτίνες κύκλου.</td></tr>
+    <tr><th>Η ιδέα</th><td>Δύο εικόνες της καθημερινότητας, η φωτεινή καμπύλη στην κούπα και το παράδοξο των κερμάτων, καταλήγουν στην ίδια καμπύλη. Οι μαθητές κυλούν χάρτινους δίσκους και μετρούν στροφές (τρεις, όχι δύο), σχεδιάζουν ανακλασμένες ακτίνες με τον κανόνα «από το θ στο 3θ + 180°» και βλέπουν τη νεφροειδή να αναδύεται ως περίβλημα. Στο τέλος βρίσκουν τις εξισώσεις και αποδεικνύουν ότι οι ανακλασμένες ακτίνες εφάπτονται στη νεφροειδή με a = R/4.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από τα κέρματα και μισές από το φως.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Χαρτόνι, ψαλίδι, πινέζα, μολύβι, χάρακας, μοιρογνωμόνιο, δύο κέρματα (π.χ. 10 λεπτά και 2 ευρώ: ο λόγος δεν είναι ακριβώς 2, αλλά βοηθά), μια κούπα ή ένα δαχτυλίδι, ένας φακός κινητού, τα φύλλα Υ1–Υ3.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Κύλιση, Κέρματα, Καυστική, Εξίσωση), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να περιγράφουν τη νεφροειδή ως επικυκλοειδή (κύκλος a γύρω από κύκλο 2a) και να εξηγούν γιατί έχει δύο μύτες·</li>
+    <li>να λύνουν το παράδοξο των κερμάτων: κύκλος r γύρω από κύκλο R κάνει (R + r)/r στροφές·</li>
+    <li>να κατασκευάζουν τη νεφροειδή ως καυστική με ανακλασμένες ακτίνες και να αιτιολογούν τον κανόνα «θ → 3θ + 180°»·</li>
+    <li>να βρίσκουν τις εξισώσεις x = a(3συνt − συν3t), y = a(3ημt − ημ3t), το μήκος 24a και το εμβαδόν 12πa²·</li>
+    <li>να διηγούνται την ιστορία της καμπύλης και να ελέγχουν επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Ημίτονο και συνημίτονο σε ακτίνια, μήκος τόξου s = rθ, νόμος της ανάκλασης (γωνία πρόσπτωσης = γωνία ανάκλασης ως προς την κάθετη), η ακτίνα κύκλου είναι κάθετη στην εφαπτομένη, εξωτερική γωνία τριγώνου.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Η φωτεινή καμπύλη στην κούπα και τα κέρματα είναι φαινόμενα που ο καθένας μπορεί να δει στο σπίτι. Η μετάφρασή τους σε «κύλιση χωρίς ολίσθηση» και «ανάκλαση σε κύκλο» είναι η οριζόντια μαθηματικοποίηση. Οι εξισώσεις και η απόδειξη ότι οι δύο καμπύλες ταυτίζονται είναι η κάθετη.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> κέρματα και χάρτινοι δίσκοι, φακός και δαχτυλίδι. <i>Εικονική:</i> το πρότυπο, οι ανακλασμένες ακτίνες ως χορδές. <i>Συμβολική:</i> x = a(3συνt − συν3t), (R + r)/r, a = R/4.</div>
+  </div>
+  <div class="box"><b>Πρόβλεψη πριν από το πείραμα.</b> Η απάντηση «δύο στροφές» είναι τόσο πειστική, που το πείραμα με τα κέρματα δημιουργεί πραγματική έκπληξη. Αυτή η έκπληξη κινεί την αναζήτηση της εξήγησης.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(25΄)</td><td>Η κούπα και τα κέρματα. Πρόβλεψη για τις στροφές. Ο νόμος της ανάκλασης. Το πρότυπο (Υ1).</td><td>Ενεργητική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Χάρτινοι δίσκοι γύρω από διπλάσιο δίσκο (Υ2) ή ανακλασμένες ακτίνες ως χορδές (Υ3). Ο κανόνας των στροφών. Γιατί η μύτη λάμπει.</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(30΄)</td><td>Κύλιση με ίχνος, κέρματα με κάθε λόγο, η καυστική με όσες ακτίνες θέλουμε, η εξίσωση.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Παραμετρικές και καρτεσιανή εξίσωση, η απόδειξη για την καυστική. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Η κούπα του σπιτιού, η Γη και ο Ήλιος, πότε η καυστική δεν είναι νεφροειδής.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Επιχείρημα προς τον Στέλιο και τη Ζωή, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Κέρματα ή φως;</b> Τα κουμπιά «🪙 Κέρματα» και «☕ Φως» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, το πρότυπο, ο κανόνας των στροφών, οι εξισώσεις και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί η πρόβλεψη “δύο στροφές” δεν είναι σωστή;» Μετά τη φάση Β: «Γιατί η μύτη είναι στη μέση της ακτίνας της κούπας;» Μετά τη φάση Δ: «Πού είναι το κέντρο του μικρού κύκλου τη στιγμή t;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>«Το μικρό κέρμα κάνει δύο στροφές.»</td><td>Το πείραμα με ένα βελάκι ζωγραφισμένο στο κέρμα. Η εξήγηση: το κέντρο του διανύει κύκλο ακτίνας 3a, όχι 2a.</td></tr>
+    <tr><td>Μετρούν τη γωνία ανάκλασης από την επιφάνεια και όχι από την κάθετη (την ακτίνα).</td><td>Η κάθετη στον κύκλο είναι η ακτίνα OP. Το Υ3 έχει σχεδιασμένες τις ακτίνες.</td></tr>
+    <tr><td>«Η μύτη είναι στο κέντρο της κούπας.»</td><td>Οι κοντινές στον άξονα ακτίνες συγκεντρώνονται στο μέσο της ακτίνας, R/2 (όπως η εστία ενός σφαιρικού κατόπτρου).</td></tr>
+    <tr><td>Συγχέουν το a της νεφροειδούς με την ακτίνα της κούπας.</td><td>Στην κούπα ο σταθερός κύκλος έχει ακτίνα R/2 και ο κυλιόμενος R/4.</td></tr>
+    <tr><td>Ξεχνούν ότι η καυστική είναι μισή νεφροειδής.</td><td>Το φως φωτίζει μόνο τη μία πλευρά της κούπας. Με φως και από τις δύο πλευρές βλέπουμε όλη την καμπύλη.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Δοκιμάστε από πριν: φακός κινητού, χαμηλά και λίγο μακριά, πάνω σε δαχτυλίδι ή στο εσωτερικό μιας κούπας με γάλα. Η καμπύλη φαίνεται καθαρότερα όταν το φως έρχεται σχεδόν παράλληλα με το τραπέζι.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: το φως στο φλιτζάνι και τα δύο κέρματα</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Το φως στην κούπα</h3>
+    <p>Πρώτα δοκίμασε: φώτισε με τον φακό του κινητού, χαμηλά και από λίγη απόσταση, ένα δαχτυλίδι πάνω σε λευκό χαρτί ή το εσωτερικό μιας κούπας. Σχεδίασε αυτό που βλέπεις. …………</p>
+    <p><b>Το πρότυπο.</b> Στο φύλλο Υ1 η κούπα έχει ακτίνα R = 8 cm (σε μεγέθυνση) και το φως έρχεται από αριστερά. Είναι τυπωμένη η φωτεινή καμπύλη.</p>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Α2. Τα δύο κέρματα</h3>
+    <p>Γράψε την πρόβλεψή σου πριν κάνεις οτιδήποτε: πόσες στροφές θα κάνει το μικρό κέρμα; …………</p>
+    <div data-q="m3"></div>
+    <div data-q="m4"></div>
+    <div data-q="m5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">🪙 Κέρματα</span>Β1. Χάρτινοι δίσκοι</h3>
+    <p>Στο φύλλο Υ2 υπάρχουν ένας μεγάλος δίσκος (R = 4 cm) και ένας μικρός (r = 2 cm) με ένα βελάκι και μια τρύπα P στο χείλος.</p>
+    <ol>
+      <li>Κόλλησε το Υ2 σε χαρτόνι και κόψε τους δίσκους. Στερέωσε τον μεγάλο με πινέζα στη μέση ενός λευκού χαρτιού.</li>
+      <li>Ακούμπησε τον μικρό απ’ έξω, με το P πάνω στον μεγάλο. Κύλισέ τον γύρω-γύρω χωρίς να γλιστρά, μετρώντας πόσες φορές το βελάκι δείχνει ξανά προς τα πάνω.</li>
+      <li>Ξανακάνε τη διαδρομή σημειώνοντας κάθε λίγο με το μολύβι από την τρύπα P. Ένωσε τα σημεία.</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">☕ Φως</span>Β2. Ακτίνες ως χορδές</h3>
+    <p>Στο φύλλο Υ3 υπάρχει κύκλος R = 8 cm με σημεία ανά 10° και οριζόντιες ακτίνες φωτός από αριστερά, που χτυπούν το δεξί μισό του κύκλου στα σημεία −80°, −70°, …, 80°.</p>
+    <ol>
+      <li>Για την ακτίνα που χτυπά στο σημείο 30°, φέρε την ακτίνα του κύκλου OP (την κάθετη) και σχεδίασε με το μοιρογνωμόνιο την ανακλασμένη ακτίνα.</li>
+      <li>Έλεγξε ότι η ανακλασμένη ακτίνα καταλήγει στο σημείο 3 · 30° + 180° = 270° του κύκλου.</li>
+      <li>Με τον κανόνα «από το θ στο 3θ + 180°» σχεδίασε όλες τις ανακλασμένες ακτίνες ως χορδές. Τι σχήμα εμφανίζεται;</li>
+    </ol>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Ο κανόνας των στροφών</h3>
+    <p>Το κέντρο του μικρού κέρματος (ακτίνα r) γυρίζει γύρω από το κέντρο του μεγάλου (ακτίνα R) σε απόσταση R + r. Σε κάθε στροφή του μικρού, το κέντρο του προχωρά 2πr.</p>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Γιατί η μύτη λάμπει;</h3>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο της νεφροειδούς">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο της νεφροειδούς"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Η κύλιση</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">🪙 Κέρματα</span>Γ4. Κάθε λόγος ακτίνων</h3>
+    <div data-q="g4"></div>
+    <table class="ws-tab"><tr><th>R/r</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>στροφές</td><td></td><td></td><td></td><td></td></tr><tr><td>μύτες</td><td></td><td></td><td></td><td></td></tr></table>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">☕ Φως</span>Γ5. Η καυστική</h3>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Γ6–Γ7. Μήκος και εμβαδόν</h3>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ1. Από την κύλιση στις εξισώσεις</h3>
+    <p>Ο σταθερός κύκλος έχει ακτίνα 2a και κέντρο O. Όταν το κέντρο K του μικρού κύκλου (ακτίνα a) έχει γωνία t, βρίσκεται σε απόσταση 3a από το O. Ο μικρός κύκλος έχει «ξετυλίξει» πάνω στον μεγάλο τόξο 2a · t, άρα έχει γυρίσει γύρω από το K κατά 2t ως προς την ακτίνα OK, δηλαδή κατά 3t συνολικά.</p>
+    <div class="eqn">x = a(3συνt − συν3t), &nbsp; y = a(3ημt − ημ3t)</div>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <p>Με απαλοιφή του t προκύπτει η καρτεσιανή εξίσωση <b>(x² + y² − 4a²)³ = 108 a⁴ y²</b>, έκτου βαθμού.</p>
+    <div data-q="d3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Δ2. Η καυστική είναι νεφροειδής <span class="lv E">Ε</span></h3>
+    <p>Ακτίνα παράλληλη στον άξονα x χτυπά την κούπα (ακτίνα R) στο P = R(συνθ, ημθ). Η κάθετη είναι η OP, οπότε η ανακλασμένη ακτίνα έχει διεύθυνση γωνίας 2θ + 180°. Το σημείο της νεφροειδούς με a = R/4 και t = θ απέχει από το P ακριβώς (R/2)συνθ πάνω σε αυτή την ακτίνα, και η ακτίνα εφάπτεται εκεί στη νεφροειδή.</p>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+    <div data-q="d6"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Η κούπα και ο ουρανός</h3>
+    <div data-q="e1"></div>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Οπτική</span>Ε2. Πάντα νεφροειδής; <span class="lv E">Ε</span></h3>
+    <div data-q="e3"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Εξήγησε σε 3 ή 4 προτάσεις στη Ζωή και στον Στέλιο γιατί το μικρό κέρμα κάνει τρεις στροφές και όχι δύο, και τι κοινό έχει η καμπύλη του κέρματος με τη φωτεινή καμπύλη της κούπας. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="ky">Τα δύο κέρματα</option><option value="sk">Το φως στην κούπα</option><option value="eq">Οι εξισώσεις</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Η νεφροειδής έχει δύο μύτες. Ένα κέρμα που κυλά γύρω από διπλάσιο κέρμα κάνει δύο στροφές. Η φωτεινή καμπύλη στην κούπα σχηματίζεται όταν οι ακτίνες του φωτός έρχονται παράλληλες. Το μήκος της νεφροειδούς είναι 8a.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος έλεγχος στηρίζει κάθε ισχυρισμό σου;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές την πρόβλεψή σου στο Α2 και το σχέδιό σου στο Α1. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>περιγράψω πώς γεννιέται η νεφροειδής από δύο κύκλους</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω το παράδοξο των κερμάτων</td><td></td><td></td><td></td></tr>
+    <tr><td>σχεδιάσω ανακλασμένες ακτίνες και να δω την καυστική</td><td></td><td></td><td></td></tr>
+    <tr><td>βρω τις εξισώσεις της καμπύλης</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω γιατί η καυστική της κούπας είναι νεφροειδής</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+  <div class="sheet" id="sheetY3" data-con="sk"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Στο Υ1 η μύτη απέχει 4 cm = R/2 από το O. Η ανάκλαση γίνεται με ίσες γωνίες ως προς την ακτίνα OP, που είναι η κάθετη στο τοίχωμα.</li>
+      <li><b>Α2.</b> Το μικρό κέρμα κάνει 3 στροφές. Το κέντρο του διανύει κύκλο ακτίνας 3 cm, μήκους 6π ≈ 18,85 cm. Η νεφροειδής είναι κλειστή καμπύλη με δύο μύτες πάνω στον σταθερό κύκλο.</li>
+      <li data-con="ky"><b>Β1.</b> Στο ένα τέταρτο του γύρου: 0,75 στροφές. Μέγιστη απόσταση του P από το κέντρο: 4 + 4 = 8 cm. Δύο μύτες.</li>
+      <li data-con="sk"><b>Β2.</b> Για θ = 30° η γωνία με την OP είναι 30° και η ανακλασμένη καταλήγει στο 270°. Από το 50° καταλήγει στο 330°. Οι χορδές σχηματίζουν, ως περίβλημα, μισή νεφροειδή με μύτη στο (4 ; 0). Πίνακας: −80° → 300°, −60° → 0°, −40° → 60°, −20° → 120°, 0° → 180°, 20° → 240°, 40° → 300°, 60° → 0°, 80° → 60°.</li>
+      <li><b>Β3.</b> (R + r)/r: για R = 3, r = 1 έχουμε 4 στροφές· για ίσα κέρματα 2 (η καμπύλη είναι καρδιοειδής).</li>
+      <li><b>Β4.</b> Κοντά στη μύτη περνούν πολλές ανακλασμένες ακτίνες πολύ κοντά μεταξύ τους.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> a = 1: για t = 90°, y = 4· για t = 60°, x = 2,5. Οι 3 στροφές: το κέντρο κινείται σε κύκλο 3a.</li>
+      <li data-con="ky"><b>Γ4.</b> R/r = 1, 2, 3, 4: στροφές 2, 3, 4, 5 και μύτες 1, 2, 3, 4. Για R/r = 5: 5 μύτες.</li>
+      <li data-con="sk"><b>Γ5.</b> R = 8, θ = 60°: PN = 4 · 0,5 = 2.</li>
+      <li><b>Γ6–Γ7.</b> Μήκος 24, εμβαδόν 12π ≈ 37,70.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>Για a = 2, t = 90°: y = 8. Το κέντρο είναι στο (3a συνt, 3a ημt). Στο (0 ; 4) με a = 1: (16 − 4)³ = 1728 = 108 · 16. Η ανακλασμένη ακτίνα έχει διεύθυνση 2θ + 180°, επειδή είναι η συμμετρική της αντίθετης της εισερχόμενης ως προς την OP. Για την κούπα R = 8: a = 2, η καυστική (μισή νεφροειδής) έχει μήκος 12a = 24 cm. Έλεγχος ότι το N(θ) = (R/4)(3συνθ − συν3θ, 3ημθ − ημ3θ) είναι πάνω στην ακτίνα: P − N = (R/4)(συνθ + συν3θ, ημθ + ημ3θ) = (R/2)συνθ (συν2θ, ημ2θ), παράλληλο στη διεύθυνση της ανακλασμένης.</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> Κούπα 4 cm: η μύτη απέχει 2 cm από το κέντρο. Η Γη κάνει 366,25 περιστροφές ως προς τα αστέρια σε ένα έτος.</li>
+      <li><b>Ε2.</b> Όχι. Με πηγή πάνω στο χείλος του κύκλου η καυστική είναι καρδιοειδής· νεφροειδής βγαίνει με παράλληλες ακτίνες.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό επιχείρημα: το κέντρο του μικρού κέρματος δεν κινείται πάνω στην περίμετρο του μεγάλου, αλλά σε κύκλο με ακτίνα R + r = 3r. Κάθε στροφή του μικρού το μετακινεί κατά 2πr, άρα σε έναν γύρο κάνει 2π · 3r / 2πr = 3 στροφές. Ένα σημάδι στο χείλος του μικρού κέρματος γράφει τη νεφροειδή, και την ίδια καμπύλη (μισή, με a = R/4) σχηματίζουν οι ανακλασμένες ακτίνες του ήλιου στην κούπα, επειδή όλες εφάπτονται σε αυτήν.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: σωστή. 2η: λάθος (τρεις στροφές). 3η: σωστή. 4η: λάθος (24a).</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Πίνακας τιμών.</b> Δίνουμε πίνακα για t = 0°, 30°, …, 360° και οι μαθητές υπολογίζουν x, y και σχεδιάζουν την καμπύλη σημείο προς σημείο.</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο τα κέρματα (κουμπί «🪙 Κέρματα»).</li>
+    <li><b>Σκονάκι.</b> συν3t = 4συν³t − 3συνt · ημ3t = 3ημt − 4ημ³t · μήκος τόξου s = rθ · γωνία πρόσπτωσης = γωνία ανάκλασης.</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Η οικογένεια των επικυκλοειδών.</b> Για R/r = k ακέραιο, η καμπύλη έχει k μύτες. Τι γίνεται για R/r = 5/2; Πόσους γύρους χρειάζεται για να κλείσει;</li>
+    <li><b>Ο πίνακας πολλαπλασιασμού στον κύκλο.</b> Σε κύκλο με 200 σημεία, ενώστε το σημείο n με το 2n: προκύπτει καρδιοειδής. Με το 3n: νεφροειδής. Γιατί; (Σύγκρινε με τον κανόνα θ → 3θ + 180°.)</li>
+    <li><b>Η απόδειξη της επαφής.</b> Δείξτε με παραγώγους ότι η εφαπτομένη της νεφροειδούς στο N(θ) έχει διεύθυνση (συν2θ, ημ2θ), όπως η ανακλασμένη ακτίνα.</li>
+    <li><b>Μήκος με ολοκλήρωμα.</b> Δείξτε ότι √(x′² + y′²) = 6a|ημt| και ολοκληρώστε από 0 ως 2π.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Φωτογραφίστε την καυστική σε κούπες διαφορετικού μεγέθους και μετρήστε αν η μύτη είναι πάντα στο R/2.</li>
+    <li>Φτιάξτε string art: 36 καρφάκια σε κύκλο και κλωστή από το θ στο 3θ + 180°.</li>
+    <li>Ψάξτε στο διαδίκτυο για το «coin rotation paradox» και βρείτε άλλα παραδείγματα όπου ένας γύρος «προσθέτει» μια στροφή.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με τη νεφροειδή</th></tr>
+    <tr><td><b>Καθημερινή ζωή</b></td><td>Η φωτεινή καμπύλη σε κούπες, δαχτυλίδια και κατσαρόλες· κέρματα και γρανάζια.</td></tr>
+    <tr><td><b>Φυσική</b></td><td>Νόμος της ανάκλασης, καυστικές, εστίαση σε σφαιρικά κάτοπτρα και η σφαιρική εκτροπή, πλανητικά γρανάζια, αστρική και ηλιακή ημέρα.</td></tr>
+    <tr><td><b>Μαθηματικά</b></td><td>Παραμετρικές εξισώσεις, τύποι τριπλάσιου τόξου, περίβλημα οικογένειας ευθειών, επικυκλοειδείς, μήκος και εμβαδόν.</td></tr>
+    <tr><td><b>Τέχνη</b></td><td>String art, σχέδια με σπιρογράφο, κάρτες pop-up.</td></tr>
+    <tr><td><b>Ιστορία</b></td><td>Ο Huygens και η θεωρία του φωτός, ο Tschirnhaus, ο Proctor.</td></tr>
+  </table>
+  <h3>Β.1 Python</h3>
+  <pre>import math
+
+def nep(a, t):
+    return a*(3*math.cos(t) - math.cos(3*t)), a*(3*math.sin(t) - math.sin(3*t))
+
+# Έλεγχος της καρτεσιανής εξίσωσης
+a = 1
+for t in (0.3, 1.1, 2.5, 4.0):
+    x, y = nep(a, t)
+    print(round((x*x + y*y - 4*a*a)**3 - 108*a**4*y*y, 9))   # 0
+
+# Η ανακλασμένη ακτίνα από το θ περνά από το N(θ) με a = R/4
+R = 8
+for deg in (-60, -20, 30, 70):
+    th = math.radians(deg)
+    P = (R*math.cos(th), R*math.sin(th))
+    r = (-math.cos(2*th), -math.sin(2*th))
+    d = R/2*math.cos(th)
+    N1 = (P[0] + d*r[0], P[1] + d*r[1])
+    N2 = nep(R/4, th)
+    print(deg, round(math.dist(N1, N2), 12))                # 0
+
+# Το μήκος με μικρά τμήματα
+pts = [nep(1, 2*math.pi*i/100000) for i in range(100001)]
+print(sum(math.dist(pts[i], pts[i+1]) for i in range(100000)))   # ≈ 24</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Christiaan Huygens</b><br>1678</td><td>Δείχνει ότι η νεφροειδής είναι η καυστική ενός κύκλου όταν η πηγή του φωτός είναι στο άπειρο (παράλληλες ακτίνες). Δημοσιεύει το αποτέλεσμα στο «Traité de la lumière» το 1690.</td></tr>
+    <tr><td><b>Ehrenfried Walther von Tschirnhaus</b><br>περίπου 1679</td><td>Μελετά, μαζί με τον Huygens, τις καυστικές καμπύλες, ανάμεσά τους και τη νεφροειδή.</td></tr>
+    <tr><td><b>Jakob Bernoulli</b><br>1692</td><td>Δείχνει ότι η νεφροειδής είναι και η καυστική της καρδιοειδούς, όταν η πηγή του φωτός είναι στη μύτη της.</td></tr>
+    <tr><td><b>George Airy</b><br>1838</td><td>Δίνει τη θεωρητική εξήγηση με την κυματική θεωρία του φωτός.</td></tr>
+    <tr><td><b>Richard A. Proctor</b><br>1878</td><td>Στο βιβλίο του «The Geometry of Cycloids» δίνει στην επικυκλοειδή με δύο μύτες το όνομα «νεφροειδής», σε σχήμα νεφρού.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Τι ήταν η «διαμάχη» για τη φύση του φωτός (σωματίδια ή κύματα) και πώς συνδέονται οι καυστικές με αυτήν;</li>
+    <li>Γιατί πολλές καμπύλες πήραν το όνομά τους πολύ αργότερα από την ανακάλυψή τους;</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Η κύλιση</h3>
+  <pre>a = 1
+t = Slider(0, 2π, 0.01)
+c = Circle((0, 0), 2a)
+K = (3a cos(t), 3a sin(t))
+k = Circle(K, a)
+P = (a (3cos(t) - cos(3t)), a (3sin(t) - sin(3t)))
+Segment(K, P)
+SetTrace(P, true)
+νεφρ = Curve(a (3cos(s) - cos(3s)), a (3sin(s) - sin(3s)), s, 0, 2π)</pre>
+  <div data-con="ky">
+  <h3><span class="tag ky">🪙 Κέρματα</span></h3>
+  <pre>m = Slider(1, 6, 0.5)
+R_1 = 2
+r_1 = R_1 / m
+Curve((R_1 + r_1) cos(s) - r_1 cos((R_1 + r_1) / r_1 s), (R_1 + r_1) sin(s) - r_1 sin((R_1 + r_1) / r_1 s), s, 0, 2π)</pre>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">☕ Φως</span></h3>
+  <pre>R_2 = 4
+Circle((0, 0), R_2)
+Sequence(Segment((R_2 cos(θ), R_2 sin(θ)), (R_2 cos(3θ + π), R_2 sin(3θ + π))), θ, -85°, 85°, 5°)
+Curve(R_2 / 4 (3cos(s) - cos(3s)), R_2 / 4 (3sin(s) - sin(3s)), s, -π/2, π/2)</pre>
+  <p>Η Sequence σχεδιάζει τις ανακλασμένες ακτίνες ως χορδές· η Curve είναι η μισή νεφροειδής που τις περιβάλλει.</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Νεφροειδής: το φως στο φλιτζάνι και τα δύο κέρματα · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Στο Υ1 (R = 8 cm), πόσο απέχει η λαμπερή μύτη από το κέντρο O της κούπας; (cm)', type:'num', ans:4, tol:.25, unit:'cm',
+   ok:'Σωστά: 4 cm, δηλαδή R/2. Η μύτη είναι στη μέση της ακτίνας.', fb:[[v=>Math.abs(v-8)<.3, 'Αυτή είναι η ακτίνα της κούπας. Η μύτη είναι πιο μέσα.'], [v=>Math.abs(v)<.3, 'Η μύτη δεν είναι στο κέντρο. Μέτρα από το O ως τη μύτη.']], no:'Μέτρα με τον χάρακα από το O ως τη μύτη της καμπύλης.', help:['Η μύτη είναι πάνω στον οριζόντιο άξονα.', 'Ανάμεσα στο κέντρο και στο τοίχωμα.', 'Στη μέση.'], sol:'4 cm (R/2)'},
+ m2:{lv:'Β', q:'Πώς ανακλάται μια ακτίνα φωτός στο εσωτερικό τοίχωμα της κούπας;', type:'choice', opts:[
+     T('Η γωνία πρόσπτωσης είναι ίση με τη γωνία ανάκλασης, μετρημένες από την κάθετη, που εδώ είναι η ακτίνα OP', 1, 'Σωστά. Η ακτίνα του κύκλου είναι κάθετη στην εφαπτομένη, άρα παίζει τον ρόλο της κάθετης στον «καθρέφτη».'),
+     T('Η ακτίνα επιστρέφει πάντα από τον δρόμο που ήρθε', 0, 'Αυτό γίνεται μόνο όταν η ακτίνα χτυπά κάθετα, δηλαδή κατά μήκος της OP.'),
+     T('Η ακτίνα περνά πάντα από το κέντρο O μετά την ανάκλαση', 0, 'Τότε όλες οι ακτίνες θα μαζεύονταν στο O. Η φωτεινή μύτη όμως δεν είναι στο κέντρο.')],
+   help:['Ποια είναι η κάθετη στο τοίχωμα στο σημείο P;', 'Η ακτίνα OP.', 'Ο νόμος της ανάκλασης ως προς την κάθετη.'], sol:'Ίσες γωνίες ως προς την OP'},
+ m3:{lv:'Β', q:'Κάνε το πείραμα με δύο κέρματα (ή δίσκους) με λόγο ακτίνων 2. Πόσες στροφές κάνει το μικρό, όταν γυρίσει μία φορά γύρω από το μεγάλο;', type:'num', ans:3, tol:.01, unit:'',
+   ok:'Σωστά: τρεις, όχι δύο. Θα δούμε γιατί στο Β3.', fb:[[v=>v===2, 'Αυτή είναι η «προφανής» απάντηση της Ζωής. Ζωγράφισε ένα βελάκι στο κέρμα και μέτρα προσεκτικά.']], no:'Ζωγράφισε ένα βελάκι στο μικρό κέρμα και μέτρα πόσες φορές δείχνει ξανά προς τα πάνω.', help:['Κάνε το πείραμα με ένα βελάκι.', 'Μέτρα και μισές στροφές στη διαδρομή.', 'Είναι μία περισσότερη από όσο περιμένεις.'], sol:'3'},
+ m4:{lv:'Μ', q:'Το μικρό κέρμα έχει r = 1 cm και το μεγάλο R = 2 cm. Πόσο μήκος διανύει το κέντρο του μικρού σε έναν γύρο; (cm, δύο δεκαδικά)', type:'num', ans:18.8496, tol:.05, unit:'cm',
+   ok:'Σωστά: κύκλος ακτίνας R + r = 3 cm, μήκος 6π ≈ 18,85 cm. Διαιρεμένο με την περίμετρο του μικρού (2π) δίνει 3 στροφές.', fb:[[v=>Math.abs(v-12.57)<.05, 'Αυτή είναι η περίμετρος του μεγάλου κέρματος. Το κέντρο του μικρού κινείται πιο έξω, σε απόσταση 3 cm.']], no:'Το κέντρο του μικρού απέχει R + r από το κέντρο του μεγάλου.', help:['Σε τι απόσταση από το κέντρο του μεγάλου είναι το κέντρο του μικρού;', 'R + r = 3 cm.', '2π · 3.'], sol:'6π ≈ 18,85 cm'},
+ m5:{lv:'Β', q:'Τι από τα παρακάτω περιγράφει τη νεφροειδή;', type:'choice', opts:[
+     T('Κλειστή καμπύλη σε σχήμα νεφρού, με δύο μύτες πάνω στον σταθερό κύκλο', 1, 'Σωστά. Οι δύο μύτες είναι εκεί που το σημάδι του κέρματος ακουμπά στον μεγάλο κύκλο.'),
+     T('Μια έλλειψη με εστίες τις δύο μύτες', 0, 'Η έλλειψη δεν έχει μύτες, και η νεφροειδής δεν είναι κωνική τομή: είναι έκτου βαθμού.'),
+     T('Δύο κύκλοι που εφάπτονται', 0, 'Τα δύο τόξα της δεν είναι κυκλικά· πάρε έναν διαβήτη και δοκίμασε στο Υ1.')],
+   help:['Πόσες μύτες έχει η καμπύλη;', 'Δύο.', 'Πού βρίσκονται;'], sol:'Νεφρό με δύο μύτες'},
+
+ c1:{lv:'Β', q:'Όταν ο μικρός δίσκος έχει διανύσει το ένα τέταρτο του γύρου (90° γύρω από το κέντρο του μεγάλου), πόσες στροφές έχει κάνει;', type:'num', ans:.75, tol:.01, unit:'',
+   ok:'Σωστά: 3 · ¼ = 0,75 στροφές.', fb:[[v=>Math.abs(v-.5)<.01, 'Αυτό θα ήταν με τον «προφανή» κανόνα των δύο στροφών. Τις στροφές τις καθορίζει η διαδρομή του κέντρου.']], no:'Σε ολόκληρο γύρο κάνει 3 στροφές.', help:['Ολόκληρος γύρος: 3 στροφές.', 'Ένα τέταρτο του γύρου.', '3/4.'], sol:'0,75'},
+ c2:{lv:'Β', q:'Ποια είναι η μεγαλύτερη απόσταση του σημείου P από το κέντρο του μεγάλου δίσκου; (cm)', type:'num', ans:8, tol:.15, unit:'cm',
+   ok:'Σωστά: R + 2r = 4 + 4 = 8 cm, όταν το P είναι στο πιο μακρινό σημείο του μικρού δίσκου.', fb:[[v=>Math.abs(v-6)<.15, 'Τόσο απέχει το κέντρο του μικρού. Το P μπορεί να βρεθεί ακόμα μια ακτίνα πιο έξω.']], no:'Το P απέχει από το κέντρο του μικρού r. Πόσο απέχει το κέντρο του μικρού;', help:['Κέντρο μικρού: R + r = 6 cm.', 'Το P ως r πιο έξω.', '6 + 2.'], sol:'8 cm'},
+ c3:{lv:'Β', q:'Πόσες μύτες έχει η καμπύλη που σχεδίασες;', type:'num', ans:2, tol:.01, unit:'',
+   ok:'Σωστά: δύο. Το P ακουμπά στον μεγάλο δίσκο δύο φορές σε έναν γύρο, μία για κάθε φορά που το μήκος 2πr «ξετυλίγεται» πάνω στην περίμετρο 2πR = 2 · 2πr.', fb:[[v=>v===3, 'Τρεις είναι οι στροφές. Οι μύτες είναι όσες φορές το P ακουμπά τον μεγάλο δίσκο.']], no:'Μέτρησε πόσες φορές το P άγγιξε τον μεγάλο δίσκο.', help:['Μύτη = το P ακουμπά τον μεγάλο δίσκο.', 'Η περίμετρος του μεγάλου είναι διπλάσια.', 'Δύο φορές.'], sol:'2'},
+ n1:{lv:'Β', q:'Η ακτίνα φωτός χτυπά την κούπα στο σημείο 30°. Τι γωνία σχηματίζει με την κάθετη OP;', type:'num', ans:30, tol:.5, unit:'°',
+   ok:'Σωστά: 30°. Η οριζόντια ακτίνα και η OP σχηματίζουν γωνία ίση με τη θέση θ του σημείου.', fb:[[v=>Math.abs(v-60)<.5, 'Αυτή είναι η γωνία με την εφαπτομένη. Μέτρα από την κάθετη OP.']], no:'Η OP σχηματίζει με τον οριζόντιο άξονα γωνία 30°, και η ακτίνα φωτός είναι οριζόντια.', help:['Η OP έχει γωνία 30° με τον άξονα x.', 'Η ακτίνα φωτός είναι παράλληλη στον άξονα x.', 'Εντός εναλλάξ.'], sol:'30°'},
+ n2:{lv:'Μ', q:'Σε ποιο σημείο του κύκλου (σε μοίρες, από 0 ως 360) καταλήγει η ανακλασμένη ακτίνα που ξεκινά από το 50°;', type:'num', ans:330, tol:.5, unit:'°',
+   ok:'Σωστά: 3 · 50° + 180° = 330°.', fb:[[v=>Math.abs(v-150)<.5, 'Ξέχασες το + 180°.'], [v=>Math.abs(v-230)<.5, 'Πρόσθεσες 180° στο 50°. Ο κανόνας είναι 3θ + 180°.']], no:'Κανόνας: από το θ στο 3θ + 180°.', help:['3 · 50 = 150.', '150 + 180.', '330.'], sol:'330°'},
+ k1:{lv:'Β', q:'Κέρμα r = 1 κυλά γύρω από κέρμα R = 3. Πόσες στροφές κάνει;', type:'num', ans:4, tol:.01, unit:'',
+   ok:'Σωστά: (R + r)/r = 4/1 = 4.', fb:[[v=>v===3, 'Αυτό είναι το R/r. Το κέντρο κινείται σε κύκλο ακτίνας R + r.']], no:'(R + r)/r.', help:['Το κέντρο διανύει 2π(R + r).', 'Μία στροφή = 2πr.', '(3 + 1)/1.'], sol:'4'},
+ k2:{lv:'Β', q:'Δύο ίσα κέρματα: το ένα κυλά γύρω από το άλλο. Πόσες στροφές κάνει;', type:'num', ans:2, tol:.01, unit:'',
+   ok:'Σωστά: (1 + 1)/1 = 2. Η καμπύλη που γράφει είναι η καρδιοειδής, με μία μύτη.', fb:[[v=>v===1, 'Δοκίμασε με δύο ίδια κέρματα: το βελάκι γυρίζει δύο φορές.']], no:'(R + r)/r με R = r.', help:['R = r.', '(r + r)/r.', '2.'], sol:'2'},
+ f1:{lv:'Μ', q:'Γιατί η μύτη της καμπύλης στην κούπα λάμπει περισσότερο από τα άλλα σημεία;', type:'choice', opts:[
+     T('Γιατί εκεί περνούν πολλές ανακλασμένες ακτίνες πολύ κοντά η μία στην άλλη', 1, 'Σωστά. Η καμπύλη είναι το περίβλημα των ακτίνων, και κοντά στη μύτη συγκεντρώνονται όλες όσες χτυπούν κοντά στον άξονα.'),
+     T('Γιατί εκεί ο πάτος της κούπας είναι πιο γυαλιστερός', 0, 'Η μύτη μετακινείται αν μετακινήσεις το φως. Δεν οφείλεται στον πάτο.'),
+     T('Γιατί εκεί χτυπά απευθείας το φως, χωρίς ανάκλαση', 0, 'Το απευθείας φως φωτίζει ομοιόμορφα. Η φωτεινή καμπύλη προέρχεται από τις ανακλάσεις στο τοίχωμα.')],
+   help:['Δες τις χορδές που σχεδίασες στο Υ3.', 'Πού είναι πιο πυκνές;', 'Κοντά στη μύτη.'], sol:'Συγκέντρωση ακτίνων'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Κύλιση» με a = 1, βάλε t = 90°. Πόσο είναι το y του σημείου;', type:'num', ans:4, tol:.01, unit:'',
+   ok:'Σωστά: y = 3ημ90° − ημ270° = 3 + 1 = 4. Το σημείο είναι το πιο απομακρυσμένο από το κέντρο: 4a.', fb:[[v=>Math.abs(v-2)<.01, 'Πήρες ημ270° = 1. Είναι −1.']], no:'y = a(3ημt − ημ3t) με t = 90°.', help:['ημ90° = 1.', 'ημ270° = −1.', '3 · 1 − (−1).'], sol:'4'},
+ g2:{lv:'Β', q:'Με a = 1 και t = 60°, πόσο είναι το x;', type:'num', ans:2.5, tol:.01, unit:'',
+   ok:'Σωστά: x = 3συν60° − συν180° = 1,5 + 1 = 2,5.', fb:[[v=>Math.abs(v-.5)<.01, 'Πήρες συν180° = 1. Είναι −1.']], no:'x = a(3συνt − συν3t).', help:['συν60° = 0,5.', 'συν180° = −1.', '1,5 − (−1).'], sol:'2,5'},
+ g3:{lv:'Μ', q:'Γιατί το μικρό κέρμα κάνει 3 στροφές και όχι 2;', type:'choice', opts:[
+     T('Γιατί το κέντρο του διανύει κύκλο ακτίνας 3a (όχι 2a) και κάθε στροφή αντιστοιχεί σε 2πa', 1, 'Σωστά: 2π · 3a / 2πa = 3. Η μία «επιπλέον» στροφή οφείλεται στο ότι ο γύρος γίνεται γύρω από κύκλο.'),
+     T('Γιατί γλιστρά λίγο', 0, 'Χωρίς γλίστρημα κάνει πάλι 3· δες το εργαστήριο.'),
+     T('Γιατί τα κέρματα έχουν πάχος', 0, 'Το ίδιο γίνεται και με χάρτινους δίσκους και στο εργαστήριο, όπου πάχος δεν υπάρχει.')],
+   help:['Πόση διαδρομή κάνει το κέντρο του μικρού;', '2π · 3a.', 'Πόσες περίμετροι του μικρού χωράνε;'], sol:'Κέντρο σε κύκλο 3a'},
+ g4:{lv:'Β', q:'Στην καρτέλα «Κέρματα» βάλε R/r = 5. Πόσες μύτες έχει η καμπύλη;', type:'num', ans:5, tol:.01, unit:'',
+   ok:'Σωστά: 5 μύτες και 6 στροφές. Για R/r = 2 έχουμε τη νεφροειδή, για R/r = 1 την καρδιοειδή.', fb:[[v=>v===6, 'Αυτές είναι οι στροφές. Οι μύτες είναι όσες φορές το σημείο ακουμπά τον μεγάλο κύκλο.']], no:'Μέτρα τις μύτες στο σχήμα.', help:['Μύτες = R/r όταν είναι ακέραιος.', 'R/r = 5.', '5.'], sol:'5'},
+ g5:{lv:'Μ', q:'Στην καρτέλα «Καυστική» (R = 8), για την ακτίνα στο θ = 60°: πόσο απέχει το σημείο επαφής με την καυστική από το P, πάνω στην ανακλασμένη ακτίνα;', type:'num', ans:2, tol:.02, unit:'',
+   ok:'Σωστά: (R/2) · συνθ = 4 · 0,5 = 2.', fb:[[v=>Math.abs(v-4)<.02, 'Αυτό είναι για θ = 0. Για 60° πολλαπλασίασε με συν60°.']], no:'(R/2) · συνθ.', help:['Το εργαστήριο το δείχνει στις ενδείξεις.', 'R/2 = 4.', '4 · συν60°.'], sol:'2'},
+ g6:{lv:'Β', q:'Στην καρτέλα «Εξίσωση» με a = 1: πόσο είναι το μήκος όλης της νεφροειδούς;', type:'num', ans:24, tol:.05, unit:'',
+   ok:'Σωστά: 24a = 24.', fb:[[v=>Math.abs(v-12)<.05, 'Αυτό είναι το μισό (μία καμάρα).']], no:'Μήκος 24a.', help:['Το εργαστήριο το δείχνει.', 'Δύο καμάρες των 12a.', '24.'], sol:'24'},
+ g7:{lv:'Μ', q:'Με a = 1: πόσο είναι το εμβαδόν που περικλείει η νεφροειδής; (δύο δεκαδικά)', type:'num', ans:37.699, tol:.05, unit:'',
+   ok:'Σωστά: 12πa² ≈ 37,70, δηλαδή 12 φορές ο μικρός κύκλος.', fb:[[v=>Math.abs(v-12.57)<.05, 'Αυτό είναι το εμβαδόν του σταθερού κύκλου (π · 2²).']], no:'12πa².', help:['12π.', '12 · 3,1416.', '37,70.'], sol:'≈ 37,70'},
+
+ d1:{lv:'Β', q:'Με a = 2 και t = 90°, πόσο είναι το y;', type:'num', ans:8, tol:.01, unit:'',
+   ok:'Σωστά: y = 2(3 + 1) = 8 = 4a.', fb:[[v=>Math.abs(v-4)<.01, 'Αυτό είναι για a = 1. Πολλαπλασίασε με a = 2.']], no:'y = a(3ημt − ημ3t).', help:['3ημ90° − ημ270° = 4.', 'Επί a.', '2 · 4.'], sol:'8'},
+ d2:{lv:'Μ', q:'Πού είναι το κέντρο K του μικρού κύκλου τη στιγμή t;', type:'choice', opts:[
+     T('Στο (3a συνt, 3a ημt)', 1, 'Σωστά: σε απόσταση 2a + a = 3a από το O.'),
+     T('Στο (2a συνt, 2a ημt)', 0, 'Αυτό είναι το σημείο επαφής των δύο κύκλων. Το κέντρο είναι ακόμα a πιο έξω.'),
+     T('Στο (a συνt, a ημt)', 0, 'Το κέντρο του μικρού είναι έξω από τον μεγάλο κύκλο, άρα σε απόσταση πάνω από 2a.')],
+   help:['Πόσο απέχει το K από το O;', '2a + a.', 'Σε γωνία t.'], sol:'(3a συνt, 3a ημt)'},
+ d3:{lv:'Μ', q:'Με a = 1, υπολόγισε (x² + y² − 4)³ για το σημείο (0 ; 4).', type:'num', ans:1728, tol:.5, unit:'',
+   ok:'Σωστά: (16 − 4)³ = 12³ = 1728, και 108 · 16 = 1728. Το σημείο επαληθεύει την εξίσωση.', fb:[[v=>Math.abs(v-4096)<1, 'Ξέχασες το − 4: (16 − 4)³.']], no:'(0 + 16 − 4)³.', help:['x² + y² = 16.', '16 − 4 = 12.', '12³.'], sol:'1728'},
+ d4:{lv:'Ε', q:'Γιατί η ανακλασμένη ακτίνα έχει διεύθυνση γωνίας 2θ + 180°;', type:'choice', opts:[
+     T('Η ανακλασμένη ακτίνα και η αντίθετη της εισερχόμενης είναι συμμετρικές ως προς την κάθετη OP, που έχει γωνία θ', 1, 'Σωστά: η αντίθετη της εισερχόμενης έχει γωνία 180°, και η συμμετρική της ως προς άξονα γωνίας θ έχει γωνία 2θ − 180°, δηλαδή την ίδια διεύθυνση με 2θ + 180°.'),
+     T('Γιατί η ανακλασμένη ακτίνα περνά από το O', 0, 'Η ακτίνα που περνά από το O θα είχε γωνία θ + 180°.'),
+     T('Γιατί η γωνία διπλασιάζεται σε κάθε ανάκλαση', 0, 'Δεν υπάρχει τέτοιος κανόνας· η διεύθυνση βγαίνει από τη συμμετρία ως προς την κάθετη.')],
+   help:['Ποια είναι η γωνία της κάθετης OP;', 'θ.', 'Συμμετρία ως προς την OP.'], sol:'Συμμετρία ως προς την OP'},
+ d5:{lv:'Β', q:'Στην κούπα με R = 8 cm, ποια είναι η ακτίνα a του κυλιόμενου κύκλου της νεφροειδούς; (cm)', type:'num', ans:2, tol:.01, unit:'cm',
+   ok:'Σωστά: a = R/4 = 2 cm. Ο σταθερός κύκλος έχει ακτίνα 2a = 4 cm = R/2, και οι μύτες είναι πάνω του.', fb:[[v=>Math.abs(v-4)<.01, 'Αυτή είναι η ακτίνα του σταθερού κύκλου (2a).']], no:'a = R/4.', help:['Η μύτη είναι στο R/2 = 2a.', 'Άρα 2a = 4.', 'a = 2.'], sol:'2 cm'},
+ d6:{lv:'Μ', q:'Η φωτεινή καμπύλη στην κούπα είναι μισή νεφροειδής. Πόσο μήκος έχει για R = 8 cm; (cm)', type:'num', ans:24, tol:.05, unit:'cm',
+   ok:'Σωστά: 12a = 12 · 2 = 24 cm.', fb:[[v=>Math.abs(v-48)<.1, 'Αυτό είναι όλη η νεφροειδής. Η καυστική είναι η μισή.']], no:'Μισή νεφροειδής: 12a.', help:['Όλη: 24a.', 'Μισή: 12a.', 'a = 2.'], sol:'24 cm'},
+
+ e1:{lv:'Β', q:'Η πραγματική κούπα της Ζωής έχει ακτίνα 4 cm. Πόσο απέχει η λαμπερή μύτη από το κέντρο; (cm)', type:'num', ans:2, tol:.01, unit:'cm',
+   ok:'Σωστά: R/2 = 2 cm.', fb:[[v=>Math.abs(v-1)<.01, 'Αυτό είναι το a = R/4. Η μύτη είναι στο 2a.']], no:'R/2.', help:['Στο Υ1 ήταν στη μέση της ακτίνας.', 'R/2.', '4/2.'], sol:'2 cm'},
+ e2:{lv:'Μ', q:'Σε ένα έτος η Γη κάνει 365,25 ηλιακές ημέρες καθώς γυρίζει γύρω από τον Ήλιο. Πόσες περιστροφές κάνει ως προς τα μακρινά αστέρια; (δύο δεκαδικά)', type:'num', ans:366.25, tol:.01, unit:'',
+   ok:'Σωστά: 366,25. Όπως με τα κέρματα, ο γύρος γύρω από τον Ήλιο προσθέτει μία στροφή.', fb:[[v=>Math.abs(v-364.25)<.01, 'Η Γη γυρίζει γύρω από τον άξονά της προς την ίδια φορά που γυρίζει γύρω από τον Ήλιο: η στροφή προστίθεται.']], no:'Όπως στα κέρματα: μία επιπλέον στροφή για τον γύρο.', help:['Θυμήσου τη στροφή που «προσθέτει» ο γύρος.', '365,25 + 1.', '366,25.'], sol:'366,25'},
+ e3:{lv:'Ε', q:'Αν βάλεις τον φακό πολύ κοντά, πάνω στο χείλος της κούπας, η καυστική είναι πάλι νεφροειδής;', type:'choice', opts:[
+     T('Όχι· νεφροειδής βγαίνει όταν οι ακτίνες είναι παράλληλες (μακρινή πηγή). Με πηγή πάνω στον κύκλο η καυστική είναι καρδιοειδής', 1, 'Σωστά. Γι’ αυτό η καμπύλη φαίνεται καλύτερα με τον ήλιο ή με φακό από αρκετή απόσταση.'),
+     T('Ναι, η καυστική ενός κύκλου είναι πάντα νεφροειδής', 0, 'Η μορφή της εξαρτάται από τη θέση της πηγής. Δοκίμασέ το με τον φακό.'),
+     T('Δεν σχηματίζεται καμία καυστική', 0, 'Σχηματίζεται, αλλά αλλάζει σχήμα. Δοκίμασέ το.')],
+   help:['Δοκίμασε τον φακό σε διάφορες αποστάσεις.', 'Οι ακτίνες δεν είναι πια παράλληλες.', 'Η καμπύλη αλλάζει σχήμα.'], sol:'Όχι (καρδιοειδής)'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Η νεφροειδής έχει δύο μύτες.»','Σωστή','Οι μύτες είναι πάνω στον σταθερό κύκλο.'],
+     ['«Κέρμα γύρω από διπλάσιο κέρμα κάνει δύο στροφές.»','Λάθος','Κάνει τρεις: (R + r)/r = 3.'],
+     ['«Η φωτεινή καμπύλη σχηματίζεται όταν οι ακτίνες έρχονται παράλληλες.»','Σωστή','Τότε η καυστική του κύκλου είναι νεφροειδής.'],
+     ['«Το μήκος της νεφροειδούς είναι 8a.»','Λάθος','Είναι 24a. Το 8a είναι το μήκος μιας καμάρας της κυκλοειδούς.']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {tr:'#e67700', ky:'#1971c2', sk:'#c2255c', eq:'#c92a2a'};
+const L = {tab:'tr', play:false,
+  tr:{t:120, trace:true},
+  ky:{k:2, t:360},
+  sk:{n:24, th:40, curve:false},
+  eq:{a:1, t:60}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+const VIEWS = {tr:[-5.6, 5.6, 0], ky:[-6.7, 6.7, 0], sk:[-5.2, 5.2, 0], eq:[-6.7, 6.7, 0]};
+function vw(){ const v = VIEWS[L.tab]; const s = W / (v[1] - v[0]); return {x0:v[0], s:s, y0:v[2] - H / s / 2, sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- η νεφροειδής --- */
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+const nep = (a, t) => [a * (3 * Math.cos(t) - Math.cos(3 * t)), a * (3 * Math.sin(t) - Math.sin(3 * t))];
+const epi = (R, r, t) => { const k = (R + r) / r; return [(R + r) * Math.cos(t) - r * Math.cos(k * t), (R + r) * Math.sin(t) - r * Math.sin(k * t)]; };
+function arrowPx(p, d, col){ const q = [p[0] + d[0], p[1] + d[1]]; ln(p, q, col, 2.4); const an = Math.atan2(-(SY(q[1]) - SY(p[1])), SX(q[0]) - SX(p[0])), X = SX(q[0]), Y = SY(q[1]); g.beginPath(); g.moveTo(X, Y); g.lineTo(X - 10 * Math.cos(an - .45), Y + 10 * Math.sin(an - .45)); g.lineTo(X - 10 * Math.cos(an + .45), Y + 10 * Math.sin(an + .45)); g.closePath(); g.fillStyle = col; g.fill(); }
+function rolling(R, r, t, col, trace, tr0){
+  const k = (R + r) / r, K = [(R + r) * Math.cos(t), (R + r) * Math.sin(t)], P = epi(R, r, t);
+  circ([0, 0], R, '#495057', 2.2, 'rgba(134,142,150,.12)');
+  if(trace){ const p = []; const N = Math.max(60, Math.ceil(400 * t / (2 * Math.PI))); for(let i = 0; i <= N; i++) p.push(epi(R, r, t * i / N)); path(p, col, 3); }
+  circ(K, r, '#343a40', 2, 'rgba(255,255,255,.6)');
+  const aDir = (t * k) + Math.PI / 2; arrowPx(K, [r * .75 * Math.cos(aDir), r * .75 * Math.sin(aDir)], '#1971c2');
+  ln(K, P, '#e8590c', 1.8); dt(K, '#343a40', 3.5); dt(P, '#e03131', 6.5, 'P', 8, -8);
+  return {K:K, P:P, turns:k * t / (2 * Math.PI)};
+}
+/* --- Κύλιση --- */
+function drawTr(){
+  const T = L.tr, a = 1, t = T.t * RAD; grid(1);
+  if(!T.trace){ const p = []; for(let i = 0; i <= 400; i++) p.push(nep(a, 2 * Math.PI * i / 400)); path(p, 'rgba(230,119,0,.3)', 2); }
+  const o = rolling(2 * a, a, t, AC.tr, T.trace);
+  dt([2 * a, 0], '#16213a', 4); dt([-2 * a, 0], '#16213a', 4);
+  let h = '<div>Γωνία t = <b>' + fmt(T.t, 0) + '°</b> · σταθερός κύκλος 2a = 2 · κυλιόμενος a = 1</div><div>Κέντρο K = (3συνt ; 3ημt) = (' + fmt(o.K[0], 3) + ' ; ' + fmt(o.K[1], 3) + ')</div>';
+  h += '<div class="big" style="color:#e03131">P = (' + fmt(o.P[0], 3) + ' ; ' + fmt(o.P[1], 3) + ')</div><div>Στροφές του μικρού κύκλου ως τώρα: <b>' + fmt(o.turns, 2) + '</b> (σε ολόκληρο γύρο: 3)</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'x = a(3συνt − συν3t), y = a(3ημt − ημ3t)'; $('#labEq').style.color = AC.tr;
+}
+/* --- Κέρματα --- */
+function drawKy(){
+  const K = L.ky, R = 2, r = R / K.k, t = K.t * RAD; grid(1);
+  const o = rolling(R, r, t, AC.ky, true);
+  const isInt = Math.abs(K.k - Math.round(K.k)) < 1e-9, name = isInt && K.k === 1 ? ' (καρδιοειδής)' : isInt && K.k === 2 ? ' (νεφροειδής)' : '';
+  let h = '<div>R/r = <b>' + fmt(K.k, 1) + '</b>' + name + ' · R = 2, r = ' + fmt(r, 3) + '</div><div>Γύρος: ' + fmt(K.t, 0) + '° · στροφές του μικρού ως τώρα: <b>' + fmt(o.turns, 2) + '</b></div>';
+  h += '<div class="big" style="color:' + AC.ky + '">σε ολόκληρο γύρο: (R + r)/r = ' + fmt(K.k + 1, 1) + ' στροφές</div><div>' + (isInt ? 'Μύτες: <b>' + Math.round(K.k) + '</b> · η καμπύλη κλείνει μετά από έναν γύρο' : 'Το R/r δεν είναι ακέραιος: η καμπύλη δεν κλείνει μετά από έναν γύρο') + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'στροφές = (R + r)/r'; $('#labEq').style.color = AC.ky;
+}
+/* --- Καυστική --- */
+function drawSk(){
+  const S = L.sk, R = 4, n = Math.round(S.n); grid(1);
+  g.fillStyle = 'rgba(255,236,153,.25)'; g.beginPath(); g.arc(SX(0), SY(0), R * vw().s, 0, 7); g.fill();
+  circ([0, 0], R, '#5c3d2e', 3);
+  for(let i = 0; i < n; i++){ const th = (-90 + 180 * (i + .5) / n) * RAD, P = [R * Math.cos(th), R * Math.sin(th)], Q = [R * Math.cos(3 * th + Math.PI), R * Math.sin(3 * th + Math.PI)];
+    ln([-5.2, P[1]], P, 'rgba(240,140,0,.14)', 1); ln(P, Q, 'rgba(240,140,0,.55)', 1.1); }
+  if(S.curve){ const p = []; for(let i = 0; i <= 300; i++) p.push(nep(R / 4, (-90 + 180 * i / 300) * RAD)); path(p, AC.sk, 3); }
+  const th = S.th * RAD, P = [R * Math.cos(th), R * Math.sin(th)], r = [-Math.cos(2 * th), -Math.sin(2 * th)], d = R / 2 * Math.cos(th), N = [P[0] + d * r[0], P[1] + d * r[1]], Q = [R * Math.cos(3 * th + Math.PI), R * Math.sin(3 * th + Math.PI)];
+  ln([-5.2, P[1]], P, '#e8590c', 2.4); ln([0, 0], P, '#868e96', 1.4, [5, 4]); ln(P, Q, '#e8590c', 2.4);
+  dt([0, 0], '#16213a', 4, 'O', -16, 16); dt(P, '#16213a', 5, 'P', 8, -6); dt(N, AC.sk, 6.5, 'N', 8, -6); dt([R / 2, 0], '#f59f00', 4.5);
+  const deg = ((3 * S.th + 180) % 360 + 360) % 360;
+  let h = '<div>' + n + ' ακτίνες από αριστερά · κούπα R = 4</div><div>Επιλεγμένη ακτίνα: χτυπά στο θ = <b>' + fmt(S.th, 0) + '°</b>· γωνία με την κάθετη OP: ' + fmt(Math.abs(S.th), 0) + '°</div>';
+  h += '<div>Ανακλασμένη: διεύθυνση 2θ + 180° · καταλήγει στο σημείο 3θ + 180° = <b>' + fmt(deg, 0) + '°</b></div><div class="big" style="color:' + AC.sk + '">PN = (R/2) · συνθ = ' + fmt(d, 3) + '</div>';
+  h += '<div style="color:var(--mut)">Η μύτη της καυστικής είναι στο (R/2 ; 0) = (2 ; 0). Νεφροειδής με a = R/4 = 1.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'θ → 3θ + 180°'; $('#labEq').style.color = AC.sk;
+}
+/* --- Εξίσωση --- */
+function drawEq(){
+  const E = L.eq, a = E.a, t = E.t * RAD; grid(1);
+  circ([0, 0], 2 * a, '#adb5bd', 1.4, '', [5, 4]);
+  const p = []; for(let i = 0; i <= 400; i++) p.push(nep(a, 2 * Math.PI * i / 400)); path(p, AC.eq, 3);
+  const P = nep(a, t), x = P[0], y = P[1]; dt(P, '#e03131', 6.5, 'P', 8, -8); dt([2 * a, 0], '#16213a', 4); dt([-2 * a, 0], '#16213a', 4);
+  const lhs = Math.pow(x * x + y * y - 4 * a * a, 3), rhs = 108 * Math.pow(a, 4) * y * y;
+  let h = '<div>a = ' + fmt(a, 2) + ' · t = <b>' + fmt(E.t, 0) + '°</b></div><div class="big" style="color:#e03131">P = (' + fmt(x, 3) + ' ; ' + fmt(y, 3) + ')</div>';
+  h += '<div style="color:var(--mut)">(x² + y² − 4a²)³ = ' + fmt(lhs, 3) + ' · 108a⁴y² = ' + fmt(rhs, 3) + '</div>';
+  h += '<div>Μύτες στα (±2a ; 0) = (±' + fmt(2 * a, 2) + ' ; 0) · μήκος 24a = ' + fmt(24 * a, 2) + ' · εμβαδόν 12πa² = ' + fmt(12 * Math.PI * a * a, 3) + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = '(x² + y² − 4a²)³ = 108a⁴y²'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ ({tr:drawTr, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); }
+const CTL = {
+  tr:[['r', 't', 'Γωνία t (°)', 0, 360, 1], ['c', 'trace', 'Δείξε το ίχνος'], ['b', 't', 't = 90°', 90], ['b', 't', 't = 180°', 180], ['b', 't', 't = 360°', 360]],
+  ky:[['r', 'k', 'Λόγος R/r', 1, 6, .5], ['r', 't', 'Γύρος (°)', 0, 360, 1], ['b', 'k', 'R/r = 1', 1], ['b', 'k', 'R/r = 2', 2], ['b', 'k', 'R/r = 3', 3]],
+  sk:[['r', 'n', 'Πλήθος ακτίνων', 4, 80, 1], ['r', 'th', 'Επιλεγμένη ακτίνα θ (°)', -85, 85, 1], ['c', 'curve', 'Δείξε τη νεφροειδή']],
+  eq:[['r', 'a', 'a', .5, 1.5, .05], ['r', 't', 'Παράμετρος t (°)', 0, 360, 1]]
+};
+const HINT = {tr:'Σύρε στον καμβά για να κυλήσεις τον μικρό κύκλο.', ky:'Άλλαξε τον λόγο R/r και πάτησε «Κίνηση».', sk:'Αύξησε τις ακτίνες: η καμπύλη εμφανίζεται μόνη της.', eq:'Σύρε το P πάνω στην καμπύλη.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['tr', '〰 Κύλιση'], ['ky', '🪙 Κέρματα'], ['sk', '☕ Καυστική'], ['eq', 'Εξίσωση']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return;
+    if(L.tab === 'tr') L.tr.t = L.tr.t >= 360 ? 0 : L.tr.t + 1;
+    else if(L.tab === 'ky') L.ky.t = L.ky.t >= 360 ? 0 : L.ky.t + 1;
+    else if(L.tab === 'sk') L.sk.th = L.sk.th >= 85 ? -85 : L.sk.th + 1;
+    else L.eq.t = L.eq.t >= 360 ? 0 : L.eq.t + 1;
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), 30); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'tr') L.tr.t = 0; if(L.tab === 'ky') L.ky.t = 0; if(L.tab === 'sk') L.sk.n = 4; if(L.tab === 'eq') L.eq.t = 0; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  const pick = e => { const w = toW(e), d = Math.atan2(w[1], w[0]) / RAD, d360 = Math.round((d + 360) % 360);
+    if(L.tab === 'tr') L.tr.t = d360; else if(L.tab === 'ky') L.ky.t = d360; else if(L.tab === 'eq') L.eq.t = d360;
+    else L.sk.th = Math.max(-85, Math.min(85, Math.round(d)));
+    syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault();
+    if(L.tab === 'sk') L.sk.th = Math.max(-85, Math.min(85, L.sk.th + d)); else L[L.tab].t = Math.max(0, Math.min(360, L[L.tab].t + d)); syncCtl(); draw(); });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['tr', {t:240}, 'Κύλιση: κύκλος a γύρω από κύκλο 2a', ''], ['ky', {k:3, t:360}, 'R/r = 3: τρεις μύτες, τέσσερις στροφές', 'ky'], ['sk', {n:40, th:40}, 'Η καυστική με 40 ακτίνες', 'sk'], ['eq', {a:1, t:60}, 'Η νεφροειδής και ο σταθερός κύκλος', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('tr');
+})();
+
+/* ============ ΣΧΗΜΑΤΑ ΚΑΙ ΦΥΛΛΑ ΓΙΑ ΕΚΤΥΠΩΣΗ ============ */
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  const halfN = (a, n) => { const p = []; for(let i = 0; i <= n; i++) p.push(nep(a, (-90 + 180 * i / n) * RAD)); return p; };
+  const fullN = (a, n) => { const p = []; for(let i = 0; i <= n; i++) p.push(nep(a, 2 * Math.PI * i / n)); return p; };
+  const arrS = (m, a, b, col, w) => { const an = Math.atan2(m.Y(b[1]) - m.Y(a[1]), m.X(b[0]) - m.X(a[0])), X = m.X(b[0]), Y = m.Y(b[1]), h = .22; return lnS(m, a, b, col, w) + '<polygon points="' + X.toFixed(3) + ',' + Y.toFixed(3) + ' ' + (X - h * Math.cos(an - .45)).toFixed(3) + ',' + (Y - h * Math.sin(an - .45)).toFixed(3) + ' ' + (X - h * Math.cos(an + .45)).toFixed(3) + ',' + (Y - h * Math.sin(an + .45)).toFixed(3) + '" fill="' + col + '"/>'; };
+  // Πρόβλημα: η κούπα και τα κέρματα
+  let b = {x0:-6.6, x1:5, y0:-5, y1:5}, m = mk(b, .42, .1), o = '';
+  o += ciS(m, [0, 0], 4.6, '#5c3d2e', .2, '#8d5a3b') + ciS(m, [0, 0], 4, '#f1e3c8', .02, '#fff4e0');
+  o += polyS(m, halfN(1, 120), '#ffd43b', .22) + polyS(m, halfN(1, 120), '#fff9db', .06);
+  for(let k = -3; k <= 3; k++) o += arrS(m, [-6.4, k * 1.1], [-5, k * 1.1], '#f08c00', .05);
+  o += tx(m.X(-6.4), m.Y(4.4), 'ήλιος', .3, 'fill="#f08c00"');
+  let svg1 = svgW(m, o, 'Η κούπα με το γάλα');
+  b = {x0:-2.2, x1:3.6, y0:-3.6, y1:3.6}; m = mk(b, .55, .1); o = '';
+  o += ciS(m, [0, 0], 2, '#868e96', .05, '#dee2e6') + ciS(m, [3 * Math.cos(.7), 3 * Math.sin(.7)], 1, '#868e96', .05, '#e9ecef');
+  const tp = []; for(let i = 0; i <= 80; i++) tp.push(nep(1, .7 * i / 80)); o += polyS(m, tp, '#e03131', .06);
+  const pf = []; for(let i = 0; i <= 160; i++) pf.push(nep(1, 2 * Math.PI * i / 160)); o += polyS(m, pf, '#e03131', .02, '', '.12 .1');
+  o += tx(m.X(-1.2), m.Y(-2.6), 'κέρματα 1 : 2', .3);
+  $('.probFig').innerHTML = '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center">' + svg1 + svgW(m, o, 'Τα δύο κέρματα') + '</div><div class="cap">Αριστερά: η φωτεινή καμπύλη στον πάτο της κούπας. Δεξιά: το μικρό κέρμα κυλά γύρω από το μεγάλο. Η ίδια καμπύλη;</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  // Υ1: το πρότυπο (R = 8 cm, a = 2 cm)
+  b = {x0:-8.6, x1:8.6, y0:-8.6, y1:8.6}; m = mk(b, 1, .3); o = '';
+  o += ciS(m, [0, 0], 8, '#5c3d2e', .06) + ciS(m, [0, 0], 4, '#adb5bd', .02, '');
+  o += polyS(m, fullN(2, 300), '#adb5bd', .02, '', '.2 .15') + polyS(m, halfN(2, 200), '#e67700', .07);
+  for(let k = -6; k <= 6; k += 2) o += arrS(m, [-8.5, k], [-7.2, k], '#f08c00', .03);
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".1"/>' + tx(m.X(0) - .5, m.Y(0) + .45, 'O', .34, 'font-weight="700"') + '<circle cx="' + m.X(4) + '" cy="' + m.Y(0) + '" r=".1" fill="#e67700"/>' + tx(m.X(4) + .2, m.Y(0) - .2, 'μύτη', .3, 'fill="#e67700"');
+  o += tx(m.X(-8.4), m.Y(7.3), 'φως', .3, 'fill="#f08c00"') + tx(m.X(-2.5), m.Y(-4.5), 'κύκλος R/2', .26, 'fill="#868e96"');
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (το πρότυπο).</b> Η κούπα σε μεγέθυνση (R = 8 cm), το φως από αριστερά και η φωτεινή καμπύλη (πορτοκαλί). Διακεκομμένα: όλη η νεφροειδής και ο κύκλος ακτίνας R/2 = 4 cm, πάνω στον οποίο βρίσκονται οι μύτες.</div>';
+  // Υ2: οι δίσκοι
+  b = {x0:-4.6, x1:11, y0:-4.6, y1:4.6}; m = mk(b, 1, .3); o = '';
+  o += ciS(m, [0, 0], 4, '#222', .04, '#fff') + lnS(m, [-.25, 0], [.25, 0], '#222', .02) + lnS(m, [0, -.25], [0, .25], '#222', .02) + tx(m.X(-1.5), m.Y(-2.4), 'R = 4 cm', .32);
+  for(let k = 0; k < 12; k++){ const u = k * 30 * RAD; o += lnS(m, [3.7 * Math.cos(u), 3.7 * Math.sin(u)], [4 * Math.cos(u), 4 * Math.sin(u)], '#555', .02); }
+  const C2 = [8, 0]; o += ciS(m, C2, 2, '#222', .04, '#fff') + arrS(m, C2, [8, 1.5], '#1971c2', .05) + lnS(m, [7.8, 0], [8.2, 0], '#222', .02) + '<circle cx="' + m.X(8) + '" cy="' + m.Y(-1.8) + '" r=".09" fill="#e03131"/>' + tx(m.X(8.2), m.Y(-1.7), 'P', .32, 'font-weight="700" fill="#e03131"') + tx(m.X(6.9), m.Y(2.5), 'r = 2 cm', .3);
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (οι δίσκοι).</b> Κόλλησε σε χαρτόνι και κόψε. Ο μεγάλος στερεώνεται με πινέζα στο κέντρο του (οι γραμμούλες ανά 30° βοηθούν να μετράς τον γύρο). Στον μικρό άνοιξε τρύπα στο P· το βελάκι δείχνει τις στροφές.</div>';
+  // Υ3: ακτίνες ως χορδές (R = 8 cm)
+  b = {x0:-8.9, x1:9.2, y0:-8.9, y1:8.9}; m = mk(b, 1, .3); o = ciS(m, [0, 0], 8, '#222', .04);
+  for(let d = 0; d < 360; d += 10){ const u = d * RAD; o += '<circle cx="' + m.X(8 * Math.cos(u)).toFixed(3) + '" cy="' + m.Y(8 * Math.sin(u)).toFixed(3) + '" r=".07"/>' + tx(m.X(8.55 * Math.cos(u)) - .22, m.Y(8.55 * Math.sin(u)) + .09, d, .2, 'fill="#555"'); }
+  for(let d = -80; d <= 80; d += 10){ const u = d * RAD; o += lnS(m, [-8.8, 8 * Math.sin(u)], [8 * Math.cos(u), 8 * Math.sin(u)], '#f08c00', .028); }
+  o += lnS(m, [0, 0], [8 * Math.cos(30 * RAD), 8 * Math.sin(30 * RAD)], '#868e96', .02, '.2 .15') + '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".08"/>' + tx(m.X(0) - .4, m.Y(0) + .4, 'O', .3, 'font-weight="700"');
+  const rows = [-80, -60, -40, -20, 0, 20, 40, 60, 80];
+  const tab = '<table class="ws-tab" style="margin-top:.2cm"><tr><th>θ</th>' + rows.map(d => '<th>' + (d < 0 ? '−' + (-d) : d) + '°</th>').join('') + '</tr><tr><td>3θ + 180° (από 0° ως 360°)</td>' + rows.map(d => '<td>' + (Math.abs(d) === 80 || d === 0 ? (((3 * d + 180) % 360 + 360) % 360) + '°' : '') + '</td>').join('') + '</tr></table>';
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (ακτίνες ως χορδές).</b> Κύκλος R = 8 cm με σημεία ανά 10°. Οι πορτοκαλί γραμμές είναι ακτίνες φωτός από αριστερά, που χτυπούν τα σημεία −80°, …, 80°. Από κάθε σημείο θ φέρε τη χορδή προς το σημείο 3θ + 180°. Η διακεκομμένη είναι η κάθετη OP για θ = 30°.</div>' + tab;
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">🪙 Κέρματα</span>', con:'ky', t:'Γιατί το μικρό κέρμα κάνει (R + r)/r στροφές', hint:'Ξεκίνα από το κέντρο του μικρού κέρματος, βρες τη διαδρομή του, και μετά διαίρεσε.', s:[
+    ['Το κέντρο του μικρού κέρματος απέχει πάντα R + r από το κέντρο του μεγάλου.', 'Πού κινείται το κέντρο.'],
+    ['Σε έναν γύρο, το κέντρο διανύει κύκλο μήκους 2π(R + r).', 'Η διαδρομή.'],
+    ['Χωρίς ολίσθηση, κάθε στροφή του μικρού γύρω από το κέντρο του αντιστοιχεί σε μετακίνηση του κέντρου κατά 2πr.', 'Μία στροφή.'],
+    ['Άρα οι στροφές είναι 2π(R + r)/(2πr) = (R + r)/r.', 'Η διαίρεση.'],
+    ['Για R = 2r: (2r + r)/r = 3 στροφές.', 'Τα κέρματα του Στέλιου.'],
+    ['Η «μία παραπάνω» στροφή οφείλεται στο ότι ο γύρος γίνεται γύρω από κύκλο και όχι πάνω σε ευθεία.', 'Η εξήγηση του παραδόξου.']]},
+  eq:{tag:'<span class="tag ast">Εξίσωση</span>', con:'', t:'Από την κύλιση στις παραμετρικές εξισώσεις', hint:'Πρώτα το κέντρο K, μετά πόσο έχει γυρίσει ο μικρός κύκλος, και στο τέλος η θέση του P.', s:[
+    ['Το κέντρο K του μικρού κύκλου έχει γωνία t και απέχει 3a από το O: K = (3a συνt, 3a ημt).', 'Το κέντρο.'],
+    ['Το τόξο που ξετυλίχτηκε πάνω στον μεγάλο κύκλο είναι 2a · t.', 'Χωρίς ολίσθηση.'],
+    ['Το ίδιο τόξο ξετυλίχτηκε στον μικρό κύκλο, άρα αυτός γύρισε κατά 2t ως προς την ακτίνα OK.', 'Η στροφή ως προς την OK.'],
+    ['Συνολικά, η ακτίνα KP έχει γυρίσει κατά t + 2t = 3t.', 'Η συνολική στροφή.'],
+    ['Το P ξεκίνησε στο (2a, 0), δηλαδή «μέσα» από το K: KP = −a(συν3t, ημ3t).', 'Η θέση ως προς το K.'],
+    ['Άρα x = a(3συνt − συν3t) και y = a(3ημt − ημ3t).', 'Οι εξισώσεις.']]},
+  sk:{tag:'<span class="tag sk">☕ Φως</span>', con:'sk', t:'Γιατί η ανακλασμένη ακτίνα καταλήγει στο 3θ + 180°', hint:'Η κάθετη, η συμμετρία, και μετά το ισοσκελές τρίγωνο της χορδής.', s:[
+    ['Η ακτίνα φωτός χτυπά την κούπα στο P με γωνία θ· η κάθετη εκεί είναι η OP.', 'Η κάθετη.'],
+    ['Η εισερχόμενη ακτίνα σχηματίζει με την OP γωνία θ.', 'Η γωνία πρόσπτωσης.'],
+    ['Η ανακλασμένη σχηματίζει με την OP επίσης γωνία θ, από την άλλη πλευρά.', 'Ο νόμος της ανάκλασης.'],
+    ['Η ανακλασμένη είναι χορδή PQ, και το τρίγωνο OPQ είναι ισοσκελές (OP = OQ = R).', 'Το ισοσκελές.'],
+    ['Άρα η επίκεντρη γωνία POQ είναι 180° − 2θ.', 'Η γωνία στο κέντρο.'],
+    ['Το Q απέχει από το P τόξο 180° − 2θ προς τα κάτω, άρα βρίσκεται στο θ − (180° − 2θ) = 3θ − 180°, δηλαδή στο 3θ + 180°.', 'Ο κανόνας.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  ky:[
+    ['Σε τι απόσταση από το κέντρο του μεγάλου κέρματος κινείται το κέντρο του μικρού;', [['R + r', 'R+r', '3r', '3 r', '3a', 'αθροισ']], 'Σωστά: R + r, δηλαδή 3r όταν R = 2r.', 'Τα δύο κέρματα εφάπτονται. Πόσο απέχουν τα κέντρα τους;'],
+    ['Πόσο προχωρά το κέντρο του μικρού σε μία στροφή του;', [['2πr', '2π r', 'περιμετρ']], 'Ακριβώς: όσο η περίμετρός του, 2πr.', 'Χωρίς ολίσθηση, μία στροφή «ξετυλίγει» όλη την περίμετρο.'],
+    ['Πόσες στροφές κάνει λοιπόν σε έναν γύρο;', [['3', 'τρεις', 'τρια']], 'Σωστά: 2π · 3r / 2πr = 3.', 'Διαίρεσε τη διαδρομή του κέντρου με το μήκος μιας στροφής.']
+  ],
+  sk:[
+    ['Ποια είναι η κάθετη στο τοίχωμα της κούπας στο σημείο P;', [['ακτιν', 'OP', 'οp', 'κεντρ']], 'Σωστά: η ακτίνα OP.', 'Σε έναν κύκλο, ποια ευθεία είναι κάθετη στην εφαπτομένη;'],
+    ['Σε ποιο σημείο καταλήγει η ανακλασμένη ακτίνα από το σημείο θ;', [['3θ', '3 θ']], 'Ακριβώς: στο 3θ + 180°.', 'Σχεδίασε για θ = 30° και κοίτα πού φτάνει η ακτίνα.'],
+    ['Πού είναι η λαμπερή μύτη;', [['R/2', 'μεσ', 'μισ', '4']], 'Σωστά: στη μέση της ακτίνας, στο R/2.', 'Πού συγκεντρώνονται οι ακτίνες που χτυπούν κοντά στον άξονα;']
+  ],
+  eq:[
+    ['Πού είναι το κέντρο του μικρού κύκλου τη στιγμή t;', [['3a', '3 a', '3α']], 'Σωστά: στο (3a συνt, 3a ημt).', 'Ακτίνες 2a και a, εφαπτόμενοι εξωτερικά.'],
+    ['Κατά πόσο έχει γυρίσει συνολικά ο μικρός κύκλος;', [['3t', '3 t']], 'Ακριβώς: 3t.', 'Το τόξο 2at ξετυλίγεται στον μικρό κύκλο. Πρόσθεσε και τη γωνία t της ακτίνας OK.'],
+    ['Γράψε τις εξισώσεις της νεφροειδούς.', [['συν3t', 'συν 3t', 'cos3t', 'cos(3t)', 'συν(3t)'], ['ημ3t', 'ημ 3t', 'sin3t', 'sin(3t)', 'ημ(3t)']], 'Σωστά: x = a(3συνt − συν3t), y = a(3ημt − ημ3t).', 'Θέση του κέντρου μείον a(συν3t, ημ3t).']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Λυκείου που μελετά τη νεφροειδή x = a(3συνt − συν3t), y = a(3ημt − ημ3t), με αφορμή τη φωτεινή καμπύλη σε μια κούπα με γάλα και ένα κέρμα που κυλά γύρω από διπλάσιο κέρμα.\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω το επιχείρημα που έγραψα για το γιατί ένα κέρμα που κυλά γύρω από διπλάσιο κέρμα κάνει τρεις στροφές. Μην το ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν έλεγχο με πείραμα ή αριθμό.\nΤο επιχείρημά μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «ένα κέρμα που κυλά γύρω από ένα ίσο κέρμα κάνει μία στροφή»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που ελέγχει ότι η ανακλασμένη ακτίνα από το σημείο θ ενός κύκλου ακτίνας 8 (φως παράλληλο στον άξονα x) περνά από το σημείο της νεφροειδούς με a = 2 και t = θ, για πέντε γωνίες. Πες μου τι τιμές να περιμένω. Αν ο έλεγχος αποτύχει, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Ιστορία', 'Ρώτησέ με τρεις ερωτήσεις για την ιστορία της νεφροειδούς (Huygens, καυστικές, Proctor). Μετά από κάθε απάντησή μου, πες μου αν είναι ακριβής και πού μπορώ να το επιβεβαιώσω σε αξιόπιστη πηγή.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

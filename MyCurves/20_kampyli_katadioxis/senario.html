@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Καμπύλη καταδίωξης: θα το προλάβει το Λιμενικό;</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#1b4965; --park:#e63946;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#7048e8; --ky:#2a9d8f; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fdf2ea;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Καμπύλη καταδίωξης: θα το προλάβει το Λιμενικό;</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ και τη Γ΄ Λυκείου. Ένα σκάφος πλέει σε ευθεία, και ένα ταχύπλοο του Λιμενικού το κυνηγά, στρέφοντας κάθε στιγμή την πλώρη προς το σημείο όπου βρίσκεται. Η διαδρομή του είναι η καμπύλη καταδίωξης. Το αν θα το πιάσει, πού και πότε, εξαρτάται από έναν μόνο αριθμό: τον λόγο των ταχυτήτων n = u/v.</p>
+    <div class="meta">
+      <span class="chip">Β΄–Γ΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Διανύσματα · Κίνηση · Κύκλος · Ρυθμός μεταβολής</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">⏱ Βήματα</button><button type="button" class="conb" data-c="sk" aria-pressed="true">⭕ Απολλώνιος</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: πόσο θα κρατήσει η καταδίωξη;</h2>
+  <div class="probText">
+  <p>Ένα σκάφος που δεν απαντά στον ασύρματο πλέει βόρεια, σε ευθεία, με 30 km/h. Τη στιγμή που το εντοπίζουν, ένα ταχύπλοο του Λιμενικού βρίσκεται 6 km ακριβώς ανατολικά του και ξεκινά με 50 km/h. Ο κυβερνήτης κάνει το πιο απλό: κάθε στιγμή στρέφει την πλώρη προς το σημείο όπου βλέπει το σκάφος.</p>
+  <p>Στο κέντρο επιχειρήσεων η Ναταλία παρακολουθεί τις δύο κουκκίδες στην οθόνη. «Αν πήγαινε κατευθείαν μπροστά από το σκάφος, θα το έπιανε πιο γρήγορα», λέει. Ο συνάδελφός της διαφωνεί: «Αφού κοιτάζει συνέχεια προς τα εκεί που είναι, πώς γίνεται να χάνει χρόνο;»</p>
+  <ol>
+    <li>Θα πιάσει το Λιμενικό το σκάφος; Σε πόσα λεπτά και πόσο βόρεια;</li>
+    <li>Τι θα γινόταν αν το Λιμενικό είχε την ίδια ταχύτητα με το σκάφος;</li>
+    <li>Έχει δίκιο η Ναταλία; Πόσο χρόνο θα κέρδιζε μια ευθεία πορεία αναχαίτισης;</li>
+  </ol>
+  <p>Η διαδρομή του Λιμενικού είναι μια <b>καμπύλη καταδίωξης</b>: ο κυνηγός κινείται με σταθερή ταχύτητα u και κοιτάζει κάθε στιγμή τον στόχο, που κινείται με ταχύτητα v. Το σχήμα της εξαρτάται από τον λόγο n = u/v (εδώ 50/30 = 5/3).</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ ή Γ΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί τα διανύσματα (κατεύθυνση, προβολή), την ομαλή κίνηση, το Πυθαγόρειο, την εξίσωση κύκλου, την έννοια του ρυθμού μεταβολής. Δεν χρειάζονται διαφορικές εξισώσεις: ο χρόνος σύλληψης βγαίνει με ένα έξυπνο επιχείρημα για δύο ποσότητες που αλλάζουν.</td></tr>
+    <tr><th>Η ιδέα</th><td>Ένα αληθοφανές σενάριο καταδίωξης δίνει τρία ερωτήματα με απαντήσεις που εκπλήσσουν: ο κυνηγός πιάνει τον στόχο μόνο αν είναι πιο γρήγορος, με ίσες ταχύτητες μένει για πάντα στη μισή αρχική απόσταση, και η «προφανής» στρατηγική (κοιτάζω πάντα τον στόχο) δεν είναι η γρηγορότερη. Οι μαθητές χτίζουν την καμπύλη βήμα-βήμα με χάρακα, βρίσκουν τον χρόνο σύλληψης T = u·a/(u² − v²), και με τον κύκλο του Απολλώνιου βρίσκουν την ευθεία πορεία αναχαίτισης.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν με τα βήματα και μισές με τον κύκλο του Απολλώνιου.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Χάρακας, διαβήτης, μοιρογνωμόνιο, κομπιουτεράκι, τα φύλλα Υ1–Υ3. Για το παιχνίδι της αυλής (Α1): δύο μαθητές, ένα χρονόμετρο, κιμωλίες.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Καταδίωξη, Βήματα, Απολλώνιος, Έντομα), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να περιγράφουν την καμπύλη καταδίωξης ως διαδρομή κυνηγού που κοιτάζει πάντα τον στόχο, και να την κατασκευάζουν βήμα-βήμα·</li>
+    <li>να εξηγούν πώς ο λόγος n = u/v καθορίζει αν, πότε και πού γίνεται η σύλληψη·</li>
+    <li>να βρίσκουν τον χρόνο σύλληψης T = u·a/(u² − v²) και το σημείο σύλληψης a·n/(n² − 1), και να εξηγούν γιατί με n = 1 η απόσταση τείνει στο a/2·</li>
+    <li>να κατασκευάζουν τον κύκλο του Απολλώνιου και να βρίσκουν την ευθεία πορεία αναχαίτισης·</li>
+    <li>να συνδέουν την καταδίωξη με την έλκουσα και τη λογαριθμική σπείρα (τα τέσσερα έντομα), και να ελέγχουν επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Ομαλή κίνηση (διάστημα = ταχύτητα × χρόνος), διανύσματα και προβολή, Πυθαγόρειο, συνημίτονο, εξίσωση κύκλου (x − x₀)² + (y − y₀)² = ρ². Η έννοια «ρυθμός μεταβολής» αρκεί σε διαισθητικό επίπεδο.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Η διαφωνία στο κέντρο επιχειρήσεων είναι ένα ερώτημα με πραγματική αξία (χρόνος, καύσιμα). Η μετάφραση «η πλώρη δείχνει πάντα το σκάφος» σε «η ταχύτητα είναι πάντα στη γραμμή σκόπευσης» είναι η οριζόντια μαθηματικοποίηση. Η ποσότητα u·s + v·q, ο χρόνος σύλληψης και ο κύκλος του Απολλώνιου είναι η κάθετη.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> το κυνηγητό στην αυλή, ο χάρακας που προχωρά 1 km προς τον στόχο σε κάθε βήμα. <i>Εικονική:</i> η καμπύλη, οι γραμμές σκόπευσης, ο κύκλος. <i>Συμβολική:</i> T = u·a/(u² − v²), y = a·n/(n² − 1), PΛ₀ = n · PΣ₀.</div>
+  </div>
+  <div class="box"><b>Μια σύνδεση με τη συλλογή.</b> Η έλκουσα (σενάριο 19) είναι «καταδίωξη με σταθερή απόσταση»· εδώ έχουμε σταθερή ταχύτητα. Τα τέσσερα έντομα που κυνηγούν το ένα το άλλο γράφουν λογαριθμικές σπείρες (σενάριο 18).</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(25΄)</td><td>Κυνηγητό στην αυλή, πρώτες εκτιμήσεις, το πρότυπο (Υ1).</td><td>Ενεργητική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Κατασκευή βήμα-βήμα (Υ2) ή ο κύκλος του Απολλώνιου (Υ3). Η ευθεία αναχαίτιση. Το τέλος της καταδίωξης.</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(30΄)</td><td>Καταδίωξη με κάθε n, βήματα και ακριβής καμπύλη, ο κύκλος, τα έντομα.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Σημείο και χρόνος σύλληψης, ίσες ταχύτητες, ο κύκλος του Απολλώνιου. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Ο Bouguer και οι πειρατές, η σταθερή διόπτευση των ναυτικών, τα έντομα.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Απάντηση στη Ναταλία, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Βήματα ή Απολλώνιος;</b> Τα κουμπιά «⏱ Βήματα» και «⭕ Απολλώνιος» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, το πρότυπο, ο χρόνος σύλληψης και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί η σύλληψη αργεί περισσότερο από 6 km / 50 km/h;» Μετά τη φάση Β: «Πού θα έπρεπε να στοχεύει το Λιμενικό;» Μετά τη φάση Δ: «Γιατί με ίσες ταχύτητες η απόσταση δεν μηδενίζεται;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>«Χρόνος = 6 km / 50 km/h = 7,2 λεπτά.»</td><td>Αυτό θα ίσχυε αν ο στόχος έμενε ακίνητος. Στα 7,2 λεπτά ο στόχος έχει προχωρήσει 3,6 km.</td></tr>
+    <tr><td>«Χρόνος = 6 km / (50 − 30) km/h.»</td><td>Η σχετική ταχύτητα u − v ισχύει μόνο όταν κινούνται στην ίδια ευθεία. Στην αρχή το Λιμενικό κινείται κάθετα στο σκάφος.</td></tr>
+    <tr><td>«Αφού πλησιάζει συνέχεια, με ίσες ταχύτητες κάποτε θα τον πιάσει.»</td><td>Η ποσότητα s + q μένει σταθερή (= a). Στο τέλος ο κυνηγός είναι ακριβώς πίσω από τον στόχο, άρα s = q, και s = a/2.</td></tr>
+    <tr><td>«Η καταδίωξη είναι η πιο γρήγορη στρατηγική.»</td><td>Ο κυνηγός σημαδεύει πού <i>είναι</i> ο στόχος, όχι πού <i>θα είναι</i>. Η ευθεία προς το σημείο του κύκλου του Απολλώνιου είναι πιο σύντομη.</td></tr>
+    <tr><td>Στα βήματα, στοχεύουν τη θέση του στόχου στο <i>τέλος</i> του βήματος.</td><td>Ο κυβερνήτης βλέπει μόνο πού είναι το σκάφος τώρα. Στο τέλος του βήματος θα δει τη νέα θέση.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Το κυνηγητό της αυλής: ένας μαθητής περπατά σε ευθεία με σταθερό ρυθμό, ένας άλλος ξεκινά από το πλάι και «σημαδεύει» πάντα τον πρώτο, πηγαίνοντας λίγο πιο γρήγορα. Ένας τρίτος σημαδεύει με κιμωλία τις θέσεις ανά 2 δευτερόλεπτα.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: θα το προλάβει το Λιμενικό;</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Πρώτες εκτιμήσεις</h3>
+    <p>Αν γίνεται, παίξτε το στην αυλή: ένας μαθητής περπατά σε ευθεία, ένας άλλος ξεκινά από το πλάι και πηγαίνει πάντα κατευθείαν προς τον πρώτο, λίγο πιο γρήγορα. Πρώτα μάντεψε: σε πόσα λεπτά θα πιάσει το Λιμενικό το σκάφος; …………</p>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+    <div data-q="m3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Α2. Το πρότυπο</h3>
+    <p>Στο φύλλο Υ1 είναι τυπωμένη η καμπύλη καταδίωξης για 50 και 30 km/h. Ο μπλε άξονας είναι η πορεία του σκάφους.</p>
+    <div data-q="m4"></div>
+    <div data-q="m5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">⏱ Βήματα</span>Β1. Η καταδίωξη με χάρακα</h3>
+    <p>Στο φύλλο Υ2 κάθε βήμα είναι 1,2 λεπτά. Σε αυτόν τον χρόνο το σκάφος προχωρά 0,6 km (μία μπλε τελεία) και το Λιμενικό 1 km.</p>
+    <ol>
+      <li>Βήμα 1: το σκάφος είναι στην τελεία 0. Τράβα ευθεία από το Λ₀ προς την τελεία 0 και σημείωσε το σημείο Λ₁ σε απόσταση 1 km (με το άνοιγμα του διαβήτη).</li>
+      <li>Βήμα 2: τώρα το σκάφος είναι στην τελεία 1. Τράβα ευθεία από το Λ₁ προς την τελεία 1 και σημείωσε το Λ₂, 1 km πιο πέρα.</li>
+      <li>Συνέχισε ώσπου η απόσταση να γίνει μικρότερη από 1 km: στο επόμενο βήμα το Λιμενικό το πιάνει. Συμπλήρωσε τον πίνακα.</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">⭕ Απολλώνιος</span>Β2. Πού να στρίψει ευθεία;</h3>
+    <p>Η Ναταλία προτείνει: το Λιμενικό να πάει σε ευθεία προς ένα σημείο P της πορείας του σκάφους, ώστε να φτάσουν εκεί ταυτόχρονα. Τότε η διαδρομή του Λιμενικού πρέπει να είναι 5/3 της διαδρομής του σκάφους: PΛ₀ = (5/3) · PΣ₀. Συμπλήρωσε τον πίνακα του Υ3.</p>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Καταδίωξη ή αναχαίτιση;</h3>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Το τέλος της καταδίωξης</h3>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο της καμπύλης καταδίωξης">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο της καμπύλης καταδίωξης"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Ο λόγος των ταχυτήτων</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">⏱ Βήματα</span>Γ4. Βήματα και ακριβής καμπύλη</h3>
+    <div data-q="g4"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">⭕ Απολλώνιος</span>Γ5. Ο κύκλος για άλλο λόγο</h3>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Έντομα</span>Γ6–Γ7. Ο ένας κυνηγά τον άλλο</h3>
+    <p>Ν έντομα κάθονται στις κορυφές ενός κανονικού πολυγώνου πλευράς 1 m. Ξεκινούν μαζί, με την ίδια ταχύτητα, και το καθένα κυνηγά το επόμενο.</p>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Σύλληψη</span>Δ1. Πότε και πού</h3>
+    <p>Ας ονομάσουμε s την απόσταση των δύο σκαφών και q πόσο πιο βόρεια από το Λιμενικό είναι ο στόχος. Η ποσότητα u·s + v·q μικραίνει με σταθερό ρυθμό u² − v² (Δ3). Ξεκινά από u·a και μηδενίζεται τη στιγμή της σύλληψης. Έτσι:</p>
+    <div class="eqn">T = u·a / (u² − v²), &nbsp; σημείο σύλληψης y = v·T = a·n / (n² − 1)</div>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <div data-q="d3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Δ2. Ίσες ταχύτητες και ο κύκλος <span class="lv E">Ε</span></h3>
+    <p>Με u = v, η ποσότητα s + q μένει σταθερή, ίση με a. Μετά από πολύ χρόνο ο κυνηγός βρίσκεται ακριβώς πίσω από τον στόχο, όπου s = q. Ο κύκλος του Απολλώνιου, για n &gt; 1, έχει κέντρο (−a/(n² − 1), 0) και ακτίνα a·n/(n² − 1).</p>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+    <div data-q="d6"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Ο Bouguer και οι πειρατές</h3>
+    <div data-q="e1"></div>
+  </div>
+  <div class="act gen">
+    <h3>Ε2. Σταθερή διόπτευση</h3>
+    <p>Οι ναυτικοί έχουν έναν κανόνα: αν ένα άλλο πλοίο φαίνεται συνέχεια στην ίδια διεύθυνση (σταθερή διόπτευση) και πλησιάζει, έρχεται σύγκρουση.</p>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Σύνδεση</span>Ε3. Έντομα και σπείρες <span class="lv E">Ε</span></h3>
+    <div data-q="e3"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Γράψε σε 3 ή 4 προτάσεις στη Ναταλία και στον συνάδελφό της: σε πόσα λεπτά πιάνει το Λιμενικό το σκάφος με την καταδίωξη, και ποιος από τους δύο έχει δίκιο; Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="ky">Ο χρόνος σύλληψης</option><option value="sk">Η ευθεία αναχαίτιση</option><option value="eq">Ίσες ταχύτητες</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Αν ο κυνηγός είναι ταχύτερος από έναν στόχο που κινείται σε ευθεία, θα τον πιάσει. Η καταδίωξη είναι ο γρηγορότερος τρόπος να τον πιάσει, αφού κοιτάζει συνέχεια προς το μέρος του. Αν έχουν ίσες ταχύτητες, η απόσταση τείνει στο μηδέν. Τέσσερα έντομα στις κορυφές τετραγώνου πλευράς 1 m συναντιούνται στο κέντρο αφού διανύσουν 1 m το καθένα.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος υπολογισμός ή ποια κατασκευή στηρίζει κάθε ισχυρισμό σου;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές την εκτίμησή σου στο Α1. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>κατασκευάσω την καμπύλη καταδίωξης βήμα-βήμα</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω πώς ο λόγος n = u/v αποφασίζει αν γίνεται σύλληψη</td><td></td><td></td><td></td></tr>
+    <tr><td>υπολογίσω τον χρόνο και το σημείο σύλληψης</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω γιατί με ίσες ταχύτητες η απόσταση τείνει στο a/2</td><td></td><td></td><td></td></tr>
+    <tr><td>βρω την ευθεία πορεία αναχαίτισης με τον κύκλο του Απολλώνιου</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+  <div class="sheet" id="sheetY3" data-con="sk"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Το Λιμενικό θα πιάσει το σκάφος, γιατί είναι πιο γρήγορο. Για ακίνητο στόχο θα χρειαζόταν 7,2 min, αλλά σε αυτό το διάστημα το σκάφος προχωρά 3,6 km.</li>
+      <li><b>Α2.</b> Στο Υ1 η σύλληψη γίνεται περίπου 5,6 km βόρεια. Οι γραμμές σκόπευσης είναι εφαπτόμενες στην καμπύλη.</li>
+      <li data-con="ky"><b>Β1.</b> Θέσεις του Λιμενικού: (6, 0) · (5, 0) · (4,01, 0,12) · (3,04, 0,38) · (2,14, 0,80) · (1,34, 1,40) · (0,69, 2,17) · (0,26, 3,07) · (0,04, 4,04). Αποστάσεις: 6 · 5,04 · 4,15 · 3,36 · 2,67 · 2,08 · 1,59 · 1,16 · 0,76. Μετά από 8 βήματα η απόσταση πέφτει κάτω από 1 km και στο 9ο βήμα (≈ 10,8 min) γίνεται η σύλληψη.</li>
+      <li data-con="sk"><b>Β2.</b> Πίνακας του Υ3: για y = 3, 4, 4,5, 5, 6 οι λόγοι PΛ₀ : PΣ₀ είναι 2,24 · 1,80 · 1,67 · 1,56 · 1,41. Στο y = 4,5 ο λόγος είναι ακριβώς 5/3: εκεί φτάνουν μαζί. Πιο κάτω φτάνει πρώτο το σκάφος, πιο πάνω το Λιμενικό.</li>
+      <li><b>Β3.</b> Ευθεία αναχαίτιση: 9 min. Καταδίωξη: 11,25 min. Κέρδος 2,25 min.</li>
+      <li><b>Β4.</b> Στο τέλος το Λιμενικό βρίσκεται πίσω από το σκάφος και κινείται σχεδόν πάνω στην πορεία του.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> n = 5/3, a = 6: σύλληψη σε 11,25 min, στο y = 5,625 km· το Λιμενικό διανύει 9,375 km. Με n = 1 δεν γίνεται σύλληψη και η απόσταση πλησιάζει τα 3 km.</li>
+      <li data-con="ky"><b>Γ4.</b> Με Δt = 1,2 min: σύλληψη στο 9ο βήμα, ≈ 10,8 min.</li>
+      <li data-con="sk"><b>Γ5.</b> n = 2: σημείο αναχαίτισης y = 6/√3 ≈ 3,46 km.</li>
+      <li><b>Γ6–Γ7.</b> Τρίγωνο: 2/3 m. Εξάγωνο: 2 m.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>n = 2, a = 6: σύλληψη στα 4 km. Η ποσότητα u·s + v·q μικραίνει με ρυθμό u² − v², γιατί οι όροι με το συνφ αλληλοαναιρούνται. Με u = 37,5 km/h: T = 225 / 506,25 h ≈ 26,7 min. Με ίσες ταχύτητες η απόσταση τείνει στα a/2 = 3 km. Κύκλος του Απολλώνιου για n = 2: ακτίνα 4, κέντρο (−2, 0). Για n = 5/3: κέντρο (−3,375, 0), ακτίνα 5,625.</p>
+    <p>Μια παρατήρηση για τους πιο περίεργους: η ακτίνα του κύκλου του Απολλώνιου, a·n/(n² − 1), είναι ίση με το y του σημείου σύλληψης της καταδίωξης. Η ίδια παράσταση βγαίνει από δύο διαφορετικούς δρόμους.</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> Bouguer, 1732: ένα πειρατικό πλοίο κυνηγά ένα εμπορικό.</li>
+      <li><b>Ε2.</b> Στην ευθεία αναχαίτιση η γραμμή σκόπευσης μένει παράλληλη στον εαυτό της (σταθερή διόπτευση).</li>
+      <li><b>Ε3.</b> Κάθε έντομο κινείται κάθετα στη γραμμή του κυνηγού του, οπότε η απόσταση μικραίνει με την ταχύτητα του κυνηγού: 1 m.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό επιχείρημα: το Λιμενικό θα πιάσει το σκάφος, γιατί είναι πιο γρήγορο, αλλά όχι σε 7,2 λεπτά, όσο θα χρειαζόταν για ακίνητο στόχο. Με την καταδίωξη, η ποσότητα 50·s + 30·q μικραίνει σταθερά κατά 50² − 30² = 1600 ανά ώρα, ξεκινώντας από 300, άρα η σύλληψη γίνεται σε 300/1600 h = 11,25 λεπτά, 5,6 km βόρεια. Η Ναταλία έχει δίκιο: αν το Λιμενικό πήγαινε ευθεία στο σημείο 4,5 km βόρεια, όπου φτάνουν ταυτόχρονα, θα το έπιανε σε 9 λεπτά. Ο συνάδελφός της κάνει λάθος, γιατί το Λιμενικό σημαδεύει εκεί που <i>είναι</i> το σκάφος, όχι εκεί που <i>θα είναι</i>. Η καταδίωξη έχει όμως ένα πλεονέκτημα: δεν χρειάζεται να ξέρεις την ταχύτητα και την πορεία του στόχου.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: σωστή. 2η: λάθος. 3η: λάθος (τείνει στο a/2). 4η: σωστή.</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Πρώτα στην αυλή.</b> Το κυνηγητό με δύο μαθητές κάνει αμέσως φανερό ότι ο κυνηγός «στρίβει» και καταλήγει πίσω από τον στόχο.</li>
+    <li><b>Χωρίς τον συνδυασμό u·s + v·q.</b> Οι αριθμοί μπορούν να βρεθούν μόνο από το εργαστήριο και τα βήματα. Το επιχείρημα του Δ3 είναι για όσους θέλουν το «γιατί».</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο τα βήματα (κουμπί «⏱ Βήματα»).</li>
+    <li><b>Σκονάκι.</b> n = u/v · T = u·a/(u² − v²) · y = a·n/(n² − 1) · διαδρομή κυνηγού a·n²/(n² − 1) · n = 1: απόσταση → a/2.</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Η εξίσωση της καμπύλης.</b> Για τη Γ΄ Λυκείου, με k = 1/n: y = (a/2)[(x/a)<sup>1+k</sup>/(1 + k) − (x/a)<sup>1−k</sup>/(1 − k)] + a·k/(1 − k²). Ελέγξτε ότι για x = 0 δίνει το σημείο σύλληψης.</li>
+    <li><b>Η έλκουσα ως συγγενής.</b> Αν ο κυνηγός κρατούσε σταθερή απόσταση αντί για σταθερή ταχύτητα, θα είχαμε την έλκουσα (σενάριο 19).</li>
+    <li><b>Ο στόχος σε κύκλο.</b> Αν το σκάφος κάνει κύκλους, ο κυνηγός με ίση ή μικρότερη ταχύτητα καταλήγει σε έναν μικρότερο ομόκεντρο κύκλο. Ψάξτε τον «οριακό κύκλο» στο GeoGebra.</li>
+    <li><b>Ο πύραυλος.</b> Οι σύγχρονοι πύραυλοι δεν κάνουν καθαρή καταδίωξη· χρησιμοποιούν «αναλογική πλοήγηση», που κρατά σχεδόν σταθερή τη διεύθυνση της γραμμής σκόπευσης, όπως η ευθεία αναχαίτιση.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Γράψτε σε Python ή Scratch την καταδίωξη με βήματα και δοκιμάστε στόχους που στρίβουν.</li>
+    <li>Παρατηρήστε έναν σκύλο που κυνηγά μια μπάλα που κυλά: τρέχει προς τη μπάλα ή μπροστά της;</li>
+    <li>Ψάξτε το «πρόβλημα των ποντικιών» (mice problem) και τις λογαριθμικές σπείρες που δημιουργεί.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με την καμπύλη καταδίωξης</th></tr>
+    <tr><td><b>Ναυσιπλοΐα</b></td><td>Καταδίωξη και αναχαίτιση πλοίων, ο κανόνας της σταθερής διόπτευσης για την αποφυγή σύγκρουσης.</td></tr>
+    <tr><td><b>Βιολογία</b></td><td>Αρπακτικά που κυνηγούν, έντομα που ακολουθούν το ένα το άλλο, ο σκύλος που κυνηγά τη μπάλα.</td></tr>
+    <tr><td><b>Φυσική</b></td><td>Σύνθεση κινήσεων, προβολή ταχύτητας σε μια διεύθυνση, σχετική κίνηση.</td></tr>
+    <tr><td><b>Τεχνολογία</b></td><td>Καθοδήγηση drones και ρομπότ που ακολουθούν στόχο, χαρακτήρες σε βιντεοπαιχνίδια που «κυνηγούν» τον παίκτη.</td></tr>
+    <tr><td><b>Μαθηματικά</b></td><td>Διανύσματα, ρυθμός μεταβολής, γεωμετρικός τόπος (κύκλος του Απολλώνιου), λογαριθμική σπείρα.</td></tr>
+  </table>
+  <h3>Β.1 Python: καταδίωξη και αναχαίτιση</h3>
+  <pre>import math
+
+a, u, v = 6.0, 50.0, 30.0      # km, km/h
+dt = 1e-5                      # ώρες
+P, T, t = [a, 0.0], [0.0, 0.0], 0.0
+while math.dist(P, T) > 1e-3:
+    dx, dy = T[0] - P[0], T[1] - P[1]
+    s = math.hypot(dx, dy)
+    P = [P[0] + u * dt * dx / s, P[1] + u * dt * dy / s]
+    T[1] += v * dt
+    t += dt
+print('καταδίωξη:', round(t * 60, 2), 'min, στο y =', round(T[1], 3))
+print('τύπος:', round(u * a / (u*u - v*v) * 60, 2), 'min')
+
+n = u / v
+y = a / math.sqrt(n * n - 1)       # σημείο αναχαίτισης
+print('αναχαίτιση:', round(y / v * 60, 2), 'min, στο y =', round(y, 3))</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Απολλώνιος ο Περγαίος</b><br>3ος αι. π.Χ.</td><td>Μελετά τον γεωμετρικό τόπο των σημείων με σταθερό λόγο αποστάσεων από δύο σημεία: τον κύκλο που φέρει σήμερα το όνομά του.</td></tr>
+    <tr><td><b>Pierre Bouguer</b><br>1732</td><td>Σε άρθρο για τη ναυσιπλοΐα ορίζει τη «γραμμή καταδίωξης»: την πορεία ενός πειρατικού πλοίου που κυνηγά ένα εμπορικό, το οποίο πλέει σε ευθεία χωρίς να το αντιληφθεί.</td></tr>
+    <tr><td><b>Pierre-Louis Maupertuis</b><br>1732</td><td>Λίγες μέρες μετά δίνει συντομότερη λύση και εξετάζει στόχο που κινείται σε οποιαδήποτε καμπύλη.</td></tr>
+    <tr><td><b>Édouard Lucas, Henri Brocard</b><br>1877–1880</td><td>Ο Lucas θέτει το πρόβλημα των τριών σκύλων στις κορυφές ισόπλευρου τριγώνου· ο Brocard δείχνει ότι οι διαδρομές τους είναι λογαριθμικές σπείρες.</td></tr>
+    <tr><td><b>Paul Nahin</b><br>2007</td><td>Στο βιβλίο «Chases and Escapes» συγκεντρώνει τα προβλήματα καταδίωξης και διαφυγής και την ιστορία τους.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Συχνά διαβάζουμε ότι το πρόβλημα το έθεσε πρώτος ο Leonardo da Vinci. Ψάξτε τι λένε οι ιστορικοί για αυτόν τον ισχυρισμό.</li>
+    <li>Ο Bouguer έγινε γνωστός και για άλλα πράγματα. Βρείτε δύο.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Η καμπύλη καταδίωξης (τύπος)</h3>
+  <pre>a = 6
+n = Slider(1.05, 3, 0.05)
+k = 1 / n
+f(x) = a / 2 ((x / a)^(1 + k) / (1 + k) - (x / a)^(1 - k) / (1 - k)) + a k / (1 - k^2)
+c = Function(f, 0, a)
+S = (0, a n / (n^2 - 1))</pre>
+  <div data-con="ky">
+  <h3><span class="tag ky">⏱ Βήματα</span></h3>
+  <pre>Λ_0 = (6, 0)
+Λ_1 = Λ_0 + UnitVector((0, 0) - Λ_0)
+Λ_2 = Λ_1 + UnitVector((0, 0.6) - Λ_1)
+Λ_3 = Λ_2 + UnitVector((0, 1.2) - Λ_2)
+Λ_4 = Λ_3 + UnitVector((0, 1.8) - Λ_3)</pre>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">⭕ Απολλώνιος</span></h3>
+  <pre>K = (-a / (n^2 - 1), 0)
+κ = Circle(K, a n / (n^2 - 1))
+A = Intersect(κ, x = 0, 1)
+Segment((a, 0), A)</pre>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Καμπύλη καταδίωξης: θα το προλάβει το Λιμενικό; · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Θα πιάσει το Λιμενικό το σκάφος;', type:'choice', opts:[
+     T('Ναι, γιατί είναι πιο γρήγορο από το σκάφος', 1, 'Σωστά: με n = 50/30 > 1 η σύλληψη είναι σίγουρη. Το ερώτημα είναι πότε και πού.'),
+     T('Όχι, γιατί στρίβει συνέχεια και χάνει χρόνο', 0, 'Χάνει χρόνο, αλλά όχι αρκετό για να μην το πιάσει. Θα δούμε ότι αρκεί u > v.'),
+     T('Εξαρτάται από το πόσο μακριά ξεκινά', 0, 'Η απόσταση αλλάζει τον χρόνο, όχι το αν θα το πιάσει.')],
+   help:['Ποιο είναι πιο γρήγορο;', 'Το Λιμενικό: 50 > 30.', 'Ένας ταχύτερος κυνηγός πιάνει έναν στόχο που κινείται σε ευθεία.'], sol:'Ναι'},
+ m2:{lv:'Β', q:'Αν το σκάφος έμενε ακίνητο, σε πόσα λεπτά θα το έφτανε το Λιμενικό; (min)', type:'num', ans:7.2, tol:.05, unit:'min',
+   ok:'Σωστά: 6 / 50 h = 0,12 h = 7,2 min. Αυτό είναι το κάτω όριο: με το σκάφος σε κίνηση θα αργήσει περισσότερο.', fb:[[v=>Math.abs(v-.12)<.005, 'Αυτό είναι σε ώρες. Μετάτρεψε σε λεπτά.'], [v=>Math.abs(v-18)<.05, 'Χρησιμοποίησες τη διαφορά 50 − 30. Εδώ το σκάφος είναι ακίνητο.']], no:'χρόνος = απόσταση / ταχύτητα.', help:['6 km, 50 km/h.', '0,12 h.', '· 60.'], sol:'7,2 min'},
+ m3:{lv:'Β', q:'Σε αυτά τα 7,2 λεπτά, πόσο προχωρά στην πραγματικότητα το σκάφος; (km)', type:'num', ans:3.6, tol:.02, unit:'km',
+   ok:'Σωστά: 30 · 0,12 = 3,6 km. Γι’ αυτό η καταδίωξη κρατά περισσότερο.', fb:[[v=>Math.abs(v-216)<1, 'Πολλαπλασίασες με λεπτά. Μετάτρεψε πρώτα σε ώρες.']], no:'απόσταση = ταχύτητα × χρόνος.', help:['7,2 min = 0,12 h.', '30 km/h.', '30 · 0,12.'], sol:'3,6 km'},
+ m4:{lv:'Β', q:'Στο Υ1, πόσο βόρεια (σε km) γίνεται η σύλληψη; (ένα δεκαδικό)', type:'num', ans:5.625, tol:.25, unit:'km',
+   ok:'Σωστά: περίπου 5,6 km. Θα βρούμε ότι είναι ακριβώς a·n/(n² − 1) = 5,625 km.', fb:[[v=>Math.abs(v-6)<.05, 'Η καμπύλη φτάνει στον άξονα λίγο πριν από το 6. Μέτρα προσεκτικά.']], no:'Βρες πού η κόκκινη καμπύλη ακουμπά τον μπλε άξονα.', help:['Κοίτα την κορυφή της καμπύλης.', 'Διάβασε τον αριθμό στον άξονα.', 'Λίγο πάνω από 5,5.'], sol:'≈ 5,6 km'},
+ m5:{lv:'Μ', q:'Τι χαρακτηρίζει την καμπύλη καταδίωξης;', type:'choice', opts:[
+     T('Κάθε στιγμή ο κυνηγός κινείται προς τη θέση που έχει ο στόχος εκείνη τη στιγμή', 1, 'Σωστά: η γραμμή σκόπευσης είναι πάντα εφαπτόμενη στην καμπύλη. Δες τις διακεκομμένες στο Υ1.'),
+     T('Ο κυνηγός κινείται προς το σημείο όπου θα βρεθεί ο στόχος', 0, 'Αυτή είναι η αναχαίτιση. Ο κυβερνήτης μας σημαδεύει πού είναι τώρα το σκάφος.'),
+     T('Ο κυνηγός κινείται παράλληλα στον στόχο', 0, 'Τότε δεν θα τον πλησίαζε ποτέ.')],
+   help:['Τι κάνει ο κυβερνήτης;', 'Στρέφει την πλώρη προς το σκάφος.', 'Εκεί που είναι τώρα.'], sol:'Σημαδεύει την τωρινή θέση'},
+
+ c1:{lv:'Β', q:'Στο Υ2, μετά το πρώτο βήμα, πόσο είναι το x του Λιμενικού; (km)', type:'num', ans:5, tol:.05, unit:'km',
+   ok:'Σωστά: στο πρώτο βήμα το σκάφος είναι στο (0, 0), άρα το Λιμενικό πάει 1 km δυτικά: (5, 0).', fb:[[v=>Math.abs(v-5.1)<.05, 'Στόχευσες την τελεία 1. Στο πρώτο βήμα το σκάφος είναι ακόμα στην τελεία 0.']], no:'Από το Λ₀(6, 0) προς το Σ₀(0, 0), 1 km.', help:['Η κατεύθυνση είναι οριζόντια.', '1 km δυτικά.', '6 − 1.'], sol:'5'},
+ c2:{lv:'Β', q:'Μετά το δεύτερο βήμα, πόσο είναι το x του Λιμενικού; (km, ένα δεκαδικό)', type:'num', ans:4.007, tol:.1, unit:'km',
+   ok:'Σωστά: περίπου 4,0 km (και y ≈ 0,12).', fb:[], no:'Από το (5, 0) προς την τελεία 1, δηλαδή το (0, 0,6), 1 km.', help:['Κατεύθυνση (−5, 0,6).', 'Μήκος √25,36 ≈ 5,04.', 'x = 5 − 5/5,04.'], sol:'≈ 4,0'},
+ c3:{lv:'Μ', q:'Μετά από πόσα βήματα η απόσταση γίνεται για πρώτη φορά μικρότερη από 1 km;', type:'num', ans:8, tol:.01, unit:'',
+   ok:'Σωστά: μετά από 8 βήματα (9,6 min) η απόσταση είναι περίπου 0,76 km, οπότε στο 9ο βήμα το Λιμενικό το πιάνει: περίπου στα 10,8 min.', fb:[[v=>v===9, 'Στο 9ο βήμα γίνεται η σύλληψη. Η απόσταση έπεσε κάτω από 1 km ένα βήμα νωρίτερα.'], [v=>v===7, 'Μετά από 7 βήματα η απόσταση είναι ακόμα περίπου 1,16 km.']], no:'Συμπλήρωσε τη γραμμή «απόσταση» του πίνακα.', help:['Μέτρα την απόσταση σε κάθε βήμα.', 'Μετά από 7: ≈ 1,16 km.', 'Μετά από 8: ≈ 0,76 km.'], sol:'8'},
+ n1:{lv:'Β', q:'Στο Υ3, για το σημείο P(0, 4,5), πόσο είναι το PΛ₀; (km)', type:'num', ans:7.5, tol:.05, unit:'km',
+   ok:'Σωστά: √(36 + 20,25) = √56,25 = 7,5 km. Και 7,5 : 4,5 = 5 : 3. Εκεί φτάνουν ταυτόχρονα.', fb:[[v=>Math.abs(v-10.5)<.05, 'Πρόσθεσες 6 + 4,5. Η απόσταση είναι η υποτείνουσα.']], no:'Πυθαγόρειο: √(6² + 4,5²).', help:['6² = 36.', '4,5² = 20,25.', '√56,25.'], sol:'7,5 km'},
+ n2:{lv:'Μ', q:'Για το σημείο P(0, 3), πόσο είναι ο λόγος PΛ₀ : PΣ₀; (δύο δεκαδικά)', type:'num', ans:2.2361, tol:.02, unit:'',
+   ok:'Σωστά: √45 / 3 ≈ 2,24 > 5/3. Το Λιμενικό θα χρειαζόταν να είναι 2,24 φορές πιο γρήγορο: εκεί το σκάφος φτάνει πρώτο.', fb:[[v=>Math.abs(v-.447)<.01, 'Αντέστρεψες τον λόγο: θέλουμε PΛ₀ προς PΣ₀.']], no:'PΛ₀ = √(36 + 9), PΣ₀ = 3.', help:['√45 ≈ 6,708.', '6,708 / 3.', '≈ 2,24.'], sol:'≈ 2,24'},
+ k1:{lv:'Β', q:'Αν το Λιμενικό πάει ευθεία στο P(0, 4,5), σε πόσα λεπτά πιάνει το σκάφος; (min)', type:'num', ans:9, tol:.05, unit:'min',
+   ok:'Σωστά: το σκάφος χρειάζεται 4,5 / 30 h = 9 min, όσο και το Λιμενικό για 7,5 km με 50 km/h.', fb:[[v=>Math.abs(v-.15)<.005, 'Σε ώρες. Μετάτρεψε σε λεπτά.']], no:'4,5 km με 30 km/h.', help:['4,5 / 30 = 0,15 h.', '· 60.', '9 min.'], sol:'9 min'},
+ k2:{lv:'Μ', q:'Η καταδίωξη κρατά 11,25 λεπτά. Πόσα λεπτά κερδίζει η ευθεία αναχαίτιση;', type:'num', ans:2.25, tol:.05, unit:'min',
+   ok:'Σωστά: 11,25 − 9 = 2,25 min, δηλαδή 20% λιγότερο. Η Ναταλία έχει δίκιο.', fb:[[v=>Math.abs(v-20.25)<.05, 'Πρόσθεσες. Θέλουμε τη διαφορά.']], no:'Διαφορά των δύο χρόνων.', help:['Καταδίωξη: 11,25.', 'Αναχαίτιση: 9.', '11,25 − 9.'], sol:'2,25 min'},
+ f1:{lv:'Μ', q:'Πώς τελειώνει η καταδίωξη;', type:'choice', opts:[
+     T('Το Λιμενικό καταλήγει πίσω από το σκάφος και το πλησιάζει σχεδόν πάνω στην πορεία του', 1, 'Σωστά: η καμπύλη ακουμπά την πορεία του σκάφους στο σημείο της σύλληψης. Στο τέλος το Λιμενικό απλώς «ανεβαίνει» πίσω του.'),
+     T('Το Λιμενικό χτυπά το σκάφος από το πλάι, κάθετα', 0, 'Κάθετα κινείται μόνο στην αρχή. Κοίτα το τέλος της καμπύλης στο Υ1.'),
+     T('Το Λιμενικό προσπερνά και γυρίζει πίσω', 0, 'Στην καταδίωξη ο κυνηγός δεν προσπερνά ποτέ: σημαδεύει πάντα τον στόχο.')],
+   help:['Κοίτα το τελευταίο κομμάτι της καμπύλης.', 'Τι γωνία κάνει με τον μπλε άξονα;', 'Σχεδόν μηδενική.'], sol:'Από πίσω'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Καταδίωξη» με n = 5/3 και a = 6: σε πόσα λεπτά γίνεται η σύλληψη; (min, δύο δεκαδικά)', type:'num', ans:11.25, tol:.05, unit:'min',
+   ok:'Σωστά: 11,25 min, πολύ περισσότερο από τα 7,2 min που θα χρειαζόταν για ακίνητο στόχο.', fb:[[v=>Math.abs(v-18)<.05, 'Αυτό είναι 6 / (50 − 30). Δες τι δείχνει το εργαστήριο.']], no:'Διάβασε τον χρόνο σύλληψης.', help:['n = 5/3, a = 6.', 'Ενδείξεις.', '11,25.'], sol:'11,25 min'},
+ g2:{lv:'Μ', q:'Πόσα km διανύει το Λιμενικό ως τη σύλληψη; (δύο δεκαδικά)', type:'num', ans:9.375, tol:.03, unit:'km',
+   ok:'Σωστά: 50 km/h · 11,25 min = 9,375 km = a·n²/(n² − 1).', fb:[[v=>Math.abs(v-5.625)<.03, 'Αυτό διανύει το σκάφος.']], no:'απόσταση = 50 · χρόνος.', help:['11,25 min = 0,1875 h.', '50 · 0,1875.', '9,375.'], sol:'9,375 km'},
+ g3:{lv:'Μ', q:'Τι γίνεται με n = 1 (ίσες ταχύτητες);', type:'choice', opts:[
+     T('Δεν το πιάνει ποτέ· η απόσταση πλησιάζει το a/2 = 3 km', 1, 'Σωστά. Στο τέλος το Λιμενικό ακολουθεί 3 km πίσω, στην ίδια πορεία.'),
+     T('Το πιάνει, απλώς αργότερα', 0, 'Βάλε μεγάλο χρόνο στο εργαστήριο: η απόσταση σταματά να μικραίνει.'),
+     T('Η απόσταση μένει 6 km', 0, 'Στην αρχή η απόσταση μικραίνει, γιατί το Λιμενικό κινείται προς το σκάφος.')],
+   help:['Βάλε n = 1 και χρόνο 40 min.', 'Κοίτα την απόσταση.', 'Πλησιάζει τα 3 km.'], sol:'Ποτέ, απόσταση → a/2'},
+ g4:{lv:'Μ', q:'Στην καρτέλα «Βήματα» με Δt = 1,2 min: περίπου σε πόσα λεπτά γίνεται η σύλληψη; (min)', type:'num', ans:10.8, tol:.05, unit:'min',
+   ok:'Σωστά: στο 9ο βήμα, περίπου 10,8 min, έναντι 11,25 ακριβώς. Με Δt = 0,2 min η διαφορά σχεδόν εξαφανίζεται.', fb:[[v=>Math.abs(v-11.25)<.05, 'Αυτή είναι η ακριβής τιμή. Η μέθοδος με βήματα δίνει λίγο διαφορετική.']], no:'Διάβασε το βήμα σύλληψης και πολλαπλασίασε με 1,2.', help:['N = 40, Δt = 1,2.', 'Σύλληψη στο βήμα 9.', '9 · 1,2.'], sol:'≈ 10,8 min'},
+ g5:{lv:'Μ', q:'Στην καρτέλα «Απολλώνιος» με n = 2 και a = 6: πόσο βόρεια είναι το σημείο αναχαίτισης A; (km, δύο δεκαδικά)', type:'num', ans:3.4641, tol:.02, unit:'km',
+   ok:'Σωστά: y = a / √(n² − 1) = 6/√3 ≈ 3,46 km. Η καταδίωξη θα το έπιανε στα 4 km.', fb:[[v=>Math.abs(v-4)<.02, 'Αυτό είναι το σημείο σύλληψης της καταδίωξης.']], no:'y = a / √(n² − 1).', help:['n² − 1 = 3.', '6 / √3.', '≈ 3,46.'], sol:'≈ 3,46 km'},
+ g6:{lv:'Β', q:'Στην καρτέλα «Έντομα» με N = 3 (ισόπλευρο τρίγωνο πλευράς 1 m): πόσο διανύει κάθε έντομο; (m, δύο δεκαδικά)', type:'num', ans:.6667, tol:.01, unit:'m',
+   ok:'Σωστά: 1 / (1 − συν120°) = 1 / 1,5 = 2/3 m.', fb:[[v=>Math.abs(v-.577)<.01, 'Αυτή είναι η απόσταση από το κέντρο. Η σπείρα είναι μακρύτερη.']], no:'Διάβασε το μήκος της διαδρομής.', help:['συν120° = −0,5.', '1 / 1,5.', '2/3.'], sol:'2/3 m'},
+ g7:{lv:'Μ', q:'Και με N = 6 (κανονικό εξάγωνο); (m)', type:'num', ans:2, tol:.01, unit:'m',
+   ok:'Σωστά: 1 / (1 − συν60°) = 2 m. Όσο περισσότερα τα έντομα, τόσο πιο «πλάγια» κυνηγούν και τόσο πιο μακριά πηγαίνουν.', fb:[], no:'1 / (1 − συν(360°/N)).', help:['360°/6 = 60°.', 'συν60° = 0,5.', '1 / 0,5.'], sol:'2 m'},
+
+ d1:{lv:'Β', q:'Με a = 6 km και n = 2, πόσο βόρεια γίνεται η σύλληψη; (km)', type:'num', ans:4, tol:.01, unit:'km',
+   ok:'Σωστά: 6 · 2 / (4 − 1) = 4 km.', fb:[[v=>Math.abs(v-12)<.01, 'Ξέχασες να διαιρέσεις με n² − 1 = 3.']], no:'y = a·n / (n² − 1).', help:['a·n = 12.', 'n² − 1 = 3.', '12 / 3.'], sol:'4 km'},
+ d2:{lv:'Μ', q:'Γιατί η ποσότητα u·s + v·q μικραίνει με σταθερό ρυθμό;', type:'choice', opts:[
+     T('Γιατί οι όροι με το συνφ αλληλοαναιρούνται και μένει μόνο ο ρυθμός v² − u²', 1, 'Σωστά: u(−u + v συνφ) + v(v − u συνφ) = v² − u², χωρίς συνφ.'),
+     T('Γιατί το s μικραίνει με σταθερό ρυθμό', 0, 'Το s μικραίνει με ρυθμό u − v συνφ, που αλλάζει όσο αλλάζει η γωνία.'),
+     T('Γιατί η γωνία φ μένει σταθερή', 0, 'Η γωνία αλλάζει συνεχώς. Το κόλπο είναι ότι ο συνδυασμός δεν εξαρτάται από αυτήν.')],
+   help:['Πολλαπλασίασε τον ρυθμό του s με u.', 'Πολλαπλασίασε τον ρυθμό του q με v.', 'Πρόσθεσε.'], sol:'Τα συνφ φεύγουν'},
+ d3:{lv:'Μ', q:'Αν το Λιμενικό πήγαινε μόνο 37,5 km/h (n = 1,25), σε πόσα λεπτά θα έπιανε το σκάφος; (min, ένα δεκαδικό)', type:'num', ans:26.667, tol:.1, unit:'min',
+   ok:'Σωστά: T = 37,5 · 6 / (37,5² − 30²) = 225 / 506,25 h ≈ 0,444 h ≈ 26,7 min.', fb:[[v=>Math.abs(v-48)<.1, 'Αυτό είναι 6 / (37,5 − 30). Χρησιμοποίησε T = u·a / (u² − v²).']], no:'T = u·a / (u² − v²).', help:['u·a = 225.', 'u² − v² = 506,25.', '225 / 506,25 h.'], sol:'≈ 26,7 min'},
+ d4:{lv:'Ε', q:'Με ίσες ταχύτητες (u = v), σε ποια απόσταση καταλήγει το Λιμενικό πίσω από το σκάφος; (km)', type:'num', ans:3, tol:.02, unit:'km',
+   ok:'Σωστά: s + q = a = 6 μένει σταθερό, και στο τέλος s = q, άρα s = 3 km.', fb:[[v=>Math.abs(v)<.01, 'Με ίσες ταχύτητες δεν γίνεται σύλληψη.'], [v=>Math.abs(v-6)<.01, 'Στην αρχή η απόσταση μικραίνει.']], no:'s + q = a και στο τέλος s = q.', help:['s + q = 6.', 's = q.', '2s = 6.'], sol:'3 km'},
+ d5:{lv:'Μ', q:'Πόση είναι η ακτίνα του κύκλου του Απολλώνιου για a = 6 και n = 2; (km)', type:'num', ans:4, tol:.01, unit:'km',
+   ok:'Σωστά: 6 · 2 / 3 = 4 km, με κέντρο (−2, 0).', fb:[[v=>Math.abs(v-2)<.01, 'Αυτή είναι η απόσταση του κέντρου από το Σ₀.']], no:'ρ = a·n / (n² − 1).', help:['a·n = 12.', 'n² − 1 = 3.', '12 / 3.'], sol:'4 km'},
+ d6:{lv:'Ε', q:'Για a = 6 και n = 5/3, πόσο απέχει το κέντρο του κύκλου του Απολλώνιου από το Σ₀; (km, τρία δεκαδικά)', type:'num', ans:3.375, tol:.01, unit:'km',
+   ok:'Σωστά: a / (n² − 1) = 6 / (16/9) = 3,375 km, δυτικά του Σ₀.', fb:[[v=>Math.abs(v-5.625)<.01, 'Αυτή είναι η ακτίνα.']], no:'απόσταση κέντρου = a / (n² − 1).', help:['n² = 25/9.', 'n² − 1 = 16/9.', '6 · 9/16.'], sol:'3,375 km'},
+
+ e1:{lv:'Μ', q:'Ποιο από τα παρακάτω ισχύει για την ιστορία της καμπύλης καταδίωξης;', type:'choice', opts:[
+     T('Ο Pierre Bouguer τη μελέτησε το 1732, για ένα πειρατικό πλοίο που κυνηγά ένα εμπορικό', 1, 'Σωστά. Λίγες μέρες μετά, ο Maupertuis έδωσε συντομότερη λύση και γενίκευσε για στόχο που κινείται σε καμπύλη.'),
+     T('Την εισήγαγε ο Αρχιμήδης για τις πολεμικές του μηχανές', 0, 'Δεν υπάρχει τέτοια μαρτυρία. Το πρόβλημα μελετήθηκε τον 18ο αιώνα.'),
+     T('Την ανακάλυψαν οι μηχανικοί των πυραύλων τον 20ό αιώνα', 0, 'Οι μηχανικοί τη χρησιμοποίησαν, αλλά τη βρήκαν μελετημένη από τον 18ο αιώνα.')],
+   help:['18ος αιώνας.', 'Ναυσιπλοΐα.', 'Bouguer.'], sol:'Bouguer, 1732'},
+ e2:{lv:'Ε', q:'Τι σχέση έχει η «σταθερή διόπτευση» με την ευθεία αναχαίτιση του κύκλου του Απολλώνιου;', type:'choice', opts:[
+     T('Στην ευθεία αναχαίτιση η γραμμή Λιμενικού–σκάφους μένει παράλληλη στον εαυτό της: η διόπτευση δεν αλλάζει', 1, 'Σωστά: κινούνται και τα δύο ευθύγραμμα προς το ίδιο σημείο, στον ίδιο χρόνο, άρα τα τρίγωνα είναι όμοια και η γραμμή σκόπευσης μετακινείται παράλληλα.'),
+     T('Στην καταδίωξη η διόπτευση μένει σταθερή', 0, 'Στην καταδίωξη η γραμμή σκόπευσης γυρίζει συνεχώς (δες τις διακεκομμένες του Υ1).'),
+     T('Καμία σχέση', 0, 'Σχεδίασε τις γραμμές σκόπευσης κατά την ευθεία αναχαίτιση. Τι παρατηρείς;')],
+   help:['Σχεδίασε τις θέσεις κάθε λεπτό στην ευθεία αναχαίτιση.', 'Ένωσέ τες ανά ζεύγη.', 'Είναι παράλληλες.'], sol:'Η γραμμή σκόπευσης μένει παράλληλη'},
+ e3:{lv:'Ε', q:'Τα τέσσερα έντομα σε τετράγωνο πλευράς 1 m: γιατί το καθένα διανύει ακριβώς 1 m;', type:'choice', opts:[
+     T('Γιατί το έντομο που κυνηγιέται κινείται πάντα κάθετα στη γραμμή του κυνηγού του, άρα δεν τον βοηθά ούτε τον εμποδίζει', 1, 'Σωστά: η απόστασή τους μικραίνει με την ταχύτητα του κυνηγού, οπότε η πλευρά 1 m «τρώγεται» σε ακριβώς 1 m διαδρομής.'),
+     T('Γιατί πηγαίνουν όλα ευθεία στο κέντρο', 0, 'Τότε θα διένυαν √2/2 ≈ 0,71 m. Οι διαδρομές είναι σπείρες.'),
+     T('Είναι σύμπτωση των αριθμών', 0, 'Δοκίμασε τρίγωνο ή εξάγωνο: ο τύπος 1/(1 − συν(360°/N)) εξηγεί και το τετράγωνο.')],
+   help:['Τι γωνία σχηματίζουν δύο διαδοχικές πλευρές του τετραγώνου;', '90°.', 'Ο στόχος κινείται κάθετα στη γραμμή σκόπευσης.'], sol:'Ο στόχος κινείται κάθετα'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Αν ο κυνηγός είναι ταχύτερος από έναν στόχο που κινείται σε ευθεία, θα τον πιάσει.»','Σωστή','u·s + v·q μικραίνει με ρυθμό u² − v² > 0 και μηδενίζεται σε χρόνο u·a/(u² − v²).'],
+     ['«Η καταδίωξη είναι ο γρηγορότερος τρόπος να τον πιάσει.»','Λάθος','Η ευθεία αναχαίτιση προς τον κύκλο του Απολλώνιου είναι γρηγορότερη (9 έναντι 11,25 min).'],
+     ['«Με ίσες ταχύτητες η απόσταση τείνει στο μηδέν.»','Λάθος','Τείνει στο a/2.'],
+     ['«Τέσσερα έντομα σε τετράγωνο πλευράς 1 m συναντιούνται αφού διανύσουν 1 m το καθένα.»','Σωστή','L = 1 / (1 − συν90°) = 1.']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {tr:'#e63946', ky:'#2a9d8f', sk:'#7048e8', eq:'#e67700'};
+const VT = 30; // ταχύτητα στόχου (km/h)
+const L = {tab:'tr', play:false,
+  tr:{a:6, n:5 / 3, t:6},
+  ky:{dt:1.2, N:5},
+  sk:{a:6, n:5 / 3, show:true},
+  eq:{N:4, p:.5}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+function VB(){ const T = L[L.tab];
+  if(L.tab === 'tr'){ const a = T.a, yt = VT * T.t / 60, yc = T.n > 1 ? a * T.n / (T.n * T.n - 1) : 0; return {x0:-.45 * a, x1:1.2 * a, y0:-.15 * a, y1:Math.max(1.1 * a, Math.min(yt, T.n > 1 ? yc : yt) + .25 * a)}; }
+  if(L.tab === 'ky') return {x0:-2, x1:7, y0:-.8, y1:7.2};
+  if(L.tab === 'sk'){ const a = T.a, n = T.n, c = -a / (n * n - 1), r = a * n / (n * n - 1); return {x0:Math.min(-.3 * a, c - r - .3), x1:1.2 * a, y0:-Math.min(r, 1.5 * a) - .3, y1:Math.max(1.1 * a, Math.min(r, 2 * a) + .5)}; }
+  return {x0:-.75, x1:.75, y0:-.75, y1:.75}; }
+function vw(){ const b = VB(), s = Math.min(W / (b.x1 - b.x0), H / (b.y1 - b.y0)); return {x0:(b.x0 + b.x1) / 2 - W / (2 * s), s:s, y0:(b.y0 + b.y1) / 2 - H / (2 * s), sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- καταδίωξη --- */
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+function niceStep(R){ const raw = R / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : 5) * p; }
+const capT = (a, n) => n > 1 ? a * n / ((n * n - 1) * VT) : Infinity; // ώρες
+function chase(a, n, tEnd, M){ M = M || 3000; const u = n * VT, dt = tEnd / M; let P = [a, 0], y = 0; const pp = [[a, 0]], ty = [0];
+  for(let i = 0; i < M; i++){ const d = [-P[0], y - P[1]], s = Math.hypot(d[0], d[1]); if(s < 1e-9) { pp.push(P.slice()); ty.push(y); continue; } const st = Math.min(u * dt, s); P = [P[0] + st * d[0] / s, P[1] + st * d[1] / s]; y += VT * dt; pp.push(P.slice()); ty.push(y); }
+  return {pp:pp, ty:ty}; }
+function boat(p, col, lab){ dt(p, col, 7, lab, 9, -8); }
+function tline(){ const v = vw(); g.save(); g.lineCap = 'butt'; ln([0, v.y0], [0, v.y0 + H / v.s], 'rgba(73,80,87,.25)', 5); g.restore(); }
+/* --- Καταδίωξη --- */
+function drawTr(){
+  const T = L.tr, a = T.a, n = T.n, b = VB(); grid(niceStep(b.y1 - b.y0)); tline();
+  const Tc = capT(a, n), th = Math.min(T.t / 60, Tc), c = chase(a, n, Math.max(th, 1e-6), 3000), P = c.pp[c.pp.length - 1], yT = c.ty[c.ty.length - 1];
+  if(n > 1){ const full = chase(a, n, Tc, 1500); path(full.pp, 'rgba(230,57,70,.3)', 1.6, [6, 5]); }
+  for(let k = 1; k < 6; k++){ const i = Math.round(c.pp.length * k / 6); if(i < c.pp.length - 5) ln(c.pp[i], [0, c.ty[i]], 'rgba(27,73,101,.25)', 1, [3, 4]); }
+  path(c.pp, AC.tr, 3); ln([0, 0], [0, yT], '#1971c2', 3); ln(P, [0, yT], '#1b4965', 1.6, [6, 4]);
+  boat([0, yT], '#1971c2', 'Σ'); boat(P, AC.tr, 'Λ');
+  const s = dd(P, [0, yT]);
+  let h = '<div>Στόχος: ' + VT + ' km/h · Λιμενικό: u = n · v = <b>' + fmt(n * VT, 1) + ' km/h</b> (n = ' + fmt(n, 2) + ') · αρχική απόσταση a = <b>' + fmt(a, 1) + ' km</b></div><div>Χρόνος ' + fmt(th * 60, 2) + ' min · ο στόχος στο y = ' + fmt(yT, 3) + ' km · απόσταση ' + fmt(s, 3) + ' km</div>';
+  if(n > 1) h += '<div class="big" style="color:' + AC.tr + '">σύλληψη σε ' + fmt(Tc * 60, 2) + ' min, στο y = ' + fmt(a * n / (n * n - 1), 3) + ' km</div><div>Το Λιμενικό διανύει a·n²/(n² − 1) = ' + fmt(a * n * n / (n * n - 1), 3) + ' km</div>';
+  else if(Math.abs(n - 1) < 1e-9) h += '<div class="big" style="color:' + AC.tr + '">ίσες ταχύτητες: δεν τον πιάνει ποτέ</div><div>Η απόσταση πλησιάζει το a/2 = ' + fmt(a / 2, 2) + ' km.</div>';
+  else h += '<div class="big" style="color:' + AC.tr + '">πιο αργό Λιμενικό: ο στόχος ξεφεύγει</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'σύλληψη: T = a·u / (u² − v²)'; $('#labEq').style.color = AC.tr;
+}
+/* --- Βήματα --- */
+function stepSim(dtm, N){ const a = 6, u = 50 / 60, v = VT / 60; let P = [a, 0], y = 0, cap = 0; const pp = [[a, 0]], ty = [0];
+  for(let i = 0; i < N; i++){ const d = [-P[0], y - P[1]], s = Math.hypot(d[0], d[1]); if(cap){ break; }
+    if(s <= u * dtm){ cap = i + 1; y += v * dtm; P = [0, y]; pp.push(P.slice()); ty.push(y); break; }
+    P = [P[0] + u * dtm * d[0] / s, P[1] + u * dtm * d[1] / s]; y += v * dtm; pp.push(P.slice()); ty.push(y); }
+  return {pp:pp, ty:ty, cap:cap}; }
+function drawKy(){
+  const K = L.ky, N = Math.round(K.N); grid(1); tline();
+  const full = chase(6, 5 / 3, capT(6, 5 / 3), 1500); path(full.pp, 'rgba(230,57,70,.35)', 1.6, [6, 5]);
+  const r = stepSim(K.dt, N);
+  r.pp.forEach((p, i) => { if(i) ln(r.pp[i - 1], [0, r.ty[i - 1]], 'rgba(27,73,101,.18)', 1); });
+  path(r.pp, AC.ky, 2.6); r.pp.forEach(p => dt(p, AC.ky, 3.5)); r.ty.forEach(y => dt([0, y], '#1971c2', 3));
+  const P = r.pp[r.pp.length - 1], yT = r.ty[r.ty.length - 1]; boat([0, yT], '#1971c2', 'Σ'); boat(P, AC.ky, 'Λ');
+  let h = '<div>Βήμα Δt = <b>' + fmt(K.dt, 1) + ' min</b>: ο στόχος προχωρά ' + fmt(VT / 60 * K.dt, 2) + ' km, το Λιμενικό ' + fmt(50 / 60 * K.dt, 2) + ' km προς την τωρινή θέση του στόχου.</div><div>Μετά από ' + (r.pp.length - 1) + ' βήματα (' + fmt((r.pp.length - 1) * K.dt, 1) + ' min): απόσταση ' + fmt(dd(P, [0, yT]), 3) + ' km</div>';
+  h += r.cap ? '<div class="big" style="color:' + AC.ky + '">σύλληψη στο βήμα ' + r.cap + ', περίπου στα ' + fmt(r.cap * K.dt, 1) + ' min</div>' : '<div class="big" style="color:' + AC.ky + '">δεν τον έχει πιάσει ακόμα</div>';
+  h += '<div style="color:var(--mut)">Ακριβώς: 11,25 min. Με μικρότερο βήμα, η πολυγωνική πλησιάζει την καμπύλη.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'κάθε βήμα: προς την τωρινή θέση'; $('#labEq').style.color = AC.ky;
+}
+/* --- Απολλώνιος --- */
+function drawSk(){
+  const S = L.sk, a = S.a, n = S.n, b = VB(); grid(niceStep(b.y1 - b.y0)); tline();
+  const c = -a / (n * n - 1), r = a * n / (n * n - 1), yi = a / Math.sqrt(n * n - 1), Tc = capT(a, n);
+  g.beginPath(); g.arc(SX(c), SY(0), r * vw().s, 0, 7); g.fillStyle = 'rgba(112,72,232,.07)'; g.fill(); g.strokeStyle = AC.sk; g.lineWidth = 2.2; g.stroke();
+  dt([c, 0], AC.sk, 3.5, 'K', -14, 16);
+  if(S.show){ const f = chase(a, n, Tc, 1500); path(f.pp, 'rgba(230,57,70,.55)', 2, [6, 5]); dt([0, a * n / (n * n - 1)], AC.tr, 4.5); }
+  ln([a, 0], [0, yi], '#1b4965', 3); ln([0, 0], [0, yi], '#1971c2', 3);
+  boat([0, 0], '#1971c2', 'Σ₀'); boat([a, 0], AC.tr, 'Λ₀'); dt([0, yi], '#16213a', 6, 'Α', 9, -6);
+  const ti = yi / VT;
+  let h = '<div>n = u/v = <b>' + fmt(n, 2) + '</b> · a = ' + fmt(a, 1) + ' km. Κύκλος του Απολλώνιου: σημεία όπου Λιμενικό και στόχος φτάνουν μαζί (PΛ₀ = n · PΣ₀).</div><div>Κέντρο K(' + fmt(c, 3) + ', 0), ακτίνα ' + fmt(r, 3) + ' km</div>';
+  h += '<div class="big" style="color:' + AC.sk + '">ευθεία αναχαίτιση στο A: y = ' + fmt(yi, 3) + ' km, σε ' + fmt(ti * 60, 2) + ' min</div><div>Καταδίωξη: ' + fmt(Tc * 60, 2) + ' min. Η ευθεία κερδίζει ' + fmt((Tc - ti) * 60, 2) + ' min.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'PΛ₀ = n · PΣ₀'; $('#labEq').style.color = AC.sk;
+}
+/* --- Τα έντομα --- */
+function bugs(N, tEnd, M){ const R = 1 / (2 * Math.sin(Math.PI / N)); let P = []; for(let k = 0; k < N; k++) P.push([R * Math.cos(Math.PI / 2 + 2 * Math.PI * k / N), R * Math.sin(Math.PI / 2 + 2 * Math.PI * k / N)]);
+  const tr = P.map(p => [p.slice()]), dt_ = tEnd / M;
+  for(let i = 0; i < M; i++){ const Q = P.map((p, k) => { const q = P[(k + 1) % N], d = [q[0] - p[0], q[1] - p[1]], s = Math.hypot(d[0], d[1]); if(s < 1e-9) return p; const st = Math.min(dt_, s); return [p[0] + st * d[0] / s, p[1] + st * d[1] / s]; }); P = Q; P.forEach((p, k) => tr[k].push(p.slice())); }
+  return {P:P, tr:tr}; }
+function drawEq(){
+  const E = L.eq, N = Math.round(E.N), Lt = 1 / (1 - Math.cos(2 * Math.PI / N)), t = E.p * Lt; grid(.25);
+  const r = bugs(N, Math.max(t, 1e-6), 1500), cols = ['#e63946', '#2a9d8f', '#7048e8', '#e67700', '#1971c2', '#c2255c', '#2b8a3e', '#5c940d'];
+  const r0 = bugs(N, 1e-6, 1); path(r0.P.concat([r0.P[0]]), 'rgba(73,80,87,.5)', 1.4);
+  r.tr.forEach((tr, k) => path(tr, cols[k % 8], 2.4));
+  path(r.P.concat([r.P[0]]), 'rgba(22,33,58,.5)', 1.2, [4, 4]); r.P.forEach((p, k) => dt(p, cols[k % 8], 6));
+  let h = '<div><b>' + N + '</b> έντομα στις κορυφές κανονικού πολυγώνου πλευράς 1 m. Το καθένα κυνηγά το επόμενο, με την ίδια ταχύτητα.</div><div>Έχουν διανύσει ' + fmt(t, 3) + ' m · πλευρά τώρα ' + fmt(dd(r.P[0], r.P[1 % N]), 3) + ' m</div>';
+  h += '<div class="big" style="color:' + AC.eq + '">συναντιούνται στο κέντρο μετά από 1/(1 − συν(360°/N)) = ' + fmt(Lt, 3) + ' m</div><div style="color:var(--mut)">Κάθε διαδρομή είναι λογαριθμική σπείρα.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'L = s / (1 − συν(2π/N))'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ ({tr:drawTr, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); }
+const CTL = {
+  tr:[['r', 'n', 'Λόγος ταχυτήτων n = u/v', .5, 3, .05], ['r', 'a', 'Αρχική απόσταση a (km)', 1, 10, .5], ['r', 't', 'Χρόνος (min)', 0, 40, .25], ['b', 'n', 'n = 5/3 (50 και 30 km/h)', 5 / 3], ['b', 'n', 'n = 1', 1]],
+  ky:[['r', 'dt', 'Βήμα Δt (min)', .2, 3, .1], ['r', 'N', 'Βήματα N', 0, 40, 1]],
+  sk:[['r', 'n', 'Λόγος ταχυτήτων n = u/v', 1.1, 3, .05], ['r', 'a', 'Αρχική απόσταση a (km)', 2, 10, .5], ['c', 'show', 'Δείξε και την καμπύλη καταδίωξης'], ['b', 'n', 'n = 5/3', 5 / 3]],
+  eq:[['r', 'N', 'Πλήθος εντόμων N', 3, 8, 1], ['r', 'p', 'Πρόοδος', 0, 1, .01]]
+};
+const HINT = {tr:'Πάτησε «Κίνηση» ή άλλαξε τον χρόνο. Δοκίμασε n = 1 και n < 1.', ky:'Αύξησε τα βήματα· μετά μίκρυνε το Δt και σύγκρινε με την καμπύλη.', sk:'Σύρε στον καμβά για να αλλάξεις το n.', eq:'Πάτησε «Κίνηση». Άλλαξε το πλήθος των εντόμων.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .01 ? 3 : c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['tr', '🚤 Καταδίωξη'], ['ky', '⏱ Βήματα'], ['sk', '⭕ Απολλώνιος'], ['eq', '🐞 Έντομα']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return;
+    if(L.tab === 'tr') L.tr.t = L.tr.t >= 40 ? 0 : Math.round((L.tr.t + .25) * 100) / 100;
+    else if(L.tab === 'ky') L.ky.N = L.ky.N >= 40 ? 0 : L.ky.N + 1;
+    else if(L.tab === 'sk') L.sk.n = L.sk.n >= 3 ? 1.1 : Math.round((L.sk.n + .01) * 100) / 100;
+    else L.eq.p = L.eq.p >= 1 ? 0 : Math.round((L.eq.p + .005) * 1000) / 1000;
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), L.tab === 'ky' ? 300 : 30); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'tr') L.tr.t = 0; if(L.tab === 'ky') L.ky.N = 0; if(L.tab === 'sk') L.sk.n = 1.1; if(L.tab === 'eq') L.eq.p = 0; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  const pick = e => { const w = toW(e); if(L.tab !== 'sk') return; const a = L.sk.a, y = Math.max(.5, w[1]); L.sk.n = Math.max(1.1, Math.min(3, Math.round(Math.sqrt(1 + a * a / (y * y)) * 100) / 100)); syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { if(L.tab !== 'sk') return; drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault();
+    if(L.tab === 'tr') L.tr.t = Math.max(0, Math.min(40, L.tr.t + d * .25)); else if(L.tab === 'ky') L.ky.N = Math.max(0, Math.min(40, L.ky.N + d)); else if(L.tab === 'sk') L.sk.n = Math.max(1.1, Math.min(3, Math.round((L.sk.n + d * .05) * 100) / 100)); else L.eq.p = Math.max(0, Math.min(1, Math.round((L.eq.p + d * .02) * 100) / 100)); syncCtl(); draw(); });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['tr', {a:6, n:5 / 3, t:11.25}, 'Η καταδίωξη ως τη σύλληψη (50 και 30 km/h)', ''], ['ky', {dt:1.2, N:9}, 'Βήματα του 1,2 min και η ακριβής καμπύλη', 'ky'], ['sk', {a:6, n:5 / 3, show:true}, 'Ο κύκλος του Απολλώνιου και η ευθεία αναχαίτιση', 'sk'], ['eq', {N:4, p:.6}, 'Τέσσερα έντομα κυνηγούν το ένα το άλλο', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('tr');
+})();
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  const n0 = 5 / 3, Tc = capT(6, n0), full = chase(6, n0, Tc, 1200);
+  const at = tm => { const i = Math.min(full.pp.length - 1, Math.round(tm / 60 / Tc * 1200)); return [full.pp[i], [0, full.ty[i]]]; };
+  // Πρόβλημα
+  let b = {x0:-1.2, x1:7.6, y0:-.7, y1:6.6}, m = mk(b, 1.3, .1), o = '<rect x="0" y="0" width="' + m.w + '" height="' + m.h + '" fill="#e7f5ff"/>';
+  o += lnS(m, [0, -.6], [0, 6.6], '#74c0fc', .05, '.15 .1') + tx(m.X(-1.1), m.Y(6.3), 'πορεία του σκάφους', .3, 'fill="#1971c2"');
+  o += polyS(m, full.pp, '#e63946', .04, '', '.15 .1');
+  [0, 3, 6, 9].forEach(tm => { const q = at(tm); o += lnS(m, q[0], q[1], '#1b4965', .02, '.08 .08') + '<circle cx="' + m.X(q[0][0]) + '" cy="' + m.Y(q[0][1]) + '" r=".1" fill="#e63946"/><circle cx="' + m.X(0) + '" cy="' + m.Y(q[1][1]) + '" r=".1" fill="#1971c2"/>' + (tm ? tx(m.X(q[0][0]) + .15, m.Y(q[0][1]) + .35, tm + '′', .3, 'fill="#e63946"') : ''); });
+  o += tx(m.X(4.6), m.Y(.35), 'Λιμενικό', .32, 'fill="#e63946"') + tx(m.X(.15), m.Y(-.35), 'σκάφος', .3, 'fill="#1971c2"');
+  $('.probFig').innerHTML = svgW(m, o, 'Η καταδίωξη στη θάλασσα') + '<div class="cap">Το σκάφος πλέει βόρεια με 30 km/h. Το Λιμενικό ξεκινά 6 km ανατολικά, με 50 km/h, και κάθε στιγμή στρίβει την πλώρη προς το σκάφος. Οι διακεκομμένες ενώνουν τις θέσεις τους ανά 3 λεπτά.</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  // Υ1
+  b = {x0:-.8, x1:7, y0:-.6, y1:7}; m = mk(b, 1.25, .3); o = '';
+  for(let y = 1; y <= 7; y++) o += lnS(m, [-.1, y], [.1, y], '#555', .02) + tx(m.X(0) - .45, m.Y(y) + .08, y, .25, 'fill="#555"');
+  for(let x = 1; x <= 6; x++) o += lnS(m, [x, -.1], [x, .1], '#555', .02) + tx(m.X(x) - .08, m.Y(0) + .42, x, .25, 'fill="#555"');
+  o += lnS(m, [0, -.5], [0, 7], '#1971c2', .03) + lnS(m, [-.8, 0], [7, 0], '#adb5bd', .015) + polyS(m, full.pp, '#e63946', .035);
+  [3, 6, 9].forEach((tm, i) => { const q = at(tm); o += lnS(m, q[0], q[1], '#1b4965', .02, '.1 .08') + '<circle cx="' + m.X(q[0][0]) + '" cy="' + m.Y(q[0][1]) + '" r=".08" fill="#e63946"/><circle cx="' + m.X(0) + '" cy="' + m.Y(q[1][1]) + '" r=".08" fill="#1971c2"/>' + tx(m.X(q[0][0]) + .12, m.Y(q[0][1]) - .12, 'ΑΒΓ'[i], .35, 'font-weight="700" fill="#e63946"'); });
+  o += '<circle cx="' + m.X(6) + '" cy="' + m.Y(0) + '" r=".1" fill="#e63946"/>' + tx(m.X(6) - .3, m.Y(0) + .75, 'Λ₀', .3, 'fill="#e63946"');
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (το πρότυπο).</b> Η καμπύλη καταδίωξης για 50 και 30 km/h, με 1 km = 1,25 cm (οι αριθμοί στους άξονες είναι km). A, B, Γ: οι θέσεις του Λιμενικού στα 3, 6 και 9 λεπτά, ενωμένες με τη θέση του σκάφους την ίδια στιγμή.</div>';
+  // Υ2
+  b = {x0:-.5, x1:7, y0:-.5, y1:7}; m = mk(b, 1.3, .3); o = '';
+  for(let x = 0; x <= 7; x += .5) o += lnS(m, [x, -.5], [x, 7], Math.abs(x - Math.round(x)) < 1e-9 ? '#dee2e6' : '#f1f3f5', .012);
+  for(let y = 0; y <= 7; y += .5) o += lnS(m, [-.5, y], [7, y], Math.abs(y - Math.round(y)) < 1e-9 ? '#dee2e6' : '#f1f3f5', .012);
+  o += lnS(m, [0, -.5], [0, 7], '#1971c2', .03);
+  for(let k = 0; k <= 11; k++){ const y = .6 * k; o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(y) + '" r=".06" fill="#1971c2"/>' + tx(m.X(0) - .42, m.Y(y) + .08, k, .22, 'fill="#1971c2"'); }
+  for(let x = 1; x <= 6; x++) o += tx(m.X(x) - .08, m.Y(0) + .42, x, .22, 'fill="#555"');
+  o += '<circle cx="' + m.X(6) + '" cy="' + m.Y(0) + '" r=".1" fill="#2a9d8f"/>' + tx(m.X(6) + .15, m.Y(0) - .15, 'Λ₀', .3, 'fill="#2a9d8f"');
+  const sv = stepSim(1.2, 12), st = []; for(let k = 0; k <= 9; k++) st.push(k);
+  const tab = '<table class="ws-tab" style="font-size:8pt;margin-top:.2cm"><tr><td>βήμα</td>' + st.map(k => '<td>' + k + '</td>').join('') + '</tr><tr><td>στόχος y</td>' + st.map(k => '<td>' + fmt(.6 * k, 1) + '</td>').join('') + '</tr><tr><td>Λιμενικό (x, y)</td>' + st.map(k => '<td>' + (k < 2 ? '(' + fmt(sv.pp[k][0], 1) + ', ' + fmt(sv.pp[k][1], 1) + ')' : '') + '</td>').join('') + '</tr><tr><td>απόσταση</td>' + st.map(k => '<td>' + (k < 2 ? fmt(dd(sv.pp[k], [0, sv.ty[k]]), 2) : '') + '</td>').join('') + '</tr></table>';
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (βήμα-βήμα).</b> Κάθε βήμα είναι 1,2 λεπτά: ο στόχος ανεβαίνει 0,6 km (στην επόμενη μπλε τελεία) και το Λιμενικό προχωρά 1 km προς τη θέση που έχει ο στόχος <i>στην αρχή</i> του βήματος. Οι αριθμοί στους άξονες είναι km (1 km = 1,3 cm).</div>' + tab;
+  // Υ3
+  b = {x0:-9.4, x1:6.8, y0:-6.1, y1:6.3}; m = mk(b, 1, .25); o = '';
+  for(let x = -9; x <= 6.5; x += .5) o += lnS(m, [x, -6.1], [x, 6.3], Math.abs(x - Math.round(x)) < 1e-9 ? '#dee2e6' : '#f1f3f5', .012);
+  for(let y = -6; y <= 6.3; y += .5) o += lnS(m, [-9.4, y], [6.8, y], Math.abs(y - Math.round(y)) < 1e-9 ? '#dee2e6' : '#f1f3f5', .012);
+  o += lnS(m, [-9.4, 0], [6.8, 0], '#868e96', .02) + lnS(m, [0, -6.1], [0, 6.3], '#1971c2', .035);
+  for(let x = -9; x <= 6; x++) if(x) o += tx(m.X(x) - .1, m.Y(0) + .35, x, .2, 'fill="#555"');
+  for(let y = -6; y <= 6; y++) if(y) o += tx(m.X(0) - .4, m.Y(y) + .07, y, .2, 'fill="#555"');
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".1" fill="#1971c2"/>' + tx(m.X(.12), m.Y(0) - .15, 'Σ₀', .3, 'fill="#1971c2"') + '<circle cx="' + m.X(6) + '" cy="' + m.Y(0) + '" r=".1" fill="#7048e8"/>' + tx(m.X(6) - .2, m.Y(0) - .2, 'Λ₀', .3, 'fill="#7048e8"');
+  const tab3 = '<table class="ws-tab" style="font-size:9pt;margin-top:.2cm"><tr><th>σημείο P στην πορεία</th><th>PΣ₀ (km)</th><th>PΛ₀ (km)</th><th>PΛ₀ : PΣ₀</th><th>ποιος φτάνει πρώτος;</th></tr>' + [3, 4, 4.5, 5, 6].map(y => '<tr><td>(0, ' + fmt(y, 1) + ')</td><td></td><td></td><td></td><td></td></tr>').join('') + '</table>';
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (ο κύκλος του Απολλώνιου).</b> 1 km = 1 cm. Το σκάφος ξεκινά από το Σ₀ και πλέει πάνω στον μπλε άξονα, το Λιμενικό από το Λ₀. Λόγος ταχυτήτων 5 : 3.</div>' + tab3;
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">⏱ Βήματα</span>', con:'ky', t:'Πώς χτίζεται η καμπύλη βήμα-βήμα', hint:'Σημάδι, κίνηση του Λιμενικού, κίνηση του στόχου, επανάληψη, όριο, σφάλμα.', s:[
+    ['Στην αρχή του βήματος, το Λιμενικό σημαδεύει τη θέση που έχει εκείνη τη στιγμή ο στόχος.', 'Το σημάδι.'],
+    ['Προχωρά u · Δt σε ευθεία προς εκείνο το σημείο.', 'Η κίνηση του Λιμενικού.'],
+    ['Στον ίδιο χρόνο ο στόχος προχωρά v · Δt πάνω στην πορεία του.', 'Η κίνηση του στόχου.'],
+    ['Στο επόμενο βήμα το Λιμενικό σημαδεύει τη νέα θέση του στόχου: η διαδρομή του γίνεται πολυγωνική γραμμή.', 'Η επανάληψη.'],
+    ['Όσο μικραίνει το Δt, η πολυγωνική γραμμή πλησιάζει την καμπύλη καταδίωξης.', 'Το όριο.'],
+    ['Με μεγάλα βήματα η προσέγγιση έχει σφάλμα, γιατί σε όλο το βήμα το Λιμενικό στοχεύει μια θέση που ο στόχος έχει ήδη αφήσει.', 'Το σφάλμα.']]},
+  eq:{tag:'<span class="tag ast">Χρόνος σύλληψης</span>', con:'', t:'Ο χρόνος σύλληψης χωρίς διαφορικές εξισώσεις', hint:'Οι δύο ποσότητες s και q, η γωνία, πώς αλλάζει η καθεμία, ο συνδυασμός, ο χρόνος.', s:[
+    ['Έστω s η απόσταση Λιμενικού–στόχου και q πόσο «μπροστά» είναι ο στόχος, μετρημένο πάνω στην πορεία του.', 'Οι ποσότητες.'],
+    ['Αν φ είναι η γωνία της γραμμής σκόπευσης με την πορεία του στόχου, τότε συνφ = q / s.', 'Η γωνία.'],
+    ['Σε μικρό χρόνο dt, το s αλλάζει κατά (−u + v συνφ) dt: το Λιμενικό το μειώνει, ο στόχος το αυξάνει.', 'Η αλλαγή του s.'],
+    ['Στον ίδιο χρόνο, το q αλλάζει κατά (v − u συνφ) dt.', 'Η αλλαγή του q.'],
+    ['Άρα η ποσότητα u·s + v·q αλλάζει κατά (v² − u²) dt: μειώνεται με σταθερό ρυθμό.', 'Ο συνδυασμός.'],
+    ['Στην αρχή είναι u·a, στη σύλληψη 0, άρα ο χρόνος σύλληψης είναι T = u·a / (u² − v²).', 'Ο χρόνος.']]},
+  sk:{tag:'<span class="tag sk">⭕ Απολλώνιος</span>', con:'sk', t:'Ο κύκλος του Απολλώνιου', hint:'Ταυτόχρονη άφιξη, λόγος, συντεταγμένες, ανάπτυξη, κύκλος, αναχαίτιση.', s:[
+    ['Λιμενικό και στόχος φτάνουν ταυτόχρονα σε ένα σημείο P όταν PΛ₀ / u = PΣ₀ / v.', 'Ταυτόχρονη άφιξη.'],
+    ['Δηλαδή PΛ₀ = n · PΣ₀, με n = u/v.', 'Ο λόγος.'],
+    ['Με Λ₀ = (a, 0) και Σ₀ = (0, 0): (x − a)² + y² = n²(x² + y²).', 'Οι συντεταγμένες.'],
+    ['Αναπτύσσοντας: (n² − 1)(x² + y²) + 2ax − a² = 0.', 'Η ανάπτυξη.'],
+    ['Αυτός είναι κύκλος με κέντρο (−a/(n² − 1), 0) και ακτίνα a·n/(n² − 1).', 'Ο κύκλος.'],
+    ['Το Λιμενικό πιάνει το σκάφος πιο γρήγορα αν πάει ευθεία στο σημείο όπου η πορεία του σκάφους τέμνει τον κύκλο.', 'Η αναχαίτιση.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  ky:[
+    ['Αν το σκάφος έμενε ακίνητο, σε πόσα λεπτά θα το έφτανε το Λιμενικό;', [['7,2', '7.2']], 'Σωστά: 6/50 h = 7,2 min. Αυτό είναι το κάτω όριο.', 'Διαίρεσε την απόσταση με την ταχύτητα και μετάτρεψε σε λεπτά.'],
+    ['Γιατί η καταδίωξη κρατά περισσότερο;', [['κινει', 'προχωρ', 'φευγ', 'απομακρ', 'στριβ']], 'Ακριβώς: το σκάφος προχωρά, και το Λιμενικό πρέπει να στρίβει συνεχώς προς τη νέα του θέση.', 'Τι κάνει το σκάφος όσο το Λιμενικό πλησιάζει;'],
+    ['Σε πόσα λεπτά γίνεται η σύλληψη;', [['11,25', '11.25', '11,2', '11.2', '11']], 'Σωστά: T = u·a/(u² − v²) = 0,1875 h = 11,25 min.', 'Χρησιμοποίησε το εργαστήριο ή τον τύπο T = u·a/(u² − v²).']
+  ],
+  sk:[
+    ['Τι σημαίνει ότι Λιμενικό και σκάφος φτάνουν ταυτόχρονα σε ένα σημείο P;', [['χρον', 'ιδιο', 'ταυτοχρ'], ['λογο', '5/3', 'αποστασ', 'φορες']], 'Σωστά: ίδιος χρόνος, άρα η απόσταση του Λιμενικού είναι 5/3 της απόστασης του σκάφους.', 'Γράψε τον χρόνο του καθενός ως απόσταση / ταχύτητα.'],
+    ['Ποιο σημείο της πορείας του σκάφους ικανοποιεί αυτόν τον λόγο;', [['4,5', '4.5']], 'Ακριβώς: το (0, 4,5), όπου 7,5 : 4,5 = 5 : 3.', 'Δοκίμασε τα σημεία του πίνακα του Υ3.'],
+    ['Πόσο χρόνο κερδίζει η ευθεία αναχαίτιση;', [['2,25', '2.25', '2,2', '2.2']], 'Σωστά: 11,25 − 9 = 2,25 min.', 'Σύγκρινε 9 min με 11,25 min.']
+  ],
+  eq:[
+    ['Με ίσες ταχύτητες, πιάνει ποτέ ο κυνηγός τον στόχο;', [['οχι', 'ποτε', 'δεν']], 'Σωστά: όχι.', 'Δοκίμασε n = 1 στο εργαστήριο με μεγάλο χρόνο.'],
+    ['Ποια ποσότητα μένει σταθερή όταν u = v;', [['s + q', 's+q', 'αθροισ']], 'Ακριβώς: το άθροισμα s + q, ίσο με a.', 'Ο ρυθμός μεταβολής του u·s + v·q είναι v² − u². Τι γίνεται όταν u = v;'],
+    ['Σε ποια απόσταση καταλήγει ο κυνηγός;', [['a/2', '3', 'μισ']], 'Σωστά: a/2, γιατί στο τέλος s = q και s + q = a.', 'Στο τέλος ο κυνηγός είναι ακριβώς πίσω από τον στόχο: τι σχέση έχουν τότε τα s και q;']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Λυκείου που μελετά την καμπύλη καταδίωξης: ένα σκάφος πλέει βόρεια σε ευθεία με 30 km/h, και ένα ταχύπλοο που ξεκινά 6 km ανατολικά του, με 50 km/h, στρέφει κάθε στιγμή την πλώρη προς το σκάφος.\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω το επιχείρημα που έγραψα για το πόσο κρατά η καταδίωξη και αν η ευθεία αναχαίτιση είναι πιο γρήγορη. Μην το ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΤο επιχείρημά μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «ο χρόνος της καταδίωξης είναι απόσταση / (u − v)»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που προσομοιώνει την καταδίωξη με πολύ μικρά βήματα (a = 6 km, u = 50 km/h, v = 30 km/h) και τυπώνει τον χρόνο σύλληψης. Σύγκρινε με τον τύπο T = u·a/(u² − v²). Πες μου τι τιμή να περιμένω. Αν ο έλεγχος δεν συμφωνεί με αυτό που είπες, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Ιστορία', 'Ρώτησέ με τρεις ερωτήσεις για την ιστορία της καμπύλης καταδίωξης: τον Bouguer και τους πειρατές (1732), τον Maupertuis, το πρόβλημα των σκύλων του Lucas. Μετά από κάθε απάντησή μου, πες μου αν είναι ακριβής και πού μπορώ να το επιβεβαιώσω σε αξιόπιστη πηγή. Αν κάτι από όσα λες είναι αμφισβητούμενο (π.χ. ο Leonardo da Vinci), πες το.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

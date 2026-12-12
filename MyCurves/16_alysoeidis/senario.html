@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Αλυσοειδής: τα λαμπάκια της γιορτής</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#3d4a5c; --park:#f08c00;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#2f9e44; --ky:#4c6ef5; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fdf2ea;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Αλυσοειδής: τα λαμπάκια της γιορτής</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Γ΄ Λυκείου. Ένα καλώδιο με λαμπάκια κρέμεται ανάμεσα σε δύο κολόνες. Μοιάζει με παραβολή, αλλά δεν είναι: είναι η αλυσοειδής y = a cosh(x/a). Πόσο χαμηλά θα κατέβει; Και τι γίνεται αν την αναποδογυρίσουμε;</p>
+    <div class="meta">
+      <span class="chip">Γ΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Εκθετική συνάρτηση · Παράγωγοι · Στατική</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">⛓ Αλυσίδα</button><button type="button" class="conb" data-c="sk" aria-pressed="true">🌉 Γέφυρα</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: πόσο χαμηλά θα κρεμαστούν τα λαμπάκια;</h2>
+  <div class="probText">
+  <p>Για τη χριστουγεννιάτικη γιορτή, η ομάδα Τεχνολογίας θα κρεμάσει ένα καλώδιο με λαμπάκια ανάμεσα σε δύο κολόνες της αυλής. Οι κολόνες έχουν ύψος 5 m και απέχουν 10 m. Το καλώδιο έχει μήκος 12 m και δεν τεντώνεται.</p>
+  <p>Ο διευθυντής ρωτά: «Θα περνάνε από κάτω οι ψηλοί γονείς χωρίς να σκύβουν;» Η Αλεξάνδρα λέει ότι το καλώδιο θα πάρει σχήμα παραβολής, όπως ένα σουτ στο μπάσκετ. Ο Θοδωρής δεν είναι σίγουρος: «Μια αλυσίδα που κρέμεται είναι παραβολή;»</p>
+  <ol>
+    <li>Σε ποιο ύψος θα βρίσκεται το χαμηλότερο σημείο του καλωδίου;</li>
+    <li>Τι σχήμα παίρνει το καλώδιο; Είναι παραβολή;</li>
+    <li>Αν αναποδογυρίσουμε το σχήμα, γίνεται καμάρα για τη σκηνή της θεατρικής ομάδας;</li>
+  </ol>
+  <p>Το σχήμα του καλωδίου είναι η <b>αλυσοειδής</b>, y = a cosh(x/a), όπου cosh x = (eˣ + e⁻ˣ)/2. Μοιάζει πολύ με παραβολή, αλλά είναι άλλη καμπύλη.</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Γ΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί την εκθετική συνάρτηση eˣ, τις παραγώγους, την αριθμητική επίλυση εξισώσεων (διχοτόμηση), το μήκος καμπύλης και, από τη Φυσική, την ισορροπία δυνάμεων. Το κομμάτι της στατικής γίνεται εποπτικά και στη Β΄ Λυκείου.</td></tr>
+    <tr><th>Η ιδέα</th><td>Μια πραγματική εργασία στην αυλή (κρέμασμα λαμπακιών) και ένα εύλογο λάθος («είναι παραβολή») οδηγούν σε μια νέα συνάρτηση. Οι μαθητές κρεμούν μια αλυσίδα μπροστά στο πρότυπο, συγκρίνουν με παραβολή, κρεμούν συνδετήρες σε σπάγκο με δύο τρόπους (γέφυρα ή αλυσίδα), βρίσκουν τον νόμο «κλίση = μήκος / a» και καταλήγουν στο y = a cosh(x/a). Υπολογίζουν το βέλος κρέμασης με αριθμητική επίλυση και αναποδογυρίζουν την καμπύλη σε καμάρα.</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από την αλυσίδα και μισές από τη γέφυρα.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Μια λεπτή αλυσίδα (κολιέ) ή κομποσκοίνι μήκους περίπου 12 cm και 24 cm, πινέζες ή καρφίτσες, φελλοπλακάκι ή χαρτόνι, σπάγκος, 10–12 συνδετήρες, χάρακας, τα φύλλα Υ1–Υ3.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Αλυσοειδής, Κλίση και μήκος, Φορτία, Εξίσωση), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να ορίζουν το υπερβολικό συνημίτονο cosh x = (eˣ + e⁻ˣ)/2 και το υπερβολικό ημίτονο sinh x = (eˣ − e⁻ˣ)/2, και να επαληθεύουν ότι cosh²x − sinh²x = 1·</li>
+    <li>να διακρίνουν την αλυσοειδή από την παραβολή, με πείραμα και με αριθμούς·</li>
+    <li>να εξηγούν, με ισορροπία δυνάμεων, γιατί η κλίση της αλυσίδας ισούται με s/a (s το μήκος από το χαμηλότερο σημείο)·</li>
+    <li>να υπολογίζουν το a και το βέλος κρέμασης για δοσμένο άνοιγμα και μήκος, λύνοντας αριθμητικά τη 2a sinh(L/a) = S·</li>
+    <li>να συνδέουν την αναποδογυρισμένη αλυσοειδή με τις καμάρες, να διηγούνται την ιστορία της και να ελέγχουν επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Η εκθετική συνάρτηση και η παράγωγός της, παράγωγος σύνθετης συνάρτησης, εφαπτομένη της γωνίας κλίσης, ανάλυση δύναμης σε συνιστώσες, ισορροπία δυνάμεων. Για το μήκος, ο τύπος ∫√(1 + f′²) dx (εποπτικά).</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Τα λαμπάκια της γιορτής και η ερώτηση του διευθυντή είναι ένα πραγματικό πρόβλημα. Η μετάφρασή του σε «καμπύλη με δοσμένο μήκος ανάμεσα σε δύο σημεία» είναι η οριζόντια μαθηματικοποίηση. Ο νόμος της κλίσης, η συνάρτηση cosh και η αριθμητική επίλυση είναι η κάθετη.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> η αλυσίδα στις πινέζες, οι συνδετήρες στον σπάγκο. <i>Εικονική:</i> το πρότυπο με αλυσοειδή και παραβολή, τα eˣ/2 και e⁻ˣ/2 που αθροίζονται. <i>Συμβολική:</i> y = a cosh(x/a), y′ = s/a, 2a sinh(L/a) = S.</div>
+  </div>
+  <div class="box"><b>Ένα «σωστό λάθος».</b> Ο Galileo θεώρησε την αλυσίδα σχεδόν παραβολή, και είχε δίκιο ότι η διαφορά είναι μικρή. Οι μαθητές βλέπουν ότι η διαφορά υπάρχει, πού φαίνεται, και γιατί προκύπτει από διαφορετική κατανομή του βάρους.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(25΄)</td><td>Τα λαμπάκια: μια πρώτη εκτίμηση με «V», το πρότυπο (Υ1), το χαμηλότερο σημείο.</td><td>Ενεργητική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Η αλυσίδα μπροστά στο πρότυπο (Υ2) ή οι συνδετήρες με δύο τρόπους (Υ3). Η καμάρα του Hooke. Τι μένει σταθερό στην αλυσίδα.</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(30΄)</td><td>Άνοιγμα και μήκος, η κλίση και το μήκος, φορτία γέφυρας ή αλυσίδας, το cosh ως άθροισμα εκθετικών.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Η ισορροπία ενός κομματιού αλυσίδας, η διαφορική εξίσωση, η λύση y = a cosh(x/a), το μήκος. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Καλώδια ρεύματος, πότε η παραβολή αρκεί, είναι η αλυσοειδής αλγεβρική καμπύλη;</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Επιχείρημα προς τον διευθυντή, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Αλυσίδα ή γέφυρα;</b> Τα κουμπιά «⛓ Αλυσίδα» και «🌉 Γέφυρα» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, το πρότυπο, η καμάρα, οι εξισώσεις και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Γιατί το “V” δίνει μεγαλύτερη κρέμαση από την πραγματική;» Μετά τη φάση Β: «Σε τι διαφέρει η γέφυρα από την αλυσίδα;» Μετά τη φάση Δ: «Τι σημαίνει το a;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>«Η αλυσίδα είναι παραβολή.»</td><td>Το πρότυπο έχει και τις δύο καμπύλες με τα ίδια άκρα και το ίδιο χαμηλότερο σημείο· η διαφορά φαίνεται, ειδικά όταν η αλυσίδα κρέμεται πολύ.</td></tr>
+    <tr><td>Συγχέουν το a με το βέλος κρέμασης.</td><td>Το a είναι το ύψος του χαμηλότερου σημείου πάνω από ένα «φανταστικό» έδαφος· το βέλος είναι a cosh(L/a) − a.</td></tr>
+    <tr><td>Προσπαθούν να λύσουν την 2a sinh(5/a) = 12 αλγεβρικά.</td><td>Δεν λύνεται με τύπο. Διχοτόμηση ή δοκιμές με το κομπιουτεράκι, ή η καρτέλα «Αλυσοειδής».</td></tr>
+    <tr><td>Πιστεύουν ότι η τάση της αλυσίδας είναι ίδια παντού.</td><td>Η οριζόντια συνιστώσα είναι ίδια παντού· η κατακόρυφη μεγαλώνει προς τα άκρα, που κρατούν όλο το βάρος.</td></tr>
+    <tr><td>Συγχέουν το cosh με το συν.</td><td>Το cosh δεν είναι περιοδικό, παίρνει μόνο τιμές ≥ 1 και μεγαλώνει εκθετικά.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Για το Υ2, κόψτε κομμάτια αλυσίδας 12 cm. Τα πολύ λεπτά κολιέ δίνουν το καλύτερο αποτέλεσμα· τα κορδόνια με σκληράδα δεν κρέμονται σωστά.</li>
+    <li>Το Υ2 και το Υ3 πρέπει να στερεωθούν κατακόρυφα (σε τοίχο ή σε φελλοπλακάκι όρθιο), ώστε η αλυσίδα να κρέμεται μπροστά τους.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: τα λαμπάκια της γιορτής</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Μια πρώτη εκτίμηση</h3>
+    <p>Πρώτα δοκίμασε: κρέμασε ένα κολιέ ή ένα κορδόνι από δύο δάχτυλα και κοίταξε το σχήμα του. Μοιάζει με κάποια καμπύλη που ξέρεις; …………</p>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Α2. Το πρότυπο</h3>
+    <p>Στο φύλλο Υ1 είναι σχεδιασμένη η αυλή σε κλίμακα 1 : 100 (1 cm στο χαρτί = 1 m στην αυλή): οι δύο κολόνες, το καλώδιο των 12 m, και διακεκομμένη μια παραβολή με τα ίδια άκρα και το ίδιο χαμηλότερο σημείο.</p>
+    <div data-q="m3"></div>
+    <div data-q="m4"></div>
+    <div data-q="m5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">⛓ Αλυσίδα</span>Β1. Η αλυσίδα μπροστά στο πρότυπο</h3>
+    <p>Στο φύλλο Υ2 υπάρχει τετραγωνισμένο πλέγμα με δύο σημεία στερέωσης σε απόσταση 10 cm, η αλυσοειδής για αλυσίδα 12 cm και μια παραβολή με τα ίδια άκρα και το ίδιο χαμηλότερο σημείο.</p>
+    <ol>
+      <li>Στερέωσε το Υ2 όρθιο και βάλε δύο καρφίτσες στα σημεία στερέωσης.</li>
+      <li>Κρέμασε την αλυσίδα των 12 cm από τις καρφίτσες. Ποια γραμμή ακολουθεί;</li>
+      <li>Μετακίνησε τη μία καρφίτσα ώστε το άνοιγμα να γίνει 8 cm. Μέτρα πόσο κατεβαίνει τώρα το χαμηλότερο σημείο.</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🌉 Γέφυρα</span>Β2. Συνδετήρες με δύο τρόπους</h3>
+    <p>Στο φύλλο Υ3 υπάρχουν δύο σημεία στερέωσης και κατακόρυφες γραμμές ανά 2 cm. Θα χρειαστείς έναν ελαφρύ σπάγκο και συνδετήρες.</p>
+    <ol>
+      <li><b>Γέφυρα:</b> κρέμασε συνδετήρες στον σπάγκο έτσι ώστε να πέφτουν πάνω στις κατακόρυφες γραμμές (ίσες <i>οριζόντιες</i> αποστάσεις). Σημείωσε το σχήμα.</li>
+      <li><b>Αλυσίδα:</b> δέσε συνδετήρες σε ίσες αποστάσεις <i>πάνω στον σπάγκο</i> (κάθε 2 cm μήκους). Σημείωσε το σχήμα.</li>
+      <li>Σύγκρινε τα δύο σχήματα με τις καμπύλες του Υ3.</li>
+    </ol>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Η καμάρα του Hooke</h3>
+    <p>Ο Robert Hooke έγραψε (σε ελεύθερη απόδοση): «όπως κρέμεται η εύκαμπτη αλυσίδα, έτσι, αναποδογυρισμένη, θα σταθεί η άκαμπτη καμάρα».</p>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Τι μένει σταθερό;</h3>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο της αλυσοειδούς">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο της αλυσοειδούς"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Άνοιγμα και μήκος</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">⛓ Αλυσίδα</span>Γ4. Κλίση και μήκος</h3>
+    <div data-q="g4"></div>
+    <table class="ws-tab"><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td>κλίση y′ (a = 2)</td><td></td><td></td><td></td><td></td></tr><tr><td>μήκος s από το 0</td><td></td><td></td><td></td><td></td></tr><tr><td>s / a</td><td></td><td></td><td></td><td></td></tr></table>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">🌉 Γέφυρα</span>Γ5. Φορτία: γέφυρα ή αλυσίδα</h3>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Γ6–Γ7. Το cosh ως άθροισμα εκθετικών</h3>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ1. Υπερβολικό συνημίτονο και ημίτονο</h3>
+    <div class="eqn">cosh x = <span class="fr"><span>eˣ + e⁻ˣ</span><span>2</span></span>, &nbsp; sinh x = <span class="fr"><span>eˣ − e⁻ˣ</span><span>2</span></span></div>
+    <p>Ισχύουν (cosh x)′ = sinh x, (sinh x)′ = cosh x και cosh²x − sinh²x = 1.</p>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <div data-q="d3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Δ2. Η ισορροπία ενός κομματιού αλυσίδας <span class="lv E">Ε</span></h3>
+    <p>Πάρε το κομμάτι της αλυσίδας από το χαμηλότερο σημείο ως ένα σημείο P, με μήκος s. Το βάρος του είναι w · s (w = βάρος ανά μέτρο). Στο χαμηλότερο σημείο η τάση είναι οριζόντια, H. Στο P η τάση έχει τη διεύθυνση της εφαπτομένης. Από την ισορροπία: <b>y′ = εφφ = w s / H = s / a</b>, με a = H / w. Η λύση αυτής της σχέσης με y(0) = a είναι η y = a cosh(x/a).</p>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+    <div data-q="d6"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Καλώδια ρεύματος</h3>
+    <p>Ανάμεσα σε δύο πυλώνες, 100 m μακριά, το καλώδιο είναι πολύ τεντωμένο: a = 500 m.</p>
+    <div data-q="e1"></div>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Ιστορία</span>Ε2. Μια καμπύλη χωρίς πολυώνυμο <span class="lv E">Ε</span></h3>
+    <div data-q="e3"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Απάντησε σε 3 ή 4 προτάσεις στον διευθυντή: σε ποιο ύψος θα είναι το χαμηλότερο σημείο των λαμπακιών, πώς το βρήκες, και γιατί η παραβολή της Αλεξάνδρας δεν είναι ακριβώς το σωστό σχήμα. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="ky">Αλυσίδα ή παραβολή;</option><option value="sk">Οι δυνάμεις στην αλυσίδα</option><option value="eq">Το cosh και το a</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Μια αλυσίδα που κρέμεται ελεύθερα παίρνει σχήμα παραβολής. Η οριζόντια συνιστώσα της τάσης είναι ίδια σε όλη την αλυσίδα. Αν την αναποδογυρίσουμε, παίρνουμε το σχήμα μιας καμάρας που δουλεύει μόνο σε θλίψη. Αν μακρύνουμε την αλυσίδα, το χαμηλότερο σημείο της ανεβαίνει.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος έλεγχος στηρίζει κάθε ισχυρισμό σου;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές την πρώτη σου εκτίμηση στο Α1. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>εξηγήσω γιατί μια αλυσίδα δεν κρέμεται σε σχήμα παραβολής</td><td></td><td></td><td></td></tr>
+    <tr><td>χρησιμοποιήσω το cosh και το sinh και τις παραγώγους τους</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω με δυνάμεις τη σχέση y′ = s/a</td><td></td><td></td><td></td></tr>
+    <tr><td>υπολογίσω αριθμητικά το a και το βέλος κρέμασης</td><td></td><td></td><td></td></tr>
+    <tr><td>συνδέσω την αλυσοειδή με τις καμάρες</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+  <div class="sheet" id="sheetY3" data-con="sk"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Με «V»: √(6² − 5²) = √11 ≈ 3,32 m, ένα άνω όριο. Το καλώδιο μοιάζει με παραβολή, αλλά δεν είναι.</li>
+      <li><b>Α2.</b> Στο Υ1 το βέλος είναι περίπου 2,92 m, άρα το χαμηλότερο σημείο είναι στα 5 − 2,92 ≈ 2,08 m. Με καλώδιο 13 m το βέλος γίνεται 3,69 m και ο πάτος κατεβαίνει στα 1,31 m.</li>
+      <li data-con="ky"><b>Β1.</b> Η αλυσίδα ακολουθεί την αλυσοειδή. Με άνοιγμα 8 cm κατεβαίνει περίπου 4,0 cm. Η αλυσοειδής είναι πιο επίπεδη κοντά στον πάτο και πιο απότομη στα άκρα από την παραβολή.</li>
+      <li data-con="sk"><b>Β2.</b> Γέφυρα (ίσες οριζόντιες αποστάσεις): παραβολή. Αλυσίδα (ίσες αποστάσεις πάνω στο σχοινί): αλυσοειδής.</li>
+      <li><b>Β3.</b> Η αναποδογυρισμένη αλυσίδα δίνει καμάρα που δουλεύει μόνο σε θλίψη, χωρίς κάμψη. Με το καλώδιο των λαμπακιών, η καμάρα έχει ύψος περίπου 2,92 m.</li>
+      <li><b>Β4.</b> Η οριζόντια συνιστώσα της τάσης είναι ίδια σε κάθε σημείο.</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> L = 5, μήκος 12: a ≈ 4,70, βέλος ≈ 2,92. Μήκος 11: βέλος ≈ 2,00. Η μέγιστη διαφορά από την παραβολή είναι περίπου 0,067 m ≈ 7 cm.</li>
+      <li data-con="ky"><b>Γ4.</b> a = 2, x = 2: y′ = sinh 1 ≈ 1,18, s = 2 sinh 1 ≈ 2,35, s/a ≈ 1,18. Πίνακας (a = 2): x = 0, 1, 2, 3 → y′ = 0 · 0,52 · 1,18 · 2,13 και s = 0 · 1,04 · 2,35 · 4,26.</li>
+      <li data-con="sk"><b>Γ5.</b> Στην αλυσίδα τα βαρίδια πυκνώνουν οριζόντια κοντά στα άκρα.</li>
+      <li><b>Γ6–Γ7.</b> cosh 1 ≈ 1,543. cosh²x − sinh²x = 1 για κάθε x.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>Για a = 3: y(0) = 3. Παράγωγος: y′ = sinh(x/a). Μήκος για a = 2, x = 2: 2 sinh 1 ≈ 2,35. Ισορροπία: T συνφ = H, T ημφ = w s, άρα εφφ = s/a με a = H/w. Γωνία στην κολόνα: τοξεφ(sinh(5/4,70)) ≈ 52°. Οριζόντια τάση για w = 2 N/m: H ≈ 9,4 N. Η εξίσωση 2a sinh(L/a) = S λύνεται μόνο αριθμητικά, π.χ. με διχοτόμηση.</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> Καλώδιο ρεύματος: 500(cosh 0,1 − 1) ≈ 2,502 m. Με την παραβολή: 2500/1000 = 2,500 m. Η διαφορά είναι 2 mm.</li>
+      <li><b>Ε2.</b> Η αλυσοειδής δεν είναι αλγεβρική καμπύλη· είναι υπερβατική.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό επιχείρημα: το καλώδιο παίρνει το σχήμα y = a cosh(x/a), την αλυσοειδή. Το a βρίσκεται από τη συνθήκη ότι το μήκος ανάμεσα στις κολόνες είναι 12 m, 2a sinh(5/a) = 12, που λύνεται αριθμητικά: a ≈ 4,70. Τότε το καλώδιο κατεβαίνει 2,92 m και ο πάτος του είναι στα 2,08 m, άρα ένας γονιός 1,90 m περνά χωρίς να σκύψει. Η παραβολή δίνει σχεδόν ίδιο σχήμα (διαφορά ως 7 cm), αλλά δεν είναι ακριβής, γιατί το βάρος του καλωδίου μοιράζεται κατά μήκος του και όχι οριζόντια.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: λάθος. 2η: σωστή. 3η: σωστή. 4η: λάθος.</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Έτοιμο a.</b> Δίνουμε a = 4,7 και οι μαθητές υπολογίζουν μόνο το βέλος και το ύψος του πάτου.</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο την αλυσίδα (κουμπί «⛓ Αλυσίδα»).</li>
+    <li><b>Σκονάκι.</b> cosh x = (eˣ + e⁻ˣ)/2 · sinh x = (eˣ − e⁻ˣ)/2 · (cosh)′ = sinh, (sinh)′ = cosh · cosh² − sinh² = 1.</li>
+    <li><b>Διχοτόμηση με πίνακα.</b> Δοκιμάστε a = 4, 5, 4,5, 4,75, … και υπολογίστε το 2a sinh(5/a) με το κομπιουτεράκι, ώσπου να βγει κοντά στο 12.</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Η διαφορική εξίσωση.</b> Από το y′ = s/a, με παραγώγιση: y″ = (1/a)√(1 + y′²). Λύστε τη με την αντικατάσταση u = y′.</li>
+    <li><b>Η ελάχιστη δυναμική ενέργεια.</b> Ανάμεσα σε όλες τις καμπύλες με δοσμένο μήκος και άκρα, η αλυσοειδής έχει το χαμηλότερο κέντρο βάρους.</li>
+    <li><b>Η αλυσοειδής ως ίχνος.</b> Αν κυλήσουμε μια παραβολή πάνω σε μια ευθεία, η εστία της γράφει αλυσοειδή.</li>
+    <li><b>Η επιφάνεια της σαπουνόφουσκας.</b> Περιστρέφοντας την αλυσοειδή γύρω από τον άξονα x προκύπτει το καμπυλοειδές (catenoid), η μόνη ελαχιστική επιφάνεια εκ περιστροφής: είναι το σχήμα μιας μεμβράνης σαπουνιού ανάμεσα σε δύο δαχτυλίδια.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Φωτογραφίστε καλώδια, αλυσίδες σε πάρκα και γέφυρες. Ταιριάξτε πάνω τους αλυσοειδή ή παραβολή στο GeoGebra.</li>
+    <li>Φτιάξτε μοντέλο καμάρας από ζάχαρη σε κύβους ή από ξύλινα τουβλάκια, με βάση μια αναποδογυρισμένη αλυσίδα.</li>
+    <li>Ψάξτε πώς χρησιμοποίησε ο Antoni Gaudí κρεμασμένες αλυσίδες με βαρίδια για να σχεδιάσει τις καμάρες του.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με την αλυσοειδή</th></tr>
+    <tr><td><b>Καθημερινή ζωή</b></td><td>Καλώδια με λαμπάκια, αλυσίδες, κολιέ, καλώδια ρεύματος και τηλεφώνου, σχοινιά για ρούχα.</td></tr>
+    <tr><td><b>Φυσική</b></td><td>Ισορροπία δυνάμεων, τάση νήματος, ελάχιστη δυναμική ενέργεια, μεμβράνες σαπουνιού.</td></tr>
+    <tr><td><b>Τεχνολογία και Αρχιτεκτονική</b></td><td>Κρεμαστές γέφυρες (παραβολή), καμάρες και θόλοι (αναποδογυρισμένη αλυσοειδής), η Πύλη του Σαιντ Λούις (σταθμισμένη αλυσοειδής), τα έργα του Gaudí.</td></tr>
+    <tr><td><b>Μαθηματικά</b></td><td>Εκθετική συνάρτηση, υπερβολικές συναρτήσεις, παράγωγοι, μήκος καμπύλης, αριθμητική επίλυση εξισώσεων, διαφορικές εξισώσεις.</td></tr>
+    <tr><td><b>Ιστορία</b></td><td>Ο Galileo, ο Jungius, ο Hooke, ο Huygens, ο Leibniz και οι αδελφοί Bernoulli· η «πρόκληση» του 1690.</td></tr>
+  </table>
+  <h3>Β.1 Python</h3>
+  <pre>import math
+
+def solve_a(L, S):                 # 2a·sinh(L/a) = S, με διχοτόμηση
+    lo, hi = 0.01, 1000
+    for _ in range(200):
+        m = (lo + hi) / 2
+        if 2*m*math.sinh(L/m) > S: lo = m
+        else: hi = m
+    return lo
+
+a = solve_a(5, 12)
+sag = a*(math.cosh(5/a) - 1)
+print(round(a, 4), round(sag, 4), round(5 - sag, 4))   # 4,6954 2,9234 2,0766
+
+# Σύγκριση με παραβολή (ίδια άκρα, ίδιος πάτος)
+d = max(abs(a*(math.cosh(x/a) - 1) - sag*(x/5)**2) for x in [5*i/1000 for i in range(1001)])
+print(round(d, 4))                                    # ≈ 0,0665
+
+# Έλεγχος του y' = s/a
+for x in (0.5, 1, 2, 3):
+    print(x, math.sinh(x/a), (a*math.sinh(x/a))/a)</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Galileo Galilei</b><br>1638</td><td>Στους «Διαλόγους για δύο νέες επιστήμες» γράφει ότι ένα κρεμασμένο σχοινί είναι μόνο κατά προσέγγιση παραβολή, και ότι η προσέγγιση είναι καλή όταν το σχοινί είναι τεντωμένο.</td></tr>
+    <tr><td><b>Joachim Jungius</b><br>δημοσίευση 1669</td><td>Αποδεικνύει ότι η καμπύλη της αλυσίδας δεν είναι παραβολή.</td></tr>
+    <tr><td><b>Robert Hooke</b><br>1670–1676</td><td>Μελετά την καμπύλη και ανακοινώνει ότι η αναποδογυρισμένη αλυσίδα δίνει το καλύτερο σχήμα για καμάρα.</td></tr>
+    <tr><td><b>Christiaan Huygens</b><br>1690</td><td>Χρησιμοποιεί πρώτος τη λέξη «catenaria» (από το λατινικό catena, αλυσίδα) σε επιστολή του στον Leibniz. Δείχνει ότι η καμπύλη δεν δίνεται από αλγεβρική εξίσωση.</td></tr>
+    <tr><td><b>Jakob Bernoulli, Leibniz, Huygens, Johann Bernoulli</b><br>1690–1691</td><td>Ο Jakob Bernoulli θέτει την πρόκληση να βρεθεί η εξίσωση της «καμπύλης της αλυσίδας». Ο Leibniz, ο Huygens και ο Johann Bernoulli τη βρίσκουν το 1691.</td></tr>
+    <tr><td><b>Leonhard Euler</b><br>1744</td><td>Δείχνει ότι η αλυσοειδής που περιστρέφεται γύρω από τον άξονα δίνει τη μόνη ελαχιστική επιφάνεια εκ περιστροφής.</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Γιατί ήταν φυσικό για τον Galileo να σκεφτεί την παραβολή; (Τη βρήκε στην κίνηση των βλημάτων.)</li>
+    <li>Τι ήταν οι «προκλήσεις» ανάμεσα στους μαθηματικούς του 17ου αιώνα; Συγκρίνετε με τη βραχυστόχρονη (σενάριο της κυκλοειδούς).</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Τα λαμπάκια</h3>
+  <pre>L = Slider(1, 6, 0.5)
+S = Slider(2.5, 18, 0.1)
+a = Root(2u sinh(L / u) - S, u, 0.1, 100)
+β = a (cosh(L / a) - 1)
+f(x) = 5 - β + a (cosh(x / a) - 1)
+p(x) = 5 - β + β (x / L)^2
+Segment((-L, 0), (-L, 5))
+Segment((L, 0), (L, 5))</pre>
+  <p>Αν η Root με διάστημα δεν δουλέψει στην έκδοσή σας, χρησιμοποιήστε NSolve(2u sinh(L / u) = S, u = 5).</p>
+  <div data-con="ky">
+  <h3><span class="tag ky">⛓ Αλυσίδα</span></h3>
+  <pre>b = Slider(0.5, 4, 0.1)
+g(x) = b cosh(x / b)
+P = Point(g)
+t = Tangent(P, g)
+s = b sinh(x(P) / b)
+Text("y' = " + Derivative(g)(x(P)) + ",  s/b = " + s / b, (1, 8))</pre>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">🌉 Γέφυρα</span></h3>
+  <pre>n = Slider(3, 24, 1)
+D = 3
+Sequence((-5 + 10k / (n + 1), -D (1 - ((-5 + 10k / (n + 1)) / 5)^2)), k, 1, n)
+q(x) = -D (1 - (x / 5)^2)</pre>
+  <p>Τα σημεία των βαριδιών της γέφυρας πέφτουν πάνω στην παραβολή q.</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Αλυσοειδής: τα λαμπάκια της γιορτής · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Πρώτη εκτίμηση: αν το καλώδιο των 12 m σχημάτιζε ένα «V» (δύο ευθύγραμμα κομμάτια των 6 m), πόσο θα κατέβαινε η μύτη του κάτω από τις κορυφές των κολόνων; (m, δύο δεκαδικά)', type:'num', ans:3.3166, tol:.02, unit:'m',
+   ok:'Σωστά: √(6² − 5²) = √11 ≈ 3,32 m. Το πραγματικό καλώδιο κατεβαίνει λιγότερο, γιατί καμπυλώνει.', fb:[[v=>Math.abs(v-1)<.02, 'Αυτή είναι η διαφορά 6 − 5. Χρειάζεται Πυθαγόρειο θεώρημα.']], no:'Ορθογώνιο τρίγωνο με υποτείνουσα 6 και κάθετη 5.', help:['Μισό άνοιγμα 5 m, μισό καλώδιο 6 m.', 'Πυθαγόρειο: h² + 5² = 6².', '√11.'], sol:'√11 ≈ 3,32 m'},
+ m2:{lv:'Μ', q:'Ποια είναι η καλύτερη περιγραφή για το σχήμα ενός καλωδίου που κρέμεται;', type:'choice', opts:[
+     T('Μια καμπύλη που μοιάζει πολύ με παραβολή, αλλά δεν είναι παραβολή', 1, 'Σωστά. Θα δούμε ότι είναι η αλυσοειδής, y = a cosh(x/a).'),
+     T('Ακριβώς παραβολή, όπως η τροχιά μιας μπάλας', 0, 'Ο Galileo το θεώρησε σχεδόν παραβολή. Αποδείχθηκε όμως ότι δεν είναι. Θα το δεις στο Υ1.'),
+     T('Τόξο κύκλου', 0, 'Ένα τόξο κύκλου έχει παντού την ίδια καμπυλότητα· η αλυσίδα είναι πιο επίπεδη στον πάτο.')],
+   help:['Δες το Υ1: έχει δύο καμπύλες.', 'Συμπίπτουν;', 'Μοιάζουν, αλλά όχι ακριβώς.'], sol:'Μοιάζει με παραβολή, δεν είναι'},
+ m3:{lv:'Β', q:'Στο Υ1, πόσο κατεβαίνει το καλώδιο κάτω από τις κορυφές των κολόνων; (cm στο χαρτί = m στην αυλή)', type:'num', ans:2.9234, tol:.15, unit:'m',
+   ok:'Σωστά: περίπου 2,92 m. Λιγότερο από το «V» των 3,32 m.', fb:[[v=>Math.abs(v-3.32)<.1, 'Αυτό είναι το «V». Μέτρα την καμπύλη του Υ1.']], no:'Μέτρα από την ευθεία που ενώνει τις κορυφές ως το χαμηλότερο σημείο.', help:['Χάραξε την ευθεία ανάμεσα στις κορυφές.', 'Μέτρα κατακόρυφα ως τον πάτο της καμπύλης.', 'Λίγο κάτω από 3 cm.'], sol:'≈ 2,92 m'},
+ m4:{lv:'Β', q:'Σε ποιο ύψος από το έδαφος θα είναι το χαμηλότερο σημείο των λαμπακιών; (m, δύο δεκαδικά)', type:'num', ans:2.0766, tol:.05, unit:'m',
+   ok:'Σωστά: 5 − 2,92 ≈ 2,08 m. Οι ψηλοί γονείς περνούν, αλλά για λίγο.', fb:[[v=>Math.abs(v-2.92)<.05, 'Αυτό είναι το βέλος κρέμασης. Το ύψος από το έδαφος είναι 5 μείον αυτό.']], no:'Ύψος κολόνας μείον το βέλος κρέμασης.', help:['Κολόνες 5 m.', 'Βέλος ≈ 2,92 m.', '5 − 2,92.'], sol:'≈ 2,08 m'},
+ m5:{lv:'Μ', q:'Αν το καλώδιο ήταν 13 m αντί για 12 m, τι θα γινόταν;', type:'choice', opts:[
+     T('Θα κατέβαινε περισσότερο: περίπου 3,69 m, άρα ως τα 1,31 m από το έδαφος', 1, 'Σωστά. Ένα μέτρο παραπάνω καλώδιο κατεβάζει τα λαμπάκια σχεδόν 80 cm.'),
+     T('Θα κατέβαινε λιγότερο, γιατί θα ήταν πιο βαρύ και πιο τεντωμένο', 0, 'Περισσότερο μήκος ανάμεσα στις ίδιες κολόνες σημαίνει περισσότερη κρέμαση.'),
+     T('Δεν θα άλλαζε τίποτα', 0, 'Δοκίμασε στο εργαστήριο, με μήκος 13.')],
+   help:['Δοκίμασε με μια αλυσίδα: μάκρυνέ την.', 'Το χαμηλότερο σημείο ανεβαίνει ή κατεβαίνει;', 'Στο εργαστήριο, βάλε μήκος 13.'], sol:'Κατεβαίνει περισσότερο'},
+
+ c1:{lv:'Β', q:'Η αλυσίδα των 12 cm με άνοιγμα 10 cm: ποια γραμμή του Υ2 ακολουθεί;', type:'choice', opts:[
+     T('Την αλυσοειδή (συνεχής γραμμή)', 1, 'Σωστά. Η διαφορά από την παραβολή είναι μικρή, αλλά φαίνεται στα «ώμους» της καμπύλης.'),
+     T('Την παραβολή (διακεκομμένη)', 0, 'Κοίτα από κοντά στα σημεία x = ±2,5 cm: η αλυσίδα είναι λίγο πιο χαμηλά από την παραβολή.'),
+     T('Καμία από τις δύο', 0, 'Αν η αλυσίδα είναι λεπτή και εύκαμπτη, πέφτει πάνω στη συνεχή γραμμή.')],
+   help:['Κοίτα στη μέση ανάμεσα στον πάτο και στις καρφίτσες.', 'Εκεί οι δύο γραμμές απέχουν περισσότερο.', 'Η αλυσίδα είναι λίγο πιο χαμηλά.'], sol:'Την αλυσοειδή'},
+ c2:{lv:'Μ', q:'Με άνοιγμα 8 cm (ίδια αλυσίδα 12 cm), πόσο κατεβαίνει το χαμηλότερο σημείο κάτω από τις καρφίτσες; (cm)', type:'num', ans:4.021, tol:.25, unit:'cm',
+   ok:'Σωστά: περίπου 4,0 cm. Όσο πλησιάζουν οι καρφίτσες, τόσο πιο βαθιά κρέμεται.', fb:[[v=>Math.abs(v-2.92)<.15, 'Αυτό είναι με άνοιγμα 10 cm. Μετακίνησε τη μία καρφίτσα.']], no:'Μέτρα, ή δοκίμασε στο εργαστήριο με L = 4 και μήκος 12.', help:['Το άνοιγμα μίκρυνε.', 'Η αλυσίδα έχει περισσότερο «περιθώριο».', 'Κοντά στα 4 cm.'], sol:'≈ 4,0 cm'},
+ c3:{lv:'Μ', q:'Σε τι διαφέρει η αλυσοειδής από την παραβολή με τα ίδια άκρα και το ίδιο χαμηλότερο σημείο;', type:'choice', opts:[
+     T('Η αλυσοειδής είναι πιο επίπεδη κοντά στον πάτο και πιο απότομη κοντά στα άκρα', 1, 'Σωστά. Στο x = 2,5 m του προβλήματος, η αλυσοειδής είναι 0,68 m πάνω από τον πάτο και η παραβολή 0,73 m.'),
+     T('Η αλυσοειδής είναι πιο μυτερή στον πάτο', 0, 'Κάτω η αλυσοειδής είναι πιο «φαρδιά», όχι πιο μυτερή.'),
+     T('Δεν διαφέρουν σε κανένα σημείο', 0, 'Διαφέρουν λίγο· δες το εργαστήριο, με την ένδειξη της μέγιστης απόστασης.')],
+   help:['Σύγκρινε στη μέση της απόστασης πάτου και άκρου.', 'Ποια είναι πιο χαμηλά εκεί;', 'Η αλυσοειδής.'], sol:'Πιο επίπεδη κάτω, πιο απότομη στα άκρα'},
+ n1:{lv:'Β', q:'Γέφυρα: συνδετήρες σε ίσες οριζόντιες αποστάσεις. Σε ποια καμπύλη πέφτουν οι κόμβοι;', type:'choice', opts:[
+     T('Σε παραβολή', 1, 'Σωστά. Έτσι κρέμεται το καλώδιο μιας κρεμαστής γέφυρας, που κρατά ένα ομοιόμορφο κατάστρωμα.'),
+     T('Σε αλυσοειδή', 0, 'Η αλυσοειδής βγαίνει όταν το βάρος είναι ομοιόμορφο κατά μήκος του σχοινιού, όχι οριζόντια.'),
+     T('Σε κύκλο', 0, 'Δοκίμασε με διαβήτη στο Υ3: δεν ταιριάζει.')],
+   help:['Το βάρος μοιράζεται ίσα στην οριζόντια διεύθυνση.', 'Η κλίση αλλάζει γραμμικά με το x.', 'y′ ανάλογη του x δίνει y ανάλογη του x².'], sol:'Παραβολή'},
+ n2:{lv:'Β', q:'Αλυσίδα: συνδετήρες σε ίσες αποστάσεις πάνω στον σπάγκο. Σε ποια καμπύλη πέφτουν;', type:'choice', opts:[
+     T('Στην αλυσοειδή', 1, 'Σωστά. Το βάρος είναι ομοιόμορφο κατά μήκος του σπάγκου, όπως σε μια αλυσίδα.'),
+     T('Στην παραβολή', 0, 'Η παραβολή αντιστοιχεί στη γέφυρα. Εδώ κοντά στα άκρα πέφτει περισσότερο βάρος ανά οριζόντιο εκατοστό.'),
+     T('Σε ευθείες', 0, 'Ο σπάγκος είναι ευθύς ανάμεσα σε δύο συνδετήρες, αλλά οι κόμβοι πέφτουν σε καμπύλη.')],
+   help:['Πού είναι πιο απότομος ο σπάγκος;', 'Στα άκρα.', 'Εκεί υπάρχει περισσότερο βάρος ανά οριζόντιο εκατοστό.'], sol:'Αλυσοειδή'},
+ k1:{lv:'Μ', q:'Γιατί η αναποδογυρισμένη αλυσίδα δίνει καλό σχήμα για καμάρα;', type:'choice', opts:[
+     T('Γιατί η αλυσίδα δουλεύει μόνο σε εφελκυσμό· αναποδογυρισμένη, η καμάρα δουλεύει μόνο σε θλίψη, χωρίς κάμψη', 1, 'Σωστά. Οι πέτρες και τα τούβλα αντέχουν πολύ στη θλίψη και ελάχιστα στην κάμψη.'),
+     T('Γιατί έτσι η καμάρα είναι πιο ψηλή', 0, 'Το ύψος ορίζεται από το μήκος. Το πλεονέκτημα είναι ότι δεν κάμπτεται.'),
+     T('Γιατί είναι πιο όμορφη', 0, 'Ίσως, αλλά ο λόγος είναι μηχανικός: χωρίς κάμψη.')],
+   help:['Η αλυσίδα τραβιέται· η καμάρα συμπιέζεται.', 'Τα τούβλα αντέχουν τη συμπίεση.', 'Χωρίς κάμψη.'], sol:'Μόνο θλίψη'},
+ k2:{lv:'Β', q:'Αν αναποδογυρίσουμε το καλώδιο των λαμπακιών (12 m, άνοιγμα 10 m), πόσο ψηλή θα είναι η καμάρα; (m)', type:'num', ans:2.9234, tol:.05, unit:'m',
+   ok:'Σωστά: ίδια με την κρέμαση, περίπου 2,92 m.', fb:[[v=>Math.abs(v-2.08)<.05, 'Αυτό είναι το ύψος του πάτου από το έδαφος. Θέλουμε το βέλος.']], no:'Το ίδιο σχήμα, ανάποδα.', help:['Αναποδογυρίζω: η κρέμαση γίνεται ύψος.', 'Βέλος ≈ 2,92.', '2,92.'], sol:'≈ 2,92 m'},
+ f1:{lv:'Μ', q:'Τι μένει ίδιο σε κάθε σημείο μιας αλυσίδας που κρέμεται;', type:'choice', opts:[
+     T('Η οριζόντια συνιστώσα της τάσης', 1, 'Σωστά: δεν υπάρχει άλλη οριζόντια δύναμη. Η κατακόρυφη συνιστώσα μεγαλώνει προς τα άκρα, που κρατούν το βάρος.'),
+     T('Η τάση, ολόκληρη', 0, 'Η τάση είναι μεγαλύτερη κοντά στα άκρα, όπου η αλυσίδα κρατά περισσότερο βάρος.'),
+     T('Η κλίση', 0, 'Η κλίση είναι 0 στον πάτο και μεγάλη στα άκρα.')],
+   help:['Ποιες δυνάμεις δρουν σε ένα κομμάτι αλυσίδας;', 'Το βάρος είναι κατακόρυφο.', 'Στην οριζόντια διεύθυνση δεν υπάρχει τίποτα άλλο.'], sol:'Η οριζόντια τάση'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Αλυσοειδής» βάλε L = 5 (μισό άνοιγμα) και μήκος 12. Πόσο είναι το a; (δύο δεκαδικά)', type:'num', ans:4.6954, tol:.02, unit:'',
+   ok:'Σωστά: a ≈ 4,70, η λύση της 2a sinh(5/a) = 12.', fb:[[v=>Math.abs(v-2.92)<.02, 'Αυτό είναι το βέλος, όχι το a.']], no:'Διάβασε το a στις ενδείξεις.', help:['Το εργαστήριο λύνει την εξίσωση.', 'Διάβασε το a.', 'Κοντά στο 4,7.'], sol:'≈ 4,70'},
+ g2:{lv:'Β', q:'Με L = 5 και μήκος 11, πόσο είναι το βέλος κρέμασης; (δύο δεκαδικά)', type:'num', ans:2.003, tol:.02, unit:'',
+   ok:'Σωστά: περίπου 2,00 m. Ένα μέτρο λιγότερο καλώδιο σηκώνει τα λαμπάκια περίπου 92 cm.', fb:[], no:'Διάβασε το βέλος στις ενδείξεις.', help:['Άλλαξε το μήκος σε 11.', 'Διάβασε το βέλος.', 'Κοντά στο 2.'], sol:'≈ 2,00'},
+ g3:{lv:'Μ', q:'Με L = 5 και μήκος 12, ποια είναι η μέγιστη κατακόρυφη απόσταση αλυσοειδούς και παραβολής; (cm, ακέραιος)', type:'num', ans:6.65, tol:1, unit:'cm',
+   ok:'Σωστά: περίπου 7 cm σε άνοιγμα 10 m. Μικρή διαφορά, αλλά υπαρκτή.', fb:[[v=>v>50, 'Το εργαστήριο δίνει την απόσταση σε m· μετάτρεψε σε cm.']], no:'Διάβασε τη «μέγιστη διαφορά» και μετάτρεψε σε cm.', help:['Η ένδειξη είναι σε m.', 'Περίπου 0,067 m.', 'Επί 100.'], sol:'≈ 7 cm'},
+ g4:{lv:'Β', q:'Στην καρτέλα «Κλίση και μήκος» με a = 2 και x = 2: πόση είναι η κλίση y′; (δύο δεκαδικά)', type:'num', ans:1.1752, tol:.01, unit:'',
+   ok:'Σωστά: y′ = sinh(1) ≈ 1,18. Και το μήκος από το 0 είναι s = 2 · sinh(1) ≈ 2,35, άρα s/a = 1,18 = y′.', fb:[[v=>Math.abs(v-2.35)<.02, 'Αυτό είναι το μήκος s. Η κλίση είναι s/a.'], [v=>Math.abs(v-1.54)<.02, 'Αυτό είναι το cosh(1). Η παράγωγος του cosh είναι το sinh.']], no:'y′ = sinh(x/a).', help:['y = 2 cosh(x/2).', 'y′ = sinh(x/2).', 'sinh(1).'], sol:'≈ 1,18'},
+ g5:{lv:'Μ', q:'Στην καρτέλα «Φορτία», όταν τα βαρίδια είναι σε ίσες αποστάσεις πάνω στο σχοινί, πού είναι πιο πυκνά, αν τα δεις οριζόντια;', type:'choice', opts:[
+     T('Κοντά στα άκρα, όπου το σχοινί είναι πιο απότομο', 1, 'Σωστά. Γι’ αυτό εκεί πέφτει περισσότερο βάρος ανά οριζόντιο μέτρο, και η καμπύλη γίνεται πιο απότομη από την παραβολή.'),
+     T('Κοντά στον πάτο', 0, 'Στον πάτο το σχοινί είναι σχεδόν οριζόντιο, άρα τα βαρίδια απέχουν οριζόντια όσο και πάνω στο σχοινί: όσο πιο αραιά γίνεται.'),
+     T('Είναι παντού το ίδιο', 0, 'Αυτό ισχύει για τη γέφυρα, όχι για την αλυσίδα.')],
+   help:['Σύγκρινε με τη λειτουργία «γέφυρα».', 'Πού είναι πιο απότομο το σχοινί;', 'Εκεί πυκνώνουν οριζόντια.'], sol:'Κοντά στα άκρα'},
+ g6:{lv:'Β', q:'Στην καρτέλα «Εξίσωση»: πόσο είναι το cosh(1); (τρία δεκαδικά)', type:'num', ans:1.5431, tol:.002, unit:'',
+   ok:'Σωστά: (e + 1/e)/2 ≈ 1,543.', fb:[[v=>Math.abs(v-.5403)<.002, 'Αυτό είναι το συν(1). Το cosh είναι άλλη συνάρτηση.']], no:'(e¹ + e⁻¹)/2.', help:['e ≈ 2,718.', '1/e ≈ 0,368.', '(2,718 + 0,368)/2.'], sol:'≈ 1,543'},
+ g7:{lv:'Β', q:'Για οποιοδήποτε x, πόσο είναι το cosh²x − sinh²x;', type:'num', ans:1, tol:.001, unit:'',
+   ok:'Σωστά: πάντα 1. Μοιάζει με το συν² + ημ² = 1, με ένα μείον. Γι’ αυτό λέγονται «υπερβολικές»: το (cosh t, sinh t) είναι πάνω στην υπερβολή x² − y² = 1.', fb:[], no:'Δοκίμασε με x = 1 στο εργαστήριο.', help:['Δοκίμασε x = 0: 1 − 0.', 'Δοκίμασε x = 1.', 'Πάντα το ίδιο.'], sol:'1'},
+
+ d1:{lv:'Β', q:'Πόσο είναι το y = a cosh(x/a) στο x = 0, για a = 3;', type:'num', ans:3, tol:.01, unit:'',
+   ok:'Σωστά: cosh0 = 1, άρα y = a = 3. Το a είναι το ύψος του χαμηλότερου σημείου.', fb:[[v=>Math.abs(v)<.01, 'cosh0 = (1 + 1)/2 = 1, όχι 0.']], no:'cosh0 = 1.', help:['e⁰ = 1.', 'cosh0 = 1.', '3 · 1.'], sol:'3'},
+ d2:{lv:'Μ', q:'Ποια είναι η παράγωγος της y = a cosh(x/a);', type:'choice', opts:[
+     T('y′ = sinh(x/a)', 1, 'Σωστά: a · sinh(x/a) · (1/a).'),
+     T('y′ = a sinh(x/a)', 0, 'Ξέχασες την παράγωγο του εσωτερικού, 1/a.'),
+     T('y′ = −sinh(x/a)', 0, 'Το μείον εμφανίζεται στο συν, όχι στο cosh: (e⁻ˣ)′ = −e⁻ˣ, και το − φεύγει στη διαφορά.')],
+   help:['(cosh u)′ = sinh u.', 'Κανόνας της αλυσίδας: u = x/a.', 'Πολλαπλασίασε με 1/a.'], sol:'sinh(x/a)'},
+ d3:{lv:'Μ', q:'Το μήκος της αλυσοειδούς από το 0 ως το x είναι s = a sinh(x/a). Πόσο είναι για a = 2, x = 2; (δύο δεκαδικά)', type:'num', ans:2.3504, tol:.01, unit:'',
+   ok:'Σωστά: 2 sinh(1) ≈ 2,35. Παρατήρησε: s/a = sinh(1) = y′.', fb:[[v=>Math.abs(v-1.18)<.01, 'Αυτό είναι το sinh(1). Πολλαπλασίασε με a = 2.']], no:'s = a sinh(x/a).', help:['sinh(1) ≈ 1,1752.', 'Επί a = 2.', '2,35.'], sol:'≈ 2,35'},
+ d4:{lv:'Ε', q:'Γιατί η κλίση της αλυσίδας στο P ισούται με s/a;', type:'choice', opts:[
+     T('Γιατί το κομμάτι μήκους s ισορροπεί: η κατακόρυφη συνιστώσα της τάσης στο P είναι το βάρος w s, η οριζόντια είναι H, και εφφ = w s / H = s / a', 1, 'Σωστά. Το a = H/w είναι ένα μήκος: όσο πιο τεντωμένη η αλυσίδα (μεγάλο H), τόσο μεγαλύτερο το a και πιο επίπεδη η καμπύλη.'),
+     T('Γιατί η κλίση είναι πάντα ίση με το μήκος', 0, 'Η κλίση είναι αδιάστατη· το μήκος έχει μονάδες. Χρειάζεται να διαιρεθεί με ένα μήκος, το a.'),
+     T('Γιατί η τάση είναι ίδια παντού', 0, 'Ίδια είναι μόνο η οριζόντια συνιστώσα.')],
+   help:['Σχεδίασε τις τρεις δυνάμεις στο κομμάτι.', 'Οριζόντια ισορροπία: H παντού.', 'Κατακόρυφη: T ημφ = w s.'], sol:'Ισορροπία: εφφ = ws/H'},
+ d5:{lv:'Μ', q:'Τι γωνία σχηματίζει το καλώδιο των λαμπακιών με την οριζόντια, στην κορυφή της κολόνας; (°, ακέραιος)', type:'num', ans:51.95, tol:1, unit:'°',
+   ok:'Σωστά: εφφ = sinh(5/4,70) ≈ 1,28, φ ≈ 52°.', fb:[[v=>Math.abs(v-45)<1, 'Η κλίση στα άκρα είναι sinh(L/a) ≈ 1,28, όχι 1.']], no:'εφφ = sinh(L/a) με L = 5, a ≈ 4,70.', help:['L/a ≈ 1,065.', 'sinh(1,065) ≈ 1,28.', 'τοξεφ(1,28).'], sol:'≈ 52°'},
+ d6:{lv:'Μ', q:'Το καλώδιο ζυγίζει w = 2 N ανά μέτρο. Πόση είναι η οριζόντια τάση H = a · w; (N, ένα δεκαδικό)', type:'num', ans:9.39, tol:.1, unit:'N',
+   ok:'Σωστά: H ≈ 4,70 · 2 ≈ 9,4 N. Μικρή, γιατί το καλώδιο κρέμεται αρκετά.', fb:[[v=>Math.abs(v-24)<.2, 'Αυτό είναι το συνολικό βάρος (12 m · 2 N). Το H = a · w.']], no:'H = a w.', help:['a ≈ 4,70.', 'w = 2.', '4,70 · 2.'], sol:'≈ 9,4 N'},
+
+ e1:{lv:'Μ', q:'Καλώδιο ρεύματος: L = 50 m (μισό άνοιγμα), a = 500 m. Πόσο είναι το βέλος a(cosh(L/a) − 1); (m, δύο δεκαδικά)', type:'num', ans:2.5021, tol:.01, unit:'m',
+   ok:'Σωστά: περίπου 2,50 m.', fb:[[v=>Math.abs(v-502.5)<1, 'Αφαίρεσε το a: το βέλος είναι a cosh(L/a) − a.']], no:'500 · (cosh(0,1) − 1).', help:['cosh(0,1) ≈ 1,005004.', '− 1 = 0,005004.', '· 500.'], sol:'≈ 2,50 m'},
+ e2:{lv:'Μ', q:'Με την προσέγγιση της παραβολής, το βέλος είναι L²/(2a). Πόσο δίνει; (m, δύο δεκαδικά)', type:'num', ans:2.5, tol:.01, unit:'m',
+   ok:'Σωστά: 2500/1000 = 2,50 m. Η διαφορά είναι 2 mm: για τεντωμένα καλώδια η παραβολή αρκεί, όπως είχε παρατηρήσει και ο Galileo.', fb:[], no:'50² / (2 · 500).', help:['50² = 2500.', '2 · 500 = 1000.', '2,5.'], sol:'2,50 m'},
+ e3:{lv:'Ε', q:'Μπορεί η αλυσοειδής να γραφτεί ως πολυωνυμική εξίσωση σε x και y (αλγεβρική καμπύλη);', type:'choice', opts:[
+     T('Όχι· περιέχει την εκθετική συνάρτηση, και ο Huygens έδειξε ότι δεν δίνεται από αλγεβρική εξίσωση', 1, 'Σωστά. Είναι υπερβατική καμπύλη, όπως η τετραγωνίζουσα του Ιππία.'),
+     T('Ναι, είναι η παραβολή y = x²/(2a) + a', 0, 'Αυτή είναι μόνο προσέγγιση για μικρά x.'),
+     T('Ναι, είναι υπερβολή', 0, 'Η υπερβολή είναι αλγεβρική (δεύτερου βαθμού). Το cosh συνδέεται με την υπερβολή, αλλά η καμπύλη y = cosh x δεν είναι υπερβολή.')],
+   help:['Υπάρχει eˣ στον τύπο;', 'Μπορεί το eˣ να γραφτεί με πολυώνυμα;', 'Όχι ακριβώς.'], sol:'Όχι, υπερβατική'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Μια αλυσίδα που κρέμεται ελεύθερα παίρνει σχήμα παραβολής.»','Λάθος','Παίρνει σχήμα αλυσοειδούς· η παραβολή είναι μόνο προσέγγιση.'],
+     ['«Η οριζόντια συνιστώσα της τάσης είναι ίδια σε όλη την αλυσίδα.»','Σωστή','Δεν υπάρχει άλλη οριζόντια δύναμη.'],
+     ['«Αναποδογυρισμένη, δίνει καμάρα που δουλεύει μόνο σε θλίψη.»','Σωστή','Η ιδέα του Hooke.'],
+     ['«Αν μακρύνουμε την αλυσίδα, το χαμηλότερο σημείο ανεβαίνει.»','Λάθος','Κατεβαίνει: με 13 m το βέλος γίνεται 3,69 m.']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {tr:'#f08c00', ky:'#4c6ef5', sk:'#2f9e44', eq:'#c92a2a'};
+const L = {tab:'tr', play:false,
+  tr:{L:5, S:12, par:true},
+  ky:{a:2, x:2},
+  sk:{n:10, bridge:false},
+  eq:{x:1, parts:true}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+const VIEWS = {tr:[-6.8, 6.8, 2.6], ky:[-5, 5, 3.5], sk:[-6.5, 6.5, -1.9], eq:[-3, 3, 1.6]};
+function vw(){ const v = VIEWS[L.tab]; const s = W / (v[1] - v[0]); return {x0:v[0], s:s, y0:v[2] - H / s / 2, sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- η αλυσοειδής --- */
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+const ch = x => (Math.exp(x) + Math.exp(-x)) / 2, sh = x => (Math.exp(x) - Math.exp(-x)) / 2;
+function solveA(Lh, S){ let lo = .01, hi = 1000; for(let i = 0; i < 200; i++){ const m = (lo + hi) / 2; if(2 * m * sh(Lh / m) > S) lo = m; else hi = m; } return lo; }
+function fpath(f, x0, x1, col, w, dash){ const p = []; for(let i = 0; i <= 300; i++){ const x = x0 + (x1 - x0) * i / 300; p.push([x, f(x)]); } path(p, col, w, dash); }
+/* --- Αλυσοειδής --- */
+function drawTr(){
+  const T = L.tr; if(T.S < 2 * T.L + .05) T.S = Math.round((2 * T.L + .1) * 10) / 10;
+  const Lh = T.L, a = solveA(Lh, T.S), sag = a * (ch(Lh / a) - 1), low = 5 - sag; grid(1);
+  g.fillStyle = 'rgba(134,142,150,.15)'; g.fillRect(0, SY(0), W, H - SY(0)); ln([-10, 0], [10, 0], '#495057', 2);
+  ln([-Lh, 0], [-Lh, 5], '#495057', 6); ln([Lh, 0], [Lh, 5], '#495057', 6);
+  const cat = x => low + a * (ch(x / a) - 1), par = x => low + sag * (x / Lh) * (x / Lh);
+  if(T.par) fpath(par, -Lh, Lh, '#7048e8', 2, [7, 5]);
+  fpath(cat, -Lh, Lh, '#343a40', 3);
+  for(let i = 1; i < 16; i++){ const x = -Lh + 2 * Lh * i / 16; dt([x, cat(x) - .12], ['#f03e3e', '#fab005', '#40c057', '#228be6'][i % 4], 4); }
+  ln([1.6, 0], [1.6, 1.75], '#868e96', 3); circ([1.6, 1.78], .12, '#868e96', 2, '#868e96'); g.fillStyle = '#868e96'; g.font = '11px "Segoe UI",sans-serif'; g.fillText('1,90 m', SX(1.8), SY(1.2));
+  dt([0, low], '#16213a', 4.5);
+  let md = 0; for(let i = 0; i <= 400; i++){ const x = -Lh + 2 * Lh * i / 400; md = Math.max(md, Math.abs(cat(x) - par(x))); }
+  const ang = Math.atan(sh(Lh / a)) / RAD;
+  let h = '<div>Κολόνες 5 m, άνοιγμα 2L = <b>' + fmt(2 * Lh, 1) + ' m</b> · καλώδιο <b>' + fmt(T.S, 1) + ' m</b></div><div>Λύση της 2a sinh(L/a) = μήκος: <b>a = ' + fmt(a, 3) + '</b></div>';
+  h += '<div class="big" style="color:' + AC.tr + '">βέλος ' + fmt(sag, 3) + ' m · χαμηλότερο σημείο σε ύψος ' + fmt(low, 2) + ' m</div>';
+  h += '<div>Γωνία στην κολόνα: ' + fmt(ang, 1) + '° · μέγιστη διαφορά από την παραβολή: ' + fmt(md, 3) + ' m</div>';
+  h += '<div style="color:var(--mut)">' + (low >= 1.9 ? 'Ένας άνθρωπος 1,90 m περνά από κάτω.' : low > 0 ? 'Ένας άνθρωπος 1,90 m πρέπει να σκύψει.' : 'Το καλώδιο ακουμπά στο έδαφος!') + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'y = a cosh(x/a)'; $('#labEq').style.color = AC.tr;
+}
+/* --- Κλίση και μήκος --- */
+function drawKy(){
+  const K = L.ky, a = K.a, x = K.x, f = t => a * ch(t / a), y = f(x), sl = sh(x / a), s = a * sh(x / a); grid(1);
+  fpath(f, -5, 5, 'rgba(76,110,245,.35)', 2);
+  const p = []; for(let i = 0; i <= 100; i++){ const t = x * i / 100; p.push([t, f(t)]); } path(p, AC.ky, 5);
+  ln([x - 3, y - 3 * sl], [x + 3, y + 3 * sl], '#e8590c', 1.6, [6, 4]);
+  const sg = x >= 0 ? 1 : -1;
+  const Q = [x - sg * a, y - Math.abs(s)];
+  if(Math.abs(x) > .05){ path([[x, y], Q, [x, Q[1]], [x, y]], '#2f9e44', 2); ln(Q, [x, Q[1]], '#2f9e44', 3); ln([x, Q[1]], [x, y], '#c2255c', 3); }
+  dt([0, a], '#16213a', 4, '', 0, 0); dt([x, y], '#e03131', 6.5, 'P', 8, -8);
+  let h = '<div>a = <b>' + fmt(a, 2) + '</b> · x = <b>' + fmt(x, 2) + '</b> · y = a cosh(x/a) = ' + fmt(y, 4) + '</div><div>Κλίση y′ = sinh(x/a) = <b>' + fmt(sl, 4) + '</b></div>';
+  h += '<div>Μήκος από το χαμηλότερο σημείο: s = a sinh(x/a) = <b>' + fmt(s, 4) + '</b> (μπλε)</div><div class="big" style="color:' + AC.ky + '">s / a = ' + fmt(s / a, 4) + ' = y′</div>';
+  h += '<div style="color:var(--mut)">Το πράσινο τρίγωνο έχει οριζόντια πλευρά a και κατακόρυφη |s|: η υποτείνουσά του είναι παράλληλη στην εφαπτομένη.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'y′ = s / a'; $('#labEq').style.color = AC.ky;
+}
+/* --- Φορτία --- */
+function drawSk(){
+  const S = L.sk, n = Math.round(S.n), Lh = 5, len = 12; grid(1);
+  ln([-6.5, 0], [6.5, 0], '#495057', 1.5); dt([-Lh, 0], '#16213a', 5); dt([Lh, 0], '#16213a', 5);
+  let pts = [], info = '';
+  if(S.bridge){ const D = 3; for(let i = 0; i <= n + 1; i++){ const x = -Lh + 2 * Lh * i / (n + 1); pts.push([x, -D * (1 - (x / Lh) * (x / Lh))]); }
+    fpath(x => -D * (1 - (x / Lh) * (x / Lh)), -Lh, Lh, '#7048e8', 2, [6, 4]);
+    pts.slice(1, -1).forEach(p => { ln([p[0], p[1]], [p[0], -6], 'rgba(73,80,87,.25)', 1); });
+    ln([-Lh, -3.3], [Lh, -3.3], '#868e96', 5); info = 'Γέφυρα: ίσα βάρη σε ίσες <b>οριζόντιες</b> αποστάσεις (' + fmt(2 * Lh / (n + 1), 2) + ' m). Οι κόμβοι πέφτουν σε <b>παραβολή</b> (μωβ).';
+  } else {
+    const l = len / (n + 1), shape = Hw => { const p = [[0, 0]]; for(let j = 0; j <= n; j++){ const t = (j - n / 2) / Hw, c = 1 / Math.sqrt(1 + t * t); const q = p[p.length - 1]; p.push([q[0] + l * c, q[1] + l * t * c]); } return p; };
+    let lo = .001, hi = 1000; for(let i = 0; i < 100; i++){ const m = (lo + hi) / 2, p = shape(m); if(p[p.length - 1][0] > 2 * Lh) hi = m; else lo = m; }
+    pts = shape(lo).map(p => [p[0] - Lh, p[1]]); const ymin = Math.min(...pts.map(p => p[1])), top = pts[pts.length - 1][1];
+    const a = solveA(Lh, len), sag = a * (ch(Lh / a) - 1); fpath(x => -sag + a * (ch(x / a) - 1), -Lh, Lh, '#f08c00', 2, [6, 4]);
+    const dx = []; for(let i = 1; i < pts.length; i++) dx.push(pts[i][0] - pts[i - 1][0]);
+    info = 'Αλυσίδα: ' + (n + 1) + ' ίσοι κρίκοι των ' + fmt(l, 2) + ' m, βάρη στους κόμβους. Οριζόντιες αποστάσεις από ' + fmt(Math.min(...dx), 2) + ' (στα άκρα) ως ' + fmt(Math.max(...dx), 2) + ' m (στη μέση). Η συνεχής αλυσοειδής (πορτοκαλί) έχει βέλος ' + fmt(sag, 2) + ' m, η αλυσίδα ' + fmt(top - ymin, 2) + ' m.';
+  }
+  path(pts, '#343a40', 2.4); pts.slice(1, -1).forEach(p => { dt(p, S.bridge ? '#7048e8' : AC.sk, 5); ln(p, [p[0], p[1] - .35], '#868e96', 1.5); });
+  let h = '<div>Πλήθος βαριδιών: <b>' + n + '</b> · άνοιγμα 10 m</div><div>' + info + '</div>';
+  h += '<div style="color:var(--mut)">Σε κάθε κόμβο: η οριζόντια τάση H είναι ίδια, η κατακόρυφη αλλάζει κατά ένα βάρος.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = S.bridge ? 'βάρος ανά οριζόντιο m → παραβολή' : 'βάρος ανά m σχοινιού → αλυσοειδής'; $('#labEq').style.color = AC.sk;
+}
+/* --- Εξίσωση --- */
+function drawEq(){
+  const E = L.eq, x = E.x; grid(1);
+  if(E.parts){ fpath(t => Math.exp(t) / 2, -3, 3, '#4c6ef5', 2, [6, 4]); fpath(t => Math.exp(-t) / 2, -3, 3, '#2f9e44', 2, [6, 4]); fpath(sh, -3, 3, '#adb5bd', 1.6, [2, 3]); }
+  fpath(ch, -3, 3, AC.eq, 3.2);
+  if(E.parts){ ln([x, 0], [x, Math.exp(x) / 2], 'rgba(76,110,245,.6)', 5); ln([x, Math.exp(x) / 2], [x, ch(x)], 'rgba(47,158,68,.6)', 5); }
+  dt([x, ch(x)], '#e03131', 6.5, 'P', 8, -8);
+  let h = '<div>x = <b>' + fmt(x, 2) + '</b></div><div style="color:#4c6ef5">eˣ/2 = ' + fmt(Math.exp(x) / 2, 4) + '</div><div style="color:#2f9e44">e⁻ˣ/2 = ' + fmt(Math.exp(-x) / 2, 4) + '</div>';
+  h += '<div class="big" style="color:' + AC.eq + '">cosh x = ' + fmt(ch(x), 4) + '</div><div>sinh x = ' + fmt(sh(x), 4) + ' · cosh²x − sinh²x = ' + fmt(ch(x) * ch(x) - sh(x) * sh(x), 6) + '</div>';
+  h += '<div style="color:var(--mut)">Το cosh x είναι το μέσο του κατακόρυφου τμήματος ανάμεσα στις eˣ και e⁻ˣ.</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'cosh x = (eˣ + e⁻ˣ)/2'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ ({tr:drawTr, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); }
+const CTL = {
+  tr:[['r', 'L', 'Μισό άνοιγμα L (m)', 1, 6, .5], ['r', 'S', 'Μήκος καλωδίου (m)', 2.2, 18, .1], ['c', 'par', 'Δείξε παραβολή με ίδια άκρα και πάτο'], ['b', 'S', '12 m', 12], ['b', 'S', '13 m', 13]],
+  ky:[['r', 'a', 'a', .5, 4, .1], ['r', 'x', 'x του σημείου P', -4, 4, .05]],
+  sk:[['r', 'n', 'Πλήθος βαριδιών', 3, 24, 1], ['c', 'bridge', 'Γέφυρα (ίσες οριζόντιες αποστάσεις)']],
+  eq:[['r', 'x', 'x', -2.5, 2.5, .05], ['c', 'parts', 'Δείξε eˣ/2, e⁻ˣ/2 και sinh x']]
+};
+const HINT = {tr:'Άλλαξε το μήκος του καλωδίου ή το άνοιγμα.', ky:'Σύρε στον καμβά για να μετακινήσεις το P.', sk:'Άλλαξε από αλυσίδα σε γέφυρα και σύγκρινε.', eq:'Σύρε στον καμβά για να αλλάξεις το x.'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['tr', '⛓ Αλυσοειδής'], ['ky', '📐 Κλίση και μήκος'], ['sk', '🌉 Φορτία'], ['eq', 'Εξίσωση']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  let dir = 1;
+  function step(){ if(!L.play) return;
+    if(L.tab === 'tr'){ L.tr.S = L.tr.S >= 3 * L.tr.L ? 2 * L.tr.L + .1 : Math.round((L.tr.S + .05) * 100) / 100; }
+    else if(L.tab === 'ky'){ L.ky.x += .03 * dir; if(Math.abs(L.ky.x) >= 4){ dir = -dir; L.ky.x = Math.max(-4, Math.min(4, L.ky.x)); } }
+    else if(L.tab === 'sk') L.sk.n = L.sk.n >= 24 ? 3 : L.sk.n + .1;
+    else { L.eq.x += .02 * dir; if(Math.abs(L.eq.x) >= 2.5){ dir = -dir; L.eq.x = Math.max(-2.5, Math.min(2.5, L.eq.x)); } }
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), 30); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'tr') L.tr.S = 2 * L.tr.L + .1; if(L.tab === 'ky') L.ky.x = 0; if(L.tab === 'sk') L.sk.n = 3; if(L.tab === 'eq') L.eq.x = 0; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  const pick = e => { const w = toW(e);
+    if(L.tab === 'ky') L.ky.x = Math.max(-4, Math.min(4, Math.round(w[0] * 20) / 20)); else if(L.tab === 'eq') L.eq.x = Math.max(-2.5, Math.min(2.5, Math.round(w[0] * 20) / 20)); else return;
+    syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { if(L.tab === 'tr' || L.tab === 'sk') return; drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault();
+    if(L.tab === 'tr') L.tr.S = Math.max(2 * L.tr.L + .1, Math.min(18, Math.round((L.tr.S + d * .1) * 10) / 10)); else if(L.tab === 'ky') L.ky.x = Math.max(-4, Math.min(4, L.ky.x + d * .05)); else if(L.tab === 'sk') L.sk.n = Math.max(3, Math.min(24, L.sk.n + d)); else L.eq.x = Math.max(-2.5, Math.min(2.5, L.eq.x + d * .05)); syncCtl(); draw(); });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['tr', {L:5, S:12, par:true}, 'Τα λαμπάκια: αλυσοειδής και παραβολή (διακεκομμένη)', ''], ['ky', {a:2, x:2}, 'Κλίση y′ = s/a', 'ky'], ['sk', {n:10, bridge:false}, 'Αλυσίδα με 11 κρίκους και η αλυσοειδής', 'sk'], ['eq', {x:1, parts:true}, 'cosh x ως μέσο των eˣ και e⁻ˣ', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('tr');
+})();
+
+/* ============ ΣΧΗΜΑΤΑ ΚΑΙ ΦΥΛΛΑ ΓΙΑ ΕΚΤΥΠΩΣΗ ============ */
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  const catP = (Lh, a, low, n) => { const p = []; for(let i = 0; i <= n; i++){ const x = -Lh + 2 * Lh * i / n; p.push([x, low + a * (ch(x / a) - 1)]); } return p; };
+  const parP = (Lh, sag, low, n) => { const p = []; for(let i = 0; i <= n; i++){ const x = -Lh + 2 * Lh * i / n; p.push([x, low + sag * (x / Lh) * (x / Lh)]); } return p; };
+  const a12 = solveA(5, 12), s12 = a12 * (ch(5 / a12) - 1);
+  // Πρόβλημα: η αυλή με τα λαμπάκια
+  let b = {x0:-6.3, x1:6.3, y0:-.4, y1:5.6}, m = mk(b, .62, .1), o = '<rect width="100%" height="100%" fill="#1b2541"/>';
+  o += lnS(m, [-6.3, 0], [6.3, 0], '#adb5bd', .06) + lnS(m, [-5, 0], [-5, 5], '#ced4da', .14) + lnS(m, [5, 0], [5, 5], '#ced4da', .14);
+  o += polyS(m, catP(5, a12, 5 - s12, 120), '#ced4da', .03);
+  const bulbs = ['#ff6b6b', '#ffd43b', '#69db7c', '#4dabf7'];
+  for(let i = 1; i < 20; i++){ const x = -5 + 10 * i / 20, y = 5 - s12 + a12 * (ch(x / a12) - 1) - .15; o += '<circle cx="' + m.X(x).toFixed(3) + '" cy="' + m.Y(y).toFixed(3) + '" r=".09" fill="' + bulbs[i % 4] + '"/>'; }
+  o += lnS(m, [2.2, 0], [2.2, 1.6], '#e9ecef', .05) + ciS(m, [2.2, 1.75], .15, '#e9ecef', .04) + tx(m.X(-5.9), m.Y(5.3), '10 m, καλώδιο 12 m', .26, 'fill="#e9ecef"');
+  $('.probFig').innerHTML = svgW(m, o, 'Τα λαμπάκια στην αυλή') + '<div class="cap">Δύο κολόνες 5 m, 10 m μακριά, και ένα καλώδιο 12 m με λαμπάκια. Πόσο χαμηλά θα κατέβει;</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  // Υ1: η αυλή σε κλίμακα 1 : 100
+  b = {x0:-6.2, x1:6.2, y0:-.8, y1:5.8}; m = mk(b, 1, .3); o = '';
+  for(let x = -6; x <= 6; x++) o += lnS(m, [x, 0], [x, 5.6], '#f1f3f5', .012);
+  for(let y = 0; y <= 5; y++) o += lnS(m, [-6.2, y], [6.2, y], '#f1f3f5', .012);
+  o += lnS(m, [-6.2, 0], [6.2, 0], '#222', .04) + lnS(m, [-5, 0], [-5, 5], '#495057', .12) + lnS(m, [5, 0], [5, 5], '#495057', .12);
+  o += polyS(m, parP(5, s12, 5 - s12, 200), '#7048e8', .03, '', '.2 .15') + polyS(m, catP(5, a12, 5 - s12, 200), '#f08c00', .05);
+  for(let y = 0; y <= 5; y++) o += tx(m.X(-5.95), m.Y(y) + .1, y + ' m', .22, 'fill="#555"');
+  o += tx(m.X(-4.6), m.Y(-.55), 'κλίμακα 1 : 100', .22, 'fill="#555"');
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (το πρότυπο).</b> Οι κολόνες (5 m) και το καλώδιο των 12 m (πορτοκαλί). Διακεκομμένη: παραβολή με τα ίδια άκρα και το ίδιο χαμηλότερο σημείο. Κλίμακα 1 : 100: κάθε cm στο χαρτί είναι 1 m στην αυλή.</div>';
+  // Υ2: η αλυσίδα μπροστά στο πλέγμα (cm)
+  b = {x0:-6.5, x1:6.5, y0:-5.4, y1:.8}; m = mk(b, 1, .3); o = '';
+  for(let x = -6.5; x <= 6.5 + 1e-9; x += .5) o += lnS(m, [x, -5.4], [x, .8], Math.abs(x - Math.round(x)) < 1e-9 ? '#ced4da' : '#eef1f4', .012);
+  for(let y = -5.4; y <= .8 + 1e-9; y += .5) o += lnS(m, [-6.5, y], [6.5, y], Math.abs(y - Math.round(y)) < 1e-9 ? '#ced4da' : '#eef1f4', .012);
+  o += polyS(m, parP(5, s12, -s12, 200), '#7048e8', .025, '', '.2 .15') + polyS(m, catP(5, a12, -s12, 200), '#f08c00', .04);
+  [[-5, 0], [5, 0], [3, 0]].forEach((p, i) => { o += '<circle cx="' + m.X(p[0]) + '" cy="' + m.Y(p[1]) + '" r=".12" fill="' + (i < 2 ? '#c92a2a' : 'none') + '" stroke="#c92a2a" stroke-width=".04"/>'; });
+  o += tx(m.X(3) - .5, m.Y(0) - .25, 'άνοιγμα 8', .22, 'fill="#c92a2a"');
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2 (η αλυσίδα).</b> Πλέγμα ανά 0,5 cm. Σημεία στερέωσης στο (−5, 0) και (5, 0)· το κενό κυκλάκι στο (3, 0) είναι για άνοιγμα 8 cm. Πορτοκαλί: αλυσοειδής για αλυσίδα 12 cm. Μωβ διακεκομμένη: παραβολή με τα ίδια άκρα και το ίδιο χαμηλότερο σημείο.</div>';
+  // Υ3: συνδετήρες (cm)
+  const a19 = solveA(8, 19.2), s19 = a19 * (ch(8 / a19) - 1);
+  b = {x0:-8.6, x1:8.6, y0:-6, y1:.8}; m = mk(b, 1, .3); o = '';
+  for(let x = -6; x <= 6; x += 2) o += lnS(m, [x, .6], [x, -5.8], '#adb5bd', .015, '.15 .1');
+  o += polyS(m, parP(8, s19, -s19, 200), '#7048e8', .035) + polyS(m, catP(8, a19, -s19, 200), '#f08c00', .035, '', '.25 .12');
+  o += '<circle cx="' + m.X(-8) + '" cy="' + m.Y(0) + '" r=".12" fill="#c92a2a"/><circle cx="' + m.X(8) + '" cy="' + m.Y(0) + '" r=".12" fill="#c92a2a"/>';
+  o += tx(m.X(-8.4), m.Y(-5.6), 'μωβ: παραβολή (γέφυρα) · πορτοκαλί: αλυσοειδής (αλυσίδα)', .24, 'fill="#555"');
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (γέφυρα ή αλυσίδα).</b> Σημεία στερέωσης σε απόσταση 16 cm, σπάγκος 19,2 cm. Κατακόρυφες γραμμές ανά 2 cm για τη «γέφυρα». Οι δύο καμπύλες έχουν το ίδιο βέλος, για σύγκριση.</div>';
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">⛓ Αλυσίδα</span>', con:'ky', t:'Η ισορροπία ενός κομματιού αλυσίδας', hint:'Κόψε νοερά ένα κομμάτι, βάλε τις δυνάμεις, γράψε ισορροπία στις δύο διευθύνσεις, και διαίρεσε.', s:[
+    ['Κόβουμε νοερά το κομμάτι από το χαμηλότερο σημείο ως ένα σημείο P, μήκους s.', 'Το κομμάτι.'],
+    ['Στο χαμηλότερο σημείο η τάση είναι οριζόντια, μέτρου H.', 'Η τάση στον πάτο.'],
+    ['Στο P η τάση T έχει τη διεύθυνση της εφαπτομένης, με γωνία φ ως προς την οριζόντια.', 'Η τάση στο P.'],
+    ['Οριζόντια ισορροπία: T συνφ = H.', 'Οριζόντια.'],
+    ['Κατακόρυφη ισορροπία: T ημφ = w s, το βάρος του κομματιού.', 'Κατακόρυφη.'],
+    ['Διαιρώντας: εφφ = w s / H, δηλαδή y′ = s / a, με a = H / w.', 'Ο νόμος της κλίσης.']]},
+  eq:{tag:'<span class="tag ast">Εξίσωση</span>', con:'', t:'Γιατί η y = a cosh(x/a) ικανοποιεί το y′ = s/a', hint:'Παράγωγος, μετά η ταυτότητα cosh² − sinh² = 1, μετά το μήκος, και σύγκριση.', s:[
+    ['Η παράγωγος είναι y′ = sinh(x/a).', 'Η κλίση.'],
+    ['Άρα 1 + y′² = 1 + sinh²(x/a) = cosh²(x/a).', 'Η ταυτότητα.'],
+    ['Το μήκος από το 0 ως το x είναι s = ∫ √(1 + y′²) dt = ∫ cosh(t/a) dt.', 'Ο τύπος του μήκους.'],
+    ['Υπολογίζοντας, s = a sinh(x/a).', 'Το ολοκλήρωμα.'],
+    ['Άρα s / a = sinh(x/a) = y′.', 'Η σύγκριση.'],
+    ['Επιπλέον y(0) = a και y′(0) = 0: στο x = 0 είναι ο πάτος της αλυσίδας.', 'Ο πάτος.']]},
+  sk:{tag:'<span class="tag sk">🌉 Γέφυρα</span>', con:'sk', t:'Γιατί το καλώδιο της γέφυρας είναι παραβολή', hint:'Το βάρος εδώ μετριέται οριζόντια. Γράψε την κλίση και ολοκλήρωσε.', s:[
+    ['Το κατάστρωμα έχει βάρος q ανά οριζόντιο μέτρο· το βάρος του καλωδίου είναι αμελητέο.', 'Το φορτίο.'],
+    ['Το κομμάτι του καλωδίου από το χαμηλότερο σημείο ως το x κρατά βάρος q x.', 'Το βάρος του κομματιού.'],
+    ['Η οριζόντια τάση H είναι ίδια σε όλο το καλώδιο.', 'Οριζόντια ισορροπία.'],
+    ['Από την κατακόρυφη ισορροπία: y′ = q x / H.', 'Η κλίση.'],
+    ['Ολοκληρώνοντας: y = q x² / (2H) + c, δηλαδή παραβολή.', 'Η παραβολή.'],
+    ['Στην αλυσίδα το βάρος είναι ανά μέτρο μήκους (w s, όχι q x), γι’ αυτό προκύπτει η αλυσοειδής.', 'Η διαφορά.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  ky:[
+    ['Είναι η αλυσίδα που κρέμεται παραβολή;', [['οχι', 'δεν', 'αλυσοειδ', 'cosh']], 'Σωστά: είναι η αλυσοειδής, y = a cosh(x/a). Μοιάζει με παραβολή, αλλά δεν είναι.', 'Κρέμασε την αλυσίδα μπροστά στο Υ2. Ποια γραμμή ακολουθεί;'],
+    ['Πού διαφέρει περισσότερο η αλυσοειδής από την παραβολή με τα ίδια άκρα και τον ίδιο πάτο;', [['μεση', 'ωμο', 'αναμεσα', '2,5', '2.5']], 'Ακριβώς: στα «ώμους», περίπου στη μέση ανάμεσα στον πάτο και στα άκρα.', 'Σύγκρινε τις δύο καμπύλες στο x = 0, στο x = 2,5 και στο x = 5.'],
+    ['Αν μακρύνουμε την αλυσίδα, ο πάτος ανεβαίνει ή κατεβαίνει;', [['κατεβ', 'χαμηλ']], 'Σωστά: κατεβαίνει.', 'Δοκίμασε στο εργαστήριο με μήκος 12 και 13.']
+  ],
+  sk:[
+    ['Ποια συνιστώσα της τάσης είναι ίδια σε όλη την αλυσίδα;', [['οριζοντ']], 'Σωστά: η οριζόντια, H.', 'Ποιες δυνάμεις δρουν στην αλυσίδα; Υπάρχει κάποια οριζόντια εκτός από την τάση;'],
+    ['Γιατί το καλώδιο μιας γέφυρας παίρνει σχήμα παραβολής;', [['οριζοντ', 'καταστρωμ', 'ομοιομορφ']], 'Ακριβώς: γιατί το βάρος (του καταστρώματος) είναι ομοιόμορφο κατά την οριζόντια διεύθυνση.', 'Σε τι διαφέρει η κατανομή του βάρους στη γέφυρα και στην αλυσίδα;'],
+    ['Γιατί η αναποδογυρισμένη αλυσίδα είναι καλή καμάρα;', [['θλιψ', 'συμπιε', 'καμψ']], 'Σωστά: δουλεύει μόνο σε θλίψη, χωρίς κάμψη.', 'Η αλυσίδα μόνο τραβιέται. Τι γίνεται όταν την αναποδογυρίσεις;']
+  ],
+  eq:[
+    ['Πώς ορίζεται το cosh x;', [['e^x', 'eˣ', 'εκθετ', 'e']], 'Σωστά: cosh x = (eˣ + e⁻ˣ)/2.', 'Είναι ο μέσος όρος δύο εκθετικών.'],
+    ['Ποια είναι η παράγωγος της y = a cosh(x/a);', [['sinh']], 'Ακριβώς: y′ = sinh(x/a).', 'Θυμήσου τον κανόνα της αλυσίδας και ότι (cosh)′ = sinh.'],
+    ['Τι σημαίνει το a στην εξίσωση;', [['ακτιν', 'H/w', 'h/w', 'ταση', 'υψος', 'πατ']], 'Σωστά: a = H/w· είναι και το ύψος του πάτου πάνω από το «έδαφος» της εξίσωσης. Όσο μεγαλύτερο, τόσο πιο τεντωμένη η αλυσίδα.', 'Δες την καρτέλα «Κλίση και μήκος»: τι αλλάζει όταν μεγαλώνεις το a;']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Γ΄ Λυκείου που μελετά την αλυσοειδή y = a cosh(x/a), με αφορμή ένα καλώδιο με λαμπάκια μήκους 12 m ανάμεσα σε δύο κολόνες ύψους 5 m που απέχουν 10 m.\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω το επιχείρημα που έγραψα για το πόσο χαμηλά θα κρεμαστούν τα λαμπάκια και γιατί δεν είναι παραβολή. Μην το ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΤο επιχείρημά μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «μια αλυσίδα που κρέμεται είναι ακριβώς παραβολή»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που λύνει με διχοτόμηση την 2a·sinh(5/a) = 12 και υπολογίζει το βέλος a(cosh(5/a) − 1), και πες μου τι τιμές να περιμένω. Αν ο έλεγχος δεν συμφωνεί με αυτό που είπες, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Ιστορία', 'Ρώτησέ με τρεις ερωτήσεις για την ιστορία της αλυσοειδούς (Galileo, Jungius, Hooke, Huygens, Bernoulli). Μετά από κάθε απάντησή μου, πες μου αν είναι ακριβής και πού μπορώ να το επιβεβαιώσω σε αξιόπιστη πηγή.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>

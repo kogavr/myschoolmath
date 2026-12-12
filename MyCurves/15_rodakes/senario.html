@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ρόδακες: το λουλούδι της αυλής</title>
+<style>
+:root{
+  --ink:#16213a; --mut:#5b6679; --line:#d6dde6; --bg:#f3f6f4; --card:#fff;
+  --nav:#862e9c; --park:#d6336c;
+  --kyk:#1971c2; --ell:#2f9e44; --par:#d9480f; --hyp:#7048e8; --sk:#1971c2; --ky:#2b8a3e; --ast:#c92a2a;
+  --ok:#2b8a3e; --bad:#c92a2a; --hint:#e67700;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--nav);margin:1.4em 0 .5em}
+h1{font-size:2.1rem;margin:0} h2{font-size:1.55rem;border-bottom:3px solid var(--park);padding-bottom:.2em}
+h3{font-size:1.2rem} h4{font-size:1.02rem;margin:1em 0 .3em}
+a{color:#0b5cad}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--nav);color:#fff;padding:26px 0 18px}
+header.top h1{color:#fff}
+header.top .sub{color:#cfe3ee;margin:.3em 0 0}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+nav.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:5px;padding-bottom:6px}
+nav.bar a{text-decoration:none;font-size:.92rem;color:var(--nav);padding:3px 4px;border-bottom:2px solid transparent}
+nav.bar a:hover{border-bottom-color:var(--park)}
+nav.bar .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #9fb0bf;background:#fff;color:var(--nav);border-radius:8px;padding:5px 12px;font-size:.9rem}
+button:hover{background:#eef4f8}
+button.pri{background:var(--park);border-color:var(--park);color:#fff}
+button.pri:hover{background:#871a3f}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 26px;margin:26px 0}
+.box{border-left:5px solid var(--park);background:#fdf2ea;padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.warn{border-color:var(--hint);background:#fff4e0}
+.box.ai{border-color:var(--hyp);background:#f1ecff}
+.box.kyk{border-color:var(--kyk);background:#e7f1fb}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eaf0f4;color:var(--nav)}
+td.c,th.c{text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+code,pre,.mono{font-family:Consolas,"Courier New",monospace}
+pre{background:#101c2c;color:#e8f0f8;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5;margin:8px 0;white-space:pre-wrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cols2,.cols3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;color:#fff}
+.tag.sk{background:var(--sk)} .tag.ky{background:var(--ky)} .tag.ast{background:var(--ast)} .tag.kyk{background:var(--kyk)} .tag.ell{background:var(--ell)} .tag.par{background:var(--par)} .tag.hyp{background:var(--hyp)}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+.lv.B{background:#2b8a3e}.lv.M{background:#e67700}.lv.E{background:#c92a2a}
+.legend span{margin-right:14px;white-space:nowrap}
+.act{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0;background:#fcfdfd}
+.act>h3{margin-top:.7em}
+.act.sk{border-top:5px solid var(--sk)} .act.ky{border-top:5px solid var(--ky)} .act.ast{border-top:5px solid var(--ast)} .act.kyk{border-top:5px solid var(--kyk)} .act.ell{border-top:5px solid var(--ell)} .act.par{border-top:5px solid var(--par)} .act.hyp{border-top:5px solid var(--hyp)} .act.gen{border-top:5px solid var(--park)} .act.ai{border-top:5px solid var(--hyp)}
+.phase{display:inline-block;font-size:.8rem;background:var(--nav);color:#fff;border-radius:6px;padding:1px 9px;margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qt{flex:1}
+.qa{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input[type=text]{width:130px;padding:5px 8px;border:1px solid #9fb0bf;border-radius:7px;font:inherit}
+.opts label{display:block;padding:3px 0;cursor:pointer}
+.fbk{flex-basis:100%;margin-top:4px;padding:7px 11px;border-radius:8px;display:none;font-size:.94rem}
+.fbk.show{display:block}
+.fbk.ok{background:#e3f6e8;border:1px solid #8fd19e;color:#14532d}
+.fbk.no{background:#fdeaea;border:1px solid #f0a8a8;color:#7a1414}
+.fbk.hl{background:#fff3d9;border:1px solid #f1c76d;color:#6b4300}
+.helps{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+.helps .h{background:#fff3d9;border:1px dashed #e0a526;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.lines{display:none}
+.onlyprint{display:none}
+.wsProb{display:none}
+.conHide{display:none!important}
+.conbar{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.conb{padding:3px 9px;font-size:.84rem;border-width:2px}
+.conb[data-c=sk]{border-color:var(--sk)} .conb[data-c=ky]{border-color:var(--ky)} .conb[data-c=kyk]{border-color:var(--kyk)} .conb[data-c=ell]{border-color:var(--ell)} .conb[data-c=par]{border-color:var(--par)} .conb[data-c=hyp]{border-color:var(--hyp)}
+.conb[aria-pressed=true][data-c=sk]{background:var(--sk);color:#fff} .conb[aria-pressed=true][data-c=ky]{background:var(--ky);color:#fff} .conb[aria-pressed=true][data-c=kyk]{background:var(--kyk);color:#fff} .conb[aria-pressed=true][data-c=ell]{background:var(--ell);color:#fff} .conb[aria-pressed=true][data-c=par]{background:var(--par);color:#fff} .conb[aria-pressed=true][data-c=hyp]{background:var(--hyp);color:#fff}
+.conb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.ord{border:1px solid var(--line);border-radius:10px;padding:8px 14px 12px;margin:12px 0;background:#fff}
+.ord ol{list-style:none;margin:8px 0;padding:0}
+.ord li{display:flex;align-items:center;gap:8px;border:1px solid #c7d2dc;border-radius:8px;padding:6px 8px;margin:5px 0;background:#f8fafc;cursor:grab;touch-action:none}
+.ord li.dragging{opacity:.45} .ord li.over{border-color:#1971c2;box-shadow:0 0 0 2px #a5d8ff}
+.ord li.good{background:#e3f6e8;border-color:#8fd19e} .ord li.bad{background:#fdeaea;border-color:#f0a8a8} .ord li.lock{background:#e7f1fb;border-color:#74c0fc}
+.ord li .nr{font-weight:700;min-width:1.6em;color:var(--nav)} .ord li .tx{flex:1}
+.ord li button{padding:1px 7px;font-size:.8rem}
+.lines i{display:block;border-bottom:1px solid #777;height:24px}
+.ws-tab{width:100%;text-align:center}
+.ws-tab td{height:28px}
+.lab{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.lab .tabs{display:flex;flex-wrap:wrap;background:#eaf0f4}
+.lab .tabs button{border:0;border-radius:0;background:transparent;padding:9px 16px;border-bottom:4px solid transparent;font-weight:600}
+.lab .tabs button[aria-selected=true]{background:#fff;border-bottom-color:currentColor}
+.lab .body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);gap:14px;padding:12px}
+@media(max-width:860px){.lab .body{grid-template-columns:1fr}}
+canvas.cv{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;touch-action:none;display:block}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-top:8px}
+.ctl input[type=range]{width:100%}
+.ctl .chk label{justify-content:flex-start;align-items:center;gap:7px;margin-top:4px}
+.readout{background:#f3f6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:.93rem}
+.readout b{font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem}
+.eqn{font-size:1.25rem;text-align:center;padding:6px;margin:8px 0;background:#f6f9fb;border-radius:8px}
+.prog{height:8px;background:#e1e8ee;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--park);width:0;transition:width .3s}
+.sheet{margin:18px 0;text-align:center}
+.sheet svg{max-width:100%;height:auto;border:1px dashed #b9c4cf}
+.sheet .cap{font-size:.9rem;color:var(--mut)}
+.blur{filter:blur(7px);user-select:none;transition:filter .25s}
+.blur.off{filter:none;user-select:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:10px 0;background:#fbfcfd}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--nav)}
+.promptbox{position:relative}
+.promptbox button{position:absolute;right:8px;top:8px;font-size:.8rem;padding:2px 9px}
+textarea.free{width:100%;min-height:78px;border:1px solid #9fb0bf;border-radius:8px;padding:8px;font:inherit}
+.soc .step{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.soc .reply{margin-top:6px;padding:7px 11px;border-radius:8px;background:#f1ecff;border:1px solid #cfc2fb;display:none}
+.soc .reply.show{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
+.pb{break-before:page}
+/* ---------- ΕΚΤΥΠΩΣΗ ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  header.top{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
+  header.top h1{color:#000;font-size:20pt} header.top .sub{color:#333}
+  .chip{background:none;color:#000;border:1px solid #666}
+  nav.bar,.noprint,.lab,.qa,.helps,.soc .reply,button,.ctl,.sheet .noprint{display:none!important}
+  .lines{display:block;margin-top:6px}
+  .ord ol{display:none!important}
+  .onlyprint{display:block}
+  section.part{border:0;padding:0;margin:0;background:none;break-before:page}
+  section.part.first{break-before:auto}
+  .act,.q,.box,table,pre,.sheet{break-inside:avoid}
+  h2{break-after:avoid} h3,h4{break-after:avoid}
+  .blur{filter:blur(7px)!important} .blur.off,body.print-all .blur{filter:none!important}
+  details.fold{border:0;padding:0} details.fold>summary{display:none}
+  details.fold[open],details.fold{display:block}
+  .sheet{break-before:page;margin:0}
+  .sheet svg{border:0}
+  pre{background:#f1f1f1;color:#000;border:1px solid #bbb}
+  a{color:#000;text-decoration:none}
+  textarea.free{border:0;min-height:0;height:0;padding:0}
+  .soc .step{border:1px solid #999}
+  body.print-ws main>section:not(#worksheet),body.print-ws header.top .meta,body.print-ws footer{display:none!important}
+  body.print-ws #worksheet{break-before:auto}
+  body.print-ws .wsProb{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Ρόδακες: το λουλούδι της αυλής</h1>
+    <p class="sub">Διδακτικό σενάριο για τη Β΄ και τη Γ΄ Λυκείου. Ένα σχοινί δεμένο σε έναν πάσσαλο, μια κιμωλία και ένας πίνακας τιμών ζωγραφίζουν στην αυλή ένα λουλούδι: τον ρόδακα r = a συν(kθ). Πόσα πέταλα βγάζει κάθε k, και γιατί;</p>
+    <div class="meta">
+      <span class="chip">Β΄–Γ΄ Λυκείου</span><span class="chip">5 διδακτικές ώρες</span>
+      <span class="chip">Πολικές συντεταγμένες · Τριγωνομετρία · Ιστορία</span><span class="chip">Χειραπτικά · Ψηφιακά · ΤΝ</span>
+      <span class="chip">Ένα αρχείο, λειτουργεί χωρίς σύνδεση</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Περιεχόμενα">
+  <div class="wrap">
+    <a href="../index.html" style="font-weight:700">⌂ Αρχική</a>
+    <a href="#problem">Το πρόβλημα</a>
+    <a href="#guide">Οδηγός</a>
+    <a href="#worksheet">Φύλλο εργασίας</a>
+    <a href="#lab">Εργαστήριο</a>
+    <a href="#ordAct">Σειρά βημάτων</a>
+    <a href="#ai">ΤΝ</a>
+    <a href="#answers">Απαντήσεις</a>
+    <a href="#appA">Παρ. Α</a><a href="#appB">Β</a><a href="#appC">Γ</a><a href="#appD">Δ</a>
+    <i style="flex-basis:100%;height:0"></i>
+    <span class="conbar" role="group" aria-label="Ποιοι τρόποι κατασκευής εμφανίζονται"><span style="font-size:.85rem;color:var(--mut)">Δείξε:</span>
+      <button type="button" class="conb" data-c="ky" aria-pressed="true">🧵 Σχοινί</button><button type="button" class="conb" data-c="sk" aria-pressed="true">⚙ Βραχίονες</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
+    <span class="sp"></span>
+    <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== ΤΟ ΠΡΟΒΛΗΜΑ ====================== -->
+<section class="part first" id="problem">
+  <h2>Το πρόβλημα: ένα πέταλο για κάθε τάξη</h2>
+  <div class="probText">
+  <p>Για τη γιορτή της άνοιξης, το μαθητικό συμβούλιο θέλει να ζωγραφίσει στην αυλή ένα μεγάλο λουλούδι, με ένα πέταλο για κάθε τμήμα. Κάθε τμήμα θα βάψει το δικό του πέταλο με το χρώμα του. Το σχολείο έχει πέντε τμήματα.</p>
+  <p>Η Ειρήνη προτείνει έναν τρόπο από το βιβλίο της: ένας πάσσαλος στο κέντρο O, ένα σχοινί με σημάδια ανά μέτρο, και μια κιμωλία. Σε κάθε κατεύθυνση θ, το σχοινί τεντώνεται σε μήκος r = 4 συν(5θ) μέτρα και η κιμωλία σημειώνει το σημείο. «Κι όταν το r βγαίνει αρνητικό;» ρωτά ο Γιάννης.</p>
+  <ol>
+    <li>Πώς βγαίνουν πέντε πέταλα από τον τύπο; Τι κάνουμε με τα αρνητικά r;</li>
+    <li>Του χρόνου τα τμήματα θα είναι έξι. Αρκεί να αλλάξουμε το 5 σε 6;</li>
+    <li>Πόση επιφάνεια έχει κάθε πέταλο; Πόση μπογιά θα χρειαστεί;</li>
+  </ol>
+  <p>Τα λουλούδια r = a συν(kθ) λέγονται <b>ρόδακες</b>. Το όνομα το έδωσε ο Guido Grandi, ο ίδιος που μελέτησε τη «Μάγισσα» της Agnesi.</p>
+  </div>
+  <div class="probFig"></div>
+</section>
+
+<!-- ====================== ΟΔΗΓΟΣ ====================== -->
+<section class="part" id="guide">
+  <h2>1. Οδηγός εκπαιδευτικού</h2>
+  <h3>1.1 Με μια ματιά</h3>
+  <table>
+    <tr><th style="width:26%">Τάξη και διάρκεια</th><td>Β΄ ή Γ΄ Λυκείου, πέντε διδακτικές ώρες των 45΄. Αξιοποιεί τις πολικές συντεταγμένες, την περιοδικότητα του συνημιτόνου, τους τύπους μετατροπής γινομένου σε άθροισμα, και για το εμβαδόν τον τύπο ½ ∫ r² dθ (Γ΄ Λυκείου) ή μια εποπτική προσέγγιση με κυκλικούς τομείς.</td></tr>
+    <tr><th>Η ιδέα</th><td>Ένα πρόβλημα σχεδίασης στην αυλή φέρνει τις πολικές συντεταγμένες στο προσκήνιο. Οι μαθητές σχεδιάζουν ρόδακες σημείο προς σημείο, σαν να κρατούσαν σχοινί, ή ως άθροισμα δύο βραχιόνων που γυρίζουν αντίθετα. Ανακαλύπτουν τον κανόνα «k πέταλα για περιττό k, 2k για άρτιο», το νόημα του αρνητικού r, και ότι έξι πέταλα δεν βγαίνουν με ακέραιο k. Στο τέλος υπολογίζουν το εμβαδόν κάθε πετάλου, πa²/(4k).</td></tr>
+    <tr><th>Οργάνωση</th><td>Ομάδες των τριών ή τεσσάρων, με έναν υπολογιστή ή tablet. Μισές ομάδες μπορούν να ξεκινήσουν από το σχοινί και μισές από τους βραχίονες.</td></tr>
+    <tr><th>Υλικά (κιτ ομάδας)</th><td>Χάρακας, μοιρογνωμόνιο, κομπιουτεράκι, χρωματιστά μολύβια, τα φύλλα Υ1–Υ3. Για την αυλή: πάσσαλος ή βαρίδι, σχοινί 5 m με σημάδια, κιμωλίες.</td></tr>
+    <tr><th>Ψηφιακά</th><td>Το «Ψηφιακό εργαστήριο» με τέσσερις καρτέλες (Ρόδακας, Σημείο-σημείο, Βραχίονες, Εμβαδόν), το GeoGebra (Παράρτημα Δ) και, προαιρετικά, ένας βοηθός ΤΝ.</td></tr>
+  </table>
+  <h3>1.2 Στόχοι</h3>
+  <p>Στο τέλος του σεναρίου οι μαθητές μπορούν:</p>
+  <ul>
+    <li>να σχεδιάζουν πολική καμπύλη από πίνακα τιμών και να ερμηνεύουν το αρνητικό r ως σημείο στην αντίθετη κατεύθυνση·</li>
+    <li>να προβλέπουν τον αριθμό των πετάλων: k για περιττό k, 2k για άρτιο, και για k = p/q ανάλογα με τα p, q·</li>
+    <li>να μετατρέπουν σε παραμετρικές εξισώσεις x = a συν(kθ) συνθ, y = a συν(kθ) ημθ και να γράφουν τον ρόδακα ως άθροισμα δύο περιστροφών·</li>
+    <li>να υπολογίζουν το εμβαδόν ενός πετάλου, πa²/(4k), και του λουλουδιού·</li>
+    <li>να διηγούνται την ιστορία της καμπύλης και να ελέγχουν επιχειρήματα, και με ΤΝ.</li>
+  </ul>
+  <h3>1.3 Προαπαιτούμενα</h3>
+  <p>Πολικές συντεταγμένες (x = r συνθ, y = r ημθ), η γραφική παράσταση του συν(kx) και η περίοδός της 2π/k, τύποι μετατροπής γινομένου σε άθροισμα, εμβαδόν κυκλικού τομέα ½ r² θ.</p>
+  <h3>1.4 Το παιδαγωγικό σκεπτικό</h3>
+  <div class="cols2">
+    <div class="box"><b>Ρεαλιστική Μαθηματική Εκπαίδευση (Freudenthal).</b> Το λουλούδι στην αυλή, με πάσσαλο και σχοινί, είναι μια πραγματική εργασία σχεδίασης. Η μετάφρασή της σε «μήκος σχοινιού για κάθε κατεύθυνση» είναι η οριζόντια μαθηματικοποίηση. Ο κανόνας των πετάλων, η απόδειξή του και το εμβαδόν είναι η κάθετη.</div>
+    <div class="box kyk"><b>Τρεις αναπαραστάσεις (Bruner).</b> <i>Ενεργητική:</i> το σχοινί στην αυλή, οι βραχίονες με χάρακα και μοιρογνωμόνιο. <i>Εικονική:</i> το πολικό πλέγμα, το πρότυπο, το γράφημα του συν(kθ) δίπλα στο λουλούδι. <i>Συμβολική:</i> r = a συν(kθ), k ή 2k, πa²/(4k).</div>
+  </div>
+  <div class="box"><b>Πρόβλεψη πριν από το σχέδιο.</b> «Για έξι τμήματα βάζουμε k = 6» μοιάζει αυτονόητο. Το σχέδιο δίνει δώδεκα πέταλα, και αυτή η έκπληξη κινεί την αναζήτηση του κανόνα.</div>
+  <h3>1.5 Πορεία του σεναρίου</h3>
+  <table>
+    <tr><th style="width:8%">Ώρα</th><th style="width:19%">Φάση</th><th>Τι γίνεται</th><th style="width:17%">Αναπαράσταση</th></tr>
+    <tr><td>1</td><td><b>Α. Το πρόβλημα</b><br>(25΄)</td><td>Ο πάσσαλος και το σχοινί. Το αρνητικό r. Πρόβλεψη για τα πέταλα. Το πρότυπο (Υ1).</td><td>Ενεργητική → εικονική</td></tr>
+    <tr><td>1–2</td><td><b>Β. Με τα χέρια</b><br>(45΄)</td><td>Σημεία με πίνακα τιμών στο πολικό πλέγμα (Υ2) ή με δύο βραχίονες (Υ3). Τα έξι τμήματα. Η συμμετρία.</td><td>Ενεργητική</td></tr>
+    <tr><td>2–3</td><td><b>Γ. Ψηφιακό εργαστήριο</b><br>(30΄)</td><td>Ρόδακες με k = p/q, σημείο-σημείο με θετικά και αρνητικά r, οι βραχίονες, το εμβαδόν.</td><td>Εικονική (δυναμική)</td></tr>
+    <tr><td>3–4</td><td><b>Δ. Από το σχήμα στον τύπο</b><br>(45΄)</td><td>Παραμετρικές εξισώσεις, απόδειξη του κανόνα των πετάλων, το άθροισμα δύο περιστροφών, το εμβαδόν. Σειρά βημάτων.</td><td>Συμβολική</td></tr>
+    <tr><td>4–5</td><td><b>Ε. Εφαρμογές</b><br>(30΄)</td><td>Μπογιά για το λουλούδι, βολβοί σε ένα παρτέρι, τι γίνεται για άρρητο k.</td><td>Και οι τρεις</td></tr>
+    <tr><td>5</td><td><b>ΣΤ–Ζ. Επιχειρήματα, ΤΝ, αναστοχασμός</b><br>(45΄)</td><td>Επιχείρημα προς το μαθητικό συμβούλιο, έλεγχος με τον Σωκρατικό οδηγό ή με ΤΝ, κριτική σε επιχείρημα «γραμμένο από ΤΝ», αυτοαξιολόγηση.</td><td>Συμβολική και λεκτική</td></tr>
+  </table>
+  <div class="box kyk"><b>Σχοινί ή βραχίονες;</b> Τα κουμπιά «🧵 Σχοινί» και «⚙ Βραχίονες» στη γραμμή πλοήγησης κλείνουν τη διαδρομή που δεν δουλεύετε, σε όλη τη σελίδα. Το πρόβλημα, το πρότυπο, ο κανόνας των πετάλων, οι εξισώσεις και η ΤΝ μένουν πάντα ορατά. Η εκτύπωση περιλαμβάνει μόνο ό,τι είναι ανοιχτό.</div>
+  <h3>1.6 Κλιμακωτή υποστήριξη</h3>
+  <p>Κάθε ερώτηση έχει δείκτη επιπέδου <span class="lv B">Β</span> <span class="lv M">Μ</span> <span class="lv E">Ε</span> και τρία επίπεδα βοήθειας: 1 · ερώτηση που στρέφει την προσοχή, 2 · υπόδειξη (εργαλείο, τύπος, πίνακας), 3 · το πρώτο βήμα ή λυμένο παράδειγμα.</p>
+  <h3>1.7 Διαμορφωτική αξιολόγηση</h3>
+  <ul>
+    <li><b>Άμεση ανατροφοδότηση</b> σε κάθε ερώτηση, με μηνύματα για το πιο συνηθισμένο λάθος.</li>
+    <li><b>Σημεία ελέγχου.</b> Μετά τη φάση Α: «Πού σημειώνεις το σημείο όταν r = −2;» Μετά τη φάση Β: «Γιατί το k = 3 δίνει τρία πέταλα και όχι έξι;» Μετά τη φάση Δ: «Πόσο πλάτος (σε μοίρες) έχει ένα πέταλο;»</li>
+    <li><b>Σειρά βημάτων απόδειξης</b> με έλεγχο και κλείδωμα βημάτων ως βοήθεια.</li>
+    <li><b>Αυτοαξιολόγηση και εισιτήριο εξόδου.</b></li>
+  </ul>
+  <h3>1.8 Η ΤΝ στο σενάριο</h3>
+  <p>Η ΤΝ δεν λύνει τις ασκήσεις: ρωτά, ελέγχει, βοηθά στην αναθεώρηση. Υπάρχουν έτοιμα prompts και ένας Σωκρατικός οδηγός χωρίς σύνδεση. Στο Μέρος ΣΤ οι μαθητές κρίνουν ένα επιχείρημα «γραμμένο από ΤΝ» με δύο σωστές και δύο λανθασμένες προτάσεις.</p>
+  <h3>1.9 Συνηθισμένα λάθη και παρανοήσεις</h3>
+  <table>
+    <tr><th style="width:36%">Λάθος</th><th>Πώς το αντιμετωπίζουμε</th></tr>
+    <tr><td>Αγνοούν τα σημεία με αρνητικό r («δεν υπάρχουν»).</td><td>Στο σχοινί: «γύρνα πίσω από τον πάσσαλο». Η καρτέλα «Σημείο-σημείο» τα δείχνει με άλλο χρώμα.</td></tr>
+    <tr><td>«Με k = 6 έχουμε έξι πέταλα.»</td><td>Το σχέδιο δίνει δώδεκα. Ο κανόνας: k για περιττό, 2k για άρτιο.</td></tr>
+    <tr><td>«Με k = 3 έχουμε έξι πέταλα, αφού στις 360° το συν(3θ) έχει έξι “καμπούρες”.»</td><td>Για περιττό k, οι αρνητικές καμπούρες ξαναζωγραφίζουν τα ίδια πέταλα. Ας χρωματίσουν με διαφορετικό χρώμα τις δύο μισές στροφές.</td></tr>
+    <tr><td>Κομπιουτεράκι σε ακτίνια ενώ οι γωνίες είναι σε μοίρες.</td><td>Έλεγχος: για θ = 0 το r πρέπει να είναι a, και για θ = 90°/k να είναι 0.</td></tr>
+    <tr><td>Το εμβαδόν του πετάλου ως «τρίγωνο» ή ως κομμάτι κύκλου ακτίνας a.</td><td>Με λεπτούς κυκλικούς τομείς: ½ r² Δθ. Το πέταλο είναι λίγο λιγότερο από το μισό του τομέα ακτίνας a.</td></tr>
+  </table>
+  <h3>1.10 Προετοιμασία</h3>
+  <ul>
+    <li>Εκτυπώστε το φύλλο εργασίας με τα φύλλα Υ1–Υ3, σε κλίμακα 100% (χωρίς «προσαρμογή στη σελίδα»).</li>
+    <li>Για την αυλή, ετοιμάστε ένα σχοινί με σημάδια ανά 50 cm και ένα μεγάλο «μοιρογνωμόνιο» από χαρτόνι ή κιμωλία ανά 10°.</li>
+    <li>Ελέγξτε ότι ανοίγει η σελίδα και κινούνται τα σχήματα του εργαστηρίου.</li>
+  </ul>
+</section>
+<!-- ====================== ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ ====================== -->
+<section class="part" id="worksheet">
+  <h2>2. Φύλλο εργασίας: το λουλούδι της αυλής</h2>
+  <p class="onlyprint">Ομάδα: ………………………… Ονόματα: ……………………………………………………………… Ημερομηνία: …………………</p>
+  <p class="legend"><span><b class="lv B">Β</b> βασικό</span><span><b class="lv M">Μ</b> μεσαίο</span><span><b class="lv E">Ε</b> πρόκληση</span><span>💡 Βοήθεια 1, 2, 3: ανοίγει όταν τη χρειάζεσαι.</span></p>
+  <div class="noprint"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" style="font-size:.88rem;color:var(--mut);margin:.2em 0 0">Απαντήσεις που ολοκληρώθηκαν: 0</p></div>
+
+  <h3><span class="phase">Μέρος Α</span><br>Το πρόβλημα</h3>
+  <p class="noprint">Το πρόβλημα βρίσκεται <a href="#problem">στην αρχή της σελίδας</a>. Ξαναδιάβασέ το και συνέχισε εδώ.</p>
+  <div class="wsProb"></div>
+  <div class="act gen">
+    <h3>Α1. Το σχοινί και η κιμωλία</h3>
+    <p>Το λουλούδι έχει τύπο r = 4 συν(5θ), με r σε μέτρα. Για κάθε κατεύθυνση θ (από τον άξονα Ox) τεντώνουμε το σχοινί σε μήκος r.</p>
+    <div data-q="m1"></div>
+    <div data-q="m2"></div>
+    <div data-q="m3"></div>
+    <div data-q="m4"></div>
+  </div>
+  <div class="act gen">
+    <h3>Α2. Πρόβλεψη και πρότυπο</h3>
+    <p>Γράψε την πρόβλεψή σου πριν από οτιδήποτε άλλο: πόσα πέταλα θα δώσει το r = 4 συν(6θ); …………</p>
+    <p><b>Το πρότυπο.</b> Στο φύλλο Υ1 είναι τυπωμένοι τέσσερις ρόδακες με a = 3,5 cm: k = 2, 3, 4, 5.</p>
+    <div data-q="m5"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Β -->
+  <h3 class="pb"><span class="phase">Μέρος Β</span><br>Ανακαλύπτω με τα χέρια μου</h3>
+  <div class="act ky">
+    <h3><span class="tag ky">🧵 Σχοινί</span>Β1. Σημείο προς σημείο στο πολικό πλέγμα</h3>
+    <p>Στο φύλλο Υ2 υπάρχουν δύο πολικά πλέγματα (κύκλοι ανά 1 cm, ακτίνες ανά 15°) και πίνακες τιμών για r = 4 συν(2θ) και r = 4 συν(3θ), σε cm.</p>
+    <ol>
+      <li>Συμπλήρωσε τους πίνακες με το κομπιουτεράκι (σε μοίρες).</li>
+      <li>Σημείωσε κάθε σημείο: πάνω στην ακτίνα θ αν r &gt; 0, πάνω στην αντίθετη ακτίνα (θ + 180°) αν r &lt; 0. Χρησιμοποίησε δύο χρώματα.</li>
+      <li>Ένωσε τα σημεία με τη σειρά. Μέτρα τα πέταλα.</li>
+    </ol>
+    <div data-q="c1"></div>
+    <div data-q="c2"></div>
+    <div data-q="c3"></div>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">⚙ Βραχίονες</span>Β2. Δύο βραχίονες που γυρίζουν αντίθετα</h3>
+    <p>Ο ρόδακας r = a συν(kθ) είναι το άκρο δύο βραχιόνων μήκους a/2: ο πρώτος ξεκινά από το O με γωνία (k + 1)θ, ο δεύτερος από το άκρο του πρώτου με γωνία −(k − 1)θ. Στο φύλλο Υ3 υπάρχει πίνακας για k = 3 και a = 8 cm (βραχίονες 4 cm).</p>
+    <ol>
+      <li>Για κάθε θ του πίνακα, χάραξε τον πρώτο βραχίονα (4 cm, γωνία 4θ) από το O.</li>
+      <li>Από το άκρο του χάραξε τον δεύτερο (4 cm, γωνία −2θ). Σημείωσε το άκρο.</li>
+      <li>Ένωσε τα άκρα. Τι σχήμα βγαίνει;</li>
+    </ol>
+    <div data-q="n1"></div>
+    <div data-q="n2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β3. Έξι τμήματα</h3>
+    <div data-q="k1"></div>
+    <div data-q="k2"></div>
+  </div>
+  <div class="act gen">
+    <h3>Β4. Συμμετρία</h3>
+    <div data-q="f1"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Γ -->
+  <h3 class="pb"><span class="phase">Μέρος Γ</span><br>Ψηφιακό εργαστήριο</h3>
+  <div class="lab noprint" id="lab" aria-label="Ψηφιακό εργαστήριο των ροδάκων">
+    <div class="tabs" role="tablist" id="labTabs"></div>
+    <div class="body">
+      <div>
+        <canvas class="cv" id="cv" width="600" height="480" tabindex="0" aria-label="Εργαστήριο των ροδάκων"></canvas>
+        <p style="font-size:.85rem;color:var(--mut);margin:.3em 0 0" id="labHint"></p>
+      </div>
+      <div class="ctl">
+        <div id="labCtl"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <button type="button" id="bPlay">▶ Κίνηση</button>
+          <button type="button" id="bClr">Από την αρχή</button>
+          <button type="button" id="bReset">Αρχικές τιμές</button>
+        </div>
+        <div class="readout" id="labRead"></div>
+        <div class="eqn" id="labEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="onlyprint" id="labFigs"></div>
+  <div class="act gen">
+    <h3>Γ1–Γ3. Ρόδακες με κάθε k</h3>
+    <div data-q="g1"></div>
+    <div data-q="g2"></div>
+    <div data-q="g3"></div>
+  </div>
+  <div class="act ky">
+    <h3><span class="tag ky">🧵 Σχοινί</span>Γ4. Θετικά και αρνητικά r</h3>
+    <div data-q="g4"></div>
+    <table class="ws-tab"><tr><th>k</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td>πέταλα</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+  </div>
+  <div class="act sk">
+    <h3><span class="tag sk">⚙ Βραχίονες</span>Γ5. Οι βραχίονες σε κίνηση</h3>
+    <div data-q="g5"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Εμβαδόν</span>Γ6–Γ7. Πόση μπογιά;</h3>
+    <div data-q="g6"></div>
+    <div data-q="g7"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Δ -->
+  <h3 class="pb"><span class="phase">Μέρος Δ</span><br>Από το σχήμα στον τύπο</h3>
+  <div class="act ast">
+    <h3><span class="tag ast">Εξίσωση</span>Δ1. Από τις πολικές στις καρτεσιανές</h3>
+    <p>Με x = r συνθ και y = r ημθ, ο ρόδακας γράφεται παραμετρικά:</p>
+    <div class="eqn">x = a συν(kθ) συνθ, &nbsp; y = a συν(kθ) ημθ</div>
+    <div data-q="d1"></div>
+    <div data-q="d2"></div>
+    <div data-q="d3"></div>
+  </div>
+  <div class="act gen">
+    <h3>Δ2. Δύο περιστροφές και το εμβαδόν <span class="lv E">Ε</span></h3>
+    <p>Από τους τύπους γινομένου σε άθροισμα: x = (a/2)[συν((k + 1)θ) + συν((k − 1)θ)], y = (a/2)[ημ((k + 1)θ) − ημ((k − 1)θ)]. Αυτό είναι το άθροισμα των δύο βραχιόνων.</p>
+    <p>Ένα πέταλο απλώνεται από θ = −90°/k ως θ = 90°/k. Το εμβαδόν του, με λεπτούς κυκλικούς τομείς ½ r² dθ, είναι ½ ∫ a² συν²(kθ) dθ = πa²/(4k).</p>
+    <div data-q="d4"></div>
+    <div data-q="d5"></div>
+    <div data-q="d6"></div>
+  </div>
+  <div class="act gen" id="ordAct">
+    <h3>Δ3. Βάλε σε σειρά τα βήματα των αποδείξεων <span class="lv M">Μ</span></h3>
+    <p>Βάλε τα ανακατεμένα βήματα στη σωστή σειρά: σύρε τα με το ποντίκι ή το δάχτυλο, ή χρησιμοποίησε τα κουμπιά ▲ ▼. Μετά πάτησε «Έλεγχος».</p>
+    <div class="onlyprint"><p>Γράψε κάτω από κάθε απόδειξη τη σωστή σειρά των γραμμάτων.</p></div>
+    <div class="ord" data-ord="ky" data-con="ky"></div>
+    <div class="ord" data-ord="eq"></div>
+    <div class="ord" data-ord="sk" data-con="sk"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ε -->
+  <h3 class="pb"><span class="phase">Μέρος Ε</span><br>Εφαρμογές</h3>
+  <div class="act gen">
+    <h3>Ε1. Μπογιά και βολβοί</h3>
+    <div data-q="e1"></div>
+    <div data-q="e2"></div>
+  </div>
+  <div class="act ast">
+    <h3><span class="tag ast">Πέρα από τα ακέραια</span>Ε2. Ένα λουλούδι που δεν κλείνει <span class="lv E">Ε</span></h3>
+    <div data-q="e3"></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ ΣΤ -->
+  <h3 class="pb" id="ai"><span class="phase">Μέρος ΣΤ</span><br>Επιχειρήματα και Τεχνητή Νοημοσύνη</h3>
+  <div class="act ai">
+    <h3>ΣΤ1. Γράψε το δικό σου επιχείρημα <span class="lv M">Μ</span></h3>
+    <p>Εξήγησε σε 3 ή 4 προτάσεις στο μαθητικό συμβούλιο πώς ζωγραφίζεται το λουλούδι με τα πέντε πέταλα, τι κάνουμε με τα αρνητικά r, και τι θα κάνουν του χρόνου με τα έξι τμήματα. Γράψε πρώτα εσύ.</p>
+    <textarea class="free noprint" aria-label="Το επιχείρημά μου"></textarea>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ2. Έλεγξε το επιχείρημά σου</h3>
+    <div class="cols2">
+      <div class="box ai"><b>Α. Με τον Σωκρατικό οδηγό της σελίδας</b> (χωρίς ΤΝ και χωρίς σύνδεση).</div>
+      <div class="box ai"><b>Β. Με βοηθό ΤΝ</b>: επικολλάς ένα από τα prompts και το επιχείρημά σου. Ελέγχεις κάθε ισχυρισμό με έναν αριθμό.</div>
+    </div>
+    <h4>Σωκρατικός οδηγός (χωρίς ΤΝ)</h4>
+    <div class="soc noprint" id="soc">
+      <p>Διάλεξε θέμα: <select id="socSel" aria-label="Θέμα για τον οδηγό"><option value="ky">Το σχοινί και τα αρνητικά r</option><option value="sk">Πόσα πέταλα;</option><option value="eq">Εξισώσεις και εμβαδόν</option></select>
+      <span style="font-size:.85rem;color:var(--mut)"> Ο οδηγός δεν είναι ΤΝ: οι ερωτήσεις είναι προκαθορισμένες.</span></p>
+      <div id="socSteps"></div>
+    </div>
+    <h4>Prompts για βοηθό ΤΝ</h4>
+    <div id="prompts"></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ3. Βρες το λάθος στο επιχείρημα της ΤΝ <span class="lv E">Ε</span></h3>
+    <div class="box ai">«Ο ρόδακας r = a συν(4θ) έχει οκτώ πέταλα. Ο ρόδακας r = a συν(3θ) έχει έξι πέταλα. Για περιττό k, το συνολικό εμβαδόν είναι πa²/4, όποιο κι αν είναι το k. Όταν το r βγαίνει αρνητικό, δεν σημειώνουμε σημείο.»</div>
+    <div data-q="s1"></div>
+    <div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="act ai">
+    <h3>ΣΤ4. Αναθεώρησε</h3>
+    <p>Ξαναγράψε το επιχείρημα της ΣΤ1 με όσα έμαθες από τον έλεγχο. Ποιος έλεγχος στηρίζει κάθε ισχυρισμό σου;</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ΜΕΡΟΣ Ζ -->
+  <h3 class="pb"><span class="phase">Μέρος Ζ</span><br>Αναστοχασμός και αυτοαξιολόγηση</h3>
+  <p>Ξαναδές την πρόβλεψή σου στο Α2 για το k = 6. Τι άλλαξε;</p>
+  <div class="lines"><i></i><i></i></div>
+  <table class="ws-tab">
+    <tr><th>Μπορώ να…</th><th class="c">🟢 Μόνος/η</th><th class="c">🟡 Με λίγη βοήθεια</th><th class="c">🔴 Όχι ακόμα</th></tr>
+    <tr><td>σχεδιάσω πολική καμπύλη από πίνακα τιμών, και με αρνητικά r</td><td></td><td></td><td></td></tr>
+    <tr><td>προβλέψω τον αριθμό των πετάλων από το k</td><td></td><td></td><td></td></tr>
+    <tr><td>γράψω τον ρόδακα σε παραμετρική μορφή</td><td></td><td></td><td></td></tr>
+    <tr><td>εξηγήσω τον ρόδακα ως άθροισμα δύο περιστροφών</td><td></td><td></td><td></td></tr>
+    <tr><td>υπολογίσω το εμβαδόν ενός πετάλου</td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Εισιτήριο εξόδου.</b> Γράψε σε μία πρόταση το πιο σημαντικό που κράτησες, και σε μία πρόταση μια ερώτηση που σου έμεινε.</p>
+  <div class="lines"><i></i><i></i></div>
+
+  <div class="sheet" id="sheetY1"></div>
+  <div class="sheet" id="sheetY2" data-con="ky"></div>
+  <div class="sheet" id="sheetY3" data-con="sk"></div>
+</section>
+<!-- ====================== ΑΠΑΝΤΗΣΕΙΣ ====================== -->
+<section class="part" id="answers">
+  <h2>3. Απαντήσεις και λύσεις</h2>
+  <p class="noprint"><button id="bAns" class="pri" type="button" aria-expanded="false">👁 Εμφάνιση απαντήσεων</button></p>
+  <div id="ansBody" class="blur">
+    <h3>3.1 Μέρη Α και Β</h3>
+    <ul>
+      <li><b>Α1.</b> Για θ = 12°: r = 4 συν60° = 2 m. Το r μηδενίζεται πρώτη φορά στις 18°. Για θ = 36°: r = −4, και το σημείο σημειώνεται 4 m προς την κατεύθυνση 216°.</li>
+      <li><b>Α2.</b> Το k = 5 δίνει 5 πέταλα. Η πρόβλεψη «k = 6 δίνει 6» είναι λάθος: δίνει 12.</li>
+      <li data-con="ky"><b>Β1.</b> Πίνακας για r = 4 συν(2θ): 0° → 4, 15° → 3,46, 30° → 2, 45° → 0, 60° → −2, 75° → −3,46, 90° → −4, και επαναλαμβάνεται συμμετρικά. Τέσσερα πέταλα. Για r = 4 συν(3θ): 0° → 4, 15° → 2,83, 30° → 0, 45° → −2,83, 60° → −4, 75° → −2,83, 90° → 0, 105° → 2,83, 120° → 4, … Τρία πέταλα, άνοιγμα 60° το καθένα. Για περιττό k τα αρνητικά r ξαναζωγραφίζουν τα ίδια πέταλα.</li>
+      <li data-con="sk"><b>Β2.</b> Για θ = 30° ο πρώτος βραχίονας έχει γωνία 120°. Με k = 1 ο δεύτερος μένει σταθερός και το άκρο γράφει κύκλο ακτίνας a/2 = 2.</li>
+      <li><b>Β3.</b> Με ακέραιο k δεν βγαίνουν έξι πέταλα (1, 3, 5, … ή 4, 8, 12, …). Οκτώ πέταλα δίνει το k = 4. Για έξι τμήματα: k = 6 (12 πέταλα, δύο απέναντι για κάθε τμήμα) ή k = 3/2 (6 επικαλυπτόμενα πέταλα).</li>
+      <li><b>Β4.</b> Συμμετρία ως προς τον άξονα x, γιατί συν(−kθ) = συν(kθ).</li>
+    </ul>
+    <h3>3.2 Μέρος Γ</h3>
+    <ul>
+      <li><b>Γ1–Γ3.</b> k = 7: 7 πέταλα. k = 1/2: κλείνει στις 720°. k = 3/2: 6 πέταλα.</li>
+      <li data-con="ky"><b>Γ4.</b> k = 4, a = 4, θ = 45°: r = −4. Πέταλα για k = 1, …, 6: 1, 4, 3, 8, 5, 12.</li>
+      <li data-con="sk"><b>Γ5.</b> k = 5: ο δεύτερος βραχίονας γυρίζει 4 φορές (ο πρώτος 6).</li>
+      <li><b>Γ6–Γ7.</b> a = 4, k = 3: πέταλο 16π/12 ≈ 4,19. a = 4, k = 2: λουλούδι 8π ≈ 25,13.</li>
+    </ul>
+    <h3>3.3 Μέρος Δ</h3>
+    <p>Το (2 ; 30°) έχει x = 2 συν30° ≈ 1,73. Παραμετρικά: x = a συν(kθ) συνθ, y = a συν(kθ) ημθ. Ο r = 6 συνθ είναι ο κύκλος (x − 3)² + y² = 9, ακτίνας 3. Η ταυτότητα συν(kθ) συνθ = ½[συν((k + 1)θ) + συν((k − 1)θ)] δίνει τους δύο βραχίονες. Πέταλο για a = 2, k = 2: π/2 ≈ 1,57. Για άρτιο k το λουλούδι είναι πa²/2, δηλαδή 50% του κύκλου ακτίνας a· για περιττό k είναι πa²/4, το 25%.</p>
+    <h4>Δ3. Η σωστή σειρά των βημάτων</h4>
+    <div id="ansOrd"></div>
+    <h3>3.4 Μέρος Ε</h3>
+    <ul>
+      <li><b>Ε1.</b> Λουλούδι αυλής: πa²/4 = 4π ≈ 12,57 m², περίπου 2,51 m² ανά τμήμα. Παρτέρι a = 3, k = 4: 9π/16 ≈ 1,77 m² ανά πέταλο, περίπου 44 βολβοί με 25 ανά m².</li>
+      <li><b>Ε2.</b> Για άρρητο k η καμπύλη δεν κλείνει ποτέ· τα πέταλα είναι άπειρα και γεμίζουν τον δίσκο.</li>
+    </ul>
+    <h3>3.5 Μέρος ΣΤ</h3>
+    <ul>
+      <li><b>ΣΤ1.</b> Ένα καλό επιχείρημα: δένουμε το σχοινί στον πάσσαλο και, για κάθε κατεύθυνση θ ανά λίγες μοίρες, το τεντώνουμε σε μήκος r = 4 συν(5θ). Όταν το r βγαίνει αρνητικό, τεντώνουμε το σχοινί προς την αντίθετη κατεύθυνση, θ + 180°· αυτά τα σημεία πέφτουν πάνω στα ίδια πέντε πέταλα, γιατί το 5 είναι περιττό. Για έξι τμήματα δεν αρκεί να βάλουμε 6, γιατί άρτιο k δίνει 2k = 12 πέταλα· μπορεί κάθε τμήμα να βάψει δύο απέναντι πέταλα. Κάθε πέταλο θέλει περίπου 2,5 m² μπογιάς.</li>
+      <li><b>ΣΤ3.</b> 1η πρόταση: σωστή. 2η: λάθος (3 πέταλα). 3η: σωστή. 4η: λάθος (αντίθετη κατεύθυνση).</li>
+    </ul>
+    <h3>3.6 Οι απαντήσεις των ερωτήσεων της οθόνης</h3>
+    <div id="ansTable"></div>
+  </div>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Α ====================== -->
+<section class="part" id="appA">
+  <h2>Παράρτημα Α. Διαφοροποίηση και επεκτάσεις</h2>
+  <h3>Α.1 Υποστήριξη</h3>
+  <ul>
+    <li><b>Έτοιμος πίνακας.</b> Δίνουμε τις τιμές του r και οι μαθητές μόνο τις σημειώνουν, με δύο χρώματα.</li>
+    <li><b>Μία διαδρομή.</b> Μια ομάδα μπορεί να κάνει μόνο το σχοινί (κουμπί «🧵 Σχοινί»).</li>
+    <li><b>Σκονάκι.</b> x = r συνθ, y = r ημθ · (−r, θ) = (r, θ + 180°) · περίοδος του συν(kθ): 360°/k · συνA συνB = ½[συν(A + B) + συν(A − B)].</li>
+  </ul>
+  <h3>Α.2 Εμβάθυνση</h3>
+  <ul>
+    <li><b>Ο κανόνας για k = p/q.</b> Αν τα p, q είναι πρώτα μεταξύ τους, ο ρόδακας έχει p πέταλα όταν τα p, q είναι και τα δύο περιττά, και 2p όταν ένα από αυτά είναι άρτιο. Δοκιμάστε στο εργαστήριο και διατυπώστε μια αιτιολόγηση.</li>
+    <li><b>Ρόδακες και κυκλοειδείς καμπύλες.</b> Οι βραχίονες δείχνουν ότι ο ρόδακας είναι τροχιά ενός σημείου πάνω σε κύκλο που κυλά. Για k &gt; 1 είναι υποκυκλοειδής, για k &lt; 1 επικυκλοειδής. Συνδέστε με τα σενάρια της δελτοειδούς και της νεφροειδούς.</li>
+    <li><b>Καρτεσιανή μορφή.</b> Για k = 2: (x² + y²)³ = a²(x² − y²)². Αποδείξτε την.</li>
+    <li><b>Maurer roses.</b> Ενώστε με ευθύγραμμα τμήματα τα σημεία του ρόδακα για θ = 0°, d°, 2d°, … (π.χ. d = 71°). Προκύπτουν εντυπωσιακά σχέδια.</li>
+  </ul>
+  <h3>Α.3 Ιδέες για εργασία</h3>
+  <ul>
+    <li>Σχεδιάστε πραγματικά το λουλούδι στην αυλή με σχοινί και κιμωλία.</li>
+    <li>Ψάξτε ρόδακες σε ροζέτες, σε μοτίβα κεντημάτων και στην αρχιτεκτονική.</li>
+    <li>Φτιάξτε σε Scratch ή Python έναν «σπιρογράφο» με δύο βραχίονες.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Β ====================== -->
+<section class="part" id="appB">
+  <h2>Παράρτημα Β. Διασυνδέσεις με άλλα αντικείμενα, με τη ζωή και με άλλα πεδία</h2>
+  <table>
+    <tr><th style="width:22%">Πεδίο</th><th>Σύνδεση με τους ρόδακες</th></tr>
+    <tr><td><b>Καθημερινή ζωή</b></td><td>Σχέδια σε αυλές και πλατείες, ροζέτες, λογότυπα, παρτέρια, διακοσμητικά μοτίβα.</td></tr>
+    <tr><td><b>Τέχνη</b></td><td>Συμμετρικά σχέδια, κεντήματα, ψηφιδωτά· τα Maurer roses ως ψηφιακή τέχνη.</td></tr>
+    <tr><td><b>Φυσική</b></td><td>Σύνθεση δύο περιστροφών, κυκλικές κινήσεις με αντίθετη φορά, πολικά διαγράμματα ακτινοβολίας κεραιών.</td></tr>
+    <tr><td><b>Μαθηματικά</b></td><td>Πολικές συντεταγμένες, περιοδικότητα, τύποι γινομένου σε άθροισμα, ολοκλήρωμα εμβαδού σε πολικές, ρητοί και άρρητοι αριθμοί.</td></tr>
+    <tr><td><b>Ιστορία</b></td><td>Ο Guido Grandi, το Πανεπιστήμιο της Πίζας, η Maria Gaetana Agnesi.</td></tr>
+  </table>
+  <h3>Β.1 Python</h3>
+  <pre>import math
+
+def petals(p, q):
+    g = math.gcd(p, q); p, q = p // g, q // g
+    return p if (p * q) % 2 else 2 * p
+
+for k in range(1, 9):
+    print(k, petals(k, 1))           # 1, 4, 3, 8, 5, 12, 7, 16
+print(petals(3, 2), petals(1, 2), petals(5, 3))
+
+# Εμβαδόν πετάλου με λεπτούς κυκλικούς τομείς
+a, k, N = 4, 3, 100000
+w = math.pi / k
+s = sum(0.5 * (a * math.cos(k * (-w/2 + w*(i + 0.5)/N)))**2 * (w/N) for i in range(N))
+print(s, math.pi * a * a / (4 * k))  # ≈ 4,18879
+
+# Οι δύο βραχίονες δίνουν το ίδιο σημείο
+for deg in (10, 47, 133):
+    t = math.radians(deg)
+    r = a * math.cos(k * t)
+    P = (r * math.cos(t), r * math.sin(t))
+    Q = (a/2 * (math.cos((k+1)*t) + math.cos((k-1)*t)), a/2 * (math.sin((k+1)*t) - math.sin((k-1)*t)))
+    print(round(math.dist(P, Q), 12))   # 0</pre>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Γ ====================== -->
+<section class="part" id="appC">
+  <h2>Παράρτημα Γ. Ιστορικά στοιχεία</h2>
+  <table>
+    <tr><th style="width:22%">Πρόσωπο / εποχή</th><th>Τι έγινε</th></tr>
+    <tr><td><b>Guido Grandi</b><br>1671–1742</td><td>Μοναχός και καθηγητής στο Πανεπιστήμιο της Πίζας (φιλοσοφίας από το 1700, μαθηματικών από το 1714). Ανάμεσα στο 1723 και το 1728 μελετά τις καμπύλες και τις ονομάζει «rhodonea», επειδή μοιάζουν με τριαντάφυλλα.</td></tr>
+    <tr><td><b>Grandi και Agnesi</b></td><td>Ο Grandi μελέτησε επίσης την καμπύλη που αργότερα έγινε γνωστή ως «Μάγισσα» της Agnesi.</td></tr>
+    <tr><td><b>Ο κανόνας των πετάλων</b></td><td>Για ακέραιο k τα πέταλα είναι k (περιττό) ή 2k (άρτιο). Για άρρητο k τα πέταλα είναι άπειρα. Κάθε πέταλο έχει εμβαδόν πa²/(4k).</td></tr>
+  </table>
+  <h4>Δραστηριότητες με την ιστορία</h4>
+  <ul>
+    <li>Γιατί οι μαθηματικοί του 18ου αιώνα έδιναν ονόματα λουλουδιών και ζώων στις καμπύλες τους;</li>
+    <li>Βρείτε άλλες καμπύλες που ονόμασε ή μελέτησε ο Grandi.</li>
+  </ul>
+</section>
+
+<!-- ====================== ΠΑΡΑΡΤΗΜΑ Δ ====================== -->
+<section class="part" id="appD">
+  <h2>Παράρτημα Δ. Κατασκευές στο GeoGebra</h2>
+  <div class="box warn"><b>Σημείωση.</b> Οι εντολές ελέγχθηκαν αριθμητικά, όχι μέσα στο ίδιο το GeoGebra. Αν κάποια εντολή δεν γίνει δεκτή, χρησιμοποιήστε τα αντίστοιχα εργαλεία από το μενού.</div>
+  <h3>Ο ρόδακας</h3>
+  <pre>a = 4
+p = Slider(1, 9, 1)
+q = Slider(1, 6, 1)
+k = p / q
+Curve(a cos(k t) cos(t), a cos(k t) sin(t), t, 0, 2π q)</pre>
+  <p>Το διάστημα ως 2πq αρκεί πάντα για να κλείσει η καμπύλη.</p>
+  <div data-con="ky">
+  <h3><span class="tag ky">🧵 Σχοινί</span></h3>
+  <pre>m = Slider(1, 6, 1)
+Sequence((a cos(m θ); θ), θ, 0°, 360°, 15°)</pre>
+  <p>Το (r; θ) είναι σημείο σε πολικές συντεταγμένες· το GeoGebra δέχεται και αρνητικό r.</p>
+  </div>
+  <div data-con="sk">
+  <h3><span class="tag sk">⚙ Βραχίονες</span></h3>
+  <pre>n = Slider(1, 7, 1)
+θ = Slider(0, 2π, 0.01)
+A_1 = (a/2 cos((n + 1) θ), a/2 sin((n + 1) θ))
+P = A_1 + (a/2 cos((n - 1) θ), -a/2 sin((n - 1) θ))
+Segment((0, 0), A_1)
+Segment(A_1, P)
+SetTrace(P, true)</pre>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Ρόδακες: το λουλούδι της αυλής · διδακτικό σενάριο · λειτουργεί τοπικά, χωρίς σύνδεση και μπορεί να εκτυπωθεί σε PDF.</footer>
+<script>
+'use strict';
+/* ============ βοηθητικά ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = (x, d) => { d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); };
+const num = x => { let s = (Math.round(x * 100) / 100).toString().replace('.', ','); return s.replace('-', '−'); };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const frac = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const COL = {circle:'#1971c2', ellipse:'#2f9e44', parabola:'#d9480f', hyperbola:'#7048e8'};
+const NAMES = {circle:'Κύκλος', ellipse:'Έλλειψη', parabola:'Παραβολή', hyperbola:'Υπερβολή'};
+
+/* ============ ΤΡΑΠΕΖΑ ΕΡΩΤΗΣΕΩΝ ============ */
+const T = (t, ok, fb) => ({t:t, ok:!!ok, fb:fb || ''});
+const QS = {
+ m1:{lv:'Β', q:'Για θ = 12°, πόσα μέτρα σχοινί τεντώνουμε (r = 4 συν(5θ));', type:'num', ans:2, tol:.01, unit:'m',
+   ok:'Σωστά: 5 · 12° = 60°, r = 4 · συν60° = 2 m.', fb:[[v=>Math.abs(v-3.91)<.02, 'Πήρες συν12°. Πρώτα πολλαπλασίασε: 5θ = 60°.']], no:'r = 4 · συν(5 · 12°).', help:['5 · 12° = 60°.', 'συν60° = 0,5.', '4 · 0,5.'], sol:'2 m'},
+ m2:{lv:'Β', q:'Για ποια πρώτη θετική γωνία θ μηδενίζεται το r (το σχοινί γίνεται μηδέν); (°)', type:'num', ans:18, tol:.01, unit:'°',
+   ok:'Σωστά: 5θ = 90°, θ = 18°. Εκεί τελειώνει το πρώτο μισό πέταλο.', fb:[[v=>Math.abs(v-90)<.01, 'Αυτή είναι η γωνία 5θ. Το θ είναι το ένα πέμπτο της.']], no:'συν(5θ) = 0 για 5θ = 90°.', help:['Πότε μηδενίζεται το συνημίτονο;', 'Στις 90°.', '5θ = 90°.'], sol:'18°'},
+ m3:{lv:'Μ', q:'Για θ = 36°, πόσο βγαίνει το r;', type:'num', ans:-4, tol:.01, unit:'m',
+   ok:'Σωστά: r = 4 συν180° = −4. Αρνητικό!', fb:[[v=>Math.abs(v-4)<.01, 'συν180° = −1, όχι 1.']], no:'5 · 36° = 180°.', help:['5θ = 180°.', 'συν180° = −1.', '4 · (−1).'], sol:'−4'},
+ m4:{lv:'Μ', q:'Τι κάνουμε όταν το r βγαίνει αρνητικό, π.χ. r = −4 στην κατεύθυνση 36°;', type:'choice', opts:[
+     T('Τεντώνουμε το σχοινί 4 m προς την αντίθετη κατεύθυνση, 36° + 180° = 216°', 1, 'Σωστά: το (−4, 36°) είναι το ίδιο σημείο με το (4, 216°). Έτσι σχηματίζονται τα πέταλα της «πίσω» πλευράς.'),
+     T('Δεν σημειώνουμε τίποτα, αφού μήκος αρνητικό δεν υπάρχει', 0, 'Τότε θα χάναμε τα μισά σημεία. Στις πολικές συντεταγμένες το αρνητικό r έχει νόημα: προς τα πίσω.'),
+     T('Σημειώνουμε το σημείο σε απόσταση 4 στην ίδια κατεύθυνση', 0, 'Τότε το συν(5θ) και το |συν(5θ)| θα έδιναν το ίδιο σχήμα. Δοκίμασε στο εργαστήριο: δεν είναι ίδια.')],
+   help:['Τι σημαίνει «μήκος −4» για ένα σχοινί;', 'Προς την αντίθετη μεριά του πασσάλου.', 'Κατεύθυνση θ + 180°.'], sol:'Αντίθετη κατεύθυνση'},
+ m5:{lv:'Β', q:'Μέτρα στο Υ1: πόσα πέταλα έχει ο ρόδακας με k = 5;', type:'num', ans:5, tol:.01, unit:'',
+   ok:'Σωστά: πέντε, ένα για κάθε τμήμα.', fb:[[v=>v===10, 'Μέτρα ξανά στο πρότυπο: τα πέταλα του k = 5 είναι πέντε.']], no:'Μέτρα στο σχήμα του k = 5.', help:['Το πρότυπο έχει τέσσερα λουλούδια.', 'Βρες το k = 5.', 'Μέτρα.'], sol:'5'},
+
+ c1:{lv:'Β', q:'Πόσα πέταλα έχει ο ρόδακας r = 4 συν(2θ) που σχεδίασες;', type:'num', ans:4, tol:.01, unit:'',
+   ok:'Σωστά: τέσσερα, δηλαδή 2k. Τα δύο από αυτά προέρχονται από αρνητικά r.', fb:[[v=>v===2, 'Μέτρησες μόνο τα πέταλα με θετικό r. Σημείωσες και τα αρνητικά στην αντίθετη κατεύθυνση;']], no:'Μέτρα και τα πέταλα του δεύτερου χρώματος.', help:['Θετικά και αρνητικά r.', 'Για άρτιο k δεν συμπίπτουν.', '2 · 2.'], sol:'4'},
+ c2:{lv:'Β', q:'Για k = 3, πόσες μοίρες είναι το «άνοιγμα» ενός πετάλου (από το ένα μηδέν του r ως το επόμενο);', type:'num', ans:60, tol:.01, unit:'°',
+   ok:'Σωστά: από −30° ως 30°, δηλαδή 180°/k = 60°.', fb:[[v=>Math.abs(v-120)<.01, 'Αυτή είναι η απόσταση ανάμεσα σε δύο κορυφές πετάλων. Το ίδιο το πέταλο είναι στενότερο.'], [v=>Math.abs(v-30)<.01, 'Αυτό είναι το μισό πέταλο.']], no:'Τα μηδενικά του συν(3θ) είναι στις ±30°.', help:['συν(3θ) = 0 για 3θ = ±90°.', 'θ = ±30°.', '30 − (−30).'], sol:'60°'},
+ c3:{lv:'Μ', q:'Γιατί για περιττό k τα πέταλα είναι k και όχι 2k;', type:'choice', opts:[
+     T('Γιατί για περιττό k τα σημεία με αρνητικό r πέφτουν ακριβώς πάνω στα πέταλα που έχουν ήδη σχεδιαστεί', 1, 'Σωστά: r(θ + 180°) = −r(θ) για περιττό k, άρα η δεύτερη μισή στροφή ξαναζωγραφίζει το ίδιο λουλούδι.'),
+     T('Γιατί για περιττό k τα αρνητικά r δεν σημειώνονται', 0, 'Σημειώνονται κανονικά· απλώς πέφτουν πάνω στα ίδια πέταλα.'),
+     T('Γιατί το συν(kθ) για περιττό k έχει λιγότερες κορυφές', 0, 'Σε 360° το συν(kθ) έχει πάντα k κορυφές και k κοιλάδες, για κάθε ακέραιο k.')],
+   help:['Χρωμάτισε με άλλο χρώμα τα σημεία για θ από 180° ως 360°.', 'Για k = 3 πέφτουν πάνω στα πρώτα;', 'Ναι, ξαναζωγραφίζουν.'], sol:'Τα αρνητικά r ξαναζωγραφίζουν'},
+ n1:{lv:'Β', q:'Για k = 3 και θ = 30°, τι γωνία έχει ο πρώτος βραχίονας; (°)', type:'num', ans:120, tol:.01, unit:'°',
+   ok:'Σωστά: (k + 1)θ = 4 · 30° = 120°.', fb:[[v=>Math.abs(v-90)<.01, 'Πήρες kθ. Ο πρώτος βραχίονας γυρίζει με (k + 1)θ.'], [v=>Math.abs(v-60)<.01, 'Αυτή είναι η γωνία του δεύτερου (με αντίθετη φορά).']], no:'Γωνία (k + 1)θ.', help:['k + 1 = 4.', '4 · 30°.', '120°.'], sol:'120°'},
+ n2:{lv:'Μ', q:'Με k = 1, ο δεύτερος βραχίονας δεν γυρίζει (γωνία 0). Τι σχήμα γράφει το άκρο, και τι ακτίνα έχει για a = 4;', type:'num', ans:2, tol:.01, unit:'',
+   ok:'Σωστά: κύκλο ακτίνας a/2 = 2, με κέντρο (2, 0). Είναι ο r = a συνθ, «ρόδακας με ένα πέταλο».', fb:[[v=>Math.abs(v-4)<.01, 'Αυτή είναι η διάμετρος. Η ακτίνα είναι το μήκος ενός βραχίονα.']], no:'Ο πρώτος βραχίονας (a/2) γυρίζει, ο δεύτερος (a/2) μένει οριζόντιος.', help:['Ο δεύτερος βραχίονας είναι σταθερός.', 'Το άκρο γράφει κύκλο γύρω από το άκρο του δεύτερου.', 'Ακτίνα a/2.'], sol:'2'},
+ k1:{lv:'Μ', q:'Μπορεί ο ρόδακας r = a συν(kθ) με ακέραιο k να έχει ακριβώς έξι πέταλα;', type:'choice', opts:[
+     T('Όχι· με ακέραιο k τα πέταλα είναι 1, 3, 5, 7, … (περιττό k) ή 4, 8, 12, … (άρτιο k). Το 6 δεν είναι ανάμεσά τους', 1, 'Σωστά. Με k = 3/2 βγαίνουν έξι πέταλα, αλλά αυτά επικαλύπτονται. Ή ζωγραφίζουμε δώδεκα (k = 6) και κάθε τμήμα βάφει δύο απέναντι πέταλα.'),
+     T('Ναι, με k = 6', 0, 'Το k = 6 είναι άρτιο: δίνει 12 πέταλα.'),
+     T('Ναι, με k = 3', 0, 'Το k = 3 είναι περιττό: δίνει 3 πέταλα.')],
+   help:['Ποιοι αριθμοί πετάλων βγαίνουν με περιττό k;', 'Και με άρτιο;', 'Είναι το 6 σε κάποια λίστα;'], sol:'Όχι'},
+ k2:{lv:'Β', q:'Ποιο ακέραιο k δίνει οκτώ πέταλα;', type:'num', ans:4, tol:.01, unit:'',
+   ok:'Σωστά: k = 4, άρτιο, άρα 2 · 4 = 8.', fb:[[v=>v===8, 'Το k = 8 είναι άρτιο και δίνει 16.']], no:'2k = 8.', help:['Το 8 είναι άρτιο, άρα έρχεται από άρτιο k.', '2k = 8.', 'k = 4.'], sol:'4'},
+ f1:{lv:'Β', q:'Ως προς ποια ευθεία είναι πάντα συμμετρικός ο ρόδακας r = a συν(kθ);', type:'choice', opts:[
+     T('Ως προς τον άξονα x, γιατί συν(−kθ) = συν(kθ)', 1, 'Σωστά: το σημείο στη γωνία −θ έχει το ίδιο r με το σημείο στη γωνία θ.'),
+     T('Ως προς τον άξονα y', 0, 'Για k = 3 το πέταλο πάνω στον άξονα x δεν έχει «καθρέφτη» στον αρνητικό ημιάξονα x. Κοίτα το Υ1.'),
+     T('Ως προς καμία ευθεία', 0, 'Το συν είναι άρτια συνάρτηση. Τι σημαίνει αυτό για το θ και το −θ;')],
+   help:['Σύγκρινε r(θ) και r(−θ).', 'Το συν είναι άρτια συνάρτηση.', 'Συμμετρία ως προς τον άξονα x.'], sol:'Ως προς τον άξονα x'},
+
+ g1:{lv:'Β', q:'Στην καρτέλα «Ρόδακας» βάλε p = 7, q = 1. Πόσα πέταλα βλέπεις;', type:'num', ans:7, tol:.01, unit:'',
+   ok:'Σωστά: 7, περιττό.', fb:[[v=>v===14, 'Για περιττό k τα πέταλα είναι k.']], no:'k = 7.', help:['Περιττό k.', 'k πέταλα.', '7.'], sol:'7'},
+ g2:{lv:'Μ', q:'Βάλε p = 1, q = 2 (k = 1/2). Ως ποια γωνία θ πρέπει να φτάσει το σχέδιο για να κλείσει η καμπύλη; (°)', type:'num', ans:720, tol:.5, unit:'°',
+   ok:'Σωστά: 720°. Για k = p/q κλείνει στις 180°·q αν τα p, q είναι και τα δύο περιττά, αλλιώς στις 360°·q.', fb:[[v=>Math.abs(v-360)<.5, 'Στις 360° η καμπύλη δεν έχει κλείσει ακόμα· κοίτα την ένδειξη.']], no:'Δες την ένδειξη «κλείνει στις …».', help:['Το p · q = 2 είναι άρτιο.', '360° · q.', '360 · 2.'], sol:'720°'},
+ g3:{lv:'Μ', q:'Βάλε p = 3, q = 2 (k = 3/2). Πόσα πέταλα έχει;', type:'num', ans:6, tol:.01, unit:'',
+   ok:'Σωστά: 2p = 6, γιατί το q είναι άρτιο. Έξι πέταλα, αλλά επικαλύπτονται.', fb:[[v=>v===3, 'Αφού το q είναι άρτιο, τα πέταλα είναι 2p.']], no:'Για k = p/q: p πέταλα αν p, q περιττά, αλλιώς 2p.', help:['p = 3, q = 2.', 'Το q είναι άρτιο.', '2 · 3.'], sol:'6'},
+ g4:{lv:'Β', q:'Στην καρτέλα «Σημείο-σημείο» με k = 4 και a = 4: πόσο είναι το r για θ = 45°;', type:'num', ans:-4, tol:.01, unit:'',
+   ok:'Σωστά: 4 · συν180° = −4. Το σημείο σημειώνεται στην κατεύθυνση 225°.', fb:[[v=>Math.abs(v-4)<.01, 'συν180° = −1.']], no:'r = 4 συν(4 · 45°).', help:['4 · 45° = 180°.', 'συν180° = −1.', '−4.'], sol:'−4'},
+ g5:{lv:'Β', q:'Στην καρτέλα «Βραχίονες» με k = 5: πόσες φορές γυρίζει ο δεύτερος βραχίονας όταν το θ πάει από 0° ως 360°;', type:'num', ans:4, tol:.01, unit:'',
+   ok:'Σωστά: k − 1 = 4 φορές, αντίθετα. Ο πρώτος γυρίζει k + 1 = 6 φορές.', fb:[[v=>v===6, 'Αυτός είναι ο πρώτος βραχίονας.']], no:'Ο δεύτερος γυρίζει με γωνία −(k − 1)θ.', help:['−(k − 1)θ.', 'k − 1 = 4.', '4.'], sol:'4'},
+ g6:{lv:'Μ', q:'Στην καρτέλα «Εμβαδόν» με a = 4 και k = 3: πόσο είναι το εμβαδόν ενός πετάλου; (δύο δεκαδικά)', type:'num', ans:4.1888, tol:.02, unit:'',
+   ok:'Σωστά: πa²/(4k) = 16π/12 ≈ 4,19.', fb:[[v=>Math.abs(v-12.57)<.05, 'Αυτό είναι όλο το λουλούδι (3 πέταλα).']], no:'πa²/(4k).', help:['a² = 16.', '4k = 12.', '16π/12.'], sol:'≈ 4,19'},
+ g7:{lv:'Μ', q:'Με a = 4 και k = 2: πόσο είναι το συνολικό εμβαδόν του λουλουδιού; (δύο δεκαδικά)', type:'num', ans:25.133, tol:.05, unit:'',
+   ok:'Σωστά: 4 πέταλα · 16π/8 = 8π ≈ 25,13, το μισό του κύκλου ακτίνας 4.', fb:[[v=>Math.abs(v-12.57)<.05, 'Αυτό θα ήταν με 2 πέταλα. Με k = 2 τα πέταλα είναι 4.'], [v=>Math.abs(v-6.28)<.05, 'Αυτό είναι ένα πέταλο.']], no:'2k πέταλα · πa²/(4k).', help:['Ένα πέταλο: 16π/8 = 2π.', 'Τέσσερα πέταλα.', '8π.'], sol:'8π ≈ 25,13'},
+
+ d1:{lv:'Β', q:'Το σημείο με r = 2 και θ = 30°: πόσο είναι το x; (δύο δεκαδικά)', type:'num', ans:1.7321, tol:.01, unit:'',
+   ok:'Σωστά: x = 2 συν30° ≈ 1,73.', fb:[[v=>Math.abs(v-1)<.01, 'Αυτό είναι το y (2 ημ30°).']], no:'x = r συνθ.', help:['συν30° ≈ 0,866.', '2 · 0,866.', '1,73.'], sol:'≈ 1,73'},
+ d2:{lv:'Μ', q:'Ποιες είναι οι παραμετρικές εξισώσεις του r = a συν(kθ);', type:'choice', opts:[
+     T('x = a συν(kθ) συνθ, y = a συν(kθ) ημθ', 1, 'Σωστά: x = r συνθ, y = r ημθ με r = a συν(kθ).'),
+     T('x = a συν(kθ), y = a ημ(kθ)', 0, 'Αυτός είναι κύκλος ακτίνας a, που διανύεται k φορές.'),
+     T('x = a συνθ, y = a συν(kθ)', 0, 'Αυτή είναι καρτεσιανή καμπύλη, όχι πολική.')],
+   help:['x = r συνθ, y = r ημθ.', 'r = a συν(kθ).', 'Αντικατέστησε.'], sol:'x = a συν(kθ) συνθ, y = a συν(kθ) ημθ'},
+ d3:{lv:'Μ', q:'Ο ρόδακας με k = 1, r = 6 συνθ, είναι κύκλος. Ποια είναι η ακτίνα του;', type:'num', ans:3, tol:.01, unit:'',
+   ok:'Σωστά: r = 6 συνθ ⇔ x² + y² = 6x ⇔ (x − 3)² + y² = 9. Ακτίνα 3.', fb:[[v=>Math.abs(v-6)<.01, 'Αυτή είναι η διάμετρος.']], no:'Πολλαπλασίασε με r: r² = 6 r συνθ.', help:['r² = x² + y², r συνθ = x.', 'x² + y² = 6x.', 'Συμπλήρωσε τετράγωνο.'], sol:'3'},
+ d4:{lv:'Ε', q:'Ποια ταυτότητα δείχνει ότι ο ρόδακας είναι άθροισμα δύο περιστροφών;', type:'choice', opts:[
+     T('συν(kθ) συνθ = ½[συν((k + 1)θ) + συν((k − 1)θ)]', 1, 'Σωστά: είναι ο τύπος γινομένου σε άθροισμα. Αντίστοιχα για το ημθ δίνει τον δεύτερο βραχίονα με αντίθετη φορά.'),
+     T('συν(kθ) = k συνθ', 0, 'Δεν ισχύει: για k = 2 και θ = 0 δίνει 1 = 2.'),
+     T('συν(kθ) συνθ = συν(kθ²)', 0, 'Δεν υπάρχει τέτοιος τύπος.')],
+   help:['Τύποι μετατροπής γινομένου σε άθροισμα.', 'συνA συνB = ½[συν(A + B) + συν(A − B)].', 'A = kθ, B = θ.'], sol:'Γινόμενο σε άθροισμα'},
+ d5:{lv:'Μ', q:'Πόσο είναι το εμβαδόν ενός πετάλου για a = 2 και k = 2; (δύο δεκαδικά)', type:'num', ans:1.5708, tol:.01, unit:'',
+   ok:'Σωστά: πa²/(4k) = 4π/8 = π/2 ≈ 1,57.', fb:[[v=>Math.abs(v-6.28)<.02, 'Αυτό είναι όλο το λουλούδι (4 πέταλα).']], no:'πa²/(4k).', help:['a² = 4.', '4k = 8.', '4π/8.'], sol:'π/2 ≈ 1,57'},
+ d6:{lv:'Μ', q:'Για άρτιο k, το λουλούδι καλύπτει πάντα το ίδιο ποσοστό του κύκλου ακτίνας a. Ποιο; (%)', type:'num', ans:50, tol:.5, unit:'%',
+   ok:'Σωστά: 2k · πa²/(4k) = πa²/2, το 50%. Για περιττό k: k · πa²/(4k) = πa²/4, το 25%.', fb:[[v=>Math.abs(v-25)<.5, 'Αυτό ισχύει για περιττό k.']], no:'2k πέταλα των πa²/(4k).', help:['2k · πa²/(4k).', '= πa²/2.', 'Σε σχέση με πa².'], sol:'50%'},
+
+ e1:{lv:'Β', q:'Το λουλούδι της αυλής (a = 4 m, k = 5): πόσα m² θα βαφτούν συνολικά; (δύο δεκαδικά)', type:'num', ans:12.566, tol:.05, unit:'m²',
+   ok:'Σωστά: πa²/4 = 4π ≈ 12,57 m², περίπου 2,51 m² για κάθε τμήμα.', fb:[[v=>Math.abs(v-2.51)<.02, 'Αυτό είναι ένα πέταλο. Θέλουμε όλα τα πέντε.'], [v=>Math.abs(v-25.13)<.05, 'Για περιττό k το λουλούδι είναι πa²/4, όχι πa²/2.']], no:'Περιττό k: πa²/4.', help:['Ένα πέταλο: 16π/20.', 'Πέντε πέταλα.', '4π.'], sol:'4π ≈ 12,57 m²'},
+ e2:{lv:'Μ', q:'Ένα παρτέρι-λουλούδι με a = 3 m και k = 4. Πόσο εμβαδόν έχει κάθε πέταλο; (m², δύο δεκαδικά)', type:'num', ans:1.7671, tol:.01, unit:'m²',
+   ok:'Σωστά: 9π/16 ≈ 1,77 m². Με 25 βολβούς ανά m² χρειάζονται περίπου 44 βολβοί ανά πέταλο.', fb:[[v=>Math.abs(v-14.14)<.05, 'Αυτό είναι όλο το παρτέρι (8 πέταλα).']], no:'πa²/(4k).', help:['a² = 9.', '4k = 16.', '9π/16.'], sol:'≈ 1,77 m²'},
+ e3:{lv:'Ε', q:'Τι γίνεται αν το k είναι άρρητος αριθμός, π.χ. k = √2;', type:'choice', opts:[
+     T('Η καμπύλη δεν κλείνει ποτέ: τα πέταλα είναι άπειρα και γεμίζουν σιγά-σιγά τον δίσκο ακτίνας a', 1, 'Σωστά. Δοκίμασε στο εργαστήριο κλάσματα που πλησιάζουν το √2, π.χ. 7/5, 17/12, 41/29.'),
+     T('Βγαίνουν √2 πέταλα', 0, 'Τα πέταλα είναι ακέραιος αριθμός, αν η καμπύλη κλείνει. Για άρρητο k δεν κλείνει.'),
+     T('Βγαίνει κύκλος', 0, 'Κύκλος βγαίνει μόνο για k = 1.')],
+   help:['Πότε κλείνει μια καμπύλη με k = p/q;', 'Μετά από q μισές ή ολόκληρες στροφές.', 'Αν το k δεν είναι κλάσμα;'], sol:'Δεν κλείνει ποτέ'},
+
+ s1:{lv:'Ε', q:'Κρίνε κάθε πρόταση της ΤΝ.', type:'table', ropts:['Σωστή','Λάθος'], rows:[
+     ['«Ο ρόδακας r = a συν(4θ) έχει οκτώ πέταλα.»','Σωστή','Άρτιο k: 2k = 8.'],
+     ['«Ο ρόδακας r = a συν(3θ) έχει έξι πέταλα.»','Λάθος','Περιττό k: 3 πέταλα.'],
+     ['«Για περιττό k, το συνολικό εμβαδόν είναι πa²/4, όποιο κι αν είναι το k.»','Σωστή','k πέταλα των πa²/(4k).'],
+     ['«Όταν το r βγαίνει αρνητικό, δεν σημειώνουμε σημείο.»','Λάθος','Σημειώνουμε στην αντίθετη κατεύθυνση, θ + 180°.']]}
+};
+
+/* ---- πρόοδος ---- */
+const DONE = {}, HELPS = {};
+function updProg(){
+  const total = Object.keys(QS).length + (typeof ORD === 'object' ? Object.keys(ORD).length : 0), n = Object.keys(DONE).length, h = Object.values(HELPS).reduce((a, b) => a + b, 0);
+  $('#progBar').style.width = (100 * n / total) + '%';
+  $('#progTxt').textContent = 'Απαντήσεις που ολοκληρώθηκαν: ' + n + ' από ' + total + ' · Βοήθειες που χρησιμοποίησες: ' + h;
+}
+function parseNum(s){ s = String(s).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN; return parseFloat(s); }
+
+function buildQ(id, host){
+  const Q = QS[id]; host.classList.add('q'); HELPS[id] = 0;
+  let h = '<div class="qh"><span class="lv ' + Q.lv + '" title="Επίπεδο">' + Q.lv + '</span><div class="qt"><b>Ερώτηση ' + Q.n + '.</b> ' + Q.q + '</div></div><div class="qa noprint">';
+  if(Q.type === 'num'){
+    h += '<label>Απάντηση: <input type="text" inputmode="decimal" autocomplete="off" aria-label="Απάντηση"></label>' + (Q.unit ? '<span>' + Q.unit + '</span>' : '');
+  } else if(Q.type === 'choice'){
+    h += '<div class="opts" style="flex-basis:100%">' + Q.opts.map((o, i) => '<label><input type="radio" name="r_' + id + '" value="' + i + '"> ' + esc(o.t) + '</label>').join('') + '</div>';
+  } else {
+    h += '<table style="flex-basis:100%"><tr><th>Εξίσωση / πρόταση</th><th style="width:170px">Η απάντησή μου</th></tr>' + Q.rows.map((r, i) =>
+      '<tr><td>' + esc(r[0]) + '</td><td><select data-i="' + i + '" aria-label="Επιλογή ' + (i + 1) + '"><option value="">—</option>' + Q.ropts.map(o => '<option>' + o + '</option>').join('') + '</select></td></tr>').join('') + '</table>';
+  }
+  h += '<button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>';
+  if(Q.type === 'choice') h += '<div class="lines" style="margin-top:6px"><i></i></div>';
+  else if(Q.type === 'table') h += '';
+  else h += '<div class="lines"><i style="width:60%"></i></div>';
+  host.innerHTML = h;
+  if(Q.type === 'choice') host.insertAdjacentHTML('beforeend', '<ul class="onlyprint" style="margin:6px 0 0">' + Q.opts.map(o => '<li>☐ ' + esc(o.t) + '</li>').join('') + '</ul>');
+  if(Q.type === 'table') host.insertAdjacentHTML('beforeend', '<table class="onlyprint"><tr><th>Εξίσωση / πρόταση</th><th>Η απάντησή μου (' + Q.ropts.join(' / ') + ')</th></tr>' + Q.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td></td></tr>').join('') + '</table>');
+  const fb = $('.fbk', host), hl = $('.helps', host), bh = $('[data-a=help]', host);
+  const show = (cls, msg) => { fb.className = 'fbk show ' + cls; fb.innerHTML = msg; };
+  const input = $('input[type=text]', host);
+  if(input) input.addEventListener('keydown', e => { if(e.key === 'Enter') $('[data-a=chk]', host).click(); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    if(Q.type === 'num'){
+      const v = parseNum(input.value);
+      if(isNaN(v)){ show('hl', 'Γράψε έναν αριθμό (με υποδιαστολή αν χρειάζεται).'); return; }
+      if(Math.abs(v - Q.ans) <= Q.tol){ show('ok', '✔ ' + Q.ok); DONE[id] = 1; }
+      else { let m = null; (Q.fb || []).some(f => { if(f[0](v)){ m = f[1]; return true; } return false; }); show('no', '✘ ' + (m || Q.no) + ' Δοκίμασε πάλι ή ζήτησε βοήθεια.'); }
+    } else if(Q.type === 'choice'){
+      const r = host.querySelector('input[type=radio]:checked');
+      if(!r){ show('hl', 'Διάλεξε μία απάντηση.'); return; }
+      const o = Q.opts[+r.value];
+      if(o.ok){ show('ok', '✔ ' + o.fb); DONE[id] = 1; } else show('no', '✘ ' + o.fb);
+    } else {
+      const sel = $$('select', host); let bad = 0, empty = 0, out = '';
+      sel.forEach((s, i) => { const r = Q.rows[i]; if(!s.value){ empty++; return; } if(s.value !== r[1]){ bad++; out += '<li><b>' + esc(r[0]) + '</b>: ✘ ' + r[2] + '</li>'; } else out += '<li><b>' + esc(r[0]) + '</b>: ✔</li>'; });
+      if(empty){ show('hl', 'Απάντησε σε όλες τις γραμμές.'); return; }
+      if(!bad){ show('ok', '✔ Όλες σωστές.<ul style="margin:.3em 0 0 1em;padding:0">' + Q.rows.map(r => '<li>' + esc(r[0]) + ': ' + r[1] + '. ' + r[2] + '</li>').join('') + '</ul>'); DONE[id] = 1; }
+      else show('no', 'Κάποιες απαντήσεις θέλουν δεύτερη ματιά:<ul style="margin:.3em 0 0 1em;padding:0">' + out + '</ul>');
+    }
+    updProg();
+  });
+  bh.addEventListener('click', () => {
+    const n = HELPS[id]; if(n >= 3) return;
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + (Q.help ? Q.help[n] : '');
+    hl.appendChild(d); HELPS[id] = n + 1; bh.textContent = HELPS[id] >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (HELPS[id] + 1);
+    if(HELPS[id] >= 3) bh.disabled = true; updProg();
+  });
+  if(Q.type === 'table'){ bh.style.display = 'none'; }
+}
+$$('[data-q]').forEach((el, i) => { QS[el.dataset.q].n = i + 1; });
+$$('[data-q]').forEach(el => buildQ(el.dataset.q, el));
+updProg();
+</script>
+<script>
+
+/* ============ ΨΗΦΙΑΚΟ ΕΡΓΑΣΤΗΡΙΟ ============ */
+const AC = {tr:'#d6336c', ky:'#2b8a3e', sk:'#1971c2', eq:'#c92a2a'};
+const L = {tab:'tr', play:false,
+  tr:{p:5, q:1, pct:100},
+  ky:{k:3, n:20},
+  sk:{k:3, th:60, trace:true},
+  eq:{k:3, a:4, sec:12}};
+const LDEF = JSON.parse(JSON.stringify(L));
+const cv = $('#cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+const VIEWS = {tr:[-5.6, 5.6, 0], ky:[-5.6, 5.6, 0], sk:[-5.6, 5.6, 0], eq:[-5.6, 5.6, 0]};
+function vw(){ const v = VIEWS[L.tab]; const s = W / (v[1] - v[0]); return {x0:v[0], s:s, y0:v[2] - H / s / 2, sy:s}; }
+const SX = x => (x - vw().x0) * vw().s, SY = y => H - (y - vw().y0) * vw().sy;
+const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const RAD = Math.PI / 180;
+function ln(a, b, col, w, dash){ g.beginPath(); g.moveTo(SX(a[0]), SY(a[1])); g.lineTo(SX(b[0]), SY(b[1])); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineCap = 'round'; g.stroke(); g.setLineDash([]); }
+function dt(p, col, r, lab, dx, dy){ g.beginPath(); g.arc(SX(p[0]), SY(p[1]), r, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); if(lab){ g.fillStyle = '#16213a'; g.font = 'bold 14px "Segoe UI",sans-serif'; g.fillText(lab, SX(p[0]) + (dx == null ? 7 : dx), SY(p[1]) + (dy == null ? -7 : dy)); } }
+function path(pts, col, w, dash){ g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(SX(q[0]), SY(q[1])) : g.moveTo(SX(q[0]), SY(q[1]))); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); }
+function circ(c, r, col, w, fill, dash){ g.beginPath(); g.arc(SX(c[0]), SY(c[1]), r * vw().s, 0, 7); if(fill){ g.fillStyle = fill; g.fill(); } g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+function grid(step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H); const v = vw(), x1 = v.x0 + W / v.s, y1 = v.y0 + H / v.s; g.font = '11px "Segoe UI",sans-serif'; g.fillStyle = '#7d8a99';
+  for(let x = Math.ceil(v.x0 / step) * step; x <= x1; x += step){ const z = Math.abs(x) < 1e-9; g.beginPath(); g.moveTo(SX(x), 0); g.lineTo(SX(x), H); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+x.toFixed(2), SX(x) - 3, SY(0) + 14); }
+  for(let y = Math.ceil(v.y0 / step) * step; y <= y1; y += step){ const z = Math.abs(y) < 1e-9; g.beginPath(); g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); g.strokeStyle = z ? '#64748b' : '#e8edf2'; g.lineWidth = z ? 1.5 : 1; g.stroke(); if(!z) g.fillText(+y.toFixed(2), SX(0) + 5, SY(y) + 4); } }
+/* --- οι ρόδακες --- */
+const mm = h => h.replace(/(^|[^\w-])-(\d)/g, '$1−$2');
+const A4 = 4;
+const rose = (a, k, th) => { const r = a * Math.cos(k * th); return [r * Math.cos(th), r * Math.sin(th)]; };
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+function roseInfo(p, q){ const d = gcd(p, q); p /= d; q /= d; const odd = (p * q) % 2 === 1; return {p:p, q:q, petals:odd ? p : 2 * p, close:odd ? 180 * q : 360 * q}; }
+function polarGrid(R, step){ g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H);
+  for(let r = 1; r <= R; r++){ g.beginPath(); g.arc(SX(0), SY(0), r * vw().s, 0, 7); g.strokeStyle = r === R ? '#ced4da' : '#e9ecef'; g.lineWidth = 1; g.stroke(); }
+  g.font = '10px "Segoe UI",sans-serif'; g.fillStyle = '#adb5bd';
+  for(let d = 0; d < 360; d += step){ const u = d * RAD; ln([0, 0], [R * Math.cos(u), R * Math.sin(u)], d % 90 === 0 ? '#ced4da' : '#eef1f4', 1); if(d % 30 === 0) g.fillText(d + '°', SX((R + .35) * Math.cos(u)) - 9, SY((R + .35) * Math.sin(u)) + 4); } }
+function curvePath(a, k, th0, th1, col, w){ const N = Math.max(200, Math.ceil(Math.abs(th1 - th0) / RAD * 3)), p = []; for(let i = 0; i <= N; i++) p.push(rose(a, k, th0 + (th1 - th0) * i / N)); path(p, col, w); }
+/* --- Ρόδακας --- */
+function drawTr(){
+  const T = L.tr, I = roseInfo(Math.round(T.p), Math.round(T.q)), k = I.p / I.q, end = I.close * T.pct / 100 * RAD; polarGrid(4, 30);
+  curvePath(A4, k, 0, I.close * RAD, 'rgba(214,51,108,.18)', 1.5);
+  if(end > 0) curvePath(A4, k, 0, end, AC.tr, 3);
+  const P = rose(A4, k, end); dt(P, '#16213a', 5.5);
+  let h = '<div>k = p/q = <b>' + I.p + (I.q > 1 ? '/' + I.q : '') + '</b>' + (I.p !== Math.round(T.p) ? ' (απλοποιημένο)' : '') + ' · a = 4</div>';
+  h += '<div class="big" style="color:' + AC.tr + '">Πέταλα: <b>' + I.petals + '</b></div><div>Η καμπύλη κλείνει στις θ = ' + I.close + '° · τώρα θ = ' + fmt(I.close * T.pct / 100, 1) + '°</div>';
+  h += '<div style="color:var(--mut)">' + (I.q === 1 ? (I.p % 2 ? 'Περιττό k: k πέταλα, που δεν επικαλύπτονται.' : 'Άρτιο k: 2k πέταλα, που δεν επικαλύπτονται.') : 'Κλάσμα: ' + (I.petals === I.p ? 'p, q περιττά: p πέταλα' : 'p ή q άρτιο: 2p πέταλα') + ', που επικαλύπτονται.') + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'r = a συν(kθ)'; $('#labEq').style.color = AC.tr;
+}
+/* --- Σημείο-σημείο --- */
+function drawKy(){
+  const K = L.ky, k = Math.round(K.k), n = Math.round(K.n), step = 7.5; polarGrid(4, 15);
+  curvePath(A4, k, 0, 2 * Math.PI, 'rgba(43,138,62,.15)', 1.4);
+  const pts = []; for(let i = 0; i <= n; i++){ const th = i * step * RAD, r = A4 * Math.cos(k * th); pts.push({p:[r * Math.cos(th), r * Math.sin(th)], neg:r < -1e-9}); }
+  path(pts.map(o => o.p), 'rgba(52,58,64,.5)', 1.4);
+  pts.forEach(o => dt(o.p, o.neg ? '#d6336c' : AC.ky, 4));
+  const th = n * step * RAD, r = A4 * Math.cos(k * th), u = [Math.cos(th), Math.sin(th)];
+  ln([0, 0], [4.6 * u[0], 4.6 * u[1]], '#495057', 1.6, [6, 4]);
+  if(r < -1e-9) ln([0, 0], [-4.6 * u[0], -4.6 * u[1]], '#d6336c', 1.6, [3, 3]);
+  const P = [r * u[0], r * u[1]]; g.save(); g.lineCap = 'butt'; ln([0, 0], P, 'rgba(255,212,59,.9)', 6); g.restore(); dt(P, r < 0 ? '#d6336c' : AC.ky, 7, 'P', 8, -8);
+  const dir = r < -1e-9 ? ((n * step + 180) % 360) : (n * step) % 360;
+  let h = '<div>k = <b>' + k + '</b> · a = 4 · βήμα 7,5° · ' + (n + 1) + ' σημεία</div><div>θ = <b>' + fmt(n * step, 1) + '°</b> · kθ = ' + fmt(k * n * step, 1) + '° · συν(kθ) = ' + fmt(Math.cos(k * th), 3) + '</div>';
+  h += '<div class="big" style="color:' + (r < 0 ? '#d6336c' : AC.ky) + '">r = ' + fmt(r, 3) + '</div><div>' + (r < -1e-9 ? 'Αρνητικό: το σχοινί πάει προς τα πίσω, στην κατεύθυνση ' + fmt(dir, 1) + '°' : 'Θετικό ή μηδέν: στην κατεύθυνση ' + fmt(dir, 1) + '°') + '</div>';
+  h += '<div style="color:var(--mut)">Πράσινα: r ≥ 0 · ροζ: r &lt; 0. Πέταλα: ' + (k % 2 ? k + ' (περιττό k)' : 2 * k + ' (άρτιο k)') + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = '(−r, θ) = (r, θ + 180°)'; $('#labEq').style.color = AC.ky;
+}
+/* --- Βραχίονες --- */
+function drawSk(){
+  const S = L.sk, k = Math.round(S.k), th = S.th * RAD, h2 = A4 / 2; grid(1);
+  curvePath(A4, k, 0, 2 * Math.PI, 'rgba(25,113,194,.15)', 1.4);
+  if(S.trace && th > 0) curvePath(A4, k, 0, th, AC.sk, 3);
+  const A1 = [h2 * Math.cos((k + 1) * th), h2 * Math.sin((k + 1) * th)], T = [A1[0] + h2 * Math.cos((k - 1) * th), A1[1] - h2 * Math.sin((k - 1) * th)];
+  circ([0, 0], h2, 'rgba(73,80,87,.35)', 1, '', [4, 4]); circ(A1, h2, 'rgba(73,80,87,.25)', 1, '', [4, 4]);
+  g.save(); g.lineCap = 'round'; ln([0, 0], A1, '#f08c00', 6); ln(A1, T, '#2b8a3e', 6); g.restore();
+  dt([0, 0], '#16213a', 4, 'O', -16, 16); dt(A1, '#16213a', 4); dt(T, '#e03131', 7, 'P', 8, -8);
+  const R = rose(A4, k, th);
+  let h = '<div>k = <b>' + k + '</b> · a = 4 · βραχίονες a/2 = 2 · θ = <b>' + fmt(S.th, 0) + '°</b></div><div style="color:#f08c00">1ος βραχίονας: γωνία (k + 1)θ = ' + fmt((k + 1) * S.th, 0) + '°' + ((k + 1) * S.th >= 360 ? ' (≡ ' + fmt(((k + 1) * S.th) % 360, 0) + '°)' : '') + '</div><div style="color:#2b8a3e">2ος βραχίονας: γωνία −(k − 1)θ = ' + fmt(-(k - 1) * S.th, 0) + '°' + ((k - 1) * S.th >= 360 ? ' (≡ ' + fmt((360 - ((k - 1) * S.th) % 360) % 360, 0) + '°)' : '') + '</div>';
+  h += '<div class="big" style="color:#e03131">P = (' + fmt(T[0], 3) + ' ; ' + fmt(T[1], 3) + ')</div><div style="color:var(--mut)">Έλεγχος με r = 4 συν(kθ): (' + fmt(R[0], 3) + ' ; ' + fmt(R[1], 3) + ')</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'συν(kθ)συνθ = ½[συν(k+1)θ + συν(k−1)θ]'; $('#labEq').style.color = AC.sk;
+}
+/* --- Εμβαδόν --- */
+function drawEq(){
+  const E = L.eq, k = Math.round(E.k), a = E.a, n = Math.round(E.sec), w = Math.PI / k; grid(1);
+  circ([0, 0], a, '#adb5bd', 1.2, '', [5, 4]);
+  let sum = 0;
+  for(let i = 0; i < n; i++){ const t0 = -w / 2 + w * i / n, t1 = t0 + w / n, r = Math.min(Math.abs(a * Math.cos(k * t0)), Math.abs(a * Math.cos(k * t1))); sum += .5 * r * r * (t1 - t0);
+    g.beginPath(); g.moveTo(SX(0), SY(0)); for(let j = 0; j <= 6; j++){ const t = t0 + (t1 - t0) * j / 6; g.lineTo(SX(r * Math.cos(t)), SY(r * Math.sin(t))); } g.closePath(); g.fillStyle = i % 2 ? 'rgba(201,42,42,.22)' : 'rgba(201,42,42,.35)'; g.fill(); }
+  curvePath(a, k, 0, 2 * Math.PI, AC.eq, 2.6);
+  const pet = Math.PI * a * a / (4 * k), np = k % 2 ? k : 2 * k;
+  let h = '<div>k = <b>' + k + '</b> · a = ' + fmt(a, 1) + ' · πέταλα ' + np + '</div><div>Ένα πέταλο: θ από ' + fmt(-90 / k, 2) + '° ως ' + fmt(90 / k, 2) + '°</div>';
+  h += '<div>Με ' + n + ' εγγεγραμμένους κυκλικούς τομείς ½ r² Δθ: <b>' + fmt(sum, 4) + '</b></div><div class="big" style="color:' + AC.eq + '">πa²/(4k) = ' + fmt(pet, 4) + '</div>';
+  h += '<div>Όλο το λουλούδι: ' + np + ' · ' + fmt(pet, 3) + ' = ' + fmt(np * pet, 3) + ' = ' + (k % 2 ? '25%' : '50%') + ' του κύκλου πa² = ' + fmt(Math.PI * a * a, 3) + '</div>';
+  $('#labRead').innerHTML = mm(h); $('#labEq').innerHTML = 'πέταλο = πa²/(4k)'; $('#labEq').style.color = AC.eq;
+}
+function draw(){ ({tr:drawTr, ky:drawKy, sk:drawSk, eq:drawEq})[L.tab](); }
+const CTL = {
+  tr:[['r', 'p', 'Αριθμητής p', 1, 9, 1], ['r', 'q', 'Παρονομαστής q', 1, 6, 1], ['r', 'pct', 'Πόσο έχει σχεδιαστεί (%)', 0, 100, 1], ['b', 'q', 'q = 1', 1], ['b', 'q', 'q = 2', 2]],
+  ky:[['r', 'k', 'k', 1, 6, 1], ['r', 'n', 'Πλήθος σημείων (ανά 7,5°)', 0, 48, 1]],
+  sk:[['r', 'k', 'k', 1, 7, 1], ['r', 'th', 'Γωνία θ (°)', 0, 360, 1], ['c', 'trace', 'Δείξε το ίχνος']],
+  eq:[['r', 'k', 'k', 1, 8, 1], ['r', 'a', 'a', 1, 4.5, .5], ['r', 'sec', 'Κυκλικοί τομείς', 2, 60, 1]]
+};
+const HINT = {tr:'Άλλαξε p και q· πάτησε «Κίνηση» για να δεις πώς σχεδιάζεται.', ky:'Αύξησε τα σημεία ένα-ένα· τα ροζ έχουν αρνητικό r.', sk:'Πάτησε «Κίνηση»: δύο βραχίονες γράφουν το λουλούδι.', eq:'Αύξησε τους τομείς και δες το άθροισμα να πλησιάζει το πa²/(4k).'};
+function buildCtl(){
+  const box = $('#labCtl'), st = L[L.tab]; box.innerHTML = '';
+  CTL[L.tab].forEach(c => {
+    const w = document.createElement('div');
+    if(c[0] === 'r'){ const dg = c[5] < .1 ? 2 : c[5] < 1 ? 1 : 0; w.innerHTML = '<label><span>' + c[2] + '</span><b>' + fmt(st[c[1]], dg) + '</b></label><input type="range" min="' + c[3] + '" max="' + c[4] + '" step="' + c[5] + '" value="' + st[c[1]] + '" aria-label="' + c[2] + '">';
+      $('input', w).addEventListener('input', e => { st[c[1]] = parseFloat(e.target.value); $('b', w).textContent = fmt(st[c[1]], dg); draw(); }); }
+    else if(c[0] === 'c'){ w.className = 'chk'; w.innerHTML = '<label><input type="checkbox"' + (st[c[1]] ? ' checked' : '') + '> ' + c[2] + '</label>'; $('input', w).addEventListener('change', e => { st[c[1]] = e.target.checked; draw(); }); }
+    else { w.style.cssText = 'display:inline-block;margin:6px 6px 0 0'; w.innerHTML = '<button type="button">' + c[2] + '</button>'; $('button', w).addEventListener('click', () => { st[c[1]] = typeof c[3] === 'string' ? st[c[3]] : c[3]; buildCtl(); draw(); }); }
+    box.appendChild(w);
+  });
+  $('#labHint').textContent = HINT[L.tab];
+}
+function syncCtl(){ buildCtl(); }
+function setTab(t){ L.tab = t; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; $$('#labTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.style.color = on ? AC[t] : ''; }); buildCtl(); draw(); }
+(function(){
+  [['tr', '🌸 Ρόδακας'], ['ky', '🧵 Σημείο-σημείο'], ['sk', '⚙ Βραχίονες'], ['eq', 'Εμβαδόν']].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.textContent = t[1]; if(t[0] === 'ky' || t[0] === 'sk') b.dataset.con = t[0]; b.addEventListener('click', () => setTab(t[0])); $('#labTabs').appendChild(b); });
+  $('#bPlay').addEventListener('click', () => { L.play = !L.play; $('#bPlay').textContent = L.play ? '⏸ Στάση' : '▶ Κίνηση'; if(L.play) step(); });
+  function step(){ if(!L.play) return;
+    if(L.tab === 'tr') L.tr.pct = L.tr.pct >= 100 ? 0 : L.tr.pct + .5;
+    else if(L.tab === 'ky') L.ky.n = L.ky.n >= 48 ? 0 : L.ky.n + .25;
+    else if(L.tab === 'sk') L.sk.th = L.sk.th >= 360 ? 0 : L.sk.th + 1;
+    else L.eq.sec = L.eq.sec >= 60 ? 2 : L.eq.sec + .25;
+    syncCtl(); draw(); setTimeout(() => requestAnimationFrame(step), 30); }
+  $('#bClr').addEventListener('click', () => { if(L.tab === 'tr') L.tr.pct = 0; if(L.tab === 'ky') L.ky.n = 0; if(L.tab === 'sk') L.sk.th = 0; if(L.tab === 'eq') L.eq.sec = 2; syncCtl(); draw(); });
+  $('#bReset').addEventListener('click', () => { L[L.tab] = JSON.parse(JSON.stringify(LDEF[L.tab])); syncCtl(); draw(); });
+  let drag = false;
+  const toW = e => { const r = cv.getBoundingClientRect(), v = vw(); return [v.x0 + (e.clientX - r.left) / r.width * W / v.s, v.y0 + (H - (e.clientY - r.top) / r.height * H) / v.sy]; };
+  const pick = e => { const w = toW(e), d = Math.round(((Math.atan2(w[1], w[0]) / RAD) + 360) % 360);
+    if(L.tab === 'sk') L.sk.th = d; else if(L.tab === 'ky') L.ky.n = Math.round(d / 7.5); else return;
+    syncCtl(); draw(); };
+  cv.addEventListener('pointerdown', e => { if(L.tab === 'tr' || L.tab === 'eq') return; drag = true; L.play = false; $('#bPlay').textContent = '▶ Κίνηση'; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if(drag) pick(e); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key]; if(!d) return; e.preventDefault();
+    if(L.tab === 'tr') L.tr.pct = Math.max(0, Math.min(100, L.tr.pct + d)); else if(L.tab === 'ky') L.ky.n = Math.max(0, Math.min(48, L.ky.n + d)); else if(L.tab === 'sk') L.sk.th = Math.max(0, Math.min(360, L.sk.th + d)); else L.eq.sec = Math.max(2, Math.min(60, L.eq.sec + d)); syncCtl(); draw(); });
+  let html = '<p><b>Σχήματα αναφοράς για το Μέρος Γ</b> (όπως στο ψηφιακό εργαστήριο).</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">';
+  [['tr', {p:3, q:2, pct:100}, 'k = 3/2: έξι πέταλα που επικαλύπτονται', ''], ['ky', {k:2, n:30}, 'k = 2 σημείο-σημείο: ροζ τα αρνητικά r', 'ky'], ['sk', {k:3, th:200}, 'Δύο βραχίονες γράφουν τον ρόδακα k = 3', 'sk'], ['eq', {k:3, a:4, sec:12}, 'Ένα πέταλο από 12 κυκλικούς τομείς', '']].forEach(f => {
+    L.tab = f[0]; Object.assign(L[f[0]], f[1]); draw(); html += '<figure style="margin:0;text-align:center"' + (f[3] ? ' data-con="' + f[3] + '"' : '') + '><img src="' + cv.toDataURL('image/png') + '" alt="' + f[2] + '" style="width:8.2cm;border:1px solid #ccc"><figcaption style="font-size:9pt">' + f[2] + '</figcaption></figure>';
+    L[f[0]] = JSON.parse(JSON.stringify(LDEF[f[0]])); });
+  $('#labFigs').innerHTML = html + '</div>'; setTab('tr');
+})();
+
+/* ============ ΣΧΗΜΑΤΑ ΚΑΙ ΦΥΛΛΑ ΓΙΑ ΕΚΤΥΠΩΣΗ ============ */
+function mk(b, s, pad){ const w = (b.x1 - b.x0) * s + 2 * pad, h = (b.y1 - b.y0) * s + 2 * pad; return {w:w, h:h, X:x => pad + (x - b.x0) * s, Y:y => pad + (b.y1 - y) * s, s:s}; }
+const svgW = (m, inner, title) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + m.w.toFixed(2) + 'cm" height="' + m.h.toFixed(2) + 'cm" viewBox="0 0 ' + m.w.toFixed(3) + ' ' + m.h.toFixed(3) + '" role="img" aria-label="' + title + '"><rect width="100%" height="100%" fill="#fff"/>' + inner + '</svg>';
+const tx = (x, y, t, fs, extra) => '<text x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '" font-size="' + fs + '" font-family="Segoe UI,Arial,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+const lnS = (m, a, b, col, w, dash) => '<line x1="' + m.X(a[0]).toFixed(3) + '" y1="' + m.Y(a[1]).toFixed(3) + '" x2="' + m.X(b[0]).toFixed(3) + '" y2="' + m.Y(b[1]).toFixed(3) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const ciS = (m, c, r, col, w, fill) => '<circle cx="' + m.X(c[0]).toFixed(3) + '" cy="' + m.Y(c[1]).toFixed(3) + '" r="' + (r * m.s).toFixed(3) + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"/>';
+const polyS = (m, pts, col, w, fill, dash) => '<polyline points="' + pts.map(q => m.X(q[0]).toFixed(3) + ',' + m.Y(q[1]).toFixed(3)).join(' ') + '" fill="' + (fill || 'none') + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+function gridS(m, b, step, bold, lab){ let o = '';
+  for(let x = Math.ceil(b.x0 / step - 1e-9) * step; x <= b.x1 + 1e-9; x += step){ const B = Math.abs(x / bold - Math.round(x / bold)) < 1e-6; o += lnS(m, [x, b.y0], [x, b.y1], Math.abs(x) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(x) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(x) > 1e-9) o += tx(m.X(x) - .1, m.Y(0) + .38, fmt(x, 0), .28, 'fill="#555"'); }
+  for(let y = Math.ceil(b.y0 / step - 1e-9) * step; y <= b.y1 + 1e-9; y += step){ const B = Math.abs(y / bold - Math.round(y / bold)) < 1e-6; o += lnS(m, [b.x0, y], [b.x1, y], Math.abs(y) < 1e-9 ? '#333' : B ? '#aab' : '#dde', Math.abs(y) < 1e-9 ? .035 : B ? .02 : .012); if(lab && B && Math.abs(y) > 1e-9) o += tx(m.X(0) - .42, m.Y(y) + .1, fmt(y, 0), .28, 'fill="#555"'); }
+  return o; }
+(function(){
+  const roseP = (a, k, n) => { const p = []; const T = (k % 2 ? 180 : 360); for(let i = 0; i <= n; i++) p.push(rose(a, k, T * i / n * RAD)); return p; };
+  const petal = (m, a, k, j) => { const c = (j * (k % 2 ? 360 / k : 180 / k)) * RAD, w = Math.PI / (2 * k); let s = ''; for(let i = 0; i <= 40; i++){ const th = c - w + 2 * w * i / 40, r = a * Math.cos(k * (th - c)); s += (i ? ' L ' : 'M ') + m.X(r * Math.cos(th)).toFixed(3) + ' ' + m.Y(r * Math.sin(th)).toFixed(3); } return s + ' Z'; };
+  // Πρόβλημα: η αυλή από ψηλά
+  let b = {x0:-5.2, x1:5.2, y0:-5.2, y1:5.2}, m = mk(b, .55, .1), o = '<rect width="100%" height="100%" fill="#e9ecef"/>';
+  for(let x = -5; x <= 5; x++) o += lnS(m, [x, -5.2], [x, 5.2], '#dee2e6', .02) + lnS(m, [-5.2, x], [5.2, x], '#dee2e6', .02);
+  const cols = ['#f03e3e', '#f59f00', '#37b24d', '#1c7ed6', '#ae3ec9'];
+  for(let j = 0; j < 5; j++) o += '<path d="' + petal(m, 4, 5, j) + '" fill="' + cols[j] + '" fill-opacity=".75" stroke="#495057" stroke-width=".03"/>';
+  const ru = 38 * RAD; o += lnS(m, [0, 0], [4.6 * Math.cos(ru), 4.6 * Math.sin(ru)], '#8d5a3b', .05, '.15 .1') + '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".15" fill="#343a40"/>' + tx(m.X(.25), m.Y(-.5), 'πάσσαλος', .26);
+  $('.probFig').innerHTML = svgW(m, o, 'Το λουλούδι στην αυλή') + '<div class="cap">Το λουλούδι r = 4 συν(5θ) στην αυλή, ένα πέταλο για κάθε τμήμα. Η διακεκομμένη γραμμή είναι το σχοινί από τον πάσσαλο.</div>';
+  $('.wsProb').innerHTML = $('.probText').innerHTML;
+  // Υ1: τέσσερις ρόδακες (a = 3,5 cm)
+  b = {x0:-8.2, x1:8.2, y0:-8.6, y1:8.2}; m = mk(b, 1, .3); o = '';
+  [[2, -4.05, 4.05], [3, 4.05, 4.05], [4, -4.05, -4.25], [5, 4.05, -4.25]].forEach(f => { const k = f[0], C = [f[1], f[2]]; o += ciS(m, C, 3.5, '#dee2e6', .015) + polyS(m, roseP(3.5, k, 400).map(q => [q[0] + C[0], q[1] + C[1]]), '#d6336c', .05) + '<circle cx="' + m.X(C[0]) + '" cy="' + m.Y(C[1]) + '" r=".07"/>' + tx(m.X(C[0] - 3.9), m.Y(C[1] + 3.6), 'k = ' + k, .34, 'font-weight="700" fill="#862e9c"'); });
+  $('#sheetY1').innerHTML = svgW(m, o, 'Φύλλο Υ1') + '<div class="cap"><b>Φύλλο Υ1 (το πρότυπο).</b> Οι ρόδακες r = 3,5 συν(kθ) cm για k = 2, 3, 4, 5, μέσα στον κύκλο ακτίνας 3,5 cm.</div>';
+  // Υ2: πολικά πλέγματα (a = 4 cm)
+  const pgrid = (C) => { let s = ''; for(let r = 1; r <= 4; r++) s += ciS(m, C, r, '#ced4da', .015); for(let d = 0; d < 360; d += 15){ const u = d * RAD; s += lnS(m, C, [C[0] + 4.3 * Math.cos(u), C[1] + 4.3 * Math.sin(u)], d % 90 ? '#e9ecef' : '#adb5bd', .015) + (d % 30 === 0 ? tx(m.X(C[0] + 4.55 * Math.cos(u)) - .2, m.Y(C[1] + 4.55 * Math.sin(u)) + .08, d + '°', .2, 'fill="#868e96"') : ''); } return s; };
+  b = {x0:-5.2, x1:5.2, y0:-14, y1:4.9}; m = mk(b, 1, .1); o = pgrid([0, 0]) + pgrid([0, -9.1]) + tx(m.X(-5.1), m.Y(4.6), 'r = 4 συν(2θ)', .32, 'font-weight="700" fill="#2b8a3e"') + tx(m.X(-5.1), m.Y(-4.5), 'r = 4 συν(3θ)', .32, 'font-weight="700" fill="#2b8a3e"');
+  const row = (ths) => '<tr><td>θ</td>' + ths.map(t => '<td>' + t + '°</td>').join('') + '</tr><tr><td>r</td>' + ths.map(t => '<td>' + (t === 0 ? '4' : '') + '</td>').join('') + '</tr>';
+  const th2 = [], th3 = []; for(let t = 0; t < 360; t += 15) th2.push(t); for(let t = 0; t < 180; t += 15) th3.push(t);
+  const tab = '<p style="margin:.1cm 0 0;font-size:9pt"><b>r = 4 συν(2θ)</b></p><table class="ws-tab" style="font-size:7pt;margin:0">' + row(th2.slice(0, 12)) + row(th2.slice(12)) + '</table><p style="margin:.1cm 0 0;font-size:9pt"><b>r = 4 συν(3θ)</b> (ως 180° αρκεί· γιατί;)</p><table class="ws-tab" style="font-size:7pt;margin:0">' + row(th3) + '</table>';
+  $('#sheetY2').innerHTML = svgW(m, o, 'Φύλλο Υ2') + '<div class="cap"><b>Φύλλο Υ2.</b> Κύκλοι ανά 1 cm, ακτίνες ανά 15°. Αρνητικό r: στην ακτίνα θ + 180°, με άλλο χρώμα.</div>' + tab;
+  // Υ3: βραχίονες (k = 3, a = 8 cm)
+  b = {x0:-8.4, x1:8.4, y0:-8.4, y1:8.4}; m = mk(b, 1, .3); o = ciS(m, [0, 0], 8, '#ced4da', .02) + ciS(m, [0, 0], 4, '#ced4da', .02, '');
+  for(let d = 0; d < 360; d += 30){ const u = d * RAD; o += lnS(m, [0, 0], [8.2 * Math.cos(u), 8.2 * Math.sin(u)], '#f1f3f5', .015); }
+  o += '<circle cx="' + m.X(0) + '" cy="' + m.Y(0) + '" r=".09"/>' + tx(m.X(0) - .45, m.Y(0) + .4, 'O', .32, 'font-weight="700"');
+  const ths = []; for(let t = 0; t <= 180; t += 15) ths.push(t);
+  const tab3 = '<table class="ws-tab" style="font-size:8pt;margin-top:.2cm"><tr><td>θ</td>' + ths.map(t => '<td>' + t + '°</td>').join('') + '</tr><tr><td>1ος: 4θ</td>' + ths.map(t => '<td>' + (t <= 15 ? 4 * t + '°' : '') + '</td>').join('') + '</tr><tr><td>2ος: −2θ</td>' + ths.map(t => '<td>' + (t <= 15 ? (t ? '−' : '') + 2 * t + '°' : '') + '</td>').join('') + '</tr></table>';
+  $('#sheetY3').innerHTML = svgW(m, o, 'Φύλλο Υ3') + '<div class="cap"><b>Φύλλο Υ3 (δύο βραχίονες).</b> k = 3, a = 8 cm, βραχίονες 4 cm. Οι κύκλοι ακτίνας 4 και 8 cm βοηθούν στον έλεγχο. Για κάθε θ: 1ος βραχίονας από το O με γωνία 4θ, 2ος από το άκρο του με γωνία −2θ.</div>' + tab3;
+})();
+
+/* ============ ΣΕΙΡΑ ΒΗΜΑΤΩΝ ============ */
+var ORD = {
+  ky:{tag:'<span class="tag ky">🧵 Σχοινί</span>', con:'ky', t:'Γιατί για περιττό k τα πέταλα είναι k και για άρτιο 2k', hint:'Ξεκίνα από τις «καμπούρες» του συν(kθ) και μετά σύγκρινε το θ με το θ + 180°.', s:[
+    ['Το συν(kθ) έχει περίοδο 360°/k, άρα σε μια ολόκληρη στροφή έχει 2k «καμπούρες» (k θετικές και k αρνητικές).', 'Οι καμπούρες.'],
+    ['Κάθε καμπούρα δίνει ένα πέταλο, γιατί το r ξεκινά από 0, φτάνει στο ±a και ξαναγίνεται 0.', 'Καμπούρα = πέταλο.'],
+    ['Για θ από 0° ως 180° σχεδιάζονται ήδη k πέταλα.', 'Η πρώτη μισή στροφή.'],
+    ['Για περιττό k ισχύει r(θ + 180°) = a συν(kθ + k · 180°) = −r(θ).', 'Η σχέση για περιττό k.'],
+    ['Το σημείο (−r, θ + 180°) είναι το ίδιο με το (r, θ), άρα η δεύτερη μισή στροφή ξαναζωγραφίζει τα ίδια πέταλα: μένουν k.', 'Τα ίδια πέταλα.'],
+    ['Για άρτιο k ισχύει r(θ + 180°) = r(θ): προκύπτουν τα συμμετρικά ως προς το O σημεία, δηλαδή νέα πέταλα, συνολικά 2k.', 'Το άρτιο k.']]},
+  eq:{tag:'<span class="tag ast">Εμβαδόν</span>', con:'', t:'Το εμβαδόν ενός πετάλου', hint:'Από το άνοιγμα του πετάλου στους κυκλικούς τομείς, μετά το ολοκλήρωμα και ο τύπος του συν².', s:[
+    ['Ένα πέταλο απλώνεται από θ = −90°/k ως θ = 90°/k.', 'Το άνοιγμα.'],
+    ['Το χωρίζουμε σε λεπτούς κυκλικούς τομείς με γωνία dθ.', 'Οι τομείς.'],
+    ['Κάθε τομέας έχει εμβαδόν περίπου ½ r² dθ.', 'Ένας τομέας.'],
+    ['Άρα το εμβαδόν είναι ½ ∫ a² συν²(kθ) dθ, από −π/(2k) ως π/(2k).', 'Το ολοκλήρωμα.'],
+    ['Με συν²u = (1 + συν2u)/2, το ολοκλήρωμα του συν²(kθ) σε διάστημα πλάτους π/k είναι π/(2k).', 'Ο υπολογισμός.'],
+    ['Άρα εμβαδόν πετάλου = ½ a² · π/(2k) = πa²/(4k).', 'Ο τύπος.']]},
+  sk:{tag:'<span class="tag sk">⚙ Βραχίονες</span>', con:'sk', t:'Ο ρόδακας ως άθροισμα δύο περιστροφών', hint:'Παραμετρικές εξισώσεις, μετά οι τύποι γινομένου σε άθροισμα, και στο τέλος η ερμηνεία ως βραχίονες.', s:[
+    ['x = r συνθ = a συν(kθ) συνθ και y = a συν(kθ) ημθ.', 'Οι παραμετρικές.'],
+    ['Με συνA συνB = ½[συν(A + B) + συν(A − B)]: x = (a/2)[συν((k + 1)θ) + συν((k − 1)θ)].', 'Το x.'],
+    ['Με συνA ημB = ½[ημ(A + B) − ημ(A − B)]: y = (a/2)[ημ((k + 1)θ) − ημ((k − 1)θ)].', 'Το y.'],
+    ['Ο όρος (a/2)(συν((k + 1)θ), ημ((k + 1)θ)) είναι βραχίονας μήκους a/2 που γυρίζει με γωνία (k + 1)θ.', 'Ο πρώτος βραχίονας.'],
+    ['Ο όρος (a/2)(συν((k − 1)θ), −ημ((k − 1)θ)) είναι βραχίονας μήκους a/2 που γυρίζει αντίθετα, με γωνία (k − 1)θ.', 'Ο δεύτερος βραχίονας.'],
+    ['Το άκρο του δεύτερου βραχίονα, τοποθετημένου στο άκρο του πρώτου, είναι το σημείο του ρόδακα.', 'Το άθροισμα.']]}
+};
+const LET = 'ΑΒΓΔΕΖΗΘΙΚΛΜ';
+function shuffled(n, seed){ let a = [...Array(n).keys()], s = seed; for(let i = n - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if(a.every((v, i) => v === i)) a.reverse(); return a; }
+Object.keys(ORD).forEach((k, ix) => {
+  const O = ORD[k], host = $('[data-ord="' + k + '"]'), sh = shuffled(O.s.length, 17 + ix * 31);
+  O.help = 0;
+  host.innerHTML = '<h4>' + O.tag + O.t + '</h4><ol></ol>' +
+    '<div class="qa noprint"><button type="button" class="pri" data-a="chk">Έλεγχος</button><button type="button" data-a="help">💡 Βοήθεια 1</button><button type="button" data-a="mix">Ανακάτεμα</button><div class="fbk" aria-live="polite"></div><div class="helps"></div></div>' +
+    '<div class="onlyprint"><ol style="list-style:none;padding:0;display:block!important">' + sh.map((v, i) => '<li style="display:block;border:0;background:none;padding:2px 0;cursor:auto"><b>' + LET[i] + '.</b> ' + esc(O.s[v][0]) + '</li>').join('') + '</ol><p>Σωστή σειρά: ' + sh.map(() => '___').join(' → ') + '</p></div>';
+  const ol = $('ol', host), fb = $('.fbk', host), hl = $('.helps', host);
+  O.letters = {}; sh.forEach((v, i) => { O.letters[v] = LET[i]; });
+  function row(v){ const li = document.createElement('li'); li.dataset.v = v; li.innerHTML = '<span class="nr"></span><span class="tx">' + esc(O.s[v][0]) + '</span><button type="button" aria-label="Πάνω">▲</button><button type="button" aria-label="Κάτω">▼</button>';
+    const [up, dn] = $$('button', li);
+    up.addEventListener('click', () => { if(li.classList.contains('lock')) return; let p = li.previousElementSibling; while(p && p.classList.contains('lock')) p = p.previousElementSibling; if(p) ol.insertBefore(li, p); renum(); up.focus(); });
+    dn.addEventListener('click', () => { if(li.classList.contains('lock')) return; let q = li.nextElementSibling; while(q && q.classList.contains('lock')) q = q.nextElementSibling; if(q) ol.insertBefore(li, q.nextSibling); renum(); dn.focus(); });
+    li.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON' || li.classList.contains('lock')) return; e.preventDefault(); li.classList.add('dragging');
+      const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest('li'); $$('li', ol).forEach(x => x.classList.remove('over')); if(t && t !== li && t.parentNode === ol && !t.classList.contains('lock')){ t.classList.add('over'); const r = t.getBoundingClientRect(); ol.insertBefore(li, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t); renum(); } };
+      const upf = () => { li.classList.remove('dragging'); $$('li', ol).forEach(x => x.classList.remove('over')); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); document.removeEventListener('pointercancel', upf); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf); document.addEventListener('pointercancel', upf); });
+    return li; }
+  function renum(){ $$('li', ol).forEach((li, i) => { $('.nr', li).textContent = (i + 1) + '.'; li.classList.remove('good', 'bad'); }); }
+  function fill(order){ ol.innerHTML = ''; order.forEach(v => ol.appendChild(row(v))); renum(); }
+  function lockAt(v){ const li = ol.querySelector('li[data-v="' + v + '"]'), items = $$('li', ol), target = items[v]; if(li !== target) ol.insertBefore(li, target); li.classList.add('lock'); li.title = 'Κλειδωμένο από τη βοήθεια'; renum(); }
+  fill(sh);
+  $('[data-a=mix]', host).addEventListener('click', () => { O.help = 0; hl.innerHTML = ''; $('[data-a=help]', host).disabled = false; $('[data-a=help]', host).textContent = '💡 Βοήθεια 1'; fb.className = 'fbk'; fill(shuffled(O.s.length, Math.floor(Math.random() * 99991))); });
+  $('[data-a=chk]', host).addEventListener('click', () => {
+    const cur = $$('li', ol).map(li => +li.dataset.v); let first = -1, good = 0;
+    $$('li', ol).forEach((li, i) => { const ok = cur[i] === i; li.classList.toggle('good', ok); li.classList.toggle('bad', !ok); if(ok) good++; else if(first < 0) first = i; });
+    fb.className = 'fbk show ' + (first < 0 ? 'ok' : 'no');
+    if(first < 0){ fb.innerHTML = '✔ Σωστή σειρά. Διάβασε την απόδειξη από πάνω προς τα κάτω: κάθε βήμα προκύπτει από το προηγούμενο.'; DONE['o_' + k] = 1; }
+    else fb.innerHTML = '✘ Στη σωστή θέση είναι ' + good + ' από ' + cur.length + ' βήματα. Το πρώτο λάθος είναι στη θέση ' + (first + 1) + ': «' + esc(O.s[cur[first]][0].slice(0, 60)) + (O.s[cur[first]][0].length > 60 ? '…' : '') + '». ' + O.s[cur[first]][1];
+    updProg();
+  });
+  $('[data-a=help]', host).addEventListener('click', e => {
+    const n = O.help; if(n >= 3) return; let msg;
+    if(n === 0) msg = O.hint;
+    else if(n === 1){ lockAt(0); lockAt(O.s.length - 1); msg = 'Κλείδωσα στη θέση τους το πρώτο και το τελευταίο βήμα (μπλε). Τοποθέτησε τα ενδιάμεσα.'; }
+    else { for(let i = 1; i < O.s.length - 1; i += 2) lockAt(i); msg = 'Κλείδωσα και κάθε δεύτερο ενδιάμεσο βήμα. Τα υπόλοιπα μπαίνουν στα κενά.'; }
+    const d = document.createElement('div'); d.className = 'h'; d.innerHTML = '<b>Βοήθεια ' + (n + 1) + ':</b> ' + msg; hl.appendChild(d); O.help = n + 1; HELPS['o_' + k] = O.help;
+    e.target.textContent = O.help >= 3 ? 'Δεν υπάρχει άλλη βοήθεια' : '💡 Βοήθεια ' + (O.help + 1); if(O.help >= 3) e.target.disabled = true; updProg();
+  });
+});
+$('#ansOrd').innerHTML = Object.keys(ORD).map(k => { const O = ORD[k]; return '<div' + (O.con ? ' data-con="' + O.con + '"' : '') + '><p><b>' + O.t + '.</b> Στο έντυπο: ' + O.s.map((_, i) => O.letters[i]).join(' → ') + '</p><ol>' + O.s.map(s => '<li>' + esc(s[0]) + '</li>').join('') + '</ol></div>'; }).join('');
+updProg();
+
+/* ============ ΣΩΚΡΑΤΙΚΟΣ ΟΔΗΓΟΣ (χωρίς ΤΝ) ============ */
+const SOC = {
+  ky:[
+    ['Για θ = 36°, πόσο είναι το r = 4 συν(5θ);', [['-4', '−4', 'μειον 4', 'αρνητικ']], 'Σωστά: r = 4 συν180° = −4.', 'Υπολόγισε πρώτα το 5θ.'],
+    ['Πού σημειώνεις το σημείο όταν r = −4 και θ = 36°;', [['216', 'αντιθετ', 'πισω', '180']], 'Ακριβώς: 4 m στην κατεύθυνση 36° + 180° = 216°.', 'Τι σημαίνει «σχοινί με αρνητικό μήκος»; Προς ποια μεριά του πασσάλου;'],
+    ['Για k = 3, τα σημεία με αρνητικό r δίνουν νέα πέταλα;', [['οχι', 'ιδια', 'ξανα', 'πανω']], 'Σωστά: για περιττό k πέφτουν πάνω στα ίδια πέταλα.', 'Σημείωσε με άλλο χρώμα τα σημεία για θ από 180° ως 360°. Πού πέφτουν;']
+  ],
+  sk:[
+    ['Πόσα πέταλα δίνει το k = 6;', [['12', 'δωδεκα']], 'Σωστά: 2k = 12, γιατί το k είναι άρτιο.', 'Δοκίμασε στο εργαστήριο, ή θυμήσου τι έδωσε το k = 2.'],
+    ['Ποιοι αριθμοί πετάλων βγαίνουν με ακέραιο k;', [['περιττ', '1, 3', '1,3'], ['4', 'τετραπλασ', 'πολλαπλασ']], 'Ακριβώς: 1, 3, 5, … (περιττοί) και 4, 8, 12, … (πολλαπλάσια του 4).', 'Γράψε τα πέταλα για k = 1, 2, 3, 4, 5, 6.'],
+    ['Πώς θα φτιάχναμε λουλούδι για έξι τμήματα;', [['12', 'δυο', '3/2', 'κλασμ']], 'Σωστά: με k = 6 (12 πέταλα, δύο για κάθε τμήμα) ή με k = 3/2 (6 πέταλα που επικαλύπτονται).', 'Έξι πέταλα δεν βγαίνουν με ακέραιο k. Σκέψου δύο πέταλα ανά τμήμα, ή ένα κλάσμα.']
+  ],
+  eq:[
+    ['Γράψε τις παραμετρικές εξισώσεις του ρόδακα.', [['συνθ', 'cos(θ)', 'cosθ'], ['ημθ', 'sin(θ)', 'sinθ']], 'Σωστά: x = a συν(kθ) συνθ, y = a συν(kθ) ημθ.', 'Θυμήσου: x = r συνθ, y = r ημθ.'],
+    ['Από ποια γωνία ως ποια απλώνεται ένα πέταλο;', [['90', 'π/2', 'π/(2k)']], 'Ακριβώς: από −90°/k ως 90°/k.', 'Πού μηδενίζεται το συν(kθ) γύρω από το θ = 0;'],
+    ['Ποιο είναι το εμβαδόν ενός πετάλου;', [['πa²/(4k)', 'πa^2/(4k)', 'πa²/4k', 'πα²/(4k)', '4k']], 'Σωστά: πa²/(4k).', 'Άθροισε κυκλικούς τομείς ½ r² dθ στο άνοιγμα ενός πετάλου.']
+  ]
+};
+function buildSoc(){
+  const k = $('#socSel').value, box = $('#socSteps'); box.innerHTML = '';
+  SOC[k].forEach((st, i) => {
+    const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = '<div><b>Ερώτηση ' + (i + 1) + ' από ' + SOC[k].length + '.</b> ' + st[0] + '</div><textarea class="free" aria-label="Η απάντησή μου"></textarea><button type="button" style="margin-top:6px">Δες τι λέει ο οδηγός</button><div class="reply" aria-live="polite"></div>';
+    const ta = $('textarea', d), rp = $('.reply', d);
+    $('button', d).addEventListener('click', () => {
+      const t = norm(ta.value), txt = ta.value.trim();
+      if(txt.length < 4){ rp.className = 'reply show'; rp.innerHTML = 'Γράψε πρώτα την απάντησή σου, ακόμα κι αν δεν είσαι σίγουρος/η. Ένα λάθος βοηθά περισσότερο από ένα κενό.'; return; }
+      const okAll = st[1].every(g => g.some(w => t.includes(norm(w))));
+      rp.className = 'reply show'; rp.innerHTML = (okAll ? '✔ ' + st[2] : '↺ ' + st[3]);
+    });
+    box.appendChild(d);
+  });
+}
+$('#socSel').addEventListener('change', buildSoc); buildSoc();
+
+/* ============ PROMPTS ΓΙΑ ΤΝ ============ */
+const PROMPTS = [
+  ['Σωκρατικός βοηθός (πρώτο μήνυμα της συνομιλίας)', 'Θα λειτουργήσεις ως σωκρατικός βοηθός Μαθηματικών για μαθητή ή μαθήτρια Λυκείου που μελετά τους ρόδακες r = a συν(kθ), με αφορμή ένα λουλούδι που θα ζωγραφιστεί στην αυλή με πάσσαλο, σχοινί και κιμωλία, ένα πέταλο για κάθε τμήμα.\nΚανόνες:\n1) Μη μου δώσεις έτοιμη λύση ούτε τελικό αποτέλεσμα.\n2) Κάνε μία ερώτηση τη φορά και περίμενε την απάντησή μου.\n3) Όταν κάνω λάθος, ρώτησέ με κάτι που θα με βοηθήσει να το βρω ή ζήτησέ μου να ελέγξω με συγκεκριμένο αριθμό.\n4) Αν κολλήσω τρεις φορές, δώσε μια μικρή υπόδειξη, όχι τη λύση.\n5) Στο τέλος ζήτα μου μια σύντομη σύνοψη.\nΘέμα που δουλεύω: [γράψε εδώ].'],
+  ['Έλεγχος επιχειρήματος', 'Σου δίνω το επιχείρημα που έγραψα για το γιατί ο ρόδακας r = a συν(kθ) έχει k πέταλα για περιττό k και 2k για άρτιο. Μην το ξαναγράψεις και μη μου δώσεις τη λύση.\nΑ) Πες μου ποια βήματα είναι σωστά και δικαιολογημένα.\nΒ) Εντόπισε βήματα που δεν δικαιολογούνται και ρώτησέ με μια ερώτηση για καθένα.\nΓ) Πρότεινε έναν αριθμητικό έλεγχο.\nΤο επιχείρημά μου: [επικόλλησε εδώ]'],
+  ['Αντιπαράδειγμα', 'Ισχυρίζομαι ότι: [π.χ. «ο ρόδακας r = a συν(kθ) έχει πάντα k πέταλα»]. Βρες αντιπαράδειγμα ή υπολογισμό που τον ελέγχει. Αν ο ισχυρισμός στέκει, εξήγησε γιατί.'],
+  ['Έλεγχος των ισχυρισμών της ΤΝ', 'Γράψε ένα μικρό πρόγραμμα Python που υπολογίζει το εμβαδόν ενός πετάλου του r = 4 συν(3θ) αθροίζοντας 10000 λεπτούς κυκλικούς τομείς, και πες μου τι τιμή να περιμένω. Αν ο έλεγχος δεν συμφωνεί με αυτό που είπες, πες το καθαρά.'],
+  ['Αναθεώρηση', 'Παρακάτω είναι η πρώτη και η δεύτερη εκδοχή του επιχειρήματός μου. Σύγκρινέ τες: τι βελτιώθηκε και τι λείπει ακόμα; Μην ξαναγράψεις το κείμενο.\nΠρώτη: [ … ]\nΔεύτερη: [ … ]'],
+  ['Ιστορία', 'Ρώτησέ με τρεις ερωτήσεις για την ιστορία των ροδάκων και τον Guido Grandi. Μετά από κάθε απάντησή μου, πες μου αν είναι ακριβής και πού μπορώ να το επιβεβαιώσω σε αξιόπιστη πηγή.']
+];
+(function(){
+  const box = $('#prompts');
+  box.innerHTML = '<div class="box ai noprint"><b>Τέσσερις κανόνες καλής χρήσης:</b> (1) Γράφεις πρώτα εσύ και μετά ρωτάς. (2) Ό,τι λέει η ΤΝ, το ελέγχεις με ένα νούμερο ή ένα σχήμα. (3) Κρατάς σημειώσεις: τι ρώτησα, τι απάντησε, τι δέχτηκα και τι απέρριψα, και γιατί. (4) Δεν αντιγράφεις: ξαναγράφεις με δικά σου λόγια.</div>';
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'promptbox'; d.innerHTML = '<h4 style="margin-bottom:0">' + (i + 1) + '. ' + p[0] + '</h4><pre>' + esc(p[1]) + '</pre><button type="button" class="noprint" aria-label="Αντιγραφή prompt ' + (i + 1) + '">Αντιγραφή</button>';
+    $('button', d).addEventListener('click', e => copyText(p[1], e.target)); box.appendChild(d);
+  });
+  box.insertAdjacentHTML('beforeend', '<div class="box warn"><b>Πίνακας καταγραφής της συνομιλίας μου με την ΤΝ</b><table class="ws-tab"><tr><th>Τι ρώτησα</th><th>Τι απάντησε</th><th>Τι δέχτηκα / τι απέρριψα και γιατί</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>');
+})();
+function copyText(t, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = 'Αντιγράφηκε ✓'; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('Επίλεξε το κείμενο και αντίγραψέ το με Ctrl+C.'); } document.body.removeChild(ta); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+$$('pre').forEach(pr => { if(pr.closest('.promptbox') || !pr.closest('#appB, #appD')) return; const w = document.createElement('div'); w.className = 'promptbox'; pr.parentNode.insertBefore(w, pr); w.appendChild(pr); const b = document.createElement('button'); b.type = 'button'; b.className = 'noprint'; b.textContent = 'Αντιγραφή'; b.addEventListener('click', e => copyText(pr.textContent, e.target)); w.appendChild(b); });
+
+/* ============ ΠΙΝΑΚΑΣ ΑΠΑΝΤΗΣΕΩΝ ΟΘΟΝΗΣ ============ */
+(function(){
+  const rows = Object.keys(QS).sort((a, b) => QS[a].n - QS[b].n).map(id => {
+    const Q = QS[id]; let a;
+    if(Q.type === 'num') a = Q.sol; else if(Q.type === 'choice') a = Q.opts.filter(o => o.ok).map(o => esc(o.t)).join('');
+    else a = Q.rows.map(r => esc(r[0]) + ' → <b>' + r[1] + '</b>').join('<br>');
+    return '<tr><td class="c">' + Q.n + '</td><td class="c"><span class="lv ' + Q.lv + '" style="margin:0 auto">' + Q.lv + '</span></td><td>' + a + '</td></tr>';
+  }).join('');
+  $('#ansTable').innerHTML = '<table><tr><th class="c" style="width:90px">Ερώτηση</th><th class="c" style="width:70px">Επίπεδο</th><th>Σωστή απάντηση</th></tr>' + rows + '</table>';
+})();
+$('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = b.classList.toggle('off'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '🙈 Απόκρυψη απαντήσεων' : '👁 Εμφάνιση απαντήσεων'; });
+
+/* ============ ΕΚΤΥΠΩΣΗ ============ */
+function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
+$('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pAll').addEventListener('click', () => printMode('print-all'));
+
+/* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
+(function(){
+  const map = {kyk:'kyk', ell:'ell', par:'par', hyp:'hyp'};
+  $$('.act.sk,.act.ky').forEach(a => { if(!a.dataset.con) a.dataset.con = ['sk', 'ky'].filter(c => a.classList.contains(c)).join(' '); });
+  const on = {sk:true, ky:true};
+  function apply(){ $$('[data-con]').forEach(el => { const cs = el.dataset.con.split(/\s+/); el.classList.toggle('conHide', !cs.some(c => on[c])); }); $$('.conb').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.c])); }
+  $$('.conb').forEach(b => b.addEventListener('click', () => { on[b.dataset.c] = !on[b.dataset.c]; apply(); }));
+  $('#conAll').addEventListener('click', () => { Object.keys(on).forEach(k => on[k] = true); apply(); });
+  apply();
+})();
+</script>
+<style>.homeFab{position:fixed;left:14px;bottom:14px;z-index:50;background:#16213a;color:#fff;text-decoration:none;font:600 .92rem "Segoe UI",sans-serif;padding:9px 14px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homeFab:hover,.homeFab:focus-visible{background:#2f4b7c}@media print{.homeFab{display:none}}</style>
+<a class="homeFab" href="../index.html" title="Επιστροφή στην αρχική σελίδα «Επώνυμες καμπύλες»">⌂ Επώνυμες καμπύλες</a>
+</body>
+</html>
