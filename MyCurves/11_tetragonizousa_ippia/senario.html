@@ -152,6 +152,24 @@ footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
   body.print-ws #worksheet{break-before:auto}
   body.print-ws .wsProb{display:block}
 }
+
+/* συμπυκνωμένο φύλλο εργασίας */
+@page compact{size:A4;margin:9mm 10mm}
+@media print{
+  body.print-compact{page:compact;font-size:9.5pt;line-height:1.3}
+  body.print-compact header.top{padding:0 0 3px} body.print-compact header.top h1{font-size:15pt;margin:0}
+  body.print-compact header.top .sub{display:none}
+  body.print-compact main>section:not(#worksheet),body.print-compact header.top .meta,body.print-compact footer{display:none!important}
+  body.print-compact .wsProb{display:block}
+  body.print-compact section.part,body.print-compact #worksheet,body.print-compact #worksheet *{break-before:auto!important}
+  body.print-compact #worksheet .sheet{break-before:page!important}
+  body.print-compact .act,body.print-compact .box{break-inside:auto}
+  body.print-compact h2{font-size:13pt;margin:8px 0 4px} body.print-compact h3{font-size:11pt;margin:6px 0 3px} body.print-compact h4{font-size:10pt;margin:5px 0 2px}
+  body.print-compact p,body.print-compact li{margin-top:2px;margin-bottom:2px}
+  body.print-compact .act,body.print-compact .q,body.print-compact .box{margin:4px 0!important;padding:4px 6px!important}
+  body.print-compact .lines i{height:17px}
+  body.print-compact #worksheet svg:not(.sheet svg),body.print-compact #worksheet canvas,body.print-compact #worksheet img{max-height:62mm;width:auto;max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -183,6 +201,7 @@ footer{color:var(--mut);font-size:.85rem;padding:20px 0 40px;text-align:center}
       <button type="button" class="conb" data-c="ky" aria-pressed="true">📐 Διχοτομήσεις</button><button type="button" class="conb" data-c="sk" aria-pressed="true">⏱ Δύο κινήσεις</button><button type="button" id="conAll" title="Άνοιξε όλα">Όλα</button></span>
     <span class="sp"></span>
     <button id="pWs" class="pri" type="button">🖨 Εκτύπωση φύλλου</button>
+    <button id="pWsC" type="button" title="Το φύλλο εργασίας σε λιγότερες σελίδες: μικρότερα γράμματα, λιγότερος χώρος γραφής, χωρίς αλλαγή σελίδας ανάμεσα στα μέρη">🖨 Συμπυκνωμένο φύλλο</button>
     <button id="pAll" type="button">🖨 Εκτύπωση όλων</button>
   </div>
 </nav>
@@ -1140,6 +1159,7 @@ $('#bAns').addEventListener('click', e => { const b = $('#ansBody'); const on = 
 /* ============ ΕΚΤΥΠΩΣΗ ============ */
 function printMode(cls){ document.body.classList.add(cls); const clear = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', clear); }; window.addEventListener('afterprint', clear); window.print(); }
 $('#pWs').addEventListener('click', () => printMode('print-ws'));
+$('#pWsC').addEventListener('click', () => printMode('print-compact'));
 $('#pAll').addEventListener('click', () => printMode('print-all'));
 
 /* ============ ΑΝΟΙΓΜΑ / ΚΛΕΙΣΙΜΟ ΚΑΜΠΥΛΩΝ ============ */
