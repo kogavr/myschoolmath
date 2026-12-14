@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ραντάρ Σχολικών Μαθηματικών</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700;800&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ζωντανό αλλά καθαρό εργαλείο εκπαιδευτικού
+   IDEA: οθόνη ραντάρ πάνω σε καρτεσιανό επίπεδο — κάθε κουκκίδα ένα αποτέλεσμα, πιο κοντά στο κέντρο = πιο πρόσφατο
+   PICTURE: μεγάλο ζωντανό ραντάρ με τρεις τομείς (ειδήσεις, διαγωνισμοί, εφαρμογές) και σάρωση
+   COLOUR and TYPE: βαθύ μπλε μελάνι, χαρτί μιλιμετρέ, κοραλί/τιρκουάζ/ουρανί για τα τρία είδη· Noto Serif + Noto Sans
+   LAYOUT: ζώνη-ήρωας (τίτλος, αριθμοί, ραντάρ) → χρονολόγιο 2026 → κριτήρια → κάρτες → ταξινομητής */
+:root{color-scheme:light dark;--bg:light-dark(#f7f9fd,#0c1220);--grid:light-dark(#e2e8f3,#172036);--grid2:light-dark(#cfd8e8,#202b45);--ink:light-dark(#13213d,#e7edf8);--mute:light-dark(#56637c,#9aa8c2);--card:light-dark(#fff,#141c2d);--line:light-dark(#d6deeb,#26314d);
+--hero:#0f2a5c;--hero2:#16397a;--news:#3d8bff;--event:#14b38a;--app:#ff6b4a;--gold:#f4b400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip;background:var(--bg);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:radial-gradient(120% 90% at 80% 40%,var(--hero2),var(--hero) 70%);color:#eef3ff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,40px);align-items:center;padding-block:clamp(24px,4vw,52px)}
+h1{font:800 clamp(32px,5.2vw,52px)/1.04 "Noto Serif",serif;margin:0 0 10px;text-wrap:balance}
+h1 em{font-style:normal;color:#ffd5c9}
+.lead{color:#c8d5f2;margin:0 0 20px;max-width:46ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:12px;cursor:pointer;color:inherit;text-align:left;font:inherit;min-height:44px}
+.stat:hover,.stat[aria-pressed=true]{background:#ffffff22;border-color:#ffffff55}
+.stat b{display:block;font:800 clamp(26px,4vw,36px)/1 "Noto Serif",serif}
+.stat span{font-size:13px;color:#c8d5f2;display:flex;align-items:center;gap:6px;margin-top:6px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.levels{display:grid;gap:6px;font-size:13px;color:#c8d5f2}
+.lv{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2em;align-items:center;gap:8px}
+.lv i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#8fb6ff,#ffd5c9)}
+.lv em{font-style:normal;text-align:right;color:#fff}
+.hmeta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.pill{font-size:13px;border:1px solid #ffffff33;border-radius:999px;padding:5px 12px;color:#dfe8ff;white-space:nowrap}
+.radar{position:relative;max-width:520px;width:100%;justify-self:center}
+.radar svg{width:100%;aspect-ratio:570/460;display:block;overflow:visible}
+.blip{cursor:pointer}.blip circle.c{transition:r .15s}.blip:hover circle.c,.blip:focus circle.c{r:9}
+.blip:focus{outline:none}.blip:focus circle.ring{stroke:#fff;stroke-width:2}
+.sweep{transform-origin:200px 200px;transform-box:view-box}
+#tip{position:absolute;pointer-events:none;background:#fff;color:#13213d;font-size:13px;line-height:1.35;padding:8px 10px;border-radius:10px;box-shadow:0 8px 24px #0005;max-width:240px;opacity:0;transition:opacity .15s;z-index:2}
+.band{padding:clamp(20px,3vw,36px) 0}
+h2{font:700 clamp(22px,3vw,28px)/1.15 "Noto Serif",serif;margin:0 0 12px}
+.timeline{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:130px;border-bottom:2px solid var(--ink);padding:0 2px}
+.mcol{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;height:100%;cursor:pointer;border-radius:8px 8px 0 0;padding:4px 0;background:none;border:0;color:inherit;font:inherit}
+.mcol:hover,.mcol[aria-pressed=true]{background:light-dark(#e8eefb,#1c2742)}
+.mcol .d{width:min(16px,80%);aspect-ratio:1;border-radius:50%}
+.mlabels{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+.tlnote{font-size:13px;color:var(--mute);margin-top:6px}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;box-shadow:0 6px 20px light-dark(#13213d12,#0006)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input[type=search]{flex:1 1 240px;padding-left:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2356637c' stroke-width='2'%3E%3Ccircle cx='8.5' cy='8.5' r='6'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center}
+select{flex:1 1 150px}
+.chip{font:500 14px "Noto Sans",system-ui,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--app);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin:18px 2px 10px}
+.list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.card .wm{position:absolute;right:-14px;top:-18px;font:800 96px/1 "Noto Serif",serif;opacity:.07;pointer-events:none}
+.head{display:flex;gap:12px;align-items:flex-start}
+.ico{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff}
+.ico svg{width:24px;height:24px}
+.card h3{font:700 17px/1.3 "Noto Serif",serif;margin:2px 0 0}
+.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.card p{margin:0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tag{border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mute);white-space:nowrap}
+.cost{border:0;color:#fff;font-weight:700}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:auto;border-top:1px dashed var(--line);padding-top:6px}
+.star{background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:var(--line);min-width:44px;min-height:44px}
+.star[aria-pressed=true]{color:var(--gold)}
+.mine{color:var(--app)}
+.empty{padding:36px;text-align:center;color:var(--mute);background:var(--card);border-radius:16px;border:1px dashed var(--line)}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;grid-template-columns:auto minmax(0,1fr)}
+.ask>svg{width:72px;height:72px}
+.ask .in{display:grid;gap:10px}
+.ask p{margin:0;color:var(--mute);font-size:15px}
+textarea{width:100%;min-height:96px;resize:vertical}
+.btn{font:700 15px "Noto Sans",system-ui,sans-serif;background:var(--app);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.light{background:#fff;color:var(--hero)}
+.btn:disabled{opacity:.5;cursor:default}
+#askOut,#installOut{font-size:14px;min-height:1.2em}
+#askOut{color:var(--mute)}#installOut{color:#c8d5f2}
+.reset{font:700 15px "Noto Sans",system-ui,sans-serif;background:#ffffff14;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.reset:hover{background:#ffffff26}.reset svg{width:18px;height:18px}
+.flash{animation:flash .8s ease}@keyframes flash{0%{filter:brightness(1.8)}100%{filter:none}}
+.note{font-size:13px;color:var(--mute);padding-bottom:40px}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.radar{max-width:420px}.ask{grid-template-columns:minmax(0,1fr)}.ask>svg{display:none}}
+@media(max-width:520px){.mlabels span:nth-child(even){visibility:hidden}.months{height:110px}.lv{grid-template-columns:8.5em minmax(0,1fr) 2em}}
+@media(prefers-reduced-motion:no-preference){.sweep{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.card{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}.ping{animation:ping 2.4s ease-out infinite}@keyframes ping{from{r:4;opacity:.8}to{r:18;opacity:0}}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap hgrid">
+  <div>
+   <div style="margin:0 0 16px"><a class="btn light" id="btnHome" href="../index.html" title="Επιστροφή στην αρχική «Οι Εφαρμογές μου»" style="text-decoration:none;display:inline-flex;align-items:center">🏠 Οι Εφαρμογές μου</a></div>
+   <h1>Ραντάρ <em>Σχολικών Μαθηματικών</em></h1>
+   <p class="lead">Ειδήσεις, διαγωνισμοί και εφαρμογές για τα Μαθηματικά του σχολείου, συγκεντρωμένα από το διαδίκτυο. Πατήστε μια κουκκίδα στο ραντάρ ή έναν αριθμό για να φιλτράρετε.</p>
+   <div class="stats" id="stats"></div>
+   <div class="levels" id="levels" aria-label="Κατανομή ανά βαθμίδα"></div>
+   <div class="hmeta"><span class="pill">Τελευταία ενημέρωση: 1 Δεκ 2026, 12:45</span><button class="btn light" id="installBtn" hidden>Εγκατάσταση στον υπολογιστή</button><span id="installOut"></span></div>
+   <div class="hmeta" style="margin-top:10px"><button class="reset" id="resetRadar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Αρχικοποίηση ραντάρ</button><span id="resetOut" style="font-size:14px;color:#c8d5f2" aria-live="polite"></span></div>
+  </div>
+  <div class="radar" id="radarBox"><svg id="radar" viewBox="-85 -30 570 460" role="img" aria-label="Ραντάρ αποτελεσμάτων: πιο κοντά στο κέντρο σημαίνει πιο πρόσφατο"></svg><div id="tip"></div><p style="margin:6px 0 0;text-align:center;font-size:13px;color:#c8d5f2">Κέντρο = πιο πρόσφατα · εξωτερικός δακτύλιος = χωρίς ημερομηνία</p></div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="band">
+  <h2>Το 2026 μήνα με τον μήνα</h2>
+  <div class="timeline">
+   <div class="months" id="months"></div>
+   <div class="mlabels" id="mlabels"></div>
+   <div class="tlnote" id="tlnote">Πατήστε έναν μήνα για να δείτε μόνο τα αποτελέσματά του.</div>
+  </div>
+ </section>
+
+ <section class="band" style="padding-top:0">
+  <h2>Αναζήτηση και κριτήρια</h2>
+  <div class="bar" role="search">
+   <div class="row" id="types" aria-label="Είδος"></div>
+   <div class="row"><input type="search" id="q" placeholder="π.χ. Ολυμπιάδα, γεωμετρία, GeoGebra" aria-label="Αναζήτηση"></div>
+   <div class="row">
+    <select id="level" aria-label="Βαθμίδα"></select>
+    <select id="topic" aria-label="Θεματική"></select>
+    <select id="lang" aria-label="Γλώσσα"></select>
+    <select id="cost" aria-label="Κόστος"></select>
+    <select id="sort" aria-label="Ταξινόμηση">
+     <option value="date">Νεότερα πρώτα</option><option value="old">Παλαιότερα πρώτα</option><option value="az">Αλφαβητικά</option><option value="level">Κατά βαθμίδα</option><option value="fav">Αγαπημένα πρώτα</option>
+    </select>
+   </div>
+   <div class="row"><button class="chip" id="favOnly" aria-pressed="false">★ Μόνο αγαπημένα</button><button class="chip" id="reset">Καθαρισμός φίλτρων</button></div>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="list" id="list"></div>
+ </section>
+
+ <section class="band" id="askBox" hidden>
+  <div class="ask">
+   <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="4" y="10" width="52" height="58" rx="8" fill="#3d8bff22" stroke="#3d8bff" stroke-width="2"/><path d="M14 26h32M14 36h32M14 46h20" stroke="#3d8bff" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="20" r="16" fill="#ff6b4a"/><path d="M52 12v16M44 20h16" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
+   <div class="in">
+    <h2 style="margin:0">Προσθέστε κάτι που βρήκατε</h2>
+    <p>Επικολλήστε τίτλο, σύνδεσμο ή περιγραφή μιας είδησης ή εφαρμογής. Ο Claude την ταξινομεί αυτόματα (είδος, βαθμίδα, θεματική, κόστος) και την προσθέτει στη λίστα και στο ραντάρ. Ο Claude δεν ανοίγει τον σύνδεσμο· διαβάζει μόνο ό,τι επικολλήσετε.</p>
+    <textarea id="askIn" placeholder="π.χ. «Νέα εφαρμογή για κλάσματα με παιχνίδια για Δ΄–ΣΤ΄ Δημοτικού, δωρεάν, https://…»"></textarea>
+    <div class="row"><button class="btn" id="askBtn">Ταξινόμηση και προσθήκη</button><button class="btn ghost" id="stopBtn" hidden>Διακοπή</button></div>
+    <div id="askOut" aria-live="polite"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" style="padding-top:0">
+  <h2>Πηγές που παρακολουθούνται</h2>
+  <div class="bar"><div class="row" id="sources"></div>
+  <p style="margin:0;font-size:14px;color:var(--mute)">Οι πηγές αυτές ελέγχονται σε κάθε ενημέρωση του Ραντάρ.</p></div>
+ </section>
+
+ <p class="note">Το Ραντάρ ενημερώνεται περιοδικά· η ημερομηνία της τελευταίας ενημέρωσης φαίνεται στην κορυφή. Τα αποτελέσματα συγκεντρώθηκαν με αναζήτηση στο διαδίκτυο· οι περιλήψεις είναι δικές μας και για λεπτομέρειες ανοίξτε την πηγή. Τα αγαπημένα σας μένουν μόνο σε αυτόν τον browser.</p>
+</main>
+
+<script>
+{
+const DATA=[
+ {t:"news",title:"Τεχνητή νοημοσύνη: 372 μαθηματικά προβλήματα στο μικροσκόπιο των νέων μοντέλων",sum:"Άρθρο για το πώς τα νέα μοντέλα ΤΝ δοκιμάζονται σε εκατοντάδες μαθηματικά προβλήματα.",level:"Όλες",topic:"Τεχνητή νοημοσύνη",lang:"EL",date:"2026-11-30",src:"alfavita.gr",url:"https://www.alfavita.gr/koinonia/569795_tehniti-noimosyni-372-mathimatika-problimata-sto-mikroskopio-ton-neon-montelon"},
+ {t:"event",title:"Κυκλάδες: επιμορφωτική συνάντηση εκπαιδευτικών Μαθηματικών (ΠΕ03)",sum:"Συνάντηση στις 21 Νοεμβρίου 2026 για τους καθηγητές Μαθηματικών των Κυκλάδων· στο ίδιο ιστολόγιο και θέματα με λύσεις του «Θαλή».",level:"Εκπαιδευτικοί",topic:"Επιμόρφωση",lang:"EL",date:"2026-11-21",src:"blogs.sch.gr",url:"https://blogs.sch.gr/iokaragi/2026/11/17/themata-amp-amp-lyseis-toy-mathimatikoy-diagonismoy-thalis/"},
+ {t:"news",title:"Ιλινόι: πολιτειακό πρόγραμμα για την αριθμητική επάρκεια — τι μαθαίνουμε από τα σχολεία με τη μεγαλύτερη πρόοδο",sum:"Μετά το σχέδιο για την ανάγνωση, η πολιτεία ξεκίνησε φέτος αντίστοιχο πρόγραμμα για τα Μαθηματικά· ρεπορτάζ από δημοτικό με ποσοστό προόδου 75%.",level:"Δημοτικό",topic:"Εκπαιδευτική πολιτική",lang:"EN",date:"2026-12-01",src:"northernpublicradio.org",url:"https://northernpublicradio.org/wnij-news/2026-12-01/illinois-launched-an-initiative-to-boost-math-scores-what-can-we-learn-from-schools-already-seeing-the-most-growth"},
+ {t:"event",title:"youcubed: διαδικτυακό εργαστήριο «Άλγεβρα και αίσθηση του αριθμού»",sum:"1–2 Δεκεμβρίου 2026 για εκπαιδευτικούς Γυμνασίου–Λυκείου, και webinar για το youcubed+ στις 3 Δεκεμβρίου.",level:"Εκπαιδευτικοί",topic:"Επιμόρφωση",lang:"EN",date:"2026-12-01",src:"youcubed.org",url:"https://www.youcubed.org/"},
+ {t:"event",title:"Oxford: δημόσια διάλεξη του Alain Goriely για τα Μαθηματικά στην εποχή της ΤΝ",sum:"3 Δεκεμβρίου 2026· για την αναστάτωση που φέρνει η ΤΝ στα Μαθηματικά και τις νέες ευκαιρίες για μάθηση και διδασκαλία. Στο YouTube από τις 17 Δεκεμβρίου.",level:"Όλες",topic:"Τεχνητή νοημοσύνη",lang:"EN",date:"2026-12-03",src:"maths.ox.ac.uk",url:"https://www.maths.ox.ac.uk/news"},
+ {t:"event",title:"Ινδία: Εθνική Ημέρα Μαθηματικών (γενέθλια του Ramanujan)",sum:"Τρίτη 22 Δεκεμβρίου 2026, 139η επέτειος από τη γέννηση του Srinivasa Ramanujan — αφορμή για δραστηριότητες στην τάξη.",level:"Όλες",topic:"Εκλαΐκευση",lang:"EN",date:"2026-12-22",src:"vedantu.com",url:"https://www.vedantu.com/blog/national-mathematics-day"},
+ {t:"event",title:"Κύπρος: 22ο Παγκύπριο Μαθητικό Συνέδριο για τα Μαθηματικά",sum:"Μαζί με το 28ο Παγκύπριο Συνέδριο Μαθηματικής Παιδείας και Επιστήμης, 27–28 Νοεμβρίου 2026, στο Λύκειο Λινόπετρας στη Λεμεσό.",level:"Γυμνάσιο–Λύκειο",topic:"Διαγωνισμοί",lang:"EL",date:"2026-11-28",src:"cms.org.cy",url:"https://www.cms.org.cy/news/22o-pagkuprio-mathitiko-sunedrio-gia-mathimatika-8754"},
+ {t:"event",title:"Πολυτεχνείο Κρήτης: Ημέρα Επιστήμης και Τεχνολογίας «Θέλμα Μαυρίδου» 2026",sum:"28 Νοεμβρίου, 14:00–20:00, με 21 περίπτερα STEM για μαθητές Δημοτικού και τις οικογένειές τους.",level:"Δημοτικό",topic:"STEM",lang:"EL",date:"2026-11-28",src:"hania.news",url:"https://hania.news/2026/11/26/polytechneio-kritis-imera-epistimis-kai-technologias-%C2%ABthelma-mavridou%C2%BB-2026"},
+ {t:"event",title:"TEACHERWISE: online σεμινάριο Θετικών Επιστημών για την προετοιμασία της Γ΄ Λυκείου",sum:"Σάββατο 28 Νοεμβρίου 2026, 17:00–19:00, μέρος 10ωρου σεμιναρίου για εκπαιδευτικούς.",level:"Εκπαιδευτικοί",topic:"Επιμόρφωση",lang:"EL",date:"2026-11-28",src:"lisari.blogspot.com",url:"https://lisari.blogspot.com/"},
+ {t:"news",title:"Μαθηματικοί διαγωνισμοί 2026: θέματα από την Α΄ Γυμνασίου ως τη Γ΄ Λυκείου",sum:"Συγκεντρωμένα θέματα και επίσημες απαντήσεις της ΕΜΕ, με πολλές εναλλακτικές λύσεις.",level:"Γυμνάσιο–Λύκειο",topic:"Διαγωνισμοί",lang:"EL",date:"2026-11",src:"lisari.blogspot.com",url:"https://lisari.blogspot.com/"},
+ {t:"news",title:"Η καθηγήτρια Μαθηματικών που διανύει 240 χλμ. την ημέρα για τους μαθητές της",sum:"Η Άννα Χατζηστάθη ταξιδεύει καθημερινά από τη Λάρνακα στον Κάτω Πύργο Τηλλυρίας για να διδάξει Μαθηματικά σε ακριτικό σχολείο.",level:"Γυμνάσιο–Λύκειο",topic:"Εκπαιδευτικοί",lang:"EL",date:"2026-11-28",src:"anixneuseis.gr",url:"https://www.anixneuseis.gr/%CE%B1%CF%80%CF%8C-%CF%84%CE%B7-%CE%BB%CE%AC%CF%81%CE%BD%CE%B1%CE%BA%CE%B1-%CF%83%CF%84%CE%BF%CE%BD-%CE%BA%CE%AC%CF%84%CF%89-%CF%80%CF%8D%CF%81%CE%B3%CE%BF-%CE%B7-%CE%BA%CE%B1%CE%B8%CE%B7%CE%B3%CE%AE/"},
+ {t:"event",title:"Maths in Action: ημέρα εμπλουτισμού για μαθητές Λυκείου (Ηνωμένο Βασίλειο)",sum:"27 Νοεμβρίου 2026: ακαδημαϊκοί και επαγγελματίες δείχνουν τα Μαθηματικά πέρα από την τάξη, με ειδική ενότητα για τις εξετάσεις.",level:"Λύκειο",topic:"Εκλαΐκευση",lang:"EN",date:"2026-11-27",src:"educationinaction.org.uk",url:"https://educationinaction.org.uk/study-day/maths-in-action-27-11-2026/?output=pdf"},
+ {t:"event",title:"Μεξικό (Μιτσοακάν): Πολιτειακή Συνάντηση για τη Διδασκαλία των Μαθηματικών 2026",sum:"Εκπαιδευτικοί και διοίκηση συζητούν νέες στρατηγικές ώστε τα Μαθηματικά να συνδέονται με την καθημερινή ζωή των μαθητών.",level:"Εκπαιδευτικοί",topic:"Διδακτική",lang:"EN",date:"2026-11-24",src:"newsminimalist.com",url:"https://www.newsminimalist.com/articles/michoacan-builds-new-routes-for-teaching-mathematics-c6df8afd"},
+ {t:"news",title:"NCETM: δημοσιεύτηκε η ετήσια έκθεση του προγράμματος Maths Hubs 2025/26",sum:"Η έκθεση του βρετανικού κέντρου NCETM καλύπτει δράσεις και αποτελέσματα από την προσχολική ηλικία ως το Λύκειο.",level:"Όλες",topic:"Επιμόρφωση",lang:"EN",date:"2026-11-17",src:"ncetm.org.uk",url:"https://www.ncetm.org.uk/"},
+ {t:"news",title:"NCETM: ενημερώσεις Νοεμβρίου για Δημοτικό και Γυμνάσιο–Λύκειο",sum:"Μηνιαίες συνόψεις του NCETM με υλικό, ιδέες για την τάξη και πάνω από 30 χρηματοδοτούμενα προγράμματα επιμόρφωσης για το 2026/27.",level:"Εκπαιδευτικοί",topic:"Επιμόρφωση",lang:"EN",date:"2026-11-27",src:"ncetm.org.uk",url:"https://www.ncetm.org.uk/"},
+ {t:"news",title:"National Academies: διεθνείς πρακτικές για υπολογιστική σκέψη, επιστήμη δεδομένων και ΤΝ στα σχολικά Μαθηματικά",sum:"Πρακτικά εργαστηρίου του 2026 με παραδείγματα από διάφορες χώρες για την ένταξη της υπολογιστικής σκέψης, των δεδομένων και της ΤΝ στα Μαθηματικά K‑12.",level:"Όλες",topic:"Ψηφιακή μάθηση",lang:"EN",date:"2026",src:"nationalacademies.org",url:"https://www.nationalacademies.org/read/29489"},
+ {t:"news",title:"National Academies: μελέτη για τον εκσυγχρονισμό των Μαθηματικών από τη Γ΄ Γυμνασίου ως τα πρώτα χρόνια σπουδών",sum:"Επιτροπή εξετάζει πώς μπορούν να εκσυγχρονιστούν τα Μαθηματικά στις τάξεις 9–14, με έμφαση στη διδασκαλία και τον ρόλο της τεχνολογίας· ζητά απόψεις εκπαιδευτικών.",level:"Λύκειο",topic:"Εκπαιδευτική πολιτική",lang:"EN",date:"2026-07-09",src:"nationalacademies.org",url:"https://www.nationalacademies.org/projects/DEPS-MSEB-25-01"},
+ {t:"app",title:"NCTM Illuminations",sum:"Μαθήματα και διαδραστικές εφαρμογές του NCTM. Οι διαδραστικές μένουν ελεύθερες· τα πλήρη μαθήματα είναι για μέλη.",level:"Όλες",topic:"Πολλαπλά",lang:"EN",cost:"Freemium",plat:"Web",date:"",src:"nctm.org",url:"https://www.nctm.org/illuminations/"},
+ {t:"app",title:"stemNRICH (NRICH, Cambridge)",sum:"Προβλήματα Μαθηματικών για Φυσική, Τεχνολογία και Μηχανική: ρυθμοί μεταβολής, τριγωνομετρία, κλίμακες, γραφήματα δεδομένων, προγραμματισμός.",level:"Λύκειο",topic:"Γρίφοι & παιχνίδια",lang:"EN",cost:"Δωρεάν",plat:"Web",date:"",src:"nrich.maths.org",url:"https://nrich.maths.org/stemnrich"},
+ {t:"news",title:"ΙΕΠ: νέο πρόγραμμα επιμόρφωσης εκπαιδευτικών σε κατανόηση κειμένου, Μαθηματικά και Φυσικές Επιστήμες",sum:"Πρόσκληση της 2ας Νοεμβρίου 2026, προϋπολογισμού 615.000 €, για επιμόρφωση εκπαιδευτικών και Συμβούλων Εκπαίδευσης.",level:"Εκπαιδευτικοί",topic:"Επιμόρφωση",lang:"EL",date:"2026-11-02",src:"ΙΕΠ / alfavita.gr",url:"https://www.alfavita.gr/ekpaideysi/566665_iep-neo-programma-epimorfosis-ekpaideytikon-se-katanoisi-keimenoy-mathimatika-kai"},
+ {t:"event",title:"ΕνΕΔιΜ: 4η συνάντηση νέων ερευνητών — πόροι, σχεδιασμός μαθήματος και τεχνητή νοημοσύνη",sum:"Νέοι ερευνητές της Διδακτικής των Μαθηματικών παρουσιάζουν τη δουλειά τους για εκπαιδευτικούς πόρους, σχεδιασμό διδασκαλίας και ΤΝ.",level:"Εκπαιδευτικοί",topic:"Διδακτική",lang:"EL",date:"2026-10-09",src:"enedim.gr",url:"https://www.enedim.gr/index.php/el/"},
+ {t:"event",title:"10ο Συνέδριο ΕνΕΔιΜ «Διδακτική των Μαθηματικών και Πολιτειότητα»",sum:"Αλεξανδρούπολη, 17–19 Μαΐου. Η σελίδα της ΕνΕΔιΜ δεν αναφέρει έτος· λεπτομέρειες στο enedim10.eled.duth.gr.",level:"Εκπαιδευτικοί",topic:"Διδακτική",lang:"EL",date:"",src:"enedim.gr",url:"https://www.enedim.gr/index.php/el/"},
+ {t:"news",title:"PISA 2025: σχεδόν ένας στους δύο μαθητές στην Ελλάδα κάτω από το βασικό επίπεδο στα Μαθηματικά",sum:"Τα αποτελέσματα του PISA 2025 δείχνουν ότι περίπου οι μισοί 15χρονοι στην Ελλάδα δεν φτάνουν το βασικό επίπεδο μαθηματικού εγγραματισμού.",level:"Γυμνάσιο–Λύκειο",topic:"Αξιολόγηση",lang:"EL",date:"2026-09-08",src:"workenter.gr",url:"https://workenter.gr/tag/mathites"},
+ {t:"news",title:"Νέα Σμύρνη: μαθητές Γ΄ Γυμνασίου χωρίς καθηγητή Μαθηματικών ως τον Νοέμβριο",sum:"Ο Σύλλογος Γονέων του 5ου Γυμνασίου Νέας Σμύρνης καταγγέλλει σοβαρές ελλείψεις στη διδασκαλία των Μαθηματικών.",level:"Γυμνάσιο",topic:"Εκπαιδευτική πολιτική",lang:"EL",date:"2026-11",src:"esos.gr",url:"https://www.esos.gr/katigories/mathites"},
+ {t:"news",title:"Πώς ένα σχολείο ανέβασε τις επιδόσεις στα Μαθηματικά με «αντιλογία» και νέο πρόγραμμα",sum:"Το M.S. 50 της Νέας Υόρκης χτίστηκε γύρω από την τεκμηριωμένη επιχειρηματολογία σε κάθε μάθημα, μαζί με το πρόγραμμα Illustrative Mathematics.",level:"Γυμνάσιο",topic:"Διδακτική",lang:"EN",date:"2026-11-19",src:"illustrativemathematics.org",url:"https://illustrativemathematics.org/mathematic-news/"},
+ {t:"news",title:"Καλιφόρνια: πώς οι σχολικές περιφέρειες επιλέγουν νέο υλικό Μαθηματικών",sum:"Το νέο πλαίσιο της πολιτείας (περίπου 1.000 σελίδες) δίνει έμφαση στις έννοιες και τη διερεύνηση· οι περιφέρειες ζητούν βοήθεια για την επιλογή και την εφαρμογή.",level:"Όλες",topic:"Εκπαιδευτική πολιτική",lang:"EN",date:"2026-11-24",src:"marketbrief.edweek.org",url:"https://marketbrief.edweek.org/meeting-district-needs/inside-californias-effort-to-help-districts-purchase-implement-new-math-materials/2026/11"},
+ {t:"news",title:"Φιλιππίνες: ψηφιακό πρόγραμμα σχεδόν διπλασίασε τις επιδόσεις στα Μαθηματικά",sum:"Σε πιλοτικό με 1.635 μαθητές Δ΄–ΣΤ΄ Δημοτικού, ο μέσος βαθμός ανέβηκε από 27% σε 56% με προσαρμοστική τεχνολογία και καθοδήγηση εκπαιδευτικών.",level:"Δημοτικό",topic:"Ψηφιακή μάθηση",lang:"EN",date:"2026-11-26",src:"manilatimes.net",url:"https://manilatimes.net/2026/11/26/news/globe-ayala-foundation-back-digital-learning-program-as-math-scores-nearly-double-in-zambales-pilot/2478379"},
+ {t:"news",title:"NCTM και KenKen: συνεργασία για Μαθηματικά ως πρόκληση, όχι αγγαρεία",sum:"Το NCTM συνεργάζεται με τα παζλ KenKen και την Amuse Labs ώστε οι μαθητές να βιώνουν τα Μαθηματικά ως πρόκληση.",level:"Όλες",topic:"Γρίφοι & παιχνίδια",lang:"EN",date:"2026-09-28",src:"nctm.org",url:"https://www.nctm.org/"},
+ {t:"event",title:"Make Math Moments Virtual Summit 2026",sum:"Δωρεάν διαδικτυακό συνέδριο επιμόρφωσης, 13–14 Νοεμβρίου 2026, με θέμα «Χτίζοντας ανθεκτικούς λύτες προβλημάτων».",level:"Εκπαιδευτικοί",topic:"Επιμόρφωση",lang:"EN",date:"2026-11-14",src:"makemathmoments.com",url:"https://summit.makemathmoments.com/"},
+ {t:"event",title:"87ος Πανελλήνιος Διαγωνισμός «Ο Θαλής»",sum:"Έγινε την Παρασκευή 6 Νοεμβρίου 2026, 12:00–14:00, για Β΄–Γ΄ Γυμνασίου και ΓΕΛ/ΕΠΑΛ. Στη σελίδα της ΕΜΕ υπάρχουν θέματα, λύσεις και επιτυχόντες.",level:"Γυμνάσιο–Λύκειο",topic:"Διαγωνισμοί",lang:"EL",date:"2026-11-06",src:"hms.gr",url:"https://hms.gr/competitions/"},
+ {t:"news",title:"AMTE: πρόσκληση για κεφάλαια βιβλίου για ειδικούς Μαθηματικών του Δημοτικού",sum:"Η Ένωση Εκπαιδευτών Καθηγητών Μαθηματικών (ΗΠΑ) ζητά προτάσεις για τον 7ο τόμο της σειράς της, για πρακτικές στην εκπαίδευση ειδικών Μαθηματικών του Δημοτικού.",level:"Εκπαιδευτικοί",topic:"Επιμόρφωση",lang:"EN",date:"2026-11-04",src:"amte.net",url:"https://amte.net/news"},
+ {t:"app",title:"Khanmigo",sum:"Βοηθός τεχνητής νοημοσύνης της Khan Academy που ζητά από τον μαθητή να εξηγήσει τη σκέψη του αντί να δίνει έτοιμη την απάντηση.",level:"Όλες",topic:"Πολλαπλά",lang:"EN",cost:"Freemium",plat:"Web",date:"2026-11-04",src:"unite.ai",url:"https://www.unite.ai/best-ai-for-math-tools/"},
+ {t:"app",title:"Symbolab",sum:"Λύνει ασκήσεις άλγεβρας, λογισμού, τριγωνομετρίας και πινάκων, δείχνοντας κάθε ενδιάμεσο βήμα. Σε δοκιμή του Νοεμβρίου 2026 έδειξε όλα τα βήματα και χωρίς συνδρομή.",level:"Λύκειο",topic:"Άλγεβρα",lang:"EN",cost:"Freemium",plat:"Web · iOS · Android",date:"2026-11-04",src:"aitoolsbakery.com",url:"https://aitoolsbakery.com/blog/best-ai-math-solver-apps/"},
+ {t:"app",title:"Ask Lyra",sum:"Νέα εφαρμογή (Ιούνιος 2026) με «σωκρατικό» μέντορα τεχνητής νοημοσύνης. Διαβάζει χειρόγραφες λύσεις, για ηλικίες 13+, από την άλγεβρα ως τον λογισμό.",level:"Γυμνάσιο–Λύκειο",topic:"Άλγεβρα",lang:"EN",cost:"",plat:"Κινητό",date:"2026-06-01",src:"poesiemuziketc.net",url:"http://poesiemuziketc.net/2026/06/01/atkins-media-launches-new-ai-math-app-ask-lyra-the-math-engine-to-revolutionize-stem-education-from-high-school-algebra-to-college-calculus-introducing-a-socratic-ai-mentor-that/"},
+ {t:"app",title:"MathFinder",sum:"Παιχνίδι για iPad από ερευνητές του SMU. Με εντοπισμό τοποθεσίας δείχνει πώς εμφανίζονται έννοιες της άλγεβρας στον χώρο γύρω μας.",level:"Γυμνάσιο",topic:"Άλγεβρα",lang:"EN",cost:"",plat:"iPad",date:"2026-03-11",src:"smu.edu",url:"https://www.smu.edu/guildhall/news-and-events/mathfinder-launches-on-app-store"},
+ {t:"news",title:"Πανελλαδικές 2026: δύσκολο Θέμα Δ και πάνω από τους μισούς κάτω από τη βάση στα Μαθηματικά",sum:"Ανάλυση των επιδόσεων στα Μαθηματικά των Πανελλαδικών 2026 και της επίδρασής τους στις βάσεις.",level:"Λύκειο",topic:"Εξετάσεις",lang:"EL",date:"2026-07",src:"alfavita.gr",url:"https://www.alfavita.gr/mathimatika"},
+ {t:"news",title:"Βάσεις 2026: τα τμήματα Μαθηματικών αδειάζουν ενώ η ΤΝ «ψάχνει» μαθηματικούς",sum:"Πτώση ζήτησης για τμήματα Μαθηματικών τη στιγμή που η αγορά της τεχνητής νοημοσύνης χρειάζεται μαθηματικούς.",level:"Λύκειο",topic:"Εξετάσεις",lang:"EL",date:"2026-07",src:"alfavita.gr",url:"https://www.alfavita.gr/mathimatika"},
+ {t:"news",title:"ΕΜΕ: διαμαρτυρία για την κατάργηση των Μαθηματικών από τις προϋποθέσεις των Φυσικών Επιστημών",sum:"Δελτίο Τύπου της Ελληνικής Μαθηματικής Εταιρείας κατά της απόφασης του Υπουργείου για την εισαγωγή σε σχολές Φυσικών Επιστημών.",level:"Λύκειο",topic:"Εκπαιδευτική πολιτική",lang:"EL",date:"2026-05-15",src:"hms.gr",url:"https://hms.gr/wp-content/uploads/2026/05/DELTIO_TYPOU_DIAMARTRIA_KATARGHSH_MATH_APO-FYSIKH.pdf"},
+ {t:"event",title:"43η Βαλκανική Μαθηματική Ολυμπιάδα στη Θεσσαλονίκη",sum:"Διοργάνωση της ΕΜΕ, 3–8 Μαΐου 2026, με 150 μαθητές από έντεκα χώρες της ΝΑ Ευρώπης.",level:"Λύκειο",topic:"Διαγωνισμοί",lang:"EL",date:"2026-05-08",src:"hms.gr",url:"https://hms.gr/wp-content/uploads/2026/06/%CE%92MO2026_deltio_typou.pdf"},
+ {t:"news",title:"Τέσσερα μετάλλια για την Ελλάδα στην 30ή Βαλκανική Μαθηματική Ολυμπιάδα Νέων",sum:"Η ΒΜΟΝ έγινε 15–20 Ιουνίου 2026 στο Buzău της Ρουμανίας· η ελληνική ομάδα πήρε τέσσερα μετάλλια.",level:"Γυμνάσιο",topic:"Διαγωνισμοί",lang:"EL",date:"2026-06-20",src:"hms.gr",url:"https://hms.gr/wp-content/uploads/2026/06/JBMO2026_deltio_typou.pdf"},
+ {t:"event",title:"43η Εθνική Μαθηματική Ολυμπιάδα «Αρχιμήδης»: βραβεύσεις",sum:"Ο διαγωνισμός έγινε 28/2/2026 σε 26 κέντρα με 1.150 μαθητές Γυμνασίου–Λυκείου· η τελετή βράβευσης στις 5/4/2026.",level:"Γυμνάσιο–Λύκειο",topic:"Διαγωνισμοί",lang:"EL",date:"2026-04-05",src:"hms.gr",url:"https://hms.gr/wp-content/uploads/2026/04/DELTY_TYPOY_43_EMO_ARXIMHDHS_BRAB_2026.pdf"},
+ {t:"event",title:"8ος Διαγωνισμός Μαθηματικών Ικανοτήτων «Πυθαγόρας»",sum:"Ηλεκτρονικός διαγωνισμός εξ αποστάσεως της ΕΜΕ, Σάββατο 7 Μαρτίου 2026, διάρκειας 75 λεπτών.",level:"Όλες",topic:"Διαγωνισμοί",lang:"EL",date:"2026-03-07",src:"hms.gr",url:"https://hms.gr/wp-content/uploads/2026/01/PROKHRYXH_PYTHAGORA_2026.pdf"},
+ {t:"event",title:"20ός Διαγωνισμός «Μαθηματικά και Παιχνίδι» (Μικρός Ευκλείδης)",sum:"Για Ε΄ και ΣΤ΄ Δημοτικού, 27 Μαρτίου 2026, τις δύο πρώτες διδακτικές ώρες, μέσα στα σχολεία.",level:"Δημοτικό",topic:"Διαγωνισμοί",lang:"EL",date:"2026-03-27",src:"hms.gr",url:"https://hms.gr/wp-content/uploads/2026/03/ODHGIES_20_DIAGONISMOU_DHMOTIKOY_27_4_2026_EME.pdf"},
+ {t:"event",title:"3ο Συνέδριο των Απανταχού Ελλήνων Μαθηματικών (TCGM‑2026)",sum:"Αθήνα, 29 Ιουνίου – 4 Ιουλίου 2026, με εργασίες στο Τμήμα Μαθηματικών.",level:"Εκπαιδευτικοί",topic:"Επιμόρφωση",lang:"EL",date:"2026-07-04",src:"hms.gr",url:"https://hms.gr/third-congress-of-greek-mathematicians-tcgm-2026-june-29-july-4-2026-athens-greece/"},
+ {t:"news",title:"ΙΕΠ 2023–2026: απολογισμός — Πολλαπλό Βιβλίο, ψηφιακό περιβάλλον μάθησης",sum:"Επίσημη αποτύπωση των παρεμβάσεων του ΙΕΠ: Πολλαπλό Βιβλίο, επιμόρφωση, δημόσιο ψηφιακό περιβάλλον μάθησης.",level:"Όλες",topic:"Εκπαιδευτική πολιτική",lang:"EL",date:"2026-07",src:"alfavita.gr",url:"https://alfavita.gr/sites/default/files/2026-07/%CE%99%CE%95%CE%A0%202023-2026%20%CE%A3%CF%85%CE%BD%CE%BF%CF%80%CF%84%CE%B9%CE%BA%CE%AE%20%CE%91%CF%80%CE%BF%CE%BB%CE%BF%CE%B3%CE%B9%CF%83%CF%84%CE%B9%CE%BA%CE%AE%20%CE%91%CF%80%CE%BF%CF%84%CF%8D%CF%80%CF%89%CF%83%CE%B7%20%281%29.pdf"},
+ {t:"news",title:"Νέα βιβλία Μαθηματικών: μια συλλογική απόφαση «στον αέρα»",sum:"Άρθρο γνώμης για την επιλογή βιβλίων Μαθηματικών στο πλαίσιο του Πολλαπλού Βιβλίου.",level:"Όλες",topic:"Εκπαιδευτική πολιτική",lang:"EL",date:"",src:"alfavita.gr",url:"https://www.alfavita.gr/ekpaideysi/513689_nea-biblia-mathimatikon-mia-syllogiki-apofasi-ston-aera"},
+ {t:"news",title:"Δασκαλάκης και Villani στο Φεστιβάλ Festum π",sum:"Δύο κορυφαίοι μαθηματικοί για τον ανθρωπισμό ως πυξίδα στην εποχή της Τεχνητής Νοημοσύνης.",level:"Όλες",topic:"Εκλαΐκευση",lang:"EL",date:"",src:"alfavita.gr",url:"https://www.alfavita.gr/mathimatika"},
+ {t:"news",title:"EdWeek: οι πολιτείες των ΗΠΑ αλλάζουν την πολιτική για τα Μαθηματικά",sum:"22 πολιτείες έχουν θεσπίσει νέους νόμους ή πολιτικές για τα Μαθηματικά από το 2022· νέο εργαλείο παρακολούθησης.",level:"Όλες",topic:"Εκπαιδευτική πολιτική",lang:"EN",date:"2026-08-31",src:"edweek.org",url:"https://www.edweek.org/teaching-learning/states-are-changing-math-policy-follow-the-trend-with-edweeks-new-tracker/2026/08"},
+ {t:"news",title:"«Κρύβουμε την ομορφιά των Μαθηματικών από τα παιδιά»",sum:"Άρθρο γνώμης: όπως διαβάζουμε ιστορίες στα παιδιά πριν μάθουν ανάγνωση, να τους δείχνουμε και διασκεδαστικά Μαθηματικά νωρίς.",level:"Δημοτικό",topic:"Διδακτική",lang:"EN",date:"2026-10-09",src:"edweek.org",url:"https://www.edweek.org/topics/mathematics/index.html"},
+ {t:"news",title:"Κάθε καθηγητής Μαθηματικών είναι και καθηγητής γλώσσας",sum:"Ο ρόλος του λεξιλογίου στη μάθηση των Μαθηματικών, ειδικά για αλλόγλωσσους μαθητές.",level:"Όλες",topic:"Διδακτική",lang:"EN",date:"2026-09-30",src:"edweek.org",url:"https://www.edweek.org/topics/mathematics/index.html"},
+ {t:"news",title:"Βόρεια Καρολίνα: νέο πρόγραμμα σπουδών K‑12 Μαθηματικών 2026",sum:"Το Συμβούλιο Εκπαίδευσης ενέκρινε το νέο πρόγραμμα σπουδών Μαθηματικών την 1η Οκτωβρίου 2026.",level:"Όλες",topic:"Εκπαιδευτική πολιτική",lang:"EN",date:"2026-10-01",src:"govdelivery.com",url:"https://content.govdelivery.com/accounts/NCSBE/bulletins/42e7ec6"},
+ {t:"news",title:"Πώς στηρίζουν οι οικογένειες τα πρώτα βήματα στα Μαθηματικά",sum:"Συμβουλές για γονείς παιδιών νηπιαγωγείου και Α΄ τάξης.",level:"Δημοτικό",topic:"Γονείς",lang:"EN",date:"2026-09-23",src:"phys.org",url:"https://phys.org/science-news/mathematics/page20.html"},
+ {t:"app",title:"GeoGebra",sum:"Γραφικές παραστάσεις, γεωμετρία, CAS, 3D, πιθανότητες. Η έκδοση 6.0.936 (12/11/2026) προσθέτει γραφική παράσταση πολυωνυμικών ανισώσεων.",level:"Γυμνάσιο–Λύκειο",topic:"Γεωμετρία / Συναρτήσεις",lang:"EL",cost:"Δωρεάν",plat:"Web · iOS · Android · Desktop",date:"2026-11-12",src:"geogebra.org",url:"https://www.geogebra.org"},
+ {t:"app",title:"Desmos",sum:"Δωρεάν διαδικτυακό κομπιουτεράκι γραφικών παραστάσεων, με δραστηριότητες για την τάξη.",level:"Γυμνάσιο–Λύκειο",topic:"Συναρτήσεις",lang:"EN",cost:"Δωρεάν",plat:"Web · iOS · Android",date:"",src:"desmos.com",url:"https://www.desmos.com"},
+ {t:"app",title:"Φωτόδεντρο",sum:"Το εθνικό αποθετήριο ψηφιακού εκπαιδευτικού υλικού: μικροπειράματα, διαδραστικά, βίντεο ανά τάξη.",level:"Όλες",topic:"Πολλαπλά",lang:"EL",cost:"Δωρεάν",plat:"Web",date:"",src:"photodentro.edu.gr",url:"https://photodentro.edu.gr"},
+ {t:"app",title:"Mathigon / Polypad",sum:"Δωρεάν πλατφόρμα με διαδραστικά μαθήματα και εικονικά χειραπτικά υλικά· λειτουργεί και εκτός σύνδεσης.",level:"Όλες",topic:"Πολλαπλά",lang:"EN",cost:"Δωρεάν",plat:"Web · iOS · Android",date:"",src:"mathigon.org",url:"https://mathigon.org"},
+ {t:"app",title:"Khan Academy",sum:"Βίντεο και ασκήσεις από την αριθμητική ως τον απειροστικό λογισμό, με παρακολούθηση προόδου.",level:"Όλες",topic:"Πολλαπλά",lang:"EN",cost:"Δωρεάν",plat:"Web · iOS · Android",date:"",src:"khanacademy.org",url:"https://www.khanacademy.org"},
+ {t:"app",title:"Khan Academy Kids",sum:"Για ηλικίες 2–8: πρώτα Μαθηματικά μαζί με ανάγνωση, χωρίς διαφημίσεις ή συνδρομές.",level:"Δημοτικό",topic:"Αριθμοί",lang:"EN",cost:"Δωρεάν",plat:"iOS · Android",date:"",src:"kidslox.com",url:"https://kidslox.com/guide-to/math-apps-for-kids/"},
+ {t:"app",title:"Prodigy Math",sum:"Παιχνίδι ρόλων όπου ο μαθητής λύνει ασκήσεις για να «ρίξει ξόρκια». Για Α΄ Δημοτικού έως Β΄ Γυμνασίου περίπου.",level:"Δημοτικό–Γυμνάσιο",topic:"Πολλαπλά",lang:"EN",cost:"Freemium",plat:"Web · iOS · Android",date:"",src:"brighterly.com",url:"https://prodigygame.com"},
+ {t:"app",title:"Brilliant",sum:"Διαδραστικά μαθήματα για εννοιολογική κατανόηση σε άλγεβρα, γεωμετρία, πιθανότητες.",level:"Γυμνάσιο–Λύκειο",topic:"Πολλαπλά",lang:"EN",cost:"Συνδρομή",plat:"Web · iOS · Android",date:"",src:"effortlessmath.com",url:"https://brilliant.org"},
+ {t:"app",title:"Photomath",sum:"Λύνει ασκήσεις από φωτογραφία και δείχνει τα βήματα. Χρήσιμο για έλεγχο· θέλει προσοχή να μη γίνει «αντιγραφή».",level:"Γυμνάσιο–Λύκειο",topic:"Άλγεβρα",lang:"EN",cost:"Freemium",plat:"iOS · Android",date:"",src:"splashlearn.com",url:"https://photomath.com"},
+ {t:"app",title:"SplashLearn",sum:"Προσαρμοστικό πρόγραμμα με παιχνίδια για τα πρώτα χρόνια του Δημοτικού.",level:"Δημοτικό",topic:"Αριθμοί",lang:"EN",cost:"Freemium",plat:"Web · iOS · Android",date:"",src:"splashlearn.com",url:"https://www.splashlearn.com"},
+ {t:"app",title:"Zearn Math",sum:"Ψηφιακά μαθήματα με βίντεο που προσαρμόζουν τη δυσκολία, λιγότερο παιχνίδι.",level:"Δημοτικό",topic:"Πολλαπλά",lang:"EN",cost:"Δωρεάν",plat:"Web",date:"",src:"brighterly.com",url:"https://www.zearn.org"},
+ {t:"app",title:"Wolfram|Alpha",sum:"Υπολογιστική μηχανή για πράξεις, εξισώσεις, γραφήματα και στατιστική, με βήματα στη συνδρομητική έκδοση.",level:"Λύκειο",topic:"Άλγεβρα",lang:"EN",cost:"Freemium",plat:"Web · iOS · Android",date:"",src:"wolframalpha.com",url:"https://www.wolframalpha.com"}
+];
+const TYPES={all:"Όλα",news:"Ειδήσεις",event:"Διαγωνισμοί & εκδηλώσεις",app:"Εφαρμογές"};
+const COL={news:"var(--news)",event:"var(--event)",app:"var(--app)"};
+const HEX={news:"#3d8bff",event:"#14b38a",app:"#ff6b4a"};
+const WM={news:"π",event:"∑",app:"√"};
+const ICON={
+ news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg>',
+ event:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9 17h6"/></svg>',
+ app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9 7h6M9 11l2 2 4-4M9 17h6"/></svg>'};
+const COSTC={"Δωρεάν":"#14b38a","Freemium":"#3d8bff","Συνδρομή":"#ff6b4a"};
+const LV_ORDER=["Δημοτικό","Δημοτικό–Γυμνάσιο","Γυμνάσιο","Γυμνάσιο–Λύκειο","Λύκειο","Όλες","Εκπαιδευτικοί"];
+const MN=["Ιαν","Φεβ","Μαρ","Απρ","Μαΐ","Ιουν","Ιουλ","Αυγ","Σεπ","Οκτ","Νοε","Δεκ"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let favs=new Set(store.get("mr_favs",[]));
+let mine=store.get("mr_mine",[]).filter(x=>x&&x.title);
+let state={t:"all",q:"",level:"",topic:"",lang:"",cost:"",sort:"date",fav:false,month:""};
+const all=()=>[...mine.map(x=>({...x,mine:true})),...DATA];
+const key=x=>x.url+"|"+x.title;
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+
+function filtered(ignoreType){
+ const q=state.q.trim().toLowerCase();
+ return all().filter(x=>(ignoreType||state.t==="all"||x.t===state.t)&&(!state.level||x.level===state.level)&&(!state.topic||x.topic===state.topic)&&(!state.lang||x.lang===state.lang)&&(!state.cost||x.cost===state.cost)&&(!state.fav||favs.has(key(x)))&&(!state.month||(x.date||"").startsWith(state.month))&&(!q||[x.title,x.sum,x.topic,x.level,x.src].join(" ").toLowerCase().includes(q)));
+}
+
+function drawRadar(){
+ const s=$("radar"),C=200,R=180;
+ const sect={news:[-90,30],event:[30,150],app:[150,270]};
+ const lab={news:"Ειδήσεις",event:"Διαγωνισμοί",app:"Εφαρμογές"};
+ const pt=(a,r)=>[C+r*Math.cos(a*Math.PI/180),C+r*Math.sin(a*Math.PI/180)];
+ let g=`<defs><radialGradient id="rg"><stop offset="0" stop-color="#1f4c9c"/><stop offset="1" stop-color="#0d2350"/></radialGradient>
+ <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fb6ff" stop-opacity="0"/><stop offset="1" stop-color="#8fb6ff" stop-opacity=".45"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+ <circle cx="${C}" cy="${C}" r="${R+14}" fill="#ffffff10"/><circle cx="${C}" cy="${C}" r="${R}" fill="url(#rg)" stroke="#8fb6ff66" stroke-width="2"/>`;
+ for(const [k,[a0,a1]] of Object.entries(sect)){
+  const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R);
+  g+=`<path d="M${C} ${C}L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z" fill="${HEX[k]}" opacity="${state.t===k?.22:.08}"/>`;
+  const [lx,ly]=pt((a0+a1)/2,R+30);
+  g+=`<text x="${lx}" y="${ly}" fill="#dfe8ff" font-size="19" font-weight="700" text-anchor="${lx<C-40?"end":lx>C+40?"start":"middle"}" dominant-baseline="middle">${lab[k]}</text>`;
+ }
+ [45,90,135].forEach((r,i)=>g+=`<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="#8fb6ff33" stroke-dasharray="${i==2?"":"3 5"}"/>`);
+ g+=`<path d="M${C-R} ${C}H${C+R}M${C} ${C-R}V${C+R}" stroke="#8fb6ff55"/>`;
+ for(let i=-4;i<=4;i++)if(i){const v=C+i*45;g+=`<path d="M${v} ${C-4}V${C+4}M${C-4} ${v}H${C+4}" stroke="#8fb6ff88"/>`}
+ g+=`<text x="${C+R-4}" y="${C-8}" fill="#8fb6ff" font-size="13" font-style="italic" text-anchor="end">x</text><text x="${C+8}" y="${C-R+14}" fill="#8fb6ff" font-size="13" font-style="italic">y</text>`;
+ g+=`<g class="sweep"><path d="M${C} ${C}L${C+R} ${C}A${R} ${R} 0 0 0 ${pt(-40,R).join(" ")}Z" fill="url(#sw)"/><path d="M${C} ${C}H${C+R}" stroke="#cfe0ff" stroke-width="2"/></g>`;
+ const items=all(),shown=new Set(filtered().map(key)),per={news:[],event:[],app:[]};
+ items.forEach(x=>per[x.t]&&per[x.t].push(x));
+ for(const [k,arr] of Object.entries(per)){
+  const [a0,a1]=sect[k];
+  arr.forEach((x,i)=>{
+   const h=hash(x.title);
+   const a=a0+8+((i+.5)/arr.length)*(a1-a0-16)+((h%7)-3);
+   let r;
+   if(x.date){const [y,m]=x.date.split("-").map(Number);const ago=Math.max(0,(2026*12+11)-(y*12+(m||6)));r=22+Math.min(ago,11)/11*118}
+   else r=150+(h%22);
+   const [px,py]=pt(a,r),on=shown.has(key(x)),new_=x.date&&x.date>="2026-10";
+   g+=`<g class="blip" tabindex="0" data-k="${esc(key(x))}" opacity="${on?1:.18}">${new_&&on?`<circle class="ping" cx="${px}" cy="${py}" r="4" fill="none" stroke="${HEX[k]}" stroke-width="2"/>`:""}<circle cx="${px}" cy="${py}" r="9" fill="${HEX[k]}" filter="url(#glow)" opacity=".6"/><circle class="c ring" cx="${px}" cy="${py}" r="6" fill="${HEX[k]}" stroke="#ffffffcc" stroke-width="1.2"/>${favs.has(key(x))?`<text x="${px}" y="${py-11}" font-size="12" fill="#f4b400" text-anchor="middle">★</text>`:""}</g>`;
+  });
+ }
+ g+=`<circle cx="${C}" cy="${C}" r="5" fill="#fff"/>`;
+ s.innerHTML=g;
+}
+const tip=$("tip");
+function showTip(el){
+ const x=all().find(i=>key(i)===el.dataset.k);if(!x)return;
+ tip.textContent="";const b=document.createElement("b");b.textContent=x.title;tip.append(b,document.createElement("br"),document.createTextNode((TYPES[x.t]||"")+" · "+x.level+" · "+fmtDate(x.date)));
+ const box=$("radarBox").getBoundingClientRect(),r=el.getBoundingClientRect();
+ let L=r.left-box.left+r.width/2-120;L=Math.max(0,Math.min(L,box.width-240));
+ tip.style.left=L+"px";tip.style.top=(r.top-box.top+18)+"px";tip.style.opacity=1;
+}
+$("radar").addEventListener("pointerover",e=>{const b=e.target.closest(".blip");b?showTip(b):tip.style.opacity=0});
+$("radar").addEventListener("pointerleave",()=>tip.style.opacity=0);
+$("radar").addEventListener("focusin",e=>{const b=e.target.closest(".blip");if(b)showTip(b)});
+$("radar").addEventListener("focusout",()=>tip.style.opacity=0);
+function pickBlip(b){const x=all().find(i=>key(i)===b.dataset.k);if(!x)return;state={...state,t:"all",q:x.title,month:"",level:"",topic:"",lang:"",cost:"",fav:false};syncControls();renderAll();$("list").scrollIntoView({behavior:"smooth",block:"start"})}
+$("radar").addEventListener("click",e=>{const b=e.target.closest(".blip");if(b)pickBlip(b)});
+$("radar").addEventListener("keydown",e=>{const b=e.target.closest(".blip");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickBlip(b)}});
+
+function drawStats(){
+ const items=all(),c={news:0,event:0,app:0};items.forEach(x=>c[x.t]!=null&&c[x.t]++);
+ $("stats").innerHTML=["news","event","app"].map(k=>`<button class="stat" data-t="${k}" aria-pressed="${state.t===k}"><b>${c[k]}</b><span><i class="dot" style="background:${HEX[k]}"></i>${k==="event"?"Διαγωνισμοί":TYPES[k]}</span></button>`).join("");
+ const lv={};items.forEach(x=>lv[x.level]=(lv[x.level]||0)+1);
+ const max=Math.max(...Object.values(lv));
+ $("levels").innerHTML=LV_ORDER.filter(l=>lv[l]).map(l=>`<div class="lv"><span>${esc(l)}</span><i style="width:${lv[l]/max*100}%"></i><em>${lv[l]}</em></div>`).join("");
+}
+$("stats").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;state.t=state.t===b.dataset.t?"all":b.dataset.t;renderAll()});
+
+function drawTimeline(){
+ const items=filtered().filter(x=>(x.date||"").startsWith("2026"));
+ const m=Array.from({length:12},()=>[]);
+ items.forEach(x=>{const mo=+x.date.split("-")[1];if(mo)m[mo-1].push(x)});
+ const all26=all().filter(x=>(x.date||"").startsWith("2026"));
+ $("months").innerHTML=m.map((arr,i)=>{const id="2026-"+String(i+1).padStart(2,"0");return `<button class="mcol" data-m="${id}" aria-pressed="${state.month===id}" aria-label="${MN[i]} 2026: ${arr.length}">${arr.map(x=>`<span class="d" style="background:${HEX[x.t]}" title="${esc(x.title)}"></span>`).join("")}</button>`}).join("");
+ $("mlabels").innerHTML=MN.map(x=>`<span>${x}</span>`).join("");
+ $("tlnote").textContent=state.month?`Εμφανίζονται μόνο αποτελέσματα του ${MN[+state.month.slice(5)-1]} 2026 — πατήστε ξανά τον μήνα για όλα.`:`${all26.length} αποτελέσματα με ημερομηνία το 2026. Πατήστε έναν μήνα για να δείτε μόνο τα δικά του.`;
+}
+$("months").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;state.month=state.month===b.dataset.m?"":b.dataset.m;renderAll()});
+
+function fillSelects(){
+ const items=all();
+ const opts=(id,label,vals)=>{const cur=state[id];$(id).innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option${v===cur?" selected":""}>${esc(v)}</option>`).join("")};
+ opts("level","Όλες οι βαθμίδες",[...new Set(items.map(x=>x.level))].sort((a,b)=>LV_ORDER.indexOf(a)-LV_ORDER.indexOf(b)));
+ opts("topic","Όλες οι θεματικές",[...new Set(items.map(x=>x.topic))].sort((a,b)=>a.localeCompare(b,"el")));
+ $("lang").innerHTML=`<option value="">Όλες οι γλώσσες</option><option value="EL"${state.lang==="EL"?" selected":""}>Ελληνικά</option><option value="EN"${state.lang==="EN"?" selected":""}>Αγγλικά</option>`;
+ opts("cost","Κάθε κόστος (εφαρμογές)",["Δωρεάν","Freemium","Συνδρομή"]);
+}
+function syncControls(){$("q").value=state.q;fillSelects();$("sort").value=state.sort;$("favOnly").setAttribute("aria-pressed",state.fav)}
+function typeChips(){$("types").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button class="chip" data-t="${k}" aria-pressed="${state.t===k}">${k!=="all"?`<i class="dot" style="background:${HEX[k]}"></i>`:""}${v}</button>`).join("")}
+function fmtDate(d){if(!d)return "χωρίς ημερομηνία";const [y,m,dd]=d.split("-");return (dd?+dd+" ":"")+(m?MN[+m-1]+" ":"")+y}
+function renderList(){
+ const r=filtered(),d=x=>x.date||"0000";
+ const by={date:(a,b)=>d(b).localeCompare(d(a)),old:(a,b)=>(a.date||"9999").localeCompare(b.date||"9999"),az:(a,b)=>a.title.localeCompare(b.title,"el"),level:(a,b)=>LV_ORDER.indexOf(a.level)-LV_ORDER.indexOf(b.level)||d(b).localeCompare(d(a)),fav:(a,b)=>favs.has(key(b))-favs.has(key(a))||d(b).localeCompare(d(a))};
+ r.sort(by[state.sort]);
+ $("count").textContent=r.length+(r.length===1?" αποτέλεσμα":" αποτελέσματα");
+ $("list").innerHTML=r.length?r.map(x=>{const u=/^https:\/\//.test(x.url)?x.url:"";const k=esc(key(x));const t=COL[x.t]?x.t:"news";return `<article class="card">
+  <span class="wm" style="color:${HEX[t]}">${WM[t]}</span>
+  <div class="head"><span class="ico" style="background:${HEX[t]}">${ICON[t]}</span><div><div class="meta"><span class="tag" style="color:${HEX[t]};border-color:${HEX[t]}55;font-weight:700">${esc(TYPES[t])}</span>${x.cost?`<span class="tag cost" style="background:${COSTC[x.cost]||"#888"}">${esc(x.cost)}</span>`:""}</div>
+  <h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}</h3></div></div>
+  <p>${esc(x.sum)}</p>
+  <div class="meta"><span class="tag">${esc(x.level)}</span><span class="tag">${esc(x.topic)}</span><span class="tag">${x.lang==="EL"?"Ελληνικά":"Αγγλικά"}</span>${x.plat?`<span class="tag">${esc(x.plat)}</span>`:""}</div>
+  <div class="foot"><span>${esc(x.src||"")} · ${esc(fmtDate(x.date))}${x.mine?' · <span class="mine">δική σας προσθήκη</span>':""}</span><button class="star" data-k="${k}" aria-pressed="${favs.has(key(x))}" aria-label="Αγαπημένο">★</button></div></article>`}).join(""):`<div class="empty">Δεν βρέθηκε κάτι με αυτά τα κριτήρια. Δοκιμάστε να καθαρίσετε κάποιο φίλτρο.</div>`;
+}
+function renderAll(){typeChips();drawStats();drawRadar();drawTimeline();renderList()}
+
+$("types").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;state.t=b.dataset.t;renderAll()});
+$("q").addEventListener("input",e=>{state.q=e.target.value;renderAll()});
+for(const id of["level","topic","lang","cost","sort"])$(id).addEventListener("change",e=>{state[id]=e.target.value;renderAll()});
+$("favOnly").addEventListener("click",()=>{state.fav=!state.fav;$("favOnly").setAttribute("aria-pressed",state.fav);renderAll()});
+$("reset").addEventListener("click",()=>{state={t:"all",q:"",level:"",topic:"",lang:"",cost:"",sort:state.sort,fav:false,month:""};syncControls();renderAll()});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;const k=b.dataset.k;favs.has(k)?favs.delete(k):favs.add(k);store.set("mr_favs",[...favs]);renderAll()});
+
+$("resetRadar").addEventListener("click",()=>{
+ state={t:"all",q:"",level:"",topic:"",lang:"",cost:"",sort:"date",fav:false,month:""};
+ syncControls();renderAll();
+ const s=$("radar");s.classList.remove("flash");void s.getBoundingClientRect();s.classList.add("flash");
+ $("resetOut").textContent="Το ραντάρ επανήλθε στην αρχική προβολή. Αγαπημένα και προσθήκες σας διατηρήθηκαν.";
+ setTimeout(()=>$("resetOut").textContent="",5000);
+});
+
+const SOURCES=[["Ελληνική Μαθηματική Εταιρεία","https://hms.gr"],["ΙΕΠ","https://www.iep.edu.gr/nea-anakoinoseis/"],["Φωτόδεντρο","https://photodentro.edu.gr"],["mathematica.gr","https://www.mathematica.gr"],["ΕνΕΔιΜ","https://www.enedim.gr/index.php/el/"],["WIDE Services","https://wideservices.gr/el/"],["alfavita.gr","https://www.alfavita.gr/mathimatika"],["esos.gr","https://www.esos.gr"],["Education Week","https://www.edweek.org/topics/mathematics/index.html"],["NCTM","https://www.nctm.org/"],["AMTE","https://amte.net/news"],["Illustrative Mathematics","https://illustrativemathematics.org/mathematic-news/"],["NCTM Illuminations","https://www.nctm.org/illuminations/"],["JSTOR","https://www.jstor.org/"],["NCETM","https://www.ncetm.org.uk/"],["National Academies","https://www.nationalacademies.org/publications/all"],["stemNRICH","https://nrich.maths.org/stemnrich"]];
+$("sources").innerHTML=SOURCES.map(([n,u])=>`<a class="chip" href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(n)}</a>`).join("");
+
+fillSelects();renderAll();
+
+(async()=>{
+ const desktop=window.claude?await claude.use("desktop"):null;
+ try{
+  if(!desktop||desktop.fs)return;
+  const st=await desktop.install?.state();
+  if(st==="installed"){$("installOut").textContent="Εγκατεστημένη σε αυτόν τον υπολογιστή (φάκελος Εφαρμογές › Claude Apps).";return}
+  if(st==="available"){
+   $("installBtn").hidden=false;
+   $("installBtn").onclick=async()=>{try{await desktop.install.request();$("installOut").textContent="Ακολουθήστε τα βήματα στο παράθυρο που άνοιξε."}catch{$("installOut").textContent="Η εγκατάσταση δεν ολοκληρώθηκε."}};
+  }
+ }catch{}
+})();
+
+(async()=>{
+ const sample=window.claude?await claude.use("sample"):null;
+ if(!sample)return;
+ $("askBox").hidden=false;
+ let ctl;
+ const MSG={not_granted:"Δεν δόθηκε άδεια για χρήση του Claude.",rate_limited:"Πολλά αιτήματα· δοκιμάστε σε λίγο.",invalid_json:"Η απάντηση δεν ήταν σωστή μορφή· δοκιμάστε ξανά.",refused:"Το κείμενο δεν μπόρεσε να ταξινομηθεί."};
+ $("stopBtn").onclick=()=>ctl?.abort();
+ $("askBtn").onclick=async()=>{
+  const txt=$("askIn").value.trim();if(!txt){$("askOut").textContent="Γράψτε ή επικολλήστε κάτι πρώτα.";return}
+  ctl=new AbortController();$("askBtn").disabled=true;$("stopBtn").hidden=false;$("askOut").textContent="Ο Claude ταξινομεί…";
+  try{
+   const o=await sample.json(`Ταξινόμησε το παρακάτω στοιχείο σχετικό με τα σχολικά Μαθηματικά. Βασίσου ΜΟΝΟ στο κείμενο. Απάντησε μόνο με ένα JSON αντικείμενο:
+{"t":"news"|"event"|"app","title":"σύντομος ελληνικός τίτλος","sum":"μία πρόταση περίληψη στα ελληνικά","level":ένα από ${JSON.stringify(LV_ORDER)},"topic":σύντομη θεματική στα ελληνικά (π.χ. "Γεωμετρία","Διαγωνισμοί","Εκπαιδευτική πολιτική","Αριθμοί","Συναρτήσεις","Διδακτική"),"lang":"EL"|"EN","cost":"Δωρεάν"|"Freemium"|"Συνδρομή"|"" (μόνο για εφαρμογές),"date":"YYYY-MM-DD" ή "" αν δεν αναφέρεται,"src":"domain ή πηγή αν φαίνεται","url":"https://... αν υπάρχει αλλιώς ''"}
+Κείμενο:
+${txt.slice(0,4000)}`,{signal:ctl.signal,modelTier:"quick",cache:false});
+   if(!o||!o.title)throw{code:"invalid_json"};
+   const item={t:["news","event","app"].includes(o.t)?o.t:"news",title:String(o.title).slice(0,160),sum:String(o.sum||"").slice(0,300),level:LV_ORDER.includes(o.level)?o.level:"Όλες",topic:String(o.topic||"Άλλο").slice(0,40),lang:o.lang==="EN"?"EN":"EL",cost:["Δωρεάν","Freemium","Συνδρομή"].includes(o.cost)?o.cost:"",date:/^\d{4}(-\d{2}){0,2}$/.test(o.date||"")?o.date:"",src:String(o.src||"").slice(0,60),url:/^https:\/\//.test(o.url||"")?String(o.url):""};
+   mine.unshift(item);store.set("mr_mine",mine);fillSelects();renderAll();
+   $("askOut").textContent=`Προστέθηκε: «${item.title}» → ${TYPES[item.t]}, ${item.level}, ${item.topic}.`;$("askIn").value="";
+  }catch(e){$("askOut").textContent=e?.code==="cancelled"?"Διακόπηκε.":(MSG[e?.code]||"Κάτι πήγε στραβά· δοκιμάστε ξανά.");if(e?.code==="not_granted")$("askBox").hidden=true}
+  finally{$("askBtn").disabled=false;$("stopBtn").hidden=true}
+ };
+})();
+}
+</script>
+<script>if(location.protocol==='file:')document.getElementById('btnHome').href='https://kogavr.gr/';</script>
+</body>
+</html>
