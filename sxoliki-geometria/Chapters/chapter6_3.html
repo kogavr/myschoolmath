@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.3 Ιδιότητες ενός αξιωματικού συστήματος · Σχολική Γεωμετρία</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/book.js"></script>
+<script src="../assets/socratic.js"></script>
+<script src="../assets/sxediastirio.js"></script>
+<script src="../assets/kommatia.js"></script>
+<script src="../assets/taxinomisi.js"></script>
+<script src="../assets/stereo.js"></script>
+<script src="../assets/symmetria.js"></script>
+<script src="../assets/lexilogio.js"></script>
+<script src="../assets/kef3.js"></script>
+<script src="../assets/kef4.js"></script>
+<script src="../assets/mathtex.js"></script>
+</head>
+<body data-page="chapter6.html" data-file="chapter6_3.html">
+<header class="topbar"><a class="brand" href="../index.html">Σχολική Γεωμετρία</a><span class="spacer"></span><a class="nav" href="chapter6_2.html">← Προηγούμενο</a><a class="nav" href="chapter6_4.html">Επόμενο →</a><a class="nav" href="../index.html">Περιεχόμενα</a><button id="btn-teacher" type="button">Απόκρυψη οδηγιών εκπαιδευτικού</button><button id="btn-print" type="button">Εκτύπωση / PDF</button></header>
+<div class="layout">
+<nav class="toc" aria-label="Ενότητες κεφαλαίου"><h4>Κεφάλαιο 6</h4><ol><li><a class="chap-link" href="chapter6.html">Επισκόπηση κεφαλαίου</a></li><li><a href="chapter6_1.html">6.1 Τα κενά του Ευκλείδη</a></li><li><a href="chapter6_2.html">6.2 Τα αξιώματα του Hilbert</a></li><li><a class="current" href="chapter6_3.html">6.3 Ιδιότητες ενός αξιωματικού συστήματος</a></li><li class="sub"><ol><li><a href="#s6-3-1">Συνέπεια, ανεξαρτησία, πληρότητα</a></li><li><a href="#s6-3-2">Μοντέλα</a></li><li><a href="#s6-3-pf">Αποδείξεις βήμα βήμα</a></li><li><a href="#s6-3-ggb">Ελεύθερες κατασκευές στο GeoGebra</a></li><li><a href="#s6-3-3">Ασκήσεις</a></li><li><a href="#s6-3-4">Λεξιλόγιο</a></li></ol></li><li><a href="chapter6_4.html">6.4 Το 5ο αίτημα</a></li><li><a href="chapter6_5.html">6.5 Μη ευκλείδειες γεωμετρίες</a></li><li><a href="chapter6_6.html">6.6 Πεπερασμένες γεωμετρίες</a></li><li><a href="chapter6_7.html">6.7 Η Γεωμετρία κατά Klein</a></li></ol></nav>
+<main>
+<div class="crumb"><a href="../index.html">Περιεχόμενα</a> › <a href="chapter6.html">Κεφάλαιο 6 · Η περίοδος της αξιωματικής θεμελίωσης</a></div><section class="unit" id="s6-3" data-notes>
+  <h2>6.3 Ιδιότητες ενός αξιωματικού συστήματος</h2>
+  <div class="unit-meta">Κεφάλαιο 6 · Η περίοδος της αξιωματικής θεμελίωσης · Επίπεδο van Hiele 4 · Προτεινόμενη διάρκεια: 3 διδακτικές ώρες</div>
+
+  <p class="opening">Μέχρι τώρα αποδεικνύαμε θεωρήματα <em>από</em> τα αξιώματα. Τώρα κάνουμε κάτι νέο: αποδεικνύουμε πράγματα <em>για</em> τα αξιώματα. Πώς ξέρουμε ότι ένα σύστημα αξιωμάτων δεν θα μας οδηγήσει κάποια μέρα σε αντίφαση; Είναι κάποιο αξίωμα περιττό; Περιγράφουν τα αξιώματα μία μόνο «γεωμετρία» ή πολλές; Το εργαλείο για όλα αυτά είναι μια ιδέα απλή και πανίσχυρη: το <strong>μοντέλο</strong>.</p>
+
+  <div class="goals">
+    <h4>Σε αυτή την ενότητα θα…</h4>
+    <ul>
+      <li>γνωρίσεις τις έννοιες <strong>συνέπεια</strong>, <strong>ανεξαρτησία</strong> και <strong>πληρότητα</strong>·</li>
+      <li>χρησιμοποιήσεις <strong>μοντέλα</strong> για να τις ελέγξεις·</li>
+      <li>εξερευνήσεις πεπερασμένα μοντέλα με 3 έως 9 σημεία·</li>
+      <li>καταλάβεις πώς αποδεικνύεται ότι ένα αξίωμα <em>δεν</em> αποδεικνύεται.</li>
+    </ul>
+  </div>
+
+  <h3 id="s6-3-1">Συνέπεια, ανεξαρτησία, πληρότητα</h3>
+  <p>Για να μελετήσουμε τις ιδιότητες χωρίς πολύπλοκα σχήματα, θα πάρουμε ένα μικρό σύστημα τεσσάρων αξιωμάτων για «σημεία» και «ευθείες», όπου οι ευθείες είναι απλώς σύνολα σημείων:</p>
+  <ul>
+    <li><strong>Α1.</strong> Από δύο διαφορετικά σημεία διέρχεται ακριβώς μία ευθεία.</li>
+    <li><strong>Α2.</strong> Κάθε ευθεία έχει τουλάχιστον δύο σημεία.</li>
+    <li><strong>Α3.</strong> Υπάρχουν τρία σημεία που δεν ανήκουν στην ίδια ευθεία.</li>
+    <li><strong>Α4.</strong> Από σημείο εκτός ευθείας διέρχεται ακριβώς μία ευθεία που δεν την τέμνει.</li>
+  </ul>
+  <p>Ένα σύστημα αξιωμάτων λέγεται:</p>
+  <ul>
+    <li><strong>συνεπές</strong>, αν από αυτό δεν μπορούμε να αποδείξουμε μια πρόταση και την άρνησή της·</li>
+    <li><strong>ανεξάρτητο</strong>, αν κανένα αξίωμα δεν αποδεικνύεται από τα υπόλοιπα (κανένα δεν είναι περιττό)·</li>
+    <li><strong>πλήρες</strong>, αν κάθε πρόταση της θεωρίας είτε αποδεικνύεται είτε διαψεύδεται.</li>
+  </ul>
+  <p>Η συνέπεια είναι αναγκαία: ένα ασυνεπές σύστημα «αποδεικνύει» τα πάντα, άρα δεν λέει τίποτα. Η ανεξαρτησία είναι θέμα «οικονομίας» και κομψότητας. Η πληρότητα, όπως θα δούμε, συχνά <em>δεν</em> είναι επιθυμητή.</p>
+
+  <h3 id="s6-3-2">Μοντέλα</h3>
+  <p>Ένα <strong>μοντέλο</strong> ενός συστήματος αξιωμάτων είναι μια <em>ερμηνεία</em> των πρωταρχικών εννοιών στην οποία ισχύουν όλα τα αξιώματα. Η βασική παρατήρηση είναι ότι <strong>ό,τι αποδεικνύεται από τα αξιώματα ισχύει σε κάθε μοντέλο τους</strong>, γιατί οι αποδείξεις δεν «ξέρουν» τι σημαίνουν οι λέξεις. Από αυτό προκύπτουν τρεις μέθοδοι (Εικ. 6.5):</p>
+  <ul>
+    <li><strong>Συνέπεια:</strong> αρκεί ένα μοντέλο όπου ισχύουν όλα τα αξιώματα. Μια αντίφαση θα έπρεπε να ισχύει και σε αυτό, και αυτό είναι αδύνατο.</li>
+    <li><strong>Ανεξαρτησία ενός αξιώματος:</strong> αρκεί ένα μοντέλο όπου ισχύουν όλα τα άλλα, αλλά όχι αυτό. Αν αποδεικνυόταν από τα άλλα, θα ίσχυε και εκεί.</li>
+    <li><strong>Μη πληρότητα:</strong> αρκούν δύο μοντέλα, όπου μια πρόταση ισχύει στο ένα και όχι στο άλλο.</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 660 300" width="660" role="img" aria-label="Τρία πεπερασμένα μοντέλα των αξιωμάτων σύνδεσης: τρία σημεία, τέσσερα σημεία, επίπεδο Fano. Κάτω από καθένα σημειώνεται ποια από τα αξιώματα Α1 έως Α4 ισχύουν"><line x1="110.0" y1="30.0" x2="40.0" y2="160.0" stroke="#2e86ab" stroke-width="2.4" stroke-linecap="round"/><line x1="40.0" y1="160.0" x2="180.0" y2="160.0" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round"/><line x1="180.0" y1="160.0" x2="110.0" y2="30.0" stroke="#2f7a4a" stroke-width="2.4" stroke-linecap="round"/><circle cx="110.0" cy="30.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="122.0" y="22.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Α</text><circle cx="40.0" cy="160.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="52.0" y="152.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Β</text><circle cx="180.0" cy="160.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="192.0" y="152.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Γ</text><text x="110.0" y="200.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">τρία σημεία</text><text x="35.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α1</text><text x="35.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2f7a4a">✓</text><text x="85.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α2</text><text x="85.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2f7a4a">✓</text><text x="135.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α3</text><text x="135.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2f7a4a">✓</text><text x="185.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α4</text><text x="185.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#d1495b">✗</text><text x="110.0" y="284.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#e07a00">μόνο το Α4 αποτυγχάνει</text><line x1="260.0" y1="40.0" x2="390.0" y2="40.0" stroke="#2e86ab" stroke-width="2.4" stroke-linecap="round"/><line x1="390.0" y1="40.0" x2="390.0" y2="160.0" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round"/><line x1="390.0" y1="160.0" x2="260.0" y2="160.0" stroke="#2f7a4a" stroke-width="2.4" stroke-linecap="round"/><line x1="260.0" y1="160.0" x2="260.0" y2="40.0" stroke="#e07a00" stroke-width="2.4" stroke-linecap="round"/><line x1="260.0" y1="40.0" x2="390.0" y2="160.0" stroke="#6a4c93" stroke-width="2.4" stroke-linecap="round"/><line x1="390.0" y1="40.0" x2="260.0" y2="160.0" stroke="#8a6524" stroke-width="2.4" stroke-linecap="round"/><circle cx="260.0" cy="40.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="272.0" y="32.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Α</text><circle cx="390.0" cy="40.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="402.0" y="32.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Β</text><circle cx="390.0" cy="160.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="402.0" y="152.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Γ</text><circle cx="260.0" cy="160.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="272.0" y="152.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Δ</text><text x="325.0" y="200.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">τέσσερα σημεία</text><text x="250.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α1</text><text x="250.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2f7a4a">✓</text><text x="300.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α2</text><text x="300.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2f7a4a">✓</text><text x="350.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α3</text><text x="350.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2f7a4a">✓</text><text x="400.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α4</text><text x="400.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2f7a4a">✓</text><text x="325.0" y="284.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2f7a4a">όλα ισχύουν: συνέπεια</text><line x1="475.0" y1="160.0" x2="550.0" y2="25.0" stroke="#2e86ab" stroke-width="2.4" stroke-linecap="round"/><line x1="475.0" y1="160.0" x2="625.0" y2="160.0" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round"/><line x1="550.0" y1="25.0" x2="625.0" y2="160.0" stroke="#2f7a4a" stroke-width="2.4" stroke-linecap="round"/><line x1="550.0" y1="25.0" x2="550.0" y2="160.0" stroke="#e07a00" stroke-width="2.4" stroke-linecap="round"/><line x1="475.0" y1="160.0" x2="588.0" y2="92.0" stroke="#6a4c93" stroke-width="2.4" stroke-linecap="round"/><line x1="512.0" y1="92.0" x2="625.0" y2="160.0" stroke="#8a6524" stroke-width="2.4" stroke-linecap="round"/><circle cx="550.0" cy="115.4" r="44.6" fill="none" stroke="#17a2b8" stroke-width="2.4"/><circle cx="550.0" cy="25.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="562.0" y="17.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Α</text><circle cx="475.0" cy="160.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="487.0" y="152.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Β</text><circle cx="625.0" cy="160.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="637.0" y="152.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Γ</text><circle cx="512.0" cy="92.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="524.0" y="84.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Δ</text><circle cx="550.0" cy="160.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="562.0" y="152.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Ε</text><circle cx="588.0" cy="92.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="600.0" y="84.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Ζ</text><circle cx="550.0" cy="115.0" r="6" fill="#fff" stroke="#23262b" stroke-width="2"/><text x="562.0" y="107.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">Η</text><text x="540.0" y="200.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#23262b">επίπεδο Fano</text><text x="465.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α1</text><text x="465.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2f7a4a">✓</text><text x="515.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α2</text><text x="515.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2f7a4a">✓</text><text x="565.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α3</text><text x="565.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2f7a4a">✓</text><text x="615.0" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">Α4</text><text x="615.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#d1495b">✗</text><text x="540.0" y="284.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#e07a00">μόνο το Α4 αποτυγχάνει</text></svg>
+    <figcaption>Εικ. 6.5 · Τρία μοντέλα των αξιωμάτων σύνδεσης: κάθε χρώμα είναι μια «ευθεία» (στο Fano, ο κύκλος είναι κι αυτός «ευθεία»).</figcaption>
+  </figure>
+
+  <p>Το ίδιο ισχύει και για τη μεγάλη Γεωμετρία. Η <em>ουδέτερη γεωμετρία</em> (όλα τα αξιώματα του Hilbert εκτός από το IV) έχει τουλάχιστον δύο πολύ διαφορετικά μοντέλα: το επίπεδο των συντεταγμένων, όπου ισχύει το αξίωμα παραλληλίας, και τον δίσκο του Poincaré, όπου δεν ισχύει (Εικ. 6.6). Άρα το 5ο αίτημα είναι ανεξάρτητο, και η ουδέτερη γεωμετρία δεν είναι πλήρης. Θα τα δούμε αναλυτικά στις 6.4 και 6.5.</p>
+
+  <figure>
+    <svg viewBox="0 0 660 210" width="660" role="img" aria-label="Η ουδέτερη γεωμετρία έχει δύο μοντέλα: με το αξίωμα παραλληλίας παίρνουμε την Ευκλείδεια γεωμετρία, με την άρνησή του την υπερβολική"><rect x="180" y="10" width="300" height="56" rx="12" fill="#fff" stroke="#8a6524" stroke-width="2.2"/><text x="330.0" y="34.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#23262b">Ουδέτερη γεωμετρία</text><text x="330.0" y="53.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#555">αξιώματα I, II, III, V (χωρίς το IV)</text><line x1="290.0" y1="66.0" x2="150.0" y2="120.0" stroke="#8a6524" stroke-width="1.8" stroke-linecap="round"/><line x1="370.0" y1="66.0" x2="510.0" y2="120.0" stroke="#8a6524" stroke-width="1.8" stroke-linecap="round"/><text x="125.0" y="92.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2e86ab">+ IV (μία παράλληλη)</text><text x="540.0" y="92.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#d1495b">+ όχι IV (πολλές παράλληλες)</text><rect x="20" y="120" width="260" height="70" rx="12" fill="#fff" stroke="#2e86ab" stroke-width="2.2"/><text x="150.0" y="151.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#23262b">Ευκλείδεια γεωμετρία</text><text x="150.0" y="170.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#555">μοντέλο: το επίπεδο των συντεταγμένων (x, y)</text><rect x="380" y="120" width="260" height="70" rx="12" fill="#fff" stroke="#d1495b" stroke-width="2.2"/><text x="510.0" y="151.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#23262b">Υπερβολική γεωμετρία</text><text x="510.0" y="170.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#555">μοντέλο: δίσκος του Poincaré</text></svg>
+    <figcaption>Εικ. 6.6 · Δύο μοντέλα της ουδέτερης γεωμετρίας.</figcaption>
+  </figure>
+
+  <div class="box activity no-print">
+    <div class="label">Ψηφιακό εργαστήριο · Εξερευνητής μοντέλων</div>
+    <p>Διάλεξε μοντέλο. Για κάθε αξίωμα πρόβλεψε αν ισχύει και πάτα «Έλεγχος». Το εργαλείο σου λέει τι αποδεικνύει το μοντέλο: συνέπεια, ανεξαρτησία κάποιου αξιώματος ή τίποτα. Προκλήσεις: (α) βρες ένα μοντέλο που αποδεικνύει την ανεξαρτησία του Α1, (β) του Α3, (γ) του Α4, (δ) δύο διαφορετικά μοντέλα όπου ισχύουν και τα τέσσερα αξιώματα.</p>
+    <div class="kt-app k6-models"></div>
+  </div>
+
+  <div class="box activity no-print">
+    <div class="label">Ψηφιακό εργαστήριο · Ποια ιδιότητα;</div>
+    <p>Κατάταξε κάθε πρόταση στην ιδιότητα του αξιωματικού συστήματος που αφορά.</p>
+    <div class="kt-app k6-cls" data-set="s6-3"></div>
+  </div>
+
+  <h3 id="s6-3-pf">Αποδείξεις βήμα βήμα</h3>
+  <p>Αποδείξεις «για τα αξιώματα» και όχι «από τα αξιώματα»: με μοντέλα αποδεικνύουμε συνέπεια, ανεξαρτησία και μη πληρότητα. Πρόσεξε πόσο συχνά χρησιμοποιείται η απαγωγή σε άτοπο της <a href="chapter5_2.html">5.2</a>.</p>
+  <ul><li>Υπάρχουν τουλάχιστον τρεις ευθείες <em>(ευθεία απόδειξη)</em></li><li>Το Α4 είναι ανεξάρτητο από τα Α1–Α3 <em>(απαγωγή σε άτοπο)</em></li><li>Τα Α1–Α4 είναι συνεπή <em>(απαγωγή σε άτοπο)</em></li><li>Τα Α1–Α3 δεν είναι πλήρη <em>(ευθεία απόδειξη)</em></li></ul>
+
+  <div class="box activity no-print">
+    <div class="label">Ψηφιακό εργαστήριο · Αποδείξεις βήμα βήμα</div>
+    <p>Διάλεξε απόδειξη. Σε κάθε βήμα επίλεξε πρώτα τον σωστό <strong>ισχυρισμό</strong> και μετά τη σωστή <strong>αιτιολόγηση</strong>. Τα σωστά βήματα γράφονται στον πίνακα δύο στηλών, και οι βοηθητικές γραμμές εμφανίζονται στο σχήμα (μωβ). Αν κολλήσεις, πάτα «💡 Υπόδειξη».</p>
+    <div class="kt-app k5-proof" data-set="s6-3"></div>
+  </div>
+
+  <details class="k5-pfall">
+    <summary>Οι αποδείξεις ολόκληρες (για έλεγχο ή εκτύπωση)</summary>
+    <p><strong>Υπάρχουν τουλάχιστον τρεις ευθείες</strong> (Ευθεία απόδειξη)<br>Δεδομένα: Τα αξιώματα Α1–Α3. Ζητούμενο: Υπάρχουν τρεις διαφορετικές ευθείες.</p><table class="k4-twocol"><tr><th>#</th><th>Ισχυρισμός</th><th>Αιτιολόγηση</th></tr><tr><td>1</td><td>Υπάρχουν τρία σημεία Α, Β, Γ που δεν ανήκουν στην ίδια ευθεία.</td><td>Αξίωμα Α3.</td></tr><tr><td>2</td><td>Ορίζονται οι ευθείες ΑΒ, ΒΓ και ΓΑ.</td><td>Αξίωμα Α1: από δύο διαφορετικά σημεία διέρχεται ευθεία.</td></tr><tr><td>3</td><td>Οι ΑΒ, ΒΓ, ΓΑ είναι διαφορετικές: αν π.χ. ΑΒ = ΒΓ, τα Α, Β, Γ θα ήταν στην ίδια ευθεία, αντίθετα με το Α3.</td><td>Απαγωγή σε άτοπο μέσα στην απόδειξη.</td></tr></table><p><strong>Το Α4 είναι ανεξάρτητο από τα Α1–Α3</strong> (Απαγωγή σε άτοπο)<br>Δεδομένα: Το μοντέλο των τριών σημείων: σημεία Α, Β, Γ και «ευθείες» {Α,Β}, {Β,Γ}, {Γ,Α}. Ζητούμενο: Το Α4 δεν αποδεικνύεται από τα Α1–Α3.</p><table class="k4-twocol"><tr><th>#</th><th>Ισχυρισμός</th><th>Αιτιολόγηση</th></tr><tr><td>1</td><td>Στο μοντέλο ισχύουν τα Α1, Α2, Α3.</td><td>Έλεγχος: κάθε ζεύγος έχει μία ευθεία, κάθε ευθεία έχει δύο σημεία, τα Α, Β, Γ δεν είναι σε μία ευθεία.</td></tr><tr><td>2</td><td>Στο μοντέλο ΔΕΝ ισχύει το Α4: από το Γ, εκτός της {Α,Β}, δεν υπάρχει ευθεία που να μην την τέμνει.</td><td>Οι ευθείες από το Γ είναι {Β,Γ} και {Γ,Α}, και οι δύο τέμνουν την {Α,Β}.</td></tr><tr><td>3</td><td>Έστω ότι το Α4 αποδεικνυόταν από τα Α1–Α3.</td><td>Υπόθεση της απαγωγής σε άτοπο.</td></tr><tr><td>4</td><td>Τότε θα ίσχυε σε κάθε μοντέλο των Α1–Α3, και σε αυτό: άτοπο. Άρα το Α4 είναι ανεξάρτητο.</td><td>Ό,τι αποδεικνύεται από κάποια αξιώματα ισχύει σε κάθε μοντέλο τους (οι αποδείξεις δεν «βλέπουν» την ερμηνεία).</td></tr></table><p><strong>Τα Α1–Α4 είναι συνεπή</strong> (Απαγωγή σε άτοπο)<br>Δεδομένα: Το μοντέλο των τεσσάρων σημείων Α, Β, Γ, Δ, με «ευθείες» όλα τα ζευγάρια. Ζητούμενο: Από τα Α1–Α4 δεν προκύπτει αντίφαση.</p><table class="k4-twocol"><tr><th>#</th><th>Ισχυρισμός</th><th>Αιτιολόγηση</th></tr><tr><td>1</td><td>Στο μοντέλο ισχύουν και τα τέσσερα αξιώματα.</td><td>Έλεγχος: π.χ. για την ευθεία {Α,Β} και το Γ, η μόνη ευθεία από το Γ που δεν την τέμνει είναι η {Γ,Δ}.</td></tr><tr><td>2</td><td>Έστω ότι από τα Α1–Α4 αποδεικνύεται μια πρόταση Π και η άρνησή της.</td><td>Υπόθεση της απαγωγής σε άτοπο (ορισμός της ασυνέπειας).</td></tr><tr><td>3</td><td>Τότε στο μοντέλο θα ίσχυαν και η Π και η άρνησή της: άτοπο, γιατί το μοντέλο είναι ένα συγκεκριμένο, πεπερασμένο αντικείμενο.</td><td>Ό,τι αποδεικνύεται από τα αξιώματα ισχύει σε κάθε μοντέλο τους.</td></tr></table><p><strong>Τα Α1–Α3 δεν είναι πλήρη</strong> (Ευθεία απόδειξη)<br>Δεδομένα: Τα μοντέλα των τριών και των τεσσάρων σημείων. Ζητούμενο: Υπάρχει πρόταση που ούτε αποδεικνύεται ούτε διαψεύδεται από τα Α1–Α3.</p><table class="k4-twocol"><tr><th>#</th><th>Ισχυρισμός</th><th>Αιτιολόγηση</th></tr><tr><td>1</td><td>Παίρνουμε ως Π το Α4.</td><td>Υποψήφια πρόταση που δεν «καθορίζεται» από τα Α1–Α3.</td></tr><tr><td>2</td><td>Η Π δεν αποδεικνύεται: στο μοντέλο των τριών σημείων τα Α1–Α3 ισχύουν, η Π όχι.</td><td>Ό,τι αποδεικνύεται ισχύει σε κάθε μοντέλο (προηγούμενη απόδειξη).</td></tr><tr><td>3</td><td>Ούτε η άρνηση της Π αποδεικνύεται: στο μοντέλο των τεσσάρων σημείων η Π ισχύει.</td><td>Ίδιο σκεπτικό για την άρνηση.</td></tr><tr><td>4</td><td>Άρα τα Α1–Α3 δεν είναι πλήρη: υπάρχουν «διαφορετικές γεωμετρίες» που τα ικανοποιούν.</td><td>Ορισμός της πληρότητας.</td></tr></table>
+  </details>
+
+  <h3 id="s6-3-ggb">Ελεύθερες κατασκευές στο GeoGebra</h3>
+  <p>Στο GeoGebra μπορείς να «χτίσεις» πεπερασμένα μοντέλα ως σχήματα και να ελέγξεις τα αξιώματα με το μάτι. Το ίδιο το GeoGebra είναι ένα μοντέλο: το επίπεδο των συντεταγμένων.</p>
+
+  <div class="box activity no-print">
+    <div class="label">Ψηφιακό εργαστήριο · Ελεύθερες κατασκευές στο GeoGebra</div>
+    <p>Διάλεξε ένα φύλλο και πάτα «Άνοιγμα του GeoGebra» (χρειάζεται σύνδεση στο διαδίκτυο). Τα μαύρα στοιχεία είναι τα δεδομένα. Κατασκεύασε, μέτρησε και σύρε. Με το «Ανακάτεψε τα δεδομένα» κάνεις το τεστ σύρσης αυτόματα, και με το «💡 Βοήθεια» παίρνεις μια ιδέα. Με το «Αποθήκευση .ggb» κρατάς τη δουλειά σου σε αρχείο που ανοίγει σε κάθε GeoGebra. Στο πεδίο «Εισαγωγή», κάτω από τον καμβά, μπορείς να γράφεις εντολές (π.χ. <code>Midpoint(A,B)</code>· οι εντολές γίνονται δεκτές και στα αγγλικά)· πάτα το εικονίδιο βοήθειας δίπλα του για τη λίστα όλων των εντολών. Το μενού (☰) πάνω δεξιά έχει άνοιγμα, αποθήκευση, εξαγωγή εικόνας και ρυθμίσεις.</p>
+    <div class="kt-app k4-ggb" data-set="s6-3"></div>
+  </div>
+
+  <div class="box activity">
+    <div class="label">Δραστηριότητα 1 · Επιτροπές και μέλη</div>
+    <p>Στην 5.1 είχαμε ένα μικρό αξιωματικό σύστημα για «μέλη» και «επιτροπές». Ερμήνευσε τώρα τα Α1–Α4: «σημείο» = μέλος ενός ομίλου, «ευθεία» = επιτροπή, «ανήκει» = είναι μέλος.</p>
+    <ol>
+      <li>Ένας όμιλος έχει 4 μέλη και 6 επιτροπές των 2 ατόμων (όλα τα δυνατά ζευγάρια). Ισχύουν τα Α1–Α4; Τι σημαίνει εδώ το Α4;</li>
+      <li>Φτιάξε έναν όμιλο όπου ισχύουν τα Α1–Α3, αλλά όχι το Α4.</li>
+      <li>Ένας μαθητής λέει: «Το Α2 είναι περιττό, γιατί αποδεικνύεται από τα άλλα». Πώς θα τον έλεγχες; (Βοήθεια: ψάξε μοντέλο με μια «επιτροπή» ενός μόνο μέλους.)</li>
+    </ol>
+  </div>
+
+  <div class="box think">
+    <div class="label">Η ΤΝ και τα αντιπαραδείγματα</div>
+    <p>Τα μοντέλα είναι στην ουσία <em>αντιπαραδείγματα</em> για αξιωματικά συστήματα. Ρώτησε ένα chatbot: «Βρες ένα πεπερασμένο μοντέλο όπου ισχύουν τα Α1, Α3, Α4, αλλά όχι το Α2». Έλεγξε το μοντέλο που θα σου δώσει, αξίωμα προς αξίωμα (μπορείς να το σχεδιάσεις). Τα γλωσσικά μοντέλα συχνά προτείνουν «μοντέλα» που μοιάζουν σωστά, αλλά παραβιάζουν κάποιο άλλο αξίωμα. Εδώ ο έλεγχος είναι μηχανικός και σίγουρος, και αυτός είναι ο λόγος που οι υπολογιστές χρησιμοποιούνται για να βρίσκουν τέτοια μοντέλα.</p>
+  </div>
+
+  <div class="box document">
+    <div class="label">Ιστορική ματιά · Beltrami, Klein και η σχετική συνέπεια</div>
+    <p>Όταν ο Lobachevsky και ο Bolyai δημοσίευσαν την υπερβολική γεωμετρία (1829–1832), πολλοί δεν τους πίστεψαν: ίσως κάπου κρυβόταν μια αντίφαση που δεν είχαν βρει ακόμη. Το 1868 ο Ιταλός <strong>Eugenio Beltrami</strong> κατασκεύασε το πρώτο μοντέλο της, και αργότερα ο <strong>Felix Klein</strong> και ο <strong>Henri Poincaré</strong> έδωσαν και άλλα. Τα μοντέλα αυτά «χτίζονται» μέσα στην Ευκλείδεια γεωμετρία. Άρα, αν η υπερβολική γεωμετρία είχε αντίφαση, θα είχε και η Ευκλείδεια. Αυτό λέγεται <em>σχετική συνέπεια</em>. Το 1931 ο <strong>Kurt Gödel</strong> απέδειξε ότι για αρκετά πλούσια συστήματα, όπως η αριθμητική, η συνέπεια δεν μπορεί να αποδειχθεί μέσα στο ίδιο το σύστημα.</p>
+  </div>
+
+  <div class="box keep">
+    <div class="label">Τι κρατάμε</div>
+    <ul>
+      <li><strong>Μοντέλο:</strong> ερμηνεία των πρωταρχικών εννοιών όπου ισχύουν όλα τα αξιώματα. Ό,τι αποδεικνύεται ισχύει σε κάθε μοντέλο.</li>
+      <li><strong>Συνέπεια:</strong> δεν προκύπτει αντίφαση. Αποδεικνύεται με ένα μοντέλο.</li>
+      <li><strong>Ανεξαρτησία</strong> ενός αξιώματος: αποδεικνύεται με μοντέλο όπου ισχύουν όλα τα άλλα, αλλά όχι αυτό.</li>
+      <li><strong>Πληρότητα:</strong> κάθε πρόταση αποδεικνύεται ή διαψεύδεται. Δύο «διαφορετικά» μοντέλα δείχνουν ότι ένα σύστημα δεν είναι πλήρες.</li>
+    </ul>
+  </div>
+
+  <div class="box think">
+    <div class="label">Σύνδεση με το βιβλίο</div>
+    <p>Το επίπεδο Fano θα το μελετήσουμε αναλυτικά στην <a href="chapter6_6.html">6.6</a>. Στην <a href="chapter6_4.html">6.4</a> θα δούμε την πιο διάσημη ερώτηση ανεξαρτησίας στην ιστορία: μπορεί το 5ο αίτημα να αποδειχθεί από τα άλλα;</p>
+  </div>
+
+  <h3 id="s6-3-3">Ασκήσεις</h3>
+  <p class="ex-intro no-print">Σε κάθε άσκηση μπορείς να ζητήσεις <strong>υποδείξεις</strong>, μία-μία, ή να δουλέψεις με τον <strong>Σωκρατικό βοηθό</strong>, που σε οδηγεί στη λύση με ερωτήσεις, χωρίς να σου τη δίνει έτοιμη. Ο βοηθός λειτουργεί μέσα στη σελίδα, χωρίς σύνδεση και χωρίς Τεχνητή Νοημοσύνη. Με το κουμπί «Prompt ΤΝ» αντιγράφεις έτοιμη εντολή για να ζητήσεις από μια ΤΝ να ελέγξει τη λύση σου.</p>
+  <ol><li class="ex">Στο μοντέλο των τεσσάρων σημείων (όλα τα ζευγάρια είναι ευθείες), πόσες ευθείες υπάρχουν;<script type="application/json" class="soc">{"hints": ["Πόσα ζευγάρια σχηματίζουν 4 σημεία;", "4 · 3 / 2."], "steps": [{"type": "num", "q": "Πλήθος ευθειών:", "a": 6, "fb": "Όλα τα ζευγάρια."}], "done": "Σωστά! 6."}</script></li><li class="ex">Στο μοντέλο των πέντε σημείων (όλα τα ζευγάρια είναι ευθείες), πόσες ευθείες από ένα σημείο εκτός μιας ευθείας δεν την τέμνουν;<script type="application/json" class="soc">{"hints": ["Πάρε την {Α, Β} και το Γ.", "Ποιες ευθείες από το Γ αποφεύγουν τα Α, Β;"], "steps": [{"type": "num", "q": "Πλήθος:", "a": 2, "fb": "{Γ, Δ} και {Γ, Ε}."}], "done": "Σωστά! 2, άρα το Α4 αποτυγχάνει."}</script></li><li class="ex">Ένα μοντέλο ικανοποιεί τα Α1, Α2, Α4, αλλά όχι το Α3. Τι αποδεικνύει;<script type="application/json" class="soc">{"hints": ["Ισχύουν όλα εκτός από ένα."], "steps": [{"type": "choice", "q": "Αποδεικνύει:", "opts": ["την ανεξαρτησία του Α3", "τη συνέπεια των Α1–Α4", "ότι το Α3 είναι ψευδές"], "a": 0, "fb": "Αν το Α3 αποδεικνυόταν από τα άλλα, θα ίσχυε και εδώ."}], "done": "Σωστά!"}</script></li><li class="ex">Γιατί ένα μόνο μοντέλο όπου ισχύει μια πρόταση Π δεν αρκεί για να αποδείξει την Π;<script type="application/json" class="soc">{"hints": ["Μια απόδειξη πρέπει να ισχύει σε κάθε μοντέλο."], "steps": [{"type": "open", "q": "Γράψε την εξήγησή σου."}], "done": "Ενδεικτικά: η Π πρέπει να ισχύει σε κάθε μοντέλο· σε κάποιο άλλο μοντέλο μπορεί να μην ισχύει."}</script></li><li class="ex">Στο επίπεδο Fano, πόσα σημεία έχει κάθε ευθεία και από πόσες ευθείες περνά κάθε σημείο;<script type="application/json" class="soc">{"hints": ["Μέτρησε στο σχήμα του Fano."], "steps": [{"type": "num", "q": "Σημεία ανά ευθεία:", "a": 3, "fb": "Π.χ. Α, Δ, Β."}, {"type": "num", "q": "Ευθείες ανά σημείο:", "a": 3, "fb": "Συμμετρία του Fano."}], "done": "Σωστά! 3 και 3."}</script></li><li class="ex"><em>Για συζήτηση:</em> Είναι κακό που η ουδέτερη γεωμετρία δεν είναι πλήρης;<script type="application/json" class="soc">{"hints": ["Τι κερδίζουμε από ένα σύστημα με πολλά μοντέλα;"], "steps": [{"type": "open", "q": "Γράψε τη γνώμη σου."}], "done": "Ενδεικτικά: όχι· τα ίδια αξιώματα περιγράφουν πολλές γεωμετρίες με κοινά θεωρήματα."}</script></li></ol>
+  <div class="ai-prompts no-print"><div class="label">Prompts για χρήση ΤΝ</div><p>Έτοιμες εντολές για ένα σύστημα Τεχνητής Νοημοσύνης. Αντίγραψε, συμπλήρωσε τα [ ] και ξαναδιάβασε κριτικά την απάντηση: η ΤΝ μπορεί να κάνει λάθη. Μη γράφεις προσωπικά στοιχεία.</p><details><summary>Αξιολόγηση</summary><div class="prompt"><p>Είμαι μαθητής Λυκείου. Δώσε μου 4 μικρά πεπερασμένα μοντέλα (σημεία και ευθείες ως σύνολα), ένα-ένα, και ρώτα με ποια από τα αξιώματα Α1–Α4 ισχύουν. Περίμενε την απάντησή μου.</p></div><div class="prompt"><p>Ρώτα με τι αποδεικνύει ένα μοντέλο όπου ισχύουν όλα τα αξιώματα εκτός από ένα. Αξιολόγησε την εξήγησή μου.</p></div></details><details><summary>Περαιτέρω μελέτη</summary><div class="prompt"><p>Εξήγησέ μου τη διαφορά ανάμεσα σε «αποδεικνύω από τα αξιώματα» και «αποδεικνύω για τα αξιώματα», με παραδείγματα, κάνοντάς μου ερωτήσεις.</p></div><div class="prompt"><p>Γιατί ένα ασυνεπές σύστημα αξιωμάτων «αποδεικνύει τα πάντα»; Εξήγησέ το με απλά λόγια.</p></div></details><details><summary>Επέκταση</summary><div class="prompt"><p>Τι είπε ο Gödel για τη συνέπεια και την πληρότητα; Εξήγησέ το για μαθητή Λυκείου και δώσε πηγές που μπορώ να ελέγξω.</p></div><div class="prompt"><p>Τι είναι η «κατηγορηματικότητα» ενός αξιωματικού συστήματος; Είναι κατηγορηματικό το σύστημα του Hilbert;</p></div></details><details><summary>Δημιουργία σχημάτων</summary><div class="prompt"><p>Βοήθησέ με να σχεδιάσω στο GeoGebra το επίπεδο Fano, με 7 σημεία και 7 «ευθείες» (6 ευθύγραμμα τμήματα και έναν κύκλο).</p></div><div class="prompt"><p>Πώς σχεδιάζω στο GeoGebra το αφινικό επίπεδο των 9 σημείων, με κάθε κατεύθυνση ευθειών σε διαφορετικό χρώμα;</p></div></details></div>
+
+  <details>
+    <summary>Απαντήσεις</summary>
+    <ol>
+      <li>6 (όσα τα ζευγάρια από 4 σημεία).</li>
+      <li>2. Π.χ. για την {Α, Β} και το Γ: οι {Γ, Δ} και {Γ, Ε}. Άρα το Α4 δεν ισχύει.</li>
+      <li>Ότι το Α3 είναι ανεξάρτητο από τα Α1, Α2, Α4.</li>
+      <li>Γιατί η Π πρέπει να ισχύει σε ΚΑΘΕ μοντέλο των αξιωμάτων. Σε κάποιο άλλο μοντέλο μπορεί να μην ισχύει (όπως το Α4 στο μοντέλο των τριών σημείων).</li>
+      <li>Κάθε ευθεία έχει 3 σημεία και από κάθε σημείο περνούν 3 ευθείες.</li>
+      <li>Ενδεικτική απάντηση: όχι. Η μη πληρότητα σημαίνει ότι τα ίδια θεμελιώδη αξιώματα περιγράφουν πολλές ενδιαφέρουσες γεωμετρίες, που μοιράζονται πολλά θεωρήματα (όλα όσα αποδεικνύονται χωρίς το αξίωμα παραλληλίας). Αν θέλουμε μία συγκεκριμένη, προσθέτουμε αξίωμα.</li>
+    </ol>
+  </details>
+
+  <details class="teacher-only">
+    <summary>Για τον εκπαιδευτικό</summary>
+    <ul>
+      <li><strong>Διάρκεια και ηλικία:</strong> 3 διδακτικές ώρες, για Γ΄ Λυκείου ή για ομίλους Μαθηματικών.</li>
+      <li><strong>Επίπεδο van Hiele:</strong> επίπεδο 4: ο μαθητής συγκρίνει αξιωματικά συστήματα και τα μελετά «από έξω».</li>
+      <li><strong>Συνηθισμένες δυσκολίες:</strong> (α) Οι μαθητές θεωρούν ότι ένα παράδειγμα «αποδεικνύει» μια πρόταση· εδώ ένα παράδειγμα (μοντέλο) αποδεικνύει ότι κάτι ΔΕΝ αποδεικνύεται. (β) Η ιδέα ότι ο κύκλος στο Fano είναι «ευθεία» ξενίζει· βοηθά η διατύπωση «ευθεία = σύνολο σημείων». (γ) Το «κενά αληθές» Α4 στο μοντέλο «όλα σε μία ευθεία».</li>
+      <li><strong>Ψηφιακά εργαλεία:</strong> ο «Εξερευνητής μοντέλων» ελέγχει αλγοριθμικά τα τέσσερα αξιώματα σε επτά μοντέλα και δίνει συγκεκριμένο αντιπαράδειγμα όταν ένα αξίωμα αποτυγχάνει. Οι προκλήσεις στο πλαίσιο οδηγούν στις τρεις μεθόδους (συνέπεια, ανεξαρτησία, μη πληρότητα).</li>
+      <li><strong>GeoGebra:</strong> η υποενότητα «Ελεύθερες κατασκευές στο GeoGebra» φορτώνει το GeoGebra από το geogebra.org μόνο όταν το ζητήσει ο μαθητής (χρειάζεται σύνδεση· το υπόλοιπο βιβλίο λειτουργεί offline).</li>
+      <li><strong>ΤΝ:</strong> το πλαίσιο «Η ΤΝ και τα αντιπαραδείγματα» δίνει έργο με μηχανικό έλεγχο της απάντησης ενός chatbot.</li>
+      <li><strong>Διαθεματικότητα:</strong> Πληροφορική (έλεγχος μοντέλων, SAT solvers), Λογική, Φιλοσοφία (Gödel).</li>
+      <li><strong>Αποδείξεις βήμα βήμα:</strong> σε κάθε βήμα ο μαθητής επιλέγει πρώτα ισχυρισμό και μετά αιτιολόγηση, ανάμεσα σε αληθοφανείς παγίδες. Μετά τη συμπλήρωση, ζητήστε να ξαναγραφτεί η απόδειξη σε κείμενο χωρίς το εργαλείο. Οι πλήρεις αποδείξεις υπάρχουν και σε αναδιπλούμενο πλαίσιο, για έλεγχο ή εκτύπωση.</li>
+    </ul>
+  </details>
+
+  <h3 id="s6-3-4">Λεξιλόγιο</h3>
+  <dl class="glossary">
+    <dt>Μοντέλο</dt><dd>Ερμηνεία των πρωταρχικών εννοιών ενός αξιωματικού συστήματος, στην οποία ισχύουν όλα τα αξιώματα.</dd>
+    <dt>Συνέπεια</dt><dd>Από τα αξιώματα δεν αποδεικνύεται ταυτόχρονα μια πρόταση και η άρνησή της.</dd>
+    <dt>Ανεξαρτησία</dt><dd>Ένα αξίωμα είναι ανεξάρτητο, αν δεν αποδεικνύεται από τα υπόλοιπα.</dd>
+    <dt>Πληρότητα</dt><dd>Κάθε πρόταση της θεωρίας αποδεικνύεται ή διαψεύδεται από τα αξιώματα.</dd>
+    <dt>Σχετική συνέπεια</dt><dd>Η συνέπεια ενός συστήματος, αποδεδειγμένη με την προϋπόθεση ότι ένα άλλο σύστημα είναι συνεπές.</dd>
+  </dl>
+</section>
+
+<nav class="pager"><a href="chapter6_2.html">← 6.2 Τα αξιώματα του Hilbert</a><a href="chapter6.html">Κεφάλαιο 6</a><a href="chapter6_4.html">6.4 Το 5ο αίτημα →</a></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,508 @@
+/* Σχολική Γεωμετρία — κοινό φύλλο στυλ (λειτουργεί τοπικά, χωρίς σύνδεση) */
+:root{
+  --paper:#fbf8f2; --ink:#23262b; --muted:#5d6470; --line:#ddd5c6;
+  --accent:#1f5f8b; --accent-soft:#e3eef6;
+  --p0:#7a9e7e; --p1:#4f8fb5; --p2:#3e6fa8; --p3:#35539a; --p4:#4b3f8f; --gray:#8a8f98;
+  --box-act:#eef5ec; --box-act-line:#7a9e7e;
+  --box-doc:#f6efe1; --box-doc-line:#c19a55;
+  --box-think:#eef1fa; --box-think-line:#5b6fb3;
+  --box-teach:#f7ecec; --box-teach-line:#b06a6a;
+  --serif: Georgia, "Noto Serif", "Times New Roman", serif;
+  --sans: "Segoe UI", "Noto Sans", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--sans);line-height:1.25;color:#1b2430}
+img,svg{max-width:100%;height:auto}
+
+/* ---------- κεφαλίδα ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:#fffdf8ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;padding:8px 20px;font-family:var(--sans);font-size:15px}
+.topbar .brand{font-weight:700;text-decoration:none;color:var(--ink)}
+.topbar .spacer{flex:1}
+.topbar a.nav,.topbar button{font-family:var(--sans);font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:5px 10px;border-radius:6px;text-decoration:none;cursor:pointer}
+.topbar a.nav:hover,.topbar button:hover{border-color:var(--accent);color:var(--accent)}
+.topbar .disabled{opacity:.4;pointer-events:none}
+
+/* ---------- διάταξη κεφαλαίου ---------- */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-family:var(--sans);font-size:14px}
+.toc h4{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:2px 0}
+.toc a{display:block;padding:5px 10px;border-left:3px solid transparent;color:var(--ink);text-decoration:none;border-radius:0 6px 6px 0}
+.toc a:hover{background:var(--accent-soft)}
+.toc a.active{border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.toc .soon{color:var(--muted)}
+.toc .sub a{padding-left:24px;font-size:13px}
+main{min-width:0}
+
+.chapter-head{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:28px}
+.chapter-head .kicker{font-family:var(--sans);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chapter-head h1{font-size:40px;margin:6px 0 8px}
+.chapter-head .level{display:inline-block;font-family:var(--sans);font-size:13px;color:#fff;padding:3px 10px;border-radius:20px}
+.chapter-head p.lead{font-size:19px;color:#3a4049;margin:12px 0 0}
+
+section.unit{margin:0 0 56px;scroll-margin-top:70px}
+section.unit > h2{font-size:30px;margin:0 0 6px;padding-top:6px}
+section.unit h3{font-size:22px;margin:36px 0 8px;scroll-margin-top:70px}
+section.unit h4{font-size:17px;margin:22px 0 6px}
+.unit-meta{font-family:var(--sans);font-size:14px;color:var(--muted);margin-bottom:18px}
+
+.goals{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:18px 0 26px}
+.goals h4{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.goals ul{margin:0;padding-left:22px}
+
+.opening{font-size:19px;font-style:italic;border-left:4px solid var(--box-doc-line);padding:4px 0 4px 18px;margin:20px 0;color:#3b3328}
+
+/* ---------- πλαίσια ---------- */
+.box{border-radius:10px;padding:14px 20px;margin:22px 0;border-left:6px solid}
+.box > .label{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.box p:last-child,.box ol:last-child,.box ul:last-child{margin-bottom:0}
+.box.activity{background:var(--box-act);border-color:var(--box-act-line)} .box.activity>.label{color:#4c7351}
+.box.document{background:var(--box-doc);border-color:var(--box-doc-line)} .box.document>.label{color:#8a6524}
+.box.think{background:var(--box-think);border-color:var(--box-think-line)} .box.think>.label{color:#3f4f8c}
+.box.teacher{background:var(--box-teach);border-color:var(--box-teach-line)} .box.teacher>.label{color:#8b4747}
+.box.keep{background:#fff;border-color:var(--ink)} .box.keep>.label{color:var(--ink)}
+
+figure{margin:26px 0;text-align:center}
+figure svg{background:#fff;border:1px solid var(--line);border-radius:10px}
+figcaption{font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:8px}
+
+.formula{font-family:var(--serif);font-size:20px;text-align:center;margin:16px 0;letter-spacing:.02em}
+
+table.compare{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:15px;margin:18px 0;background:#fff}
+table.compare th,table.compare td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.compare th{background:#f0ebe1}
+
+/* χρονολόγιο */
+.timeline{position:relative;margin:26px 0;padding-left:28px;border-left:3px solid var(--line)}
+.timeline .ev{position:relative;margin:0 0 16px}
+.timeline .ev::before{content:"";position:absolute;left:-36px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--box-doc-line);border:2px solid #fff}
+.timeline .when{font-family:var(--sans);font-weight:700;font-size:14px;color:#8a6524}
+
+/* απαντήσεις / εκπαιδευτικός */
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:16px 0}
+details > summary{cursor:pointer;font-family:var(--sans);font-weight:600}
+details[open] > summary{margin-bottom:8px}
+body.hide-teacher .teacher-only{display:none}
+
+.glossary dt{font-weight:700;font-family:var(--sans);margin-top:10px}
+.glossary dd{margin:2px 0 0 18px}
+
+.soon-card{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:16px 20px;color:var(--muted)}
+.soon-card ul{color:var(--ink)}
+.badge{font-family:var(--sans);font-size:12px;padding:2px 8px;border-radius:12px;background:#eee;color:#555;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.badge.ready{background:#dcefdc;color:#2f6b35}
+
+/* σημειώσεις */
+.notes{margin:18px 0 0;font-family:var(--sans)}
+.notes summary{font-size:14px}
+.notes textarea{width:100%;min-height:90px;font-family:var(--sans);font-size:15px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fffef9}
+.notes .saved{font-size:12px;color:var(--muted)}
+
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-family:var(--sans)}
+.pager a{text-decoration:none}
+
+/* ---------- index ---------- */
+.cover{max-width:1100px;margin:0 auto;padding:56px 20px 20px;text-align:center}
+.cover .kicker{font-family:var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-size:14px}
+.cover h1{font-size:58px;margin:10px 0 6px}
+.cover .subtitle{font-size:22px;color:#3a4049;margin:0}
+.stairs{max-width:1000px;margin:34px auto 6px}
+.intro{max-width:780px;margin:10px auto 30px;padding:0 20px;font-size:18px}
+.resume{max-width:780px;margin:0 auto 10px;padding:0 20px;font-family:var(--sans);font-size:15px}
+.contents{max-width:1100px;margin:0 auto;padding:10px 20px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.ch-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;border-top:6px solid var(--gray)}
+.ch-card h3{margin:0 0 2px;font-size:20px}
+.ch-card h3 a{color:var(--ink);text-decoration:none}
+.ch-card h3 a:hover{color:var(--accent)}
+.ch-card .lvl{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.ch-card ol{margin:10px 0 0;padding-left:0;list-style:none;font-family:var(--sans);font-size:14.5px}
+.ch-card li{padding:3px 0;border-bottom:1px dotted #e7e1d5}
+.ch-card li:last-child{border-bottom:none}
+.ch-card li a{text-decoration:none}
+.ch-card li .n{display:inline-block;width:34px;color:var(--muted)}
+footer.book{text-align:center;font-family:var(--sans);font-size:13px;color:var(--muted);padding:20px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .cover h1{font-size:40px}
+}
+
+@media print{
+  @page{margin:16mm}
+  body{background:#fff;font-size:12pt}
+  .topbar,.toc,.notes,.pager,.no-print,.hint-list,.soc-panel{display:none!important}
+  .layout{display:block;padding:0}
+  details{border:none;padding:0}
+  details > summary{display:none}
+  details:not([open]) > *:not(summary){display:block}
+  section.unit{break-before:page}
+  section.unit:first-of-type{break-before:auto}
+  figure,.box,table{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- υποδείξεις, Σωκρατικός βοηθός, prompts ΤΝ ---------- */
+.ex-intro{font-family:var(--sans);font-size:15px;color:var(--muted)}
+li.ex{margin-bottom:18px}
+.ex-tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.tool-btn,.opt-btn{font-family:var(--sans);font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 12px;border-radius:16px;cursor:pointer}
+.tool-btn:hover:not(:disabled),.opt-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.tool-btn:disabled,.opt-btn:disabled{opacity:.45;cursor:default}
+.soc-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.link-btn{font-family:var(--sans);font-size:13px;background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:4px}
+.hint-list{font-family:var(--sans);font-size:15px;margin:6px 0 0;padding:8px 14px 8px 36px;background:#fff8e6;border-radius:8px;border:1px solid #f0dfb0}
+.hint-list:empty{display:none}
+.hint-list li{margin:3px 0}
+.soc-panel{border:1px solid #c9d6ea;background:#f7f9fd;border-radius:12px;margin:10px 0 4px;padding:10px 12px;font-family:var(--sans);font-size:15px}
+.soc-log{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
+.bubble{max-width:88%;padding:7px 12px;border-radius:12px;line-height:1.45;background:#fff;border:1px solid #dde4f0;align-self:flex-start}
+.bubble .who{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#3f4f8c;margin-bottom:1px}
+.bubble.ok{background:#eef5ec;border-color:#bcd6be}
+.bubble.ok .who{color:#4c7351}
+.bubble.me{align-self:flex-end;background:var(--accent);color:#fff;border-color:var(--accent)}
+.soc-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.soc-input input,.soc-input textarea{font-family:var(--sans);font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:160px}
+.soc-input textarea{width:100%;flex-basis:100%}
+.soc-foot{text-align:right}
+.ai-prompts{background:#fff;border:1px solid var(--line);border-left:6px solid #7a5aa6;border-radius:10px;padding:14px 20px;margin:24px 0}
+.ai-prompts > .label{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5e4486}
+.ai-prompts > p{font-family:var(--sans);font-size:14px;color:var(--muted);margin:4px 0 8px}
+.ai-prompts details{margin:8px 0;padding:8px 14px;background:#faf8fd;border-color:#e4dcef}
+.prompt{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:8px 10px;background:#fff;border:1px solid #ece6f4;border-radius:8px}
+.prompt p{margin:0;flex:1;font-family:var(--sans);font-size:14.5px;line-height:1.5}
+.prompt .tool-btn{flex:none}
+.copied{color:#2f6b35!important;border-color:#2f6b35!important}
+
+/* ---------- «Η λύση μου»: editor με εξισώσεις ---------- */
+.sol-btn.has::after{content:" •";color:#2f6b35;font-weight:700}
+.sol-btn.on{background:#2f6b35;color:#fff;border-color:#2f6b35}
+.sol-panel{border:1px solid #cfe0cf;background:#fbfdf9;border-radius:12px;margin:10px 0 4px;padding:10px 12px;font-family:var(--sans);font-size:15px}
+.sol-note{font-size:13px;color:var(--muted);margin-bottom:8px}
+.sol-tools{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.sym-btn{font-family:var(--serif);font-size:16px;min-width:34px;padding:3px 7px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.sym-btn:hover{border-color:var(--accent);color:var(--accent)}
+.sol-rows{display:flex;flex-direction:column;gap:6px}
+.sol-row{display:flex;align-items:center;gap:8px}
+.sol-tag{flex:none;width:26px;text-align:center;font-size:12px;color:var(--muted);font-style:italic}
+.sol-row math-field{flex:1;min-width:0;font-size:20px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#fff}
+.sol-row math-field:focus-within{border-color:var(--accent);outline:none}
+.sol-row textarea{flex:1;font-family:var(--sans);font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;resize:none;overflow:hidden;background:#fff}
+.sol-del{flex:none;border:none;background:none;color:#b06a6a;cursor:pointer;font-size:14px;opacity:.55}
+.sol-del:hover{opacity:1}
+.sol-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+@media print{ .sol-panel:not([hidden]){display:block!important;border:none;padding:0} .sol-row math-field{border:none} }
+
+/* ---------- μία σελίδα ανά ενότητα ---------- */
+.crumb{font-family:var(--sans);font-size:14px;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--muted)}
+.toc a.current{font-weight:700;background:var(--accent-soft);border-left-color:var(--accent)}
+.toc a.chap-link{color:var(--muted);font-size:13px}
+.sec-list-title{font-size:22px;margin:10px 0 14px}
+.sec-list{display:flex;flex-direction:column;gap:12px}
+.sec-card{display:flex;gap:16px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.sec-card:hover{border-color:var(--accent);box-shadow:0 2px 10px #1f5f8b14}
+.sec-card .n{font-family:var(--sans);font-weight:700;font-size:22px;color:var(--accent);min-width:46px}
+.sec-card h3{margin:0 0 4px;font-size:18px}
+.sec-card ul{margin:0;padding-left:18px;font-family:var(--sans);font-size:14px;color:#4a515c}
+.sec-card.soon{opacity:.8}
+.sec-card.soon .n{color:var(--muted)}
+.pager a{max-width:45%}
+
+/* ---------- ψηφιακός γεωπίνακας ---------- */
+.geoboard{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin-top:8px}
+.geoboard svg{background:none;border:none;touch-action:none;user-select:none;max-width:100%;cursor:pointer}
+.gb-side{flex:1;min-width:220px;font-family:var(--sans);font-size:15px}
+.gb-info{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+.gb-buttons{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.gb-list{list-style:none;margin:0;padding:0}
+.gb-list li{background:#fff;border:1px solid var(--line);border-left:6px solid;border-radius:6px;padding:5px 10px;margin:4px 0;font-size:14px}
+
+/* ---------- ψηφιακό τάνγκραμ ---------- */
+.tg-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;font-family:var(--sans);font-size:14px}
+.tg-controls select{font-family:var(--sans);font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;margin-left:4px}
+.tg-board{width:100%;height:auto;touch-action:none;user-select:none;background:none;border:none}
+
+/* ---------- ψηφιακό σχεδιαστήριο ---------- */
+.sx-app{font-family:var(--sans);font-size:14px;outline:none}
+.sx-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.sx-tool{font-size:18px;min-width:40px;height:38px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;line-height:1}
+.sx-tool.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sx-tool:hover:not(.on){border-color:var(--accent)}
+.sx-color{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sx-color.on{box-shadow:0 0 0 2px var(--accent)}
+.sx-select{font-family:var(--sans);font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.sx-chk{display:inline-flex;align-items:center;gap:3px;padding:4px 8px;border:1px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;user-select:none}
+.sx-sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.sx-btn{padding:5px 10px}
+.sx-selbar{background:#eef3f8;border-radius:8px;padding:6px 8px}
+.sx-label{color:var(--muted);font-size:13px}
+.sx-svg{display:block;width:100%;height:auto;aspect-ratio:840/520;border:1px solid var(--line);border-radius:10px;background:#fffdf8;touch-action:none;user-select:none;cursor:crosshair}
+.sx-info{min-height:22px;margin:6px 2px;color:#3a4049;font-size:14px}
+.sx-filebar{border-top:1px dashed var(--line);padding-top:8px}
+.sx-note{font-size:12px;color:var(--muted);margin-left:4px}
+
+/* ---------- Εργαλεία 2.3: πεντόμινα, ψαλίδι, δίπλωμα, πλακοστρώσεις ---------- */
+.kt-app{margin:10px 0 4px;font-family:var(--sans)}
+.kt-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.kt-group{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kt-sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.kt-bar .tool-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.kt-bar select{font-family:var(--sans);font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-left:4px}
+.kt-bar label{font-size:14px;display:inline-flex;align-items:center;gap:4px}
+.kt-small{font-size:13px;color:#5d6470}
+.kt-board{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}
+.kt-board:focus-visible{box-shadow:0 0 0 3px rgba(31,95,139,.25)}
+.kt-info{font-family:var(--sans);font-size:14px;margin:6px 0;min-height:1.3em;line-height:1.45}
+.kt-info.ok{color:#2e7d32;font-weight:600}
+.kt-info.warn{color:#b3261e}
+.kt-goal{font-family:var(--sans);font-size:15px;font-weight:600;margin:6px 0;color:#8a6524}
+.kt-hunt{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.kt-hunt-grid{flex:0 0 230px;max-width:230px}
+.kt-hunt-gal{flex:1 1 280px;min-width:260px}
+@media print{.kt-app,.kt-bar,.kt-info{display:none}}
+.kt-input{font-family:var(--sans);font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:150px}
+/* ---------- Εργαλεία 2.5: στερεά ---------- */
+.kt-range{width:160px;accent-color:var(--accent)}
+.kt-chk{font-size:14px;display:inline-flex;align-items:center;gap:4px}
+.kt-cubes{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.kt-cubes>.kt-board{flex:1 1 380px;min-width:300px}
+.kt-views{flex:1 1 240px;min-width:220px;font-family:var(--sans)}
+.kt-vtitle{font-size:13px;font-weight:600;margin:6px 0 4px;color:#23262b}
+.kt-vsvg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+/* ---------- Εργαλεία 2.6: συμμετρία και μέτρηση ---------- */
+.kt-swatch{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.kt-swatch.on{box-shadow:0 0 0 3px #23262b}
+.kt-bar .tool-btn.kt-swatch.on{color:#fff}
+.kt-square{max-width:440px}
+.kt-num{width:64px}
+.kt-table{border-collapse:collapse;font-family:var(--sans);font-size:14px;margin:8px 0}
+.kt-table caption{text-align:left;font-weight:600;margin-bottom:4px}
+.kt-table th,.kt-table td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.kt-table th{background:#f3efe7}
+/* ---------- Εργαλεία 2.7: λεξιλόγιο ---------- */
+.lx-mem{display:grid;gap:8px;max-width:620px;margin:8px 0}
+.lx-card{aspect-ratio:1/1;border:2px solid var(--line);border-radius:12px;background:repeating-linear-gradient(45deg,#e3eef6,#e3eef6 8px,#f3f8fc 8px,#f3f8fc 16px);cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:600;color:#23262b;padding:6px;display:flex;align-items:center;justify-content:center;text-align:center}
+.lx-card.up{background:#fff}
+.lx-card.ok{border-color:#2e7d32;background:#eef7ef}
+.lx-card svg{width:100%;height:100%}
+.lx-robot{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.lx-robot>.kt-board{flex:0 1 420px}
+.lx-prog{flex:1 1 200px;min-width:180px;font-family:var(--sans)}
+.lx-list{margin:0;padding-left:28px;font-size:14px;max-height:380px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding-top:6px;padding-bottom:6px}
+.lx-list li{padding:2px 4px}
+.lx-list li.on{background:#f2c14e;border-radius:4px;font-weight:700}
+.lx-list li.lx-empty{list-style:none;color:#8a8f98;margin-left:-20px}
+/* ---------- Εργαλεία κεφαλαίου 3 ---------- */
+.k3-list{font-family:var(--sans);font-size:14px;margin:4px 0 8px;padding-left:22px}
+.k3-list li{margin:2px 0}
+.k3-list li.k3-note{list-style:none;margin-left:-18px;color:#2e7d32;font-weight:600}
+.k3-ctab td{text-align:center;font-weight:700;color:#2f7a4a;min-width:5.5em}
+.k3-ctab td.k3-ok{background:#eaf5ee}
+.k3-ctab td.k3-now{background:#f2cc8f;color:#23262b}
+.keep-line{text-align:center;font-size:1.15em;margin:1em 0;padding:.5em;background:#fbf3e3;border-radius:8px}
+.k3-props li{margin:.25em 0}
+.k3-props > span{display:inline-block;margin:0 .9em .15em 0}
+.k3-yes{color:#2f7a4a;font-weight:600}
+.k3-no{color:#9aa3ad}
+.k3-ptwrap{overflow-x:auto}
+.k3-ptab th{font-size:.85em;text-align:center;vertical-align:bottom}
+.k3-ptab th.k3-prow{text-align:left;font-weight:500;vertical-align:middle}
+.k3-ptab td.k3-cell{cursor:pointer;text-align:center;font-size:1.15em;font-weight:700;min-width:3.4em;user-select:none}
+.k3-ptab td.k3-cell:hover{background:#fbf3e3}
+.k3-ptab td.k3-y{color:#2f7a4a}
+.k3-ptab td.k3-n{color:#b3261e}
+.k3-ptab td.k3-bad{background:#f9d8dc}
+.k3-clues{font-size:1.1em;line-height:1.7}
+.k3-shbtn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px}
+.k3-pitab input{width:auto}
+.k3-meas{display:flex;flex-wrap:wrap;gap:.35em .9em;margin:.5em 0;font-size:.95em}
+.k3-meas .k3-m{background:#f6f1e7;border-radius:6px;padding:.15em .55em}
+.k3-q{margin:.6em 0;padding:.6em .8em;border:1.5px dashed #c9b48a;border-radius:10px;background:#fffaf0}
+.k3-qt{font-weight:700;margin-bottom:.3em}
+.k3-dwrap{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;margin:.5em 0}
+.k3-dprops{flex:1 1 280px;display:flex;flex-direction:column;gap:4px}
+.k3-dhelp{font-size:.85em;color:#5d6470;margin-bottom:4px}
+.k3-dp{text-align:left;font:inherit;font-size:.9em;padding:5px 9px;border:1.5px solid #d6d0c4;border-radius:8px;background:#fff;cursor:pointer;color:#5d6470}
+.k3-dp.on{background:#eaf5ee;border-color:#4f9a6e;color:#23262b;font-weight:600}
+.k3-dp.off{background:#fbecee;border-color:#d1495b;color:#23262b;font-weight:600}
+.k3-dgal{flex:1 1 330px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.k3-dcard{position:relative;border:3px solid #e6e1d6;border-radius:10px;background:#fff;display:flex;justify-content:center;padding:2px}
+.k3-dcard.m{border-color:#4f9a6e}
+.k3-dcard.good{border-color:#4f9a6e;background:#eaf5ee}
+.k3-dcard.extra{border-color:#d1495b;background:#fbecee}
+.k3-dcard.miss{border-color:#e07a00;background:#fff3e0;border-style:dashed}
+.k3-dnum{position:absolute;top:2px;left:6px;font-size:11px;font-weight:700;color:#5d6470}
+.k3-found{margin:.4em 0}
+.k3-chip{display:inline-block;background:#f2cc8f;border-radius:12px;padding:1px 10px;margin:2px 4px;font-size:.9em;font-weight:600}
+.k4-gal{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}
+.k3-dcard.k4-new{box-shadow:0 0 0 2px #6a4c93 inset}
+.k4-def{margin:.5em 0;padding:.5em .8em;background:#fffaf0;border:1.5px dashed #c9b48a;border-radius:10px}
+.k4-found{margin:.5em 0}
+.k4-hwrap{display:flex;flex-wrap:wrap;gap:10px}
+.k4-hq{flex:1 1 300px;max-width:360px}
+.k4-ht{flex:2 1 420px}
+.k4-quiz{margin:.6em 0;padding:.6em .8em;border:1.5px dashed #c9b48a;border-radius:10px;background:#fffaf0}
+.k4-qrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+.k4-qs{flex:1 1 260px}
+.k4-qf{font-weight:700;min-width:1.5em}
+.k4-qf.good{color:#2f7a4a}.k4-qf.bad{color:#b3261e}
+.k4-aino{font-size:.9em;color:#5d6470;font-style:italic}
+.k4-aicard{border:2px solid #c9d8e6;background:#f3f8fc;border-radius:14px;padding:.7em 1em;margin:.5em 0}
+.k4-aihead{font-size:.85em;font-weight:700;color:#2e6a96;margin-bottom:.3em}
+.k4-aitext{font-size:1.08em;line-height:1.5}
+.k4-ta{width:100%;box-sizing:border-box;font:inherit;padding:.5em;border:1.5px solid #d6d0c4;border-radius:8px}
+.k4-out{background:#f8f6f1;font-size:.92em}
+.k4-ask{display:block;margin:3px 0}
+.k4-trust{margin-top:.8em}
+.k4-conv{margin:.5em 0}
+.k4-crow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:.5em .7em;margin:6px 0;border:1.5px solid #e1dbcf;border-radius:10px;background:#fff}
+.k4-clab{font-weight:700;color:#8a6524;min-width:6.5em}
+.k4-ctx{flex:1 1 300px;font-size:1.02em}
+.k4-cst{font-weight:700;color:#2f7a4a;margin-left:6px}
+.k4-csum{margin:.5em 0;padding:.4em .7em;background:#eaf5ee;border-radius:8px}
+.k4-csum:empty{display:none}
+.k4-nopt{display:flex;flex-direction:column;gap:6px;margin:.5em 0}
+.k4-nopt .k4-nb{text-align:left}
+.k4-nb.bad{background:#fbecee;border-color:#d1495b}
+.k4-why{margin:.4em 0 .6em;padding:.55em .8em;border:1.5px solid #e1dbcf;border-radius:10px;background:#fff;min-height:5.2em}
+.k4-wstep{font-weight:700;color:#8a6524;font-size:.92em}
+.k4-wdo{margin:.25em 0}
+.k4-wwhy{color:#1f5f8b}
+.k4-rng{display:inline-flex;align-items:center;gap:6px;margin-right:14px}
+.k4-rng input{width:130px}
+.k4-rng b{min-width:2.2em;color:#1f5f8b}
+.k4-ineq{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0}
+.k4-ineq > span{padding:3px 10px;border-radius:12px;font-weight:600}
+.k4-ineq .ok{background:#eaf5ee;color:#2f7a4a}
+.k4-ineq .bad{background:#fbecee;color:#b3261e}
+.k4-tbl{margin:.5em 0;overflow-x:auto}
+.k4-tbl table{border-collapse:collapse;font-size:.92em}
+.k4-tbl th,.k4-tbl td{border:1px solid #e1dbcf;padding:3px 9px;text-align:center}
+.k4-tbl th{background:#f6f1e7}
+.k4-tbl td.ok{color:#2f7a4a;font-weight:700}
+.k4-tbl td.bad{color:#b3261e;font-weight:700}
+.k4-solbig{font-size:1.25em;font-weight:800;margin:.3em 0}
+.k4-solbig.n0{color:#b3261e}.k4-solbig.n1{color:#1f5f8b}.k4-solbig.n2{color:#e07a00}
+.k4-solopt{flex-direction:row;flex-wrap:wrap}
+.k4-ggbhost{margin:.5em 0;border:1.5px solid #e1dbcf;border-radius:10px;background:#fff;min-height:120px;overflow:hidden}
+.k4-ggbph{padding:1.2em 1.4em;color:#5d6470;line-height:1.55}
+.k4-ppanel{margin:.5em 0;padding:.5em .8em;border:1.5px solid #e1dbcf;border-radius:10px;background:#fff}
+.k4-ptitle{font-weight:700;color:#8a6524;margin:.2em 0 .4em}
+.k4-chainlist{margin:.2em 0 .5em 1.2em;padding:0}
+.k4-chainlist li{margin:2px 0}
+.k4-frow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.k4-finp{width:4.5em}
+.k4-chainbox{margin:.5em 0;padding:.6em .8em;border:1.5px solid #e1dbcf;border-radius:10px;background:#fff}
+.k4-csetup{margin-bottom:.3em}
+.k4-cgoal{font-weight:700;color:#1f5f8b;margin-bottom:.5em}
+.k4-ctab{border-collapse:collapse;width:100%;font-size:.95em}
+.k4-ctab th,.k4-ctab td{border:1px solid #e1dbcf;padding:4px 8px;text-align:left}
+.k4-ctab th{background:#f6f1e7}
+.k4-ctab tr.ok td{background:#eaf5ee}
+.k4-ctab tr.bad td{background:#fbecee}
+.k4-ctab select{max-width:100%}
+.k4-chips{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0}
+.k4-live{margin:.4em 0;padding:.35em .8em;border-radius:10px;font-weight:600}
+.k4-live.ok{background:#eaf5ee;color:#2f7a4a}
+.k4-live.bad{background:#fbecee;color:#b3261e}
+.k4-live2 > span{display:inline-block;padding:2px 10px;border-radius:12px;margin:2px 4px 2px 0}
+.k4-live2 > span.ok{background:#eaf5ee;color:#2f7a4a}
+.k4-live2 > span.bad{background:#fbecee;color:#b3261e}
+.k4-flowtop{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin:.4em 0}
+.k4-fsmall{width:260px;max-width:100%;flex:0 0 auto}
+.k4-ftxt{flex:1 1 260px}
+.k4-bank{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0}
+.k4-card.used{opacity:.3;text-decoration:line-through}
+.k4-olist{margin:.4em 0;padding-left:1.6em}
+.k4-olist li{margin:4px 0;padding:4px 6px;border:1px solid #e1dbcf;border-radius:8px;background:#fff}
+.k4-olist li.bad{background:#fbecee;border-color:#d1495b}
+.k4-mv{padding:1px 7px;margin-right:4px;font-size:12px}
+.k4-ost{font-weight:700;margin-left:4px}
+.k4-ore{color:#1f5f8b;font-style:italic}
+.k4-ptext{margin:.5em 0;padding:.5em .8em;background:#f6f1e7;border-radius:8px;line-height:1.6}
+.k4-ptext:empty{display:none}
+.k4-errsteps{display:flex;flex-direction:column;gap:6px;margin:.5em 0}
+.k4-errb{text-align:left;border-radius:10px}
+.k4-aitag{display:inline-block;font-size:.8em;font-weight:700;color:#6a4c93;background:#f1ecf8;border-radius:10px;padding:1px 9px;margin-bottom:4px}
+.k4-twocol{border-collapse:collapse;margin:.6em 0;font-size:.95em}
+.k4-twocol th,.k4-twocol td{border:1px solid #e1dbcf;padding:4px 10px;text-align:left}
+.k4-twocol th{background:#f6f1e7}
+.k5-legend{display:flex;flex-wrap:wrap;gap:6px;margin:.3em 0}
+.k5-legend > span{border:2px solid;border-radius:10px;padding:1px 9px;font-size:.85em;font-weight:700;background:#fff}
+.k5-sortlist{display:flex;flex-direction:column;gap:6px;margin:.4em 0}
+.k5-srow{padding:.4em .6em;border:1.5px solid #e1dbcf;border-radius:10px;background:#fff}
+.k5-srow.ok{background:#eaf5ee;border-color:#4f9a6e}
+.k5-srow.bad{background:#fbecee;border-color:#d1495b}
+.k5-stxt{font-weight:600;margin-bottom:4px}
+.k5-sbtn{display:flex;flex-wrap:wrap;gap:4px}
+.k5-tb{font-size:.82em;padding:2px 8px}
+.k5-sexp{margin-top:4px;font-size:.9em;color:#b3261e}
+.k5-flab{min-width:12em}
+.k4-crow.k5-ok{background:#eaf5ee;border-color:#4f9a6e}
+.k4-crow.k5-bad{background:#fbecee;border-color:#d1495b}
+.k5-absbox{margin:.5em 0;padding:.6em .8em;border:1.5px solid #e1dbcf;border-radius:10px;background:#fff}
+.k5-astep{margin:.35em 0}
+.k5-ok2{color:#2f7a4a;font-weight:600}
+.k5-ineqlive{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0}
+.k5-ineqlive > span{border:1.6px solid #c9b48a;border-radius:12px;padding:2px 10px;font-weight:600;background:#fff}
+.k5-chk{margin-right:10px;white-space:nowrap}
+/* ---- Κεφ. 5: Αποδείξεις βήμα βήμα ---- */
+.k5-pfhead{border:2px solid #c9d8e6;background:#f3f8fc;border-radius:14px;padding:.6em 1em;margin:.5em 0}
+.k5-pfm{display:inline-block;color:#fff;border-radius:999px;padding:2px 12px;font-size:.85em;font-weight:700;margin-bottom:.3em}
+.k5-pfst{font-weight:700;font-size:1.08em;margin:.2em 0}
+.k5-pfgv{font-size:.95em;color:#333}
+.k5-pfwrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.k5-pffig{flex:0 1 380px;min-width:260px}
+.k5-pfright{flex:1 1 340px;min-width:280px}
+.k5-pftbl{width:100%}
+.k5-pftbl td.k5-pfwhy{color:#555;font-size:.92em}
+.k5-pftbl tr.k5-pfcur td{background:#fff7e6}
+.k5-pftbl tr.k5-pfend td{background:#eef6ef;color:#2f7a4a;font-weight:700;text-align:center}
+.k5-pfq{font-weight:700;color:#8a6524;margin:.5em 0 .2em}
+.k5-pfall table{width:100%;margin-bottom:1em}
+/* ---- Κεφ. 6 ---- */
+.k6-fsteps{margin:.4em 0 .4em 1.4em;font-size:.95em}
+.k6-fsteps li{margin:.15em 0;padding:2px 6px;border-radius:6px}
+.k6-fsteps li.k6-bad{background:#fbecee;outline:2px solid #d1495b}
+.k6-lbtns{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0}
+.k6-lbtns .k5-tb{font-weight:700}
+
+/* ---- Μαθηματικά με LaTeX (MathLive, offline) ---- */
+@font-face{font-family:'KaTeX_AMS';src:url('vendor/mathlive/fonts/KaTeX_AMS-Regular.woff2') format('woff2');font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Caligraphic';src:url('vendor/mathlive/fonts/KaTeX_Caligraphic-Bold.woff2') format('woff2');font-weight:bold;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Caligraphic';src:url('vendor/mathlive/fonts/KaTeX_Caligraphic-Regular.woff2') format('woff2');font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Fraktur';src:url('vendor/mathlive/fonts/KaTeX_Fraktur-Bold.woff2') format('woff2');font-weight:bold;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Fraktur';src:url('vendor/mathlive/fonts/KaTeX_Fraktur-Regular.woff2') format('woff2');font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Main';src:url('vendor/mathlive/fonts/KaTeX_Main-Bold.woff2') format('woff2');font-weight:bold;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Main';src:url('vendor/mathlive/fonts/KaTeX_Main-BoldItalic.woff2') format('woff2');font-weight:bold;font-style:italic;font-display:swap}
+@font-face{font-family:'KaTeX_Main';src:url('vendor/mathlive/fonts/KaTeX_Main-Italic.woff2') format('woff2');font-weight:normal;font-style:italic;font-display:swap}
+@font-face{font-family:'KaTeX_Main';src:url('vendor/mathlive/fonts/KaTeX_Main-Regular.woff2') format('woff2');font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Math';src:url('vendor/mathlive/fonts/KaTeX_Math-BoldItalic.woff2') format('woff2');font-weight:bold;font-style:italic;font-display:swap}
+@font-face{font-family:'KaTeX_Math';src:url('vendor/mathlive/fonts/KaTeX_Math-Italic.woff2') format('woff2');font-weight:normal;font-style:italic;font-display:swap}
+@font-face{font-family:'KaTeX_SansSerif';src:url('vendor/mathlive/fonts/KaTeX_SansSerif-Bold.woff2') format('woff2');font-weight:bold;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_SansSerif';src:url('vendor/mathlive/fonts/KaTeX_SansSerif-Italic.woff2') format('woff2');font-weight:normal;font-style:italic;font-display:swap}
+@font-face{font-family:'KaTeX_SansSerif';src:url('vendor/mathlive/fonts/KaTeX_SansSerif-Regular.woff2') format('woff2');font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Script';src:url('vendor/mathlive/fonts/KaTeX_Script-Regular.woff2') format('woff2');font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Size1';src:url('vendor/mathlive/fonts/KaTeX_Size1-Regular.woff2') format('woff2');font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Size2';src:url('vendor/mathlive/fonts/KaTeX_Size2-Regular.woff2') format('woff2');font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Size3';src:url('vendor/mathlive/fonts/KaTeX_Size3-Regular.woff2') format('woff2');font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Size4';src:url('vendor/mathlive/fonts/KaTeX_Size4-Regular.woff2') format('woff2');font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:'KaTeX_Typewriter';src:url('vendor/mathlive/fonts/KaTeX_Typewriter-Regular.woff2') format('woff2');font-weight:normal;font-style:normal;font-display:swap}
+.mx{display:inline-block;white-space:nowrap;line-height:1;vertical-align:baseline;font-size:1.06em}
+.mx .ML__latex{font-size:inherit}
+button .mx,.k5-ineqlive .mx{font-size:1.02em}
+/* ---- Προβλήματα διερεύνησης και αποδείξεις ---- */
+.pr-group{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 18px 10px;margin:14px 0}
+.pr-group h4{margin:10px 0 4px;font-family:var(--sans);font-size:1.02em;color:#1d5f7a}
+.pr-inv h4{color:#2f7a4a}.pr-pf h4{color:#6a4c93}
+.pr-list > li{margin:10px 0 14px}.pr-list > li > p{margin:0 0 6px}
+details.pr-d{margin:6px 0;padding:6px 12px;background:#fbfaf7;border-radius:8px}
+details.pr-hint{background:#fff8e6}
+details.pr-d > summary{font-size:.92em}
