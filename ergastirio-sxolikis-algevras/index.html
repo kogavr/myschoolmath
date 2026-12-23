@@ -170,6 +170,9 @@ button.bp{font:inherit;background:#fff6e6;color:#7a4c12;border:1px solid #e3c68f
 .prev{margin:4px 0;min-height:26px}.katex{font-size:1.08em}.mx{white-space:nowrap}
 .out .katex,.q .katex,p .katex{white-space:normal}.katex-display{margin:.4em 0;text-align:left}.katex-display>.katex{text-align:left}
 .swr{border-left:4px solid #9fb2cc;background:#f6f8fb;padding:8px 14px;border-radius:6px}
+.hb{flex-wrap:wrap}.hba{background:#fff;color:var(--nav);border:1px solid #fff;border-radius:8px;padding:6px 10px;font-size:.9rem;font-weight:600;text-decoration:none}.hba:hover,.hba:focus-visible{background:#e4f1ef}
+.back{display:flex;align-items:center;gap:16px;margin-top:26px;padding:16px 20px;border-radius:14px;background:var(--nav);color:#fff;text-decoration:none}.back:hover,.back:focus-visible{filter:brightness(1.15)}.back i{font-style:normal;font-size:1.8rem}.back b{display:block;font-size:1.15rem}
+@media print{.hba,.back{display:none}}
 .bs{font:inherit;font-weight:600;background:#f1ecf8;color:#4d3a78;border:1px solid #cbbde4;border-radius:8px;padding:7px 12px;cursor:pointer}.bs.on{background:#4d3a78;color:#fff}
 .hlp{margin-top:12px}.hbox{border:1px solid #d6cbea;background:#fbf9fe;border-radius:10px;padding:12px;margin-top:6px}.hbox[hidden]{display:none}
 .chat{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}.cm{padding:8px 12px;border-radius:12px;max-width:86%}.cm.so{background:#ece5f7;align-self:flex-start}.cm.me{background:#e2f1ee;align-self:flex-end;white-space:pre-wrap}
@@ -203,6 +206,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <button data-v="guide">🧭 Οδηγός &amp; λύσεις</button>
   </div>
   <div class="hb">
+    <a class="hba" href="https://kogavr.gr/" title="Επιστροφή στην αρχική, με όλες τις εφαρμογές">← Οι Εφαρμογές μου</a>
     <button id="bMine" title="Πρόσθεσε δικές σου δραστηριότητες, προβλήματα και ιστορικά στοιχεία">📁 Οι δικές μου</button>
     <button id="bJournal" title="Το ημερολόγιό μου">📓 Ημερολόγιο</button>
     <button id="bHelp" title="Οδηγίες χρήσης">❓ Οδηγίες</button>
@@ -2208,7 +2212,8 @@ function pageHome() {
   <h3 id="o4">Διδακτικές αρχές</h3>${pr([["Το νόημα πριν από το σύμβολο.", "Πρώτα λόγια και σχήματα. Το γράμμα μπαίνει όταν η λεκτική διατύπωση γίνεται δύσχρηστη."], ["Πιάνω, βλέπω, φαντάζομαι.", "Το υλικό δείχνει τη δομή και μετά αποσύρεται. Όποιος το χρειάζεται ξανά, το παίρνει πίσω."], ["Η γενίκευση στο κέντρο.", "Σε κάθε έργο επανέρχονται τρεις ερωτήσεις: ισχύει πάντα; πώς το ξέρεις; πότε δεν ισχύει;"], ["Πολλές αναπαραστάσεις.", "Υλικό, λόγος, πίνακας, γράφημα και τύπος συνδέονται ρητά. Πού βλέπεις το 3 του τύπου μέσα στο σχήμα;"], ["Ισοδυναμία με σκοπό.", "Διαφορετικές ματιές στο ίδιο σχήμα δίνουν διαφορετικούς τύπους. Οι πράξεις χρειάζονται για να δείξουν ότι λένε το ίδιο."], ["Σπειροειδής πορεία.", "Το ίδιο θέμα επιστρέφει σε άλλη βαθμίδα με μεγαλύτερες απαιτήσεις."], ["Από το παράδειγμα στην απόδειξη.", "Κάθε δραστηριότητα έχει τις αποδείξεις της, γραμμένες σε βήματα."]])}
   <h3 id="o5">Παιδαγωγικές αρχές</h3>${pr([["Ο μαθητής ερευνά.", "Προβλέπει, δοκιμάζει, πέφτει έξω, διορθώνει. Αυτή είναι η δουλειά, όχι η εξαίρεση."], ["Το λάθος είναι υλικό.", "Η ανατροφοδότηση λέει τι πήγε στραβά και δίνει αντιπαράδειγμα. Σχεδόν κάθε λάθος απαντά σωστά σε κάποια άλλη ερώτηση."], ["Πρώτα μόνος, μετά μαζί.", "Λίγα λεπτά ατομικής σκέψης, για να έχουν όλοι κάτι να φέρουν στην ομάδα."], ["Ερωτήσεις αντί για απαντήσεις.", "Ο Σωκρατικός βοηθός και ο εκπαιδευτικός ρωτούν πριν εξηγήσουν."], ["Εύκολη αρχή, μακρινό τέλος.", "Όλοι ξεκινούν το ίδιο έργο. Η διαφοροποίηση γίνεται με υποδείξεις και επεκτάσεις, όχι με φτωχότερη δουλειά."], ["Αναστοχασμός.", "Το Ημερολόγιο κρατά τι νόμιζες πριν και τι σκέφτεσαι τώρα."]])}
   <h3 id="o6">Πώς δουλεύεις μια δραστηριότητα</h3>
-  <table class="t sol"><tr><th>Βήμα</th><th>Τι κάνεις</th></tr><tr><td>1. Διαβάζω και προβλέπω</td><td>Την εισαγωγή και το ιστορικό πλαίσιο. Γράφεις μια πρώτη εκτίμηση στο τετράδιο.</td></tr><tr><td>2. Πειραματίζομαι</td><td>Στο 🔬 εργαστήριο: 🖐 Πιάνω, 👁 Βλέπω, 💭 Φαντάζομαι.</td></tr><tr><td>3. Απαντώ</td><td>Στα ❔ ερωτήματα, με αριθμούς, τύπους ή ολόκληρες σχέσεις.</td></tr><tr><td>4. Συζητώ</td><td>Με τον 🏛 Σωκρατικό βοηθό όταν κολλάω, με τους συμμαθητές μου για τα υπόλοιπα.</td></tr><tr><td>5. Αποδεικνύω και επεκτείνω</td><td>📐 Αποδείξεις, 🖥 λογισμικά, 💬 prompts για έλεγχο, επέκταση και σύνδεση.</td></tr></table>`;
+  <table class="t sol"><tr><th>Βήμα</th><th>Τι κάνεις</th></tr><tr><td>1. Διαβάζω και προβλέπω</td><td>Την εισαγωγή και το ιστορικό πλαίσιο. Γράφεις μια πρώτη εκτίμηση στο τετράδιο.</td></tr><tr><td>2. Πειραματίζομαι</td><td>Στο 🔬 εργαστήριο: 🖐 Πιάνω, 👁 Βλέπω, 💭 Φαντάζομαι.</td></tr><tr><td>3. Απαντώ</td><td>Στα ❔ ερωτήματα, με αριθμούς, τύπους ή ολόκληρες σχέσεις.</td></tr><tr><td>4. Συζητώ</td><td>Με τον 🏛 Σωκρατικό βοηθό όταν κολλάω, με τους συμμαθητές μου για τα υπόλοιπα.</td></tr><tr><td>5. Αποδεικνύω και επεκτείνω</td><td>📐 Αποδείξεις, 🖥 λογισμικά, 💬 prompts για έλεγχο, επέκταση και σύνδεση.</td></tr></table>
+  <a class="back noprint" href="https://kogavr.gr/"><i aria-hidden="true">←</i><span><b>Οι Εφαρμογές μου</b>Γύρνα στην αρχική, με όλα τα εργαστήρια και τις συλλογές.</span></a>`;
   c.querySelectorAll("[data-g]").forEach(b => b.onclick = () => goView("acts", b.dataset.g)); c.querySelector("[data-v]").onclick = () => goView("guide"); c.querySelectorAll("[data-a]").forEach(b => b.onclick = () => goAct(b.dataset.a)); return c;
 }
 
