@@ -259,7 +259,7 @@
     <div class="top">
       <span class="t" id="vTitle"></span>
       <div class="tabs" id="vTabs">
-        <button data-t="app">🧮 Εφαρμογή</button><button data-t="docs">📄 Οδηγίες</button><button data-t="guide">📘 Οδηγός αξιοποίησης</button>
+        <button data-t="app">🧮 Εφαρμογή</button><button data-t="docs">📄 Οδηγίες</button><button data-t="guide">📘 Οδηγός αξιοποίησης</button><button data-t="video">🎬 Βίντεο</button>
       </div>
       <a class="tb" id="vNew" target="_blank" rel="noopener" title="Άνοιγμα σε νέο παράθυρο">↗ Νέο παράθυρο</a>
       <button class="tb" id="vFull" title="Πλήρης οθόνη">⛶</button>
@@ -325,6 +325,7 @@
           <div class="sub">
             <button class="btn ghost sm" data-open="${id}" data-tab="docs" ${a.odigies ? '' : 'disabled'}>📄 Οδηγίες</button>
             <button class="btn ghost sm" data-open="${id}" data-tab="guide" ${a.odigos ? '' : 'disabled'}>📘 Οδηγός</button>
+            ${a.video ? `<button class="btn ghost sm" data-open="${id}" data-tab="video">🎬 Βίντεο</button>` : ''}
             <a class="btn ghost sm" href="${esc(pathOf(a, a.efarmogi))}" target="_blank" rel="noopener" title="Άνοιγμα σε νέο παράθυρο">↗ Νέο παράθυρο</a>
           </div>
         </div>
@@ -339,7 +340,7 @@
 
   /* ---------- Άνοιγμα ---------- */
   let cur = null, curTab = 'app';
-  const fileFor = (a, t) => t === 'docs' ? a.odigies : t === 'guide' ? a.odigos : a.efarmogi;
+  const fileFor = (a, t) => t === 'docs' ? a.odigies : t === 'guide' ? a.odigos : t === 'video' ? a.video : a.efarmogi;
   function open(id, tab, fromHash) {
     const a = allApps().find(x => idOf(x) === id); if (!a) return;
     if (openMode === 'new' && !fromHash) { window.open(pathOf(a, fileFor(a, tab)), '_blank', 'noopener'); return; }
@@ -435,7 +436,7 @@
     if (!WEB || !('caches' in window) || !navigator.onLine) return;
     try {
       const c = await caches.open(EXTRA), urls = new Set(['index.html', 'apps.js']);
-      allApps().forEach(a => ['efarmogi', 'odigies', 'odigos', 'eikona'].forEach(k => { const u = a[k] && pathOf(a, a[k]); if (u && !isAbs(u)) urls.add(u); }));
+      allApps().forEach(a => ['efarmogi', 'odigies', 'odigos', 'video', 'eikona'].forEach(k => { const u = a[k] && pathOf(a, a[k]); if (u && !isAbs(u)) urls.add(u); }));
       await Promise.all([...urls].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? c.put(u, r) : null).catch(() => null)));
       cachedAll = true; netStatus();
     } catch (e) { }
