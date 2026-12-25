@@ -53,6 +53,8 @@
 <li><a href="#s8">Οργάνωση τάξης, διαφοροποίηση, αξιολόγηση</a></li>
 <li><a href="#s9">Τεχνικά ζητήματα και συχνές ερωτήσεις</a></li>
 <li><a href="#s10">Το ρολόι στο Λύκειο</a></li>
+<li class="lyseis-li"><a href="#lyseis">Λυμένοι γρίφοι ανά κατηγορία</a></li>
+<li class="apant-li"><a href="#apantiseis">Απαντήσεις στις ερωτήσεις του οδηγού</a></li>
     </ol>
     <button class="print" onclick="window.print()">🖨 Εκτύπωση / PDF</button>
   </nav>
@@ -430,6 +432,161 @@
 <p>Και τα δύο δουλεύουν όπως το κεντρικό ρολόι: ένας γρίφος για κάθε ώρα, βοήθεια, λύση βήμα βήμα, εξήγηση πριν από τη λύση, δικοί σας γρίφοι με εξαγωγή και εισαγωγή. Είναι όμως ξεχωριστά αρχεία, οπότε κρατούν χωριστά την πρόοδο, τις ρυθμίσεις και τους δικούς σας γρίφους. Από κάθε ρολόι του Λυκείου επιστρέφετε εδώ με το <strong>← Μαθηματικό ρολόι</strong>, πάνω αριστερά.</p>
 <p><strong>Πώς δένουν μεταξύ τους.</strong> Το κεντρικό ρολόι στο επίπεδο «Λύκειο» είναι καλή προθέρμανση: δυνάμεις, λογάριθμοι, τριγωνομετρία, πρόοδοι. Όταν η τάξη δουλεύει προόδους και ακολουθίες, περνά στο ρολόι Fibonacci. Όταν διδάσκεται Ανάλυση, στο ρολόι του απείρου. Ένα ζευγάρι μαθητών μπορεί να «κρατά» ένα ρολόι όλη την εβδομάδα και να φέρνει στην τάξη τον πιο δύσκολο γρίφο του.</p>
     <a class="back" href="#top">↑ Αρχή του οδηγού</a>
+
+<!--LYSEIS-START-->
+<style>
+.sol-card{border:1px solid #d9dee8;border-radius:10px;padding:10px 14px;margin:10px 0;break-inside:avoid;page-break-inside:avoid}
+.sol-card h4{margin:0 0 4px;font-size:1rem}
+.sol-card .q{color:#475569;font-size:.95em;margin:2px 0 6px}
+.sol-card pre{background:#f1f5f9;border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre-wrap;font-size:.9em}
+.sol-card .a{margin:4px 0}
+.sol-card .a b{color:#15803d}
+.sol-tag{display:inline-block;font-size:.75em;background:#eef2f8;border-radius:6px;padding:0 6px;margin-left:6px;color:#334155;font-weight:400}
+.sol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sol-svg{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.sol-svg figure{margin:0;text-align:center;font-size:.8em;color:#64748b}
+table.sol{border-collapse:collapse;width:100%;font-size:.93em;margin:8px 0}
+table.sol th,table.sol td{border:1px solid #d9dee8;padding:5px 8px;text-align:left;vertical-align:top}
+table.sol th{background:#eef2f8}
+</style>
+<h2 id="lyseis"><span class="n">11</span>Λυμένοι γρίφοι ανά κατηγορία</h2>
+<style>.lys .fr{ display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .86em; margin: 0 .08em; line-height: 1.1; }
+.lys .fr > span:first-child{ border-bottom: .09em solid currentColor; padding: 0 .12em; }
+.lys .fr > span:last-child{ padding: 0 .12em; }
+.lys .sq{ white-space: nowrap; }
+.lys .sq > .rad{ border-top: .08em solid currentColor; padding: 0 .1em 0 .05em; margin-left: -.05em; }
+.lys .box{ display: inline-block; width: 1.05em; height: 1.05em; border: .09em solid currentColor; border-radius: .15em; vertical-align: -.15em; }
+.lys .qm{ display: inline-block; min-width: 1.2em; border-bottom: .1em dashed var(--x-blue); color: var(--x-blue); font-weight: 700; }
+.lys .lim{ display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin-right: .2em; }
+.lys .lim > span:last-child{ font-size: .55em; margin-top: .1em; }
+.lys .int{ display: inline-flex; align-items: center; font-size: 1.25em; }
+.lys .int .il{ display: inline-flex; flex-direction: column; justify-content: space-between; font-size: .55em; line-height: 1.15; margin-left: -.05em; height: 2.1em; }
+.lys .det{ display: inline-grid; grid-template-columns: auto auto; gap: 0 .6em; border-left: .09em solid currentColor; border-right: .09em solid currentColor; padding: 0 .35em; vertical-align: middle; font-size: .9em; line-height: 1.25; text-align: center; }</style><div class="lys"><p>Οι γρίφοι του ρολογιού δεν είναι σταθεροί: η εφαρμογή τους φτιάχνει τυχαία κάθε φορά, ώστε το αποτέλεσμα να είναι η ώρα που δείχνει ο δείκτης. Γι' αυτό δεν υπάρχει ένας «κατάλογος απαντήσεων». Ο πίνακας δίνει ένα <b>λυμένο παράδειγμα για κάθε είδος γρίφου</b> (κάθε γεννήτορα της εφαρμογής), με τα βήματα που δείχνει και η ίδια η εφαρμογή στο «Δείξε τη λύση». Τα παραδείγματα βγήκαν τρέχοντας τον κώδικα της εφαρμογής. Στη στήλη «Βαθμ.»: Δ = Δημοτικό, Γ = Γυμνάσιο, Λ = Λύκειο. Η διαδικασία λύσης είναι ίδια για κάθε ώρα· αλλάζουν μόνο οι αριθμοί.</p>
+<h3>Πράξεις (10 είδη γρίφων)</h3><table class="sol"><tr><th>#</th><th>Βαθμ.</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td>Δ</td><td>4 + 4 − 7</td><td><b>1</b><br><span style="font-size:.88em;color:#475569">4 + 4 = 8<br>8 − 7 = 1</span></td></tr>
+<tr><td>2</td><td>Δ</td><td>2 × 7 − 11</td><td><b>3</b><br><span style="font-size:.88em;color:#475569">2 × 7 = 14<br>14 − 11 = 3</span></td></tr>
+<tr><td>3</td><td>Δ</td><td>(1 + 1) × 4 − 5</td><td><b>3</b><br><span style="font-size:.88em;color:#475569">(1 + 1) = 2<br>2 × 4 = 8<br>8 − 5 = 3</span></td></tr>
+<tr><td>4</td><td>Δ</td><td>10 + 5 × 3 − 21</td><td><b>4</b><br><span style="font-size:.88em;color:#475569">5 × 3 = 15<br>10 + 15 = 25<br>25 − 21 = 4</span></td></tr>
+<tr><td>5</td><td>Δ</td><td>15 × 2 : 6</td><td><b>5</b><br><span style="font-size:.88em;color:#475569">15 × 2 = 30<br>30 : 6 = 5</span></td></tr>
+<tr><td>6</td><td>Δ</td><td><span class="box"></span> × 7 = 42 <span class="box"></span> = <span class="qm">?</span></td><td><b>6</b><br><span style="font-size:.88em;color:#475569"><span class="box"></span> = 42 : 7<br><span class="box"></span> = 6</span></td></tr>
+<tr><td>7</td><td>Γ</td><td>(−6) · (−4) − 17</td><td><b>7</b><br><span style="font-size:.88em;color:#475569">(−6) · (−4) = 24<br>24 − 17 = 7</span></td></tr>
+<tr><td>8</td><td>Γ</td><td>12 − (10 − 9) · 4</td><td><b>8</b><br><span style="font-size:.88em;color:#475569">(10 − 9) = 1<br>1 · 4 = 4<br>12 − 4 = 8</span></td></tr>
+<tr><td>9</td><td>Γ</td><td>−3 + 9 − (−3)</td><td><b>9</b><br><span style="font-size:.88em;color:#475569">−(−3) = +3<br>−3 + 9 = 6<br>6 + 3 = 9</span></td></tr>
+<tr><td>10</td><td>Γ</td><td>(−20) : (−4) + 5</td><td><b>10</b><br><span style="font-size:.88em;color:#475569">(−20) : (−4) = 5<br>5 + 5 = 10</span></td></tr>
+</table>
+<h3>Κλάσματα &amp; δεκαδικοί (6 είδη γρίφων)</h3><table class="sol"><tr><th>#</th><th>Βαθμ.</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td>Δ</td><td><span class="fr"><span>1</span><span>4</span></span> του 44</td><td><b>11</b><br><span style="font-size:.88em;color:#475569">44 : 4 = 11<br>11 × 1 = 11</span></td></tr>
+<tr><td>2</td><td>Δ</td><td><span class="fr"><span>29</span><span>3</span></span> + <span class="fr"><span>7</span><span>3</span></span></td><td><b>12</b><br><span style="font-size:.88em;color:#475569"><span class="fr"><span>29</span><span>3</span></span> + <span class="fr"><span>7</span><span>3</span></span> = <span class="fr"><span>36</span><span>3</span></span><br>36 : 3 = 12</span></td></tr>
+<tr><td>3</td><td>Δ</td><td>0,5 + 0,5</td><td><b>1</b><br><span style="font-size:.88em;color:#475569">0 + 0 = 0<br>0,5 + 0,5 = 1<br>0 + 1 = 1</span></td></tr>
+<tr><td>4</td><td>Γ</td><td>1 : <span class="fr"><span>1</span><span>2</span></span></td><td><b>2</b><br><span style="font-size:.88em;color:#475569">1 · <span class="fr"><span>2</span><span>1</span></span> = 2<br>= 2</span></td></tr>
+<tr><td>5</td><td>Γ</td><td>(<span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>8</span></span>) · 8</td><td><b>3</b><br><span style="font-size:.88em;color:#475569"><span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>8</span></span> = <span class="fr"><span>2</span><span>8</span></span> + <span class="fr"><span>1</span><span>8</span></span> = <span class="fr"><span>3</span><span>8</span></span><br><span class="fr"><span>3</span><span>8</span></span> · 8 = 3</span></td></tr>
+<tr><td>6</td><td>Δ·Γ</td><td>1,2 × 10 − 8</td><td><b>4</b><br><span style="font-size:.88em;color:#475569">1,2 × 10 = 12<br>12 − 8 = 4</span></td></tr>
+</table>
+<h3>Δυνάμεις, ρίζες, λογάριθμοι (13 είδη γρίφων)</h3><table class="sol"><tr><th>#</th><th>Βαθμ.</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td>Δ·Γ</td><td>6<sup>2</sup> − 31</td><td><b>5</b><br><span style="font-size:.88em;color:#475569">6<sup>2</sup> = 36<br>36 − 31 = 5</span></td></tr>
+<tr><td>2</td><td>Γ</td><td>3<sup>2</sup> − 3</td><td><b>6</b><br><span style="font-size:.88em;color:#475569">3<sup>2</sup> = 9<br>9 − 3 = 6</span></td></tr>
+<tr><td>3</td><td>Γ</td><td><span class="sq">√<span class="rad">36</span></span> + <span class="sq">√<span class="rad">1</span></span></td><td><b>7</b><br><span style="font-size:.88em;color:#475569"><span class="sq">√<span class="rad">36</span></span> = 6<br><span class="sq">√<span class="rad">1</span></span> = 1<br>6 + 1 = 7</span></td></tr>
+<tr><td>4</td><td>Γ</td><td><span class="sq">√<span class="rad">17<sup>2</sup> − 15<sup>2</sup></span></span></td><td><b>8</b><br><span style="font-size:.88em;color:#475569">17<sup>2</sup> − 15<sup>2</sup> = 64<br><span class="sq">√<span class="rad">64</span></span> = 8</span></td></tr>
+<tr><td>5</td><td>Γ·Λ</td><td>2<sup><i>x</i></sup> = 512 <i>x</i> = <span class="qm">?</span></td><td><b>9</b><br><span style="font-size:.88em;color:#475569">512 = 2<sup>9</sup><br>άρα <i>x</i> = 9</span></td></tr>
+<tr><td>6</td><td>Γ·Λ</td><td><span class="sq">√<span class="rad">2</span></span> · <span class="sq">√<span class="rad">50</span></span></td><td><b>10</b><br><span style="font-size:.88em;color:#475569"><span class="sq">√<span class="rad">2</span></span> · <span class="sq">√<span class="rad">50</span></span> = <span class="sq">√<span class="rad">100</span></span><br><span class="sq">√<span class="rad">100</span></span> = 10</span></td></tr>
+<tr><td>7</td><td>Γ</td><td>(−2)<sup>2</sup> + (−1)<sup>5</sup> + 8</td><td><b>11</b><br><span style="font-size:.88em;color:#475569">(−2)<sup>2</sup> = 4<br>(−1)<sup>5</sup> = −1<br>4 − 1 + 8 = 11</span></td></tr>
+<tr><td>8</td><td>Λ</td><td>(<span class="sq">√<span class="rad">15</span></span> + <span class="sq">√<span class="rad">7</span></span>)(<span class="sq">√<span class="rad">15</span></span> − <span class="sq">√<span class="rad">7</span></span>)</td><td><b>8</b><br><span style="font-size:.88em;color:#475569">= (<span class="sq">√<span class="rad">15</span></span>)² − (<span class="sq">√<span class="rad">7</span></span>)²<br>= 15 − 7 = 8</span></td></tr>
+<tr><td>9</td><td>Γ·Λ</td><td><span class="sq">√<span class="rad">243</span></span> : <span class="sq">√<span class="rad">3</span></span></td><td><b>9</b><br><span style="font-size:.88em;color:#475569">= <span class="sq">√<span class="rad">243 : 3</span></span> = <span class="sq">√<span class="rad">81</span></span><br>= 9</span></td></tr>
+<tr><td>10</td><td>Λ</td><td><span class="sq">√<span class="rad">82 + 2<span class="sq">√<span class="rad">81</span></span></span></span></td><td><b>10</b><br><span style="font-size:.88em;color:#475569"><span class="sq">√<span class="rad">81</span></span> = 9<br>82 + 2 · 9 = 100<br><span class="sq">√<span class="rad">100</span></span> = 10</span></td></tr>
+<tr><td>11</td><td>Λ</td><td>log 10 + log<sub>2</sub> 1.024 = <span class="qm">?</span></td><td><b>11</b><br><span style="font-size:.88em;color:#475569">log 10 = 1, γιατί 10<sup>1</sup> = 10<br>log<sub>2</sub> 1.024 = 10<br>1 + 10 = 11</span></td></tr>
+<tr><td>12</td><td>Λ</td><td>log<sub>2</sub> 20.480 − log<sub>2</sub> 5 = <span class="qm">?</span></td><td><b>12</b><br><span style="font-size:.88em;color:#475569">= log<sub>2</sub> (20.480 : 5) = log<sub>2</sub> 4.096<br>= 12, γιατί 2<sup>12</sup> = 4.096</span></td></tr>
+<tr><td>13</td><td>Λ</td><td>Λύσε τη λογαριθμική εξίσωση.<br>log<sub>2</sub>(<i>x</i> + 15) = 4 <i>x</i> = <span class="qm">?</span></td><td><b>1</b><br><span style="font-size:.88em;color:#475569"><i>x</i> + 15 = 16<br><i>x</i> = 1<br>Επαλήθευση: 1 + 15 = 16 > 0 ✔</span></td></tr>
+</table>
+<h3>Άλγεβρα (18 είδη γρίφων)</h3><table class="sol"><tr><th>#</th><th>Βαθμ.</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td>Γ·Λ</td><td>7<i>x</i> + 8 = 92 <i>x</i> = <span class="qm">?</span></td><td><b>12</b><br><span style="font-size:.88em;color:#475569">7<i>x</i> = 92 − 8<br>7<i>x</i> = 84<br><i>x</i> = 84 : 7 = 12</span></td></tr>
+<tr><td>2</td><td>Γ</td><td>5(<i>x</i> − 5) = −20 <i>x</i> = <span class="qm">?</span></td><td><b>1</b><br><span style="font-size:.88em;color:#475569"><i>x</i> − 5 = −20 : 5 = −4<br><i>x</i> = −4 + 5 = 1</span></td></tr>
+<tr><td>3</td><td>Γ·Λ</td><td>7<i>x</i> + 4 = 3<i>x</i> + 12 <i>x</i> = <span class="qm">?</span></td><td><b>2</b><br><span style="font-size:.88em;color:#475569">4<i>x</i> = 8<br><i>x</i> = 8 : 4 = 2</span></td></tr>
+<tr><td>4</td><td>Γ·Λ</td><td>Βρες την τιμή της παράστασης για <i>x</i> = −2.<br>2<i>x</i><sup>2</sup> − 3<i>x</i> − 11 = <span class="qm">?</span></td><td><b>3</b><br><span style="font-size:.88em;color:#475569">2 · (−2)<sup>2</sup> = 8<br>− 3 · (−2) = 6<br>8 + 6 − 11 = 3</span></td></tr>
+<tr><td>5</td><td>Γ</td><td><span class="fr"><span><i>x</i> + 4</span><span>4</span></span> = 2 <i>x</i> = <span class="qm">?</span></td><td><b>4</b><br><span style="font-size:.88em;color:#475569"><i>x</i> + 4 = 2 · 4 = 8<br><i>x</i> = 8 − 4 = 4</span></td></tr>
+<tr><td>6</td><td>Δ·Γ</td><td><span class="fr"><span><i>x</i></span><span>7</span></span> = <span class="fr"><span>15</span><span>21</span></span> <i>x</i> = <span class="qm">?</span></td><td><b>5</b><br><span style="font-size:.88em;color:#475569"><i>x</i> · 21 = 105<br><i>x</i> = 105 : 21 = 5</span></td></tr>
+<tr><td>7</td><td>Λ</td><td>Βρες τη θετική ρίζα της εξίσωσης.<br><i>x</i><sup>2</sup> − 2<i>x</i> − 63 = 0 <i>x</i> = <span class="qm">?</span></td><td><b>9</b><br><span style="font-size:.88em;color:#475569">Δ = (−2)² − 4 · 1 · (−63) = 256<br><span class="sq">√<span class="rad">256</span></span> = 16<br><i>x</i> = (2 ± 16) / 2 ⇒ <i>x</i>₁ = 9, <i>x</i>₂ = −7<br>Η θετική ρίζα είναι 9.</span></td></tr>
+<tr><td>8</td><td>Λ</td><td>Ποιος είναι ο μεγαλύτερος ακέραιος που ικανοποιεί την ανίσωση;<br>4<i>x</i> + 4 < 47 <i>x</i><sub>max</sub> = <span class="qm">?</span></td><td><b>10</b><br><span style="font-size:.88em;color:#475569">4<i>x</i> < 47 − 4 = 43<br><i>x</i> < <span class="fr"><span>43</span><span>4</span></span> = 10,75<br>Ο μεγαλύτερος ακέραιος είναι ο 10.</span></td></tr>
+<tr><td>9</td><td>Λ</td><td>Βρες τη μεγαλύτερη λύση της εξίσωσης.<br>|<i>x</i> − 9| = 2 <i>x</i> = <span class="qm">?</span></td><td><b>11</b><br><span style="font-size:.88em;color:#475569"><i>x</i> = 9 + 2 = 11<br>ή <i>x</i> = 9 − 2 = 7<br>Η μεγαλύτερη λύση είναι 11.</span></td></tr>
+<tr><td>10</td><td>Λ</td><td>Λύσε την άρρητη εξίσωση.<br><span class="sq">√<span class="rad"><i>x</i> − 8</span></span> = 2 <i>x</i> = <span class="qm">?</span></td><td><b>12</b><br><span style="font-size:.88em;color:#475569"><i>x</i> − 8 = 2<sup>2</sup> = 4<br><i>x</i> = 12<br>Επαλήθευση: <span class="sq">√<span class="rad">4</span></span> = 2 ✔</span></td></tr>
+<tr><td>11</td><td>Λ</td><td>Λύσε την εκθετική εξίσωση.<br>5<sup><i>x</i></sup> = 5 <i>x</i> = <span class="qm">?</span></td><td><b>1</b><br><span style="font-size:.88em;color:#475569">5<sup><i>x</i></sup> = 5<sup>1</sup><br><i>x</i> = 1<br><i>x</i> = 1</span></td></tr>
+<tr><td>12</td><td>Λ</td><td>Λύσε το σύστημα και βρες το x.<br><span style="display:inline-block;text-align:left;border-left:.08em solid;padding-left:.35em"><i>x</i> + <i>y</i> = −2<br><i>x</i> − <i>y</i> = 6</span> <i>x</i> = <span class="qm">?</span></td><td><b>2</b><br><span style="font-size:.88em;color:#475569">2<i>x</i> = 4<br><i>x</i> = 2<br><i>y</i> = −2 − 2 = −4</span></td></tr>
+<tr><td>13</td><td>Λ</td><td>Ποιος όρος της αριθμητικής προόδου 5, 9, 13, … είναι ο 13;<br>ΑΠ 5, 9, 13, …<br>ποιος όρος είναι ο 13; ν = <span class="qm">?</span></td><td><b>3</b><br><span style="font-size:.88em;color:#475569">13 − 5 = (ν − 1) · 4<br>ν − 1 = 8 : 4 = 2<br>ν = 3</span></td></tr>
+<tr><td>14</td><td>Λ</td><td>Ποιος όρος της γεωμετρικής προόδου 3, 6, 12, … είναι ο 24;<br>ΓΠ 3, 6, 12, …<br>ποιος όρος είναι ο 24; ν = <span class="qm">?</span></td><td><b>4</b><br><span style="font-size:.88em;color:#475569">2<sup>ν − 1</sup> = 8 = 2<sup>3</sup><br>ν − 1 = 3<br>ν = 4</span></td></tr>
+<tr><td>15</td><td>Λ</td><td>1 + 2 + 3 + … + ν = 15 ν = <span class="qm">?</span></td><td><b>5</b><br><span style="font-size:.88em;color:#475569">ν(ν + 1) / 2 = 15 ⇒ ν(ν + 1) = 30<br>5 · 6 = 30, άρα ν = 5</span></td></tr>
+<tr><td>16</td><td>Λ</td><td>Βρες το υπόλοιπο της διαίρεσης του P(x) με το (x − 1).<br>P(<i>x</i>) = <i>x</i><sup>2</sup> + <i>x</i> + 4 υ = <span class="qm">?</span></td><td><b>6</b><br><span style="font-size:.88em;color:#475569">υ = P(1) = 1² + 1 · 1 + 4<br>= 1 + 1 + 4 = 6</span></td></tr>
+<tr><td>17</td><td>Λ</td><td>Βρες το μέτρο του μιγαδικού αριθμού.<br>|6 + 8i| = <span class="qm">?</span></td><td><b>10</b><br><span style="font-size:.88em;color:#475569">|z| = <span class="sq">√<span class="rad">6<sup>2</sup> + 8<sup>2</sup></span></span> = <span class="sq">√<span class="rad">100</span></span> = 10</span></td></tr>
+<tr><td>18</td><td>Λ</td><td>Υπολόγισε την ορίζουσα.<br><span class="det"><span>2</span><span>−5</span><span>6</span><span>−12</span></span> D = <span class="qm">?</span></td><td><b>6</b><br><span style="font-size:.88em;color:#475569">D = 2 · (−12) − (−5) · 6<br>= −24 + 30 = 6</span></td></tr>
+</table>
+<h3>Γεωμετρία &amp; τριγωνομετρία (22 είδη γρίφων)</h3><table class="sol"><tr><th>#</th><th>Βαθμ.</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td>Δ</td><td>Πόσο είναι το εμβαδόν του ορθογωνίου (σε τετραγωνικά εκατοστά);<br> Ε = <span class="qm">?</span></td><td><b>6</b><br><span style="font-size:.88em;color:#475569">Ε = 6 × 1<br>Ε = 6 τ.εκ.</span></td></tr>
+<tr><td>2</td><td>Δ</td><td>Πόση είναι η περίμετρος του τριγώνου (σε εκατοστά);<br> Π = <span class="qm">?</span></td><td><b>7</b><br><span style="font-size:.88em;color:#475569">Π = 3 + 3 + 1 = 7 εκ.</span></td></tr>
+<tr><td>3</td><td>Δ</td><td>Το σχήμα είναι φτιαγμένο από μικρά τετράγωνα. Πόσο είναι το εμβαδόν του σε τετραγωνάκια;<br> Ε = <span class="qm">?</span> ▢</td><td><b>8</b><br><span style="font-size:.88em;color:#475569">Το σχήμα έχει 8 τετραγωνάκια, άρα Ε = 8.</span></td></tr>
+<tr><td>4</td><td>Δ</td><td>Πόσο είναι το εμβαδόν του τριγώνου (σε τετραγωνικά εκατοστά);<br> Ε = <span class="qm">?</span></td><td><b>9</b><br><span style="font-size:.88em;color:#475569">Ε = (6 × 3) : 2<br>Ε = 18 : 2 = 9 τ.εκ.</span></td></tr>
+<tr><td>5</td><td>Δ·Γ</td><td>Πόσες γωνίες των 15° χωράνε στη γωνία των 150°;<br>Πόσες γωνίες 15° χωράνε σε 150°; <span class="qm">?</span></td><td><b>10</b><br><span style="font-size:.88em;color:#475569">150 : 15 = 10</span></td></tr>
+<tr><td>6</td><td>Γ·Λ</td><td>Ένα κυρτό πολύγωνο έχει άθροισμα γωνιών 1.620°. Πόσες πλευρές έχει;<br>Πολύγωνο με άθροισμα γωνιών 1.620° πλευρές = <span class="qm">?</span></td><td><b>11</b><br><span style="font-size:.88em;color:#475569">ν − 2 = 1620 : 180 = 9<br>ν = 11</span></td></tr>
+<tr><td>7</td><td>Γ</td><td>Ένα κανονικό πολύγωνο έχει εξωτερική γωνία 30°. Πόσες πλευρές έχει;<br>Κανονικό πολύγωνο με εξωτερική γωνία 30° πλευρές = <span class="qm">?</span></td><td><b>12</b><br><span style="font-size:.88em;color:#475569">ν = 360° : 30° = 12</span></td></tr>
+<tr><td>8</td><td>Γ</td><td>Οι δύο γωνίες είναι εφεξής και σχηματίζουν ευθεία γωνία. Βρες το x.<br>(4x + 29)° και 147°<br><small>παραπληρωματικές</small> <i>x</i> = <span class="qm">?</span></td><td><b>1</b><br><span style="font-size:.88em;color:#475569">4<i>x</i> + 29 + 147 = 180<br>4<i>x</i> = 180 − 147 − 29 = 4<br><i>x</i> = 1</span></td></tr>
+<tr><td>9</td><td>Γ</td><td>Οι γωνίες ενός τριγώνου είναι 3x°, (2x + 5)° και 165°. Βρες το x.<br>Τρίγωνο: 3x°, (2x+5)°, 165° <i>x</i> = <span class="qm">?</span></td><td><b>2</b><br><span style="font-size:.88em;color:#475569">5<i>x</i> + 170 = 180<br>5<i>x</i> = 10<br><i>x</i> = 2</span></td></tr>
+<tr><td>10</td><td>Γ·Λ</td><td>Ένας κύκλος έχει εμβαδόν 9π τ.εκ. Πόση είναι η ακτίνα του;<br>Κύκλος με εμβαδόν 9π ρ = <span class="qm">?</span></td><td><b>3</b><br><span style="font-size:.88em;color:#475569">ρ² = 9<br>ρ = <span class="sq">√<span class="rad">9</span></span> = 3 εκ.</span></td></tr>
+<tr><td>11</td><td>Δ·Γ</td><td>Ένα τετράγωνο έχει εμβαδόν 16 τ.εκ. Πόση είναι η πλευρά του;<br>Τετράγωνο με Ε = 16 α = <span class="qm">?</span></td><td><b>4</b><br><span style="font-size:.88em;color:#475569">α · α = 16<br>α = 4 εκ.</span></td></tr>
+<tr><td>12</td><td>Γ·Λ</td><td>Βρες την υποτείνουσα x του ορθογωνίου τριγώνου.<br>Ορθογώνιο τρίγωνο: κάθετες 4 και 3 <i>x</i> = <span class="qm">?</span></td><td><b>5</b><br><span style="font-size:.88em;color:#475569">x² = 16 + 9 = 25<br>x = <span class="sq">√<span class="rad">25</span></span> = 5</span></td></tr>
+<tr><td>13</td><td>Γ</td><td>Ένα ορθογώνιο έχει πλευρές x και x + 2 εκ. και περίμετρο 28 εκ. Βρες το x.<br>Ορθογώνιο x, x+2 με Π = 28 <i>x</i> = <span class="qm">?</span></td><td><b>6</b><br><span style="font-size:.88em;color:#475569">2 · (2<i>x</i> + 2) = 28<br>2<i>x</i> + 2 = 14<br>2<i>x</i> = 12<br><i>x</i> = 6</span></td></tr>
+<tr><td>14</td><td>Δ·Γ</td><td>Ένα ισοσκελές τρίγωνο έχει βάση 7 εκ. και περίμετρο 21 εκ. Πόσο είναι κάθε μία από τις ίσες πλευρές;<br>Ισοσκελές: βάση 7, Π = 21 <i>x</i> = <span class="qm">?</span></td><td><b>7</b><br><span style="font-size:.88em;color:#475569">2<i>x</i> = 21 − 7 = 14<br><i>x</i> = 14 : 2 = 7 εκ.</span></td></tr>
+<tr><td>15</td><td>Δ·Γ</td><td>Ο ωροδείκτης ενός ρολογιού γύρισε 240°, ξεκινώντας από το 12. Σε ποιον αριθμό δείχνει τώρα;<br>Ο ωροδείκτης γύρισε 240° από το 12 <span class="qm">?</span></td><td><b>8</b><br><span style="font-size:.88em;color:#475569">Κάθε ώρα αντιστοιχεί σε 30°.<br>240° : 30° = 8</span></td></tr>
+<tr><td>16</td><td>Λ</td><td>Βρες το εσωτερικό γινόμενο των διανυσμάτων.<br><i>α</i>⃗ = (−1, −1), <i>β</i>⃗ = (1, −6) <i>α</i>⃗ · <i>β</i>⃗ = <span class="qm">?</span></td><td><b>5</b><br><span style="font-size:.88em;color:#475569">= (−1) · 1 + (−1) · (−6)<br>= −1 + 6 = 5</span></td></tr>
+<tr><td>17</td><td>Λ</td><td>Βρες τον συντελεστή διεύθυνσης της ευθείας που περνά από τα σημεία Α(3, 1) και Β(5, 15).<br>Κλίση ευθείας ΑΒ:<br>Α(3, 1), Β(5, 15) λ = <span class="qm">?</span></td><td><b>7</b><br><span style="font-size:.88em;color:#475569">λ = <span class="fr"><span>15 − 1</span><span>5 − 3</span></span> = <span class="fr"><span>14</span><span>2</span></span> = 7</span></td></tr>
+<tr><td>18</td><td>Λ</td><td>Βρες την απόσταση του σημείου Μ(3, 2) από την ευθεία ε.<br>ε: 3<i>x</i> + 4<i>y</i> − 57 = 0 d = <span class="qm">?</span></td><td><b>8</b><br><span style="font-size:.88em;color:#475569">|3 · 3 + 4 · 2 − 57| = 40<br>d = 40 : 5 = 8</span></td></tr>
+<tr><td>19</td><td>Λ</td><td>Βρες την ακτίνα του κύκλου.<br><i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> − 8<i>x</i> − 2<i>y</i> − 64 = 0 ρ = <span class="qm">?</span></td><td><b>9</b><br><span style="font-size:.88em;color:#475569">ρ² = 16 + 1 + 64 = 81<br>ρ = 9</span></td></tr>
+<tr><td>20</td><td>Λ</td><td>10(ημ<sup>2</sup><i>θ</i> + συν<sup>2</sup><i>θ</i>)</td><td><b>10</b><br><span style="font-size:.88em;color:#475569">ημ²θ + συν²θ = 1<br>10 · 1 = 10</span></td></tr>
+<tr><td>21</td><td>Λ</td><td>Σε τρίγωνο ΑΒΓ είναι β = 2, γ = 22 και Â = 30°. Βρες το εμβαδόν του.<br>β = 2, γ = 22, Â = 30°<br>Ε = ; Ε = <span class="qm">?</span></td><td><b>10.999999999999998</b><br><span style="font-size:.88em;color:#475569">Ε = ½ · 2 · 22 · ½<br>= 44 : 4 = 11</span></td></tr>
+<tr><td>22</td><td>Λ</td><td>Σε τρίγωνο ΑΒΓ είναι β = 12, γ = 12 και Â = 60°. Βρες την πλευρά α.<br>β = 12, γ = 12, Â = 60°<br>α = ; α = <span class="qm">?</span></td><td><b>12</b><br><span style="font-size:.88em;color:#475569">α² = 144 + 144 − 2 · 12 · 12 · ½<br>α² = 144<br>α = <span class="sq">√<span class="rad">144</span></span> = 12</span></td></tr>
+</table>
+<h3>Πιθανότητες &amp; στατιστική (9 είδη γρίφων)</h3><table class="sol"><tr><th>#</th><th>Βαθμ.</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td>Δ·Γ·Λ</td><td>Βρες τη μέση τιμή (μέσο όρο) των αριθμών.<br>0, 3, 3, 1, 3 x̄ = <span class="qm">?</span></td><td><b>2</b><br><span style="font-size:.88em;color:#475569">0 + 3 + 3 + 1 + 3 = 10<br>10 : 5 = 2</span></td></tr>
+<tr><td>2</td><td>Γ·Λ</td><td>Βρες τη διάμεσο των παρατηρήσεων.<br>0, 3, 2, 2, 15, 11, 18 δ = <span class="qm">?</span></td><td><b>3</b><br><span style="font-size:.88em;color:#475569">Σε σειρά: 0, 2, 2, 3, 11, 15, 18<br>Η μεσαία (4η) τιμή είναι 3.</span></td></tr>
+<tr><td>3</td><td>Γ·Λ</td><td>Βρες το εύρος των παρατηρήσεων.<br>9, 8, 10, 6, 10, 10 R = <span class="qm">?</span></td><td><b>4</b><br><span style="font-size:.88em;color:#475569">Μέγιστη 10, ελάχιστη 6<br>R = 10 − 6 = 4</span></td></tr>
+<tr><td>4</td><td>Λ</td><td>Η μέση τιμή των αριθμών 4, 2, 5 και x είναι 4. Βρες το x.<br>4, 2, 5, x με x̄ = 4 <i>x</i> = <span class="qm">?</span></td><td><b>5</b><br><span style="font-size:.88em;color:#475569">4 + 2 + 5 + <i>x</i> = 16<br><i>x</i> = 16 − 11 = 5</span></td></tr>
+<tr><td>5</td><td>Λ</td><td>Βρες την τυπική απόκλιση s των παρατηρήσεων.<br>6, 18, 18, 6 s = <span class="qm">?</span></td><td><b>6</b><br><span style="font-size:.88em;color:#475569">x̄ = 12<br>s² = (6<sup>2</sup> + 6<sup>2</sup> + 6<sup>2</sup> + 6<sup>2</sup>) / 4 = 36<br>s = <span class="sq">√<span class="rad">36</span></span> = 6</span></td></tr>
+<tr><td>6</td><td>Γ·Λ</td><td>Ένα κουτί έχει 20 μπάλες. Αν πάρουμε μία στην τύχη, η πιθανότητα να είναι κόκκινη είναι <span class="fr"><span>7</span><span>20</span></span>. Πόσες κόκκινες μπάλες έχει το κουτί;<br>20 μπάλες, P(κόκκινη) = <span class="fr"><span>7</span><span>20</span></span><br>πόσες κόκκινες; <span class="qm">?</span></td><td><b>7</b><br><span style="font-size:.88em;color:#475569">κόκκινες = P · 20 = <span class="fr"><span>7</span><span>20</span></span> · 20<br>= 7</span></td></tr>
+<tr><td>7</td><td>Λ</td><td>Σε μια συνάντηση κάθε άτομο έδωσε το χέρι σε όλα τα άλλα μία φορά. Έγιναν 28 χειραψίες. Πόσα άτομα ήταν;<br>28 χειραψίες: πόσα άτομα; ν = <span class="qm">?</span></td><td><b>8</b><br><span style="font-size:.88em;color:#475569">ν(ν − 1) / 2 = 28 ⇒ ν(ν − 1) = 56<br>8 · 7 = 56, άρα ν = 8</span></td></tr>
+<tr><td>8</td><td>Λ</td><td>ν! = 362.880 ν = <span class="qm">?</span></td><td><b>9</b><br><span style="font-size:.88em;color:#475569">1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 = 362.880<br>ν = 9</span></td></tr>
+<tr><td>9</td><td>Λ</td><td>Ρίχνουμε δύο ζάρια (ένα κόκκινο, ένα μπλε). Σε πόσα από τα 36 αποτελέσματα το άθροισμα είναι 12;<br>Δύο ζάρια: πόσα αποτελέσματα με άθροισμα 12; <span class="qm">?</span></td><td><b>1</b><br><span style="font-size:.88em;color:#475569">Ζεύγη: (6, 6)<br>Είναι 1.</span></td></tr>
+</table>
+<h3>Ανάλυση (6 είδη γρίφων)</h3><table class="sol"><tr><th>#</th><th>Βαθμ.</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td>Λ</td><td>Δίνεται η συνάρτηση f. Βρες την τιμή της παραγώγου στο −1.<br>f(<i>x</i>) = <i>x</i><sup>2</sup> + 13<i>x</i> + 5 f′(−1) = <span class="qm">?</span></td><td><b>11</b><br><span style="font-size:.88em;color:#475569">f′(<i>x</i>) = 2<i>x</i> + 13<br>f′(−1) = 2 · (−1) + 13 = 11</span></td></tr>
+<tr><td>2</td><td>Λ</td><td><span class="lim"><span>lim</span><span><i>x</i>→0</span></span> (<i>x</i><sup>2</sup> + 2<i>x</i> + 12)</td><td><b>12</b><br><span style="font-size:.88em;color:#475569">= 0² + 2 · 0 + 12<br>= 0 + 12 = 12</span></td></tr>
+<tr><td>3</td><td>Λ</td><td><span class="lim"><span>lim</span><span><i>x</i>→3</span></span> <span class="fr"><span><i>x</i><sup>2</sup> − 5<i>x</i> + 6</span><span><i>x</i> − 3</span></span></td><td><b>1</b><br><span style="font-size:.88em;color:#475569">= <span class="lim"><span>lim</span><span><i>x</i>→3</span></span> <span class="fr"><span>(<i>x</i> − 3)(<i>x</i> − 2)</span><span><i>x</i> − 3</span></span><br>= <span class="lim"><span>lim</span><span><i>x</i>→3</span></span> (<i>x</i> − 2) = 3 − 2 = 1</span></td></tr>
+<tr><td>4</td><td>Λ</td><td><span class="int">∫<span class="il"><span>1</span><span>0</span></span></span> (2<i>x</i> + 1) d<i>x</i></td><td><b>2</b><br><span style="font-size:.88em;color:#475569">= [<i>x</i><sup>2</sup> + <i>x</i>]<sub>0</sub><sup>1</sup><br>= 1 + 1 − 0 = 2</span></td></tr>
+<tr><td>5</td><td>Λ</td><td>Σε ποιο x παρουσιάζει η f μέγιστο;<br>f(<i>x</i>) = −<i>x</i><sup>2</sup> + 6<i>x</i> + 15 <i>x</i> = <span class="qm">?</span></td><td><b>3</b><br><span style="font-size:.88em;color:#475569">f′(<i>x</i>) = −2<i>x</i> + 6 = 0<br><i>x</i> = 3<br>Η f′ αλλάζει από + σε −: μέγιστο.</span></td></tr>
+<tr><td>6</td><td>Λ</td><td><span class="lim"><span>lim</span><span><i>x</i>→+∞</span></span> <span class="fr"><span>4<i>x</i><sup>2</sup> + 3<i>x</i> + 1</span><span><i>x</i><sup>2</sup> + 6</span></span></td><td><b>4</b><br><span style="font-size:.88em;color:#475569">= <span class="lim"><span>lim</span><span><i>x</i>→+∞</span></span> <span class="fr"><span>4<i>x</i><sup>2</sup></span><span><i>x</i><sup>2</sup></span></span><br>= 4</span></td></tr>
+</table></div>
+<p><a href="#top">↑ Αρχή</a></p>
+<!--LYSEIS-END-->
+
+<!--APANT-START-->
+<style>
+.sol-card{border:1px solid #d9dee8;border-radius:10px;padding:10px 14px;margin:10px 0;break-inside:avoid;page-break-inside:avoid}
+.sol-card h4{margin:0 0 4px;font-size:1rem}
+.sol-card .q{color:#475569;font-size:.95em;margin:2px 0 6px}
+.sol-card pre{background:#f1f5f9;border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre-wrap;font-size:.9em}
+.sol-card .a{margin:4px 0}
+.sol-card .a b{color:#15803d}
+.sol-tag{display:inline-block;font-size:.75em;background:#eef2f8;border-radius:6px;padding:0 6px;margin-left:6px;color:#334155;font-weight:400}
+.sol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sol-svg{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.sol-svg figure{margin:0;text-align:center;font-size:.8em;color:#64748b}
+table.sol{border-collapse:collapse;width:100%;font-size:.93em;margin:8px 0}
+table.sol th,table.sol td{border:1px solid #d9dee8;padding:5px 8px;text-align:left;vertical-align:top}
+table.sol th{background:#eef2f8}
+</style>
+<h2 id="apantiseis"><span class="n">12</span>Απαντήσεις στις ερωτήσεις του οδηγού</h2>
+<p>Ο οδηγός θέτει σε πολλά σημεία ερωτήσεις για την τάξη. Εδώ δίνονται οι απαντήσεις σε όσες έχουν μαθηματική απάντηση και δεν απαντώνται ήδη στο κείμενο. Οι ερωτήσεις αναστοχασμού και αυτορύθμισης («Ποια στρατηγική με βοήθησε;», «Χρειάζομαι βοήθεια;») δεν έχουν «σωστή» απάντηση και δεν περιλαμβάνονται.</p>
+<table class="sol"><tr><th>Ενότητα</th><th>Ερώτηση</th><th>Απάντηση</th></tr>
+<tr><td>Δ΄–ΣΤ΄</td><td>Πόσες γωνίες 30° χωρούν στις 210°;</td><td>7: 210 : 30 = 7. Είναι η γωνία από το 12 ως το 7 στο καντράν.</td></tr>
+<tr><td>Λύκειο</td><td>Όρια 0/0 και ακρότατα: «τι θα έπρεπε να γράψω για να πάρω όλες τις μονάδες;»</td><td>Να φαίνεται ότι το όριο είναι μορφής 0/0 και πώς άρθηκε η απροσδιοριστία: παραγοντοποίηση ή κανόνας De L'Hospital, με αναφορά στις προϋποθέσεις. Στα ακρότατα: παράγωγος, ρίζες, πίνακας προσήμων (μονοτονία) και συμπέρασμα. Όχι μόνο η τιμή.</td></tr>
+</table>
+<p><a href="#top">↑ Αρχή</a></p>
+<!--APANT-END-->
   </main>
 </div>
 <!-- κουμπί επιστροφής --><script src="../../epistrofi.js" data-root="../../" defer></script>
