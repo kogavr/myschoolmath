@@ -64,6 +64,8 @@
 <li><a href="#s11">Αξιολόγηση</a></li>
 <li><a href="#s12">Ένα σύντομο σενάριο (45 λεπτά, Ε΄–ΣΤ΄ Δημοτικού)</a></li>
 <li><a href="#s13">Η εφαρμογή και η Τεχνητή Νοημοσύνη</a></li>
+<li class="lyseis-li"><a href="#lyseis">Λύσεις και λυμένα παραδείγματα</a></li>
+<li class="apant-li"><a href="#apantiseis">Απαντήσεις στις ερωτήσεις του οδηγού</a></li>
     </ol>
     <button class="print" onclick="window.print()">🖨 Εκτύπωση / PDF</button>
   </nav>
@@ -418,6 +420,125 @@
 <li><strong>Διαφάνεια:</strong> συμφωνήστε με την τάξη πότε επιτρέπεται η ΤΝ και ζητήστε από τους μαθητές να δηλώνουν πώς τη χρησιμοποίησαν. Μπορείτε να χρησιμοποιήσετε μια σύντομη δήλωση χρήσης ΤΝ στο τέλος κάθε εργασίας.</li>
 <li><strong>Ευθύνη:</strong> ο εκπαιδευτικός παραμένει υπεύθυνος για το περιεχόμενο κάθε δραστηριότητας, όποιος κι αν τη συνέταξε. Μια δραστηριότητα που έφτιαξε η ΤΝ ελέγχεται πάντα πριν δοθεί στους μαθητές.</li>
 </ul>
+
+<!--LYSEIS-START-->
+<style>
+.sol-card{border:1px solid #d9dee8;border-radius:10px;padding:10px 14px;margin:10px 0;break-inside:avoid;page-break-inside:avoid}
+.sol-card h4{margin:0 0 4px;font-size:1rem}
+.sol-card .q{color:#475569;font-size:.95em;margin:2px 0 6px}
+.sol-card pre{background:#f1f5f9;border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre-wrap;font-size:.9em}
+.sol-card .a{margin:4px 0}
+.sol-card .a b{color:#15803d}
+.sol-tag{display:inline-block;font-size:.75em;background:#eef2f8;border-radius:6px;padding:0 6px;margin-left:6px;color:#334155;font-weight:400}
+.sol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sol-svg{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.sol-svg figure{margin:0;text-align:center;font-size:.8em;color:#64748b}
+table.sol{border-collapse:collapse;width:100%;font-size:.93em;margin:8px 0}
+table.sol th,table.sol td{border:1px solid #d9dee8;padding:5px 8px;text-align:left;vertical-align:top}
+table.sol th{background:#eef2f8}
+</style>
+<h2 id="lyseis"><span class="n">14</span>Λύσεις και λυμένα παραδείγματα</h2>
+<style>.lys .fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 .1em; line-height:1.05; }
+.lys .fr > span:first-child{ border-bottom:1.5px solid currentColor; padding:0 .15em; }
+.lys .fr > span{ font-size:.92em; }
+.lys .sq{ white-space:nowrap; }
+.lys .sq .rad{ border-top:1.5px solid currentColor; padding:0 .1em; }</style><div class="lys"><p>Η εφαρμογή φτιάχνει τις δραστηριότητές της τυχαία (κρυμμένοι αριθμοί, πράξεις με άλματα, παράλληλες αριθμογραμμές, γρίφοι), οπότε δεν υπάρχει σταθερός κατάλογος απαντήσεων. Παρακάτω δίνονται:</p><ul><li>ο <b>τρόπος λύσης</b> για κάθε είδος δραστηριότητας·</li><li>ένα <b>λυμένο παράδειγμα για κάθε είδος γρίφου</b> ανά βαθμίδα, όπως τον φτιάχνει η εφαρμογή στις υποδιαιρέσεις μιας αριθμογραμμής (🧩). Τα παραδείγματα βγήκαν τρέχοντας τον κώδικα της εφαρμογής.</li></ul>
+<h3>Πώς λύνεται κάθε είδος δραστηριότητας</h3><table class="sol"><tr><th>Δραστηριότητα</th><th>Τρόπος λύσης</th></tr>
+<tr><td>🔍 Κρυμμένοι αριθμοί</td><td>Βρες πρώτα το <b>βήμα</b>: (τέλος − αρχή) : πλήθος διαστημάτων. Κάθε κρυμμένος αριθμός είναι αρχή + (θέση × βήμα). Με κλάσματα ή δεκαδικούς, το βήμα γράφεται στην ίδια μορφή.</td></tr>
+<tr><td>↷ Πράξεις με άλματα</td><td>Πρόσθεση: άλματα προς τα δεξιά. Αφαίρεση: προς τα αριστερά. Πολλαπλασιασμός α × β: β ίσα άλματα μήκους α από το 0. Το αποτέλεσμα είναι εκεί που σταματά το τελευταίο άλμα.</td></tr>
+<tr><td>⇣ Παράλληλες αριθμογραμμές</td><td>Οι δύο γραμμές συνδέονται με σταθερό λόγο: κάθε αριθμός της κάτω είναι ο αριθμός της πάνω επί k (μεγέθυνση) ή διά k (σμίκρυνση). Βρες τον k από ένα γνωστό ζευγάρι και εφάρμοσέ τον στους υπόλοιπους.</td></tr>
+<tr><td>🧩 Γρίφοι με αριθμούς</td><td>Κάθε υποδιαίρεση έχει μια παράσταση με τιμή τον αριθμό της. Υπολόγισε την παράσταση και έλεγξε ότι πέφτει στη σωστή θέση. Δες τα λυμένα παραδείγματα παρακάτω.</td></tr>
+<tr><td>🔒 Γρίφοι χωρίς αριθμούς</td><td>Ίδιες παραστάσεις, αλλά η γραμμή δεν έχει αριθμούς. Λύσε κάθε γρίφο, βάλε τις τιμές σε σειρά και σύρε κάθε πλακίδιο στη θέση του. Η σειρά των τιμών αρκεί για να βρεις τη θέση.</td></tr>
+<tr><td>🔍 Προσέγγιση με μεγεθύνσεις</td><td>Για το √2: 1² = 1 &lt; 2 &lt; 4 = 2², άρα 1 &lt; √2 &lt; 2. Μεγεθύνεις το [1, 2] σε δέκατα: 1,4² = 1,96 &lt; 2 &lt; 2,25 = 1,5², άρα 1,4 &lt; √2 &lt; 1,5. Συνεχίζεις: 1,41 &lt; √2 &lt; 1,42 (1,9881 και 2,0164), 1,414 &lt; √2 &lt; 1,415 (1,999396 και 2,002225). Κάθε μεγέθυνση δίνει ένα ακόμη σωστό δεκαδικό ψηφίο: √2 ≈ 1,41421…</td></tr></table>
+<h3>Γρίφοι · Α΄–Β΄ Δημ. (7 είδη)</h3><table class="sol"><tr><th>#</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td>9 + 5</td><td><b>14</b><br><span style="font-size:.88em;color:#475569">9 + 5 = 14</span></td></tr>
+<tr><td>2</td><td>12 − 4</td><td><b>8</b><br><span style="font-size:.88em;color:#475569">12 − 4 = 8</span></td></tr>
+<tr><td>3</td><td>18 + 18</td><td><b>36</b><br><span style="font-size:.88em;color:#475569">18 + 18 = 36</span></td></tr>
+<tr><td>4</td><td>το μισό του 40</td><td><b>20</b><br><span style="font-size:.88em;color:#475569">40 : 2 = 20</span></td></tr>
+<tr><td>5</td><td>4 δεκάδες και 7 μονάδες</td><td><b>47</b><br><span style="font-size:.88em;color:#475569">4 × 10 + 7 = 47</span></td></tr>
+<tr><td>6</td><td>10 + 1 + 1</td><td><b>12</b><br><span style="font-size:.88em;color:#475569">10 + 1 = 11<br>11 + 1 = 12</span></td></tr>
+<tr><td>7</td><td>□ − 7 = 2</td><td><b>9</b><br><span style="font-size:.88em;color:#475569">2 + 7 = 9</span></td></tr>
+</table>
+<h3>Γρίφοι · Γ΄–Δ΄ Δημ. (7 είδη)</h3><table class="sol"><tr><th>#</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td>8 × 3</td><td><b>24</b><br><span style="font-size:.88em;color:#475569">8 × 3 = 24</span></td></tr>
+<tr><td>2</td><td>135 : 9</td><td><b>15</b><br><span style="font-size:.88em;color:#475569">15 × 9 = 135, άρα 135 : 9 = 15</span></td></tr>
+<tr><td>3</td><td>3 + 5 × 4</td><td><b>23</b><br><span style="font-size:.88em;color:#475569">5 × 4 = 20<br>3 + 20 = 23</span></td></tr>
+<tr><td>4</td><td>(2 + 4) × 5</td><td><b>30</b><br><span style="font-size:.88em;color:#475569">2 + 4 = 6<br>6 × 5 = 30</span></td></tr>
+<tr><td>5</td><td>40 + □ = 58</td><td><b>18</b><br><span style="font-size:.88em;color:#475569">58 − 40 = 18</span></td></tr>
+<tr><td>6</td><td>12 εκατοντάδες και 50 μονάδες</td><td><b>1250</b><br><span style="font-size:.88em;color:#475569">12 × 100 + 50 = 1250</span></td></tr>
+<tr><td>7</td><td>το μισό του 3</td><td><b><span class="fr"><span>3</span><span>2</span></span></b><br><span style="font-size:.88em;color:#475569">3 : 2 = <span class="fr"><span>3</span><span>2</span></span></span></td></tr>
+</table>
+<h3>Γρίφοι · Ε΄–ΣΤ΄ Δημ. (7 είδη)</h3><table class="sol"><tr><th>#</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td><span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>2</span><span>4</span></span></td><td><b><span class="fr"><span>3</span><span>4</span></span></b><br><span style="font-size:.88em;color:#475569"><span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>2</span><span>4</span></span> = <span class="fr"><span>3</span><span>4</span></span></span></td></tr>
+<tr><td>2</td><td>τα <span class="fr"><span>1</span><span>4</span></span> του 24</td><td><b>6</b><br><span style="font-size:.88em;color:#475569">24 : 4 = 6<br>6 × 1 = 6</span></td></tr>
+<tr><td>3</td><td>0,1 + 0,3</td><td><b><span class="fr"><span>2</span><span>5</span></span></b><br><span style="font-size:.88em;color:#475569">0,1 + 0,3 = 0,4</span></td></tr>
+<tr><td>4</td><td><span class="fr"><span>25</span><span>20</span></span></td><td><b><span class="fr"><span>5</span><span>4</span></span></b><br><span style="font-size:.88em;color:#475569"><span class="fr"><span>25</span><span>20</span></span> = <span class="fr"><span>5</span><span>4</span></span> (διαιρούμε με 5)</span></td></tr>
+<tr><td>5</td><td>5 × <span class="fr"><span>3</span><span>10</span></span></td><td><b><span class="fr"><span>3</span><span>2</span></span></b><br><span style="font-size:.88em;color:#475569">5 × <span class="fr"><span>3</span><span>10</span></span> = <span class="fr"><span>3</span><span>2</span></span></span></td></tr>
+<tr><td>6</td><td>75% του 20</td><td><b>15</b><br><span style="font-size:.88em;color:#475569"><span class="fr"><span>75</span><span>100</span></span> × 20 = 15</span></td></tr>
+<tr><td>7</td><td>14 : 2</td><td><b>7</b><br><span style="font-size:.88em;color:#475569">14 : 2 = 7</span></td></tr>
+</table>
+<h3>Γρίφοι · Γυμνάσιο (7 είδη)</h3><table class="sol"><tr><th>#</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td>(−1) + (−4)</td><td><b>−5</b><br><span style="font-size:.88em;color:#475569">(−1) + (−4) = −5</span></td></tr>
+<tr><td>2</td><td>(−4) − (−7)</td><td><b>3</b><br><span style="font-size:.88em;color:#475569">(−4) − (−7) = (−4) + 7 = 3</span></td></tr>
+<tr><td>3</td><td>(−2) · 2</td><td><b>−4</b><br><span style="font-size:.88em;color:#475569">(−2) · 2 = −4</span></td></tr>
+<tr><td>4</td><td>3<i>x</i> + 8 = 14, <i>x</i> = ;</td><td><b>2</b><br><span style="font-size:.88em;color:#475569">3x = 14 − 8 = 6<br>x = 6 : 3 = 2</span></td></tr>
+<tr><td>5</td><td>2<sup>2</sup> − 12</td><td><b>−8</b><br><span style="font-size:.88em;color:#475569">2<sup>2</sup> = 4<br>4 − 12 = −8</span></td></tr>
+<tr><td>6</td><td>|−6| + 1</td><td><b>7</b><br><span style="font-size:.88em;color:#475569">|−6| = 6<br>6 + 1 = 7</span></td></tr>
+<tr><td>7</td><td><span class="fr"><span>1</span><span>2</span></span> + (−1)</td><td><b>−<span class="fr"><span>1</span><span>2</span></span></b><br><span style="font-size:.88em;color:#475569"><span class="fr"><span>1</span><span>2</span></span> + (−1) = −<span class="fr"><span>1</span><span>2</span></span></span></td></tr>
+</table>
+<h3>Γρίφοι · Λύκειο (8 είδη)</h3><table class="sol"><tr><th>#</th><th>Γρίφος (παράδειγμα)</th><th>Λύση</th></tr>
+<tr><td>1</td><td><span class="sq">√<span class="rad">100</span></span> − 5</td><td><b>5</b><br><span style="font-size:.88em;color:#475569"><span class="sq">√<span class="rad">100</span></span> = 10<br>10 − 5 = 5</span></td></tr>
+<tr><td>2</td><td>log<sub>2</sub>2 + 2</td><td><b>3</b><br><span style="font-size:.88em;color:#475569">2 = 2<sup>1</sup> ⇒ log<sub>2</sub>2 = 1<br>1 + 2 = 3</span></td></tr>
+<tr><td>3</td><td>3<i>x</i> − 2 = <i>x</i> − 6, <i>x</i> = ;</td><td><b>−2</b><br><span style="font-size:.88em;color:#475569">2x = −4<br>x = −2</span></td></tr>
+<tr><td>4</td><td>f(1), όπου f(x) = x<sup>2</sup> + 3</td><td><b>4</b><br><span style="font-size:.88em;color:#475569">f(1) = 1<sup>2</sup> + 3 = 1 + 3 = 4</span></td></tr>
+<tr><td>5</td><td>η μικρότερη ρίζα της x<sup>2</sup> − 13x + 42 = 0</td><td><b>6</b><br><span style="font-size:.88em;color:#475569">Ρίζες: 6 και 7<br>Η μικρότερη είναι 6</span></td></tr>
+<tr><td>6</td><td>2<sup>−1</sup> · (−6)</td><td><b>−3</b><br><span style="font-size:.88em;color:#475569">2<sup>−1</sup> · (−6) = <span class="fr"><span>1</span><span>2</span></span> · (−6) = −3</span></td></tr>
+<tr><td>7</td><td>η απόσταση των 0 και 7 στον άξονα</td><td><b>7</b><br><span style="font-size:.88em;color:#475569">|7 − 0| = 7</span></td></tr>
+<tr><td>8</td><td>4 · ημ30°</td><td><b>2</b><br><span style="font-size:.88em;color:#475569">4 · <span class="fr"><span>1</span><span>2</span></span> = 2</span></td></tr>
+</table></div>
+<p><a href="#top">↑ Αρχή</a></p>
+<!--LYSEIS-END-->
+
+<!--APANT-START-->
+<style>
+.sol-card{border:1px solid #d9dee8;border-radius:10px;padding:10px 14px;margin:10px 0;break-inside:avoid;page-break-inside:avoid}
+.sol-card h4{margin:0 0 4px;font-size:1rem}
+.sol-card .q{color:#475569;font-size:.95em;margin:2px 0 6px}
+.sol-card pre{background:#f1f5f9;border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre-wrap;font-size:.9em}
+.sol-card .a{margin:4px 0}
+.sol-card .a b{color:#15803d}
+.sol-tag{display:inline-block;font-size:.75em;background:#eef2f8;border-radius:6px;padding:0 6px;margin-left:6px;color:#334155;font-weight:400}
+.sol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sol-svg{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.sol-svg figure{margin:0;text-align:center;font-size:.8em;color:#64748b}
+table.sol{border-collapse:collapse;width:100%;font-size:.93em;margin:8px 0}
+table.sol th,table.sol td{border:1px solid #d9dee8;padding:5px 8px;text-align:left;vertical-align:top}
+table.sol th{background:#eef2f8}
+</style>
+<h2 id="apantiseis"><span class="n">15</span>Απαντήσεις στις ερωτήσεις του οδηγού</h2>
+<p>Ο οδηγός θέτει σε πολλά σημεία ερωτήσεις για την τάξη. Εδώ δίνονται οι απαντήσεις σε όσες έχουν μαθηματική απάντηση και δεν απαντώνται ήδη στο κείμενο. Οι ερωτήσεις αναστοχασμού και αυτορύθμισης («Ποια στρατηγική με βοήθησε;», «Χρειάζομαι βοήθεια;») δεν έχουν «σωστή» απάντηση και δεν περιλαμβάνονται.</p>
+<table class="sol"><tr><th>Ενότητα</th><th>Ερώτηση</th><th>Απάντηση</th></tr>
+<tr><td>Α΄–Β΄ Δημοτικού</td><td>Πόσα βήματα από το 8 ως το 13;</td><td>5 βήματα, όσο και η διαφορά 13 − 8 = 5.</td></tr>
+<tr><td>Γ΄–Δ΄ Δημοτικού</td><td>Αλλαγή κλίμακας: πού είναι το 350;</td><td>Στο 0–1000 με 10 διαστήματα το βήμα είναι 100. Άρα το 350 είναι στη μέση ανάμεσα στην 3η και την 4η υποδιαίρεση (300 και 400).</td></tr>
+<tr><td>Γ΄–Δ΄ Δημοτικού</td><td>Ποιο μοντέλο δείχνει όλη την προπαίδεια του 5 μαζί;</td><td>Οι παράλληλες αριθμογραμμές 0–10 και 0–50: κάθε αριθμός ν της πάνω γραμμής «πέφτει» στο 5ν της κάτω. Τα άλματα δείχνουν ένα γινόμενο τη φορά.</td></tr>
+<tr><td>Γ΄–Δ΄ Δημοτικού</td><td>Πού είναι το 1,7;</td><td>Στην 7η υποδιαίρεση μετά το 1, στην αριθμογραμμή 1–2 με 10 διαστήματα (βήμα 0,1).</td></tr>
+<tr><td>Γ΄–Δ΄ Δημοτικού</td><td>Τριπλή αλυσίδα: με ποιον αριθμό πάμε κατευθείαν από την πρώτη στην τρίτη;</td><td>Με × 4, γιατί × 2 και ξανά × 2 δίνει × (2 · 2).</td></tr>
+<tr><td>Ε΄–ΣΤ΄ Δημοτικού</td><td>Πού είναι το 0,03; Πόσοι αριθμοί υπάρχουν ανάμεσα στο 0,1 και στο 0,2;</td><td>Το 0,03 είναι στην 3η υποδιαίρεση της μεγέθυνσης 0–0,1 (βήμα 0,01). Ανάμεσα στο 0,1 και στο 0,2 υπάρχουν άπειροι αριθμοί: με κάθε μεγέθυνση εμφανίζονται νέοι (0,11, 0,111, …).</td></tr>
+<tr><td>Ε΄–ΣΤ΄ Δημοτικού</td><td>Θα σταματήσει ποτέ; Τι γίνεται με το 1/7;</td><td>Όχι: 1/3 = 0,333…, το ψηφίο 3 επαναλαμβάνεται για πάντα. Το 1/7 = 0,142857142857… επαναλαμβάνει μια ομάδα 6 ψηφίων. Και τα δύο είναι περιοδικοί δεκαδικοί.</td></tr>
+<tr><td>Ε΄–ΣΤ΄ Δημοτικού</td><td>Αν τα 100% είναι 80, πόσο είναι τα 10%; Και τα 85%;</td><td>10% = 8 και 85% = 68 (8,5 · 8).</td></tr>
+<tr><td>Γυμνάσιο</td><td>Πότε η πρόσθεση πάει αριστερά;</td><td>Όταν προσθέτουμε αρνητικό αριθμό: 2 + (−6) = −4.</td></tr>
+<tr><td>Γυμνάσιο</td><td>(−3 + 5) × 2 − 6: τι αλλάζει χωρίς παρένθεση; Αν πρώτα πολλαπλασιάσουμε;</td><td>Με την παρένθεση: 2 × 2 − 6 = −2. Χωρίς αυτήν, −3 + 5 × 2 − 6 = −3 + 10 − 6 = 1. Αν πολλαπλασιάσουμε πρώτα το 5 και μετά προσθέσουμε, η παράσταση είναι −3 + 5 · 2 − 6 = 1: διαφορετικό αποτέλεσμα, άρα η σειρά των πράξεων μετράει.</td></tr>
+<tr><td>Γυμνάσιο</td><td>Τι κάνει ο πολλαπλασιασμός με −1;</td><td>Στέλνει κάθε αριθμό στον αντίθετό του, δηλαδή στη συμμετρική θέση ως προς το 0. Γι' αυτό τα βέλη διασταυρώνονται στο 0.</td></tr>
+<tr><td>Γυμνάσιο</td><td>√2: προσέγγιση με έλλειμμα, με υπερβολή και σφάλμα</td><td>1,4 (έλλειμμα) < √2 < 1,5 (υπερβολή), 1,41 < √2 < 1,42, 1,414 < √2 < 1,415. Το σφάλμα είναι μικρότερο από το μήκος του τελευταίου διαστήματος: 0,1, μετά 0,01, μετά 0,001. (√2 = 1,41421…)</td></tr>
+<tr><td>Γυμνάσιο</td><td>3x − 4 = 5, x = ;</td><td>x = 3. Έλεγχος: 3 · 3 − 4 = 5.</td></tr>
+<tr><td>Λύκειο</td><td>Ομοιοθεσία x ↦ kx: ποιο σημείο μένει σταθερό; Τι γίνεται όταν 0 &lt; k &lt; 1; Όταν k &lt; 0;</td><td>Σταθερό μένει μόνο το 0. Για 0 < k < 1 έχουμε σμίκρυνση (οι αριθμοί πλησιάζουν το 0). Για k < 0 έχουμε επιπλέον αλλαγή φοράς, δηλαδή συμμετρία ως προς το 0.</td></tr>
+<tr><td>Λύκειο</td><td>Πού βρίσκονται οι δύο ρίζες; Πού είναι το ημιάθροισμά τους;</td><td>Οι ρίζες της x² + βx + γ = 0 είναι συμμετρικές ως προς το −β/2. Το ημιάθροισμά τους είναι το −β/2, η τετμημένη της κορυφής της παραβολής.</td></tr>
+<tr><td>Λύκειο</td><td>Πόσες μεγεθύνσεις χρειάζονται για ακρίβεια 10⁻⁶;</td><td>6 μεγεθύνσεις ×10 μετά το αρχικό διάστημα μήκους 1 (1 → 10⁻¹ → … → 10⁻⁶).</td></tr>
+<tr><td>Λύκειο</td><td>Γιατί η διαδικασία δεν τελειώνει ποτέ;</td><td>Αν τελείωνε, ο √2 θα ήταν τερματιζόμενος δεκαδικός, δηλαδή ρητός. Όμως ο √2 είναι άρρητος, άρα κανένα άκρο δεν είναι ποτέ ακριβώς ο √2.</td></tr>
+<tr><td>Λύκειο</td><td>Με «διαστήματα» 2 αντί για 10;</td><td>Γίνεται μέθοδος της διχοτόμησης: κάθε βήμα κόβει το διάστημα στη μέση. Για ακρίβεια 10⁻⁶ χρειάζονται περίπου 20 βήματα, αφού 2²⁰ ≈ 10⁶, αντί για 6 μεγεθύνσεις ×10.</td></tr>
+</table>
+<p><a href="#top">↑ Αρχή</a></p>
+<!--APANT-END-->
   </main>
 </div>
 <script>
