@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ζωγραφίζοντας με Μαθηματικά — Τέχνη και Μαθηματικά από την αρχαιότητα ως σήμερα</title>
+<style>
+:root{--ink:#2a1d12;--mut:#7a6a58;--line:#e6dccb;--bg:#f7f1e6;--nav:#7c2d12;--acc:#1d5e8c;--gold:#e07a1f;--ok:#1f8a4c;--bad:#c0392b;--warm:#fff8ea;--paper:#fffdf8}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.5 'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer}a{color:var(--acc)}
+#app{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto 1fr;height:100vh}
+header{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--nav);color:#fff;flex-wrap:wrap;background-image:linear-gradient(90deg,#7c2d12,#8f3a17 60%,#7c2d12)}
+header h1{margin:0;font:700 19px/1 Georgia,serif;white-space:nowrap}header h1 small{font:400 12px 'Segoe UI',sans-serif;opacity:.8;display:block;margin-top:3px}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;color:#fde9da;padding:6px 12px;border-radius:8px;font-weight:600;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--nav)}
+header .sp{flex:1}
+.hb{border:0;background:rgba(255,255,255,.14);color:#fff;padding:7px 12px;border-radius:9px;font-weight:600}.hb:hover{background:rgba(255,255,255,.26)}
+#list{overflow-y:auto;padding:10px;border-right:1px solid var(--line);background:#fcf8f1}
+#list h3{margin:4px 2px 8px;font:700 16px Georgia,serif;color:var(--nav)}
+.lvf{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.lvf button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 9px;font-size:12.5px}
+.lvf button.on{background:var(--nav);color:#fff;border-color:var(--nav)}
+.sth{display:flex;gap:8px;align-items:center;padding:6px 8px;margin:10px 0 4px;border-radius:10px;cursor:pointer;background:#f3e6d3}
+.sth:hover,.sth.on{background:#ecd5b7}.sth .si{font-size:20px;width:26px;text-align:center}.sth b{display:block;font:700 13.5px Georgia,serif;color:var(--nav)}.sth small{display:block;font-size:11px;color:var(--mut)}
+.it{display:flex;gap:9px;align-items:flex-start;padding:7px 9px;border:1px solid var(--line);background:#fff;border-radius:10px;margin:0 0 5px 10px;cursor:pointer}
+.it:hover{border-color:#d4b58c}.it.on{border-color:var(--gold);box-shadow:0 0 0 2px #fbe0c4}
+.it .nm{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f3ece1;font-size:12px;font-weight:700;color:var(--nav)}
+.it.done .nm{background:var(--ok);color:#fff}.it b{font-size:13.5px;font-weight:600;display:block}
+.lv{font-size:10.5px;font-weight:700;border-radius:6px;padding:0 6px;font-family:'Segoe UI',sans-serif}.lv-D{background:#e2f5e9;color:#17663a}.lv-G{background:#e2ebff;color:#2348a8}.lv-L{background:#fde6e6;color:#a32020}
+.mine{background:#fff1d0;color:#8a5a00;border-radius:6px;padding:0 5px;font-size:10.5px;font-weight:600}
+.mybar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.mybar .btn{flex:1;font-size:12.5px;padding:6px 8px}
+#main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+#task{padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--line);max-height:40%;overflow-y:auto}
+#task h2{margin:0 0 4px;font:700 20px Georgia,serif;display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#3a1d0c}
+.lead{margin:4px 0;line-height:1.6;max-width:980px}
+#work{flex:1;overflow:auto;padding:14px 16px 50px;min-height:0}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{border:1px solid #d6c7b0;background:#fff;color:var(--ink);border-radius:9px;padding:6px 12px;font-weight:600}
+.btn:hover{border-color:var(--gold)}.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--nav);border-color:var(--nav);color:#fff}
+.muted{color:var(--mut)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.panel h4{margin:0 0 8px;font:700 15.5px Georgia,serif;color:var(--nav);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel h4 .st{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--nav);color:#fff;font:700 13px 'Segoe UI'}
+.story{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(90deg,#f8ead6,#fffdf8);border:1px solid #ecd6b6;border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.6;margin:6px 0}.story .ic{font-size:34px;line-height:1}
+.stars{color:#d99a06;letter-spacing:1px;font-size:13px}.stars i{color:#d9d2c6;font-style:normal}
+.tline{background:linear-gradient(#fffaf2,#f4e9d8);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow-x:auto}
+.tline svg{display:block;width:100%;min-width:760px;height:auto;font-family:'Segoe UI',sans-serif}
+.tst:hover circle:first-child{stroke:var(--gold)}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.stc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}.stc:hover{border-color:var(--gold)}
+.stc .si{font-size:28px}.stc b{display:block;font:700 14.5px Georgia,serif;color:var(--nav)}.stc small{color:var(--mut);font-size:12px}
+.cardg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.kc{border:2px solid #e4d3ba;border-radius:14px;background:#fff;padding:10px 12px;cursor:pointer;min-height:110px}.kc:hover{border-color:var(--gold)}
+.kc .i{font-size:30px}.kc b{display:block;font:700 15px Georgia,serif;color:var(--nav);margin:4px 0 2px}.kc small{color:var(--mut);font-size:12px;display:block}
+.kc.ok{background:#fbfffb;border-color:#a9d9b8}
+.kc.lock{background:repeating-linear-gradient(45deg,#f6f0e6,#f6f0e6 7px,#efe6d8 7px,#efe6d8 14px);color:#a69a8a;cursor:default}.kc.lock b{color:#a69a8a}
+.mcard{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#3a1d0c,#7c2d12);color:#fdf1e2;border-radius:14px;padding:12px 16px;border:3px solid #c9a227}
+.mcard .i{font-size:44px;line-height:1}.mcard small{display:block;color:#e9c98a;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.6px}
+.mcard b{display:block;font:700 19px Georgia,serif}.mcard em{display:block;color:#e9c98a;font-size:13px;margin-bottom:4px}.mcard p{margin:0;line-height:1.55}
+.mcard.big{margin-bottom:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.item.cur{border-color:var(--gold);box-shadow:0 0 0 3px #fbe2c6}.item.done{border-color:#a9d9b8;background:#fbfffb}.item.lock{opacity:.42;pointer-events:none}
+.item .ty{font:700 11px 'Segoe UI';text-transform:uppercase;letter-spacing:.5px;color:var(--nav);margin-bottom:4px}
+.item .q{font-weight:600;margin-bottom:8px;font-size:15.5px;line-height:1.5}
+.figw{margin:4px 0 10px}.fig{display:block;width:100%;height:auto;font-family:'Segoe UI',sans-serif}
+.mcq{display:flex;flex-direction:column;gap:5px}
+.opt{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid #dccbb2;border-radius:10px;padding:8px 12px;background:#fff;cursor:pointer;font-size:14.5px}
+.opt:hover{border-color:var(--gold)}.opt.good{border-color:var(--ok);background:#effaf3}.opt.bad{border-color:var(--bad);background:#fdeeee}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ans input{width:220px;padding:8px 10px;font:600 17px 'Segoe UI',system-ui,sans-serif;border:1px solid #d6c7b0;border-radius:10px}
+.prev{font-size:13px;min-height:18px;margin-top:2px}
+.ctl{margin-top:8px}
+.hint{background:#fff8e1;border:1px solid #f1dc9c;border-radius:10px;padding:6px 10px;margin-top:6px;font-size:14px}
+.cmt{border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14.5px;line-height:1.5}.cmt.good{background:#effaf3;border:1px solid #9fd5b3}.cmt.ok{background:#fff7e6;border:1px solid #f0d49a}.cmt.no{background:#fdeeee;border:1px solid #f0b4b4}
+.ordl{list-style:none;padding:0;margin:6px 0}.ordl li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e1cfb4;border-radius:10px;padding:6px 10px;margin:4px 0}.ordl li span{flex:1}.ordl li button{border:1px solid #e1cfb4;background:#fbf4e9;border-radius:7px;width:32px;height:28px}
+table.mt{border-collapse:collapse}table.mt td{padding:4px 6px}table.mt select{font:14px 'Segoe UI';padding:4px 6px;border-radius:8px;border:1px solid #d6c7b0}table.mt select.n{border-color:var(--bad);background:#fdeeee}
+table.fillg{border-collapse:collapse;margin:4px 0}table.fillg td{border:2px solid #b9a07a;width:58px;height:50px;text-align:center;font:700 20px Georgia,serif;background:#fffaf0}
+table.fillg input{width:46px;height:38px;text-align:center;font:700 19px Georgia,serif;border:1px dashed #c9a77a;border-radius:6px;background:#fff}table.fillg input.y{border:2px solid var(--ok);background:#effaf3}table.fillg input.n{border:2px solid var(--bad);background:#fdeeee}
+.cellw{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}.cellw small{display:block;margin-bottom:3px}
+.cg{display:grid;gap:2px;background:#cdbb9c;padding:2px;border-radius:6px;width:max-content;touch-action:none;user-select:none;--cbg:#f6efe0}
+.cg .c{width:30px;height:30px;border-radius:3px;cursor:pointer}.cg .c.lk{cursor:not-allowed;outline:2px solid rgba(0,0,0,.12);outline-offset:-2px}.cg .c.bad{outline:3px solid var(--bad);outline-offset:-3px}.cg .c.ax{box-shadow:-3px 0 0 #1d5e8c}
+.c-\.{background:var(--cbg,#f6efe0)}.c-k{background:#2a160a}.c-r{background:#c0392b}.c-y{background:#d9a84a}.c-b{background:#1d5e8c}
+.pal{margin-top:8px}.pb{width:34px;height:34px;border-radius:8px;border:2px solid #d6c7b0;font-size:16px;color:#7a6a58}.pb.on{border-color:var(--gold);box-shadow:0 0 0 2px #fbe2c6}.pb.c-\.{background:#fff}
+.wid{background:#fff;border-radius:12px}.wid svg{display:block;width:100%;height:auto;touch-action:none;font-family:'Segoe UI',sans-serif}.wid .hd{cursor:grab}
+.reading{font-size:14.5px;margin-top:6px;color:#3a1d0c}
+.xsl{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}.xsl b{min-width:150px;font-size:14px}.xsl input{flex:1;min-width:160px;accent-color:var(--nav)}.xsl code{font:700 15px 'Segoe UI';min-width:44px}
+textarea.wr{width:100%;min-height:90px;border:1px solid #d6c7b0;border-radius:12px;padding:8px 10px;font:15px/1.6 'Segoe UI',system-ui;resize:vertical}
+.finp{border-color:#c9a227;background:#fffcf3}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.frame{margin:0;background:#fff;border-radius:6px;padding:12px;box-shadow:0 2px 0 #c9a227,0 0 0 8px #3a2410,0 6px 18px rgba(0,0,0,.25);margin:10px}
+.frame img{width:100%;display:block;border:1px solid #ddd}.frame figcaption{margin-top:8px}.frame input{width:100%;font:700 15px Georgia,serif;border:0;border-bottom:1px dashed #d6c7b0;padding:2px 0;background:none}
+.frame small{display:block;font-size:12.5px;color:var(--mut);margin:4px 0;line-height:1.4}.frame em{display:block;font-size:11.5px;color:#a69a8a;margin-bottom:6px}.frame .btn{font-size:12px;padding:4px 8px}
+.studio{display:grid;grid-template-columns:minmax(280px,600px) minmax(240px,1fr);gap:14px;align-items:start}
+.cvw{background:#fff;border-radius:6px;padding:8px;box-shadow:0 0 0 6px #3a2410,0 4px 14px rgba(0,0,0,.2);margin:6px}
+.cvw canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.tctl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.tsl{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;font-size:13.5px;font-weight:600}.tsl input{accent-color:var(--nav)}.tsl code{font:700 13px 'Segoe UI'}
+.ck2{display:flex;gap:6px;align-items:center;font-size:14px}
+.tsel{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;color:var(--mut)}.tsel select{font:14px 'Segoe UI';padding:5px 8px;border-radius:8px;border:1px solid #d6c7b0;color:var(--ink)}
+.pal2{gap:5px}.sw2{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb}.sw2.on{box-shadow:0 0 0 3px var(--gold)}
+.tlg{display:grid;grid-template-columns:repeat(6,30px);gap:2px;background:#cdbb9c;padding:2px;border-radius:6px;width:max-content;touch-action:none;user-select:none}.tlg .c{width:30px;height:30px;border-radius:3px;cursor:pointer}
+.seg2{display:flex;gap:4px;flex-wrap:wrap}.seg2 button{border:1px solid #d6c7b0;background:#fff;border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600}.seg2 button.on{background:var(--nav);color:#fff;border-color:var(--nav)}
+.capp{margin-top:14px}.ttl{flex:1;min-width:200px;padding:7px 10px;border:1px solid #d6c7b0;border-radius:9px;font:600 15px Georgia,serif}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--nav);color:#fff;padding:9px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw}
+#toast.show{opacity:1}
+#mod{position:fixed;inset:0;background:rgba(30,18,8,.5);display:none;place-items:center;z-index:40;padding:16px}#mod.show{display:grid}
+#modBody{background:#fff;border-radius:16px;padding:18px 22px;max-width:780px;width:100%;max-height:88vh;overflow:auto}
+#modBody h2{margin:0 0 8px;font:700 21px Georgia,serif;color:var(--nav)}
+#modBody table{border-collapse:collapse;width:100%}#modBody td,#modBody th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;font-size:14px}
+.author{display:flex;flex-direction:column;gap:8px}.author label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.author input,.author textarea,.author select{font:14px 'Segoe UI',sans-serif;padding:6px 8px;border:1px solid #d6c7b0;border-radius:8px;color:var(--ink)}
+.author .af{display:flex;gap:8px;flex-wrap:wrap}.author .af>label{flex:1;min-width:150px}
+.author fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fcf9f4;display:flex;flex-direction:column;gap:6px}
+.author legend{font-weight:700;color:var(--nav);padding:0 4px}
+.author .sv{position:sticky;bottom:-18px;background:#fff;padding:8px 0;border-top:1px solid var(--line);z-index:3}
+.author code{font-size:13px;background:#f3ece1;padding:0 4px;border-radius:4px}
+#list .close{display:none}
+@media (max-width:1000px){.studio{grid-template-columns:1fr}}
+@media (max-width:860px){#app{grid-template-columns:1fr}#list{display:none;position:fixed;inset:0;z-index:30}#app.showlist #list{display:block}header h1 small{display:none}#list .close{display:block;margin-bottom:6px}#task{max-height:46%}.cg .c{width:24px;height:24px}.tsl{grid-template-columns:100px 1fr 40px}}
+@media print{header,#list,.btn{display:none!important}#app{display:block;height:auto}#main,#work{overflow:visible}}
+</style></head>
+<body>
+<div id="app">
+<header><h1>🎨 Ζωγραφίζοντας με Μαθηματικά<small>Τέχνη και Μαθηματικά από τη σπηλιά ως την οθόνη</small></h1>
+ <div class="seg" id="secSeg"></div><div class="sp"></div>
+ <button class="hb" id="hList">📚 Λίστα</button><button class="hb" id="hHelp">❓ Οδηγίες</button><button class="hb" id="hMine">📁 Οι δικές μου</button></header>
+<aside id="list"></aside>
+<main id="main"><section id="task"></section><section id="work"></section></main>
+</div>
+<div id="toast"></div><div id="mod"><div id="modBody"></div></div>
+<script>
+/* ======================= ΒΑΣΗ ======================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+let toastT = 0;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+function openMod(h) { $('modBody').innerHTML = h; $('mod').classList.add('show'); $('modBody').scrollTop = 0; }
+function close() { $('mod').classList.remove('show'); }
+const fmt = (x, d = 3) => { if (!isFinite(x)) return '—'; const r = Math.round(x * 10 ** d) / 10 ** d; return String(r).replace('.', ','); };
+const gr = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ς/g, 'σ').trim();
+const shuffle = (a, seed) => { a = a.slice(); let s = seed || 7; for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+
+/* ---------- Αναλυτής εκφράσεων (Pratt) ----------
+   δέχεται: κόμμα για υποδιαστολή, ':' για διαίρεση, ^, √, π, σιωπηρό πολλαπλασιασμό,
+   sqrt, ln, log, exp, sin, cos, tan (σε μοίρες), μεταβλητές (και ελληνικά γράμματα) */
+let DOTDEC = false;
+function tokenize(src) {
+  const s = String(src).replace(/·|×/g, '*').replace(/÷/g, '/').replace(/−|–/g, '-').replace(/²/g, '^2').replace(/³/g, '^3');
+  const T = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (/[0-9]/.test(c) || ((c === ',' || c === '.') && /[0-9]/.test(s[i + 1] || ''))) {
+      let j = i; while (j < s.length && /[0-9.,]/.test(s[j])) j++;
+      let raw = s.slice(i, j);
+      if (/^\d{1,3}(\.\d{3}){2,}$/.test(raw) || (!DOTDEC && /^\d{1,3}\.\d{3}$/.test(raw))) raw = raw.replace(/\./g, '');
+      else if (/^\d{1,3}(\.\d{3})+,\d+$/.test(raw)) raw = raw.replace(/\./g, '').replace(',', '.');
+      else raw = raw.replace(',', '.');
+      if ((raw.match(/\./g) || []).length > 1) throw new Error('Δεν καταλαβαίνω τον αριθμό «' + s.slice(i, j) + '».');
+      T.push({ t: 'n', v: parseFloat(raw) }); i = j; continue;
+    }
+    if (/[a-zA-Zα-ωΑ-Ωά-ώΆ-Ώ_]/.test(c)) {
+      let j = i; while (j < s.length && /[a-zA-Zα-ωΑ-Ωά-ώΆ-Ώ_0-9]/.test(s[j])) j++;
+      T.push({ t: 'id', v: s.slice(i, j) }); i = j; continue;
+    }
+    if (c === '√') { T.push({ t: 'id', v: 'sqrt' }); i++; continue; }
+    if (c === 'π') { T.push({ t: 'n', v: Math.PI }); i++; continue; }
+    if ('+-*/:^()'.includes(c)) { T.push({ t: 'op', v: c === ':' ? '/' : c }); i++; continue; }
+    if (c === '%') { T.push({ t: 'op', v: '%' }); i++; continue; }
+    throw new Error('Δεν καταλαβαίνω το σύμβολο «' + c + '».');
+  }
+  return T;
+}
+const FUN = { sqrt: Math.sqrt, ln: Math.log, log: x => Math.log10(x), exp: Math.exp, abs: Math.abs,
+  sin: x => Math.sin(x * Math.PI / 180), cos: x => Math.cos(x * Math.PI / 180), tan: x => Math.tan(x * Math.PI / 180), ριζα: Math.sqrt, ρίζα: Math.sqrt };
+function compile(src) {
+  const T = tokenize(src); let p = 0;
+  const peek = () => T[p], next = () => T[p++];
+  const startsAtom = t => t && (t.t === 'n' || t.t === 'id' || (t.t === 'op' && t.v === '('));
+  function nud(t) {
+    if (!t) throw new Error('Η έκφραση τελειώνει απότομα.');
+    if (t.t === 'n') return () => t.v;
+    if (t.t === 'id') {
+      const nm = t.v;
+      if (FUN[nm] && peek() && (peek().v === '(' || startsAtom(peek()))) { const a = expr(70); return env => FUN[nm](a(env)); }
+      if (nm === 'pi' || nm === 'π') return () => Math.PI;
+      return env => { if (!env || !(nm in env)) throw new Error('Άγνωστο σύμβολο «' + nm + '».'); return env[nm]; };
+    }
+    if (t.v === '(') { const a = expr(0); if (!peek() || peek().v !== ')') throw new Error('Λείπει μια παρένθεση «)».'); next(); return a; }
+    if (t.v === '-') { const a = expr(60); return env => -a(env); }
+    if (t.v === '+') return expr(60);
+    throw new Error('Περίεργη αρχή στην έκφραση.');
+  }
+  const BP = { '+': 10, '-': 10, '*': 20, '/': 20, '^': 50, '%': 80 };
+  function expr(rbp) {
+    let left = nud(next());
+    for (;;) {
+      const t = peek(); if (!t) break;
+      if (t.t === 'op' && t.v === '%') { if (BP['%'] <= rbp) break; next(); const l = left; left = env => l(env) / 100; continue; }
+      if (t.t === 'op' && BP[t.v] && t.v !== '(') {
+        const bp = BP[t.v]; if (bp <= rbp) break; next();
+        const l = left, r = expr(t.v === '^' ? bp - 1 : bp), o = t.v;
+        left = o === '+' ? env => l(env) + r(env) : o === '-' ? env => l(env) - r(env) : o === '*' ? env => l(env) * r(env) : o === '/' ? env => l(env) / r(env) : env => Math.pow(l(env), r(env));
+        continue;
+      }
+      if (startsAtom(t)) { if (20 <= rbp) break; const l = left, r = expr(20); left = env => l(env) * r(env); continue; }
+      break;
+    }
+    return left;
+  }
+  const f = expr(0); if (p < T.length) throw new Error('Κάτι περισσεύει στο τέλος της έκφρασης.');
+  return f;
+}
+const UNITS = ['cm²', 'cm2', 'm²', 'm2', 'cm', 'mm', 'km', 'm', 'εκ', 'μ', 'μοίρες', 'μοιρες', '°', 'τετράγωνα', 'τετραγωνα', 'χρόνια', 'χρονια', 'κουκκίδες', 'ψηφίδες', 'φορές', 'φορες', 'πέταλα', 'πεταλα', 'pixels', 'pixel'];
+function evalNum(src, unit, dd) { DOTDEC = !!dd; try { return evalNum0(src, unit); } finally { DOTDEC = false; } }
+/* όλες οι πιθανές αναγνώσεις: το «1.618» μπορεί να είναι 1,618 ή 1618 */
+function evalCands(src, unit) { const a = evalNum(src, unit); let b = a; try { b = evalNum(src, unit, true); } catch (e) {} return a === b ? [a] : [a, b]; }
+function evalNum0(src, unit) {
+  let s = String(src).trim();
+  if (!s) throw new Error('Γράψε πρώτα μια απάντηση.');
+  const us = UNITS.concat(unit ? [unit] : []).sort((a, b) => b.length - a.length);
+  for (const u of us) { if (s.toLowerCase().endsWith(u.toLowerCase()) && s.length > u.length) { s = s.slice(0, -u.length).trim(); break; } }
+  const v = compile(s)();
+  if (!isFinite(v)) throw new Error('Η έκφραση δεν δίνει αριθμό.');
+  return v;
+}
+function numOk(v, it) {
+  const a = typeof it.a === 'number' ? it.a : compile(String(it.a))();
+  const tol = it.tol != null ? it.tol : Math.max(1e-9, Math.abs(a) * 1e-6);
+  return Math.abs(v - a) <= tol + 1e-12;
+}
+/* ======================= ΣΧΗΜΑΤΑ (δικά μας σχηματικά σχέδια) ======================= */
+const SV = (w, h, inner, mw) => `<svg class="fig" viewBox="0 0 ${w} ${h}" style="max-width:${mw || w}px" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const TX = (x, y, t, o = '') => `<text x="${x}" y="${y}" ${o}>${t}</text>`;
+const FIG = {};
+const FIGN = {};
+
+FIGN.tally = 'Οστό με χαρακιές';
+FIG.tally = (g = [5, 5, 5, 4]) => { let x = 52, m = '';
+  g.forEach(n => { for (let i = 0; i < n; i++) { m += `<line x1="${x}" y1="52" x2="${x - 3}" y2="96" stroke="#5b3a1e" stroke-width="3.2" stroke-linecap="round"/>`; x += 11; } x += 20; });
+  return SV(Math.max(460, x + 40), 120, `<g transform="translate(0 -14)"><path d="M30 74c0-30 26-34 40-30 C140 40 ${x - 60} 40 ${x - 10} 44 c18-6 40 4 40 30s-22 36-40 30 C${x - 60} 108 140 108 70 104 c-14 4-40 0-40-30z" fill="#efe2c4" stroke="#b79c6a" stroke-width="2"/>${m}</g>`, 460); };
+
+FIGN.bull = 'Ταύρος σε σπηλιά (σχέδιο)';
+FIG.bull = () => SV(460, 230, `<rect width="460" height="230" rx="16" fill="#e9d3b0"/><path d="M70 120c20-40 90-50 170-45 50 3 90 10 120 30 20 14 30 20 50 18 10 18-6 34-26 30-10 22-30 30-50 28l-6 46h-14l-4-40c-40 8-90 8-130 0l-8 42h-14l-2-46c-20-6-40-20-50-34-14-2-30-8-36-29z" fill="#5a2e12" opacity=".88"/>
+ <path d="M372 108c10-30 30-40 50-36-16 6-30 18-36 38zM360 104c-4-26 6-44 24-52-8 14-14 30-12 50z" fill="#2a160a"/>
+ <circle cx="384" cy="124" r="3" fill="#e9d3b0"/>
+ <line x1="60" y1="210" x2="160" y2="210" stroke="#222" stroke-width="3"/><line x1="60" y1="203" x2="60" y2="217" stroke="#222" stroke-width="3"/><line x1="160" y1="203" x2="160" y2="217" stroke="#222" stroke-width="3"/>${TX(110, 200, '10 cm', 'text-anchor="middle" font-size="15" font-weight="700"')}`, 460);
+
+FIGN.egypt = 'Ο αιγυπτιακός κάνναβος των 18 τετραγώνων';
+FIG.egypt = () => { const c = 13, X = 60, Y = 12, R = 19, C = 9; let g = '';
+  for (let i = 0; i <= R; i++) g += `<line x1="${X}" y1="${Y + i * c}" x2="${X + C * c}" y2="${Y + i * c}" stroke="#c99b5b" stroke-width="${i === R - 6 ? 2.4 : .8}"/>`;
+  for (let j = 0; j <= C; j++) g += `<line x1="${X + j * c}" y1="${Y}" x2="${X + j * c}" y2="${Y + R * c}" stroke="#c99b5b" stroke-width=".8"/>`;
+  const yb = Y + R * c, L = k => yb - k * c, cx = X + 4.5 * c;
+  const fig = `<path d="M${cx - 18} ${L(0)}l6-${c * 6}l2-${c * 3}h20l2 ${c * 3}l6 ${c * 6}h-12l-4-${c * 6}l-2-${c * 2}l-2 ${c * 2}l-4 ${c * 6}z" fill="#b5532a"/>
+   <path d="M${cx - 16} ${L(9)}h32l4 ${-c * 7}h-40z" fill="#e8c9a0" stroke="#7a3a1a"/><path d="M${cx - 20} ${L(16)}l-10 ${c * 4}l4 0l8-${c * 3}zM${cx + 20} ${L(16)}l10 ${c * 4}l-4 0l-8-${c * 3}z" fill="#b5532a"/>
+   <rect x="${cx - 4}" y="${L(16.8)}" width="8" height="${c * .8}" fill="#b5532a"/><ellipse cx="${cx}" cy="${L(17.7)}" rx="11" ry="${c * 1.1}" fill="#b5532a"/><path d="M${cx - 12} ${L(18)}q12-${c * 1.6} 24 0z" fill="#1a1a1a"/>`;
+  const lab = [[0, 'πέλματα'], [6, 'γόνατα'], [9, ''], [12, 'αγκώνες'], [16, 'ώμοι'], [18, 'μαλλιά']].map(([k, t]) => TX(X - 6, L(k) + 4, k, 'text-anchor="end" font-size="11" font-weight="700" fill="#7a3a1a"') + (t ? TX(X + C * c + 6, L(k) + 4, t, 'font-size="11" fill="#7a3a1a"') : '')).join('');
+  return SV(260, Y + R * c + 16, `<rect width="260" height="${Y + R * c + 16}" fill="#f6ead2" rx="10"/>${g}${fig}${lab}`, 260); };
+
+FIGN.udjat = 'Το μάτι του Ώρου με τα κλάσματα';
+FIG.udjat = () => SV(460, 250, `<rect width="460" height="250" rx="14" fill="#f4e7c8"/>
+ <path d="M110 70q120-40 250 0" fill="none" stroke="#1d3a5c" stroke-width="12" stroke-linecap="round"/>
+ <path d="M120 120q110-70 230 0q-110 50-230 0z" fill="#fff" stroke="#1d3a5c" stroke-width="7"/>
+ <circle cx="235" cy="115" r="26" fill="#1d3a5c"/>
+ <path d="M120 120q-18 6-26 0" fill="none" stroke="#1d3a5c" stroke-width="8" stroke-linecap="round"/>
+ <path d="M200 150q-6 40-30 56q-20 12-34-4q-10-16 6-26q14-6 20 6" fill="none" stroke="#1d3a5c" stroke-width="8" stroke-linecap="round"/>
+ <path d="M250 148l40 70" stroke="#1d3a5c" stroke-width="9" stroke-linecap="round"/>
+ <g font-size="16" font-weight="700" fill="#b5532a">${TX(366, 118, '1/2')}${TX(266, 106, '1/4')}${TX(318, 44, '1/8')}${TX(30, 108, '1/16')}${TX(112, 236, '1/32')}${TX(296, 230, '1/64')}</g>
+ <g font-size="11.5" fill="#555">${TX(366, 134, 'δεξί μέρος')}${TX(266, 120, 'κόρη')}${TX(318, 58, 'φρύδι')}${TX(30, 124, 'αριστερό μέρος')}${TX(112, 250, 'σπείρα')}${TX(296, 246, 'δάκρυ')}</g>`, 460);
+
+const MEANDER = ['#####.', '#...#.', '#.###.', '#.#...', '#.####'];
+FIGN.amphora = 'Γεωμετρικός αμφορέας με μαίανδρο';
+FIG.amphora = () => { const u = 6; let m = '';
+  for (let p = 0; p < 6; p++) MEANDER.forEach((r, i) => [...r].forEach((ch, j) => { if (ch === '#') m += `<rect x="${118 + (p * 6 + j) * u}" y="${150 + i * u}" width="${u}" height="${u}"/>`; }));
+  return SV(460, 330, `<rect width="460" height="330" rx="14" fill="#f3ece0"/><path d="M200 20h60v24c50 10 80 50 80 110 0 70-40 120-70 140h-80c-30-20-70-70-70-140 0-60 30-100 80-110z" fill="#d9824a" stroke="#7a3a1a" stroke-width="3"/>
+  <path d="M200 44c-40 6-56 26-58 50M260 44c40 6 56 26 58 50" fill="none" stroke="#7a3a1a" stroke-width="7"/>
+  <g fill="#2a160a">${m}<rect x="132" y="128" width="196" height="6"/><rect x="128" y="188" width="204" height="6"/><rect x="140" y="214" width="180" height="4"/><rect x="150" y="240" width="160" height="4"/>
+  ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${160 + i * 20} 222l8 12l8-12z"/>`).join('')}</g>`, 420); };
+
+FIGN.dory = 'Ο κανόνας των 7 κεφαλιών';
+FIG.dory = () => { let b = ''; for (let i = 0; i < 7; i++) b += `<rect x="40" y="${16 + i * 38}" width="34" height="38" fill="${i % 2 ? '#f0e2c6' : '#e3cfa6'}" stroke="#a5814a"/>${TX(57, 40 + i * 38, i + 1, 'text-anchor="middle" font-size="14" font-weight="700" fill="#7a3a1a"')}`;
+  return SV(300, 300, `<rect width="300" height="300" rx="14" fill="#faf4e8"/>${b}
+  <g fill="#ece6da" stroke="#8b8478" stroke-width="2"><ellipse cx="170" cy="35" rx="15" ry="19"/><path d="M152 56h36l10 70-6 34h-44l-6-34z"/><path d="M152 60l-22 60 8 4 22-50M188 60l18 66-8 4-20-56"/><path d="M152 160l-6 120h14l10-110zM188 160l8 120h-14l-12-110z"/></g>
+  <line x1="230" y1="16" x2="230" y2="282" stroke="#7a3a1a" stroke-width="2"/>${TX(238, 152, 'ύψος', 'font-size="13" fill="#7a3a1a"')}`, 300); };
+
+FIGN.segment = 'Ευθύγραμμο τμήμα ΑΒ';
+FIGN.parthenon = 'Πρόσοψη ναού με διαστάσεις';
+FIG.parthenon = () => { let c = ''; for (let i = 0; i < 8; i++) c += `<rect x="${62 + i * 46}" y="120" width="22" height="120" fill="#efe9dc" stroke="#9a907c"/>`;
+  return SV(460, 300, `<rect width="460" height="300" rx="14" fill="#eaf1f6"/><path d="M40 118l190-64 190 64z" fill="#f4efe4" stroke="#9a907c" stroke-width="2"/><rect x="40" y="104" width="380" height="16" fill="#e7dfcd" stroke="#9a907c"/>${c}
+  <rect x="34" y="240" width="392" height="10" fill="#ded4bf" stroke="#9a907c"/><rect x="28" y="250" width="404" height="10" fill="#d3c8b0" stroke="#9a907c"/>
+  <g stroke="#b5532a" stroke-width="2"><line x1="40" y1="276" x2="420" y2="276"/><line x1="440" y1="54" x2="440" y2="250"/></g>${TX(230, 292, 'πλάτος ≈ 30,9 m', 'text-anchor="middle" font-size="14" font-weight="700" fill="#b5532a"')}${TX(448, 160, '≈ 13,7 m', 'font-size="13" font-weight="700" fill="#b5532a" writing-mode="tb"')}`, 460); };
+
+FIGN.tess = 'Ψηφιδωτό με ψηφίδες';
+FIG.tess = () => { let t = ''; const col = ['#c9a36a', '#e6d5b0', '#9b4a24', '#f2ead8'];
+  for (let i = 0; i < 12; i++) for (let j = 0; j < 18; j++) { const d = Math.hypot(i - 5.5, j - 8.5); const k = d < 2.5 ? 2 : d < 4.2 ? 0 : (i + j) % 2 ? 1 : 3; t += `<rect x="${20 + j * 23 + ((i * 7 + j * 3) % 3) - 1}" y="${20 + i * 23 + ((i * 3 + j * 5) % 3) - 1}" width="20" height="20" rx="3" fill="${col[k]}"/>`; }
+  return SV(460, 316, `<rect width="460" height="316" rx="14" fill="#8d7a5c"/>${t}`, 460); };
+
+FIGN.star8 = 'Οκτάκτινο αστέρι';
+FIG.star8 = () => { const P = (r, a) => [230 + r * Math.cos(a), 150 + r * Math.sin(a)]; let s = '';
+  for (let k = 0; k < 2; k++) { const pts = [0, 1, 2, 3].map(i => P(110, Math.PI / 4 * k + Math.PI / 2 * i)); s += `<polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="${k ? '#1d5e8c' : '#c9a227'}" opacity=".9"/>`; }
+  s += `<circle cx="230" cy="150" r="34" fill="#f4efe4" stroke="#1d3a5c" stroke-width="3"/><circle cx="230" cy="150" r="10" fill="#9b4a24"/>`;
+  return SV(460, 300, `<rect width="460" height="300" rx="14" fill="#f4efe4"/>${s}`, 400); };
+
+FIGN.byz = 'Τραπέζι σε αντίστροφη προοπτική';
+FIGN.polys = 'Κανονικά πολύγωνα';
+FIG.polys = () => { const sh = [[3, '#c0392b'], [4, '#1d5e8c'], [5, '#7a3db8'], [6, '#1f8a4c'], [8, '#c9a227']]; let s = '';
+  sh.forEach(([n, c], i) => { const cx = 50 + i * 90, cy = 70, r = 36; const p = []; for (let k = 0; k < n; k++) { const a = -Math.PI / 2 + Math.PI * 2 * k / n + (n === 4 || n === 8 ? Math.PI / n : 0); p.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); }
+    s += `<polygon points="${p.join(' ')}" fill="${c}" opacity=".85"/>` + TX(cx, 132, ['τρίγωνο', 'τετράγωνο', 'πεντάγωνο', 'εξάγωνο', 'οκτάγωνο'][i], 'text-anchor="middle" font-size="13"'); });
+  return SV(460, 150, `<rect width="460" height="150" rx="14" fill="#fbf7ef"/>${s}`, 460); };
+
+FIGN.wall = 'Μοτίβο ταπετσαρίας';
+FIG.wall = () => { let s = ''; for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) { const x = 20 + j * 70, y = 14 + i * 70;
+    s += `<rect x="${x}" y="${y}" width="70" height="70" fill="${(i + j) % 2 ? '#f2e6cc' : '#efe0bf'}"/><path d="M${x + 35} ${y + 6}L${x + 46} ${y + 24}L${x + 64} ${y + 35}L${x + 46} ${y + 46}L${x + 35} ${y + 64}L${x + 24} ${y + 46}L${x + 6} ${y + 35}L${x + 24} ${y + 24}z" fill="#1d5e8c"/><circle cx="${x + 35}" cy="${y + 35}" r="8" fill="#c9a227"/>`; }
+  return SV(460, 310, `<rect width="460" height="310" rx="14" fill="#7b5a34"/>${s}`, 460); };
+
+FIGN.vitr = 'Κύκλος, τετράγωνο και άνθρωπος';
+FIG.vitr = () => SV(320, 320, `<rect width="320" height="320" rx="14" fill="#f3e9d2"/><g fill="none" stroke="#6b4a2a" stroke-width="2.4"><rect x="62" y="70" width="200" height="200"/><circle cx="162" cy="160" r="118"/>
+ <circle cx="162" cy="92" r="18"/><line x1="162" y1="110" x2="162" y2="200"/><line x1="62" y1="132" x2="262" y2="132"/><line x1="162" y1="200" x2="122" y2="270"/><line x1="162" y1="200" x2="202" y2="270"/>
+ <line x1="162" y1="132" x2="70" y2="96" stroke-dasharray="4 4"/><line x1="162" y1="132" x2="254" y2="96" stroke-dasharray="4 4"/></g>
+ <g stroke="#b5532a" stroke-width="2"><line x1="62" y1="292" x2="262" y2="292"/><line x1="286" y1="70" x2="286" y2="270"/></g>${TX(162, 310, 'άνοιγμα χεριών', 'text-anchor="middle" font-size="12" fill="#b5532a"')}${TX(294, 175, 'ύψος', 'font-size="12" fill="#b5532a"')}`, 320);
+
+FIGN.durer = 'Το μαγικό τετράγωνο του 1514';
+const DURER = [[16, 3, 2, 13], [5, 10, 11, 8], [9, 6, 7, 12], [4, 15, 14, 1]];
+FIG.durer = () => { let s = ''; DURER.forEach((r, i) => r.forEach((v, j) => { s += `<rect x="${110 + j * 60}" y="${20 + i * 60}" width="60" height="60" fill="${i === 3 && (j === 1 || j === 2) ? '#f6dcb4' : '#fbf6ec'}" stroke="#6b4a2a" stroke-width="2"/>` + TX(140 + j * 60, 60 + i * 60, v, 'text-anchor="middle" font-size="24" font-weight="700" font-family="Georgia,serif" fill="#3a2410"'); }));
+  return SV(460, 270, `<rect width="460" height="270" rx="14" fill="#efe4cf"/>${s}`, 420); };
+
+FIGN.seurat = 'Κουκκίδες χρώματος';
+FIG.seurat = () => { let s = '', k = 1; for (let i = 0; i < 14; i++) for (let j = 0; j < 26; j++) { k = (k * 16807) % 2147483647; const r = k / 2147483647;
+  const sky = i < 6, col = sky ? (r < .55 ? '#4f8fd8' : r < .8 ? '#f6f1d0' : '#9fc4ea') : (r < .5 ? '#2f9e44' : r < .8 ? '#f2d340' : '#1f6fd1'); s += `<circle cx="${16 + j * 17 + (i % 2) * 8}" cy="${14 + i * 17}" r="6.5" fill="${col}"/>`; }
+  return SV(460, 252, `<rect width="460" height="252" rx="14" fill="#fff"/>${s}`, 460); };
+
+FIGN.mondrian = 'Σύνθεση με ορθογώνια σε πλέγμα 10×10';
+const MOND = [{ x: 0, y: 0, w: 5, h: 4, c: '#d52b1e' }, { x: 0, y: 8, w: 3, h: 2, c: '#1d4f9c' }, { x: 8, y: 8, w: 2, h: 2, c: '#f2c80f' }, { x: 5, y: 0, w: 5, h: 4, c: '#fff' }, { x: 0, y: 4, w: 3, h: 4, c: '#fff' }, { x: 3, y: 4, w: 7, h: 4, c: '#fff' }, { x: 3, y: 8, w: 5, h: 2, c: '#fff' }];
+FIG.mondrian = () => { const u = 26, X = 100, Y = 12; let s = '';
+  MOND.forEach(r => s += `<rect x="${X + r.x * u}" y="${Y + r.y * u}" width="${r.w * u}" height="${r.h * u}" fill="${r.c}" stroke="#111" stroke-width="5"/>`);
+  for (let i = 1; i < 10; i++) s += `<line x1="${X + i * u}" y1="${Y}" x2="${X + i * u}" y2="${Y + 10 * u}" stroke="#000" stroke-opacity=".12"/><line x1="${X}" y1="${Y + i * u}" x2="${X + 10 * u}" y2="${Y + i * u}" stroke="#000" stroke-opacity=".12"/>`;
+  return SV(460, 286, `<rect width="460" height="286" rx="14" fill="#f4f1ea"/>${s}`, 420); };
+
+FIGN.escher = 'Πλακίδιο που γεννιέται από τετράγωνο';
+FIG.escher = () => { const tile = (x, y, c) => `<path d="M${x} ${y}h30c0-14 20-14 20 0h30v80h-30c0 14-20 14-20 0h-30zM${x} ${y}c-12 10-12 30 0 40c12 10 12 30 0 40" fill="${c}" stroke="#333" stroke-width="1.5" fill-rule="evenodd"/>`;
+  return SV(460, 230, `<rect width="460" height="230" rx="14" fill="#f6f3ec"/><rect x="40" y="70" width="80" height="80" fill="#cfe0f1" stroke="#1d5e8c" stroke-width="2"/><path d="M70 70c0-14 20-14 20 0" fill="#f6c86c" stroke="#b5532a" stroke-width="2"/><path d="M70 150c0-14 20-14 20 0" fill="#fff" stroke="#b5532a" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M140 110h36m-8-8l8 8l-8 8" stroke="#555" stroke-width="2.5" fill="none"/>
+  <path d="M200 70h30c0-14 20-14 20 0h30v80h-30c0-14-20-14-20 0h-30z" fill="#cfe0f1" stroke="#1d5e8c" stroke-width="2"/>
+  ${[0, 1].map(i => `<path d="M${320 + i * 0} ${40 + i * 80}h30c0-14 20-14 20 0h30v80h-30c0-14-20-14-20 0h-30z" fill="${i ? '#f6c86c' : '#cfe0f1'}" stroke="#333" stroke-width="1.5"/>`).join('')}
+  ${TX(80, 175, 'κόβω από πάνω', 'text-anchor="middle" font-size="12"')}${TX(80, 190, 'κολλώ κάτω', 'text-anchor="middle" font-size="12"')}${TX(240, 175, 'νέο πλακίδιο', 'text-anchor="middle" font-size="12"')}${TX(360, 222, 'ταιριάζουν', 'text-anchor="middle" font-size="12"')}`, 460); };
+
+FIGN.penrose = 'Το «αδύνατο τρίγωνο»';
+FIG.penrose = () => { const s3 = Math.sqrt(3) / 2, P = (a, b) => [(60 + (a + b / 2) * 52).toFixed(1), (270 - b * s3 * 52).toFixed(1)].join(',');
+  const A = [[0, 0], [6, 0], [5, 1], [1, 1], [2, 2], [1, 2]], rot = ([a, b]) => [6 - a - b, a];
+  let polys = [A]; for (let k = 0; k < 2; k++) polys.push(polys[polys.length - 1].map(rot));
+  const cols = ['#d9b382', '#a8784a', '#efd9b5'];
+  return SV(440, 290, `<rect width="440" height="290" rx="14" fill="#f8f4ec"/>${polys.map((p, i) => `<polygon points="${p.map(q => P(q[0], q[1])).join(' ')}" fill="${cols[i]}" stroke="#3a2410" stroke-width="2.5" stroke-linejoin="round"/>`).join('')}`, 380); };
+
+FIGN.koch = 'Η χιονονιφάδα του Κοχ';
+FIG.koch = (n = 2) => { let P = []; const R = 120, cx = 230, cy = 160; for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / 3; P.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+  P.push(P[0]);
+  for (let s = 0; s < n; s++) { const Q = []; for (let i = 0; i < P.length - 1; i++) { const [x1, y1] = P[i], [x2, y2] = P[i + 1], dx = (x2 - x1) / 3, dy = (y2 - y1) / 3;
+      const a = [x1 + dx, y1 + dy], b = [x1 + 2 * dx, y1 + 2 * dy], c = [a[0] + dx * .5 + dy * s3k, a[1] + dy * .5 - dx * s3k]; Q.push([x1, y1], a, c, b); } Q.push(P[P.length - 1]); P = Q; }
+  return SV(460, 310, `<rect width="460" height="310" rx="14" fill="#eef4fa"/><polygon points="${P.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="#cfe3f5" stroke="#1d5e8c" stroke-width="1.6"/>`, 420); };
+const s3k = Math.sqrt(3) / 2;
+
+FIGN.fib = 'Τετράγωνα Φιμπονάτσι και σπείρα';
+FIG.fib = () => { const F = [1, 1, 2, 3, 5, 8], u = 26; let bx = 0, by = 0, bw = 1, bh = 1; const sq = [[0, 0, 1, 'r']], D = ['r', 'u', 'l', 'd'];
+  for (let i = 1; i < F.length; i++) { const s = F[i], d = D[(i - 1) % 4]; let nx, ny;
+    if (d === 'r') { nx = bx + bw; ny = by; } if (d === 'u') { nx = bx; ny = by - s; } if (d === 'l') { nx = bx - s; ny = by; } if (d === 'd') { nx = bx; ny = by + bh; }
+    sq.push([nx, ny, s, d]); const x0 = Math.min(bx, nx), y0 = Math.min(by, ny), x1 = Math.max(bx + bw, nx + s), y1 = Math.max(by + bh, ny + s); bx = x0; by = y0; bw = x1 - x0; bh = y1 - y0; }
+  const ox = 230 - (bx + bw / 2) * u, oy = 130 - (by + bh / 2) * u, X = v => ox + v * u, Y = v => oy + v * u, cols = ['#f6dcb4', '#e8c9a0', '#d9b382', '#cfe0f1', '#b7d3a8', '#f2c9c9'];
+  // τόξο: κέντρο στη γωνία του τετραγωνιδίου που ακουμπά στο προηγούμενο κουτί
+  const arc = ([a, b, s, d]) => { const p0 = { r: [a, b + s], u: [a + s, b + s], l: [a + s, b], d: [a, b] }[d], p1 = { r: [a + s, b], u: [a, b], l: [a, b + s], d: [a + s, b + s] }[d];
+    return `<path d="M${X(p0[0])} ${Y(p0[1])}A${s * u} ${s * u} 0 0 0 ${X(p1[0])} ${Y(p1[1])}" fill="none" stroke="#7c2d12" stroke-width="2.5"/>`; };
+  const rects = sq.map(([a, b, s], i) => `<rect x="${X(a)}" y="${Y(b)}" width="${s * u}" height="${s * u}" fill="${cols[i]}" stroke="#6b4a2a" stroke-width="1.5"/>` + TX(X(a + s / 2), Y(b + s / 2) + 5, s, 'text-anchor="middle" font-size="' + (10 + s * 2) + '" fill="#6b4a2a" font-weight="700" opacity=".7"')).join('');
+  return SV(460, 260, `<rect width="460" height="260" rx="14" fill="#fbf7ef"/>${rects}${sq.map(arc).join('')}`, 420); };
+
+FIGN.lissa = 'Καμπύλη Λισαζού';
+FIG.lissa = (a = 3, b = 2, d = 90) => { let p = []; for (let i = 0; i <= 720; i++) { const t = i / 720 * 2 * Math.PI; p.push((230 + 150 * Math.sin(a * t + d * Math.PI / 180)).toFixed(1) + ',' + (150 + 120 * Math.sin(b * t)).toFixed(1)); }
+  return SV(460, 300, `<rect width="460" height="300" rx="14" fill="#10233a"/><polyline points="${p.join(' ')}" fill="none" stroke="#7fd3ff" stroke-width="2.2"/>`, 420); };
+
+FIGN.room = 'Δωμάτιο σε γραμμική προοπτική';
+FIGN.sierp = 'Το τρίγωνο του Σιερπίνσκι';
+FIGN.rose = 'Ρόδακας';
+FIGN.camera = 'Το σκοτεινό δωμάτιο';
+FIGN.anam = 'Ανάμορφωση';
+FIGN.rgb = 'Μίξη φωτός';
+FIGN.star = 'Αστεροειδές πολύγωνο';
+/* ======================= ΔΙΑΔΡΑΣΤΙΚΑ ΣΧΗΜΑΤΑ ======================= */
+/* dr: σέρνεις ένα σημείο · sl: ρυθμιστικά. draw(...)→svg, ok(...)→true/false, read(...)→κείμενο */
+const HD = (x, y) => `<circle class="hd" cx="${x}" cy="${y}" r="12" fill="#e07a1f" fill-opacity=".85" stroke="#fff" stroke-width="3"/>`;
+const WID = {
+  golden: { kind: 'dr', vb: [460, 180], p0: [300, 90], step: .38,
+    lim: p => [Math.max(41, Math.min(419, p[0])), 90],
+    draw: p => { const x = p[0], ac = (x - 40) / 38, cb = 10 - ac;
+      return `<rect width="460" height="180" rx="14" fill="#fbf7ef"/><line x1="40" y1="90" x2="420" y2="90" stroke="#3a2410" stroke-width="4"/>
+      <rect x="40" y="120" width="${x - 40}" height="14" fill="#c9a227"/><rect x="${x}" y="140" width="${420 - x}" height="14" fill="#1d5e8c"/>
+      ${[40, 420].map(v => `<circle cx="${v}" cy="90" r="5" fill="#3a2410"/>`).join('')}
+      ${TX(40, 72, 'Α', 'text-anchor="middle" font-size="18" font-weight="700"')}${TX(420, 72, 'Β', 'text-anchor="middle" font-size="18" font-weight="700"')}${TX(x, 66, 'Γ', 'text-anchor="middle" font-size="18" font-weight="700" fill="#b5532a"')}
+      ${TX(40 + (x - 40) / 2, 116, 'ΑΓ = ' + fmt(ac, 2), 'text-anchor="middle" font-size="13" font-weight="700"')}${TX(x + (420 - x) / 2, 170, 'ΓΒ = ' + fmt(cb, 2), 'text-anchor="middle" font-size="13" font-weight="700"')}${HD(x, 90)}`; },
+    read: p => { const ac = (p[0] - 40) / 38, cb = 10 - ac; return `ΑΒ = 10 · ΑΒ : ΑΓ = <b>${fmt(10 / ac, 3)}</b> · ΑΓ : ΓΒ = <b>${fmt(ac / cb, 3)}</b>`; },
+    ok: p => Math.abs((p[0] - 40) / 38 - 6.18) < .12,
+    sol: 'Το Γ μπαίνει στο ΑΓ ≈ 6,18, οπότε ΑΒ : ΑΓ ≈ ΑΓ : ΓΒ ≈ 1,618.' },
+  byz: { kind: 'dr', vb: [460, 340], p0: [400, 60], step: 2,
+    lim: p => [Math.max(10, Math.min(450, p[0])), Math.max(10, Math.min(330, p[1]))],
+    draw: (p, done) => `<rect width="460" height="340" rx="14" fill="#f3e3c3"/><rect x="0" y="0" width="460" height="70" fill="#c9a227" opacity=".5"/>
+      <path d="M140 120L320 120L280 200L180 200Z" fill="#9b4a24" stroke="#3a2410" stroke-width="3"/><rect x="185" y="200" width="10" height="70" fill="#5a2e12"/><rect x="265" y="200" width="10" height="70" fill="#5a2e12"/>
+      <ellipse cx="230" cy="150" rx="26" ry="9" fill="#f4efe4"/><circle cx="200" cy="140" r="7" fill="#c0392b"/><circle cx="262" cy="142" r="6" fill="#c9a227"/>
+      <line x1="140" y1="120" x2="${done ? 230 : 180}" y2="${done ? 300 : 200}" stroke="#1d5e8c" stroke-width="2" stroke-dasharray="6 5"/><line x1="320" y1="120" x2="${done ? 230 : 280}" y2="${done ? 300 : 200}" stroke="#1d5e8c" stroke-width="2" stroke-dasharray="6 5"/>
+      ${done ? '<circle cx="230" cy="300" r="7" fill="#1f8a4c"/>' : ''}${TX(20, 330, 'θεατής ↓', 'font-size="13" fill="#7a3a1a"')}${HD(p[0], p[1])}`,
+    read: p => `θέση σημείου: (${Math.round(p[0])}, ${Math.round(p[1])})`,
+    ok: p => Math.hypot(p[0] - 230, p[1] - 300) < 16,
+    sol: 'Οι προεκτάσεις των πλαϊνών ακμών συναντιούνται μπροστά από το τραπέζι, προς τη μεριά του θεατή (κάτω από το τραπέζι στο σχέδιο).' },
+  vp: { kind: 'dr', vb: [460, 320], p0: [60, 60], step: 2,
+    lim: p => [Math.max(10, Math.min(450, p[0])), Math.max(10, Math.min(310, p[1]))],
+    draw: (p, done) => { const V = [262, 150], seg = (x, y, t) => `<line x1="${x}" y1="${y}" x2="${x + (V[0] - x) * t}" y2="${y + (V[1] - y) * t}" stroke="#3a2410" stroke-width="2.5"/>`;
+      let tiles = ''; for (let i = 1; i < 7; i++) tiles += seg(i * 66 - 2, 320, done ? 1 : .55);
+      return `<rect width="460" height="320" rx="14" fill="#efe4cf"/><polygon points="0,320 460,320 ${V[0] + 198 * .55},${150 + 170 * .45} ${V[0] - 262 * .55 + 0},${150 + 170 * .45}" fill="#d9b382" opacity=".5"/>
+      ${seg(0, 320, done ? 1 : .55)}${seg(460, 320, done ? 1 : .55)}${seg(0, 0, done ? 1 : .5)}${seg(460, 0, done ? 1 : .5)}${tiles}
+      <rect x="60" y="90" width="40" height="120" fill="#cfe0f1" stroke="#3a2410"/><rect x="380" y="70" width="44" height="150" fill="#cfe0f1" stroke="#3a2410"/>
+      ${done ? `<line x1="0" y1="150" x2="460" y2="150" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="8 6"/><circle cx="262" cy="150" r="6" fill="#1f8a4c"/>${TX(8, 144, 'γραμμή ορίζοντα', 'font-size="12" fill="#1f8a4c" font-weight="700"')}` : ''}${HD(p[0], p[1])}`; },
+    read: p => `θέση σημείου: (${Math.round(p[0])}, ${Math.round(p[1])})`,
+    ok: p => Math.hypot(p[0] - 262, p[1] - 150) < 14,
+    sol: 'Το σημείο φυγής είναι εκεί όπου συναντιούνται οι προεκτάσεις των γραμμών του πατώματος και του ταβανιού. Από εκεί περνά η γραμμή του ορίζοντα.' },
+  star: { kind: 'sl', vb: [460, 300], sl: [{ n: 'Βήμα k', min: 1, max: 3, step: 1, v: 1 }],
+    draw: ([k]) => { const n = 8, P = i => [230 + 120 * Math.cos(-Math.PI / 2 + 2 * Math.PI * i / n), 150 + 120 * Math.sin(-Math.PI / 2 + 2 * Math.PI * i / n)]; let s = '';
+      const g = gcd(n, k), cols = ['#1d5e8c', '#c0392b', '#1f8a4c', '#7a3db8'];
+      for (let c = 0; c < g; c++) { const pts = []; let i = c; do { pts.push(P(i)); i = (i + k) % n; } while (i !== c); s += `<polygon points="${pts.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${cols[c]}" fill-opacity=".18" stroke="${cols[c]}" stroke-width="3"/>`; }
+      for (let i = 0; i < n; i++) { const [x, y] = P(i); s += `<circle cx="${x}" cy="${y}" r="6" fill="#3a2410"/>`; }
+      return `<rect width="460" height="300" rx="14" fill="#f4efe4"/><circle cx="230" cy="150" r="120" fill="none" stroke="#c9b99a" stroke-dasharray="4 4"/>${s}`; },
+    read: ([k]) => `{8/${k}} · ΜΚΔ(8, ${k}) = ${gcd(8, k)} · ${gcd(8, k) === 1 ? 'μία κλειστή γραμμή' : gcd(8, k) + ' χωριστά σχήματα'}`,
+    ok: ([k]) => k === 3, sol: 'k = 3: το {8/3} κλείνει με μία γραμμή, γιατί ΜΚΔ(8, 3) = 1. Με k = 2 βγαίνουν δύο τετράγωνα.' },
+  anam: { kind: 'sl', vb: [460, 240], sl: [{ n: 'Στρίμωγμα s', min: .1, max: 1, step: .01, v: 1 }],
+    draw: ([s]) => { const w = 5 * 70 * s, cx = 230;
+      return `<rect width="460" height="240" rx="14" fill="#2b2a28"/><g transform="translate(${cx} 120) scale(${(w / 70).toFixed(3)} 1)"><ellipse cx="0" cy="0" rx="35" ry="35" fill="#e9e1cf"/><ellipse cx="-12" cy="-6" rx="8" ry="10" fill="#2b2a28"/><ellipse cx="12" cy="-6" rx="8" ry="10" fill="#2b2a28"/><path d="M-4 10h8l-4 8z" fill="#2b2a28"/><rect x="-14" y="22" width="28" height="9" fill="#2b2a28"/></g>${TX(16, 228, 'πλάτος : ύψος = ' + fmt(5 * s, 2), 'font-size="13" fill="#e9e1cf"')}`; },
+    read: ([s]) => `το σχέδιο είναι ${fmt(5 * s, 2)} φορές πλατύτερο απ' όσο ψηλό`,
+    ok: ([s]) => Math.abs(5 * s - 1) <= .06, sol: 's ≈ 0,2, δηλαδή το πλάτος γίνεται το 1/5: πλάτος : ύψος = 1 και η νεκροκεφαλή φαίνεται στρογγυλή.' },
+  camera: { kind: 'sl', vb: [460, 260], sl: [{ n: 'Απόσταση οθόνης d (m)', min: .1, max: 1, step: .05, v: .2 }],
+    draw: ([d]) => { const sx = 300 + d * 140, h = 0.2 * d, hp = h * 400;
+      return `<rect width="460" height="260" rx="14" fill="#eaf2e6"/><rect x="40" y="70" width="10" height="110" fill="#6b4a2a"/><circle cx="45" cy="70" r="34" fill="#2f9e44"/>
+      <rect x="290" y="40" width="${sx - 290 + 20}" height="180" fill="#3a3530"/><rect x="${sx}" y="40" width="6" height="180" fill="#f4efe4"/>
+      <line x1="45" y1="36" x2="${sx}" y2="${130 + hp / 2}" stroke="#c9a227" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="45" y1="180" x2="${sx}" y2="${130 - hp / 2}" stroke="#c9a227" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <circle cx="290" cy="130" r="3.5" fill="#fff"/><rect x="${sx - 1}" y="${130 - hp / 2}" width="4" height="${hp}" fill="#2f9e44"/>
+      ${TX(20, 250, 'δέντρο 2 m · απόσταση από την τρύπα 10 m', 'font-size="12"')}${TX(300, 30, 'd = ' + fmt(d, 2) + ' m', 'font-size="13" font-weight="700"')}`; },
+    read: ([d]) => `ύψος ειδώλου = 2 · ${fmt(d, 2)} / 10 = <b>${fmt(0.2 * d * 100, 1)} cm</b> (ανάποδα)`,
+    ok: ([d]) => Math.abs(d - .5) < 1e-6, sol: 'd = 0,5 m: το είδωλο έχει ύψος 2 · 0,5 / 10 = 0,1 m = 10 cm.' },
+  rgb: { kind: 'sl', vb: [460, 170], sl: [{ n: 'R (κόκκινο)', min: 0, max: 255, step: 5, v: 120 }, { n: 'G (πράσινο)', min: 0, max: 255, step: 5, v: 120 }, { n: 'B (μπλε)', min: 0, max: 255, step: 5, v: 120 }], T: [230, 180, 40],
+    draw: v => `<rect width="460" height="170" rx="14" fill="#fff"/><rect x="30" y="24" width="180" height="120" rx="12" fill="rgb(230,180,40)"/><rect x="250" y="24" width="180" height="120" rx="12" fill="rgb(${v.join(',')})" stroke="#ccc"/>${TX(120, 162, 'το χρώμα του πίνακα', 'text-anchor="middle" font-size="12"')}${TX(340, 162, 'το δικό σου μείγμα', 'text-anchor="middle" font-size="12"')}`,
+    read: v => `(${v.join(', ')})`,
+    ok: v => v.every((x, i) => Math.abs(x - [230, 180, 40][i]) <= 20), sol: 'Περίπου R = 230, G = 180, B = 40: πολύ κόκκινο, αρκετό πράσινο, ελάχιστο μπλε.' },
+  sierp: { kind: 'sl', vb: [460, 330], sl: [{ n: 'Επίπεδο n', min: 0, max: 6, step: 1, v: 0 }],
+    draw: ([n]) => { let T = [[[230, 20], [30, 310], [430, 310]]];
+      for (let i = 0; i < n; i++) { const N = []; T.forEach(([a, b, c]) => { const m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], ab = m(a, b), bc = m(b, c), ca = m(c, a); N.push([a, ab, ca], [ab, b, bc], [ca, bc, c]); }); T = N; }
+      return `<rect width="460" height="330" rx="14" fill="#fbf7ef"/>${T.map(t => `<polygon points="${t.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="#7c2d12"/>`).join('')}${TX(14, 26, T.length + (T.length === 1 ? ' τρίγωνο' : ' τρίγωνα'), 'font-size="14" font-weight="700"')}`; },
+    read: ([n]) => `επίπεδο ${n}: ${3 ** n} μαύρα τρίγωνα`,
+    ok: ([n]) => n === 3, sol: 'n = 3, γιατί 3³ = 27.' },
+  rose: { kind: 'sl', vb: [460, 320], sl: [{ n: 'k', min: 1, max: 9, step: 1, v: 2 }],
+    draw: ([k]) => { let p = []; for (let i = 0; i <= 1440; i++) { const t = i / 1440 * 2 * Math.PI, r = 140 * Math.cos(k * t); p.push((230 + r * Math.cos(t)).toFixed(1) + ',' + (160 + r * Math.sin(t)).toFixed(1)); }
+      return `<rect width="460" height="320" rx="14" fill="#fff6f2"/><polyline points="${p.join(' ')}" fill="#e7a0a8" fill-opacity=".35" stroke="#a3243b" stroke-width="2"/>`; },
+    read: ([k]) => `r = cos(${k}θ)`,
+    ok: ([k]) => k === 5, sol: 'k = 5. Με περιττό k ο ρόδακας έχει k πέταλα, με άρτιο k έχει 2k.' }
+};
+/* ======================= ΠΕΡΙΕΧΟΜΕΝΟ ======================= */
+const LVN = { D: 'Δημοτικό', G: 'Γυμνάσιο', L: 'Λύκειο' };
+const ST = [
+  { id: 's1', sh: 'Προϊστορία', ic: '🦬', n: 'Προϊστορία', yr: 'π. 75.000 – 10.000 π.Χ.', x: 0,
+    intro: 'Πριν από τα γράμματα υπήρχαν οι χαρακιές. Σε ένα κομμάτι ώχρας από τη σπηλιά Μπλόμπος της Νότιας Αφρικής, κάποιος χάραξε πριν από περίπου 75.000 χρόνια ένα δίχτυ από γραμμές. Πολύ αργότερα, στο Λασκώ της Γαλλίας, άνθρωποι με φακούς από λίπος ζωγράφισαν ταύρους, άλογα και ελάφια στους τοίχους. Τέχνη και μέτρημα ξεκινούν μαζί: επανάληψη, ομάδες, μοτίβα.' },
+  { id: 's2', sh: 'Αίγυπτος', ic: '🔺', n: 'Αρχαία Αίγυπτος', yr: 'π. 3000 – 30 π.Χ.', x: 1,
+    intro: 'Οι Αιγύπτιοι ζωγράφοι δεν ζωγράφιζαν «με το μάτι». Πρώτα χάραζαν στον τοίχο ένα πλέγμα από τετράγωνα, τον κάνναβο, και μετά τοποθετούσαν κάθε μέλος του σώματος σε συγκεκριμένη γραμμή. Έτσι μια μορφή μπορούσε να αντιγραφεί σε κάθε μέγεθος, από έναν πάπυρο ως έναν τοίχο ναού. Την ίδια εποχή ο γραφέας Αχμές αντέγραφε στον πάπυρο Ριντ προβλήματα με κλάσματα και εμβαδά.' },
+  { id: 's3', sh: 'Αρχαία Ελλάδα', ic: '🏺', n: 'Αρχαία Ελλάδα', yr: 'π. 900 – 100 π.Χ.', x: 2,
+    intro: 'Στα γεωμετρικά αγγεία της Αθήνας ο μαίανδρος τρέχει γύρω γύρω σαν ατελείωτη γραμμή. Λίγους αιώνες μετά, ο γλύπτης Πολύκλειτος γράφει ένα βιβλίο, τον «Κανόνα», για τις σωστές αναλογίες του σώματος, και ο Ευκλείδης ορίζει στα «Στοιχεία» τον άκρο και μέσο λόγο, που σήμερα λέμε χρυσή τομή. Η Ελλάδα δίνει στην τέχνη μια ιδέα που κρατά ως σήμερα: η ομορφιά έχει μέτρο.' },
+  { id: 's4', sh: 'Ψηφιδωτά', ic: '🧩', n: 'Ψηφιδωτά: Πέλλα, Ρώμη, Βυζάντιο', yr: '4ος αι. π.Χ. – 1453', x: 3,
+    intro: 'Στην Πέλλα, την πρωτεύουσα των Μακεδόνων, τα δάπεδα στρώθηκαν με βότσαλα που σχηματίζουν κυνήγια. Οι Ρωμαίοι πέρασαν στις κομμένες ψηφίδες και γέμισαν τις αυλές τους με γεωμετρικά σχέδια. Στο Βυζάντιο το ψηφιδωτό ανέβηκε στους τοίχους και στους τρούλους, και οι αγιογράφοι βρήκαν έναν δικό τους τρόπο να δείχνουν τον χώρο: την αντίστροφη προοπτική.' },
+  { id: 's5', sh: 'Αλάμπρα', ic: '✴️', n: 'Η Αλάμπρα', yr: '13ος – 14ος αι.', x: 4,
+    intro: 'Στη Γρανάδα της Ισπανίας, οι τοίχοι του παλατιού της Αλάμπρα είναι σκεπασμένοι με πλακάκια που επαναλαμβάνονται χωρίς κενό και χωρίς τέλος. Αστέρια με οκτώ, δέκα ή δώδεκα ακτίνες, φτιαγμένα μόνο με κανόνα και διαβήτη. Αιώνες αργότερα οι μαθηματικοί απέδειξαν ότι τέτοια μοτίβα έχουν ακριβώς 17 είδη συμμετρίας. Οι τεχνίτες της Αλάμπρα είχαν ήδη δοκιμάσει πολλά από αυτά.' },
+  { id: 's6', sh: 'Αναγέννηση', ic: '🖼', n: 'Αναγέννηση', yr: '15ος – 16ος αι.', x: 5,
+    intro: 'Γύρω στο 1415, στη Φλωρεντία, ο αρχιτέκτονας Φιλίππο Μπρουνελέσκι στάθηκε μπροστά στο Βαπτιστήριο με έναν ζωγραφισμένο πίνακα και έναν καθρέφτη, και έδειξε ότι ο χώρος μπορεί να ζωγραφιστεί με κανόνες. Είκοσι χρόνια μετά, ο Αλμπέρτι έγραψε τους κανόνες σε βιβλίο. Ο Λεονάρντο μέτρησε το ανθρώπινο σώμα και ο Ντύρερ έβαλε ένα μαγικό τετράγωνο μέσα σε μια χαλκογραφία. Ζωγράφοι και μαθηματικοί ήταν συχνά οι ίδιοι άνθρωποι.' },
+  { id: 's7', sh: 'Ψευδαισθήσεις', ic: '💀', n: 'Ψευδαισθήσεις', yr: '16ος – 17ος αι.', x: 6,
+    intro: 'Όταν οι ζωγράφοι έμαθαν τους κανόνες της προοπτικής, άρχισαν να παίζουν μαζί τους. Ο Χολμπάιν έκρυψε μια παραμορφωμένη νεκροκεφαλή στον πίνακα «Οι πρέσβεις», που φαίνεται σωστά μόνο αν σταθείς στο πλάι. Άλλοι χρησιμοποίησαν το σκοτεινό δωμάτιο, μια τρύπα που ρίχνει την εικόνα του κόσμου ανάποδα στον τοίχο. Η γεωμετρία έγινε εργαλείο για να ξεγελάς το μάτι.' },
+  { id: 's8', sh: 'Ιμπρεσιονισμός', ic: '🟡', n: 'Ιμπρεσιονισμός και πουαντιγισμός', yr: '19ος αι.', x: 7,
+    intro: 'Οι ιμπρεσιονιστές βγήκαν από το εργαστήριο για να πιάσουν το φως. Ο Ζορζ Σερά πήγε πιο μακριά: ζωγράφισε με χιλιάδες μικρές κουκκίδες καθαρού χρώματος και άφησε το μάτι του θεατή να τις ανακατέψει. Την ίδια εποχή ο φυσικός Τζέιμς Κλερκ Μάξγουελ έδειξε ότι με τρία φώτα, κόκκινο, πράσινο και μπλε, φτιάχνεις σχεδόν κάθε χρώμα. Οι κουκκίδες του Σερά είναι οι προπάπποι των pixel.' },
+  { id: 's9', sh: 'Μοντέρνα τέχνη', ic: '🟥', n: 'Μοντέρνα τέχνη', yr: '20ός αι.', x: 8,
+    intro: 'Στον 20ό αιώνα η ζωγραφική άφησε το «όπως φαίνεται» και κοίταξε τα ίδια τα σχήματα. Οι κυβιστές έδειξαν ένα αντικείμενο από πολλές πλευρές μαζί. Ο Μοντριάν έφτασε σε μαύρες γραμμές και ορθογώνια σε τρία χρώματα. Ο Ολλανδός χαράκτης Έσερ γέμισε το επίπεδο με σαύρες και πουλιά που ταιριάζουν σαν παζλ, και σχεδίασε κτίρια που δεν θα μπορούσαν ποτέ να υπάρξουν.' },
+  { id: 's10', sh: 'Ψηφιακή τέχνη', ic: '🌀', n: 'Ψηφιακή και γενετική τέχνη', yr: '1960 – σήμερα', x: 9,
+    intro: 'Με τους υπολογιστές η εικόνα έγινε αριθμοί. Ένας κανόνας που επαναλαμβάνεται ξανά και ξανά φτιάχνει φράκταλ, σχήματα που μοιάζουν με τον εαυτό τους σε κάθε μεγέθυνση. Ένας τύπος με δύο ημίτονα σχεδιάζει καμπύλες που χορεύουν. Οι καλλιτέχνες σήμερα γράφουν κώδικα αντί να ανακατεύουν χρώματα, και η παλιά σπείρα του Φιμπονάτσι εμφανίζεται ξανά στις οθόνες.' }
+];
+
+const CARDS = {
+  ishango: { i: '🦴', n: 'Το οστό του Ισάνγκο', y: 'π. 20.000 χρόνια', t: 'Βρέθηκε το 1950 στις όχθες λίμνης στο σημερινό Κονγκό. Έχει τρεις στήλες με ομάδες χαρακιών. Μία στήλη δίνει 11, 13, 17 και 19, τέσσερις πρώτους αριθμούς στη σειρά. Είναι μαθηματικό; Σύμπτωση; Οι ερευνητές ακόμα το συζητούν.' },
+  lascaux: { i: '🐂', n: 'Το σπήλαιο του Λασκώ', y: 'π. 17.000 χρόνια', t: 'Το ανακάλυψαν τέσσερις έφηβοι τον Σεπτέμβριο του 1940, ψάχνοντας τον σκύλο τους. Στην «Αίθουσα των ταύρων» ο μεγαλύτερος ταύρος έχει μήκος περίπου 5 μέτρα. Σήμερα το σπήλαιο είναι κλειστό για να προστατευτεί, και οι επισκέπτες βλέπουν πιστό αντίγραφο.' },
+  kannavos: { i: '📐', n: 'Οι ζωγράφοι των τάφων', y: 'Αίγυπτος', t: 'Στους τάφους που δεν τελείωσαν ποτέ φαίνονται ακόμα οι κόκκινες γραμμές του καννάβου κάτω από τις μορφές. Ένας ζωγράφος τραβούσε το πλέγμα με τεντωμένο σπάγκο βουτηγμένο σε χρώμα. Για αιώνες η όρθια μορφή είχε 18 τετράγωνα από τα πέλματα ως τα μαλλιά.' },
+  rhind: { i: '📜', n: 'Ο πάπυρος Ριντ', y: 'π. 1550 π.Χ.', t: 'Ο γραφέας Αχμές αντέγραψε 84 προβλήματα από ένα παλιότερο βιβλίο: πώς μοιράζεις ψωμιά, πόσο είναι το εμβαδό ενός κυκλικού χωραφιού, πόσο σιτάρι χωράει μια αποθήκη. Ο πάπυρος έχει μήκος πάνω από 5 μέτρα και φυλάσσεται στο Βρετανικό Μουσείο.' },
+  horus: { i: '👁', n: 'Το μάτι του Ώρου', y: 'Αίγυπτος', t: 'Σύμβολο προστασίας σε φυλαχτά και πλοία. Το 1911 ένας αιγυπτιολόγος πρότεινε ότι τα έξι κομμάτια του σημαίνουν τα κλάσματα ½, ¼, ⅛, 1/16, 1/32 και 1/64 μιας μονάδας για το σιτάρι. Η ερμηνεία έγινε πολύ γνωστή, αλλά σήμερα πολλοί ερευνητές την αμφισβητούν.' },
+  dipylon: { i: '🏺', n: 'Ο αμφορέας του Διπύλου', y: 'π. 750 π.Χ.', t: 'Ψηλό σχεδόν 1,6 μέτρα, στεκόταν πάνω σε τάφο στον Κεραμεικό. Από πάνω ως κάτω τον τυλίγουν ζώνες με μαιάνδρους, τρίγωνα και ρόμβους, και στη μέση μια σκηνή κηδείας. Είναι στο Εθνικό Αρχαιολογικό Μουσείο.' },
+  polykleitos: { i: '🗿', n: 'Πολύκλειτος', y: '5ος αι. π.Χ.', t: 'Γλύπτης από το Άργος. Έγραψε τον «Κανόνα», ένα βιβλίο για τις αναλογίες, που χάθηκε, και έφτιαξε τον Δορυφόρο για να δείξει τους κανόνες του στην πράξη. Το χάλκινο πρωτότυπο δεν σώθηκε· το ξέρουμε από ρωμαϊκά μαρμάρινα αντίγραφα.' },
+  euclid: { i: '📏', n: 'Ευκλείδης', y: 'π. 300 π.Χ.', t: 'Δίδαξε στην Αλεξάνδρεια και έγραψε τα «Στοιχεία», 13 βιβλία που διδάσκονταν για πάνω από 2.000 χρόνια. Στο 6ο βιβλίο ορίζει πότε ένα τμήμα διαιρείται «σε άκρο και μέσο λόγο». Τη λέξη «χρυσή τομή» την έβαλαν πολύ αργότερα, τον 19ο αιώνα.' },
+  parthenon: { i: '🏛', n: 'Ο Παρθενώνας', y: '447 – 432 π.Χ.', t: 'Αρχιτέκτονες ο Ικτίνος και ο Καλλικράτης, τα γλυπτά υπό τον Φειδία. Δεν έχει σχεδόν καμία τελείως ευθεία γραμμή: οι κίονες γέρνουν ελαφρά προς τα μέσα και το δάπεδο καμπυλώνει, για να φαίνονται όλα ίσια στο μάτι.' },
+  pella: { i: '🦁', n: 'Τα ψηφιδωτά της Πέλλας', y: 'τέλη 4ου αι. π.Χ.', t: 'Φτιαγμένα από βότσαλα του ποταμού, σε φυσικά χρώματα, με λεπτές ταινίες μολύβδου για τα περιγράμματα. Στο «Κυνήγι του ελαφιού» ο τεχνίτης άφησε την υπογραφή του: «Γνώσις εποίησεν».' },
+  roman: { i: '🧱', n: 'Ρωμαϊκά δάπεδα', y: '1ος – 5ος αι.', t: 'Οι Ρωμαίοι έκοβαν ψηφίδες από πέτρα και γυαλί, σχεδόν τετράγωνες, και τις στοίβαζαν σε κονίαμα. Σε ένα δάπεδο λίγων τετραγωνικών μέτρων χωρούσαν εκατοντάδες χιλιάδες ψηφίδες. Τα γεωμετρικά σχέδια επαναλάμβαναν τετράγωνα, κύκλους και πλεξούδες.' },
+  panselinos: { i: '✨', n: 'Μανουήλ Πανσέληνος', y: 'τέλη 13ου αι.', t: 'Ο πιο φημισμένος αγιογράφος της Θεσσαλονίκης. Οι τοιχογραφίες στο Πρωτάτο των Καρυών, στο Άγιο Όρος, του αποδίδονται. Στις εικόνες της εποχής τα έπιπλα και τα κτίρια συχνά ανοίγουν προς τα πίσω αντί να μικραίνουν.' },
+  alhambra: { i: '🕌', n: 'Η Αλάμπρα', y: '13ος – 14ος αι.', t: 'Το «κόκκινο κάστρο» της Γρανάδας, παλάτι των Νασριδών. Η διακόσμηση αποφεύγει τις μορφές ανθρώπων και ζώων και στηρίζεται στη γεωμετρία, στα φυτικά σχέδια και στην καλλιγραφία. Ο Έσερ την επισκέφθηκε δύο φορές και άλλαξε τον τρόπο που δούλευε.' },
+  kepler: { i: '🔭', n: 'Γιοχάνες Κέπλερ', y: '1571 – 1630', t: 'Τον ξέρουμε για τους νόμους των πλανητών. Στο βιβλίο «Αρμονία του κόσμου» (1619) μελέτησε όμως και πώς στρώνεται το επίπεδο με κανονικά πολύγωνα, και σχεδίασε πλακοστρώσεις με τρίγωνα, τετράγωνα, εξάγωνα και οκτάγωνα μαζί.' },
+  fedorov: { i: '🔬', n: 'Εβγκράφ Φιοντόροφ', y: '1853 – 1919', t: 'Ρώσος κρυσταλλογράφος. Το 1891 απέδειξε ότι τα επίπεδα μοτίβα που επαναλαμβάνονται σε δύο διευθύνσεις έχουν ακριβώς 17 διαφορετικούς τύπους συμμετρίας. Τους ίδιους μελέτησε και ο Πόλια το 1924, σε ένα άρθρο που διάβασε ο Έσερ.' },
+  brunelleschi: { i: '⛪', n: 'Φιλίππο Μπρουνελέσκι', y: '1377 – 1446', t: 'Χρυσοχόος και αρχιτέκτονας. Έχτισε τον τρούλο του καθεδρικού της Φλωρεντίας χωρίς ξύλινο καλούπι από κάτω. Με το πείραμα του καθρέφτη μπροστά στο Βαπτιστήριο έδειξε ότι η γραμμική προοπτική δουλεύει.' },
+  alberti: { i: '📖', n: 'Λεόν Μπατίστα Αλμπέρτι', y: '1404 – 1472', t: 'Στο βιβλίο «Για τη ζωγραφική» (1435) έγραψε για πρώτη φορά βήμα βήμα πώς σχεδιάζεις ένα πάτωμα με πλακάκια σε προοπτική. Ο πίνακας, έλεγε, είναι ένα ανοιχτό παράθυρο από το οποίο κοιτάμε τον κόσμο.' },
+  leonardo: { i: '🖌', n: 'Λεονάρντο ντα Βίντσι', y: '1452 – 1519', t: 'Ζωγράφος, μηχανικός, ανατόμος. Γύρω στο 1490 σχεδίασε τον «Βιτρούβιο άνθρωπο», βασισμένος σε όσα έγραφε ο Ρωμαίος αρχιτέκτονας Βιτρούβιος για τις αναλογίες. Το σχέδιο φυλάσσεται στη Βενετία και εκτίθεται σπάνια, γιατί το φως το φθείρει.' },
+  durer: { i: '🪶', n: 'Άλμπρεχτ Ντύρερ', y: '1471 – 1528', t: 'Χαράκτης από τη Νυρεμβέργη. Ταξίδεψε στην Ιταλία για να μάθει προοπτική και έγραψε βιβλίο γεωμετρίας για ζωγράφους. Στη χαλκογραφία «Μελαγχολία Ι» (1514) έβαλε ένα μαγικό τετράγωνο 4×4 που κρύβει τη χρονιά.' },
+  holbein: { i: '🎩', n: 'Χανς Χολμπάιν ο νεότερος', y: 'π. 1497 – 1543', t: 'Ζωγράφος της αυλής του Ερρίκου Η΄ της Αγγλίας. Ο πίνακας «Οι πρέσβεις» (1533) είναι στην Εθνική Πινακοθήκη του Λονδίνου. Το παράξενο σχήμα στο κάτω μέρος γίνεται νεκροκεφαλή αν κοιτάξεις από τα δεξιά, σχεδόν παράλληλα με τον τοίχο.' },
+  vermeer: { i: '🔍', n: 'Γιοχάνες Βερμέερ', y: '1632 – 1675', t: 'Ζωγράφος από το Ντελφτ με λίγους πίνακες, γεμάτους φως. Κάποιοι ιστορικοί πιστεύουν ότι χρησιμοποίησε σκοτεινό θάλαμο για να στήσει τις συνθέσεις του. Άλλοι διαφωνούν. Αποδείξεις δεν υπάρχουν.' },
+  seurat: { i: '🎨', n: 'Ζορζ Σερά', y: '1859 – 1891', t: 'Διάβαζε βιβλία φυσικής για το χρώμα. Το «Ένα κυριακάτικο απόγευμα στο νησί της Γκραντ Ζατ» (1884–1886) έχει μέγεθος περίπου 2 × 3 μέτρα και του πήρε δύο χρόνια. Είναι στο Ινστιτούτο Τέχνης του Σικάγου.' },
+  maxwell: { i: '🌈', n: 'Τζέιμς Κλερκ Μάξγουελ', y: '1831 – 1879', t: 'Ο φυσικός του ηλεκτρομαγνητισμού. Το 1861 έδειξε την πρώτη έγχρωμη φωτογραφία: μια κορδέλα φωτογραφημένη τρεις φορές, με κόκκινο, πράσινο και μπλε φίλτρο, και ξαναφτιαγμένη με τρεις προβολείς. Έτσι δουλεύει και η οθόνη σου.' },
+  mondrian: { i: '🟦', n: 'Πιτ Μοντριάν', y: '1872 – 1944', t: 'Ξεκίνησε ζωγραφίζοντας δέντρα και ανεμόμυλους και κατέληξε σε οριζόντιες και κατακόρυφες γραμμές με κόκκινο, μπλε και κίτρινο. Τους πίνακες του τελευταίου του χρόνου, στη Νέα Υόρκη, τους ενέπνευσε η τζαζ και το πλέγμα των δρόμων.' },
+  escher: { i: '🦎', n: 'Μ. Κ. Έσερ', y: '1898 – 1972', t: 'Ολλανδός χαράκτης χωρίς σπουδές στα Μαθηματικά, που αλληλογραφούσε με μαθηματικούς. Επισκέφθηκε την Αλάμπρα το 1922 και το 1936 και αντέγραψε τα πλακάκια της στο τετράδιό του. Από τότε γέμισε το επίπεδο με ζώα που ταιριάζουν χωρίς κενά.' },
+  penrose: { i: '🔺', n: 'Ρόιτερσβερντ και Πένροουζ', y: '1934 · 1958', t: 'Ο Σουηδός καλλιτέχνης Όσκαρ Ρόιτερσβερντ σχεδίασε πρώτος ένα αδύνατο τρίγωνο από κύβους το 1934. Ο ψυχίατρος Λάιονελ Πένροουζ και ο γιος του Ρότζερ, μαθηματικός, το ξαναβρήκαν και το δημοσίευσαν το 1958. Ο Έσερ το έκανε καταρράκτη.' },
+  sierpinski: { i: '🔻', n: 'Βάτσλαβ Σιερπίνσκι', y: '1882 – 1969', t: 'Πολωνός μαθηματικός. Το τρίγωνο που φέρει το όνομά του το περιέγραψε το 1915. Παρόμοια τριγωνικά μοτίβα υπάρχουν όμως σε ψηφιδωτά δάπεδα ιταλικών εκκλησιών του 13ου αιώνα.' },
+  koch: { i: '❄️', n: 'Χέλγκε φον Κοχ', y: '1870 – 1924', t: 'Σουηδός μαθηματικός. Το 1904 περιέγραψε μια καμπύλη που δεν έχει εφαπτομένη σε κανένα σημείο. Τρία κομμάτια της μαζί κάνουν τη χιονονιφάδα. Τη λέξη «φράκταλ» την έβαλε αργότερα, το 1975, ο Μπενουά Μάντελμπροτ.' },
+  fibonacci: { i: '🐇', n: 'Λεονάρντο Φιμπονάτσι', y: 'π. 1170 – 1250', t: 'Έμπορος από την Πίζα που έμαθε τα ινδοαραβικά ψηφία στη Βόρεια Αφρική. Στο «Βιβλίο του άβακα» (1202) τα έφερε στην Ευρώπη, και ανάμεσα στα προβλήματα έβαλε ένα για κουνέλια που πολλαπλασιάζονται. Από εκεί βγαίνει η ακολουθία του.' },
+  lissajous: { i: '〰', n: 'Ζιλ Αντουάν Λισαζού', y: '1822 – 1880', t: 'Γάλλος φυσικός. Το 1857 κόλλησε καθρεφτάκια σε δύο διαπασών, έριξε πάνω τους μια δέσμη φωτός και είδε στον τοίχο τις καμπύλες που φέρουν το όνομά του. Σήμερα τις βλέπεις σε παλμογράφους και σε λογότυπα.' }
+};
+
+/* Είδη στοιχείων: mcq, multi, num, order, match, fill, cells, w (διαδραστικό), free */
+const ZIG = ['k...', '.k.k', '..k.'];
+const rep = (rows, n) => rows.map(r => r.repeat(n));
+const MOS = ['kkkk', 'k...', 'k.yy', 'k.yr', 'k.yr', 'k.yy', 'k...', 'kkkk'];
+const ANKH = ['..kk..', '.k..k.', '.k..k.', '..kk..', 'kkkkkk', '..kk..', '..kk..'];
+
+const ACTS = [
+/* ---------- 1. Προϊστορία ---------- */
+{ id: 'a1', st: 's1', lv: 'D', title: 'Χαρακιές και μέτρημα', card: 'ishango',
+  intro: 'Ένας κυνηγός πριν από χιλιάδες χρόνια δεν είχε αριθμούς. Είχε όμως ένα κόκαλο και μια κοφτερή πέτρα. Για κάθε ζώο, για κάθε μέρα, μια χαρακιά.',
+  items: [
+    { t: 'num', q: 'Πόσες χαρακιές έχει το κόκαλο;', fig: 'tally', a: 19, h: ['Μέτρα πρώτα τις ομάδες. Πόσες χαρακιές έχει η καθεμία;', 'Τρεις ομάδες των 5 και μία των 4.'], miss: [{ v: 20, m: 'Η τελευταία ομάδα έχει μία λιγότερη. Κοίτα ξανά.' }, { v: 15, m: 'Ξέχασες την τελευταία, μικρότερη ομάδα.' }] },
+    { t: 'mcq', q: 'Ο κυνηγός χαράζει μία γραμμή για κάθε μέρα, από τη μία πανσέληνο ως την επόμενη. Περίπου πόσες γραμμές θα κάνει;', o: ['7', '15', '29 ή 30', '100'], a: 2, why: { 0: 'Τόσες μέρες έχει μια εβδομάδα. Από πανσέληνο σε πανσέληνο περνούν πολύ περισσότερες.', 1: 'Σε 15 μέρες το φεγγάρι μόλις φτάνει από την πανσέληνο στη «χάση» του.', 3: 'Πολλές. Σε 100 μέρες θα έχεις δει τρεις πανσελήνους.' }, ex: 'Ο σεληνιακός μήνας κρατά περίπου 29,5 μέρες. Κάποιοι ερευνητές πιστεύουν ότι ορισμένα χαραγμένα κόκαλα είναι ακριβώς τέτοια ημερολόγια.' },
+    { t: 'cells', q: 'Στη σπηλιά βρέθηκε μια ζώνη με ζιγκ-ζαγκ. Συνέχισε το μοτίβο ως το τέλος της ζώνης.', rows: 3, cols: 12, lockC: 4, target: rep(ZIG, 3), pal: 'k.', given: rep(ZIG, 3).map(r => r.slice(0, 4) + '.'.repeat(8)), h: ['Το μοτίβο επαναλαμβάνεται κάθε 4 στήλες.', 'Η 5η στήλη είναι ίδια με την 1η, η 6η με τη 2η, και ούτω καθεξής.'], sol: 'Επανάληψη των 4 πρώτων στηλών άλλες δύο φορές.' },
+    { t: 'mcq', q: 'Μια στήλη στο οστό του Ισάνγκο έχει ομάδες με 11, 13, 17 και 19 χαρακιές. Τι κοινό έχουν αυτοί οι αριθμοί;', o: ['Είναι όλοι άρτιοι', 'Είναι όλοι πρώτοι', 'Είναι όλοι πολλαπλάσια του 3', 'Είναι διαδοχικοί'], a: 1, why: { 0: 'Το 11 δεν διαιρείται με το 2.', 2: 'Το 11 δεν διαιρείται με το 3.', 3: 'Ανάμεσα στο 13 και στο 17 λείπουν τα 14, 15, 16.' }, ex: 'Κάθε ένας διαιρείται μόνο με το 1 και με τον εαυτό του. Σύμπτωση ή όχι; Οι αρχαιολόγοι διαφωνούν.' }
+  ] },
+{ id: 'a2', st: 's1', lv: 'D', title: 'Οι ταύροι του Λασκώ', card: 'lascaux',
+  intro: 'Τέσσερα παιδιά ψάχνουν τον σκύλο τους, βρίσκουν μια τρύπα στη γη και κατεβαίνουν. Με το φως ενός λυχναριού, ταύροι πέντε μέτρων τα κοιτάζουν από τους τοίχους.',
+  items: [
+    { t: 'order', q: 'Βάλε τα έργα στη σειρά που φτιάχτηκαν, από το πιο παλιό στο πιο καινούργιο.', o: ['Χαράγματα στη σπηλιά Μπλόμπος (π. 75.000 χρόνια πριν)', 'Ζωγραφιές στο Λασκώ (π. 17.000 χρόνια πριν)', 'Πυραμίδα του Χέοπα (π. 4.500 χρόνια πριν)', 'Παρθενώνας (π. 2.450 χρόνια πριν)'], h: ['Όσο μεγαλύτερος ο αριθμός των χρόνων «πριν», τόσο πιο παλιό το έργο.'] },
+    { t: 'num', q: 'Τα παιδιά βρήκαν τη σπηλιά το 1940. Πόσα χρόνια πέρασαν ως το 2026;', a: 86, h: ['Αφαίρεσε: 2026 − 1940.'], miss: [{ v: 96, m: 'Ξαναδές την αφαίρεση των δεκάδων.' }] },
+    { t: 'num', q: 'Στο σχέδιό μας ο ταύρος έχει μήκος 10 cm. Ο αληθινός στον τοίχο έχει περίπου 5 m, δηλαδή 500 cm. Πόσες φορές μεγαλύτερος είναι;', fig: 'bull', a: 50, unit: 'φορές', h: ['Πόσες φορές χωράει το 10 στο 500;', '500 : 10 = ;'], miss: [{ v: 5, m: 'Πρόσεξε τις μονάδες: τα 5 m είναι 500 cm.' }], ex: 'Λέμε ότι το σχέδιο έχει κλίμακα 1 : 50.' }
+  ] },
+/* ---------- 2. Αίγυπτος ---------- */
+{ id: 'a3', st: 's2', lv: 'D', title: 'Ο κάνναβος του ζωγράφου', card: 'kannavos',
+  intro: 'Είσαι βοηθός σε εργαστήριο της Θήβας. Ο αρχιζωγράφος τεντώνει έναν βρεγμένο σπάγκο και χαράζει κόκκινα τετράγωνα στον τοίχο. Η δουλειά σου: να βάλεις τη μορφή στα σωστά τετράγωνα.',
+  items: [
+    { t: 'num', q: 'Η όρθια μορφή πιάνει 18 σειρές τετραγώνων, από τα πέλματα ως τα μαλλιά. Κάθε τετράγωνο έχει πλευρά 4 cm. Πόσο ψηλή είναι ως τα μαλλιά;', fig: 'egypt', a: 72, unit: 'cm', h: ['18 σειρές, καθεμία 4 cm.', '18 × 4 = ;'], miss: [{ v: 22, m: 'Πρόσθεσες. Κάθε σειρά προσθέτει 4 cm, άρα πολλαπλασιάζεις.' }] },
+    { t: 'num', q: 'Τα γόνατα βρίσκονται στη 6η γραμμή από κάτω. Τι μέρος των 18 τετραγώνων είναι; Γράψε κλάσμα.', a: '1/3', h: ['6 από τα 18. Γράψε 6/18 και απλοποίησε.'], ex: 'Το ένα τρίτο του ύψους. Οι Αιγύπτιοι έβαζαν τα γόνατα εκεί σε κάθε μορφή, μικρή ή μεγάλη.' },
+    { t: 'cells', q: 'Αντέγραψε το σύμβολο της ζωής (το «ανχ») στο κενό πλέγμα, τετράγωνο προς τετράγωνο.', rows: 7, cols: 6, ref: ANKH, target: ANKH, pal: 'k.', h: ['Μέτρα: πόσα τετράγωνα από αριστερά και πόσα από πάνω είναι κάθε χρωματιστό κουτάκι;', 'Ξεκίνα από την οριζόντια γραμμή της 5ης σειράς: είναι γεμάτη.'], sol: 'Ίδιο με το πρότυπο, κουτάκι προς κουτάκι.' }
+  ] },
+{ id: 'a4', st: 's2', lv: 'G', title: 'Μεγεθύνω με τετράγωνα', card: 'rhind',
+  intro: 'Ο ζωγράφος έχει ένα σχέδιο σε πάπυρο με τετράγωνα πλευράς 2 cm. Θέλει να το μεταφέρει στον τοίχο του ναού, όπου χάραξε τετράγωνα πλευράς 10 cm. Ο κάνναβος είναι μια μηχανή μεγέθυνσης.',
+  items: [
+    { t: 'num', q: 'Ποιος είναι ο λόγος μεγέθυνσης από τον πάπυρο στον τοίχο;', a: 5, h: ['Πόσες φορές μεγαλύτερη είναι η πλευρά του τετραγώνου στον τοίχο;'], miss: [{ v: .2, m: 'Αυτός είναι ο λόγος από τον τοίχο προς τον πάπυρο. Ζητάμε το αντίστροφο.' }, { v: 8, m: 'Αφαίρεσες. Η μεγέθυνση είναι πηλίκο, όχι διαφορά.' }] },
+    { t: 'num', q: 'Η μορφή πιάνει 18 σειρές. Τι ύψος θα έχει στον τοίχο;', a: 180, unit: 'cm', h: ['18 σειρές των 10 cm.'], miss: [{ v: 36, m: 'Αυτό είναι το ύψος στον πάπυρο.' }] },
+    { t: 'num', q: 'Ένα τετράγωνο στον πάπυρο έχει εμβαδό 4 cm², στον τοίχο 100 cm². Πόσες φορές μεγάλωσε το εμβαδό;', a: 25, h: ['100 : 4 = ;', 'Πρόσεξε: τα μήκη μεγάλωσαν 5 φορές, το εμβαδό 5 · 5 φορές.'], miss: [{ v: 5, m: 'Αυτός είναι ο λόγος των μηκών. Το εμβαδό μεγαλώνει με το τετράγωνό του.' }] },
+    { t: 'mcq', q: 'Τι ΔΕΝ αλλάζει όταν μεγεθύνεις μια μορφή με τον κάνναβο;', o: ['Τα μήκη', 'Οι γωνίες', 'Τα εμβαδά', 'Η περίμετρος'], a: 1, why: { 0: 'Τα μήκη πολλαπλασιάζονται με τον λόγο μεγέθυνσης.', 2: 'Τα εμβαδά πολλαπλασιάζονται με το τετράγωνο του λόγου.', 3: 'Η περίμετρος είναι άθροισμα μηκών, άρα μεγαλώνει κι αυτή.' }, ex: 'Γι\' αυτό η μορφή «μοιάζει» με την αρχική: τα σχήματα είναι όμοια.' }
+  ] },
+{ id: 'a5', st: 's2', lv: 'L', title: 'Το μάτι του Ώρου', card: 'horus',
+  intro: 'Ένα παλιό αιγυπτιακό σύμβολο, έξι κομμάτια, έξι κλάσματα: ½, ¼, ⅛, 1/16, 1/32, 1/64. Μια γνωστή, αν και αμφισβητούμενη, ερμηνεία λέει ότι μαζί κάνουν σχεδόν μια μονάδα. Σχεδόν.',
+  items: [
+    { t: 'num', q: 'Πόσο κάνουν όλα τα κλάσματα μαζί;', fig: 'udjat', a: '63/64', h: ['Βάλε κοινό παρονομαστή το 64.', '32 + 16 + 8 + 4 + 2 + 1 = ;'], miss: [{ v: 1, m: 'Σχεδόν. Κάτι μικρό λείπει από τη μονάδα.' }] },
+    { t: 'num', q: 'Πόσο λείπει για να γίνει ακριβώς 1;', a: '1/64', h: ['1 − 63/64 = ;'] },
+    { t: 'num', q: 'Αν συνεχίσουμε με τον ίδιο τρόπο ως τον 10ο όρο (½ + ¼ + … + 1/1024), πόσο θα είναι το άθροισμα;', a: '1023/1024', h: ['Το άθροισμα των n πρώτων όρων είναι 1 − (½)ⁿ.', '1 − 1/1024 = ;'] },
+    { t: 'mcq', q: 'Τι γίνεται αν προσθέτουμε όρους για πάντα;', o: ['Το άθροισμα μεγαλώνει χωρίς όριο', 'Το άθροισμα πλησιάζει όσο θέλουμε το 1', 'Το άθροισμα γίνεται ακριβώς 1 μετά από 100 όρους', 'Το άθροισμα πλησιάζει το 2'], a: 1, why: { 0: 'Κάθε όρος είναι το μισό του προηγούμενου, οπότε οι προσθήκες μικραίνουν πολύ γρήγορα.', 2: 'Μετά από 100 όρους λείπει ακόμα 1/2¹⁰⁰, ένα πολύ μικρό αλλά όχι μηδενικό κομμάτι.', 3: 'Το 2 είναι το άθροισμα της 1 + ½ + ¼ + …, που αρχίζει από το 1.' }, ex: 'Γεωμετρική σειρά με λόγο ½: το όριο είναι (½)/(1 − ½) = 1.' }
+  ] },
+/* ---------- 3. Αρχαία Ελλάδα ---------- */
+{ id: 'a6', st: 's3', lv: 'D', title: 'Ο μαίανδρος στο αγγείο', card: 'dipylon',
+  intro: 'Είσαι κεραμέας στον Κεραμεικό, γύρω στο 750 π.Χ. Το αγγείο γυρίζει στον τροχό και εσύ ζωγραφίζεις ζώνες με μαύρο χρώμα. Η πιο δύσκολη ζώνη: ο μαίανδρος.',
+  items: [
+    { t: 'cells', q: 'Ο μαίανδρος έχει ζωγραφιστεί ως τη μέση της ζώνης. Τελείωσέ τον.', fig: 'amphora', rows: 5, cols: 12, lockC: 6, target: rep(MEANDER.map(r => r.replace(/#/g, 'k')), 2), given: MEANDER.map(r => r.replace(/#/g, 'k') + '......'), pal: 'k.', bg: '#d9824a', h: ['Το σχέδιο των 6 πρώτων στηλών επαναλαμβάνεται.', 'Αντέγραψε κάθε σειρά των 6 πρώτων στηλών στις επόμενες 6.'], sol: 'Οι στήλες 7–12 είναι ίδιες με τις στήλες 1–6.' },
+    { t: 'mcq', q: 'Με ποια κίνηση «γεννιέται» όλη η ζώνη από ένα μόνο κομμάτι;', o: ['Μεταφορά (σύρσιμο δεξιά)', 'Περιστροφή κατά 90°', 'Μεγέθυνση', 'Συμμετρία ως προς κατακόρυφο άξονα'], a: 0, why: { 1: 'Αν το γυρίσεις 90°, τα «κλειδιά» θα κοιτάζουν προς τα πάνω.', 2: 'Όλα τα κομμάτια έχουν το ίδιο μέγεθος.', 3: 'Ο καθρέφτης θα γύριζε τα κλειδιά ανάποδα, προς τα αριστερά.' } },
+    { t: 'num', q: 'Η ζώνη γύρω από το αγγείο έχει μήκος 120 cm και κάθε «κλειδί» πιάνει 8 cm. Πόσα κλειδιά χωρούν γύρω γύρω;', a: 15, h: ['Πόσες φορές χωράει το 8 στο 120;'] }
+  ] },
+{ id: 'a7', st: 's3', lv: 'G', title: 'Ο κανόνας του Πολυκλείτου', card: 'polykleitos',
+  intro: 'Ο Πολύκλειτος ήθελε το άγαλμα να είναι όμορφο επειδή κάθε μέρος του ταιριάζει με τα άλλα, με αριθμούς. Συχνά λέγεται ότι στον κανόνα του το σώμα έχει ύψος επτά κεφάλια.',
+  items: [
+    { t: 'num', q: 'Ένα αντίγραφο του Δορυφόρου έχει ύψος περίπου 2,1 m. Αν το κεφάλι είναι το 1/7 του ύψους, πόσο είναι το κεφάλι σε μέτρα;', fig: 'dory', a: .3, tol: .005, unit: 'm', h: ['2,1 : 7 = ;'], miss: [{ v: 14.7, m: 'Πολλαπλασίασες. Το κεφάλι είναι ένα κομμάτι του ύψους, άρα διαιρείς.' }] },
+    { t: 'num', q: 'Ένας μαθητής έχει ύψος 154 cm. Πόσο θα ήταν το κεφάλι του με τον κανόνα των 7 κεφαλιών (σε cm);', a: 22, tol: .5, unit: 'cm', h: ['154 : 7 = ;'] },
+    { t: 'mcq', q: 'Τι σημαίνει «κανόνας» στη γλυπτική;', o: ['Ένας χάρακας που κρατά ο γλύπτης', 'Ένα σύνολο σταθερών λόγων ανάμεσα στα μέρη και στο όλο', 'Ο νόμος που απαγόρευε τα γυμνά αγάλματα', 'Το μέγιστο ύψος ενός αγάλματος'], a: 1, why: { 0: 'Η λέξη αρχικά σήμαινε ευθύ ραβδί, αλλά εδώ μιλάμε για αναλογίες.', 2: 'Τέτοιος νόμος δεν υπήρχε στην κλασική Ελλάδα.', 3: 'Ο κανόνας δεν ορίζει μέγεθος, μόνο σχέσεις.' } },
+    { t: 'free', q: 'Μέτρησε στο σπίτι το ύψος σου και το ύψος του κεφαλιού σου (από το πηγούνι ως την κορυφή). Πόσα «κεφάλια» ψηλός είσαι; Σου ταιριάζει ο κανόνας του Πολυκλείτου;' }
+  ] },
+{ id: 'a8', st: 's3', lv: 'G', title: 'Ο άκρος και μέσος λόγος', card: 'euclid',
+  intro: 'Ο Ευκλείδης ζητά να κόψεις ένα τμήμα σε δύο κομμάτια έτσι ώστε το όλο να προς το μεγάλο κομμάτι όπως το μεγάλο προς το μικρό. Ακούγεται μπερδεμένο. Δοκίμασέ το.',
+  items: [
+    { t: 'w', w: 'golden', q: 'Σύρε το σημείο Γ ώσπου οι δύο λόγοι ΑΒ : ΑΓ και ΑΓ : ΓΒ να γίνουν ίσοι.', h: ['Κοίτα τους δύο αριθμούς κάτω από το σχήμα. Αν ο πρώτος είναι μεγαλύτερος, μετακίνησε το Γ αριστερά.', 'Το Γ βρίσκεται λίγο δεξιότερα από το 6.'] },
+    { t: 'num', q: 'Με ΑΒ = 10, πόσο βγαίνει περίπου το ΑΓ; (με δύο δεκαδικά)', a: 6.18, tol: .02, h: ['Δες τον αριθμό που έγραψε το σχήμα όταν οι λόγοι έγιναν ίσοι.'] },
+    { t: 'num', q: 'Πόσο είναι τότε ο κοινός λόγος; (με τρία δεκαδικά)', a: 1.618, tol: .004, h: ['10 : 6,18 = ;'], ex: 'Είναι ο αριθμός φ = (1 + √5)/2 ≈ 1,618, η «χρυσή τομή».' },
+    { t: 'mcq', q: 'Πού βρίσκουμε για πρώτη φορά γραμμένο τον ορισμό του άκρου και μέσου λόγου;', o: ['Στα «Στοιχεία» του Ευκλείδη', 'Σε ένα σημειωματάριο του Λεονάρντο', 'Στον πάπυρο Ριντ', 'Σε βιβλίο του 19ου αιώνα'], a: 0, why: { 1: 'Ο Λεονάρντο εικονογράφησε ένα βιβλίο για τη «θεϊκή αναλογία» το 1509, πολύ μετά τον Ευκλείδη.', 2: 'Ο πάπυρος έχει προβλήματα με κλάσματα και εμβαδά, όχι αυτόν τον λόγο.', 3: 'Τον 19ο αιώνα μπήκε το όνομα «χρυσή τομή», όχι ο ορισμός.' } }
+  ] },
+{ id: 'a9', st: 's3', lv: 'L', title: 'Ο μύθος του χρυσού Παρθενώνα', card: 'parthenon',
+  intro: 'Σε πολλά βιβλία θα διαβάσεις ότι ο Παρθενώνας χτίστηκε με τη χρυσή τομή. Ένας καλός μαθηματικός δεν το πιστεύει απλώς. Μετράει.',
+  items: [
+    { t: 'num', q: 'Θέλουμε ΑΒ : ΑΓ = ΑΓ : ΓΒ με ΑΓ = 1 και ΑΒ = x. Τότε x/1 = 1/(x − 1), δηλαδή x² − x − 1 = 0. Γράψε τη θετική ρίζα (μπορείς να γράψεις sqrt για ρίζα).', a: '(1+sqrt(5))/2', tol: .0005, h: ['Τύπος: x = (1 ± √Δ)/2 με Δ = 1 + 4 = 5.'], miss: [{ v: (1 - Math.sqrt(5)) / 2, m: 'Αυτή είναι η αρνητική ρίζα. Ένα μήκος δεν μπορεί να είναι αρνητικό.' }] },
+    { t: 'num', q: 'Για τον φ ισχύει φ² = φ + 1. Πόσο κάνει φ² − φ;', a: 1, h: ['Μετάφερε το φ στο αριστερό μέλος της φ² = φ + 1.'] },
+    { t: 'num', q: 'Η πρόσοψη του Παρθενώνα έχει πλάτος περίπου 30,9 m και ύψος περίπου 13,7 m. Πόσο είναι ο λόγος πλάτος : ύψος; (με δύο δεκαδικά)', fig: 'parthenon', a: 2.26, tol: .02, h: ['30,9 : 13,7 = ;'] },
+    { t: 'mcq', q: 'Τι συμπεραίνεις;', o: ['Η πρόσοψη είναι χρυσό ορθογώνιο', 'Ο λόγος απέχει πολύ από το 1,618· ο «χρυσός Παρθενώνας» δεν στηρίζεται σε αυτή τη μέτρηση', 'Οι αρχαίοι δεν ήξεραν να μετρούν', 'Η χρυσή τομή είναι 2,26'], a: 1, why: { 0: 'Ένα χρυσό ορθογώνιο έχει λόγο 1,618. Εδώ βρήκες 2,26.', 2: 'Ο Παρθενώνας είναι από τα πιο ακριβή κτίρια του αρχαίου κόσμου.', 3: 'Η χρυσή τομή είναι φ ≈ 1,618.' }, ex: 'Μπορείς πάντα να διαλέξεις κάποια σημεία ώστε να «βγει» φ. Αυτό όμως είναι επιλογή του μετρητή, όχι απόδειξη για τον αρχιτέκτονα.' }
+  ] },
+/* ---------- 4. Ψηφιδωτά ---------- */
+{ id: 'a10', st: 's4', lv: 'D', title: 'Ψηφίδες και εμβαδό', card: 'pella',
+  intro: 'Ένας τεχνίτης στρώνει ένα ψηφιδωτό. Κάθε ψηφίδα είναι ένα μικρό τετράγωνο. Πριν ξεκινήσει πρέπει να ξέρει πόσες ψηφίδες να κόψει.',
+  items: [
+    { t: 'num', q: 'Το ψηφιδωτό είναι ορθογώνιο 60 cm × 40 cm και κάθε ψηφίδα 1 cm × 1 cm. Πόσες ψηφίδες χρειάζεται;', fig: 'tess', a: 2400, unit: 'ψηφίδες', h: ['Πόσες ψηφίδες χωράνε σε μία σειρά; Πόσες σειρές υπάρχουν;', '60 × 40 = ;'], miss: [{ v: 100, m: 'Πρόσθεσες. Για το εμβαδό πολλαπλασιάζουμε.' }, { v: 200, m: 'Αυτή είναι η περίμετρος. Θέλουμε όλο το εσωτερικό.' }] },
+    { t: 'num', q: 'Αν οι ψηφίδες είναι 2 cm × 2 cm, πόσες χρειάζεται;', a: 600, h: ['Σε μία σειρά των 60 cm χωράνε 30. Πόσες σειρές στα 40 cm;'], miss: [{ v: 1200, m: 'Μοιάζει λογικό, αλλά η ψηφίδα μεγάλωσε και στις δύο διαστάσεις.' }] },
+    { t: 'mcq', q: 'Όταν η πλευρά της ψηφίδας διπλασιάζεται, οι ψηφίδες που χρειάζονται…', o: ['μένουν ίδιες', 'γίνονται οι μισές', 'γίνονται το ένα τέταρτο', 'διπλασιάζονται'], a: 2, why: { 0: 'Η ψηφίδα μεγάλωσε, άρα σκεπάζει περισσότερο χώρο· θα χρειαστούν λιγότερες.', 1: 'Αυτό θα γινόταν αν μεγάλωνε μόνο η μία πλευρά.', 3: 'Οι ψηφίδες μεγαλώνουν, άρα χρειάζονται λιγότερες.' }, ex: '2400 : 4 = 600. Η μεγαλύτερη ψηφίδα σκεπάζει 4 φορές περισσότερο χώρο.' }
+  ] },
+{ id: 'a11', st: 's4', lv: 'G', title: 'Συμμετρίες στο δάπεδο', card: 'roman',
+  intro: 'Σε μια ρωμαϊκή αυλή, ο τεχνίτης έχει στρώσει μόνο το μισό σχέδιο. Το άλλο μισό πρέπει να είναι το είδωλό του στον καθρέφτη.',
+  items: [
+    { t: 'cells', q: 'Συμπλήρωσε το δεξί μισό ώστε το ψηφιδωτό να είναι συμμετρικό ως προς τον κατακόρυφο άξονα στη μέση.', rows: 8, cols: 8, lockC: 4, mirror: 4, target: MOS.map(r => r + [...r].reverse().join('')), given: MOS.map(r => r + '....'), pal: 'kry.', h: ['Κάθε κουτάκι αντιστοιχεί σε ένα κουτάκι στην ίδια απόσταση από τον άξονα, από την άλλη πλευρά.', 'Η 5η στήλη είναι ίδια με την 4η, η 6η με την 3η, η 7η με τη 2η, η 8η με την 1η.'], sol: 'Κάθε σειρά διαβάζεται ίδια από αριστερά και από δεξιά.' },
+    { t: 'multi', q: 'Ποιες κινήσεις αφήνουν το οκτάκτινο αστέρι ίδιο; Διάλεξε όλες τις σωστές.', fig: 'star8', o: ['Περιστροφή κατά 45°', 'Περιστροφή κατά 90°', 'Περιστροφή κατά 60°', 'Ανάκλαση σε κατακόρυφο άξονα'], a: [0, 1, 3], h: ['Το αστέρι έχει 8 ακτίνες. Ποια γωνία φέρνει κάθε ακτίνα στη θέση της επόμενης;', '360° : 8 = 45°. Το 60° δεν είναι πολλαπλάσιο του 45°.'] },
+    { t: 'num', q: 'Πόσους άξονες συμμετρίας έχει το οκτάκτινο αστέρι;', a: 8, h: ['Ένας άξονας περνά από κάθε ζευγάρι απέναντι ακτίνων και ένας ανάμεσά τους.'], miss: [{ v: 4, m: 'Μέτρησες μόνο όσους περνούν από τις ακτίνες. Υπάρχουν κι άλλοι, ανάμεσά τους.' }] }
+  ] },
+{ id: 'a12', st: 's4', lv: 'G', title: 'Η αντίστροφη προοπτική', card: 'panselinos',
+  intro: 'Σε μια βυζαντινή εικόνα, το τραπέζι του Μυστικού Δείπνου είναι πιο φαρδύ πίσω απ\' ό,τι μπροστά. Λάθος; Όχι. Άλλος τρόπος να δείχνεις τον χώρο.',
+  items: [
+    { t: 'mcq', q: 'Τι συμβαίνει στις πλαϊνές ακμές του τραπεζιού καθώς απομακρύνονται από τον θεατή;', fig: 'byzT', o: ['Πλησιάζουν μεταξύ τους', 'Ανοίγουν, απομακρύνονται μεταξύ τους', 'Μένουν παράλληλες', 'Γίνονται καμπύλες'], a: 1, why: { 0: 'Αυτό γίνεται στη γραμμική προοπτική της Αναγέννησης. Κοίτα ξανά: η πίσω πλευρά είναι μεγαλύτερη.', 2: 'Αν έμεναν παράλληλες, μπρος και πίσω πλευρά θα είχαν ίδιο μήκος.', 3: 'Οι ακμές είναι ευθείες.' } },
+    { t: 'w', w: 'byz', q: 'Σύρε το σημείο εκεί όπου συναντιούνται οι προεκτάσεις των δύο πλαϊνών ακμών.', h: ['Συνέχισε νοερά τις μπλε διακεκομμένες γραμμές προς τα κάτω.', 'Συναντιούνται κάτω από το τραπέζι, στη μέση.'] },
+    { t: 'mcq', q: 'Ποιο από τα παρακάτω είναι ιστορικό γεγονός;', o: ['Οι βυζαντινοί αγιογράφοι δεν ήξεραν γεωμετρία', 'Οι κανόνες της γραμμικής προοπτικής γράφτηκαν στη Φλωρεντία τον 15ο αιώνα, μετά τη μεγάλη εποχή της βυζαντινής ζωγραφικής', 'Η αντίστροφη προοπτική βγαίνει από λάθος στη μέτρηση', 'Η αντίστροφη προοπτική εμφανίστηκε τον 20ό αιώνα'], a: 1, why: { 0: 'Το Βυζάντιο είχε σπουδαίους μηχανικούς: η Αγία Σοφία χτίστηκε από δύο μαθηματικούς, τον Ανθέμιο και τον Ισίδωρο.', 2: 'Ήταν συνειδητή επιλογή, που κράτησε αιώνες.', 3: 'Τον 20ό αιώνα δόθηκε το όνομα· ο τρόπος είναι πολύ παλιότερος.' } }
+  ] },
+/* ---------- 5. Αλάμπρα ---------- */
+{ id: 'a13', st: 's5', lv: 'G', title: 'Αστέρια με κανόνα και διαβήτη', card: 'alhambra',
+  intro: 'Πάρε έναν κύκλο και βάλε πάνω του 8 σημεία σε ίσες αποστάσεις. Αν ενώνεις κάθε σημείο με το διπλανό, βγαίνει οκτάγωνο. Αν πηδάς σημεία, βγαίνουν αστέρια.',
+  items: [
+    { t: 'w', w: 'star', q: 'Άλλαξε το βήμα k και βρες το αστέρι που σχεδιάζεται με μία μόνο κλειστή γραμμή, χωρίς να σηκώσεις το μολύβι.', h: ['Με k = 2 βγαίνουν δύο χωριστά τετράγωνα.', 'Δοκίμασε k = 3.'] },
+    { t: 'num', q: 'Πόσες μοίρες είναι η γωνία από το κέντρο ανάμεσα σε δύο διπλανά σημεία του κύκλου;', a: 45, unit: '°', h: ['Ο κύκλος έχει 360° και 8 ίσα κομμάτια.'] },
+    { t: 'mcq', q: 'Πότε το αστέρι {n/k} σχεδιάζεται με μία μόνο γραμμή;', o: ['Όταν το k είναι άρτιο', 'Όταν ΜΚΔ(n, k) = 1', 'Όταν το n είναι πρώτος', 'Πάντα'], a: 1, why: { 0: 'Με n = 8 και k = 2 (άρτιο) βγαίνουν δύο σχήματα. Με k = 3 μία γραμμή.', 2: 'Το 8 δεν είναι πρώτος, και όμως το {8/3} δουλεύει.', 3: 'Το {8/2} δεν δουλεύει.' } },
+    { t: 'num', q: 'Για n = 10, πόσες από τις τιμές k = 2, 3, 4 δίνουν αστέρι με μία γραμμή;', a: 1, h: ['Υπολόγισε ΜΚΔ(10, 2), ΜΚΔ(10, 3), ΜΚΔ(10, 4).'], ex: 'Μόνο το k = 3: το {10/3} είναι το δεκάκτινο αστέρι που βλέπεις στους τοίχους της Αλάμπρα.' }
+  ] },
+{ id: 'a14', st: 's5', lv: 'D', title: 'Πλακάκια χωρίς κενά', card: 'kepler',
+  intro: 'Θέλεις να στρώσεις έναν τοίχο με πλακάκια, όλα ίδια, χωρίς κενά και χωρίς να πέφτει το ένα πάνω στο άλλο. Δεν δουλεύει κάθε σχήμα.',
+  items: [
+    { t: 'multi', q: 'Ποια κανονικά πολύγωνα στρώνουν μόνα τους το επίπεδο; Διάλεξε όλα όσα ταιριάζουν.', fig: 'polys', o: ['Τρίγωνο', 'Τετράγωνο', 'Πεντάγωνο', 'Εξάγωνο', 'Οκτάγωνο'], a: [0, 1, 3], h: ['Γύρω από μια κορυφή οι γωνίες πρέπει να κάνουν ακριβώς 360°.', 'Το πεντάγωνο έχει γωνία 108°. Χωράει ακέραιες φορές στις 360°;'] },
+    { t: 'num', q: 'Η γωνία του κανονικού εξαγώνου είναι 120°. Πόσα εξάγωνα συναντιούνται σε μια κορυφή;', a: 3, h: ['360 : 120 = ;'] },
+    { t: 'num', q: 'Και πόσα ισόπλευρα τρίγωνα (γωνία 60°);', a: 6, h: ['360 : 60 = ;'] },
+    { t: 'mcq', q: 'Γιατί δεν στρώνουν τα κανονικά πεντάγωνα;', o: ['Γιατί έχουν περιττό αριθμό πλευρών', 'Γιατί 360 : 108 δεν είναι ακέραιος', 'Γιατί είναι πολύ μεγάλα', 'Γιατί δεν έχουν άξονες συμμετρίας'], a: 1, why: { 0: 'Το τρίγωνο έχει κι αυτό περιττό αριθμό πλευρών, και στρώνει.', 2: 'Το μέγεθος δεν παίζει ρόλο: μικρά ή μεγάλα, οι γωνίες τους είναι ίδιες.', 3: 'Το κανονικό πεντάγωνο έχει 5 άξονες συμμετρίας.' } }
+  ] },
+{ id: 'a15', st: 's5', lv: 'L', title: 'Οι 17 ομάδες συμμετρίας', card: 'fedorov',
+  intro: 'Ένα μοτίβο ταπετσαρίας επαναλαμβάνεται σε δύο διευθύνσεις. Μπορεί να έχει και περιστροφές, καθρέφτες, ολισθήσεις. Πόσα διαφορετικά «είδη» υπάρχουν; Ένας κρυσταλλογράφος το μέτρησε.',
+  items: [
+    { t: 'multi', q: 'Ποιες συμμετρίες έχει αυτό το μοτίβο (αν φανταστείς ότι συνεχίζει παντού); Διάλεξε όλες.', fig: 'wall', o: ['Περιστροφή κατά 90° γύρω από το κέντρο ενός αστεριού', 'Ανάκλαση (άξονας συμμετρίας)', 'Μεταφορά', 'Περιστροφή κατά 60°'], a: [0, 1, 2], h: ['Το αστέρι έχει 4 μύτες. Ποια γωνία τις φέρνει τη μία στη θέση της άλλης;', 'Πρόσεξε και τα χρώματα του φόντου: η διαγώνια μεταφορά τα κρατά ίδια.'] },
+    { t: 'mcq', q: 'Πόσα διαφορετικά είδη συμμετρίας έχουν τα επίπεδα επαναλαμβανόμενα μοτίβα;', o: ['7', '12', '17', 'Άπειρα'], a: 2, why: { 0: 'Το 7 είναι ο αριθμός για τις ζωφόρους, που επαναλαμβάνονται σε μία μόνο διεύθυνση.', 1: 'Όχι. Ο Φιοντόροφ βρήκε περισσότερα.', 3: 'Τα σχέδια είναι άπειρα, τα είδη συμμετρίας όμως λίγα και μετρημένα.' } },
+    { t: 'mcq', q: 'Ποια περιστροφή ΔΕΝ μπορεί να έχει ένα τέτοιο μοτίβο;', o: ['Κατά 180° (τάξη 2)', 'Κατά 120° (τάξη 3)', 'Κατά 72° (τάξη 5)', 'Κατά 60° (τάξη 6)'], a: 2, why: { 0: 'Τα παραλληλόγραμμα έχουν τέτοια συμμετρία.', 1: 'Τα τριγωνικά μοτίβα την έχουν.', 3: 'Τα εξαγωνικά πλακάκια την έχουν.' }, ex: 'Το «κρυσταλλογραφικό θεώρημα»: μόνο οι τάξεις 2, 3, 4 και 6 επιτρέπονται. Για τον ίδιο λόγο τα κανονικά πεντάγωνα δεν στρώνουν.' },
+    { t: 'free', q: 'Βρες ένα επαναλαμβανόμενο μοτίβο γύρω σου (πλακάκια, ύφασμα, κάγκελο, ταπετσαρία). Περίγραψέ το: ποιο είναι το μικρότερο κομμάτι που επαναλαμβάνεται; Έχει περιστροφές ή καθρέφτες;' }
+  ] },
+/* ---------- 6. Αναγέννηση ---------- */
+{ id: 'a16', st: 's6', lv: 'G', title: 'Το σημείο φυγής', card: 'brunelleschi',
+  intro: 'Στάσου σε έναν ίσιο δρόμο. Τα δύο πεζοδρόμια μοιάζουν να συναντιούνται πολύ μακριά, αν και ξέρεις ότι είναι παράλληλα. Οι ζωγράφοι της Αναγέννησης έφτιαξαν από αυτή την ψευδαίσθηση έναν κανόνα.',
+  items: [
+    { t: 'w', w: 'vp', q: 'Σύρε το σημείο στο σημείο φυγής, εκεί όπου θα συναντιούνταν όλες οι γραμμές του πατώματος και του ταβανιού.', h: ['Προέκτεινε με το μάτι τις γραμμές των γωνιών του δωματίου.', 'Το σημείο είναι λίγο δεξιά από τη μέση, στο ύψος των ματιών.'] },
+    { t: 'mcq', q: 'Πού βρίσκεται η γραμμή του ορίζοντα σε έναν πίνακα με ένα σημείο φυγής;', o: ['Περνά από το σημείο φυγής, στο ύψος των ματιών του θεατή', 'Πάντα στο κάτω μέρος του πίνακα', 'Πάντα στη μέση του πίνακα', 'Δεν υπάρχει γραμμή ορίζοντα'], a: 0, why: { 1: 'Αν σκύψεις, ο ορίζοντας κατεβαίνει· αν ανέβεις σε σκάλα, ανεβαίνει. Δεν είναι πάντα κάτω.', 2: 'Μόνο αν ο ζωγράφος διάλεξε να βάλει το μάτι του στη μέση.', 3: 'Υπάρχει, ακόμα κι αν δεν τη ζωγραφίσει ο καλλιτέχνης.' } },
+    { t: 'mcq', q: 'Ποιος έδειξε με πείραμα, γύρω στο 1415, ότι η γραμμική προοπτική δουλεύει;', o: ['Ο Λεονάρντο ντα Βίντσι', 'Ο Φιλίππο Μπρουνελέσκι', 'Ο Ευκλείδης', 'Ο Μοντριάν'], a: 1, why: { 0: 'Ο Λεονάρντο γεννήθηκε το 1452, σχεδόν 40 χρόνια μετά.', 2: 'Ο Ευκλείδης έγραψε για την όραση («Οπτικά»), αλλά όχι κανόνες ζωγραφικής.', 3: 'Ο Μοντριάν έζησε τον 20ό αιώνα και δεν χρησιμοποιούσε προοπτική.' } },
+    { t: 'num', q: 'Ένα κουτί που το βλέπεις από τη γωνία του έχει δύο ομάδες οριζόντιων παράλληλων ακμών που απομακρύνονται. Πόσα σημεία φυγής χρειάζονται;', a: 2, h: ['Κάθε ομάδα παράλληλων γραμμών που απομακρύνεται έχει το δικό της σημείο φυγής.'] }
+  ] },
+{ id: 'a17', st: 's6', lv: 'L', title: 'Μικραίνει με την απόσταση', card: 'alberti',
+  intro: 'Ο Αλμπέρτι έλεγε ότι ο πίνακας είναι ένα παράθυρο. Ό,τι βρίσκεται πιο μακριά πίσω από το παράθυρο φαίνεται μικρότερο. Πόσο μικρότερο; Το λένε τα όμοια τρίγωνα.',
+  items: [
+    { t: 'num', q: 'Μια κολόνα 3 m σε απόσταση 10 m φαίνεται στον καμβά 6 cm. Πόσο θα φαίνεται μια ίδια κολόνα σε απόσταση 20 m;', a: 3, unit: 'cm', h: ['Το φαινόμενο ύψος είναι αντιστρόφως ανάλογο της απόστασης.', 'Διπλάσια απόσταση, μισό ύψος.'], miss: [{ v: 12, m: 'Μακρύτερα σημαίνει μικρότερο στον καμβά, όχι μεγαλύτερο.' }] },
+    { t: 'num', q: 'Και σε απόσταση 15 m;', a: 4, unit: 'cm', h: ['Ύψος × απόσταση = σταθερό: 6 · 10 = 60.', '60 : 15 = ;'], miss: [{ v: 4.5, m: 'Η σχέση δεν είναι γραμμική. Δοκίμασε: ύψος × απόσταση = 60.' }] },
+    { t: 'mcq', q: 'Ποιο θεώρημα της Γεωμετρίας στηρίζει αυτούς τους υπολογισμούς;', o: ['Το Πυθαγόρειο θεώρημα', 'Το θεώρημα του Θαλή (όμοια τρίγωνα)', 'Το θεώρημα των τεμνουσών χορδών', 'Το άθροισμα γωνιών τριγώνου'], a: 1, why: { 0: 'Το Πυθαγόρειο δίνει μήκη σε ορθογώνια τρίγωνα, όχι αναλογίες με την απόσταση.', 2: 'Εδώ δεν έχουμε κύκλο.', 3: 'Οι γωνίες είναι ίσες, αλλά αυτό που χρειαζόμαστε είναι οι λόγοι των πλευρών.' }, ex: 'Το μάτι, η κολόνα και η εικόνα της στον καμβά σχηματίζουν όμοια τρίγωνα με κοινή κορυφή το μάτι.' },
+    { t: 'mcq', q: 'Στο πάτωμα με πλακάκια, οι οριζόντιες γραμμές πυκνώνουν προς τον ορίζοντα. Ποιο εργαλείο πρότεινε ο Αλμπέρτι για να τις βάζεις σωστά;', o: ['Μια διαγώνιο που κόβει όλες τις γραμμές προς το σημείο φυγής', 'Ίσες αποστάσεις με χάρακα', 'Κύκλους με διαβήτη', 'Τη χρυσή τομή'], a: 0, why: { 1: 'Με ίσες αποστάσεις τα πλακάκια θα φαίνονται να μακραίνουν αντί να κονταίνουν.', 2: 'Οι κύκλοι δεν δίνουν ευθείες γραμμές πατώματος.', 3: 'Η χρυσή τομή δεν έχει σχέση με την προοπτική.' } }
+  ] },
+{ id: 'a18', st: 's6', lv: 'D', title: 'Ο Βιτρούβιος άνθρωπος', card: 'leonardo',
+  intro: 'Ο Λεονάρντο σχεδίασε έναν άνθρωπο μέσα σε κύκλο και τετράγωνο, με τα χέρια ανοιχτά. Το τετράγωνο κρύβει ένα μυστικό για το σώμα σου.',
+  items: [
+    { t: 'mcq', q: 'Στο σχέδιο το σώμα χωράει σε τετράγωνο. Τι σημαίνει αυτό για το άνοιγμα των χεριών;', fig: 'vitr', o: ['Είναι διπλάσιο από το ύψος', 'Είναι περίπου ίσο με το ύψος', 'Είναι το μισό του ύψους', 'Δεν έχει σχέση με το ύψος'], a: 1, why: { 0: 'Τότε θα χρειαζόταν ορθογώνιο διπλάσιο σε πλάτος, όχι τετράγωνο.', 2: 'Κοίτα: τα χέρια φτάνουν ως τις πλαϊνές πλευρές του τετραγώνου.', 3: 'Το τετράγωνο έχει ίσες πλευρές, άρα δείχνει μια σχέση.' } },
+    { t: 'num', q: 'Η Μαρίνα μέτρησε το άνοιγμα των χεριών της: 1,42 m. Περίπου πόσο ψηλή είναι (σε m);', a: 1.42, tol: .015, unit: 'm', h: ['Το άνοιγμα των χεριών είναι περίπου ίσο με το ύψος.'] },
+    { t: 'mcq', q: 'Ο Λεονάρντο στηρίχτηκε στα κείμενα του Βιτρούβιου. Πότε έζησε ο Βιτρούβιος;', o: ['Τον 1ο αιώνα π.Χ., στη Ρώμη', 'Τον 15ο αιώνα, στη Φλωρεντία', 'Στην αρχαία Αίγυπτο', 'Τον 19ο αιώνα'], a: 0, why: { 1: 'Τότε έζησε ο Λεονάρντο. Ο Βιτρούβιος είναι πολύ παλιότερος.', 2: 'Ήταν Ρωμαίος αρχιτέκτονας.', 3: 'Πολύ αργότερα από τον Λεονάρντο. Δεν γίνεται να τον διάβασε.' } },
+    { t: 'free', q: 'Μέτρησε με έναν φίλο σου ή με κάποιον στο σπίτι το ύψος και το άνοιγμα των χεριών. Γράψε τους αριθμούς. Ισχύει ο κανόνας; Πόσο απέχουν;' }
+  ] },
+{ id: 'a19', st: 's6', lv: 'G', title: 'Το μαγικό τετράγωνο του Ντύρερ', card: 'durer',
+  intro: 'Στη χαλκογραφία «Μελαγχολία Ι» ένας φτερωτός άγγελος κάθεται σκεπτικός ανάμεσα σε εργαλεία. Πάνω από το κεφάλι του κρέμεται ένα τετράγωνο με αριθμούς. Δεν μπήκε τυχαία.',
+  items: [
+    { t: 'num', q: 'Πρόσθεσε τους αριθμούς της πρώτης σειράς. Πόσο κάνουν;', fig: 'durer', a: 34, h: ['16 + 3 + 2 + 13 = ;'] },
+    { t: 'num', q: 'Πρόσθεσε τώρα τα τέσσερα κεντρικά τετράγωνα.', a: 34, h: ['10 + 11 + 6 + 7 = ;'], ex: 'Και οι τέσσερις γωνίες δίνουν 34. Και κάθε στήλη, και οι δύο διαγώνιοι. Στην κάτω σειρά, στη μέση, κρύβεται η χρονιά: 15 14.' },
+    { t: 'fill', q: 'Ένα μαγικό τετράγωνο 3 × 3 με τους αριθμούς 1 ως 9 έχει άθροισμα 15 σε κάθε σειρά, στήλη και διαγώνιο. Συμπλήρωσε όσους λείπουν.', grid: [[2, null, 6], [null, 5, null], [4, null, 8]], sol: [[2, 7, 6], [9, 5, 1], [4, 3, 8]], h: ['Πρώτη σειρά: 2 + ; + 6 = 15.', 'Μεσαία σειρά: ; + 5 + ; = 15, και η πρώτη στήλη 2 + ; + 4 = 15.'] },
+    { t: 'num', q: 'Ένα μαγικό τετράγωνο n × n με τους αριθμούς 1 ως n² έχει μαγικό άθροισμα n(n² + 1)/2. Πόσο είναι για n = 5;', a: 65, h: ['5 · (25 + 1) / 2 = ;'], miss: [{ v: 130, m: 'Ξέχασες να διαιρέσεις με το 2.' }] }
+  ] },
+/* ---------- 7. Ψευδαισθήσεις ---------- */
+{ id: 'a20', st: 's7', lv: 'G', title: 'Η κρυμμένη νεκροκεφαλή', card: 'holbein',
+  intro: 'Δύο πρέσβεις ποζάρουν ανάμεσα σε όργανα αστρονομίας. Στο πάτωμα, ένα παράξενο μακρόστενο σχήμα. Αν κοιτάξεις τον πίνακα από το πλάι, σχεδόν ακουμπώντας τον τοίχο, το σχήμα γίνεται νεκροκεφαλή.',
+  items: [
+    { t: 'w', w: 'anam', q: 'Το σχέδιο είναι 5 φορές πλατύτερο απ\' όσο ψηλό. «Στρίμωξέ» το με το ρυθμιστικό ώσπου η νεκροκεφαλή να γίνει στρογγυλή.', h: ['Θέλεις πλάτος : ύψος = 1.', 'Το 5 · s πρέπει να γίνει 1.'] },
+    { t: 'num', q: 'Με ποιον αριθμό s πρέπει να πολλαπλασιαστεί το πλάτος για να γίνει ίσο με το ύψος; Γράψε κλάσμα ή δεκαδικό.', a: .2, tol: .001, h: ['5 · s = 1, άρα s = ;'] },
+    { t: 'mcq', q: 'Πώς λέγεται η τεχνική να παραμορφώνεις μια εικόνα ώστε να φαίνεται σωστά μόνο από μια ορισμένη θέση;', o: ['Ανάμορφωση', 'Πουαντιγισμός', 'Κάνναβος', 'Ψηφιδωτό'], a: 0, why: { 1: 'Ο πουαντιγισμός είναι ζωγραφική με κουκκίδες.', 2: 'Ο κάνναβος μεγεθύνει χωρίς να παραμορφώνει.', 3: 'Το ψηφιδωτό είναι εικόνα από ψηφίδες.' }, ex: 'Τη βλέπεις και σήμερα στους δρόμους: τα γράμματα «STOP» ή «ΣΧΟΛΕΙΟ» στο οδόστρωμα είναι πολύ μακρόστενα για να διαβάζονται σωστά από τον οδηγό.' }
+  ] },
+{ id: 'a21', st: 's7', lv: 'L', title: 'Το σκοτεινό δωμάτιο', card: 'vermeer',
+  intro: 'Κλείσε τα παράθυρα ενός δωματίου και άνοιξε μια μικρή τρύπα στο παντζούρι. Στον απέναντι τοίχο εμφανίζεται ο δρόμος έξω, με χρώματα, κίνηση… και ανάποδα. Αυτό είναι το σκοτεινό δωμάτιο, η camera obscura.',
+  items: [
+    { t: 'w', w: 'camera', q: 'Ένα δέντρο 2 m απέχει 10 m από την τρύπα. Μετακίνησε την οθόνη ώσπου το είδωλο να έχει ύψος 10 cm.', h: ['Τα δύο τρίγωνα (δέντρο–τρύπα και τρύπα–είδωλο) είναι όμοια: h / 2 = d / 10.', 'h = 0,1 m. Λύσε ως προς d.'] },
+    { t: 'num', q: 'Ένας πύργος 3 m απέχει 12 m από την τρύπα και η οθόνη είναι 0,4 m πίσω της. Πόσο ψηλό είναι το είδωλο σε cm;', a: 10, tol: .1, unit: 'cm', h: ['h = 3 · 0,4 / 12 σε μέτρα.', 'Μετάτρεψε σε εκατοστά.'], miss: [{ v: .1, m: 'Σωστό σε μέτρα. Η ερώτηση ζητά εκατοστά.' }] },
+    { t: 'mcq', q: 'Γιατί το είδωλο είναι ανάποδα;', o: ['Γιατί οι ακτίνες από την κορυφή και από τη βάση διασταυρώνονται στην τρύπα', 'Γιατί το φως πέφτει από ψηλά', 'Γιατί ο τοίχος καθρεφτίζει', 'Γιατί η τρύπα είναι στρογγυλή'], a: 0, why: { 1: 'Το φως κινείται σε ευθείες από κάθε σημείο του αντικειμένου, όχι μόνο από πάνω.', 2: 'Ένας καθρέφτης δεν θα γύριζε την εικόνα πάνω-κάτω.', 3: 'Με τετράγωνη τρύπα θα έβγαινε το ίδιο.' } },
+    { t: 'mcq', q: 'Ποια πρόταση για τον Βερμέερ είναι η πιο τίμια;', o: ['Σίγουρα ζωγράφιζε μόνο με camera obscura', 'Σίγουρα δεν χρησιμοποίησε ποτέ οπτικά όργανα', 'Είναι υπόθεση ιστορικών ότι χρησιμοποίησε σκοτεινό θάλαμο· δεν υπάρχει απόδειξη', 'Εφηύρε τη φωτογραφία'], a: 2, why: { 0: 'Δεν έχει σωθεί κανένα έγγραφο που να το λέει.', 1: 'Ούτε αυτό μπορούμε να το πούμε με βεβαιότητα.', 3: 'Η φωτογραφία ήρθε σχεδόν δύο αιώνες μετά.' } }
+  ] },
+/* ---------- 8. Ιμπρεσιονισμός ---------- */
+{ id: 'a22', st: 's8', lv: 'D', title: 'Κουκκίδες που γίνονται χρώμα', card: 'seurat',
+  intro: 'Πλησίασε έναν πίνακα του Σερά και θα δεις μόνο κουκκίδες: μπλε, κίτρινες, πράσινες, πορτοκαλί. Απομακρύνσου και οι κουκκίδες γίνονται γρασίδι, νερό, ομπρέλες. Το μάτι σου κάνει τη μίξη.',
+  items: [
+    { t: 'mcq', q: 'Κοίτα την εικόνα από μακριά. Τι χρώμα φαίνεται να έχει το κάτω μέρος, όπου ανακατεύονται μπλε και κίτρινες κουκκίδες με πράσινες;', fig: 'seurat', o: ['Κόκκινο', 'Πράσινο', 'Μαύρο', 'Μοβ'], a: 1, why: { 0: 'Δεν υπάρχει καμία κόκκινη κουκκίδα.', 2: 'Οι κουκκίδες είναι φωτεινές, δεν σκουραίνουν τόσο.', 3: 'Για μοβ θα χρειαζόταν κόκκινο με μπλε.' } },
+    { t: 'num', q: 'Ο πίνακας «Γκραντ Ζατ» είναι περίπου 2 m × 3 m, δηλαδή 200 cm × 300 cm. Αν κάθε κουκκίδα πιάνει 1 cm², πόσες κουκκίδες χωράνε;', a: 60000, unit: 'κουκκίδες', h: ['Εμβαδό ορθογωνίου: 200 × 300.'], miss: [{ v: 6, m: 'Αυτά είναι τετραγωνικά μέτρα. Θέλουμε τετραγωνικά εκατοστά.' }, { v: 500, m: 'Πρόσθεσες. Το εμβαδό θέλει πολλαπλασιασμό.' }] },
+    { t: 'num', q: 'Μια οθόνη υπολογιστή έχει 1920 × 1080 κουκκίδες (pixel). Πόσα pixel έχει συνολικά;', a: 2073600, unit: 'pixel', h: ['1920 × 1080 = ;', 'Μπορείς να γράψεις και 1920*1080.'] },
+    { t: 'mcq', q: 'Τι κοινό έχουν ο Σερά και η οθόνη σου;', o: ['Και τα δύο φτιάχνουν την εικόνα από πολλά μικρά σημεία χρώματος', 'Και τα δύο χρησιμοποιούν λάδι', 'Και τα δύο φτιάχτηκαν στο Παρίσι', 'Τίποτα'], a: 0, why: { 1: 'Η οθόνη φτιάχνει χρώμα με φως, όχι με μπογιά.', 2: 'Η πρώτη έγχρωμη οθόνη δεν φτιάχτηκε στο Παρίσι.', 3: 'Ψάξε στην εικόνα από κοντά: τι βλέπεις;' } }
+  ] },
+{ id: 'a23', st: 's8', lv: 'G', title: 'Χρώματα με αριθμούς', card: 'maxwell',
+  intro: 'Στην οθόνη κάθε pixel έχει τρία μικρά φωτάκια: κόκκινο, πράσινο, μπλε. Καθένα ανάβει από 0 ως 255. Τρεις αριθμοί, ένα χρώμα.',
+  items: [
+    { t: 'w', w: 'rgb', q: 'Ένας ψηφιακός ζωγράφος θέλει το ζεστό κίτρινο ενός ηλιοτρόπιου. Ρύθμισε τα τρία φώτα ώσπου το δικό σου χρώμα να μοιάζει με του πίνακα.', h: ['Το κίτρινο του φωτός βγαίνει από κόκκινο και πράσινο, με πολύ λίγο μπλε.', 'Δοκίμασε R κοντά στο 230, G κοντά στο 180, B χαμηλά.'] },
+    { t: 'mcq', q: 'Τι χρώμα βγαίνει αν ανάψεις μόνο κόκκινο και πράσινο φως στο μέγιστο, (255, 255, 0);', o: ['Καφέ', 'Κίτρινο', 'Μαύρο', 'Μοβ'], a: 1, why: { 0: 'Με μπογιές ίσως. Με φως το αποτέλεσμα είναι πιο φωτεινό από τα δύο.', 2: 'Μαύρο είναι όταν όλα είναι σβηστά, (0, 0, 0).', 3: 'Το μοβ θέλει κόκκινο με μπλε.' }, ex: 'Το φως προσθέτει: όσο περισσότερα φώτα ανάβεις, τόσο πιο φωτεινό το χρώμα. Όλα μαζί δίνουν λευκό.' },
+    { t: 'num', q: 'Κάθε φως έχει 256 τιμές (0 έως 255). Πόσα διαφορετικά χρώματα μπορεί να δείξει ένα pixel;', a: 16777216, h: ['256 επιλογές για το κόκκινο, 256 για το πράσινο, 256 για το μπλε.', '256³ = 256 · 256 · 256. Γράψε 256^3.'], miss: [{ v: 768, m: 'Πρόσθεσες. Κάθε επιλογή για το κόκκινο συνδυάζεται με κάθε επιλογή για τα άλλα δύο, άρα πολλαπλασιάζουμε.' }] },
+    { t: 'num', q: 'Στη σελίδα ενός ιστότοπου το χρώμα γράφεται #FF8000 στο δεκαεξαδικό σύστημα: FF για το κόκκινο, 80 για το πράσινο, 00 για το μπλε. Πόσο είναι το πράσινο στο δεκαδικό; (80 στο δεκαεξαδικό = 8 · 16 + 0)', a: 128, h: ['8 · 16 = ;'] }
+  ] },
+/* ---------- 9. Μοντέρνα τέχνη ---------- */
+{ id: 'a24', st: 's9', lv: 'D', title: 'Τα ορθογώνια του Μοντριάν', card: 'mondrian',
+  intro: 'Μαύρες γραμμές, ένα μεγάλο κόκκινο ορθογώνιο, ένα μικρό μπλε, ένα κίτρινο στη γωνία. Ο πίνακας μοιάζει απλός. Ας τον μετρήσουμε με τετραγωνάκια.',
+  items: [
+    { t: 'num', q: 'Όλος ο πίνακας είναι 10 × 10 τετραγωνάκια. Πόσα τετραγωνάκια πιάνει το κόκκινο ορθογώνιο;', fig: 'mondrian', a: 20, unit: 'τετραγωνάκια', h: ['Μέτρα πόσα τετραγωνάκια έχει στο πλάτος και πόσα στο ύψος.', '5 × 4 = ;'], miss: [{ v: 9, m: 'Πρόσθεσες πλάτος και ύψος. Για το εμβαδό πολλαπλασιάζουμε.' }, { v: 18, m: 'Αυτή είναι η περίμετρος του κόκκινου.' }] },
+    { t: 'num', q: 'Τι ποσοστό (%) του πίνακα είναι κόκκινο;', a: 20, unit: '%', h: ['20 από τα 100 τετραγωνάκια.'] },
+    { t: 'num', q: 'Ποια είναι η περίμετρος του κίτρινου τετραγώνου, σε πλευρές τετραγωνακίων;', a: 8, h: ['Το κίτρινο είναι 2 × 2. Μέτρα γύρω γύρω.'], miss: [{ v: 4, m: 'Αυτό είναι το εμβαδό του κίτρινου. Η περίμετρος είναι το μήκος γύρω γύρω.' }] },
+    { t: 'num', q: 'Τι ποσοστό του πίνακα έχει χρώμα (κόκκινο, μπλε ή κίτρινο);', a: 30, unit: '%', h: ['Κόκκινο 20, μπλε 3 × 2, κίτρινο 2 × 2.', '20 + 6 + 4 = ;'] }
+  ] },
+{ id: 'a25', st: 's9', lv: 'G', title: 'Οι πλακοστρώσεις του Έσερ', card: 'escher',
+  intro: 'Ο Έσερ ξεκινούσε από ένα απλό σχήμα, ένα τετράγωνο. Έκοβε ένα κομμάτι από τη μία πλευρά και το κολλούσε στην απέναντι. Με λίγες τέτοιες «χειρουργικές επεμβάσεις», το τετράγωνο γινόταν σαύρα.',
+  items: [
+    { t: 'mcq', q: 'Κόβεις ένα κομμάτι από την πάνω πλευρά και το κολλάς στην κάτω. Τι γίνεται με το εμβαδό του πλακιδίου;', fig: 'escher', o: ['Μένει ίδιο', 'Μεγαλώνει', 'Μικραίνει', 'Διπλασιάζεται'], a: 0, why: { 1: 'Ό,τι πρόσθεσες κάτω το αφαίρεσες από πάνω.', 2: 'Δεν πέταξες τίποτα: το κομμάτι απλώς άλλαξε θέση.', 3: 'Δεν προστέθηκε καινούργιο υλικό.' } },
+    { t: 'num', q: 'Αν το αρχικό τετράγωνο έχει πλευρά 6 cm, πόσο είναι το εμβαδό του νέου πλακιδίου σε cm²;', a: 36, unit: 'cm²', h: ['Ίδιο με το εμβαδό του τετραγώνου.', '6 × 6 = ;'], miss: [{ v: 24, m: 'Αυτή είναι η περίμετρος του τετραγώνου.' }] },
+    { t: 'mcq', q: 'Γιατί τα νέα πλακίδια ταιριάζουν μεταξύ τους χωρίς κενό;', o: ['Γιατί το «εξόγκωμα» πάνω ταιριάζει ακριβώς στην «εσοχή» του πλακιδίου από πάνω, με μεταφορά', 'Γιατί είναι στρογγυλά', 'Γιατί είναι μικρά', 'Γιατί έχουν πολλά χρώματα'], a: 0, why: { 1: 'Τα κυκλικά σχήματα αφήνουν κενά.', 2: 'Το μέγεθος δεν παίζει ρόλο.', 3: 'Το χρώμα δεν αλλάζει το σχήμα.' } },
+    { t: 'mcq', q: 'Ποιο μέρος επισκέφθηκε ο Έσερ, το 1922 και το 1936, και άλλαξε τη δουλειά του;', o: ['Την Αλάμπρα στη Γρανάδα', 'Τον Παρθενώνα', 'Το Λασκώ', 'Τη Φλωρεντία μόνο για τον Μπρουνελέσκι'], a: 0, why: { 1: 'Ο Έσερ ταξίδεψε στην Ιταλία και στην Ισπανία. Τα πλακάκια που αντέγραψε ήταν στην Ισπανία.', 2: 'Το Λασκώ ανακαλύφθηκε το 1940.', 3: 'Στην Ιταλία έζησε χρόνια, αλλά τα πλακάκια ήταν αλλού.' } }
+  ] },
+{ id: 'a26', st: 's9', lv: 'G', title: 'Κυβισμός και αδύνατα σχήματα', card: 'penrose',
+  intro: 'Ο Πικάσο ζωγράφιζε ένα πρόσωπο από μπροστά και από το πλάι μαζί. Ο Ρόιτερσβερντ σχεδίαζε τρίγωνα από κύβους που δεν θα μπορούσες ποτέ να χτίσεις. Και οι δύο ρωτούσαν: τι δείχνει στ\' αλήθεια ένα σχέδιο;',
+  items: [
+    { t: 'num', q: 'Πόσες έδρες ενός κύβου μπορείς να δεις το πολύ με μια ματιά, από ένα σημείο;', a: 3, h: ['Κοίτα ένα ζάρι από τη γωνία του.'] },
+    { t: 'num', q: 'Στο «αδύνατο τρίγωνο» κάθε γωνία μοιάζει ορθή. Πόσες μοίρες θα έκαναν οι τρεις γωνίες μαζί;', fig: 'penrose', a: 270, unit: '°', h: ['3 × 90 = ;'] },
+    { t: 'mcq', q: 'Γιατί ένα τέτοιο τρίγωνο δεν μπορεί να υπάρξει στο επίπεδο;', o: ['Γιατί σε κάθε τρίγωνο οι γωνίες έχουν άθροισμα 180°', 'Γιατί είναι πολύ μεγάλο', 'Γιατί οι πλευρές είναι ίσες', 'Μπορεί, αν το χρωματίσεις σωστά'], a: 0, why: { 1: 'Το μέγεθος δεν παίζει ρόλο.', 2: 'Ισόπλευρα τρίγωνα υπάρχουν, με γωνίες 60°.', 3: 'Το χρώμα δεν αλλάζει τις γωνίες.' }, ex: 'Το σχέδιο κάνει το μυαλό να «διαβάζει» κάθε γωνία χωριστά σαν τρισδιάστατη, ενώ ολόκληρο δεν στέκει πουθενά.' },
+    { t: 'mcq', q: 'Ποιος σχεδίασε πρώτος, το 1934, ένα αδύνατο τρίγωνο;', o: ['Ο Όσκαρ Ρόιτερσβερντ', 'Ο Λεονάρντο', 'Ο Ευκλείδης', 'Ο Μοντριάν'], a: 0, why: { 1: 'Ο Λεονάρντο έζησε 400 χρόνια νωρίτερα.', 2: 'Ο Ευκλείδης θα έλεγε αμέσως ότι οι γωνίες δεν βγαίνουν.', 3: 'Ο Μοντριάν δεν σχεδίαζε τρισδιάστατα σχήματα.' } }
+  ] },
+/* ---------- 10. Ψηφιακή τέχνη ---------- */
+{ id: 'a27', st: 's10', lv: 'G', title: 'Το τρίγωνο του Σιερπίνσκι', card: 'sierpinski',
+  intro: 'Πάρε ένα τρίγωνο. Ένωσε τα μέσα των πλευρών του και βγάλε το τρίγωνο της μέσης. Κάνε το ίδιο στα τρία που έμειναν. Και ξανά. Και ξανά.',
+  items: [
+    { t: 'w', w: 'sierp', q: 'Ανέβασε το επίπεδο ώσπου τα μαύρα τρίγωνα να γίνουν 27.', h: ['Σε κάθε βήμα κάθε τρίγωνο γίνεται 3.', '1, 3, 9, ;'] },
+    { t: 'num', q: 'Πόσα μαύρα τρίγωνα υπάρχουν στο επίπεδο 4;', a: 81, h: ['3⁴ = 3 · 3 · 3 · 3.'], miss: [{ v: 12, m: 'Πολλαπλασίασες 3 · 4. Σε κάθε βήμα πολλαπλασιάζουμε ξανά με το 3.' }] },
+    { t: 'num', q: 'Και στο επίπεδο 5;', a: 243, h: ['81 · 3 = ;'] },
+    { t: 'num', q: 'Σε κάθε βήμα μένουν τα 3/4 της μαύρης επιφάνειας. Τι μέρος του αρχικού τριγώνου μένει μαύρο μετά από 3 βήματα; Γράψε κλάσμα.', a: '27/64', h: ['(3/4)³ = ;'], ex: 'Αν συνεχίσεις για πάντα, το μαύρο εμβαδό πλησιάζει το 0, κι όμως το σχήμα δεν εξαφανίζεται.' }
+  ] },
+{ id: 'a28', st: 's10', lv: 'L', title: 'Η χιονονιφάδα του Κοχ', card: 'koch',
+  intro: 'Πάρε ένα ισόπλευρο τρίγωνο. Σε κάθε πλευρά, χώρισέ τη στα τρία και στο μεσαίο κομμάτι φύτρωσε ένα μικρότερο τρίγωνο. Επανάλαβε. Η χιονονιφάδα μεγαλώνει, αλλά χωράει πάντα στη σελίδα.',
+  items: [
+    { t: 'num', q: 'Το αρχικό τρίγωνο έχει πλευρά 9 cm. Κάθε βήμα πολλαπλασιάζει την περίμετρο με 4/3. Πόση είναι η περίμετρος μετά από 1 βήμα;', fig: ['koch', 2], a: 36, unit: 'cm', h: ['Αρχική περίμετρος 27 cm.', '27 · 4/3 = ;'] },
+    { t: 'num', q: 'Και μετά από 2 βήματα;', a: 48, unit: 'cm', h: ['36 · 4/3 = ;'] },
+    { t: 'num', q: 'Πόσες πλευρές έχει η χιονονιφάδα μετά από 3 βήματα; (Κάθε πλευρά γίνεται 4.)', a: 192, h: ['3 · 4³ = ;'] },
+    { t: 'mcq', q: 'Τι συμβαίνει αν συνεχίσεις για πάντα;', o: ['Η περίμετρος γίνεται άπειρη, ενώ το εμβαδό μένει πεπερασμένο', 'Και τα δύο γίνονται άπειρα', 'Και τα δύο μένουν πεπερασμένα', 'Το εμβαδό γίνεται άπειρο και η περίμετρος πεπερασμένη'], a: 0, why: { 1: 'Η χιονονιφάδα χωράει πάντα μέσα σε έναν κύκλο. Το εμβαδό της δεν ξεπερνά του κύκλου.', 2: 'Η περίμετρος πολλαπλασιάζεται κάθε φορά με 4/3 > 1, άρα μεγαλώνει χωρίς όριο.', 3: 'Ανάποδα.' }, ex: 'Το εμβαδό πλησιάζει τα 8/5 του αρχικού τριγώνου.' }
+  ] },
+{ id: 'a29', st: 's10', lv: 'G', title: 'Η σπείρα του Φιμπονάτσι', card: 'fibonacci',
+  intro: 'Βάλε δύο μικρά τετράγωνα δίπλα δίπλα. Πάνω τους ένα με πλευρά όσο και τα δύο μαζί. Δίπλα ένα ακόμα μεγαλύτερο. Οι πλευρές φτιάχνουν μια ακολουθία που βρίσκεις στα ηλιοτρόπια, στα κουκουνάρια, στα κελύφη.',
+  items: [
+    { t: 'fill', q: 'Συμπλήρωσε την ακολουθία: κάθε όρος είναι το άθροισμα των δύο προηγούμενων.', fig: 'fib', grid: [[1, 1, 2, 3, 5, 8, null, null]], sol: [[1, 1, 2, 3, 5, 8, 13, 21]], h: ['5 + 8 = ;', 'Μετά: 8 + 13 = ;'] },
+    { t: 'num', q: 'Διαίρεσε το 21 με το 13. Τι βγαίνει; (με τρία δεκαδικά)', a: 1.615, tol: .002, h: ['21 : 13 = ;'], ex: 'Οι λόγοι διαδοχικών όρων πλησιάζουν τον φ ≈ 1,618, τη χρυσή τομή του Ευκλείδη.' },
+    { t: 'mcq', q: 'Σε ένα ηλιοτρόπιο μετράμε συχνά 34 σπείρες προς τη μία μεριά και 55 προς την άλλη. Τι είναι αυτοί οι αριθμοί;', o: ['Δύο διαδοχικοί όροι της ακολουθίας Φιμπονάτσι', 'Δύο πρώτοι αριθμοί', 'Πολλαπλάσια του 11', 'Τυχαίοι αριθμοί'], a: 0, why: { 1: 'Το 34 διαιρείται με το 2.', 2: 'Το 34 δεν διαιρείται με το 11.', 3: 'Μετράμε τα ίδια ζευγάρια σε πολλά ηλιοτρόπια. Δεν είναι τυχαίο.' } }
+  ] },
+{ id: 'a30', st: 's10', lv: 'L', title: 'Καμπύλες που ζωγραφίζουν', card: 'lissajous',
+  intro: 'Ένας τύπος, ένα ρυθμιστικό, και η οθόνη γεμίζει λουλούδια. Ο ρόδακας r = cos(kθ) είναι μια από τις πιο παλιές «ψηφιακές» ζωγραφιές: την περιέγραψε τον 18ο αιώνα ο Ιταλός μοναχός Γκουίντο Γκράντι.',
+  items: [
+    { t: 'w', w: 'rose', q: 'Άλλαξε το k και βρες τον ρόδακα με ακριβώς 5 πέταλα.', h: ['Δοκίμασε περιττούς αριθμούς.', 'Με περιττό k βγαίνουν k πέταλα.'] },
+    { t: 'num', q: 'Πόσα πέταλα έχει ο ρόδακας για k = 4;', a: 8, unit: 'πέταλα', h: ['Με άρτιο k βγαίνουν 2k πέταλα.'], miss: [{ v: 4, m: 'Για άρτιο k τα πέταλα διπλασιάζονται. Δοκίμασε το k = 4 στο ρυθμιστικό.' }] },
+    { t: 'num', q: 'Και για k = 7;', a: 7, unit: 'πέταλα' },
+    { t: 'mcq', q: 'Η καμπύλη Λισαζού x = sin(t + 90°), y = sin(t), όπου τα δύο ημίτονα έχουν ίδια συχνότητα και διαφορά 90°, είναι…', fig: ['lissa', 3, 2, 90], o: ['κύκλος (ή έλλειψη)', 'ευθεία', 'παραβολή', 'οκτάρι'], a: 0, why: { 1: 'Ευθεία βγαίνει όταν η διαφορά φάσης είναι 0°.', 2: 'Με ημίτονα δεν βγαίνει παραβολή.', 3: 'Το οκτάρι θέλει λόγο συχνοτήτων 1 : 2.' }, ex: 'Αφού sin(t + 90°) = cos(t), έχουμε x = cos t, y = sin t: κύκλος. Στο σχήμα βλέπεις μια πιο σύνθετη, με λόγο 3 : 2.' }
+  ] }
+];
+/* ======================= ΕΦΑΡΜΟΓΗ ======================= */
+FIG.byzT = () => SV(460, 340, WID.byz.draw([-50, -50], false), 460);
+const SECS = [{ id: 'tax', n: '🏛 Ταξίδι στον χρόνο' }, { id: 'erg', n: '🖌 Εργαστήριο' }, { id: 'pin', n: '🖼 Η πινακοθήκη μου' }];
+const S = { sec: store.get('tx.sec', 'tax'), lv: store.get('tx.lv', 'all'), act: null, st: null, tool: null, pv: 'works',
+  done: store.get('tx.done', {}), jour: store.get('tx.jour', []), gal: store.get('tx.gal', []) };
+function saveAll() { store.put('tx.done', S.done); store.put('tx.jour', S.jour); }
+let ALL = ACTS.slice();
+const stOf = id => ST.find(s => s.id === id);
+const stars = n => `<span class="stars">${'★'.repeat(n || 0)}<i>${'★'.repeat(3 - (n || 0))}</i></span>`;
+const lvTag = lv => `<span class="lv lv-${lv}">${LVN[lv]}</span>`;
+
+function go() {
+  $('secSeg').innerHTML = SECS.map(s => `<button class="${S.sec === s.id ? 'on' : ''}" data-s="${s.id}">${s.n}</button>`).join('');
+  $('secSeg').querySelectorAll('button').forEach(b => b.onclick = () => { S.sec = b.dataset.s; store.put('tx.sec', S.sec); S.act = null; S.st = null; S.tool = null; go(); });
+  renderList();
+  if (S.sec === 'tax') { if (S.act) loadAct(ALL.find(a => a.id === S.act.id)); else if (S.st) stationView(S.st); else homeView(); }
+  else if (S.sec === 'erg') { toolView(S.tool || TOOLS[0].id); }
+  else pinView(S.pv);
+}
+
+/* ---------- λίστα αριστερά ---------- */
+function renderList() {
+  const L = $('list'); let h = '<button class="btn close" onclick="$(\'app\').classList.remove(\'showlist\')">✕ Κλείσιμο</button>';
+  if (S.sec === 'tax') {
+    const nd = ALL.filter(a => S.done[a.id]).length;
+    h += `<h3>Οι σταθμοί του ταξιδιού</h3><div class="muted" style="font-size:12.5px;margin:-4px 2px 8px">${nd} από ${ALL.length} δραστηριότητες · ${Object.values(S.done).reduce((s, v) => s + v, 0)} ★</div>
+    <div class="lvf">${[['all', 'Όλες'], ['D', 'Δημοτικό'], ['G', 'Γυμνάσιο'], ['L', 'Λύκειο']].map(([k, n]) => `<button class="${S.lv === k ? 'on' : ''}" data-lv="${k}">${n}</button>`).join('')}</div>`;
+    ST.forEach((st, i) => { const A = ALL.filter(a => a.st === st.id && (S.lv === 'all' || a.lv === S.lv)); if (!A.length && S.lv !== 'all') return;
+      h += `<div class="sth ${S.st === st.id && !S.act ? 'on' : ''}" data-st="${st.id}"><span class="si">${st.ic}</span><span><b>${i + 1}. ${st.n}</b><small>${st.yr}</small></span></div>`;
+      A.forEach(a => { h += `<div class="it ${S.done[a.id] ? 'done' : ''} ${S.act && S.act.id === a.id ? 'on' : ''}" data-a="${a.id}"><span class="nm">${S.done[a.id] ? '✓' : '•'}</span><span><b>${esc(a.title)}</b>${lvTag(a.lv)} ${a.mine ? '<span class="mine">δική μου</span>' : ''} ${S.done[a.id] ? stars(S.done[a.id]) : ''}</span></div>`; }); });
+    h += `<div class="mybar"><button class="btn" id="bMine">📁 Οι δικές μου</button><button class="btn" id="bJour">📓 Ημερολόγιο</button></div>`;
+  } else if (S.sec === 'erg') {
+    h += `<h3>Τα εργαλεία του ζωγράφου</h3><p class="muted" style="font-size:12.5px;margin:-4px 2px 10px">Φτιάξε το δικό σου έργο με έναν μαθηματικό κανόνα και κρέμασέ το στην πινακοθήκη σου.</p>`;
+    TOOLS.forEach(t => h += `<div class="it ${S.tool === t.id ? 'on' : ''}" data-t="${t.id}"><span class="nm" style="font-size:16px">${t.ic}</span><span><b>${t.n}</b><small class="muted" style="display:block;font-size:12px">${t.d}</small></span></div>`);
+  } else {
+    const nc = new Set(ALL.filter(a => S.done[a.id] && a.card).map(a => a.card)).size;
+    h += `<h3>Η πινακοθήκη μου</h3>`;
+    [['works', '🖼', 'Τα έργα μου', S.gal.length + ' έργα'], ['cards', '🃏', 'Κάρτες μουσείου', nc + ' από ' + Object.keys(CARDS).length], ['time', '🕰', 'Χρονογραμμή', ST.length + ' σταθμοί'], ['jour', '📓', 'Ημερολόγιο', S.jour.length + ' σημειώσεις']].forEach(([k, i, n, s]) =>
+      h += `<div class="it ${S.pv === k ? 'on' : ''}" data-p="${k}"><span class="nm" style="font-size:16px">${i}</span><span><b>${n}</b><small class="muted" style="display:block;font-size:12px">${s}</small></span></div>`);
+  }
+  L.innerHTML = h;
+  L.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { S.lv = b.dataset.lv; store.put('tx.lv', S.lv); renderList(); });
+  L.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { S.act = null; S.st = b.dataset.st; $('app').classList.remove('showlist'); renderList(); stationView(S.st); });
+  L.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { $('app').classList.remove('showlist'); loadAct(ALL.find(a => a.id === b.dataset.a)); });
+  L.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { $('app').classList.remove('showlist'); toolView(b.dataset.t); });
+  L.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { $('app').classList.remove('showlist'); pinView(b.dataset.p); });
+  if ($('bMine')) $('bMine').onclick = myModal; if ($('bJour')) $('bJour').onclick = () => { S.sec = 'pin'; S.pv = 'jour'; store.put('tx.sec', 'pin'); go(); };
+}
+
+/* ---------- χρονογραμμή ---------- */
+function timeline(big) {
+  const W = 980, H = 196, y = 100; let s = `<line x1="30" y1="${y}" x2="${W - 30}" y2="${y}" stroke="#c9a77a" stroke-width="6" stroke-linecap="round"/>`;
+  ST.forEach((st, i) => { const x = 86 + i * (W - 172) / 9, A = ALL.filter(a => a.st === st.id), d = A.filter(a => S.done[a.id]).length, f = A.length ? d / A.length : 0;
+    const r = 28, C = 2 * Math.PI * (r + 5), up = i % 2 === 1, ly = up ? y - 62 : y + 54;
+    s += `<g class="tst" data-st="${st.id}" style="cursor:pointer"><line x1="${x}" y1="${up ? y - 34 : y + 34}" x2="${x}" y2="${up ? y - 46 : y + 40}" stroke="#c9a77a" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f === 1 ? '#fff4d6' : f ? '#fff' : '#f1ebe1'}" stroke="${f === 1 ? '#c9a227' : '#b9a07a'}" stroke-width="3"/>
+      <circle cx="${x}" cy="${y}" r="${r + 5}" fill="none" stroke="#1f8a4c" stroke-width="5" stroke-dasharray="${(C * f).toFixed(1)} ${C}" transform="rotate(-90 ${x} ${y})" opacity="${f ? 1 : 0}"/>
+      <text x="${x}" y="${y + 10}" text-anchor="middle" font-size="27" style="${f ? '' : 'filter:grayscale(.85);opacity:.6'}">${st.ic}</text>
+      <text x="${x}" y="${ly}" text-anchor="middle" font-size="13" font-weight="700" fill="#5a2e12">${i + 1}. ${st.sh}</text>
+      <text x="${x}" y="${ly + 15}" text-anchor="middle" font-size="11" fill="#7d6a55">${st.yr}${big ? ` · <tspan fill="#1f8a4c" font-weight="700">${d}/${A.length}</tspan>` : ''}</text></g>`; });
+  return `<div class="tline"><svg viewBox="0 0 ${W} ${H}">${s}</svg></div>`;
+}
+function bindTimeline(el) { el.querySelectorAll('.tst').forEach(g => g.onclick = () => { S.sec = 'tax'; S.act = null; S.st = g.dataset.st; store.put('tx.sec', 'tax'); go(); }); }
+function homeView() {
+  $('task').innerHTML = `<h2>🏛 Ταξίδι στον χρόνο</h2><p style="margin:4px 0">Δέκα σταθμοί, από τις χαρακιές σε ένα κόκαλο ως τα φράκταλ στην οθόνη. Σε κάθε σταθμό ζωγράφοι και μαθηματικοί λύνουν το ίδιο πρόβλημα: πώς μετράς, πώς επαναλαμβάνεις, πώς δείχνεις τον χώρο. Διάλεξε σταθμό στη χρονογραμμή ή στη λίστα.</p>`;
+  const nd = ALL.filter(a => S.done[a.id]).length;
+  $('work').innerHTML = timeline(true) + `<div class="stgrid">${ST.map((st, i) => { const A = ALL.filter(a => a.st === st.id); return `<div class="stc" data-st="${st.id}"><div class="si">${st.ic}</div><b>${i + 1}. ${st.n}</b><small>${st.yr}</small><div class="muted" style="font-size:12px;margin-top:4px">${A.filter(a => S.done[a.id]).length} / ${A.length} δραστηριότητες</div></div>`; }).join('')}</div>
+   <div class="panel" style="margin-top:12px"><h4>🎨 Πώς δουλεύει</h4><p style="margin:0">Κάθε δραστηριότητα που τελειώνεις σού δίνει μια <b>κάρτα μουσείου</b> για έναν καλλιτέχνη ή μαθηματικό. Στο <b>Εργαστήριο</b> φτιάχνεις δικά σου έργα με καλειδοσκόπιο, ψηφιδωτά, καμπύλες, φράκταλ, ορθογώνια και προοπτική. Όλα μαζεύονται στην <b>πινακοθήκη</b> σου. Μέχρι τώρα: ${nd} από ${ALL.length} δραστηριότητες.</p></div>`;
+  bindTimeline($('work')); $('work').querySelectorAll('.stc').forEach(c => c.onclick = () => { S.st = c.dataset.st; renderList(); stationView(S.st); });
+}
+function stationView(id) {
+  const st = stOf(id), i = ST.indexOf(st); S.st = id; S.act = null;
+  $('task').innerHTML = `<h2><span style="font-size:26px">${st.ic}</span> ${i + 1}. ${st.n} <span class="muted" style="font:600 14px 'Segoe UI'">${st.yr}</span></h2><p class="lead">${st.intro}</p>`;
+  const A = ALL.filter(a => a.st === id);
+  $('work').innerHTML = timeline(false) + `<div class="cardg">${A.map(a => { const c = CARDS[a.card]; return `<div class="kc act ${S.done[a.id] ? 'ok' : ''}" data-a="${a.id}"><div class="row" style="justify-content:space-between">${lvTag(a.lv)}${S.done[a.id] ? stars(S.done[a.id]) : ''}</div><b>${esc(a.title)}</b><small>${a.items.length} βήματα${c ? ' · κάρτα: ' + c.i + ' ' + c.n : ''}</small>${a.mine ? '<span class="mine">δική μου</span>' : ''}</div>`; }).join('')}</div>
+   <div class="row" style="margin-top:12px">${i > 0 ? `<button class="btn" id="stPrev">← ${ST[i - 1].ic} ${ST[i - 1].n}</button>` : ''}<span style="flex:1"></span>${i < ST.length - 1 ? `<button class="btn" id="stNext">${ST[i + 1].ic} ${ST[i + 1].n} →</button>` : ''}</div>`;
+  bindTimeline($('work'));
+  $('work').querySelectorAll('[data-a]').forEach(c => c.onclick = () => loadAct(ALL.find(a => a.id === c.dataset.a)));
+  if ($('stPrev')) $('stPrev').onclick = () => { renderList(); stationView(ST[i - 1].id); }; if ($('stNext')) $('stNext').onclick = () => { renderList(); stationView(ST[i + 1].id); };
+  renderList(); $('work').scrollTop = 0;
+}
+
+/* ---------- δραστηριότητα ---------- */
+let R = null; // τρέχουσα εκτέλεση
+function loadAct(a) {
+  if (!a) { homeView(); return; }
+  S.sec = 'tax'; S.act = a; S.ii = 0; S.st = a.st; const st = stOf(a.st);
+  R = { a, k: 0, hints: 0, wrong: 0, seen: a.items.map(() => 0), wr: a.items.map(() => 0) };
+  renderList();
+  $('task').innerHTML = `<h2>${esc(a.title)} ${lvTag(a.lv)} ${S.done[a.id] ? stars(S.done[a.id]) : ''}</h2><div class="muted" style="font-size:13px;margin-bottom:4px"><a href="#" id="toSt">${st.ic} ${st.n}</a> · ${st.yr}</div><div class="story"><div class="ic">${st.ic}</div><div>${esc(a.intro)}</div></div>`;
+  $('toSt').onclick = e => { e.preventDefault(); stationView(a.st); };
+  drawItems(); $('work').scrollTop = 0;
+}
+function drawItems() {
+  const a = R.a; let h = '';
+  a.items.forEach((it, k) => { const T = TYPES[it.t];
+    h += `<div class="item ${k < R.k ? 'done' : k === R.k ? 'cur' : 'lock'}" id="it${k}"><div class="ty">Βήμα ${k + 1} από ${a.items.length} · ${T.label}</div><div class="q">${esc(it.q)}</div>
+      ${it.fig ? figHTML(it.fig) : ''}<div class="body">${T.html(it, k)}</div>
+      <div class="row ctl">${T.noCheck ? '' : `<button class="btn pri" data-chk="${k}">✓ Έλεγχος</button>`}${it.h && it.h.length ? `<button class="btn" data-hint="${k}">💡 Βοήθεια</button>` : ''}</div>
+      <div class="hints" id="hn${k}"></div><div class="fb" id="fb${k}"></div></div>`; });
+  h += `<div id="fin"></div>`;
+  $('work').innerHTML = h;
+  a.items.forEach((it, k) => { const el = $('it' + k); TYPES[it.t].bind(it, k, el);
+    const cb = el.querySelector('[data-chk]'); if (cb) cb.onclick = () => check(k);
+    const hb = el.querySelector('[data-hint]'); if (hb) hb.onclick = () => hint(k);
+    if (k < R.k) markDone(k, true); });
+}
+function figHTML(f) { const [n, ...args] = Array.isArray(f) ? f : [f]; return FIG[n] ? `<div class="figw">${FIG[n](...args)}</div>` : ''; }
+function hint(k) { const it = R.a.items[k]; if (R.seen[k] >= it.h.length) { toast('Δεν υπάρχει άλλη βοήθεια. Δοκίμασε!'); return; }
+  R.seen[k]++; R.hints++; $('hn' + k).innerHTML = it.h.slice(0, R.seen[k]).map(t => `<div class="hint">💡 ${esc(t)}</div>`).join(''); }
+function fb(k, cls, msg) { $('fb' + k).innerHTML = `<div class="cmt ${cls}">${msg}</div>`; }
+function check(k) { if (k !== R.k) return; const it = R.a.items[k]; const r = TYPES[it.t].check(it, k, $('it' + k));
+  if (r === null) return;
+  if (r === true) { markDone(k); return; }
+  R.wrong++; R.wr[k]++; fb(k, 'no', r || 'Όχι ακόμα. Κοίτα ξανά.'); if (TYPES[it.t].after) TYPES[it.t].after(it, k, $('it' + k), R.wr[k]); }
+function markDone(k, silent) { const it = R.a.items[k], el = $('it' + k); el.classList.remove('cur'); el.classList.add('done');
+  el.querySelectorAll('.ctl button').forEach(b => b.disabled = true);
+  if (TYPES[it.t].solved) TYPES[it.t].solved(it, k, el);
+  if (!silent) { S.ii = k + 1; fb(k, 'good', `<b>Σωστά.</b> ${it.ex ? esc(it.ex) : ''}`); R.k = k + 1;
+    if (R.k < R.a.items.length) { const n = $('it' + R.k); n.classList.remove('lock'); n.classList.add('cur'); setTimeout(() => n.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120); }
+    else finish(); } }
+function finish() { const a = R.a, n = R.hints === 0 && R.wrong === 0 ? 3 : R.hints === 0 ? 2 : 1, first = !S.done[a.id];
+  S.done[a.id] = Math.max(S.done[a.id] || 0, n); saveAll(); renderList();
+  const c = CARDS[a.card], i = ALL.indexOf(a), nx = ALL.slice(i + 1).find(x => S.lv === 'all' || x.lv === S.lv);
+  $('fin').innerHTML = `<div class="panel finp"><h4>🎉 Ολοκληρώθηκε ${stars(n)}</h4><p style="margin:0 0 8px">${n === 3 ? 'Χωρίς βοήθεια και χωρίς λάθος.' : n === 2 ? 'Χωρίς βοήθεια. Με λίγη προσοχή ακόμα, τρία αστέρια.' : 'Το κατάφερες με βοήθεια. Ξαναδοκίμασε χωρίς για περισσότερα αστέρια.'}</p>
+   ${c ? `<div class="mcard"><div class="i">${c.i}</div><div><small>${first ? 'Νέα κάρτα μουσείου' : 'Κάρτα μουσείου'}</small><b>${c.n}</b><em>${c.y}</em><p>${c.t}</p></div></div>` : ''}
+   <div class="row" style="margin-top:10px">${nx ? `<button class="btn pri" id="fNext">Επόμενη: ${esc(nx.title)} →</button>` : ''}<button class="btn" id="fAgain">↺ Ξανά</button><button class="btn" id="fSt">${stOf(a.st).ic} Στον σταθμό</button></div></div>`;
+  if (nx) $('fNext').onclick = () => loadAct(nx); $('fAgain').onclick = () => loadAct(a); $('fSt').onclick = () => stationView(a.st);
+  setTimeout(() => $('fin').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 150);
+  $('task').querySelector('h2').innerHTML = `${esc(a.title)} ${lvTag(a.lv)} ${stars(S.done[a.id])}`; }
+
+/* ---------- είδη στοιχείων ---------- */
+const TYPES = {
+  mcq: { label: 'Διάλεξε', noCheck: true,
+    html: (it, k) => `<div class="mcq">${it.o.map((o, i) => `<button class="opt" data-o="${i}">${esc(o)}</button>`).join('')}</div>`,
+    bind: (it, k, el) => el.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { if (k !== R.k) return; const i = +b.dataset.o;
+      if (i === it.a) { b.classList.add('good'); markDone(k); } else { b.classList.add('bad'); R.wrong++; R.wr[k]++; fb(k, 'no', esc((it.why && it.why[i]) || 'Όχι αυτό. Ξαναδιάβασε την ερώτηση.')); } }),
+    solved: (it, k, el) => { const b = el.querySelector(`[data-o="${it.a}"]`); if (b) b.classList.add('good'); } },
+  multi: { label: 'Διάλεξε όλα τα σωστά',
+    html: (it, k) => `<div class="mcq">${it.o.map((o, i) => `<label class="opt"><input type="checkbox" data-m="${i}"> ${esc(o)}</label>`).join('')}</div>`,
+    bind: () => {},
+    check: (it, k, el) => { const sel = [...el.querySelectorAll('[data-m]')].filter(c => c.checked).map(c => +c.dataset.m);
+      if (!sel.length) { fb(k, 'ok', 'Διάλεξε πρώτα τουλάχιστον ένα.'); return null; }
+      const extra = sel.filter(i => !it.a.includes(i)), miss = it.a.filter(i => !sel.includes(i));
+      if (!extra.length && !miss.length) return true;
+      return extra.length ? `Το «${esc(it.o[extra[0]])}» δεν ταιριάζει.${miss.length ? ' Και λείπει ακόμα κάτι.' : ''}` : `Σωστά όσα διάλεξες, αλλά λείπει${miss.length > 1 ? 'ουν' : ''} ακόμα ${miss.length}.`; },
+    solved: (it, k, el) => el.querySelectorAll('[data-m]').forEach(c => { c.checked = it.a.includes(+c.dataset.m); c.disabled = true; c.parentNode.classList.toggle('good', c.checked); }) },
+  num: { label: 'Υπολόγισε',
+    html: (it, k) => `<div class="ans"><input id="in${k}" autocomplete="off" placeholder="η απάντησή σου">${it.unit ? `<span class="muted">${esc(it.unit)}</span>` : ''}</div><div class="prev muted" id="pv${k}"></div>`,
+    bind: (it, k, el) => { const i = $('in' + k); i.onkeydown = e => { if (e.key === 'Enter') check(k); };
+      i.oninput = () => { try { const v = evalNum(i.value, it.unit); $('pv' + k).textContent = /[*/:^()sqrt√]/.test(i.value) ? '= ' + fmt(v, 6) : ''; } catch (e) { $('pv' + k).textContent = ''; } }; },
+    check: (it, k) => { let C; try { C = evalCands($('in' + k).value, it.unit); } catch (e) { fb(k, 'ok', esc(e.message)); return null; }
+      if (C.some(x => numOk(x, it))) return true; const v = C[C.length - 1];
+      const m = (it.miss || []).find(x => Math.abs(x.v - v) < Math.max(1e-6, Math.abs(x.v) * 1e-4)); if (m) return esc(m.m);
+      const a = typeof it.a === 'number' ? it.a : compile(String(it.a))();
+      return `Όχι ακόμα. Το ${fmt(v, 4)} είναι ${v > a ? 'μεγαλύτερο' : 'μικρότερο'} από το σωστό.${R.wr[k] >= 1 && it.h ? ' Δοκίμασε τη βοήθεια.' : ''}`; },
+    solved: (it, k) => { const i = $('in' + k); i.disabled = true; if (!i.value) i.value = String(it.a).replace('.', ','); } },
+  order: { label: 'Βάλε σε σειρά',
+    html: (it, k) => { const o = shuffle(it.o.map((x, i) => i), 3 + k * 7); if (o.every((v, i) => v === i)) o.reverse(); return `<ul class="ordl" id="ol${k}">${o.map(i => `<li data-i="${i}"><span>${esc(it.o[i])}</span><button data-u>↑</button><button data-d>↓</button></li>`).join('')}</ul>`; },
+    bind: (it, k, el) => { const ol = $('ol' + k); ol.onclick = e => { const b = e.target.closest('button'); if (!b || k !== R.k) return; const li = b.parentNode;
+      if (b.hasAttribute('data-u') && li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling); if (b.hasAttribute('data-d') && li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li); }; },
+    check: (it, k) => { const ord = [...$('ol' + k).children].map(li => +li.dataset.i), r = ord.filter((v, i) => v === i).length; return r === ord.length ? true : `${r} από ${ord.length} στη σωστή θέση.`; },
+    solved: (it, k) => { const ol = $('ol' + k); [...ol.children].sort((a, b) => a.dataset.i - b.dataset.i).forEach(li => ol.appendChild(li)); ol.querySelectorAll('button').forEach(b => b.disabled = true); } },
+  match: { label: 'Αντιστοίχισε',
+    html: (it, k) => { const R2 = shuffle(it.R.map((x, i) => i), 11 + k); return `<table class="mt">${it.L.map((l, i) => `<tr><td>${esc(l)}</td><td>→</td><td><select data-l="${i}"><option value="">διάλεξε…</option>${R2.map(j => `<option value="${j}">${esc(it.R[j])}</option>`).join('')}</select></td></tr>`).join('')}</table>`; },
+    bind: () => {},
+    check: (it, k, el) => { const s = [...el.querySelectorAll('[data-l]')]; if (s.some(x => x.value === '')) { fb(k, 'ok', 'Συμπλήρωσε πρώτα όλες τις γραμμές.'); return null; }
+      const r = s.filter(x => +x.value === +x.dataset.l).length; s.forEach(x => x.classList.toggle('n', +x.value !== +x.dataset.l)); return r === s.length ? true : `${r} από ${s.length} σωστές.`; },
+    solved: (it, k, el) => el.querySelectorAll('[data-l]').forEach(x => { x.value = x.dataset.l; x.disabled = true; x.classList.remove('n'); }) },
+  fill: { label: 'Συμπλήρωσε',
+    html: (it, k) => `<table class="fillg">${it.grid.map((r, i) => `<tr>${r.map((v, j) => `<td>${v == null ? `<input data-f="${i},${j}" inputmode="numeric">` : `<b>${v}</b>`}</td>`).join('')}</tr>`).join('')}</table>`,
+    bind: (it, k, el) => el.querySelectorAll('[data-f]').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') check(k); }),
+    check: (it, k, el) => { const I = [...el.querySelectorAll('[data-f]')]; if (I.some(x => !x.value.trim())) { fb(k, 'ok', 'Συμπλήρωσε πρώτα όλα τα κενά.'); return null; }
+      let bad = 0; I.forEach(x => { const [i, j] = x.dataset.f.split(',').map(Number); let C; try { C = evalCands(x.value); } catch (e) { C = [NaN]; } const ok = C.some(v => Math.abs(v - it.sol[i][j]) < 1e-9); x.className = ok ? 'y' : 'n'; if (!ok) bad++; });
+      return bad ? `${bad} ${bad === 1 ? 'κουτάκι δεν ταιριάζει' : 'κουτάκια δεν ταιριάζουν'} (κόκκινα).` : true; },
+    solved: (it, k, el) => el.querySelectorAll('[data-f]').forEach(x => { const [i, j] = x.dataset.f.split(',').map(Number); x.value = it.sol[i][j]; x.className = 'y'; x.disabled = true; }) },
+  cells: { label: 'Ζωγράφισε στο πλέγμα',
+    html: (it, k) => { const pal = [...(it.pal || 'k.')], g = it.given || Array(it.rows).fill('.'.repeat(it.cols));
+      const grid = (rows, id, edit) => `<div class="cg" ${id ? `id="${id}"` : ''} style="grid-template-columns:repeat(${it.cols},1fr);${it.bg ? '--cbg:' + it.bg : ''}">${rows.map((r, i) => [...r].map((ch, j) => `<div class="c c-${ch} ${edit && (j < (it.lockC || 0)) ? 'lk' : ''} ${it.mirror && j === it.mirror ? 'ax' : ''}" ${edit ? `data-c="${i},${j}"` : ''}></div>`).join('')).join('')}</div>`;
+      return `<div class="cellw">${it.ref ? `<div><small class="muted">Πρότυπο</small>${grid(it.ref)}</div>` : ''}<div><small class="muted">${it.ref ? 'Το δικό σου' : '&nbsp;'}</small>${grid(g, 'cg' + k, true)}</div></div>
+        <div class="row pal" id="pl${k}">${pal.map((c, i) => `<button class="pb c-${c} ${i === 0 ? 'on' : ''}" data-p="${c}" title="${{ k: 'μαύρο', r: 'κόκκινο', y: 'ώχρα', b: 'μπλε', '.': 'γόμα' }[c]}">${c === '.' ? '⌫' : ''}</button>`).join('')}<span class="muted" style="font-size:12.5px">Διάλεξε χρώμα και πάτα τα κουτάκια. Τα κλειδωμένα δεν αλλάζουν.</span></div>`; },
+    bind: (it, k, el) => { let pen = (it.pal || 'k.')[0], down = false; const pl = $('pl' + k), cg = $('cg' + k);
+      pl.onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; pen = b.dataset.p; pl.querySelectorAll('.pb').forEach(x => x.classList.toggle('on', x === b)); };
+      const paint = c => { if (!c || c.classList.contains('lk') || k !== R.k) return; c.className = c.className.replace(/c-\S/, 'c-' + pen).replace(' bad', ''); };
+      cg.onpointerdown = e => { down = true; paint(e.target.closest('[data-c]')); }; cg.onpointerover = e => { if (down) paint(e.target.closest('[data-c]')); };
+      window.addEventListener('pointerup', () => down = false); },
+    read: (it, k) => { const out = []; $('cg' + k).querySelectorAll('[data-c]').forEach(c => { const [i, j] = c.dataset.c.split(',').map(Number); (out[i] = out[i] || [])[j] = c.className.match(/c-(\S)/)[1]; }); return out; },
+    check: (it, k) => { const g = TYPES.cells.read(it, k); let miss = 0, extra = 0, wrong = 0;
+      g.forEach((r, i) => r.forEach((ch, j) => { const t = it.target[i][j]; if (ch === t) return; if (ch === '.') miss++; else if (t === '.') extra++; else wrong++; }));
+      if (!miss && !extra && !wrong) return true;
+      return [miss && `λείπ${miss === 1 ? 'ει 1 κουτάκι' : 'ουν ' + miss + ' κουτάκια'}`, extra && `περισσεύ${extra === 1 ? 'ει 1' : 'ουν ' + extra}`, wrong && `${wrong} με λάθος χρώμα`].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase()) + '.'; },
+    after: (it, k, el, n) => { if (n < 2) return; const g = TYPES.cells.read(it, k); $('cg' + k).querySelectorAll('[data-c]').forEach(c => { const [i, j] = c.dataset.c.split(',').map(Number); c.classList.toggle('bad', g[i][j] !== it.target[i][j]); }); fb(k, 'no', $('fb' + k).textContent + ' Τα λάθος κουτάκια έχουν κόκκινο περίγραμμα.'); },
+    solved: (it, k) => $('cg' + k).querySelectorAll('[data-c]').forEach(c => { const [i, j] = c.dataset.c.split(',').map(Number); c.className = 'c c-' + it.target[i][j]; }) },
+  w: { label: 'Πειραματίσου',
+    html: (it, k) => { const W = WID[it.w]; return `<div class="wid"><svg viewBox="0 0 ${W.vb[0]} ${W.vb[1]}" id="ws${k}" style="max-width:${W.vb[0]}px"></svg></div><div class="reading" id="wr${k}"></div>
+      ${W.kind === 'sl' ? W.sl.map((s, i) => `<div class="xsl"><b>${s.n}</b><input type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}" data-s="${i}"><code id="wv${k}_${i}">${fmt(s.v, 2)}</code></div>`).join('') : `<div class="row" style="margin-top:6px"><span class="muted" style="font-size:12.5px">Σύρε την πορτοκαλί κουκκίδα. Λεπτές κινήσεις:</span><button class="btn" data-n="-1,0">◀</button><button class="btn" data-n="1,0">▶</button>${W.vb[1] > 200 && it.w !== 'golden' ? '<button class="btn" data-n="0,-1">▲</button><button class="btn" data-n="0,1">▼</button>' : ''}</div>`}`; },
+    bind: (it, k, el) => { const W = WID[it.w], sv = $('ws' + k); let st = W.kind === 'sl' ? W.sl.map(s => s.v) : W.p0.slice(), done = false;
+      const draw = () => { sv.innerHTML = W.draw(st, done); $('wr' + k).innerHTML = W.read(st); }; el._w = { get: () => st, fin: () => { done = true; if (W.kind === 'dr' && it.w !== 'golden') st = W.lim(st); draw(); } }; draw();
+      if (W.kind === 'sl') el.querySelectorAll('[data-s]').forEach(r => r.oninput = () => { if (done) return; st[+r.dataset.s] = +r.value; $('wv' + k + '_' + r.dataset.s).textContent = fmt(+r.value, 2); draw(); });
+      else { let drag = false; const pt = e => { const b = sv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W.vb[0], (e.clientY - b.top) / b.height * W.vb[1]]; };
+        sv.onpointerdown = e => { if (done) return; drag = true; sv.setPointerCapture(e.pointerId); st = W.lim(pt(e)); draw(); };
+        sv.onpointermove = e => { if (drag) { st = W.lim(pt(e)); draw(); } }; sv.onpointerup = () => drag = false;
+        el.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { if (done) return; const [dx, dy] = b.dataset.n.split(',').map(Number); st = W.lim([st[0] + dx * W.step, st[1] + dy * W.step]); draw(); }); } },
+    check: (it, k, el) => WID[it.w].ok(el._w.get()) ? true : 'Όχι ακόμα. Κοίτα τις τιμές κάτω από το σχήμα και συνέχισε.',
+    solved: (it, k, el) => { if (el._w) el._w.fin(); el.querySelectorAll('input,button[data-n]').forEach(x => x.disabled = true); } },
+  free: { label: 'Γράψε στο ημερολόγιο',
+    html: (it, k) => `<textarea class="wr" id="fr${k}" placeholder="Γράψε εδώ…"></textarea><div class="muted" style="font-size:12.5px">Η εφαρμογή δεν βαθμολογεί αυτό που γράφεις· το κρατά στο ημερολόγιό σου για να το συζητήσεις στην τάξη.</div>`,
+    bind: (it, k) => { const old = S.jour.find(j => j.a === R.a.id && j.k === k); if (old) $('fr' + k).value = old.t; },
+    check: (it, k) => { const t = $('fr' + k).value.trim(); if (t.length < 15) return 'Γράψε λίγο περισσότερο: μία–δύο προτάσεις με τους αριθμούς σου.';
+      S.jour = S.jour.filter(j => !(j.a === R.a.id && j.k === k)); S.jour.push({ a: R.a.id, k, q: it.q, t, d: new Date().toLocaleDateString('el-GR') }); saveAll(); toast('📓 Μπήκε στο ημερολόγιο.'); return true; },
+    solved: (it, k) => { $('fr' + k).disabled = true; } }
+};
+
+/* ---------- πινακοθήκη ---------- */
+function pinView(v) { S.pv = v; S.sec = 'pin'; renderList();
+  if (v === 'works') { $('task').innerHTML = `<h2>🖼 Τα έργα μου</h2><p class="lead">Ό,τι φτιάχνεις στο Εργαστήριο κρέμεται εδώ, με μια λεζάντα για τα Μαθηματικά που κρύβει. Μπορείς να του δώσεις τίτλο, να το κατεβάσεις ως εικόνα ή να τυπώσεις αφίσα.</p>`;
+    $('work').innerHTML = S.gal.length ? `<div class="gal">${S.gal.map((g, i) => `<figure class="frame"><img src="${g.img}" alt=""><figcaption><input value="${esc(g.title)}" data-gt="${i}"><small>${esc(g.cap)}</small><em>${g.d}</em><div class="row"><button class="btn" data-gd="${i}">⬇ Εικόνα</button><button class="btn" data-gp="${i}">🖨 Αφίσα</button><button class="btn" data-gx="${i}">🗑</button></div></figcaption></figure>`).join('')}</div>`
+      : `<div class="panel"><p style="margin:0">Η πινακοθήκη σου είναι ακόμα άδεια. Πήγαινε στο <a href="#" id="toErg">🖌 Εργαστήριο</a>, φτιάξε ένα καλειδοσκόπιο ή ένα φράκταλ και πάτα «💾 Στην πινακοθήκη».</p></div>`;
+    if ($('toErg')) $('toErg').onclick = e => { e.preventDefault(); S.sec = 'erg'; store.put('tx.sec', 'erg'); go(); };
+    $('work').querySelectorAll('[data-gt]').forEach(i => i.onchange = () => { S.gal[+i.dataset.gt].title = i.value.trim() || 'Χωρίς τίτλο'; store.put('tx.gal', S.gal); });
+    $('work').querySelectorAll('[data-gd]').forEach(b => b.onclick = () => { const g = S.gal[+b.dataset.gd], a = document.createElement('a'); a.href = g.img; a.download = (g.title || 'ergo').replace(/\s+/g, '_') + '.jpg'; document.body.appendChild(a); a.click(); a.remove(); });
+    $('work').querySelectorAll('[data-gp]').forEach(b => b.onclick = () => poster(S.gal[+b.dataset.gp]));
+    $('work').querySelectorAll('[data-gx]').forEach(b => b.onclick = () => { if (!confirm('Να βγει αυτό το έργο από την πινακοθήκη;')) return; S.gal.splice(+b.dataset.gx, 1); store.put('tx.gal', S.gal); pinView('works'); }); }
+  if (v === 'cards') { const got = new Set(ALL.filter(a => S.done[a.id] && a.card).map(a => a.card)), K = Object.keys(CARDS);
+    $('task').innerHTML = `<h2>🃏 Κάρτες μουσείου <span class="muted" style="font:600 14px 'Segoe UI'">${got.size} από ${K.length}</span></h2><p class="lead">Κάθε δραστηριότητα που ολοκληρώνεις ξεκλειδώνει μια κάρτα για έναν καλλιτέχνη, έναν μαθηματικό ή ένα έργο. Πάτα μια ανοιχτή κάρτα για να τη διαβάσεις.</p>`;
+    $('work').innerHTML = `<div class="cardg">${K.map(id => { const c = CARDS[id], a = ACTS.find(x => x.card === id); return got.has(id) ? `<div class="kc" data-c="${id}"><div class="i">${c.i}</div><b>${c.n}</b><small>${c.y}</small></div>` : `<div class="kc lock"><div class="i">🔒</div><b>${c.n}</b><small>Ολοκλήρωσε «${a ? esc(a.title) : ''}»</small></div>`; }).join('')}</div>`;
+    $('work').querySelectorAll('[data-c]').forEach(e => e.onclick = () => { const c = CARDS[e.dataset.c], a = ACTS.find(x => x.card === e.dataset.c);
+      openMod(`<div class="mcard big"><div class="i">${c.i}</div><div><small>${stOf(a.st).ic} ${stOf(a.st).n}</small><b>${c.n}</b><em>${c.y}</em><p>${c.t}</p></div></div><div class="row"><button class="btn" id="mA">Στη δραστηριότητα</button><button class="btn pri" id="mX">Κλείσιμο</button></div>`); $('mX').onclick = close; $('mA').onclick = () => { close(); loadAct(a); }; }); }
+  if (v === 'time') { $('task').innerHTML = `<h2>🕰 Χρονογραμμή</h2><p class="lead">Οι δέκα σταθμοί του ταξιδιού. Ο πράσινος κύκλος γύρω από κάθε σταθμό δείχνει πόσο έχεις προχωρήσει.</p>`;
+    $('work').innerHTML = timeline(true) + ST.map((st, i) => `<div class="panel"><h4><span class="st">${i + 1}</span> ${st.ic} ${st.n} <span class="muted" style="font:600 13px 'Segoe UI'">${st.yr}</span></h4><p style="margin:0">${st.intro}</p></div>`).join(''); bindTimeline($('work')); }
+  if (v === 'jour') { $('task').innerHTML = `<h2>📓 Ημερολόγιο</h2><p class="lead">Ό,τι έγραψες στις δραστηριότητες «Γράψε στο ημερολόγιο»: μετρήσεις, παρατηρήσεις, μοτίβα που βρήκες γύρω σου.</p><div class="row"><button class="btn" id="jPr">🖨 Εκτύπωση</button>${S.jour.length ? '<button class="btn" id="jClr">🗑 Άδειασμα</button>' : ''}</div>`;
+    $('work').innerHTML = S.jour.length ? S.jour.map(j => { const a = ALL.find(x => x.id === j.a); return `<div class="panel jr"><small class="muted">${j.d} · ${a ? esc(a.title) : ''}</small><div style="font-weight:600;margin:3px 0">${esc(j.q)}</div><div style="white-space:pre-wrap">${esc(j.t)}</div></div>`; }).join('') : '<div class="panel"><p style="margin:0" class="muted">Δεν έχεις γράψει ακόμα. Θα βρεις ερωτήσεις για το ημερολόγιο στον Πολύκλειτο, στον Λεονάρντο και στις 17 ομάδες συμμετρίας.</p></div>';
+    $('jPr').onclick = printJournal; if ($('jClr')) $('jClr').onclick = () => { if (confirm('Να σβηστούν όλες οι σημειώσεις;')) { S.jour = []; saveAll(); pinView('jour'); } }; }
+  $('work').scrollTop = 0; }
+function printWin(title, body) { const w = window.open('', '_blank'); if (!w) { toast('Ο φυλλομετρητής μπλόκαρε το νέο παράθυρο.'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:15px/1.5 'Segoe UI',system-ui,sans-serif;margin:24px;color:#222}h1{font:700 24px Georgia,serif;color:#7c2d12}.e{border-bottom:1px solid #ddd;padding:8px 0}.e small{color:#777}img{max-width:100%}@page{size:A4;margin:16mm}</style></head><body>${body}<script>setTimeout(()=>print(),400)<\/script></body></html>`); w.document.close(); }
+function printJournal() { printWin('Ημερολόγιο', `<h1>📓 Ημερολόγιο: Ζωγραφίζοντας με Μαθηματικά</h1>${S.jour.map(j => `<div class="e"><small>${j.d}</small><div><b>${esc(j.q)}</b></div><div style="white-space:pre-wrap">${esc(j.t)}</div></div>`).join('') || '<p>Χωρίς σημειώσεις.</p>'}`); }
+function poster(g) { printWin(g.title, `<div style="text-align:center"><h1 style="font-size:34px;margin:10px 0">${esc(g.title)}</h1><img src="${g.img}" style="width:150mm;border:12px solid #3a2410;box-shadow:0 0 0 2px #c9a227"><p style="font-size:17px;max-width:150mm;margin:14px auto">${esc(g.cap)}</p><p style="color:#777">${g.d} · Ζωγραφίζοντας με Μαθηματικά</p></div>`); }
+/* ======================= ΕΡΓΑΣΤΗΡΙΟ ======================= */
+const TOOLS = [
+  { id: 'kal', ic: '🔮', n: 'Καλειδοσκόπιο', d: 'Περιστροφική συμμετρία και καθρέφτες' },
+  { id: 'tile', ic: '🧩', n: 'Ψηφιδωτό και ταπετσαρία', d: 'Ένα πλακίδιο, πέντε κανόνες επανάληψης' },
+  { id: 'curve', ic: '🌸', n: 'Καμπύλες', d: 'Ρόδακες, Λισαζού, σπειρογράφος' },
+  { id: 'frac', ic: '🌳', n: 'Φράκταλ', d: 'Δέντρο, Σιερπίνσκι, Κοχ' },
+  { id: 'mond', ic: '🟥', n: 'Σύνθεση Μοντριάν', d: 'Κόψε ορθογώνια, με ή χωρίς χρυσή τομή' },
+  { id: 'persp', ic: '🏛', n: 'Προοπτική', d: 'Σημείο φυγής, πάτωμα και κουτιά' }
+];
+const PALC = ['#7c2d12', '#c0392b', '#e07a1f', '#c9a227', '#1f8a4c', '#1d5e8c', '#7a3db8', '#111111', '#ffffff'];
+const CW = 600;
+let TL = {}; // κατάσταση εργαλείων
+function toolView(id) { S.sec = 'erg'; S.tool = id; renderList(); const t = TOOLS.find(x => x.id === id);
+  $('task').innerHTML = `<h2>${t.ic} ${t.n}</h2><p class="lead" id="tLead"></p>`;
+  $('work').innerHTML = `<div class="studio"><div class="cvw"><canvas id="cv" width="${CW}" height="${CW}"></canvas></div><div class="tctl" id="tc"></div></div>
+    <div class="panel capp"><h4>🏷 Λεζάντα</h4><div id="cap"></div><div class="row" style="margin-top:8px"><input id="tTitle" class="ttl" placeholder="Τίτλος του έργου σου"><button class="btn pri" id="tSave">💾 Στην πινακοθήκη</button><button class="btn" id="tPng">⬇ Εικόνα</button></div></div>`;
+  const cv = $('cv'), cx = cv.getContext('2d'); const T = STUDIO[id]; TL[id] = TL[id] || T.init();
+  let dirty = false; const redraw = () => { T.draw(cx, TL[id]); $('cap').textContent = T.cap(TL[id]); if (!dirty && $('tTitle')) $('tTitle').value = T.title(TL[id]); $('tTitle').oninput = () => dirty = true; };
+  $('tLead').textContent = T.lead; $('tc').innerHTML = T.ui(TL[id]); T.bind(TL[id], redraw, cv); redraw();
+  $('tTitle').value = T.title(TL[id]); $('tTitle').oninput = () => dirty = true;
+  $('tSave').onclick = () => { const o = document.createElement('canvas'); o.width = o.height = 420; o.getContext('2d').drawImage(cv, 0, 0, 420, 420);
+    const g = { tool: id, title: $('tTitle').value.trim() || T.title(TL[id]), cap: T.cap(TL[id]), img: o.toDataURL('image/jpeg', .86), d: new Date().toLocaleDateString('el-GR') };
+    S.gal.unshift(g); if (S.gal.length > 40) S.gal.length = 40; if (!store.put('tx.gal', S.gal)) { S.gal.shift(); toast('Δεν χωράει άλλο έργο. Σβήσε κάποιο από την πινακοθήκη.'); return; }
+    toast('🖼 Κρεμάστηκε στην πινακοθήκη.'); renderList(); };
+  $('tPng').onclick = () => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = ($('tTitle').value.trim() || t.n).replace(/\s+/g, '_') + '.png'; document.body.appendChild(a); a.click(); a.remove(); };
+}
+const palUI = (cur, key = 'col') => `<div class="row pal2">${PALC.map(c => `<button class="sw2 ${c === cur ? 'on' : ''}" data-${key}="${c}" style="background:${c}"></button>`).join('')}</div>`;
+const sl = (id, lab, min, max, step, v) => `<label class="tsl"><span>${lab}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"><code id="${id}v">${fmt(v, 2)}</code></label>`;
+function bindSl(st, map, redraw) { Object.entries(map).forEach(([id, key]) => { const r = $(id); r.oninput = () => { st[key] = +r.value; $(id + 'v').textContent = fmt(+r.value, 2); redraw(); }; }); }
+function bindPal(st, redraw, key = 'col') { document.querySelectorAll(`[data-${key}]`).forEach(b => b.onclick = () => { st[key] = b.dataset[key]; document.querySelectorAll(`[data-${key}]`).forEach(x => x.classList.toggle('on', x === b)); redraw(); }); }
+const cpos = (cv, e) => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * CW, (e.clientY - b.top) / b.height * CW]; };
+const seg = (cx, a, b, c, w) => { cx.strokeStyle = c; cx.lineWidth = w; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); };
+
+const STUDIO = {
+/* ---------- καλειδοσκόπιο ---------- */
+kal: { lead: 'Ζωγράφισε με το ποντίκι ή με το δάχτυλο. Κάθε πινελιά επαναλαμβάνεται γύρω από το κέντρο, όπως στα ρομβία των εκκλησιών και στα ψηφιδωτά. Με τους καθρέφτες, και ανεστραμμένη.',
+  init: () => ({ n: 8, mir: true, col: '#1d5e8c', w: 5, guide: true, S: [] }),
+  ui: s => `${sl('kN', 'Αντίγραφα n', 2, 12, 1, s.n)}<label class="ck2"><input type="checkbox" id="kM" ${s.mir ? 'checked' : ''}> Καθρέφτες</label><label class="ck2"><input type="checkbox" id="kG" ${s.guide ? 'checked' : ''}> Βοηθητικές γραμμές</label>${sl('kW', 'Πάχος', 1, 20, 1, s.w)}${palUI(s.col)}<div class="row"><button class="btn" id="kU">↶ Αναίρεση</button><button class="btn" id="kC">🗑 Καθάρισμα</button><button class="btn" id="kR">🎲 Παράδειγμα</button></div>`,
+  bind: (s, redraw, cv) => { bindSl(s, { kN: 'n', kW: 'w' }, redraw); bindPal(s, redraw); $('kM').onchange = e => { s.mir = e.target.checked; redraw(); }; $('kG').onchange = e => { s.guide = e.target.checked; redraw(); };
+    $('kU').onclick = () => { s.S.pop(); redraw(); }; $('kC').onclick = () => { s.S = []; redraw(); };
+    $('kR').onclick = () => { const r = () => Math.random(); s.S = []; for (let i = 0; i < 5; i++) { const p = []; let x = 40 + r() * 200, y = r() * 80 - 40; for (let j = 0; j < 14; j++) { x += r() * 20 - 6; y += r() * 26 - 13; p.push([x, y]); } s.S.push({ p, c: PALC[Math.floor(r() * 7)], w: 3 + Math.floor(r() * 9) }); } redraw(); };
+    let cur = null; cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); const [x, y] = cpos(cv, e); cur = { p: [[x - 300, y - 300]], c: s.col, w: s.w }; s.S.push(cur); redraw(); };
+    cv.onpointermove = e => { if (!cur) return; const [x, y] = cpos(cv, e); cur.p.push([x - 300, y - 300]); redraw(); }; cv.onpointerup = () => cur = null; },
+  draw: (cx, s) => { cx.fillStyle = '#fffaf0'; cx.fillRect(0, 0, CW, CW); cx.save(); cx.translate(300, 300);
+    if (s.guide) { cx.strokeStyle = 'rgba(124,45,18,.15)'; cx.lineWidth = 1; for (let k = 0; k < s.n * (s.mir ? 2 : 1); k++) { const a = Math.PI * 2 * k / (s.n * (s.mir ? 2 : 1)); cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(300 * Math.cos(a), 300 * Math.sin(a)); cx.stroke(); } }
+    cx.lineCap = cx.lineJoin = 'round';
+    for (let k = 0; k < s.n; k++) for (let m = 0; m < (s.mir ? 2 : 1); m++) { cx.save(); cx.rotate(Math.PI * 2 * k / s.n); if (m) cx.scale(1, -1);
+      s.S.forEach(st => { cx.strokeStyle = st.c; cx.lineWidth = st.w; cx.beginPath(); st.p.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); if (st.p.length === 1) cx.lineTo(st.p[0][0] + .1, st.p[0][1]); cx.stroke(); }); cx.restore(); }
+    cx.restore(); },
+  cap: s => `Καλειδοσκόπιο με περιστροφική συμμετρία τάξης ${s.n}: κάθε πινελιά επαναλαμβάνεται κάθε ${fmt(360 / s.n, 1)}°${s.mir ? `, και με τους καθρέφτες το σχέδιο έχει ${s.n} άξονες συμμετρίας` : ''}. ${s.S.length} πινελιές γίνονται ${s.S.length * s.n * (s.mir ? 2 : 1)}.`,
+  title: s => `Ρόδακας ${s.n} ακτίνων` },
+/* ---------- ψηφιδωτό ---------- */
+tile: { lead: 'Ζωγράφισε ένα πλακίδιο 6 × 6 και διάλεξε πώς επαναλαμβάνεται. Τα ίδια πέντε τετράγωνα κομμάτια, με άλλον κανόνα, φτιάχνουν τελείως άλλα δάπεδα.',
+  init: () => ({ g: ['kk....', 'k.yy..', '.yrry.', '.yrry.', '..yy.b', '....bb'].map(r => [...r]), rule: 'p4', N: 4, col: 'r' }),
+  ui: s => `<div class="tlg" id="tG">${s.g.map((r, i) => r.map((c, j) => `<div class="c c-${c}" data-g="${i},${j}"></div>`).join('')).join('')}</div>
+    <div class="row pal">${[...'kryb.'].map(c => `<button class="pb c-${c} ${c === s.col ? 'on' : ''}" data-tc="${c}">${c === '.' ? '⌫' : ''}</button>`).join('')}</div>
+    <label class="tsel">Κανόνας επανάληψης <select id="tR">${[['p1', 'Μεταφορά (p1)'], ['pm', 'Καθρέφτης σε κάθε στήλη (pm)'], ['pmm', 'Καθρέφτες σε στήλες και σειρές (pmm)'], ['p4', 'Περιστροφή 90° (p4)'], ['pg', 'Ολισθαίνουσα ανάκλαση (pg)']].map(([k, n]) => `<option value="${k}" ${k === s.rule ? 'selected' : ''}>${n}</option>`).join('')}</select></label>${sl('tN', 'Πλακίδια ανά πλευρά', 2, 8, 1, s.N)}<div class="row"><button class="btn" id="tClr">🗑 Άδειο πλακίδιο</button></div>`,
+  bind: (s, redraw) => { bindSl(s, { tN: 'N' }, redraw); $('tR').onchange = e => { s.rule = e.target.value; redraw(); };
+    document.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { s.col = b.dataset.tc; document.querySelectorAll('[data-tc]').forEach(x => x.classList.toggle('on', x === b)); });
+    let down = false; const G = $('tG'), p = e => { const c = e.target.closest('[data-g]'); if (!c) return; const [i, j] = c.dataset.g.split(',').map(Number); s.g[i][j] = s.col; c.className = 'c c-' + s.col; redraw(); };
+    G.onpointerdown = e => { down = true; p(e); }; G.onpointerover = e => { if (down) p(e); }; window.addEventListener('pointerup', () => down = false);
+    $('tClr').onclick = () => { s.g = s.g.map(r => r.map(() => '.')); $('tc').innerHTML = STUDIO.tile.ui(s); STUDIO.tile.bind(s, redraw); redraw(); }; },
+  draw: (cx, s) => { const col = { k: '#2a160a', r: '#c0392b', y: '#d9a84a', b: '#1d5e8c', '.': '#f6efe0' }, T = CW / s.N, c = T / 6;
+    cx.fillStyle = '#f6efe0'; cx.fillRect(0, 0, CW, CW);
+    for (let I = 0; I < s.N; I++) for (let J = 0; J < s.N; J++) { cx.save(); cx.translate(J * T, I * T);
+      let fx = false, fy = false, rot = 0, dx = 0;
+      if (s.rule === 'pm') fx = J % 2 === 1; if (s.rule === 'pmm') { fx = J % 2 === 1; fy = I % 2 === 1; }
+      if (s.rule === 'p4') rot = [[0, 1], [3, 2]][I % 2][J % 2];
+      if (s.rule === 'pg' && I % 2) { fx = true; dx = T / 2; }
+      cx.translate(T / 2 + dx, T / 2); cx.rotate(rot * Math.PI / 2); cx.scale(fx ? -1 : 1, fy ? -1 : 1); cx.translate(-T / 2, -T / 2);
+      s.g.forEach((r, i) => r.forEach((ch, j) => { cx.fillStyle = col[ch]; cx.fillRect(j * c, i * c, c + .6, c + .6); }));
+      if (s.rule === 'pg' && I % 2 && J === 0) { cx.translate(-T, 0); s.g.forEach((r, i) => r.forEach((ch, j) => { cx.fillStyle = col[ch]; cx.fillRect(j * c, i * c, c + .6, c + .6); })); }
+      cx.restore(); }
+    cx.strokeStyle = 'rgba(0,0,0,.08)'; cx.lineWidth = 1; for (let i = 1; i < s.N; i++) { seg(cx, [i * T, 0], [i * T, CW], 'rgba(0,0,0,.08)', 1); seg(cx, [0, i * T], [CW, i * T], 'rgba(0,0,0,.08)', 1); } },
+  cap: s => ({ p1: 'Ταπετσαρία με μόνο μεταφορές (ομάδα p1): το πλακίδιο σύρεται δεξιά και κάτω χωρίς να γυρίσει.', pm: 'Ταπετσαρία με κατακόρυφους καθρέφτες (ομάδα pm): κάθε δεύτερη στήλη είναι το είδωλο της διπλανής.', pmm: 'Ταπετσαρία με καθρέφτες σε δύο διευθύνσεις (ομάδα pmm): όπου κόβονται οι άξονες υπάρχει και περιστροφή 180°.', p4: 'Ταπετσαρία με περιστροφή 90° (ομάδα p4): τέσσερα πλακίδια γυρίζουν γύρω από ένα κοινό σημείο, χωρίς κανέναν καθρέφτη.', pg: 'Ταπετσαρία με ολισθαίνουσα ανάκλαση (ομάδα pg): κάθε δεύτερη σειρά καθρεφτίζεται και μετατοπίζεται κατά μισό πλακίδιο.' }[s.rule] + ` ${s.N * s.N} πλακίδια από ένα σχέδιο 6 × 6. Μία από τις 17 ομάδες συμμετρίας του επιπέδου.`),
+  title: s => 'Ψηφιδωτό ' + s.rule },
+/* ---------- καμπύλες ---------- */
+curve: { lead: 'Ένας τύπος, μερικά ρυθμιστικά. Ο υπολογιστής σημειώνει χιλιάδες σημεία και τα ενώνει. Άλλαξε έναν αριθμό και δες πώς αλλάζει όλο το σχέδιο.',
+  init: () => ({ m: 'rose', p: 5, q: 2, a: 3, b: 4, dl: 90, R: 10, r: 3, d: 7, hue: 340, w: 2, dark: true }),
+  ui: s => `<label class="tsel">Καμπύλη <select id="cM"><option value="rose" ${s.m === 'rose' ? 'selected' : ''}>Ρόδακας r = cos(kθ)</option><option value="lis" ${s.m === 'lis' ? 'selected' : ''}>Λισαζού</option><option value="spi" ${s.m === 'spi' ? 'selected' : ''}>Σπειρογράφος</option></select></label>
+    <div id="cP">${STUDIO.curve.params(s)}</div>${sl('cH', 'Απόχρωση', 0, 360, 5, s.hue)}${sl('cW', 'Πάχος', 1, 6, .5, s.w)}<label class="ck2"><input type="checkbox" id="cD" ${s.dark ? 'checked' : ''}> Σκούρο φόντο</label>`,
+  params: s => s.m === 'rose' ? sl('cp', 'p (k = p/q)', 1, 9, 1, s.p) + sl('cq', 'q', 1, 9, 1, s.q) : s.m === 'lis' ? sl('ca', 'a', 1, 9, 1, s.a) + sl('cb', 'b', 1, 9, 1, s.b) + sl('cd', 'Διαφορά φάσης δ (°)', 0, 180, 15, s.dl) : sl('cR', 'Μεγάλος τροχός R', 3, 15, 1, s.R) + sl('cr', 'Μικρός τροχός r', 1, 14, 1, s.r) + sl('cdd', 'Μολύβι d', 1, 15, 1, s.d),
+  bind: (s, redraw) => { const bp = () => bindSl(s, Object.fromEntries(Object.entries({ cp: 'p', cq: 'q', ca: 'a', cb: 'b', cd: 'dl', cR: 'R', cr: 'r', cdd: 'd' }).filter(([k]) => $(k))), redraw);
+    bp(); bindSl(s, { cH: 'hue', cW: 'w' }, redraw); $('cD').onchange = e => { s.dark = e.target.checked; redraw(); };
+    $('cM').onchange = e => { s.m = e.target.value; $('cP').innerHTML = STUDIO.curve.params(s); bp(); redraw(); }; },
+  pts: s => { const P = []; if (s.m === 'rose') { const g = gcd(s.p, s.q), p = s.p / g, q = s.q / g, T = Math.PI * q * ((p * q) % 2 ? 1 : 2); for (let i = 0; i <= 4000; i++) { const t = T * i / 4000, r = Math.cos(p / q * t); P.push([r * Math.cos(t), r * Math.sin(t)]); } }
+    else if (s.m === 'lis') { for (let i = 0; i <= 4000; i++) { const t = 2 * Math.PI * i / 4000; P.push([Math.sin(s.a * t + s.dl * Math.PI / 180), Math.sin(s.b * t)]); } }
+    else { const R = s.R, r = Math.min(s.r, s.R - 1), d = s.d, n = r / gcd(R, r), sc = 1 / ((R - r) + d); for (let i = 0; i <= 6000; i++) { const t = 2 * Math.PI * n * i / 6000; P.push([((R - r) * Math.cos(t) + d * Math.cos((R - r) / r * t)) * sc, ((R - r) * Math.sin(t) - d * Math.sin((R - r) / r * t)) * sc]); } }
+    return P; },
+  draw: (cx, s) => { cx.fillStyle = s.dark ? '#10233a' : '#fffaf0'; cx.fillRect(0, 0, CW, CW); const P = STUDIO.curve.pts(s);
+    cx.strokeStyle = `hsl(${s.hue},80%,${s.dark ? 70 : 40}%)`; cx.lineWidth = s.w; cx.lineJoin = 'round'; cx.beginPath(); P.forEach(([x, y], i) => { const X = 300 + 260 * x, Y = 300 + 260 * y; i ? cx.lineTo(X, Y) : cx.moveTo(X, Y); }); cx.stroke(); },
+  cap: s => { if (s.m === 'rose') { const g = gcd(s.p, s.q), p = s.p / g, q = s.q / g; return `Ρόδακας r = cos(${q === 1 ? p : p + '/' + q} · θ)` + (q === 1 ? `: με ${p % 2 ? 'περιττό' : 'άρτιο'} k = ${p} έχει ${p % 2 ? p : 2 * p} πέταλα.` : `: με κλασματικό k τα πέταλα επικαλύπτονται και η καμπύλη κλείνει μετά από ${q * ((p * q) % 2 ? 1 : 2)} μισές στροφές.`); }
+    if (s.m === 'lis') return `Καμπύλη Λισαζού x = sin(${s.a}t + ${s.dl}°), y = sin(${s.b}t): λόγος συχνοτήτων ${s.a / gcd(s.a, s.b)} : ${s.b / gcd(s.a, s.b)}.`;
+    const r = Math.min(s.r, s.R - 1); return `Σπειρογράφος (υποτροχοειδής) με τροχούς ${s.R} και ${r}, μολύβι ${s.d}: η καμπύλη κλείνει μετά από ${r / gcd(s.R, r)} γύρους και έχει ${s.R / gcd(s.R, r)} «λοβούς».`; },
+  title: s => ({ rose: 'Ρόδακας', lis: 'Λισαζού', spi: 'Σπειρογράφος' })[s.m] },
+/* ---------- φράκταλ ---------- */
+frac: { lead: 'Ένας κανόνας που εφαρμόζεται ξανά και ξανά στα κομμάτια του εαυτού του. Κάθε επίπεδο μοιάζει με όλο το σχήμα, μόνο μικρότερο.',
+  init: () => ({ m: 'tree', n: 9, ang: 28, rat: .72, col: '#1f8a4c' }),
+  ui: s => `<label class="tsel">Φράκταλ <select id="fM"><option value="tree" ${s.m === 'tree' ? 'selected' : ''}>Δέντρο</option><option value="sier" ${s.m === 'sier' ? 'selected' : ''}>Τρίγωνο Σιερπίνσκι</option><option value="koch" ${s.m === 'koch' ? 'selected' : ''}>Χιονονιφάδα Κοχ</option></select></label>${sl('fN', 'Επίπεδο', 0, 11, 1, s.n)}<div id="fT">${s.m === 'tree' ? sl('fA', 'Γωνία (°)', 5, 90, 1, s.ang) + sl('fR', 'Λόγος μήκους', .5, .8, .01, s.rat) : ''}</div>${palUI(s.col)}`,
+  bind: (s, redraw) => { const b2 = () => { if ($('fA')) bindSl(s, { fA: 'ang', fR: 'rat' }, redraw); }; bindSl(s, { fN: 'n' }, redraw); b2(); bindPal(s, redraw);
+    $('fM').onchange = e => { s.m = e.target.value; const mx = { tree: 11, sier: 7, koch: 6 }[s.m]; s.n = Math.min(s.n, mx); $('fN').max = mx; $('fN').value = s.n; $('fNv').textContent = s.n; $('fT').innerHTML = s.m === 'tree' ? sl('fA', 'Γωνία (°)', 5, 90, 1, s.ang) + sl('fR', 'Λόγος μήκους', .5, .8, .01, s.rat) : ''; b2(); redraw(); }; },
+  draw: (cx, s) => { cx.fillStyle = '#fffaf0'; cx.fillRect(0, 0, CW, CW); cx.strokeStyle = cx.fillStyle = s.col; cx.lineCap = 'round';
+    if (s.m === 'tree') { const br = (x, y, a, L, d) => { const x2 = x + L * Math.cos(a), y2 = y + L * Math.sin(a); cx.lineWidth = Math.max(1, d * 1.3); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x2, y2); cx.stroke(); if (d > 0) { br(x2, y2, a - s.ang * Math.PI / 180, L * s.rat, d - 1); br(x2, y2, a + s.ang * Math.PI / 180, L * s.rat, d - 1); } };
+      br(300, 590, -Math.PI / 2, 150, s.n); }
+    else if (s.m === 'sier') { const n = Math.min(s.n, 7), T = (a, b, c, d) => { if (!d) { cx.beginPath(); cx.moveTo(...a); cx.lineTo(...b); cx.lineTo(...c); cx.fill(); return; } const m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; T(a, m(a, b), m(a, c), d - 1); T(m(a, b), b, m(b, c), d - 1); T(m(a, c), m(b, c), c, d - 1); };
+      T([300, 40], [20, 560], [580, 560], n); }
+    else { const n = Math.min(s.n, 6); let P = []; for (let k = 0; k <= 3; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / 3; P.push([300 + 250 * Math.cos(a), 330 + 250 * Math.sin(a)]); }
+      for (let t = 0; t < n; t++) { const Q = []; for (let i = 0; i < P.length - 1; i++) { const [x1, y1] = P[i], [x2, y2] = P[i + 1], dx = (x2 - x1) / 3, dy = (y2 - y1) / 3, a = [x1 + dx, y1 + dy], b = [x1 + 2 * dx, y1 + 2 * dy]; Q.push([x1, y1], a, [a[0] + dx * .5 + dy * s3k, a[1] + dy * .5 - dx * s3k], b); } Q.push(P[P.length - 1]); P = Q; }
+      cx.globalAlpha = .25; cx.beginPath(); P.forEach((p, i) => i ? cx.lineTo(...p) : cx.moveTo(...p)); cx.fill(); cx.globalAlpha = 1; cx.lineWidth = 1.6; cx.stroke(); } },
+  cap: s => s.m === 'tree' ? `Δέντρο φράκταλ με ${s.n} επίπεδα: κάθε κλαδί βγάζει δύο μικρότερα, στο ${fmt(s.rat, 2)} του μήκους του, με γωνία ${s.ang}°. Όλα μαζί ${2 ** (s.n + 1) - 1} κλαδιά.`
+    : s.m === 'sier' ? `Τρίγωνο Σιερπίνσκι, επίπεδο ${Math.min(s.n, 7)}: ${3 ** Math.min(s.n, 7)} μαύρα τρίγωνα, που σκεπάζουν το (3/4)^${Math.min(s.n, 7)} ≈ ${fmt(.75 ** Math.min(s.n, 7), 3)} του αρχικού.`
+    : `Χιονονιφάδα Κοχ, επίπεδο ${Math.min(s.n, 6)}: ${3 * 4 ** Math.min(s.n, 6)} πλευρές· η περίμετρος έγινε ${fmt((4 / 3) ** Math.min(s.n, 6), 2)} φορές η αρχική.`,
+  title: s => ({ tree: 'Δέντρο', sier: 'Σιερπίνσκι', koch: 'Χιονονιφάδα' })[s.m] },
+/* ---------- Μοντριάν ---------- */
+mond: { lead: 'Κόψε τον καμβά με κάθετες και οριζόντιες γραμμές και βάψε μερικά ορθογώνια. Με τη «χρυσή τομή» κάθε κόψιμο γίνεται στο 0,618 του ορθογωνίου.',
+  init: () => ({ R: [{ x: 0, y: 0, w: 1, h: 1, c: '#ffffff' }], mode: 'v', gold: false, col: '#d52b1e' }),
+  ui: s => `<div class="seg2">${[['v', '│ Κάθετη τομή'], ['h', '─ Οριζόντια τομή'], ['p', '🎨 Βάψιμο']].map(([k, n]) => `<button class="${s.mode === k ? 'on' : ''}" data-mm="${k}">${n}</button>`).join('')}</div>
+    <label class="ck2"><input type="checkbox" id="mG" ${s.gold ? 'checked' : ''}> Χρυσή τομή (κόψιμο στο 0,618)</label>
+    <div class="row pal2">${['#d52b1e', '#1d4f9c', '#f2c80f', '#ffffff', '#111111'].map(c => `<button class="sw2 ${c === s.col ? 'on' : ''}" data-col="${c}" style="background:${c}"></button>`).join('')}</div><div class="row"><button class="btn" id="mU">↶ Αναίρεση</button><button class="btn" id="mC">🗑 Από την αρχή</button></div>`,
+  bind: (s, redraw, cv) => { s.H = s.H || []; document.querySelectorAll('[data-mm]').forEach(b => b.onclick = () => { s.mode = b.dataset.mm; document.querySelectorAll('[data-mm]').forEach(x => x.classList.toggle('on', x === b)); });
+    $('mG').onchange = e => s.gold = e.target.checked; bindPal(s, () => {}); $('mC').onclick = () => { s.R = [{ x: 0, y: 0, w: 1, h: 1, c: '#ffffff' }]; s.H = []; redraw(); }; $('mU').onclick = () => { if (s.H.length) s.R = s.H.pop(); redraw(); };
+    cv.onpointerdown = e => { const [X, Y] = cpos(cv, e).map(v => (v - 10) / (CW - 20)); const i = s.R.findIndex(r => X >= r.x && X <= r.x + r.w && Y >= r.y && Y <= r.y + r.h); if (i < 0) return;
+      s.H.push(s.R.map(r => ({ ...r }))); const r = s.R[i];
+      if (s.mode === 'p') r.c = s.col;
+      else { const v = s.mode === 'v'; let t = v ? (X - r.x) / r.w : (Y - r.y) / r.h; if (s.gold) t = t < .5 ? 1 - .618 : .618; if (t < .04 || t > .96) { s.H.pop(); return; }
+        const a = { ...r }, b = { ...r }; if (v) { a.w = r.w * t; b.x = r.x + a.w; b.w = r.w - a.w; } else { a.h = r.h * t; b.y = r.y + a.h; b.h = r.h - a.h; } s.R.splice(i, 1, a, b); }
+      redraw(); }; },
+  draw: (cx, s) => { cx.fillStyle = '#111'; cx.fillRect(0, 0, CW, CW); const K = CW - 20; s.R.forEach(r => { cx.fillStyle = r.c; cx.fillRect(10 + r.x * K + 4, 10 + r.y * K + 4, r.w * K - 8, r.h * K - 8); }); },
+  cap: s => { const col = s.R.filter(r => r.c !== '#ffffff'), A = col.reduce((t, r) => t + r.w * r.h, 0), gold = s.R.filter(r => { const q = Math.max(r.w, r.h) / Math.min(r.w, r.h); return Math.abs(q - 1.618) < .05; }).length;
+    return `Σύνθεση με ${s.R.length} ορθογώνια. Το ${Math.round(A * 100)}% του καμβά έχει χρώμα${gold ? `, και ${gold} ${gold === 1 ? 'ορθογώνιο είναι χρυσό' : 'ορθογώνια είναι χρυσά'} (μήκος : πλάτος ≈ 1,618)` : ''}.`; },
+  title: () => 'Σύνθεση' },
+/* ---------- προοπτική ---------- */
+persp: { lead: 'Σύρε το σημείο φυγής. Το πάτωμα, τα κουτιά και η γραμμή του ορίζοντα ακολουθούν. Τα μακρινά πλακάκια κονταίνουν σαν 1/απόσταση, όπως έγραψε ο Αλμπέρτι.',
+  init: () => ({ vx: 300, vy: 230, n: 8, box: 3, col: '#1d5e8c', lines: true }),
+  ui: s => `${sl('pN', 'Πλακάκια ανά σειρά', 2, 14, 1, s.n)}${sl('pB', 'Κουτιά', 0, 6, 1, s.box)}<label class="ck2"><input type="checkbox" id="pL" ${s.lines ? 'checked' : ''}> Γραμμές προς το σημείο φυγής</label>${palUI(s.col)}<p class="muted" style="font-size:12.5px">Πάτα ή σύρε πάνω στον καμβά για να μετακινήσεις το σημείο φυγής.</p>`,
+  bind: (s, redraw, cv) => { bindSl(s, { pN: 'n', pB: 'box' }, redraw); bindPal(s, redraw); $('pL').onchange = e => { s.lines = e.target.checked; redraw(); };
+    let d = false; const mv = e => { const [x, y] = cpos(cv, e); s.vx = Math.max(20, Math.min(580, x)); s.vy = Math.max(40, Math.min(420, y)); redraw(); };
+    cv.onpointerdown = e => { d = true; cv.setPointerCapture(e.pointerId); mv(e); }; cv.onpointermove = e => { if (d) mv(e); }; cv.onpointerup = () => d = false; },
+  draw: (cx, s) => { const F = 300, Z0 = 1, h = (CW - 6 - s.vy) / F, P = (X, Y, Z) => [s.vx + F * X / Z, s.vy + F * (h - Y) / Z], half = (CW / 2) / F * 1.25, w = 2 * half, t = w / s.n;
+    cx.fillStyle = '#eaf2f8'; cx.fillRect(0, 0, CW, s.vy); cx.fillStyle = '#efe4cf'; cx.fillRect(0, s.vy, CW, CW - s.vy);
+    for (let i = 0; i < s.n; i++) for (let j = 0; j < s.n * 2; j++) { const X0 = -half + i * t, Z1 = Z0 + j * t, q = [P(X0, 0, Z1), P(X0 + t, 0, Z1), P(X0 + t, 0, Z1 + t), P(X0, 0, Z1 + t)];
+      cx.fillStyle = (i + j) % 2 ? '#d9b382' : '#f6efe0'; cx.beginPath(); q.forEach((p, k) => k ? cx.lineTo(...p) : cx.moveTo(...p)); cx.fill(); }
+    if (s.lines) { cx.setLineDash([5, 5]); for (let i = 0; i <= s.n; i++) seg(cx, P(-half + i * t, 0, Z0), [s.vx, s.vy], 'rgba(124,45,18,.35)', 1); cx.setLineDash([]); }
+    seg(cx, [0, s.vy], [CW, s.vy], '#1f8a4c', 2);
+    const B = [[-1.6, 2.2], [1.3, 3.4], [-.3, 5.2], [2.2, 7], [-2.3, 8.5], [.9, 10]].slice(0, s.box).sort((a, b) => b[1] - a[1]);
+    B.forEach(([X, Z]) => { const a = t * 1.6, H = a * 1.3, f = [P(X, 0, Z), P(X + a, 0, Z), P(X + a, H, Z), P(X, H, Z)], k = [P(X, 0, Z + a), P(X + a, 0, Z + a), P(X + a, H, Z + a), P(X, H, Z + a)];
+      const poly = (pts, c) => { cx.fillStyle = c; cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(...p) : cx.moveTo(...p)); cx.closePath(); cx.fill(); cx.strokeStyle = '#222'; cx.lineWidth = 1.2; cx.stroke(); };
+      poly([f[3], f[2], k[2], k[3]], shade(s.col, 40)); if (X + a < 0) poly([f[1], k[1], k[2], f[2]], shade(s.col, -25)); if (X > 0) poly([f[0], k[0], k[3], f[3]], shade(s.col, -25)); poly(f, s.col); });
+    cx.fillStyle = '#e07a1f'; cx.beginPath(); cx.arc(s.vx, s.vy, 8, 0, 7); cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.stroke(); },
+  cap: s => `Γραμμική προοπτική με ένα σημείο φυγής στο (${Math.round(s.vx)}, ${Math.round(s.vy)}). Πάτωμα με ${s.n} πλακάκια ανά σειρά και ${s.box} κουτιά: όλες οι γραμμές βάθους συναντιούνται στο σημείο φυγής, πάνω στη γραμμή του ορίζοντα, και τα μεγέθη μικραίνουν αντιστρόφως ανάλογα με την απόσταση.`,
+  title: () => 'Προοπτική' }
+};
+function shade(hex, p) { const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v + (p > 0 ? (255 - v) : v) * p / 100))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+/* ======================= ΟΙ ΔΙΚΕΣ ΜΟΥ ΔΡΑΣΤΗΡΙΟΤΗΤΕΣ ======================= */
+const myDefs = () => store.get('tx.mine', []);
+const saveDefs = L => store.put('tx.mine', L);
+function installMine() { ALL = ACTS.concat(myDefs().map(d => Object.assign({}, d, { mine: true }))); }
+const ITN = { mcq: 'Μία σωστή επιλογή', multi: 'Πολλές σωστές επιλογές', num: 'Αριθμητική απάντηση', order: 'Σειρά', match: 'Αντιστοίχιση', free: 'Ελεύθερο κείμενο (ημερολόγιο)' };
+const FIGSEL = ['tally', 'bull', 'egypt', 'udjat', 'amphora', 'dory', 'parthenon', 'tess', 'star8', 'byzT', 'polys', 'wall', 'vitr', 'durer', 'seurat', 'mondrian', 'escher', 'penrose', 'koch', 'fib', 'lissa'];
+FIGN.byzT = 'Τραπέζι σε αντίστροφη προοπτική';
+function validItem(it, n) {
+  const p = `Στοιχείο ${n}: `;
+  if (!it.q || !it.q.trim()) return p + 'γράψε την ερώτηση.';
+  if (it.t === 'mcq') { if (!Array.isArray(it.o) || it.o.length < 2) return p + 'χρειάζονται τουλάχιστον 2 επιλογές.'; if (!(it.a >= 0 && it.a < it.o.length)) return p + 'σημείωσε τη σωστή επιλογή με * μπροστά.'; }
+  if (it.t === 'multi') { if (!Array.isArray(it.o) || it.o.length < 2) return p + 'χρειάζονται τουλάχιστον 2 επιλογές.'; if (!Array.isArray(it.a) || !it.a.length || it.a.some(i => !(i >= 0 && i < it.o.length))) return p + 'σημείωσε τις σωστές επιλογές με * μπροστά.'; }
+  if (it.t === 'num') { let v; try { v = evalNum(String(it.a), it.unit, true); } catch (e) { return p + 'η σωστή απάντηση δεν διαβάζεται ως αριθμός (' + e.message + ')'; }
+    if (it.tol != null && !(it.tol >= 0)) return p + 'η ανοχή πρέπει να είναι αριθμός ≥ 0.';
+    if (!numOk(v, it)) return p + 'η σωστή απάντηση δεν περνά τον έλεγχο της εφαρμογής.'; }
+  if (it.t === 'order' && (!Array.isArray(it.o) || it.o.length < 3)) return p + 'χρειάζονται τουλάχιστον 3 στοιχεία για σειρά.';
+  if (it.t === 'match') { if (!Array.isArray(it.L) || it.L.length < 2 || it.L.length !== it.R.length) return p + 'γράψε τουλάχιστον 2 ζευγάρια «αριστερά = δεξιά».'; if (new Set(it.R).size !== it.R.length) return p + 'τα δεξιά μέρη πρέπει να είναι διαφορετικά μεταξύ τους.'; }
+  if (!ITN[it.t]) return p + 'άγνωστο είδος.';
+  if (it.fig && !FIG[Array.isArray(it.fig) ? it.fig[0] : it.fig]) return p + 'άγνωστο σχήμα.';
+  return true;
+}
+function validDef(d) {
+  if (!d || typeof d !== 'object') return 'Άκυρη δραστηριότητα.';
+  if (!d.title || !String(d.title).trim()) return 'Δώσε τίτλο.';
+  if (!LVN[d.lv]) return 'Διάλεξε βαθμίδα.'; if (!stOf(d.st)) return 'Διάλεξε σταθμό.';
+  if (!Array.isArray(d.items) || !d.items.length) return 'Πρόσθεσε τουλάχιστον ένα στοιχείο.';
+  for (let i = 0; i < d.items.length; i++) { const r = validItem(d.items[i], i + 1); if (r !== true) return r; }
+  return true;
+}
+const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+function itemToForm(it) {
+  const o = (it.o || []).map((x, i) => ((it.t === 'mcq' && it.a === i) || (it.t === 'multi' && (it.a || []).includes(i)) ? '*' : '') + x).join('\n');
+  return { t: it.t, q: it.q || '', o: it.t === 'order' ? (it.o || []).join('\n') : o, a: it.t === 'num' ? String(it.a ?? '') : '', tol: it.tol ?? '', unit: it.unit || '', pairs: (it.L || []).map((l, i) => l + ' = ' + it.R[i]).join('\n'), h: (it.h || []).join('\n'), fig: Array.isArray(it.fig) ? it.fig[0] : (it.fig || ''), ex: it.ex || '' };
+}
+function formToItem(f) {
+  const it = { t: f.t, q: f.q.trim() }; const L = lines(f.o);
+  if (f.t === 'mcq') { it.o = L.map(x => x.replace(/^\*\s*/, '')); it.a = L.findIndex(x => x.startsWith('*')); }
+  if (f.t === 'multi') { it.o = L.map(x => x.replace(/^\*\s*/, '')); it.a = L.map((x, i) => x.startsWith('*') ? i : -1).filter(i => i >= 0); }
+  if (f.t === 'order') it.o = L;
+  if (f.t === 'num') { it.a = f.a.trim(); if (/^-?\d+([.,]\d+)?$/.test(it.a)) it.a = parseFloat(it.a.replace(',', '.')); if (String(f.tol).trim() !== '') it.tol = parseFloat(String(f.tol).replace(',', '.')); if (f.unit.trim()) it.unit = f.unit.trim(); }
+  if (f.t === 'match') { const P = lines(f.pairs).map(x => x.split('=')); it.L = P.map(p => (p[0] || '').trim()); it.R = P.map(p => p.slice(1).join('=').trim()); }
+  const h = lines(f.h); if (h.length) it.h = h; if (f.fig) it.fig = f.fig; if (f.ex.trim()) it.ex = f.ex.trim();
+  return it;
+}
+function startAuthor(def) {
+  const d = def ? JSON.parse(JSON.stringify(def)) : { id: 'my' + Date.now().toString(36), title: '', lv: 'G', st: S.st || 's1', intro: '', items: [{ t: 'mcq', q: '', o: [], a: 0 }] };
+  let F = d.items.map(itemToForm);
+  const fs = (f, j) => `<fieldset data-j="${j}"><legend>Στοιχείο ${j + 1}</legend><div class="af"><label>Είδος <select data-f="t">${Object.entries(ITN).map(([k, n]) => `<option value="${k}" ${k === f.t ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+     <label>Σχήμα (προαιρετικό) <select data-f="fig"><option value="">χωρίς σχήμα</option>${FIGSEL.map(k => `<option value="${k}" ${k === f.fig ? 'selected' : ''}>${FIGN[k] || k}</option>`).join('')}</select></label></div>
+    <label>Ερώτηση <textarea data-f="q" rows="2">${esc(f.q)}</textarea></label>
+    ${f.t === 'mcq' || f.t === 'multi' ? `<label>Επιλογές, μία σε κάθε γραμμή· βάλε <code>*</code> μπροστά στ${f.t === 'mcq' ? 'η σωστή' : 'ις σωστές'} <textarea data-f="o" rows="4">${esc(f.o)}</textarea></label>` : ''}
+    ${f.t === 'order' ? `<label>Στοιχεία στη ΣΩΣΤΗ σειρά, ένα σε κάθε γραμμή (η εφαρμογή θα τα ανακατέψει) <textarea data-f="o" rows="4">${esc(f.o)}</textarea></label>` : ''}
+    ${f.t === 'match' ? `<label>Ζευγάρια, ένα σε κάθε γραμμή, π.χ. <code>Μοντριάν = ορθογώνια</code> <textarea data-f="pairs" rows="4">${esc(f.pairs)}</textarea></label>` : ''}
+    ${f.t === 'num' ? `<div class="af"><label>Σωστή απάντηση (αριθμός ή έκφραση, π.χ. 63/64, (1+sqrt(5))/2) <input data-f="a" value="${esc(f.a)}"></label><label>Ανοχή (προαιρετική) <input data-f="tol" value="${esc(f.tol)}"></label><label>Μονάδα (προαιρετική) <input data-f="unit" value="${esc(f.unit)}"></label></div>` : ''}
+    <label>Βοήθειες, μία σε κάθε γραμμή <textarea data-f="h" rows="2">${esc(f.h)}</textarea></label>
+    <label>Σχόλιο μετά τη σωστή απάντηση (προαιρετικό) <input data-f="ex" value="${esc(f.ex)}"></label>
+    <div class="row"><button class="btn" type="button" data-del="${j}">🗑 Αφαίρεση στοιχείου</button></div></fieldset>`;
+  const draw = () => {
+    openMod(`<h2>${def ? '✏️ Επεξεργασία' : '➕ Νέα δραστηριότητα'}</h2><div class="author">
+    <label>Τίτλος <input id="aT" value="${esc(d.title)}"></label>
+    <div class="af"><label>Βαθμίδα <select id="aL">${Object.entries(LVN).map(([k, n]) => `<option value="${k}" ${k === d.lv ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    <label>Σταθμός <select id="aS">${ST.map((s, i) => `<option value="${s.id}" ${s.id === d.st ? 'selected' : ''}>${i + 1}. ${s.n}</option>`).join('')}</select></label></div>
+    <label>Εισαγωγή (μια μικρή ιστορία για τον μαθητή) <textarea id="aI" rows="2">${esc(d.intro)}</textarea></label>
+    <div id="aItems">${F.map(fs).join('')}</div><div class="row"><button class="btn" id="aAdd" type="button">➕ Στοιχείο</button></div><div id="aErr"></div>
+    <div class="row sv"><button class="btn pri" id="aSave">💾 Αποθήκευση</button><button class="btn" id="aTry">▶ Δοκιμή</button>${def ? '<button class="btn" id="aDel">🗑 Διαγραφή</button>' : ''}<button class="btn" id="aX">Άκυρο</button></div></div>`);
+    const collect = () => { d.title = $('aT').value.trim(); d.lv = $('aL').value; d.st = $('aS').value; d.intro = $('aI').value.trim();
+      $('aItems').querySelectorAll('fieldset').forEach(f => { const j = +f.dataset.j; f.querySelectorAll('[data-f]').forEach(el => F[j][el.dataset.f] = el.value); }); d.items = F.map(formToItem); };
+    $('aItems').querySelectorAll('[data-f="t"]').forEach(s => s.onchange = () => { collect(); draw(); });
+    $('aItems').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { collect(); F.splice(+b.dataset.del, 1); if (!F.length) F.push(itemToForm({ t: 'mcq', q: '' })); draw(); });
+    $('aAdd').onclick = () => { collect(); F.push(itemToForm({ t: 'num', q: '' })); draw(); }; $('aX').onclick = close;
+    if ($('aDel')) $('aDel').onclick = () => deleteMine(d.id);
+    const save = () => { collect(); const err = validDef(d); if (err !== true) { $('aErr').innerHTML = `<div class="cmt no">${esc(err)}</div>`; return false; }
+      const L = myDefs(), i = L.findIndex(x => x.id === d.id); if (i >= 0) L[i] = d; else L.push(d); saveDefs(L); installMine(); delete S.done[d.id]; saveAll(); return true; };
+    $('aSave').onclick = () => { if (save()) { close(); toast('💾 Αποθηκεύτηκε.'); S.sec = 'tax'; loadAct(ALL.find(a => a.id === d.id)); } };
+    $('aTry').onclick = () => { if (save()) { close(); S.sec = 'tax'; loadAct(ALL.find(a => a.id === d.id)); } };
+  };
+  draw();
+}
+function deleteMine(id) { if (!confirm('Να διαγραφεί οριστικά;')) return; saveDefs(myDefs().filter(d => d.id !== id)); installMine(); delete S.done[id]; saveAll(); S.act = null; close(); go(); }
+function exportDefs(A, name) { const blob = new Blob([JSON.stringify({ efarmogi: 'techni', ekdosi: 1, drastiriotites: A }, null, 1)], { type: 'application/json' }); const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast(`⬇ Εξήχθησαν ${A.length}.`); }
+function importDefs(txt) { let o; try { o = JSON.parse(txt); } catch (e) { toast('Το αρχείο δεν είναι έγκυρο .json.'); return 0; }
+  if (!o || o.efarmogi !== 'techni' || !Array.isArray(o.drastiriotites)) { toast('Αυτό το αρχείο δεν είναι από το «Ζωγραφίζοντας με Μαθηματικά».'); return 0; }
+  const L = myDefs(); let n = 0, bad = 0; o.drastiriotites.forEach(d => { if (validDef(d) !== true) { bad++; return; } if (!d.id || L.some(x => x.id === d.id) || ACTS.some(x => x.id === d.id)) d.id = 'my' + Date.now().toString(36) + n; delete d.mine; L.push(d); n++; });
+  saveDefs(L); installMine(); close(); toast(`⬆ Εισήχθησαν ${n}${bad ? ` · ${bad} απορρίφθηκαν γιατί είχαν λάθη` : ''}.`); go(); return n; }
+function myModal() { const L = myDefs();
+  openMod(`<h2>📁 Οι δικές μου δραστηριότητες</h2>${L.length ? `<table><tr><th>Τίτλος</th><th>Βαθμίδα</th><th>Σταθμός</th><th></th></tr>${L.map(d => `<tr><td>${esc(d.title)}</td><td>${LVN[d.lv]}</td><td>${stOf(d.st).ic} ${stOf(d.st).n}</td><td style="white-space:nowrap"><button class="btn" data-ed="${d.id}">✏️</button> <button class="btn" data-ex1="${d.id}">⬇</button> <button class="btn" data-del="${d.id}">🗑</button></td></tr>`).join('')}</table>` : '<p class="muted">Δεν έχεις φτιάξει ακόμα. Μπορείς να γράψεις ερωτήσεις για έναν πίνακα που επισκεφθήκατε με την τάξη, για ένα μοτίβο από το σχολείο σας ή για έναν καλλιτέχνη της περιοχής σας, και να διαλέξεις ένα από τα σχήματα της εφαρμογής.</p>'}
+   <div class="row" style="margin-top:10px"><button class="btn pri" id="mNew">➕ Νέα</button>${L.length ? '<button class="btn" id="mExp">⬇ Εξαγωγή όλων</button>' : ''}<label class="btn" style="display:inline-block">⬆ Εισαγωγή .json<input type="file" id="mImp" accept=".json,application/json" style="display:none"></label><button class="btn" id="mX">Κλείσιμο</button></div>`);
+  $('mX').onclick = close; $('mNew').onclick = () => startAuthor(null); if ($('mExp')) $('mExp').onclick = () => exportDefs(L, 'techni_oles');
+  $('modBody').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => startAuthor(L.find(d => d.id === b.dataset.ed)));
+  $('modBody').querySelectorAll('[data-ex1]').forEach(b => b.onclick = () => exportDefs([L.find(x => x.id === b.dataset.ex1)], 'techni_' + b.dataset.ex1));
+  $('modBody').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { deleteMine(b.dataset.del); });
+  $('mImp').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => importDefs(r.result); r.readAsText(f); }; }
+
+/* ======================= ΟΔΗΓΙΕΣ & ΕΚΚΙΝΗΣΗ ======================= */
+function helpModal() {
+  openMod(`<h2>🎨 Ζωγραφίζοντας με Μαθηματικά: πώς δουλεύει</h2>
+  <p>Ένα ταξίδι στην ιστορία της ζωγραφικής, από τη σπηλιά ως την οθόνη. Σε κάθε σταθμό βλέπεις πώς ζωγράφοι και μαθηματικοί λύνουν το ίδιο πρόβλημα, και το λύνεις κι εσύ.</p>
+  <ul><li><b>🏛 Ταξίδι στον χρόνο:</b> 10 σταθμοί και ${ACTS.length} δραστηριότητες για Δημοτικό, Γυμνάσιο και Λύκειο. Μετράς, σέρνεις σημεία, ρυθμίζεις, ζωγραφίζεις σε πλέγμα. Κάθε δραστηριότητα ξεκλειδώνει μια κάρτα μουσείου.</li>
+  <li><b>🖌 Εργαστήριο:</b> 6 εργαλεία για δικά σου έργα: καλειδοσκόπιο, ψηφιδωτό, καμπύλες, φράκταλ, Μοντριάν, προοπτική.</li>
+  <li><b>🖼 Η πινακοθήκη μου:</b> τα έργα σου με λεζάντα για τα Μαθηματικά τους, οι κάρτες μουσείου, η χρονογραμμή και το ημερολόγιο.</li></ul>
+  <p>Αστέρια: 3 αν τα καταφέρεις χωρίς βοήθεια και χωρίς λάθος, 2 χωρίς βοήθεια, 1 με βοήθεια.</p>
+  <p class="muted" style="font-size:13px">Οι πίνακες εμφανίζονται ως απλά σχηματικά σχέδια, όχι ως αντίγραφα των έργων. Ψάξτε τα αληθινά έργα στις σελίδες των μουσείων.</p>
+  <p>📄 <a href="odigies.html" target="_blank">Αναλυτικές οδηγίες</a> · 📘 <a href="odigos.html" target="_blank">Οδηγός για το σχολείο (με λύσεις)</a></p>
+  <div class="row"><button class="btn pri" id="mX">Εντάξει</button></div>`); $('mX').onclick = close; }
+$('hHelp').onclick = helpModal; $('hList').onclick = () => $('app').classList.toggle('showlist'); $('hMine').onclick = myModal;
+$('mod').onclick = e => { if (e.target === $('mod')) close(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+installMine();
+(function init() { go(); if (!store.get('tx.seen', false)) { store.put('tx.seen', true); helpModal(); } })();
+</script>
+<!-- ψηφιακός βοηθός --><script src="../../voithos/voithos.js" data-root="../../" data-app="techni" defer></script>
+<!-- κουμπί επιστροφής --><script src="../../epistrofi.js" data-root="../../" defer></script>
+<script data-goatcounter="https://kogavr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
