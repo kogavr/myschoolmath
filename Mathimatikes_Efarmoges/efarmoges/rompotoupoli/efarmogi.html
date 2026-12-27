@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ρομποτούπολη — Ρομποτική και STEAM με Μαθηματικά</title>
+<style>
+:root{--ink:#1c2233;--mut:#5f6b7d;--line:#dfe3ea;--bg:#eff3f5;--nav:#155e75;--gold:#e07a1f;--acc:#1b6ca8;--ok:#1f8a4c;--bad:#c0392b;--warm:#fff8ea}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.45 'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f0a04b;outline-offset:1px}
+#app{display:grid;grid-template-columns:286px 1fr;grid-template-rows:auto 1fr;height:100vh;height:100dvh}
+#app.nolist{grid-template-columns:0 1fr}#app.nolist #list{display:none}
+header{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--nav);color:#fff;flex-wrap:wrap}
+header h1{margin:0;font:700 19px/1 Georgia,serif;white-space:nowrap}header h1 small{font:400 12px 'Segoe UI',Arial,sans-serif;opacity:.8;display:block;margin-top:3px}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:10px;padding:3px;gap:2px;overflow-x:auto}
+.seg button{border:0;background:none;color:#e3f1f5;padding:6px 11px;border-radius:8px;font-weight:600;white-space:nowrap}.seg button.on{background:#fff;color:var(--nav)}
+header .sp{flex:1}.hb{border:0;background:rgba(255,255,255,.14);color:#fff;padding:7px 11px;border-radius:9px;font-weight:600;white-space:nowrap}.hb:hover{background:rgba(255,255,255,.26)}
+#list{overflow-y:auto;padding:10px 10px 80px;border-right:1px solid var(--line);background:#fafbfb;grid-row:2;grid-column:1}#list h3{margin:4px 2px 8px;font:700 15px Georgia,serif;color:var(--nav)}
+.lvf{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.lvf button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font-size:12.5px}.lvf button.on{background:var(--nav);color:#fff}
+.it{display:flex;gap:9px;align-items:center;padding:8px 9px;border:1px solid var(--line);background:#fff;border-radius:10px;margin-bottom:6px;width:100%;text-align:left}
+.it:hover{border-color:#9cc9d6}.it.on{border-color:var(--nav);box-shadow:0 0 0 2px #cfe6ed}.it .nm{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:#eaf2f5;font-size:16px}.it.done .nm{background:#d3efdd}
+.it b{font-size:13.5px;font-weight:600;display:block}.it small{color:var(--mut)}
+.lv{font-size:11px;font-weight:700;border-radius:6px;padding:0 6px}.lv-D{background:#e2f5e9;color:#17663a}.lv-G{background:#e2ebff;color:#2348a8}.lv-L{background:#fde6e6;color:#a32020}
+#main{overflow-y:auto;min-width:0;grid-row:2;grid-column:2}
+#task{padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}#task h2{margin:0 0 4px;font:700 20px Georgia,serif;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#task p{margin:4px 0;max-width:95ch}
+#work{padding:12px 16px 90px}
+.btn{border:1px solid #cfd4e2;background:#fff;border-radius:9px;padding:7px 12px;font-weight:600}.btn:hover{border-color:var(--acc)}.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--nav);border-color:var(--nav);color:#fff}.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn.stop{background:var(--bad);border-color:var(--bad);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}.panel h4{margin:0 0 6px;font:700 15.5px Georgia,serif;color:var(--nav)}
+.panel.good{border-color:#9fd5b3;background:#f6fcf8}
+.muted{color:var(--mut)}.fb{margin-top:8px;padding:8px 11px;border-radius:9px;background:#fdeeee;color:#8c2318}.fb.g{background:#e9f7ee;color:#165c33}.fb.h{background:var(--warm);color:#6b4a10}
+.ans{border:1.5px solid #b9c3d3;border-radius:9px;padding:7px 9px;width:130px;font-weight:600;font-size:16px}textarea.ans{width:100%;min-height:70px;font-weight:400;font-size:15px}
+.opt{display:block;width:100%;text-align:left;border:1px solid #d5daea;border-radius:10px;padding:9px 11px;margin:6px 0;background:#fff}.opt.good{border-color:var(--ok);background:#effaf3}.opt.bad{border-color:var(--bad);background:#fdeeee}
+/* αποστολές */
+.mis{display:grid;grid-template-columns:minmax(340px,1fr) minmax(380px,1.1fr);gap:12px;align-items:start}
+.cv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}.cv canvas{display:block;width:100%;border-radius:8px;touch-action:manipulation}
+.rd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin:6px 4px}.rd b{color:var(--ink);font-variant-numeric:tabular-nums}
+.gl{list-style:none;padding:0;margin:0}.gl li{padding:3px 0 3px 26px;position:relative}.gl li:before{content:'○';position:absolute;left:4px;color:var(--mut)}.gl li.y:before{content:'✓';color:var(--ok);font-weight:700}.gl li.n:before{content:'✗';color:var(--bad);font-weight:700}.gl small{display:block;color:var(--bad)}
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:-4px 0 8px;overflow-x:auto}.tabs button{border:0;background:none;padding:8px 7px;font-size:14px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}.tabs button.on{color:var(--nav);border-color:var(--gold)}
+.palt{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.pb{border:0;color:#fff;border-radius:8px;padding:6px 9px;font-size:13px;font-weight:600}.pb:hover{filter:brightness(1.12)}
+.prog{border:1px dashed #c6ced9;border-radius:12px;padding:8px;background:#fbfcfd;min-height:120px;overflow-x:auto}
+.bk{color:#fff;border-radius:9px;margin:4px 0;padding:5px 9px;width:max-content;max-width:100%;min-width:120px}.bk .hd{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-weight:600;font-size:14px;cursor:pointer}
+.bk input,.bk select{border:0;border-radius:6px;padding:4px 6px;font-weight:600;color:var(--ink);background:#fff;font-size:14px;min-width:38px;max-width:100%}.bk input.er{background:#ffd9d4;box-shadow:0 0 0 2px #c0392b}
+.bk.sel{box-shadow:0 0 0 3px #f0a04b}.bk.run{box-shadow:0 0 0 4px #ffd54a}.bk .in{background:rgba(255,255,255,.93);border-radius:7px;padding:4px 7px;margin:5px 0 3px 8px;color:var(--ink)}.bk .el{font-weight:600;font-size:13px;margin-left:8px}
+.tl{display:flex;gap:4px;margin-top:5px}.tl button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:6px;min-width:32px;height:30px;font-weight:700}
+.slot{border:1.5px dashed #a9b6c6;background:none;border-radius:8px;color:var(--mut);padding:4px 12px;font-size:12.5px;margin:3px 0}.slot.on{border-color:var(--gold);background:#fff3e2;color:#8a4b0c;font-weight:700}
+pre{background:#13242b;color:#e6f2f5;border-radius:10px;padding:12px;overflow:auto;font:13px/1.5 Consolas,Menlo,'DejaVu Sans Mono',monospace;margin:0;max-height:460px}
+.flow{overflow:auto;text-align:center;max-height:560px}
+.vr button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:13px}.vr button.on{background:var(--nav);color:#fff}
+/* εργαλεία */
+.tdraw svg{display:block;width:100%;max-width:720px;margin:0 auto}.tout{text-align:center;padding:6px;background:#f2f7f9;border-radius:9px;margin:6px 0}.tsl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px}.tsl label{font-size:13.5px}.tsl input{width:100%;accent-color:var(--nav);height:26px}.tsl .lk{opacity:.6}
+table.t{border-collapse:collapse;width:100%}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f5}
+.city svg{width:100%;display:block;border-radius:14px}.city g.b{cursor:pointer}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#1c2233;color:#fff;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:88vw;width:max-content}#toast.on{opacity:1;transform:translate(-50%,0)}
+#mod{position:fixed;inset:0;background:rgba(18,30,38,.55);display:none;align-items:flex-start;justify-content:center;padding:5vh 14px;z-index:50;overflow:auto}#mod.on{display:flex}#modBody{background:#fff;border-radius:16px;padding:18px 22px;max-width:780px;width:100%}#modBody h2{margin-top:0;font:700 21px Georgia,serif}
+.fld{display:block;margin:8px 0;font-weight:600;font-size:13.5px}.fld input,.fld textarea,.fld select{display:block;width:100%;border:1px solid #b9c3d3;border-radius:8px;padding:7px 9px;font-weight:400;margin-top:3px;background:#fff}
+@media(max-width:1090px){.mis{grid-template-columns:minmax(0,1fr);gap:0}.mis>.c1,.mis>.c2{display:contents}.cv{order:1;margin-bottom:12px}.oG{order:2;margin-top:0!important}.oP{order:3}.oH{order:4}.oR{order:5}}
+@media(max-width:900px){#app,#app.nolist{display:block;height:auto;min-height:100%}#list{display:none;border:0}#app.showlist #list{display:block}#app.showlist #main{display:none}#main{overflow:visible}header{padding:8px 10px;gap:8px}header .sp{display:none}.seg{order:5;width:100%}.hb{padding:7px 9px;font-size:13px}.hb i{display:none!important}.hb{font-size:16px!important}#app h1{flex:1}.seg button{padding:6px 8px;font-size:13px}#toast{bottom:84px}#task,#work{padding-left:12px;padding-right:12px}.bk input{font-size:16px}}
+@media print{header,#list,.btn,#toast{display:none!important}#mod{position:static;display:block;background:none;padding:0}#app{display:none}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head>
+<body>
+<div id="app">
+<header><h1>🤖 Ρομποτούπολη<small>Ρομποτική · μηχανισμοί · STEAM</small></h1>
+ <div class="seg" id="secSeg"></div><div class="sp"></div>
+ <button class="hb" id="hList" aria-label="Λίστα">📚 <i style="font-style:normal">Λίστα</i></button><button class="hb" id="hHelp" aria-label="Οδηγίες">❓ <i style="font-style:normal">Οδηγίες</i></button><button class="hb" id="hMine" aria-label="Οι δικές μου">📁 <i style="font-style:normal">Οι δικές μου</i></button><button class="hb" id="hLog" aria-label="Ημερολόγιο" title="Ημερολόγιο">📓</button></header>
+<aside id="list"></aside>
+<main id="main"><section id="task"></section><section id="work"></section></main>
+</div>
+<div id="toast" role="status"></div><div id="mod" role="dialog" aria-modal="true"><div id="modBody"></div></div>
+<script>
+'use strict';
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('rp.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},put(k,v){try{localStorage.setItem('rp.'+k,JSON.stringify(v))}catch(e){}}};
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
+const fmt=(n,d=2)=>{if(!isFinite(n))return '—';const r=Math.round(n*10**d)/10**d;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−')};
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gauss=r=>{let u=0;for(let i=0;i<12;i++)u+=r();return u-6};
+const D=Math.PI/180;
+
+/* ---------- αναλυτής εκφράσεων (γωνίες σε μοίρες) ---------- */
+const VARS={x:'x',y:'y','αποσταση':'distance()','γραμμη':'line()','φωσ':'light()','υγρασια':'moisture()','κατευθυνση':'heading()','χρονοσ':'time()','στοχοσ_x':'target_x','στοχοσ_y':'target_y'};
+const FUN={sin:[1,a=>Math.sin(a*D),'sind'],cos:[1,a=>Math.cos(a*D),'cosd'],tan:[1,a=>Math.tan(a*D),'tand'],atan:[1,a=>Math.atan(a)/D,'atand'],asin:[1,a=>Math.asin(a)/D,'asind'],acos:[1,a=>Math.acos(a)/D,'acosd'],atan2:[2,(a,b)=>Math.atan2(a,b)/D,'atan2d'],sqrt:[1,Math.sqrt,'sqrt'],'ριζα':[1,Math.sqrt,'sqrt'],abs:[1,Math.abs,'abs'],round:[1,Math.round,'round'],'τυχαιοσ':[2,null,'uniform']};
+FUN['ημ']=FUN.sin;FUN['συν']=FUN.cos;FUN['εφ']=FUN.tan;FUN['τοξεφ']=FUN.atan;
+function lex(s){const T=[];let i=0;s=String(s).replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/√/g,' sqrt ').replace(/°/g,'');
+ while(i<s.length){const r=s.slice(i);let m;
+  if(m=/^\s+/.exec(r)){i+=m[0].length;continue}
+  if(m=/^\d+([.,]\d+)?/.exec(r)){T.push({t:'n',v:+m[0].replace(',','.')});i+=m[0].length;continue}
+  if(m=/^(<=|>=|!=|==|≤|≥|≠|[-+*\/:^(),;<>=])/.exec(r)){let v=m[0];v={'≤':'<=','≥':'>=','≠':'!=','==':'=',':':'/',';':','}[v]||v;T.push({t:v});i+=m[0].length;continue}
+  if(r[0]==='π'&&!/^π[a-zα-ωά-ώ]/i.test(r)){T.push({t:'n',v:Math.PI,pi:1});i++;continue}
+  if(m=/^[a-zα-ωά-ώϊϋΐΰ_][a-zα-ωά-ώϊϋΐΰ_0-9]*/i.exec(r)){const w=norm(m[0]);i+=m[0].length;
+   if(w==='pi')T.push({t:'n',v:Math.PI,pi:1});else if(w==='και'||w==='and')T.push({t:'&'});else if(w==='η'||w==='or')T.push({t:'|'});else if(w==='οχι'||w==='not')T.push({t:'!'});else T.push({t:'id',v:w,raw:m[0]});continue}
+  throw Error('Δεν καταλαβαίνω το «'+r[0]+'».')}
+ return T}
+const BP={'|':1,'&':2,'<':4,'>':4,'<=':4,'>=':4,'=':4,'!=':4,'+':5,'-':5,'*':6,'/':6,'^':8};
+function compile(src){const T=lex(src);let p=0;if(!T.length)throw Error('Λείπει μια τιμή.');
+ const pk=()=>T[p],need=t=>{if(!T[p]||T[p].t!==t)throw Error('Λείπει «'+t+'».');p++};
+ function pre(){const k=T[p++];if(!k)throw Error('Η έκφραση δεν τελείωσε.');
+  if(k.t==='n')return{k:'n',v:k.v,pi:k.pi};if(k.t==='-')return{k:'neg',a:ex(6)};if(k.t==='+')return ex(6);if(k.t==='!')return{k:'not',a:ex(3)};
+  if(k.t==='('){const e=ex(0);need(')');return e}
+  if(k.t==='id'){const f=FUN[k.v];if(f){if(pk()&&pk().t==='('){p++;const A=[ex(0)];while(pk()&&pk().t===','){p++;A.push(ex(0))}need(')');if(A.length!==f[0])throw Error('Η '+k.raw+' θέλει '+(f[0]===1?'μία τιμή':'δύο τιμές, χωρισμένες με ;')+'.');return{k:'f',f:k.v,a:A}}
+    if(f[0]!==1)throw Error('Μετά το '+k.raw+' χρειάζεται παρένθεση.');return{k:'f',f:k.v,a:[ex(7)]}}
+   return{k:'v',v:k.v,raw:k.raw}}
+  throw Error('Δεν περίμενα «'+k.t+'» εδώ.')}
+ function ex(min){let l=pre();for(;;){const k=pk();if(!k)break;let op=k.t,im=false;if(op==='n'||op==='id'||op==='('){op='*';im=true}
+   const b=BP[op];if(!b||b<=min)break;if(!im)p++;const r=ex(op==='^'?b-1:b);l={k:'b',o:op,l,r}}return l}
+ const e=ex(0);if(p<T.length)throw Error('Περισσεύει κάτι στο τέλος.');return e}
+function ev(n,env){switch(n.k){case'n':return n.v;case'neg':return-ev(n.a,env);case'not':return ev(n.a,env)?0:1;
+ case'v':{const v=env(n.v,n.raw);if(v===undefined)throw Error('Δεν ξέρω τι είναι το «'+n.raw+'». Αν είναι δική σου μεταβλητή, όρισέ την πρώτα.');return v}
+ case'f':{const A=n.a.map(a=>ev(a,env));if(n.f==='τυχαιοσ')return A[0]+(A[1]-A[0])*(env.r?env.r():Math.random());return FUN[n.f][1](...A)}
+ case'b':{const a=ev(n.l,env);if(n.o==='&')return a&&ev(n.r,env)?1:0;if(n.o==='|')return a||ev(n.r,env)?1:0;const b=ev(n.r,env);
+  switch(n.o){case'+':return a+b;case'-':return a-b;case'*':return a*b;case'/':return a/b;case'^':return a**b;case'<':return+(a<b);case'>':return+(a>b);case'<=':return+(a<=b);case'>=':return+(a>=b);case'=':return+(Math.abs(a-b)<1e-9);case'!=':return+(Math.abs(a-b)>=1e-9)}}}}
+function numOf(src){const v=ev(compile(src),()=>undefined);if(!isFinite(v))throw Error('Η πράξη δεν δίνει αριθμό.');return v}
+const TR={'α':'a','β':'v','γ':'g','δ':'d','ε':'e','ζ':'z','η':'i','θ':'th','ι':'i','κ':'k','λ':'l','μ':'m','ν':'n','ξ':'x','ο':'o','π':'p','ρ':'r','σ':'s','τ':'t','υ':'y','φ':'f','χ':'ch','ψ':'ps','ω':'o'};
+const PYRES=new Set('x y h if in is or and not for def as pi pin distance line light moisture heading time sleep wait forward back left right motors say water mail pen turn_to wheel_turns abs round sqrt uniform m'.split(' '));
+const pyName=w=>{const s=[...norm(w)].map(c=>TR[c]||c).join('');return PYRES.has(s)?s+'_':s};
+function py(n,pb=0){const w=(s,b)=>b<pb?'('+s+')':s;switch(n.k){case'n':return n.pi?'pi':String(+n.v.toFixed(6));case'neg':return w('-'+py(n.a,6),5);case'not':return w('not '+py(n.a,3),3);
+ case'v':return VARS[n.v]||pyName(n.v);case'f':return FUN[n.f][2]+'('+n.a.map(a=>py(a)).join(', ')+')';
+ case'b':{const b=BP[n.o],o={'&':'and','|':'or','=':'==','^':'**'}[n.o]||n.o;return w(py(n.l,n.o==='^'?b+1:b)+' '+o+' '+py(n.r,n.o==='^'?b:b+1),b)}}}
+/* πλακίδια */
+const BL={
+ fwd:{g:'Κίνηση',l:['προχώρα',0,'εκ.'],d:['20'],py:'forward'},back:{g:'Κίνηση',l:['πήγαινε πίσω',0,'εκ.'],d:['20'],py:'back'},
+ left:{g:'Κίνηση',l:['στρίψε αριστερά ↺',0,'°'],d:['90'],py:'left'},right:{g:'Κίνηση',l:['στρίψε δεξιά ↻',0,'°'],d:['90'],py:'right'},
+ head:{g:'Κίνηση',l:['στρέψου προς κατεύθυνση',0,'°'],d:['0'],py:'turn_to'},
+ rot:{g:'Κίνηση',l:['γύρνα τους τροχούς',0,'στροφές'],d:['1'],py:'wheel_turns'},
+ motors:{g:'Κινητήρες',l:['ταχύτητα: αριστερός',0,'δεξιός',1],d:['15','15'],py:'motors'},wait:{g:'Κινητήρες',l:['κράτα για',0,'δευτ.'],d:['1'],py:'wait'},
+ water:{g:'Δράση',l:['πότισε 💧'],d:[],py:'water'},mail:{g:'Δράση',l:['άφησε γράμμα ✉️'],d:[],py:'mail'},
+ pen:{g:'Δράση',l:['μαρκαδόρος',0],d:['κάτω'],o:['κάτω','πάνω'],py:'pen'},say:{g:'Δράση',l:['γράψε στην οθόνη',0],d:['απόσταση'],py:'say'},
+ repeat:{g:'Έλεγχος',l:['επανάλαβε',0,'φορές'],d:['4'],b:1},while:{g:'Έλεγχος',l:['όσο ισχύει',0],d:['απόσταση > 10'],b:1,c:1},if:{g:'Έλεγχος',l:['αν',0],d:['υγρασία < 40'],b:1,e:1,c:1},
+ set:{g:'Μεταβλητές',l:['όρισε',0,'=',1],d:['μ','10'],v:1},chg:{g:'Μεταβλητές',l:['άλλαξε',0,'κατά',1],d:['μ','10'],v:1}};
+const GC={'Κίνηση':'#2563b8','Κινητήρες':'#6d3fc0','Δράση':'#17805a','Έλεγχος':'#b45309','Μεταβλητές':'#c02d5b'};
+let NID=1;
+const nb=(t,a,b,c)=>{const n={id:NID++,t,a:a||[...BL[t].d]};if(BL[t].b)n.b=b||[];if(BL[t].e)n.c=c||[];return n};
+/* σύντομη γραφή: ['repeat','4',[...]] */
+const P=L=>L.map(e=>{const k=BL[e[0]].d.length,r=e.slice(1);return nb(e[0],r.slice(0,k).map(String),BL[e[0]].b?P(r[k]||[]):0,BL[e[0]].e?P(r[k+1]||[]):0)});
+const clone=L=>L.map(n=>nb(n.t,[...n.a],n.b&&clone(n.b),n.c&&clone(n.c)));
+const count=L=>L.reduce((s,n)=>s+1+(n.b?count(n.b):0)+(n.c?count(n.c):0),0);
+const walk=(L,f)=>L.forEach(n=>{f(n);n.b&&walk(n.b,f);n.c&&walk(n.c,f)});
+const uses=(L,t)=>{let r=false;walk(L,n=>{if([].concat(t).includes(n.t))r=true});return r};
+const validVar=w=>/^[a-zα-ωά-ώϊϋΐΰ_][a-zα-ωά-ώϊϋΐΰ_0-9]*$/i.test(w)&&!VARS[norm(w)]&&!FUN[norm(w)]&&!['π','pi','και','η','οχι','or','and','not'].includes(norm(w));
+function argErr(n,i){const B=BL[n.t];if(B.o)return'';if(B.v&&i===0)return validVar(n.a[0])?'':'Αυτό το όνομα δεν κάνει για μεταβλητή.';try{compile(n.a[i]);return''}catch(e){return e.message}}
+const label=n=>BL[n.t].l.map(x=>typeof x==='number'?n.a[x]:x).join(' ');
+/* Python */
+function pyBody(L,ind=0){const s='    '.repeat(ind),o=[];const e=x=>{try{return py(compile(x))}catch(_){return'0'}};
+ if(!L.length)o.push(s+'pass');
+ L.forEach(n=>{const a=n.a;if(n.t==='repeat')o.push(s+`for _ in range(int(${e(a[0])})):`,pyBody(n.b,ind+1));else if(n.t==='while')o.push(s+`while ${e(a[0])}:`,pyBody(n.b,ind+1));
+  else if(n.t==='if'){o.push(s+`if ${e(a[0])}:`,pyBody(n.b,ind+1));if(n.c.length)o.push(s+'else:',pyBody(n.c,ind+1))}
+  else if(n.t==='set')o.push(s+pyName(a[0])+' = '+e(a[1]));else if(n.t==='chg')o.push(s+pyName(a[0])+' += '+e(a[1]));
+  else if(n.t==='pen')o.push(s+`pen(${a[0]==='κάτω'?'True':'False'})`);else o.push(s+BL[n.t].py+'('+a.map(e).join(', ')+')')});return o.join('\n')}
+const pyView=L=>'from robot import *   # οι εντολές του ρομπότ\n\n'+pyBody(L)+'\n';
+function mbView(L,tgt){const T=tgt||{x:0,y:0};return `# Ρομποτούπολη -> micro:bit (MicroPython)
+# Θέλει ρύθμιση στο δικό σου ρομπότ: μέτρησε και διόρθωσε τις σταθερές.
+from microbit import *
+import math, machine, utime, random
+from math import pi, sqrt
+
+# --- 1. ΡΥΘΜΙΣΕ ---
+CM_PER_S = 20.0    # πόσα εκατοστά προχωρά σε 1 δευτερόλεπτο με ισχύ POWER
+DEG_PER_S = 120.0  # πόσες μοίρες στρίβει επί τόπου σε 1 δευτερόλεπτο
+POWER = 600        # ισχύς κινητήρων, 0 έως 1023
+WHEEL = 6.0        # διάμετρος τροχού σε εκατοστά
+AXLE = 12.0        # απόσταση των δύο τροχών σε εκατοστά
+target_x, target_y = ${T.x}, ${T.y}
+
+# --- 2. ΚΙΝΗΤΗΡΕΣ (οδηγός H-bridge): αριστερός P13-P14, δεξιός P15-P16 ---
+x = ${T.sx||0}.0
+y = ${T.sy||0}.0
+h = ${T.sh||0}.0
+_l = 0.0
+_r = 0.0
+def _wheel(a, b, v):
+    p = int(max(-1023, min(1023, v / CM_PER_S * POWER)))
+    if p >= 0:
+        b.write_digital(0)
+        a.write_analog(p)
+    else:
+        a.write_digital(0)
+        b.write_analog(-p)
+def motors(l, r):
+    global _l, _r
+    _l, _r = l, r
+    _wheel(pin13, pin14, l)
+    _wheel(pin15, pin16, r)
+def wait(s):
+    global x, y, h
+    v, w = (_l + _r) / 2, (_r - _l) / AXLE
+    x += v * s * math.cos(h * pi / 180 + w * s / 2)
+    y += v * s * math.sin(h * pi / 180 + w * s / 2)
+    h = (h + w * s * 180 / pi) % 360
+    sleep(int(s * 1000))
+def forward(d):
+    global x, y
+    k = 1 if d >= 0 else -1
+    motors(k * CM_PER_S, k * CM_PER_S)
+    sleep(int(abs(d) / CM_PER_S * 1000))
+    motors(0, 0)
+    x += d * math.cos(h * pi / 180)
+    y += d * math.sin(h * pi / 180)
+def back(d):
+    forward(-d)
+def left(a):
+    global h
+    k = 1 if a >= 0 else -1
+    motors(-k * CM_PER_S, k * CM_PER_S)
+    sleep(int(abs(a) / DEG_PER_S * 1000))
+    motors(0, 0)
+    h = (h + a) % 360
+def right(a):
+    left(-a)
+def turn_to(a):
+    left((a - h + 180) % 360 - 180)
+def wheel_turns(n):
+    forward(n * pi * WHEEL)
+
+# --- 3. ΑΙΣΘΗΤΗΡΕΣ ---
+def distance():            # υπέρηχοι: trig P8, echo P12
+    pin8.write_digital(1)
+    utime.sleep_us(10)
+    pin8.write_digital(0)
+    t = machine.time_pulse_us(pin12, 1, 25000)
+    return t * 0.0343 / 2 if t > 0 else 250
+def line():                # αισθητήρας γραμμής στο P0, 0 έως 100
+    return pin0.read_analog() / 1023 * 100
+def moisture():            # αισθητήρας υγρασίας στο P1, 0 έως 100
+    return pin1.read_analog() / 1023 * 100
+def light():               # φως από την οθόνη του micro:bit
+    return display.read_light_level() / 255 * 100
+def heading():
+    return h
+def time():
+    return running_time() / 1000
+
+# --- 4. ΔΡΑΣΕΙΣ ΚΑΙ ΒΟΗΘΗΤΙΚΑ ---
+def water():               # βάλε εδώ την αντλία ή έναν σερβοκινητήρα
+    display.show(Image.HEART)
+    sleep(600)
+def mail():
+    display.show(Image.YES)
+    sleep(600)
+def pen(down):
+    display.show(Image.ARROW_S if down else Image.ARROW_N)
+def say(v):
+    display.scroll(str(v))
+def sind(a):
+    return math.sin(a * pi / 180)
+def cosd(a):
+    return math.cos(a * pi / 180)
+def tand(a):
+    return math.tan(a * pi / 180)
+def asind(v):
+    return math.asin(v) * 180 / pi
+def acosd(v):
+    return math.acos(v) * 180 / pi
+def atand(v):
+    return math.atan(v) * 180 / pi
+def atan2d(a, b):
+    return math.atan2(a, b) * 180 / pi
+def uniform(a, b):
+    return a + (b - a) * random.random()
+
+# --- 5. ΤΟ ΠΡΟΓΡΑΜΜΑ ΣΟΥ: ξεκινά με το κουμπί A ---
+display.show(Image.HAPPY)
+while not button_a.was_pressed():
+    sleep(50)
+sleep(1000)
+${pyBody(L)}
+motors(0, 0)
+display.show(Image.YES)
+`}
+/* διάγραμμα ροής */
+function flow(L){const tx=(x,y,t,c='#1c2233',an='middle',z=12)=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${an}">${esc(t)}</text>`;
+ const ln=(...p)=>`<polyline points="${p.join(' ')}" fill="none" stroke="#7b8794" stroke-width="1.6"/>`,ar=(x,y,d='d')=>`<path d="${d==='d'?`M${x-4} ${y-7}L${x} ${y}L${x+4} ${y-7}`:`M${x-7} ${y-4}L${x} ${y}L${x-7} ${y+4}`}Z" fill="#7b8794"/>`;
+ const tw=t=>t.length*6.6;
+ function seq(A){const its=A.map(one);if(!its.length)return{l:20,r:20,h:14,s:x=>y=>ln(x,y,x,y+14)};const l=Math.max(...its.map(i=>i.l)),r=Math.max(...its.map(i=>i.r)),h=its.reduce((s,i)=>s+i.h+16,0);
+  return{l,r,h,s:x=>y=>its.map(i=>{const o=i.s(x)(y)+ln(x,y+i.h,x,y+i.h+16)+ar(x,y+i.h+16);y+=i.h+16;return o}).join('')}}
+ function one(n){const col=GC[BL[n.t].g];
+  if(!n.b){const t=label(n),w=tw(t)/2+14;return{l:w,r:w,h:30,s:x=>y=>`<rect x="${x-w}" y="${y}" width="${2*w}" height="30" rx="5" fill="#fff" stroke="${col}" stroke-width="1.8"/>`+tx(x,y+19,t)}}
+  const rep=n.t==='repeat',t=rep?`έγιναν ${n.a[0]} φορές;`:n.a[0]+' ;',dw=tw(t)/2+34,dia=(x,y)=>`<path d="M${x-dw} ${y+24}L${x} ${y}L${x+dw} ${y+24}L${x} ${y+48}Z" fill="#fff7ea" stroke="${col}" stroke-width="1.8"/>`+tx(x,y+28,t);
+  if(n.t==='if'){const a=seq(n.b),b=seq(n.c),sp=Math.max(a.r+b.l+24,dw),da=sp/2,h=Math.max(a.h,b.h);return{l:Math.max(da+a.l,dw)+6,r:Math.max(da+b.r,dw)+6,h:48+22+h+14,s:x=>y=>{const xa=x-da,xb=x+da,y1=y+70;
+    return ln(x,y+48,x,y+56,xa,y+56,xa,y1)+ln(x,y+56,xb,y+56,xb,y1)+ar(xa,y1)+ar(xb,y1)+dia(x,y)+tx(xa-6,y1-3,'ναι','#1f8a4c','end',11)+tx(xb+6,y1-3,'όχι','#c0392b','start',11)+a.s(xa)(y1)+b.s(xb)(y1)+ln(xa,y1+a.h,xa,y+84+h,xb,y+84+h,xb,y1+b.h)}}}
+  const a=seq(n.b),l=Math.max(a.l,dw)+22,r=Math.max(a.r,dw)+22;return{l,r,h:48+22+a.h+26,s:x=>y=>{const y1=y+70,yb=y1+a.h,ye=y+96+a.h;
+    return ln(x,y+48,x,y1)+ar(x,y1)+dia(x,y)+tx(x+7,y+64,rep?'όχι':'ναι',rep?'#c0392b':'#1f8a4c','start',11)+a.s(x)(y1)+ln(x,yb,x,yb+8,x-l+8,yb+8,x-l+8,y+24,x-dw,y+24)+ar(x-dw,y+24,'r')+ln(x+dw,y+24,x+r-8,y+24,x+r-8,ye,x,ye)+tx(x+dw+2,y+18,rep?'ναι':'όχι',rep?'#1f8a4c':'#c0392b','start',11)}}}
+ const b=seq(L),l=Math.max(b.l,50)+10,r=Math.max(b.r,50)+36,H=b.h+100,W=l+r;const cap=(y,t)=>`<rect x="${l-42}" y="${y}" width="84" height="28" rx="14" fill="#155e75"/>`+tx(l,y+18,t,'#fff');
+ return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%;height:auto" font-family="Segoe UI,system-ui,Arial,sans-serif">${ln(l,34,l,52)+ar(l,52)+b.s(l)(52)}${cap(6,'Αρχή')}${cap(52+b.h,'Τέλος')}</svg>`}
+/* ---------- ο κόσμος και το ρομπότ ---------- */
+const W=240,H=160,R=7,DT=.02,V=40,VT=180,WHEEL=6,AXLE=12;
+const mod=a=>((a%360)+360)%360;
+class Sim{
+ constructor(w,prog,o={}){this.w=w;this.prog=prog;this.noise=!!o.noise;this.r=rng((o.seed||1)*7919+13);this.x=w.start.x;this.y=w.start.y;this.h=w.start.h||0;this.t=0;this.path=0;this.penD=w.pen!==false&&!!w.pen;this.tr=[[this.x,this.y,this.penD]];this.segs=[];this.vars={};this.visited={};this.mailed={};this.wat=(w.pots||[]).map(()=>0);this.waste=0;this.out=[];this.ml=0;this.mr=0;this.cur=0;this.steps=0;this.err='';this.crash=false;this.done=false;this.dev=0;this.devn=0;this.bias=this.noise?.97:1;
+  const e=(n)=>this.look(n);e.r=this.r;this.env=e;this.cut=new Set();this.zone()}
+ look(n){switch(n){case'x':return this.x;case'y':return this.y;case'αποσταση':return this.dist();case'γραμμη':return this.line();case'φωσ':return this.light();case'υγρασια':{const i=this.pot();return i<0?100:this.w.pots[i].m}case'κατευθυνση':return mod(this.h);case'χρονοσ':return this.t;case'στοχοσ_x':return this.w.target?this.w.target.x:0;case'στοχοσ_y':return this.w.target?this.w.target.y:0}return this.vars[n]}
+ dist(){const c=Math.cos(this.h*D),s=Math.sin(this.h*D);let b=1e9;const hit=t=>{if(t>0&&t<b)b=t};if(c>1e-9)hit((W-this.x)/c);if(c<-1e-9)hit(-this.x/c);if(s>1e-9)hit((H-this.y)/s);if(s<-1e-9)hit(-this.y/s);
+  for(const o of this.w.obs||[]){let t0=-1e9,t1=1e9;for(const[p,d,a,z]of[[this.x,c,o.x,o.x+o.w],[this.y,s,o.y,o.y+o.h]]){if(Math.abs(d)<1e-9){if(p<a||p>z){t0=1;t1=0}}else{let u=(a-p)/d,v=(z-p)/d;if(u>v)[u,v]=[v,u];t0=Math.max(t0,u);t1=Math.min(t1,v)}}if(t0<=t1&&t0>0)hit(t0)}
+  return Math.max(0,Math.round((b-R)*10)/10)}
+ cline(x,y){const L=this.w.line;let b=1e9;for(let i=1;i<L.length;i++){const[a,c]=L[i-1],[d,e]=L[i],ux=d-a,uy=e-c,t=Math.max(0,Math.min(1,((x-a)*ux+(y-c)*uy)/(ux*ux+uy*uy)));b=Math.min(b,Math.hypot(x-a-t*ux,y-c-t*uy))}return b}
+ line(){if(!this.w.line)return 0;return Math.max(0,100*(1-this.cline(this.x+R*Math.cos(this.h*D),this.y+R*Math.sin(this.h*D))/6))}
+ light(){const l=this.w.lamp;return l?100/(1+(Math.hypot(l.x-this.x,l.y-this.y)/50)**2):50}
+ pot(){let b=-1,m=10;(this.w.pots||[]).forEach((p,i)=>{const d=Math.hypot(p.x-this.x,p.y-this.y);if(d<m){m=d;b=i}});return b}
+ zone(){(this.w.zones||[]).forEach(z=>{if(!this.visited[z.id]&&Math.hypot(z.x-this.x,z.y-this.y)<=z.r)this.visited[z.id]=this.t||.001});if(this.w.grass)this.w.grass.forEach((g,i)=>{if(!this.cut.has(i)&&Math.hypot(g[0]-this.x,g[1]-this.y)<=10.5)this.cut.add(i)})}
+ move(dx,dy){const nx=this.x+dx,ny=this.y+dy,l=Math.hypot(dx,dy);
+  let hit=nx<R-.01||ny<R-.01||nx>W-R+.01||ny>H-R+.01?'τον τοίχο':'';for(const o of this.w.obs||[]){const px=Math.max(o.x,Math.min(nx,o.x+o.w)),py=Math.max(o.y,Math.min(ny,o.y+o.h));if(Math.hypot(nx-px,ny-py)<R-.01)hit=o.n||'ένα κτίριο'}
+  if(hit){this.crash=true;throw{stop:1,m:`Το ρομπότ χτύπησε ${hit} στο σημείο (${fmt(this.x,0)}, ${fmt(this.y,0)}).`}}
+  this.x=nx;this.y=ny;this.path+=l;const T=this.tr,q=T[T.length-1];if(Math.hypot(q[0]-nx,q[1]-ny)>1||q[2]!==this.penD)T.push([nx,ny,this.penD]);this.zone()}
+ tick(dt=DT){this.t+=dt;if(this.w.line){this.dev+=this.cline(this.x,this.y);this.devn++}if(this.t>150)throw{stop:1,m:'Πέρασαν 150 δευτερόλεπτα και το πρόγραμμα δεν σταμάτησε. Κοίτα τη συνθήκη της επανάληψης: γίνεται ποτέ ψευδής;'}}
+ *fwd(d){if(!isFinite(d))throw{stop:1,m:'Η απόσταση δεν βγαίνει αριθμός.'};if(this.noise){d*=1+.03*gauss(this.r);this.h+=.6*gauss(this.r)*Math.min(1,Math.abs(d)/50)}
+  const x0=this.x,y0=this.y,n=Math.max(1,Math.ceil(Math.abs(d)/(V*DT)-1e-9)),s=d/n,c=Math.cos(this.h*D),q=Math.sin(this.h*D);if(Math.abs(d)>1e4)throw{stop:1,m:'Τόσα εκατοστά δεν χωράνε στην πίστα.'};
+  try{for(let i=0;i<n;i++){this.move(s*c,s*q);this.tick();yield}this.x=x0+d*c;this.y=y0+d*q;this.zone()}finally{this.tr.push([this.x,this.y,this.penD]);if(this.penD&&Math.abs(d)>.01)this.segs.push([x0,y0,this.x,this.y])}}
+ *turn(a){if(!isFinite(a))throw{stop:1,m:'Η γωνία δεν βγαίνει αριθμός.'};if(this.noise)a*=1+.02*gauss(this.r);const h0=this.h,n=Math.max(1,Math.ceil(Math.abs(a)/(VT*DT)-1e-9));if(n>5000)throw{stop:1,m:'Πολύ μεγάλη γωνία.'};for(let i=1;i<=n;i++){this.h=h0+a*i/n;this.tick();yield}}
+ *drive(t){const n=Math.max(1,Math.round(t/DT)),dt=t/n;const c=v=>Math.max(-60,Math.min(60,v));for(let i=0;i<n;i++){let l=c(this.ml)*this.bias,r=c(this.mr);if(this.noise){l*=1+.05*gauss(this.r);r*=1+.05*gauss(this.r)}const w=(r-l)/AXLE*dt,v=(l+r)/2*dt,a=this.h*D+w/2;this.move(v*Math.cos(a),v*Math.sin(a));this.h+=w/D;this.tick(dt);yield}}
+ E(s){return ev(compile(s),this.env)}
+ *exec(L){for(const n of L){this.cur=n.id;if(++this.steps>20000)throw{stop:1,m:'Το πρόγραμμα έκανε 20.000 βήματα χωρίς να τελειώσει. Μάλλον έπεσε σε ατέρμονη επανάληψη.'};const a=n.a;
+  switch(n.t){
+   case'fwd':yield*this.fwd(this.E(a[0]));break;case'back':yield*this.fwd(-this.E(a[0]));break;case'rot':yield*this.fwd(this.E(a[0])*Math.PI*WHEEL);break;
+   case'left':yield*this.turn(this.E(a[0]));break;case'right':yield*this.turn(-this.E(a[0]));break;case'head':yield*this.turn(mod(this.E(a[0])-this.h+180)-180);break;
+   case'motors':this.ml=this.E(a[0]);this.mr=this.E(a[1]);break;case'wait':yield*this.drive(Math.max(DT,Math.min(60,this.E(a[0]))));break;
+   case'water':{const i=this.pot();if(i<0)this.waste++;else this.wat[i]++;for(let k=0;k<15;k++){this.tick();yield}break}
+   case'mail':{const z=(this.w.zones||[]).find(z=>Math.hypot(z.x-this.x,z.y-this.y)<=z.r+3);if(z)this.mailed[z.id]=1;else this.waste++;for(let k=0;k<15;k++){this.tick();yield}break}
+   case'pen':this.penD=a[0]==='κάτω';this.tr.push([this.x,this.y,this.penD]);break;case'say':this.out.push(fmt(this.E(a[0])));if(this.out.length>200)this.out.shift();this.tick();yield;break;
+   case'set':this.vars[norm(a[0])]=this.E(a[1]);break;
+   case'chg':{const k=norm(a[0]);if(this.vars[k]===undefined)throw Error('Η μεταβλητή «'+a[0]+'» δεν έχει τιμή ακόμη. Βάλε πρώτα ένα «όρισε».');this.vars[k]+=this.E(a[1]);break}
+   case'repeat':{const k=Math.floor(this.E(a[0]));for(let i=0;i<k;i++){yield*this.exec(n.b);this.cur=n.id;if(!n.b.length){this.tick();yield}}break}
+   case'while':while(this.E(a[0])){yield*this.exec(n.b);this.cur=n.id;if(++this.steps>20000)throw{stop:1,m:'Η επανάληψη «όσο ισχύει» δεν σταματά ποτέ. Αλλάζει κάτι μέσα της αυτό που ελέγχει η συνθήκη;'};if(!n.b.length){this.tick();yield}}break;
+   case'if':yield*this.exec(this.E(a[0])?n.b:n.c);break}}}
+ *go(){try{yield*this.exec(this.prog)}catch(e){this.err=e.stop?e.m:(e.message||'Κάτι δεν πήγε καλά.')}this.done=true;this.cur=0}
+ all(){for(const _ of this.go());return this}}
+/* ενώνει συνεχόμενα τμήματα στην ίδια ευθεία */
+function sides(S){const o=[];for(const s of S){const l=Math.hypot(s[2]-s[0],s[3]-s[1]),a=Math.atan2(s[3]-s[1],s[2]-s[0])/D,p=o[o.length-1];if(p&&Math.abs(mod(a-p.a+180)-180)<.5&&Math.hypot(p.x-s[0],p.y-s[1])<.1){p.l+=l;p.x=s[2];p.y=s[3]}else o.push({l,a,x0:s[0],y0:s[1],x:s[2],y:s[3]})}return o}
+/* σημεία ανά 1–2 εκ. πάνω σε τμήματα */
+const samp=(L,k)=>{const o=[];for(const[a,b,c,d]of L){const n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/k));for(let i=0;i<=n;i++)o.push([a+(c-a)*i/n,b+(d-b)*i/n])}return o};
+const segsOf=P=>P.flatMap(l=>l.slice(1).map((p,i)=>[...l[i],...p]));
+const dSeg=(p,L)=>{let m=1e9;for(const[a,b,c,d]of L){const u=c-a,v=d-b,q=u*u+v*v,t=q?Math.max(0,Math.min(1,((p[0]-a)*u+(p[1]-b)*v)/q)):0;m=Math.min(m,Math.hypot(p[0]-a-t*u,p[1]-b-t*v))}return m};
+const zn=(s,id)=>s.w.zones.find(z=>z.id===id);
+const GOAL={
+ reach:{l:(g,w)=>'Τερματισμός: '+w.zones.find(z=>z.id===g.z).l,f(g,s){const z=zn(s,g.z),d=Math.hypot(z.x-s.x,z.y-s.y);return d<=z.r?'':`Σταμάτησες ${fmt(d,1)} εκ. μακριά από τον στόχο «${z.l}».`}},
+ visit:{l:(g,w)=>'Πέρασμα από: '+g.z.map(i=>w.zones.find(z=>z.id===i).l).join(', '),f(g,s){const m=g.z.filter(i=>!s.visited[i]);return m.length?'Δεν πέρασες από: '+m.map(i=>zn(s,i).l).join(', ')+'.':''}},
+ mail:{l:()=>'Ένα γράμμα σε κάθε σπίτι',f(g,s){const m=s.w.zones.filter(z=>!s.mailed[z.id]);return m.length?`Έμειναν ${m.length} σπίτια χωρίς γράμμα.`:s.waste?'Κάποιο γράμμα έπεσε στον δρόμο, μακριά από σπίτι.':''}},
+ water:{l:(g)=>g.all?'Πότισμα σε κάθε γλάστρα':'Πότισμα μόνο όπου η υγρασία είναι κάτω από 40',f(g,s){const p=s.w.pots;const dry=p.filter((q,i)=>(g.all||q.m<40)&&!s.wat[i]).length,wet=p.filter((q,i)=>!g.all&&q.m>=40&&s.wat[i]).length;if(dry)return`${dry===1?'Μία γλάστρα έμεινε διψασμένη':dry+' γλάστρες έμειναν διψασμένες'}.`;if(wet)return`Πότισες ${wet===1?'μία γλάστρα που είχε':wet+' γλάστρες που είχαν'} ήδη νερό. Ρώτα πρώτα τον αισθητήρα.`;return s.waste?'Κάποιο πότισμα έπεσε στο πάτωμα, μακριά από γλάστρα.':''}},
+ max:{l:g=>`Το πολύ ${g.n} πλακίδια`,f(g,s){const c=count(s.prog);return c<=g.n?'':`Έχεις ${c} πλακίδια. Ψάξε τι επαναλαμβάνεται.`}},
+ path:{l:g=>`Διαδρομή το πολύ ${g.n} εκ.`,f(g,s){return s.path<=g.n+1?'':`Διένυσες ${fmt(s.path,0)} εκ. Υπάρχει συντομότερος δρόμος.`}},
+ stop:{l:g=>`Σταμάτα ${g.a} έως ${g.b} εκ. πριν από το εμπόδιο`,f(g,s){const d=s.dist();return d>=g.a-.05&&d<=g.b+.05?'':d<g.a?`Σταμάτησες στα ${fmt(d,1)} εκ.: πολύ κοντά.`:`Σταμάτησες στα ${fmt(d,1)} εκ.: πολύ μακριά.`}},
+ uses:{l:g=>g.l,f(g,s){return uses(s.prog,g.t)?'':'Λείπει κάτι από το πρόγραμμα: '+g.l+'.'}},
+ ngon:{l:g=>`Κανονικό πολύγωνο: ${g.n} πλευρές των ${g.s} εκ.`,f(g,s){const a=sides(s.segs);if(a.length!==g.n)return`Το σχέδιο έχει ${a.length} πλευρές και χρειαζόμαστε ${g.n}.`;if(a.some(q=>Math.abs(q.l-g.s)>.5))return`Οι πλευρές πρέπει να είναι ${g.s} εκ. η καθεμία.`;const e=a[a.length-1];return Math.hypot(e.x-a[0].x0,e.y-a[0].y0)>1?'Το σχήμα δεν κλείνει. Κοίτα τη γωνία στροφής.':''}},
+ spiral:{l:g=>`Σπείρα ${g.n} πλευρών: ${g.d}, ${2*g.d}, ${3*g.d}, …, ${g.n*g.d} εκ.`,f(g,s){const a=sides(s.segs);if(a.length!==g.n)return`Η σπείρα έχει ${a.length} πλευρές και χρειαζόμαστε ${g.n}.`;const i=a.findIndex((q,i)=>Math.abs(q.l-(i+1)*g.d)>.5);return i<0?'':`Η ${i+1}η πλευρά βγήκε ${fmt(a[i].l,1)} εκ. και έπρεπε να είναι ${(i+1)*g.d}.`}},
+ draw:{l:()=>'Βάψε ολόκληρο το αχνό σχέδιο και τίποτα έξω από αυτό',f(g,s){const T=segsOf(s.w.ghost),A=[];for(let i=1;i<s.tr.length;i++)if(s.tr[i][2])A.push([s.tr[i-1][0],s.tr[i-1][1],s.tr[i][0],s.tr[i][1]]);if(!A.length)return'Δεν ζωγραφίστηκε τίποτα. Είναι κάτω ο μαρκαδόρος;';const t=samp(T,2),a=samp(A,2),x=a.filter(p=>dSeg(p,T)>g.t).length/a.length,m=t.filter(p=>dSeg(p,A)>g.t).length/t.length;return x>.004?'Η γραμμή βγήκε έξω από το σχέδιο.':m>.004?`Λείπει ακόμη περίπου το ${Math.max(1,Math.round(m*100))}% του σχεδίου.`:''}},
+ mow:{l:()=>'Κόψε όλο το γρασίδι',f(g,s){const n=s.w.grass.length-s.cut.size;return n?`Έμεινε άκοπο περίπου το ${Math.max(1,Math.round(100*n/s.w.grass.length))}% του γηπέδου.`:''}},
+ gp:{l:g=>`Σπείρα ${g.n} πλευρών: ${g.a}, ${fmt(g.a*g.q)}, ${fmt(g.a*g.q**2)}, … εκ.`,f(g,s){const a=sides(s.segs);if(a.length!==g.n)return`Η σπείρα έχει ${a.length} πλευρές και χρειαζόμαστε ${g.n}.`;const i=a.findIndex((q,i)=>Math.abs(q.l-g.a*g.q**i)>.3);return i<0?'':`Η ${i+1}η πλευρά βγήκε ${fmt(a[i].l,1)} εκ. και έπρεπε να είναι ${fmt(g.a*g.q**i,1)}.`}},
+ line:{l:g=>`Μέση απόκλιση από τη γραμμή κάτω από ${g.n} εκ.`,f(g,s){const m=s.dev/(s.devn||1);return s.devn&&m<g.n?'':`Μέση απόκλιση ${fmt(m,1)} εκ.: το ρομπότ έχασε τη γραμμή.`}}};
+function judge(m,s){const G=m.goals.map(g=>{const e=GOAL[g.k].f(g,s);return{l:GOAL[g.k].l(g,s.w),ok:!e,m:e}});return{ok:!s.err&&G.every(g=>g.ok),G,err:s.err}}
+const seedOf=(m,v)=>v+1;
+function testAll(m,prog){const n=m.nv||1;for(let v=0;v<n;v++){const s=new Sim(m.world(v),prog,{noise:m.noise,seed:seedOf(m,v)}).all(),j=judge(m,s);if(!j.ok)return{ok:false,v,j,s}}return{ok:true}}
+/* ---------- Α. Αποστολές στην πόλη ---------- */
+const B_=(x,y,w,h,n)=>({x,y,w,h,n});
+const wave=()=>{const L=[];for(let i=0;i<=80;i++){const x=20+i*2.5;L.push([x,80+35*Math.sin((x-20)/200*2*Math.PI)])}return L};
+const MISSIONS=[
+{id:'asthenoforo',sec:'poli',lv:'D',ic:'🚑',title:'Το ασθενοφόρο',b:'Νοσοκομείο',
+ intro:'Το ασθενοφόρο ξεκινά από κάτω αριστερά και πρέπει να φτάσει στο νοσοκομείο από τον πιο σύντομο δρόμο. Οι δρόμοι με τα κόκκινα εμπόδια είναι κλειστοί λόγω έργων. Κάθε τετραγωνάκι της πίστας είναι 20 εκ.',
+ world:()=>({start:{x:20,y:20,h:0},obs:[B_(32,32,56,56),B_(112,32,56,56),B_(32,112,136,36),B_(192,32,40,116),B_(135,13,10,14,'τα έργα'),B_(13,55,14,10,'τα έργα')],zones:[{id:'n',x:180,y:100,r:6,l:'Νοσοκομείο',ic:'🏥'}]}),
+ goals:[{k:'reach',z:'n'},{k:'path',n:240}],pal:['fwd','back','left','right','repeat'],
+ pred:{q:'Μέτρα τετραγωνάκια πάνω στην πίστα. Πόσα εκατοστά είναι ο συντομότερος δρόμος ως το νοσοκομείο;',ans:240,tol:0,u:'εκ.',why:'Ο δρόμος έχει 12 τετραγωνάκια: 8 προς τα δεξιά και 4 προς τα πάνω. 12 · 20 = 240 εκ.'},
+ hints:['Και οι δύο γωνίες κοντά στην αφετηρία έχουν έργα. Ποιος δρόμος μένει ανοιχτός στη μέση;','Προχώρα 80 εκ., και μετά στρίψε αριστερά 90°.','Όταν ανέβεις άλλα 80 εκ., το ρομπότ κοιτάζει προς τα πάνω. Για να πάει δεξιά θέλει στροφή δεξιά 90°.'],
+ sol:[['fwd',80],['left',90],['fwd',80],['right',90],['fwd',80]],ref:'Θα ήταν πιο σύντομος ο δρόμος με περισσότερες στροφές; Τι αλλάζει για ένα αληθινό ασθενοφόρο όταν στρίβει συχνά;'},
+{id:'kipouros',sec:'poli',lv:'D',ic:'🌷',title:'Ο κηπουρός του πάρκου',b:'Πάρκο',
+ intro:'Πέντε γλάστρες στη σειρά, η μία 40 εκ. μετά την άλλη. Το ρομπότ-κηπουρός σταματά κάτω από κάθε γλάστρα και την ποτίζει. Μπορείς να του το πεις με λίγα πλακίδια;',
+ world:()=>({start:{x:20,y:80,h:0},pots:[0,1,2,3,4].map(i=>({x:60+40*i,y:80,m:20}))}),
+ goals:[{k:'water',all:1},{k:'max',n:4}],pal:['fwd','left','right','water','repeat'],
+ pred:{q:'Πόσα εκατοστά θα έχει διανύσει το ρομπότ όταν ποτίσει και την πέμπτη γλάστρα;',ans:200,tol:0,u:'εκ.',why:'Πέντε φορές από 40 εκ.: 5 · 40 = 200 εκ.'},
+ hints:['Τι ακριβώς κάνει το ρομπότ για την πρώτη γλάστρα; Και για τη δεύτερη;','Βάλε μέσα στο «επανάλαβε» μόνο όσα γίνονται για μία γλάστρα.','Επανάλαβε 5 φορές: προχώρα 40, πότισε.'],
+ sol:[['repeat',5,[['fwd',40],['water']]]],ref:'Αν οι γλάστρες ήταν 100, τι θα άλλαζες στο πρόγραμμα; Πόσα πλακίδια θα είχε;'},
+{id:'taxydromos',sec:'poli',lv:'D',ic:'✉️',title:'Ο ταχυδρόμος στα σκαλοπάτια',b:'Ταχυδρομείο',
+ intro:'Τα σπίτια ανεβαίνουν στον λόφο σαν σκάλα. Κάθε επόμενο σπίτι είναι 40 εκ. πιο δεξιά και 20 εκ. πιο ψηλά. Άφησε ένα γράμμα σε καθένα.',
+ world:()=>({start:{x:20,y:20,h:0},zones:[0,1,2,3].map(i=>({id:'s'+i,x:60+40*i,y:40+20*i,r:5,l:'Σπίτι '+(i+1),ic:'🏠'})),obs:[B_(28,50,18,95),B_(66,66,16,80),B_(200,20,30,60)]}),
+ goals:[{k:'mail'},{k:'max',n:6}],pal:['fwd','left','right','mail','repeat'],
+ pred:{q:'Πόσα εκατοστά θα κάνει συνολικά το ρομπότ ως το τέταρτο σπίτι;',ans:240,tol:0,u:'εκ.',why:'Για κάθε σπίτι κάνει 40 + 20 = 60 εκ. Για τέσσερα σπίτια, 4 · 60 = 240 εκ.'},
+ hints:['Κάθε σκαλοπάτι έχει ένα κομμάτι δεξιά και ένα προς τα πάνω.','Στο τέλος κάθε σκαλοπατιού το ρομπότ πρέπει να κοιτάζει πάλι δεξιά, αλλιώς το επόμενο θα βγει στραβό.','Μέσα στην επανάληψη: προχώρα 40, αριστερά 90°, προχώρα 20, άφησε γράμμα, δεξιά 90°.'],
+ sol:[['repeat',4,[['fwd',40],['left',90],['fwd',20],['mail'],['right',90]]]],ref:'Τι θα συμβεί αν ξεχάσεις την τελευταία στροφή; Σχεδίασε τη διαδρομή πριν το δοκιμάσεις.'},
+{id:'fylakas',sec:'poli',lv:'D',ic:'🧱',title:'Σταμάτα πριν τον τοίχο',b:'Φυλάκιο',
+ intro:'Κάθε βράδυ ο φράχτης μπαίνει σε άλλη θέση, οπότε δεν ξέρεις από πριν πόσο θα προχωρήσεις. Το ρομπότ όμως έχει αισθητήρα απόστασης. Το πρόγραμμά σου θα δοκιμαστεί σε τρεις διαφορετικές νύχτες.',
+ nv:3,world:v=>({start:{x:20,y:80,h:0},obs:[B_([150,110,195][v],25,12,110,'τον φράχτη')]}),
+ goals:[{k:'stop',a:4,b:16}],pal:['fwd','back','left','right','repeat','while','say'],
+ pred:{q:'Ο φράχτης είναι στα 60 εκ. Το ρομπότ προχωρά 5 εκ. τη φορά, όσο η απόσταση είναι μεγαλύτερη από 10. Πόσες φορές θα προχωρήσει;',ans:10,tol:0,u:'φορές',why:'Από τα 60 ως τα 10 εκ. είναι 50 εκ., και 50 : 5 = 10 φορές.'},
+ hints:['Ένας σταθερός αριθμός εκατοστών δουλεύει μόνο τη μία νύχτα. Χρειάζεσαι το «όσο ισχύει».','Η συνθήκη κοιτάζει τον αισθητήρα: απόσταση > 10.','Μέσα στην επανάληψη προχώρα λίγο κάθε φορά, π.χ. 5 εκ. Με μεγάλο βήμα μπορεί να χτυπήσεις πριν ξανακοιτάξεις.'],
+ sol:[['while','απόσταση > 10',[['fwd',5]]]],ref:'Δοκίμασε βήμα 30 εκ. αντί για 5. Σε ποια νύχτα χτυπά ο φύλακας, και γιατί;'},
+{id:'trochos',sec:'poli',lv:'G',ic:'🛞',title:'Πόσο προχωρά ένας τροχός;',b:'Βουλκανιζατέρ',
+ intro:'Ένα αληθινό ρομπότ δεν ξέρει από εκατοστά. Ξέρει μόνο να γυρίζει τους τροχούς του. Ο τροχός έχει διάμετρο 6 εκ. Πήγαινε το ρομπότ στο συνεργείο, 150 εκ. δεξιά, και μετά στο πλυντήριο, 90 εκ. πιο πάνω, με ακρίβεια περίπου ενός εκατοστού.',
+ world:()=>({start:{x:20,y:30,h:0},zones:[{id:'a',x:170,y:30,r:1.2,l:'Συνεργείο',ic:'🔧'},{id:'b',x:170,y:120,r:1.5,l:'Πλυντήριο',ic:'🫧'}],obs:[B_(40,55,100,75)]}),
+ goals:[{k:'visit',z:['a']},{k:'reach',z:'b'}],pal:['rot','left','right','say'],
+ pred:{q:'Πόσα εκατοστά προχωρά το ρομπότ όταν ο τροχός κάνει μία ολόκληρη στροφή;',ans:6*Math.PI,tol:.06,u:'εκ.',why:'Μία στροφή «ξετυλίγει» την περιφέρεια του τροχού: π · 6 ≈ 18,85 εκ.',bad:[[6,'Αυτή είναι η διάμετρος. Σε μία στροφή ξετυλίγεται όλη η περιφέρεια.'],[3*Math.PI,'Το 6 είναι διάμετρος, όχι ακτίνα. Η περιφέρεια είναι π · δ.']]},
+ hints:['Στροφές = απόσταση : περιφέρεια.','Στα κουτάκια μπορείς να γράψεις πράξεις, π.χ. 150/(6π).','Πρώτα 150/(6π) στροφές, μετά αριστερά 90° και 90/(6π) στροφές.'],
+ sol:[['rot','150/(6π)'],['left',90],['rot','90/(6π)']],ref:'Αν βάλεις 8 στροφές αντί για 150/(6π), πόσο έξω θα πέσεις; Υπολόγισέ το και μετά μέτρησέ το.'},
+{id:'zografos',sec:'poli',lv:'G',ic:'🖍️',title:'Το ρομπότ-ζωγράφος',b:'Γκαλερί',
+ intro:'Η πλατεία θέλει ένα κανονικό εξάγωνο με πλευρά 40 εκ. στο πλακόστρωτο. Ο μαρκαδόρος είναι ήδη κάτω: ό,τι περπατήσει το ρομπότ, ζωγραφίζεται.',
+ world:()=>({start:{x:100,y:40,h:0},pen:true}),goals:[{k:'ngon',n:6,s:40},{k:'max',n:5}],pal:['fwd','left','right','repeat','pen','set','chg'],
+ pred:{q:'Πόσες μοίρες πρέπει να στρίβει το ρομπότ σε κάθε κορυφή του εξαγώνου;',ans:60,tol:0,u:'°',why:'Ως το τέλος το ρομπότ έχει κάνει έναν ολόκληρο γύρο, 360°, μοιρασμένο σε 6 ίσες στροφές: 360° : 6 = 60°.',bad:[[120,'Οι 120° είναι η γωνία μέσα στο εξάγωνο. Το ρομπότ στρίβει όσο η εξωτερική γωνία.']]},
+ hints:['Φαντάσου ότι περπατάς εσύ πάνω στο εξάγωνο. Σε κάθε γωνία, πόσο στρίβεις από εκεί που κοίταζες;','Οι εξωτερικές γωνίες κάθε κυρτού πολυγώνου έχουν άθροισμα 360°.','Επανάλαβε 6 φορές: προχώρα 40, στρίψε αριστερά 60.'],
+ sol:[['repeat',6,[['fwd',40],['left',60]]]],ref:'Ποιος τύπος δίνει τη στροφή για κανονικό ν-γωνο; Δοκίμασέ τον στην ελεύθερη πίστα για ν = 5, 8, 12.'},
+{id:'diasostis',sec:'poli',lv:'G',ic:'🚁',title:'Ο διασώστης παίρνει την ευθεία',b:'Πυροσβεστική',
+ intro:'Κάποιος καλεί σε βοήθεια από το σημείο (140, 110). Το ρομπότ είναι στο (20, 20), κοιτάζει δεξιά, και το χωράφι είναι ανοιχτό: πήγαινε κατευθείαν. Χρειάζεσαι δύο αριθμούς, γωνία και απόσταση.',
+ world:()=>({start:{x:20,y:20,h:0},zones:[{id:'s',x:140,y:110,r:2,l:'Σήμα κινδύνου',ic:'🆘'}],obs:[B_(150,20,60,50),B_(20,80,45,55)]}),
+ goals:[{k:'reach',z:'s'},{k:'path',n:150}],pal:['fwd','left','right','say'],
+ pred:{q:'Πόσα εκατοστά απέχει σε ευθεία το (20, 20) από το (140, 110);',ans:150,tol:.05,u:'εκ.',why:'Οι κάθετες πλευρές είναι 120 και 90. Με Πυθαγόρειο: √(120² + 90²) = √22500 = 150 εκ.',bad:[[210,'210 εκ. είναι ο δρόμος από τις δύο κάθετες πλευρές. Η ευθεία είναι η υποτείνουσα.']]},
+ hints:['Σχεδίασε ορθογώνιο τρίγωνο με κάθετες πλευρές 120 και 90.','Για τη γωνία: εφ(θ) = 90/120.','Μπορείς να γράψεις στο κουτάκι της στροφής atan(90/120).'],
+ sol:[['left','atan(90/120)'],['fwd',150]],ref:'Αν στρίψεις 38° αντί για 36,87°, πόσο μακριά από τον στόχο θα βγεις μετά από 150 εκ.;'},
+{id:'thermokipio',sec:'poli',lv:'G',ic:'🌱',title:'Το έξυπνο θερμοκήπιο',b:'Θερμοκήπιο',
+ intro:'Κάθε γλάστρα έχει άλλη υγρασία και κάθε μέρα αλλάζει. Το ρομπότ περνά από όλες, μετρά και ποτίζει μόνο όσες έχουν υγρασία κάτω από 40. Το νερό στην πόλη είναι λιγοστό. Θα δοκιμαστεί σε τρεις μέρες.',
+ nv:3,world:v=>({start:{x:20,y:80,h:0},pots:[[25,62,38,40,71],[55,12,80,39,33],[40,41,8,90,22]][v].map((m,i)=>({x:60+40*i,y:80,m}))}),
+ goals:[{k:'water'}],pal:['fwd','left','right','water','repeat','if','while','say'],
+ pred:{q:'Σήμερα οι γλάστρες έχουν υγρασία 25, 62, 38, 40 και 71. Πόσες θα ποτιστούν αν η συνθήκη είναι «υγρασία < 40»;',ans:2,tol:0,u:'γλάστρες',why:'Ποτίζονται το 25 και το 38. Το 40 δεν είναι μικρότερο από το 40, άρα μένει απότιστο.',bad:[[3,'Μέτρησες και το 40. Το «μικρότερο από 40» αφήνει το 40 έξω.']]},
+ hints:['Η διαδρομή είναι ίδια με του κηπουρού. Αλλάζει μόνο το πότε ποτίζει.','Βάλε το «πότισε» μέσα σε ένα «αν».','Επανάλαβε 5 φορές: προχώρα 40, αν υγρασία < 40 πότισε.'],
+ sol:[['repeat',5,[['fwd',40],['if','υγρασία < 40',[['water']]]]]],ref:'Τι θα άλλαζε με τη συνθήκη «υγρασία ≤ 40»; Σε ποιες μέρες θα έβλεπες διαφορά;'},
+{id:'grammi',sec:'poli',lv:'L',ic:'〰️',title:'Ακολούθα τη γραμμή',b:'Σταθμός μετρό',
+ intro:'Στο πάτωμα υπάρχει μαύρη γραμμή. Ο αισθητήρας δείχνει 100 πάνω στη μέση της και 0 όταν απέχει 6 εκ. ή περισσότερο. Το ρομπότ ξεκινά στο αριστερό χείλος, όπου η ένδειξη είναι περίπου 50, και πρέπει να κρατηθεί εκεί. Οι τροχοί του δεν είναι τέλειοι: ο αριστερός γυρίζει λίγο πιο αργά.',
+ nv:3,noise:true,world:()=>({start:{x:18,y:82,h:45},line:wave(),zones:[{id:'t',x:216,y:80,r:14,l:'Τέρμα',ic:'🏁'}]}),
+ goals:[{k:'reach',z:'t'},{k:'line',n:6}],pal:['motors','wait','while','if','set','chg','say'],
+ pred:{q:'Ορίζουμε σφάλμα = 50 − γραμμή. Αν η ένδειξη είναι 80 και το κέρδος 0,2, πόση είναι η διόρθωση 0,2 · σφάλμα;',ans:-6,tol:.001,u:'',why:'Σφάλμα = 50 − 80 = −30, και 0,2 · (−30) = −6. Το αρνητικό πρόσημο λέει «μπήκες πολύ μέσα στη γραμμή, στρίψε προς τα αριστερά».',bad:[[6,'Το μέγεθος είναι σωστό. Κοίτα το πρόσημο: 50 − 80.']]},
+ hints:['Όταν το σφάλμα είναι θετικό, το ρομπότ βγήκε έξω από τη γραμμή, προς τα αριστερά. Ποιος τροχός πρέπει να γυρίσει πιο γρήγορα;','Αριστερός: 15 + 0,2 · σφάλμα. Δεξιός: 15 − 0,2 · σφάλμα. Μετά κράτα για 0,05 δευτ. και ξαναμέτρησε.','Σταμάτα στο τέρμα με συνθήκη στη θέση: όσο ισχύει x < 210.'],
+ sol:[['while','x < 210',[['set','σφάλμα','50 − γραμμή'],['motors','15 + 0,2*σφάλμα','15 − 0,2*σφάλμα'],['wait','0,05']]]],ref:'Δοκίμασε κέρδος 0,02. Μετά γύρνα στο 0,2 και κάνε το «κράτα» 0,8 δευτ. Γιατί χάνεται η γραμμή σε κάθε περίπτωση;'},
+{id:'dianysma',sec:'poli',lv:'L',ic:'🧭',title:'Ντελίβερι με διανύσματα',b:'Κέντρο διανομής',
+ intro:'Η παραγγελία έρχεται κάθε φορά από άλλο σημείο. Το ρομπότ ξέρει τις συντεταγμένες του (x, y) και του πελάτη (στόχος_x, στόχος_y). Γράψε ένα πρόγραμμα που βρίσκει μόνο του προς τα πού και πόσο, για τρεις διαφορετικούς πελάτες.',
+ nv:3,world:v=>{const t=[[120,120],[60,30],[215,140]][v];return{start:{x:180,y:40,h:0},target:{x:t[0],y:t[1]},zones:[{id:'p',x:t[0],y:t[1],r:2,l:'Πελάτης',ic:'📦'}]}},
+ goals:[{k:'reach',z:'p'}],pal:['fwd','left','right','head','set','say','if'],
+ pred:{q:'Το ρομπότ είναι στο (180, 40) και ο πελάτης στο (120, 120). Πόσο είναι το μέτρο του διανύσματος από το ρομπότ στον πελάτη;',ans:100,tol:.05,u:'εκ.',why:'Το διάνυσμα είναι (−60, 80), με μέτρο √(3600 + 6400) = 100.'},
+ hints:['Συντεταγμένες διανύσματος: στόχος_x − x και στόχος_y − y.','Η atan2(Δy; Δx) δίνει τη σωστή γωνία σε όλα τα τεταρτημόρια, και όταν το Δx είναι αρνητικό. Οι δύο τιμές χωρίζονται με ερωτηματικό.','Στρέψου προς atan2(στόχος_y − y; στόχος_x − x) και προχώρα sqrt((στόχος_x − x)^2 + (στόχος_y − y)^2).'],
+ sol:[['head','atan2(στόχος_y − y; στόχος_x − x)'],['fwd','sqrt((στόχος_x − x)^2 + (στόχος_y − y)^2)']],ref:'Γράψε atan(Δy/Δx) στη θέση της atan2. Σε ποιους πελάτες αποτυγχάνει και γιατί;'},
+{id:'speira',sec:'poli',lv:'L',ic:'🌀',title:'Η σπείρα της αναζήτησης',b:'Κέντρο έρευνας και διάσωσης',
+ intro:'Όταν δεν ξέρεις πού είναι αυτό που ψάχνεις, ξεκινάς από το κέντρο και ανοίγεις κύκλους. Το ρομπότ κάνει τετράγωνη σπείρα με 12 πλευρές: 10, 20, 30, … εκ., με στροφή 90° ανάμεσα.',
+ world:()=>({start:{x:120,y:80,h:0},pen:true}),goals:[{k:'spiral',n:12,d:10},{k:'max',n:7}],pal:['fwd','left','right','repeat','while','set','chg','pen','say'],
+ pred:{q:'Πόσα εκατοστά θα διανύσει συνολικά;',ans:780,tol:0,u:'εκ.',why:'Αριθμητική πρόοδος με 12 όρους, από το 10 ως το 120: 12 · (10 + 120) : 2 = 780 εκ.'},
+ hints:['Η πλευρά αλλάζει σε κάθε επανάληψη, άρα χρειάζεται μεταβλητή.','Όρισε μ = 10 πριν από την επανάληψη. Μέσα της, αφού προχωρήσεις και στρίψεις, άλλαξε το μ κατά 10.','Όρισε μ = 10, επανάλαβε 12 φορές: προχώρα μ, αριστερά 90, άλλαξε μ κατά 10.'],
+ sol:[['set','μ',10],['repeat',12,[['fwd','μ'],['left',90],['chg','μ',10]]]],ref:'Πόσο απέχουν δύο διαδοχικές «στροφές» της σπείρας; Τι σημαίνει αυτό για το πόσο μακριά πρέπει να βλέπει ο αισθητήρας;'},
+{id:'frenarisma',sec:'poli',lv:'L',ic:'🎯',title:'Το απαλό φρενάρισμα',b:'Αμαξοστάσιο',
+ intro:'Οι τροχοί γλιστρούν: ζητάς 50 εκ. και πας 48 ή 52. Πρέπει να σταματήσεις 10 εκ. πριν από το εμπόδιο, με ανοχή ένα εκατοστό. Η ιδέα: κάθε φορά προχώρα το μισό από όσο σου λείπει, και μετά ξαναμέτρα.',
+ nv:5,noise:true,world:v=>({start:{x:20,y:80,h:0},obs:[B_([137,187,97,160,120][v],30,14,100,'το εμπόδιο')]}),
+ goals:[{k:'stop',a:9,b:11},{k:'uses',t:['while','repeat'],l:'επανάληψη που ξαναμετρά'}],pal:['fwd','back','while','repeat','set','chg','if','say'],
+ pred:{q:'Σου λείπουν 100 εκ. ως το σημείο στάσης και κάθε φορά καλύπτεις τα μισά από όσα λείπουν. Μετά από πόσα βήματα θα λείπει λιγότερο από 1 εκ.;',ans:7,tol:0,u:'βήματα',why:'Μένουν 100 · (1/2)^ν. Για ν = 6 είναι 1,56 και για ν = 7 είναι 0,78, άρα 7 βήματα.'},
+ hints:['Αυτό που λείπει κάθε στιγμή είναι: απόσταση − 10.','Κάθε φορά προχώρα (απόσταση − 10)/2.','Σταμάτα όταν είσαι μέσα στην ανοχή: όσο ισχύει απόσταση > 11.'],
+ sol:[['while','απόσταση > 11',[['fwd','(απόσταση − 10)/2']]]],ref:'Αν μετρήσεις μία φορά στην αρχή και κάνεις όλη τη διαδρομή μονοκόμματα, σε πόσες από τις 5 παραλλαγές πετυχαίνεις; Τι κερδίζεις όταν ξαναμετράς;'}
+];
+const FREE={id:'free',sec:'poli',free:true,ic:'🧪',title:'Ελεύθερη πίστα',intro:'Εδώ δεν υπάρχει στόχος. Φτιάξε ό,τι θέλεις: ροζέτες, αστέρια, δικούς σου αυτοματισμούς.',world:()=>({start:{x:120,y:80,h:0},pen:true,lamp:{x:200,y:130}}),goals:[],pal:Object.keys(BL).filter(k=>k!=='mail'&&k!=='water'),
+ sol:[['repeat',12,[['repeat',4,[['fwd',45],['left',90]]],['left',30]]]]};
+/* ---------- δεύτερος κύκλος αποστολών ---------- */
+const poly=(x,y,h,n,s,t)=>{const L=[[x,y]];for(let i=0;i<n;i++){x+=s*Math.cos(h*D);y+=s*Math.sin(h*D);L.push([x,y]);h+=t}return L};
+const M2=[
+{id:'skoupidiariko',sec:'poli',lv:'D',ic:'🚛',title:'Ο γύρος του τετραγώνου',b:'Σταθμός καθαριότητας',
+ intro:'Το απορριμματοφόρο κάνει τον γύρο ενός οικοδομικού τετραγώνου, περνά από τους τρεις κάδους και γυρίζει εκεί από όπου ξεκίνησε. Οι κάδοι βρίσκονται στις γωνίες.',
+ world:()=>({start:{x:60,y:40,h:0},obs:[B_(76,56,88,48)],zones:[{id:'k1',x:180,y:40,r:4,l:'Κάδος 1',ic:'🗑️'},{id:'k2',x:180,y:120,r:4,l:'Κάδος 2',ic:'🗑️'},{id:'k3',x:60,y:120,r:4,l:'Κάδος 3',ic:'🗑️'},{id:'b',x:60,y:40,r:4,l:'Βάση',ic:'🅿️'}]}),
+ goals:[{k:'visit',z:['k1','k2','k3']},{k:'reach',z:'b'},{k:'max',n:6}],pal:['fwd','left','right','repeat'],
+ pred:{q:'Οι δρόμοι σχηματίζουν ορθογώνιο 120 εκ. επί 80 εκ. Πόσα εκατοστά είναι ολόκληρος ο γύρος;',ans:400,tol:0,u:'εκ.',why:'Η περίμετρος είναι 2 · 120 + 2 · 80 = 400 εκ.',bad:[[200,'Μέτρησες μόνο δύο πλευρές. Το ορθογώνιο έχει τέσσερις.'],[9600,'Αυτό είναι το εμβαδόν. Εδώ μετράμε τον δρόμο γύρω γύρω.']]},
+ hints:['Οι απέναντι πλευρές είναι ίσες. Τι επαναλαμβάνεται δύο φορές;','Μισός γύρος: μία μεγάλη πλευρά, στροφή, μία μικρή πλευρά, στροφή.','Επανάλαβε 2 φορές: προχώρα 120, αριστερά 90, προχώρα 80, αριστερά 90.'],
+ sol:[['repeat',2,[['fwd',120],['left',90],['fwd',80],['left',90]]]],ref:'Αν το τετράγωνο ήταν 100 επί 100, πώς θα γινόταν το πρόγραμμα ακόμη πιο μικρό;',ans2:'Θα έφτανε ένα «επανάλαβε 4 φορές: προχώρα 100, αριστερά 90», δηλαδή 3 πλακίδια. Η περίμετρος θα ήταν πάλι 400 εκ.'},
+{id:'diavasi',sec:'poli',lv:'D',ic:'🚸',title:'Η διακεκομμένη γραμμή',b:'Τροχαία',
+ intro:'Ο δρόμος του σχολείου θέλει διακεκομμένη γραμμή: 20 εκ. χρώμα, 20 εκ. κενό, πέντε φορές. Ο μαρκαδόρος του ρομπότ ανεβαίνει και κατεβαίνει. Βάψε πάνω στο αχνό σχέδιο.',
+ world:()=>({start:{x:20,y:80,h:0},ghost:[0,1,2,3,4].map(i=>[[20+40*i,80],[40+40*i,80]])}),
+ goals:[{k:'draw',t:1},{k:'max',n:6}],pal:['fwd','pen','left','right','repeat'],
+ pred:{q:'Το ρομπότ θα διανύσει 200 εκ. Πόσα από αυτά θα είναι βαμμένα;',ans:100,tol:0,u:'εκ.',why:'Πέντε κομμάτια των 20 εκ.: 5 · 20 = 100 εκ., δηλαδή ο μισός δρόμος.'},
+ hints:['Ποιες δύο κινήσεις κάνουν ένα κομμάτι χρώμα και ένα κενό;','Κατέβασε τον μαρκαδόρο πριν από το χρώμα, σήκωσέ τον πριν από το κενό.','Επανάλαβε 5 φορές: μαρκαδόρος κάτω, προχώρα 20, μαρκαδόρος πάνω, προχώρα 20.'],
+ sol:[['repeat',5,[['pen','κάτω'],['fwd',20],['pen','πάνω'],['fwd',20]]]],ref:'Θέλουμε να μένει άβαφο το ένα τρίτο του δρόμου. Πόσο χρώμα και πόσο κενό θα έβαζες κάθε φορά;',ans2:'Το χρώμα πρέπει να είναι διπλάσιο από το κενό, π.χ. 20 εκ. χρώμα και 10 εκ. κενό.'},
+{id:'tetragona',sec:'poli',lv:'D',ic:'🟥',title:'Τρία παρτέρια στη σειρά',b:'Ανθοπωλείο',
+ intro:'Ο δήμος θέλει τρία τετράγωνα παρτέρια με πλευρά 40 εκ. και κενό 20 εκ. ανάμεσα. Ο μαρκαδόρος ξεκινά κατεβασμένος. Ανάμεσα στα παρτέρια δεν πρέπει να μείνει γραμμή.',
+ world:()=>({start:{x:20,y:60,h:0},pen:true,ghost:[0,1,2].map(i=>poly(20+60*i,60,0,4,40,90))}),
+ goals:[{k:'draw',t:1},{k:'max',n:9}],pal:['fwd','left','right','pen','repeat'],
+ pred:{q:'Πόσα εκατοστά γραμμής θα ζωγραφίσει συνολικά για τα τρία τετράγωνα;',ans:480,tol:0,u:'εκ.',why:'Κάθε τετράγωνο έχει περίμετρο 4 · 40 = 160 εκ. Τρία τετράγωνα: 3 · 160 = 480 εκ.',bad:[[160,'Αυτό είναι για ένα παρτέρι.']]},
+ hints:['Φτιάξε πρώτα ένα τετράγωνο με επανάληψη.','Μετά το τετράγωνο το ρομπότ είναι πάλι στην αρχή του. Πόσο πρέπει να προχωρήσει ως το επόμενο;','Επανάλαβε 3 φορές: (επανάλαβε 4: προχώρα 40, αριστερά 90), μαρκαδόρος πάνω, προχώρα 60, μαρκαδόρος κάτω.'],
+ sol:[['repeat',3,[['repeat',4,[['fwd',40],['left',90]]],['pen','πάνω'],['fwd',60],['pen','κάτω']]]],ref:'Μια επανάληψη μέσα σε άλλη επανάληψη: πόσες φορές εκτελείται συνολικά το «προχώρα 40»;',ans2:'3 · 4 = 12 φορές.'},
+{id:'skoupa',sec:'poli',lv:'D',ic:'🧹',title:'Η σκούπα σε άγνωστο δωμάτιο',b:'Ξενοδοχείο',
+ intro:'Η ρομποτική σκούπα καθαρίζει γύρω γύρω, δίπλα στους τοίχους. Κάθε δωμάτιο έχει άλλο μέγεθος και κανείς δεν της λέει ποιο. Πρέπει να περάσει και από τις τέσσερις γωνίες, σε τρία διαφορετικά δωμάτια.',
+ nv:3,world:v=>{const[a,b]=[[160,120],[220,100],[120,140]][v];return{start:{x:17,y:17,h:0},obs:[B_(a,0,10,b+10,'τον τοίχο'),B_(0,b,a,10,'τον τοίχο')],zones:[[a-17,17],[a-17,b-17],[17,b-17],[17,17]].map((p,i)=>({id:'g'+i,x:p[0],y:p[1],r:8,l:i===3?'Βάση':'Γωνία '+(i+1),ic:i===3?'🔌':'✨'}))}},
+ goals:[{k:'visit',z:['g0','g1','g2']},{k:'reach',z:'g3'}],pal:['fwd','left','right','repeat','while','say'],
+ pred:{q:'Η σκούπα στρίβει 90° σε κάθε γωνία. Πόσες μοίρες θα έχει στρίψει συνολικά όταν κοιτάξει ξανά όπως στην αρχή;',ans:360,tol:0,u:'°',why:'Τέσσερις στροφές των 90°: 4 · 90° = 360°, ένας ολόκληρος γύρος.'},
+ hints:['Για έναν τοίχο κάνε ό,τι έκανε ο φύλακας: προχώρα όσο έχει χώρο μπροστά.','Μετά στρίψε. Αυτό γίνεται για κάθε τοίχο.','Επανάλαβε 4 φορές: (όσο ισχύει απόσταση > 10: προχώρα 5), αριστερά 90.'],
+ sol:[['repeat',4,[['while','απόσταση > 10',[['fwd',5]]],['left',90]]]],ref:'Τι θα έκανε η σκούπα σε δωμάτιο με σχήμα Γ; Σχεδίασε τη διαδρομή της.',ans2:'Στην εσωτερική γωνία του Γ δεν θα έβρισκε τοίχο μπροστά της και δεν θα έστριβε. Χρειάζεται και αισθητήρας στο πλάι, για να ακολουθεί τον τοίχο.'},
+{id:'asteri',sec:'poli',lv:'G',ic:'⭐',title:'Το αστέρι της πλατείας',b:'Δημαρχείο',
+ intro:'Στο κέντρο της πλατείας μπαίνει ένα πεντάκτινο αστέρι με πλευρά 80 εκ., μονοκοντυλιά. Το αχνό σχέδιο δείχνει πού.',
+ world:()=>({start:{x:80,y:60,h:0},pen:true,ghost:[poly(80,60,0,5,80,144)]}),goals:[{k:'draw',t:1.2},{k:'max',n:5}],pal:['fwd','left','right','repeat','set','say'],
+ pred:{q:'Ώσπου να κλείσει το αστέρι, το ρομπότ κάνει δύο ολόκληρους γύρους γύρω από τον εαυτό του. Πόσες μοίρες στρίβει σε καθεμία από τις 5 κορυφές;',ans:144,tol:0,u:'°',why:'Δύο γύροι είναι 720°. 720° : 5 = 144°.',bad:[[72,'Αυτό βγαίνει με έναν γύρο και δίνει κανονικό πεντάγωνο. Στο αστέρι οι γύροι είναι δύο.'],[36,'36° είναι η μύτη του αστεριού. Το ρομπότ στρίβει την παραπληρωματική της.']]},
+ hints:['Οι κορυφές είναι 5 και οι πλευρές ίσες.','Η μύτη του αστεριού είναι 36°. Το ρομπότ στρίβει 180° − 36°.','Επανάλαβε 5 φορές: προχώρα 80, αριστερά 144.'],
+ sol:[['repeat',5,[['fwd',80],['left',144]]]],ref:'Δοκίμασε στην ελεύθερη πίστα αστέρι με 7 κορυφές και 3 γύρους. Πόση είναι η στροφή;',ans2:'3 · 360° : 7 ≈ 154,29°. Στο κουτάκι γράφεται 1080/7.'},
+{id:'kyklos',sec:'poli',lv:'G',ic:'⭕',title:'Ένας κύκλος από ευθείες',b:'Κυκλικός κόμβος',
+ intro:'Το ρομπότ ξέρει μόνο να προχωρά ευθεία και να στρίβει. Κι όμως μπορεί να ζωγραφίσει κύκλο, αν κάνει πολλά μικρά βήματα. Θέλουμε κύκλο με ακτίνα 40 εκ.',
+ world:()=>({start:{x:120,y:40,h:0},pen:true,ghost:[poly(120,40,5,36,2*Math.PI*40/36,10)]}),goals:[{k:'draw',t:4.2},{k:'max',n:5}],pal:['fwd','left','right','repeat','set','say'],
+ pred:{q:'Πόσα εκατοστά είναι το μήκος ενός κύκλου με ακτίνα 40 εκ.;',ans:80*Math.PI,tol:.3,u:'εκ.',why:'2π · 40 ≈ 251,33 εκ.',bad:[[40*Math.PI,'Έβαλες το 40 για διάμετρο. Η διάμετρος είναι 80.'],[1600*Math.PI,'Αυτό είναι το εμβαδόν του κύκλου.']]},
+ hints:['Αν κάνεις 36 μικρά βήματα, πόσες μοίρες στρίβεις σε καθένα;','Το μήκος του κύκλου μοιράζεται σε 36 ίσα βήματα.','Επανάλαβε 36 φορές: προχώρα 2π·40/36, αριστερά 10.'],
+ sol:[['repeat',36,[['fwd','2π*40/36'],['left',10]]]],ref:'Φτιάξε τον με 12 βήματα και μετά με 72. Πότε το μάτι σταματά να βλέπει γωνίες;',ans2:'Με 12 βήματα φαίνεται καθαρά δωδεκάγωνο. Με 72 τα τμήματα είναι περίπου 3,5 εκ. και το σχήμα μοιάζει με κύκλο. Ο κύκλος είναι το όριο των κανονικών πολυγώνων.'},
+{id:'chlookoptiko',sec:'poli',lv:'G',ic:'🌾',title:'Το χλοοκοπτικό',b:'Γήπεδο',
+ intro:'Το γήπεδο είναι 160 εκ. επί 80 εκ. και το χλοοκοπτικό κόβει λωρίδα πλάτους 20 εκ. Κούρεψέ το ολόκληρο, πηγαίνοντας πέρα δώθε.',
+ world:()=>{const g=[];for(let x=40;x<=200;x+=10)for(let y=35;y<=105;y+=10)g.push([x,y]);return{start:{x:40,y:40,h:0},grass:g}},
+ goals:[{k:'mow'},{k:'max',n:10}],pal:['fwd','left','right','repeat','set','chg'],
+ pred:{q:'Πόσα εκατοστά πρέπει να διανύσει κόβοντας, για να καλύψει 160 · 80 τετραγωνικά εκατοστά με λωρίδα 20 εκ.;',ans:640,tol:0,u:'εκ.',why:'12.800 : 20 = 640 εκ., δηλαδή 4 περάσματα των 160 εκ.',bad:[[4,'Τόσα είναι τα περάσματα. Πόσα εκατοστά είναι όλα μαζί;']]},
+ hints:['Χρειάζονται 4 περάσματα: δεξιά, αριστερά, δεξιά, αριστερά.','Στο δεξί άκρο στρίβεις αριστερά δύο φορές, στο αριστερό άκρο δεξιά δύο φορές.','Επανάλαβε 2 φορές: προχώρα 160, αριστερά 90, προχώρα 20, αριστερά 90, προχώρα 160, δεξιά 90, προχώρα 20, δεξιά 90.'],
+ sol:[['repeat',2,[['fwd',160],['left',90],['fwd',20],['left',90],['fwd',160],['right',90],['fwd',20],['right',90]]]],ref:'Αν τα περάσματα γίνονταν κατά τη μικρή πλευρά, θα άλλαζε ο δρόμος που κόβει; Θα άλλαζε το πλήθος των στροφών;',ans2:'Ο δρόμος κοπής μένει 640 εκ., αλλά γίνονται 8 περάσματα των 80 εκ. και οι στροφές υπερδιπλασιάζονται. Συμφέρει η μεγάλη πλευρά.'},
+{id:'chartis',sec:'poli',lv:'G',ic:'🗺️',title:'Ο χάρτης με κλίμακα 1 : 20',b:'Αρχαιολογικό μουσείο',
+ intro:'Στον χάρτη των αρχαιολόγων η διαδρομή είναι 7,5 εκ. ανατολικά ως το πηγάδι και μετά 4 εκ. βόρεια ως το εύρημα. Η κλίμακα είναι 1 : 20. Πήγαινε το ρομπότ στα αληθινά σημεία, με ακρίβεια ενός εκατοστού.',
+ world:()=>({start:{x:30,y:30,h:0},obs:[B_(50,50,100,80)],zones:[{id:'p',x:180,y:30,r:1.2,l:'Πηγάδι',ic:'⛲'},{id:'e',x:180,y:110,r:1.2,l:'Εύρημα',ic:'🏺'}]}),
+ goals:[{k:'visit',z:['p']},{k:'reach',z:'e'}],pal:['fwd','left','right','set','say'],
+ pred:{q:'Πόσα εκατοστά στην πραγματικότητα είναι τα 7,5 εκ. του χάρτη;',ans:150,tol:0,u:'εκ.',why:'Κάθε εκατοστό του χάρτη είναι 20 εκ. στο έδαφος: 7,5 · 20 = 150 εκ.',bad:[[.375,'Διαίρεσες αντί να πολλαπλασιάσεις. Η πραγματικότητα είναι μεγαλύτερη από τον χάρτη.']]},
+ hints:['Με ποιον αριθμό πολλαπλασιάζεις κάθε μήκος του χάρτη;','Μπορείς να ορίσεις μια μεταβλητή κ = 20 και να τη χρησιμοποιήσεις δύο φορές.','Όρισε κ = 20, προχώρα 7,5*κ, αριστερά 90, προχώρα 4*κ.'],
+ sol:[['set','κ',20],['fwd','7,5*κ'],['left',90],['fwd','4*κ']],ref:'Αν ο χάρτης ξανατυπωθεί σε κλίμακα 1 : 40, τι αλλάζει στο πρόγραμμα και τι στα μήκη του χάρτη;',ans2:'Στο πρόγραμμα κ = 40, και στον χάρτη τα μήκη μισά: 3,75 και 2 εκ. Οι πραγματικές αποστάσεις μένουν ίδιες.'},
+{id:'paravoli',sec:'poli',lv:'L',ic:'🎢',title:'Η κλίση οδηγεί το τιμόνι',b:'Λούνα παρκ',
+ intro:'Ράγα σε σχήμα παραβολής: y = 20 + (x − 120)²/100. Το ρομπότ ξεκινά στο (20, 120) και σε κάθε σημείο κοιτάζει προς τα εκεί που δείχνει η εφαπτομένη. Η κλίση στο x είναι (x − 120)/50.',
+ world:()=>{const L=[];for(let x=20;x<=220;x+=4)L.push([x,20+(x-120)**2/100]);return{start:{x:20,y:120,h:-63},pen:true,ghost:[L]}},
+ goals:[{k:'draw',t:8},{k:'uses',t:['while','repeat'],l:'επανάληψη'}],pal:['fwd','head','while','repeat','set','chg','say'],
+ pred:{q:'Πόσες μοίρες είναι η γωνία της εφαπτομένης με τον άξονα x στο σημείο με x = 170;',ans:45,tol:.01,u:'°',why:'Η κλίση είναι (170 − 120)/50 = 1, και εφ45° = 1.',bad:[[1,'Αυτή είναι η κλίση. Ποια γωνία έχει εφαπτομένη 1;']]},
+ hints:['Σε κάθε βήμα: στρέψου προς τη γωνία της εφαπτομένης και προχώρα λίγο.','Η γωνία είναι atan((x − 120)/50).','Όσο ισχύει x < 218: στρέψου προς atan((x − 120)/50), προχώρα 2.'],
+ sol:[['while','x < 218',[['head','atan((x − 120)/50)'],['fwd',2]]]],ref:'Βάλε βήμα 20 αντί για 2. Προς τα πού ξεφεύγει η τροχιά και γιατί;',ans2:'Σε κάθε βήμα το ρομπότ κρατά την κλίση που είχε στην αρχή του βήματος. Η παραβολή είναι κυρτή, άρα η εφαπτομένη βρίσκεται από κάτω της, και η τροχιά πέφτει χαμηλότερα από την καμπύλη, ώσπου το ρομπότ χτυπά στον κάτω τοίχο. Αυτή είναι η μέθοδος του Euler.'},
+{id:'anaklasi',sec:'poli',lv:'L',ic:'📉',title:'Κάθε πλευρά στο 80%',b:'Πλανητάριο',
+ intro:'Μια σπείρα που μαζεύεται: η πρώτη πλευρά είναι 100 εκ. και κάθε επόμενη είναι το 80% της προηγούμενης. Ζωγράφισε 12 πλευρές με στροφή 90° ανάμεσα.',
+ world:()=>({start:{x:60,y:30,h:0},pen:true}),goals:[{k:'gp',n:12,a:100,q:.8},{k:'max',n:7}],pal:['fwd','left','right','repeat','while','set','chg','say'],
+ pred:{q:'Αν η σπείρα δεν σταματούσε ποτέ, πόσα εκατοστά θα ήταν όλες οι πλευρές μαζί;',ans:500,tol:0,u:'εκ.',why:'Άπειρη γεωμετρική σειρά με λόγο 0,8: 100 : (1 − 0,8) = 500 εκ.',bad:[[100*(1-.8**12)/.2,'Αυτό είναι το άθροισμα των 12 πρώτων. Η ερώτηση είναι για άπειρες πλευρές.']]},
+ hints:['Χρειάζεται μεταβλητή που αλλάζει με πολλαπλασιασμό, όχι με πρόσθεση.','Μετά από κάθε πλευρά: όρισε μ = 0,8*μ.','Όρισε μ = 100, επανάλαβε 12 φορές: προχώρα μ, αριστερά 90, όρισε μ = 0,8*μ.'],
+ sol:[['set','μ',100],['repeat',12,[['fwd','μ'],['left',90],['set','μ','0,8*μ']]]],ref:'Μετά τις 12 πλευρές, πόσος δρόμος λείπει ακόμη ως τα 500 εκ.;',ans2:'Λείπουν 500 · 0,8¹² ≈ 34,4 εκ.'},
+{id:'faros',sec:'poli',lv:'L',ic:'💡',title:'Πόσο μακριά είναι το φως;',b:'Φάρος',
+ intro:'Το ρομπότ δεν έχει αισθητήρα απόστασης για τη λάμπα, βλέπει μόνο πόσο φωτεινή είναι. Σε απόσταση d ο αισθητήρας δείχνει φως = 100/(1 + (d/50)²). Λύσε ως προς d και πήγαινε ακριβώς εκεί, σε τρεις διαφορετικές θέσεις. Η λάμπα είναι πάντα ευθεία μπροστά.',
+ nv:3,world:v=>{const x=[130,75,215][v];return{start:{x:30,y:80,h:0},lamp:{x,y:80},zones:[{id:'l',x,y:80,r:1.5,l:'Λάμπα',ic:'🎯'}]}},
+ goals:[{k:'reach',z:'l'}],pal:['fwd','set','say','while','if'],
+ pred:{q:'Ο αισθητήρας δείχνει 20. Πόσα εκατοστά μακριά είναι η λάμπα;',ans:100,tol:.05,u:'εκ.',why:'20 = 100/(1 + (d/50)²), άρα 1 + (d/50)² = 5, d/50 = 2 και d = 100.'},
+ hints:['Αντίστρεψε πρώτα το κλάσμα: 1 + (d/50)² = 100/φως.','Αφαίρεσε το 1, πάρε τετραγωνική ρίζα, πολλαπλασίασε με 50.','Προχώρα 50*sqrt(100/φως − 1).'],
+ sol:[['fwd','50*sqrt(100/φως − 1)']],ref:'Αν ο αισθητήρας κάνει λάθος μία μονάδα, πού κοστίζει περισσότερο: κοντά ή μακριά από τη λάμπα;',ans2:'Μακριά. Στα 20 εκ. το φως είναι 86,2 και μία μονάδα αλλάζει την απόσταση λιγότερο από 1 εκ. Στα 185 εκ. το φως είναι μόλις 6,8 και μία μονάδα την αλλάζει περίπου 15 εκ.'},
+{id:'dorifori',sec:'poli',lv:'L',ic:'🛰️',title:'Σε τροχιά γύρω από το συντριβάνι',b:'Διαστημικό κέντρο',
+ intro:'Το μέσο του ρομπότ πρέπει να γράψει έναν πλήρη κύκλο με ακτίνα 40 εκ. γύρω από το συντριβάνι, μόνο με τις ταχύτητες των δύο τροχών. Οι τροχοί απέχουν 12 εκ.',
+ world:()=>({start:{x:120,y:40,h:0},pen:true,obs:[B_(108,68,24,24,'το συντριβάνι')],ghost:[poly(120,40,1.5,120,2*Math.PI*40/120,3)]}),
+ goals:[{k:'draw',t:2.5}],pal:['motors','wait','set','say'],
+ pred:{q:'Αν το μέσο του ρομπότ τρέχει με 20 εκ./δευτ., σε πόσα δευτερόλεπτα κλείνει τον κύκλο;',ans:4*Math.PI,tol:.02,u:'δευτ.',why:'2π · 40 : 20 = 4π ≈ 12,57 δευτ.'},
+ hints:['Ο εσωτερικός τροχός γράφει κύκλο ακτίνας 34 και ο εξωτερικός 46.','Οι ταχύτητες είναι ανάλογες με τις ακτίνες και έχουν μέσο όρο 20: 17 και 23. Για αριστερή στροφή ο δεξιός τρέχει πιο γρήγορα.','Ταχύτητα: αριστερός 17, δεξιός 23. Κράτα για 2π*40/20.'],
+ sol:[['motors',17,23],['wait','2π*40/20']],ref:'Βρες ταχύτητες για ακτίνα 60 με το ίδιο 20 στη μέση. Τι συμβαίνει στη διαφορά των ταχυτήτων όσο μεγαλώνει ο κύκλος;',ans2:'54/60 · 20 = 18 και 66/60 · 20 = 22. Η διαφορά είναι 240/R: όσο μεγαλώνει η ακτίνα μικραίνει, και στην ευθεία γίνεται 0.'}
+];
+{const o=[];for(const l of 'DGL')o.push(...MISSIONS.filter(m=>m.lv===l),...M2.filter(m=>m.lv===l));MISSIONS.splice(0,MISSIONS.length,...o)}
+/* ---------- προσομοιώσεις του συνεργείου ---------- */
+const svg=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" font-family="Segoe UI,system-ui,Arial,sans-serif">${s}</svg>`;
+const st=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="13" fill="#1c2233" text-anchor="middle" ${o}>${esc(t)}</text>`;
+const arrow=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),p=(k)=>`${x2-9*Math.cos(a+k)},${y2-9*Math.sin(a+k)}`;return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3"/><polygon points="${x2},${y2} ${p(.5)} ${p(-.5)}" fill="${c}"/>`};
+function gear(cx,cy,n,r,a,c){let p='';const N=n*4;for(let i=0;i<N;i++){const t=a+(i-.5)/N*2*Math.PI,q=(i%4===0||i%4===1)?r+4:r-4;p+=(i?'L':'M')+(cx+q*Math.cos(t)).toFixed(1)+' '+(cy+q*Math.sin(t)).toFixed(1)}return`<path d="${p}Z" fill="${c}" stroke="#1c2233" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${Math.max(5,r*.22)}" fill="#fff" stroke="#1c2233"/><circle cx="${cx+(r-11)*Math.cos(a)}" cy="${cy+(r-11)*Math.sin(a)}" r="4" fill="#fff"/>`}
+const TOOLS={
+ lever:{n:'⚖️ Μοχλός',p:[['w1','Αριστερό βάρος',5,60,5,20,'κιλά'],['d1','απόσταση αριστερά',.5,4,.25,3,'μ.'],['w2','Δεξί βάρος',5,60,5,30,'κιλά'],['d2','απόσταση δεξιά',.5,4,.25,1,'μ.']],
+  draw(s){const m=s.w2*s.d2-s.w1*s.d1,a=Math.max(-12,Math.min(12,m/8)),u=60,X=300,Y=120,b=(w,d,c)=>{const z=16+w*.45;return`<rect x="${X+d*u-z/2}" y="${Y-8-z}" width="${z}" height="${z}" rx="4" fill="${c}"/>`+st(X+d*u,Y-14-z,w+'')};let tk='';for(let i=-4;i<=4;i++)tk+=`<line x1="${X+i*u}" y1="${Y-6}" x2="${X+i*u}" y2="${Y+6}" stroke="#fff"/>`+st(X+i*u,Y+24,Math.abs(i)+'','style="font-size:11px"');
+   return svg(600,210,`<polygon points="${X},${Y+4} ${X-26},195 ${X+26},195" fill="#94a3b8"/><g transform="rotate(${a} ${X} ${Y})"><rect x="50" y="${Y-6}" width="500" height="12" rx="6" fill="#8a5a2b"/>${tk}${b(s.w1,-s.d1,'#2563b8')}${b(s.w2,s.d2,'#c02d5b')}</g>`)},
+  out(s){const a=s.w1*s.d1,b=s.w2*s.d2;return`Αριστερά: ${fmt(s.w1)} · ${fmt(s.d1)} = <b>${fmt(a)}</b> · Δεξιά: ${fmt(s.w2)} · ${fmt(s.d2)} = <b>${fmt(b)}</b> · ${a===b?'<b style="color:var(--ok)">ισορροπεί</b>':a>b?'γέρνει αριστερά':'γέρνει δεξιά'}`}},
+ gears:{n:'⚙️ Γρανάζια',anim:1,p:[['a','Δόντια στο πρώτο (κινητήρας)',8,40,1,20,''],['b','Δόντια στο δεύτερο',8,40,1,10,''],['r','Στροφές κινητήρα ανά λεπτό',5,60,5,15,'']],
+  draw(s,t=0){const k=3.1,ra=s.a*k,rb=s.b*k,y=140,xa=300-rb,xb=300+ra,A=t*s.r/60*2*Math.PI,B=-A*s.a/s.b+Math.PI+(s.b%2?0:Math.PI/s.b);return svg(600,280,gear(xa,y,s.a,ra,A,'#5b9bd5')+gear(xb,y,s.b,rb,B,'#f0a04b')+st(xa,274,s.a+' δόντια')+st(xb,274,s.b+' δόντια'))},
+  out(s){return`Για κάθε στροφή του πρώτου, το δεύτερο κάνει ${s.a}/${s.b} = <b>${fmt(s.a/s.b)}</b> στροφές, ανάποδα. Ταχύτητα: <b>${fmt(s.r*s.a/s.b)}</b> στροφές/λεπτό. Δύναμη στρέψης: <b>× ${fmt(s.b/s.a)}</b>`}},
+ pulley:{n:'🪢 Τροχαλίες',p:[['w','Βάρος φορτίου',20,400,10,120,'Ν'],['n','Σχοινιά που κρατούν το φορτίο',1,6,1,1,''],['h','Ύψος που ανεβαίνει',0,2,.1,.5,'μ.']],
+  draw(s){const y=205-s.h*45,X=250,g=22;let r='';const x0=X-(s.n-1)*g/2;for(let i=0;i<s.n;i++){r+=`<line x1="${x0+i*g}" y1="38" x2="${x0+i*g}" y2="${y-28}" stroke="#b45309" stroke-width="2.5"/>`;if(i%2===0||s.n===1)r+=`<circle cx="${x0+i*g+(s.n>1?g/2:0)}" cy="36" r="11" fill="#cbd5e1" stroke="#1c2233"/>`;else r+=`<circle cx="${x0+i*g+g/2-(i===s.n-1?g:0)}" cy="${y-30}" r="9" fill="#e2e8f0" stroke="#1c2233"/>`}
+   const xe=x0+s.n*g+14,L=Math.min(225,60+s.h*s.n*14);return svg(600,260,`<rect x="120" y="14" width="300" height="12" fill="#64748b"/>${r}<line x1="${xe}" y1="36" x2="${xe}" y2="${L}" stroke="#b45309" stroke-width="2.5"/>${arrow(xe,L,xe,L+26,'#c0392b')}${st(xe+46,L+18,fmt(s.w/s.n,1)+' Ν')}<rect x="${X-46}" y="${y-20}" width="92" height="46" rx="6" fill="#155e75"/><text x="${X}" y="${y+8}" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">${s.w} Ν</text>`)},
+  out(s){return`Τραβάς με δύναμη ${s.w} : ${s.n} = <b>${fmt(s.w/s.n,1)} Ν</b>, αλλά μαζεύεις ${s.n} · ${fmt(s.h)} = <b>${fmt(s.n*s.h)} μ.</b> σχοινί.`}},
+ wheel:{n:'🛞 Τροχός και κινητήρας',anim:1,p:[['d','Διάμετρος τροχού',3,12,.5,6,'εκ.'],['r','Στροφές ανά λεπτό',10,300,5,60,'']],
+  draw(s,t=0){const v=Math.PI*s.d*s.r/60,x=(t*v*4+110)%700-50,r=s.d*6,A=t*s.r/60*2*Math.PI,y=170-r;return svg(600,200,`<line x1="0" y1="171" x2="600" y2="171" stroke="#475569" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r}" fill="#334155"/><circle cx="${x}" cy="${y}" r="${r*.6}" fill="#cbd5e1"/><line x1="${x}" y1="${y}" x2="${x+r*Math.cos(A)}" y2="${y+r*Math.sin(A)}" stroke="#e07a1f" stroke-width="4"/>`)},
+  out(s){return`Περιφέρεια: π · ${fmt(s.d)} = <b>${fmt(Math.PI*s.d)} εκ.</b> · Ταχύτητα: <b>${fmt(Math.PI*s.d*s.r/60,1)} εκ./δευτ.</b>`}},
+ arm:{n:'🦾 Βραχίονας',p:[['a','Γωνία ώμου θ₁',-90,180,1,30,'°'],['b','Γωνία αγκώνα θ₂',-150,150,1,60,'°'],['L1','Μήκος 1ου μέλους',20,60,5,50,'εκ.'],['L2','Μήκος 2ου μέλους',20,60,5,40,'εκ.']],
+  pt(s){const x1=s.L1*Math.cos(s.a*D),y1=s.L1*Math.sin(s.a*D);return[x1,y1,x1+s.L2*Math.cos((s.a+s.b)*D),y1+s.L2*Math.sin((s.a+s.b)*D)]},
+  draw(s){const[x1,y1,x,y]=this.pt(s),k=1.75,X=v=>300+v*k,Y=v=>190-v*k;let g='';for(let i=-160;i<=160;i+=20)g+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="340" stroke="#e5e9f0"/>`;for(let i=-80;i<=100;i+=20)g+=`<line x1="0" y1="${Y(i)}" x2="600" y2="${Y(i)}" stroke="#e5e9f0"/>`;
+   for(const i of[-100,-50,50,100])g+=st(X(i),Y(0)+15,fmt(i,0),'style="font-size:11px" opacity=".7"');for(const i of[-50,50,100])g+=st(X(0)-16,Y(i)+4,fmt(i,0),'style="font-size:11px" opacity=".7"');
+   const tg=s.tx!=null?`<circle cx="${X(s.tx)}" cy="${Y(s.ty)}" r="9" fill="none" stroke="#c0392b" stroke-width="3"/><circle cx="${X(s.tx)}" cy="${Y(s.ty)}" r="2.5" fill="#c0392b"/>`:'';
+   return svg(600,340,g+`<line x1="0" y1="${Y(0)}" x2="600" y2="${Y(0)}" stroke="#94a3b8"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="340" stroke="#94a3b8"/><circle cx="${X(0)}" cy="${Y(0)}" r="${(s.L1+s.L2)*k}" fill="none" stroke="#9cc9d6" stroke-dasharray="6 5"/><circle cx="${X(0)}" cy="${Y(0)}" r="${Math.abs(s.L1-s.L2)*k}" fill="none" stroke="#9cc9d6" stroke-dasharray="6 5"/>${tg}<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(y1)}" stroke="#155e75" stroke-width="13" stroke-linecap="round"/><line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x)}" y2="${Y(y)}" stroke="#e07a1f" stroke-width="10" stroke-linecap="round"/><circle cx="${X(x1)}" cy="${Y(y1)}" r="6" fill="#fff" stroke="#155e75" stroke-width="2"/><circle cx="${X(0)}" cy="${Y(0)}" r="7" fill="#fff" stroke="#155e75" stroke-width="2"/><circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="#1c2233"/>`)},
+  out(s){const[,,x,y]=this.pt(s);return`Άκρο του βραχίονα: (<b>${fmt(x,1)}</b>, <b>${fmt(y,1)}</b>)`+(s.tx!=null?` · απόσταση από τον στόχο: <b>${fmt(Math.hypot(x-s.tx,y-s.ty),1)}</b> εκ.`:'')}},
+ turn:{n:'↪️ Στροφή με δύο ταχύτητες',anim:1,p:[['l','Αριστερός τροχός',-30,30,1,10,'εκ./δ.'],['r','Δεξιός τροχός',-30,30,1,20,'εκ./δ.'],['b','Απόσταση τροχών',8,20,1,12,'εκ.']],
+  draw(s,t=0){const k=2.2,w=(s.r-s.l)/s.b,v=(s.l+s.r)/2;let x,y,a;if(Math.abs(w)<1e-9){a=0;x=300+((t*v*k+300)%600+600)%600-300;y=215}else{const R=v/w*k;a=w*t;x=300+R*Math.sin(a);y=215-R*(1-Math.cos(a))}
+   const c=Math.abs(w)<1e-9?`<line x1="0" y1="215" x2="600" y2="215" stroke="#9cc9d6" stroke-dasharray="6 5"/>`:`<circle cx="300" cy="${215-v/w*k}" r="${Math.abs(v/w*k)}" fill="none" stroke="#9cc9d6" stroke-dasharray="6 5"/>`;const h=s.b*k/2;
+   return svg(600,270,c+`<g transform="translate(${x} ${y}) rotate(${-a/D})"><rect x="-20" y="${-h}" width="44" height="${2*h}" rx="8" fill="#155e75"/><rect x="-12" y="${-h-6}" width="24" height="9" rx="3" fill="#1c2233"/><rect x="-12" y="${h-3}" width="24" height="9" rx="3" fill="#1c2233"/><circle cx="16" cy="0" r="5" fill="#e07a1f"/></g>`)},
+  out(s){const d=s.r-s.l;return d===0?'Ίσες ταχύτητες: πηγαίνει ευθεία.':`Ακτίνα στροφής: <b>${fmt(Math.abs(s.b/2*(s.r+s.l)/d))} εκ.</b> · Πλήρης κύκλος σε <b>${fmt(2*Math.PI*s.b/Math.abs(d),1)} δευτ.</b>`}},
+ stop:{n:'🚗 Απόσταση στάσης',p:[['v','Ταχύτητα',10,130,1,50,'χλμ/ώρα'],['t','Χρόνος αντίδρασης',.1,2.5,.1,1,'δευτ.'],['a','Επιβράδυνση',2,9,.5,7,'μ/δ²']],
+  c(s){const v=s.v/3.6;return[v*s.t,v*v/2/s.a]},
+  draw(s){const[a,b]=this.c(s),k=Math.min(4,540/(a+b)),X=30;let g='';const e=k>3?10:k>1.5?20:50;for(let i=0;i*e*k<560;i++)g+=`<line x1="${X+i*e*k}" y1="112" x2="${X+i*e*k}" y2="120" stroke="#475569"/>`+st(X+i*e*k,134,i*e+'','style="font-size:11px"');
+   return svg(600,145,`<rect x="0" y="60" width="600" height="52" fill="#e2e8f0"/>${g}<rect x="${X}" y="66" width="${a*k}" height="40" fill="#f0a04b"/><rect x="${X+a*k}" y="66" width="${b*k}" height="40" fill="#c0392b"/>${st(X+Math.max(70,a*k/2+20),32,'🟧 αντίδραση '+fmt(a,1)+' μ.')}${st(X+Math.max(250,a*k+b*k/2+30),52,'🟥 φρενάρισμα '+fmt(b,1)+' μ.')}<text x="${X-6}" y="97" font-size="30">🚙</text>${s.ox?`<line x1="${X+s.ox*k}" y1="56" x2="${X+s.ox*k}" y2="118" stroke="#1c2233" stroke-width="4"/>`:''}`)},
+  out(s){const[a,b]=this.c(s);return`Αντίδραση ${fmt(a,1)} + φρενάρισμα ${fmt(b,1)} = <b>${fmt(a+b,1)} μ.</b>`}}
+};
+/* γενικό πλαίσιο: ρυθμιστές + σχήμα */
+let toolRAF=0;
+function mountTool(el,id,o={},cb){const T=TOOLS[id],s={};T.p.forEach(p=>s[p[0]]=p[5]);Object.assign(s,o.set||{});const lock=o.lock||[];
+ el.innerHTML=`<div class="tdraw"></div><div class="tout"></div><div class="tsl">${T.p.map(p=>`<label class="${lock.includes(p[0])?'lk':''}"><span>${p[1]}: <b data-v="${p[0]}"></b> ${p[6]}</span><input type="range" min="${p[2]}" max="${p[3]}" step="${p[4]}" value="${s[p[0]]}" data-k="${p[0]}" ${lock.includes(p[0])?'disabled':''}></label>`).join('')}</div>`;
+ const dr=el.querySelector('.tdraw');let t=0,last=0,play=true;const up=()=>{T.p.forEach(p=>el.querySelector(`[data-v="${p[0]}"]`).textContent=fmt(s[p[0]]));el.querySelector('.tout').innerHTML=T.out(s);if(!T.anim)dr.innerHTML=T.draw(s)};
+ el.querySelectorAll('input').forEach(i=>i.oninput=()=>{s[i.dataset.k]=+i.value;up();cb&&cb(s)});up();cancelAnimationFrame(toolRAF);
+ if(T.anim){dr.onclick=()=>play=!play;dr.title='Κλικ για παύση ή συνέχεια';const f=n=>{if(!el.isConnected)return;if(play&&last)t+=Math.min(.05,(n-last)/1000);last=n;dr.innerHTML=T.draw(s,t);toolRAF=requestAnimationFrame(f)};toolRAF=requestAnimationFrame(f)}
+ return s}
+/* ---------- νέοι μηχανισμοί ---------- */
+Object.assign(TOOLS,{
+ incline:{n:'📐 Ράμπα',p:[['w','Βάρος',50,500,10,200,'Ν'],['h','Ύψος',.2,2,.1,1,'μ.'],['l','Μήκος ράμπας',2,10,.1,2,'μ.']],
+  draw(s){const k=50,b=Math.sqrt(Math.max(0,s.l*s.l-s.h*s.h)),X=40,Y=190,a=Math.asin(Math.min(1,s.h/s.l)),px=X+b*k*.55,py=Y-s.h*k*.55;return svg(600,220,`<polygon points="${X},${Y} ${X+b*k},${Y} ${X+b*k},${Y-s.h*k}" fill="#f0d9b5" stroke="#8a5a2b" stroke-width="2"/><g transform="translate(${px} ${py}) rotate(${-a/D})"><rect x="-24" y="-34" width="48" height="33" rx="4" fill="#155e75"/><text x="0" y="-13" fill="#fff" font-size="12" text-anchor="middle">${s.w} Ν</text>${arrow(26,-18,72,-18,'#c0392b')}</g>${st(X+b*k*.5,Y+20,'μήκος ράμπας '+fmt(s.l)+' μ.')}${st(Math.min(570,X+b*k+30),Y-s.h*k/2+4,fmt(s.h)+' μ.')}`)},
+  out(s){return`Δύναμη χωρίς τριβή: ${s.w} · ${fmt(s.h)} : ${fmt(s.l)} = <b>${fmt(s.w*s.h/s.l,1)} Ν</b> · Γωνία: <b>${fmt(Math.asin(Math.min(1,s.h/s.l))/D,1)}°</b>`}},
+ hyd:{n:'💉 Σύριγγες',p:[['a','Εμβαδόν μικρής',1,6,1,2,'εκ.²'],['b','Εμβαδόν μεγάλης',2,24,1,6,'εκ.²'],['x','Σπρώχνω τη μικρή',0,8,.5,0,'εκ.'],['f','Δύναμη στη μικρή',1,20,1,5,'Ν']],
+  draw(s){const y=s.x*s.a/s.b,wa=16+s.a*7,wb=16+s.b*7,X=130,Z=400,Y=190,k=11,la=115-s.x*k,lb=20+y*k;return svg(600,230,`<rect x="${X}" y="${Y}" width="${Z-X}" height="14" fill="#5bb4d6"/><rect x="${X-wa/2}" y="60" width="${wa}" height="144" fill="none" stroke="#475569" stroke-width="3"/><rect x="${Z-wb/2}" y="60" width="${wb}" height="144" fill="none" stroke="#475569" stroke-width="3"/><rect x="${X-wa/2+2}" y="${204-la}" width="${wa-4}" height="${la-2}" fill="#5bb4d6"/><rect x="${Z-wb/2+2}" y="${204-lb}" width="${wb-4}" height="${lb-2}" fill="#5bb4d6"/><rect x="${X-wa/2+2}" y="${196-la}" width="${wa-4}" height="9" fill="#1c2233"/><rect x="${Z-wb/2+2}" y="${196-lb}" width="${wb-4}" height="9" fill="#1c2233"/>${arrow(X,18,X,52,'#2563b8')}${arrow(Z,52,Z,18,'#c0392b')}${st(X+46,32,fmt(s.f)+' Ν')}${st(Z+50,32,fmt(s.f*s.b/s.a,1)+' Ν')}`)},
+  out(s){return`Η μικρή κατεβαίνει ${fmt(s.x)} εκ. και η μεγάλη ανεβαίνει ${s.a} · ${fmt(s.x)} : ${s.b} = <b>${fmt(s.a*s.x/s.b)} εκ.</b> · Δύναμη στη μεγάλη: <b>${fmt(s.f*s.b/s.a,1)} Ν</b>`}},
+ crank:{n:'🚂 Στρόφαλος και έμβολο',anim:1,p:[['r','Ακτίνα στροφάλου',1,8,.5,3,'εκ.'],['L','Μήκος διωστήρα',10,20,.5,12,'εκ.'],['n','Στροφές ανά λεπτό',0,60,5,20,'']],
+  x(s,a){return s.r*Math.cos(a)+Math.sqrt(s.L**2-(s.r*Math.sin(a))**2)},
+  draw(s,t=0){const k=14,a=t*s.n/60*2*Math.PI,X=130,Y=125,px=X+s.r*k*Math.cos(a),py=Y-s.r*k*Math.sin(a),e=X+this.x(s,a)*k;return svg(600,250,`<rect x="${X+(s.L-s.r)*k-6}" y="${Y-32}" width="${2*s.r*k+80}" height="64" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><circle cx="${X}" cy="${Y}" r="${s.r*k}" fill="#dbeafe" stroke="#155e75" stroke-width="2"/><line x1="${X}" y1="${Y}" x2="${px}" y2="${py}" stroke="#155e75" stroke-width="8" stroke-linecap="round"/><line x1="${px}" y1="${py}" x2="${e}" y2="${Y}" stroke="#e07a1f" stroke-width="7" stroke-linecap="round"/><rect x="${e-4}" y="${Y-29}" width="44" height="58" rx="4" fill="#334155"/><circle cx="${px}" cy="${py}" r="6" fill="#fff" stroke="#1c2233"/><circle cx="${X}" cy="${Y}" r="5" fill="#fff" stroke="#1c2233"/>`)},
+  out(s){return`Το έμβολο κινείται από ${fmt(s.L-s.r)} ως ${fmt(s.L+s.r)} εκ. από το κέντρο · Διαδρομή: <b>${fmt(2*s.r)} εκ.</b>`}},
+ belt:{n:'🔗 Ιμάντας',anim:1,p:[['r','Ακτίνα τροχών',2,10,.5,3,'εκ.'],['d','Απόσταση κέντρων',20,50,.5,25,'εκ.'],['n','Στροφές ανά λεπτό',0,60,5,20,'']],
+  draw(s,t=0){const k=9,r=s.r*k,X=300-s.d*k/2,Z=300+s.d*k/2,Y=110,a=t*s.n/60*2*Math.PI,w=x=>`<circle cx="${x}" cy="${Y}" r="${r-3}" fill="#334155"/><circle cx="${x}" cy="${Y}" r="${r*.55}" fill="#cbd5e1"/><line x1="${x}" y1="${Y}" x2="${x+(r-4)*Math.cos(a)}" y2="${Y+(r-4)*Math.sin(a)}" stroke="#e07a1f" stroke-width="4"/>`;return svg(600,220,`${w(X)}${w(Z)}<path d="M${X} ${Y-r}H${Z}A${r} ${r} 0 0 1 ${Z} ${Y+r}H${X}A${r} ${r} 0 0 1 ${X} ${Y-r}Z" fill="none" stroke="#1c2233" stroke-width="7" stroke-dasharray="10 5" stroke-dashoffset="${-a*r}"/><line x1="${X}" y1="${Y}" x2="${Z}" y2="${Y}" stroke="#c0392b" stroke-dasharray="4 4"/>`)},
+  out(s){return`Δύο ίσια κομμάτια: 2 · ${fmt(s.d)} = <b>${fmt(2*s.d)}</b> εκ. · Δύο μισοί κύκλοι: 2π · ${fmt(s.r)} = <b>${fmt(2*Math.PI*s.r)}</b> εκ.`}},
+ tip:{n:'🏔️ Κλίση και ανατροπή',p:[['b','Απόσταση τροχών',8,24,1,12,'εκ.'],['h','Ύψος κέντρου βάρους',3,20,1,15,'εκ.'],['a','Κλίση εδάφους',0,60,1,0,'°']],
+  draw(s){const k=5.6,ov=Math.tan(s.a*D)>s.b/2/s.h,cx=300,Y=225,A=s.a*D;const gx=cx-s.h*k*Math.sin(A),gy=Y-60-s.h*k*Math.cos(A);return svg(600,260,`<g transform="rotate(${-s.a} ${cx} ${Y-60})"><rect x="-200" y="${Y-60}" width="1000" height="260" fill="#cfe0c3"/><rect x="${cx-s.b*k/2-8}" y="${Y-72}" width="16" height="12" rx="4" fill="#1c2233"/><rect x="${cx+s.b*k/2-8}" y="${Y-72}" width="16" height="12" rx="4" fill="#1c2233"/><rect x="${cx-s.b*k/2}" y="${Y-72-s.h*k*1.35}" width="${s.b*k}" height="${s.h*k*1.35}" rx="8" fill="${ov?'#e6a59c':'#8fc4d3'}" stroke="#155e75" stroke-width="2"/></g><line x1="${gx}" y1="${gy}" x2="${gx}" y2="256" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="${gx}" cy="${gy}" r="7" fill="#c0392b"/>`)},
+  out(s){const m=Math.atan(s.b/2/s.h)/D;return Math.tan(s.a*D)>s.b/2/s.h?'<b style="color:var(--bad)">Ανατρέπεται:</b> η κατακόρυφος από το κέντρο βάρους πέφτει έξω από τους τροχούς.':'<b style="color:var(--ok)">Στέκεται:</b> η κατακόρυφος πέφτει ανάμεσα στους τροχούς.'}},
+ wave:{n:'🦿 Βηματισμός',anim:1,p:[['A','Πλάτος',5,30,1,20,'°'],['T','Περίοδος',.5,4,.1,2,'δευτ.'],['f','Διαφορά φάσης',0,360,10,0,'°']],
+  draw(s,t=0){const y=(u,p)=>s.A*Math.sin(2*Math.PI*u/s.T+p*D),g=p=>{let q='';for(let i=0;i<=180;i++)q+=(i?'L':'M')+(240+i*1.9).toFixed(1)+' '+(125-y(t-(180-i)/45,p)*2.7).toFixed(1);return q},leg=(p,c,x)=>{const a=y(t,p)*D;return`<line x1="${x}" y1="95" x2="${x+110*Math.sin(a)}" y2="${95+110*Math.cos(a)}" stroke="${c}" stroke-width="12" stroke-linecap="round"/>`};
+   return svg(600,240,`<rect x="60" y="40" width="110" height="58" rx="12" fill="#155e75"/><circle cx="145" cy="62" r="6" fill="#fff"/>${leg(0,'#2563b8',105)}${leg(s.f,'#e07a1f',125)}<line x1="240" y1="125" x2="585" y2="125" stroke="#94a3b8"/><path d="${g(0)}" fill="none" stroke="#2563b8" stroke-width="3"/><path d="${g(s.f)}" fill="none" stroke="#e07a1f" stroke-width="3" stroke-dasharray="8 4"/>`)},
+  out(s){return`🟦 γωνία = ${s.A}·ημ(360°·t/${fmt(s.T)}) · 🟧 γωνία = ${s.A}·ημ(360°·t/${fmt(s.T)} + ${s.f}°)`}},
+ thr:{n:'🍎 Κατώφλι ταξινόμησης',p:[['k','Κατώφλι',100,200,1,120,'γρ.']],D:[[108,0],[116,0],[121,0],[127,0],[133,0],[138,0],[144,0],[152,0],[161,0],[168,0],[141,1],[149,1],[155,1],[158,1],[164,1],[171,1],[176,1],[183,1],[189,1],[195,1]],
+  err(k){return this.D.filter(([w,c])=>(w>k?1:0)!==c).length},
+  draw(s){const X=v=>40+(v-95)*5;return svg(600,200,`<rect x="${X(95)}" y="40" width="${X(s.k)-X(95)}" height="110" fill="#fde8e4"/><rect x="${X(s.k)}" y="40" width="${X(203)-X(s.k)}" height="110" fill="#fdf0d5"/>${this.D.map(([w,c])=>{const bad=(w>s.k?1:0)!==c;return`<circle cx="${X(w)}" cy="${c?70:120}" r="8" fill="${c?'#e07a1f':'#c0392b'}" stroke="${bad?'#1c2233':'#fff'}" stroke-width="${bad?4:1.5}"/>`}).join('')}<line x1="${X(s.k)}" y1="30" x2="${X(s.k)}" y2="160" stroke="#155e75" stroke-width="4"/>${[100,120,140,160,180,200].map(v=>st(X(v),180,v+'')).join('')}${st(110,26,'🍊 πάνω · 🍎 κάτω')}`)},
+  out(s){const e=this.err(s.k);return`Πάνω από ${s.k} γρ. λέει «πορτοκάλι». Λάθη (μαύρο περίγραμμα): <b>${e}</b> στα 20 · Ακρίβεια <b>${fmt((20-e)*5)}%</b>`}},
+ fleet:{n:'🚚 Στόλος ρομπότ',p:[['n','Ρομπότ',1,30,1,3,'']],c:n=>40*n+4000/n,
+  draw(s){const X=v=>50+v*17.5,Y=v=>205-Math.min(4100,v)*.045;let p='';for(let i=1;i<=30;i+=.25)p+=(p?'L':'M')+X(i).toFixed(1)+' '+Y(this.c(i)).toFixed(1);return svg(600,235,`${[0,1000,2000,3000,4000].map(v=>`<line x1="50" y1="${Y(v)}" x2="580" y2="${Y(v)}" stroke="#e5e9f0"/><text x="44" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#5f6b7d">${v}</text>`).join('')}${[5,10,15,20,25,30].map(v=>st(X(v),222,v+'')).join('')}<path d="M${X(1)} ${Y(40)}L${X(30)} ${Y(1200)}" stroke="#2563b8" stroke-width="2" stroke-dasharray="6 4"/><path d="${p}" fill="none" stroke="#155e75" stroke-width="3.5"/><circle cx="${X(s.n)}" cy="${Y(this.c(s.n))}" r="8" fill="#e07a1f"/>`)},
+  out(s){return`Ρομπότ: 40 · ${s.n} = ${40*s.n} € · Αναμονή: 4000 : ${s.n} = ${fmt(4000/s.n)} € · Σύνολο: <b>${fmt(this.c(s.n))} €</b> την ημέρα`}}
+});
+/* ---------- Β. Το συνεργείο των μηχανισμών και Γ. Σήμερα ---------- */
+const N_=(q,ans,tol,u,hint,why,bad)=>({k:'num',q,ans,tol,u,hint,why,bad:bad||[]});
+const C_=(q,o,hint)=>({k:'ch',q,o,hint});           /* o: [κείμενο, σωστό, εξήγηση] */
+const S_=(q,test,hint,why,msg,sol)=>({k:'sim',q,test,hint,why,msg,sol});
+const O_=(q,hint)=>({k:'open',q,hint});
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const ACTS=[
+{id:'trampala',sec:'syn',lv:'D',ic:'⚖️',title:'Η τραμπάλα που ζυγίζει',b:'Παιδική χαρά',tool:'lever',set:{w1:20,d1:3,w2:30,d2:1},lock:['w1','d1','w2'],
+ intro:'Ένα παιδί 20 κιλών κάθεται 3 μέτρα από τη μέση. Από την άλλη πλευρά κάθεται ένα παιδί 30 κιλών. Πού πρέπει να καθίσει για να ισορροπήσουν;',items:[
+ S_('Μετακίνησε το δεύτερο παιδί ώσπου η τραμπάλα να ισορροπήσει.',s=>s.w1*s.d1===s.w2*s.d2,'Κοίτα τα δύο γινόμενα κάτω από το σχήμα. Τι σχέση πρέπει να έχουν;','20 · 3 = 60 και 30 · 2 = 60. Τα δύο γινόμενα είναι ίσα.',s=>s.w1*s.d1>s.w2*s.d2?'Γέρνει ακόμη αριστερά. Το βαρύτερο παιδί πρέπει να πάει πιο μακριά από τη μέση.':'Τώρα γέρνει δεξιά. Φέρ’ το λίγο πιο κοντά στη μέση.',{d2:2}),
+ N_('Ένα παιδί 40 κιλών κάθεται 1 μέτρο από τη μέση. Σε πόσα μέτρα πρέπει να καθίσει ένα παιδί 20 κιλών για να ισορροπήσουν;',2,0,'μ.','Βρες πρώτα το γινόμενο κιλά · μέτρα για το πρώτο παιδί.','40 · 1 = 40, και 40 : 20 = 2 μέτρα.',[[.5,'Το πιο ελαφρύ παιδί πρέπει να είναι πιο μακριά από το βαρύ, όχι πιο κοντά.']]),
+ C_('Θέλεις να σηκώσεις μια βαριά πέτρα με ένα ξύλο. Πού βάζεις το στήριγμα;',[['Κοντά στην πέτρα',1,'Το χέρι σου είναι μακριά από το στήριγμα, άρα φτάνει μικρότερη δύναμη.'],['Ακριβώς στη μέση',0,'Στη μέση θα χρειαστείς δύναμη ίση με το βάρος της πέτρας. Δεν κερδίζεις τίποτα.'],['Κοντά στο χέρι σου',0,'Έτσι χρειάζεσαι περισσότερη δύναμη. Θυμήσου: δύναμη επί απόσταση.']],'Θέλεις η δική σου απόσταση από το στήριγμα να είναι μεγάλη ή μικρή;')]},
+{id:'granazia',sec:'syn',lv:'D',ic:'⚙️',title:'Ο χορός των γραναζιών',b:'Ωρολογοποιείο',tool:'gears',set:{a:16,b:16,r:15},
+ intro:'Όταν δύο γρανάζια πιάνονται, κάθε δόντι του ενός σπρώχνει ένα δόντι του άλλου. Κοίτα τα να γυρίζουν (πάτησε πάνω τους για παύση) και μετά απάντησε.',items:[
+ C_('Το πρώτο γρανάζι γυρίζει όπως οι δείκτες του ρολογιού. Πώς γυρίζει το δεύτερο;',[['Όπως οι δείκτες του ρολογιού',0,'Στο σημείο που ακουμπούν, τα δόντια κινούνται μαζί προς την ίδια μεριά. Αυτό γυρίζει το δεύτερο ανάποδα.'],['Αντίθετα από τους δείκτες',1,'Κάθε γρανάζι γυρίζει ανάποδα από τον γείτονά του.'],['Δεν γυρίζει',0,'Αν πιάνονται, τα δόντια σπρώχνονται, άρα γυρίζει κι αυτό.']],'Βάλε ίσα δόντια και αργή ταχύτητα, και παρακολούθησε την άσπρη τελεία.'),
+ N_('Το πρώτο έχει 20 δόντια και το δεύτερο 10. Όταν το πρώτο κάνει 3 στροφές, πόσες κάνει το δεύτερο;',6,0,'στροφές','Πόσα δόντια περνούν συνολικά από το σημείο που ακουμπούν;','Περνούν 3 · 20 = 60 δόντια. Το δεύτερο έχει 10, άρα κάνει 60 : 10 = 6 στροφές.',[[1.5,'Το μικρό γρανάζι κάνει περισσότερες στροφές, όχι λιγότερες.']]),
+ C_('Πέντε γρανάζια στη σειρά, το ένα πιάνει το επόμενο. Το πρώτο γυρίζει όπως οι δείκτες του ρολογιού. Το πέμπτο;',[['Όπως οι δείκτες',1,'Η φορά αλλάζει κάθε φορά: 1ο, 3ο και 5ο γυρίζουν ίδια. Οι περιττές θέσεις πάνε μαζί.'],['Αντίθετα από τους δείκτες',0,'Μέτρα τις αλλαγές: από το 1ο ως το 5ο είναι τέσσερις, δηλαδή ζυγός αριθμός.']],'Γράψε στη σειρά: δεξιά, αριστερά, …')]},
+{id:'trochalies',sec:'syn',lv:'D',ic:'🪢',title:'Σήκωσε το πιάνο',b:'Μουσική σκηνή',tool:'pulley',set:{w:120,n:1,h:.5},lock:['w'],
+ intro:'Με τις τροχαλίες το βάρος μοιράζεται σε πολλά σχοινιά. Το χέρι σου κρατά μόνο το ένα. Τη δύναμη τη μετράμε σε Νιούτον (Ν).',items:[
+ S_('Το φορτίο είναι 120 Ν και εσύ μπορείς να τραβήξεις το πολύ 30 Ν. Βάλε όσα σχοινιά χρειάζονται.',s=>s.w/s.n<=30,'Μοίρασε το 120 σε ίσα μέρη, ώστε το καθένα να είναι ως 30.','Με 4 σχοινιά κρατάς το ένα τέταρτο: 120 : 4 = 30 Ν.',s=>`Με ${s.n} ${s.n===1?'σχοινί':'σχοινιά'} χρειάζεσαι ${fmt(s.w/s.n,1)} Ν. Είναι ακόμη πολλά.`,{n:4}),
+ N_('Ένα φορτίο 200 Ν κρέμεται από 5 σχοινιά. Με πόση δύναμη τραβάς;',40,0,'Ν','Τι μέρος του βάρους κρατάς εσύ;','Κρατάς το ένα πέμπτο: 200 : 5 = 40 Ν.'),
+ N_('Θέλεις να ανεβάσεις το πιάνο 2 μέτρα με 4 σχοινιά. Πόσα μέτρα σχοινί θα μαζέψεις;',8,0,'μ.','Για να ανέβει το φορτίο 2 μέτρα, κάθε ένα από τα 4 σχοινιά πρέπει να κοντύνει 2 μέτρα.','4 · 2 = 8 μέτρα. Τραβάς πιο ελαφρά, αλλά τραβάς περισσότερο.',[[.5,'Το σχοινί που μαζεύεις είναι περισσότερο από το ύψος, όχι λιγότερο.'],[2,'Τόσο ανεβαίνει το πιάνο. Κονταίνουν όμως και τα τέσσερα σχοινιά.']])]},
+{id:'kivotio',sec:'syn',lv:'G',ic:'🔩',title:'Το κιβώτιο ταχυτήτων',b:'Εργοστάσιο',tool:'gears',set:{a:20,b:20,r:60},
+ intro:'Ένας κινητήρας γυρίζει πάντα με την ίδια ταχύτητα. Το αν το ρομπότ θα είναι γρήγορο ή δυνατό το αποφασίζουν τα γρανάζια.',items:[
+ N_('Κινητήρας με γρανάζι 24 δοντιών γυρίζει 60 στροφές το λεπτό και πιάνει γρανάζι 8 δοντιών. Πόσες στροφές το λεπτό κάνει το δεύτερο;',180,0,'στρ./λεπτό','Τα δόντια που περνούν κάθε λεπτό είναι τα ίδια και για τα δύο.','60 · 24 : 8 = 180 στροφές το λεπτό.',[[20,'Αντέστρεψες τον λόγο. Το μικρό γρανάζι γυρίζει πιο γρήγορα.']]),
+ S_('Το ρομπότ σέρνει φορτίο: το δεύτερο γρανάζι πρέπει να γυρίζει ακριβώς 3 φορές πιο αργά από τον κινητήρα. Διάλεξε δόντια.',s=>s.b===3*s.a,'Πιο αργά σημαίνει περισσότερα δόντια στο δεύτερο.','Κάθε ζευγάρι με λόγο 1 : 3 κάνει, π.χ. 12 και 36.',s=>`Τώρα ο λόγος δοντιών (δεύτερο προς πρώτο) είναι ${fmt(s.b/s.a)}. Θέλουμε 3.`,{a:12,b:36}),
+ N_('Δύο ζευγάρια στη σειρά: 10 → 40 και, στον ίδιο άξονα με το 40, ένα 10 → 30. Πόσες φορές πιο αργά γυρίζει το τελευταίο από το πρώτο;',12,0,'φορές','Βρες τον λόγο κάθε ζευγαριού χωριστά.','Οι λόγοι πολλαπλασιάζονται: 4 · 3 = 12.',[[7,'Οι λόγοι δεν προστίθενται. Η δεύτερη επιβράδυνση γίνεται πάνω στην πρώτη.']]),
+ C_('Ένα γρανάζι με 15 δόντια μπαίνει ανάμεσα στο πρώτο (20) και στο τελευταίο (40). Τι αλλάζει στο τελευταίο;',[['Γυρίζει πιο αργά',0,'Ο λόγος γίνεται (20/15) · (15/40) = 20/40. Το 15 φεύγει με την απλοποίηση.'],['Γυρίζει ανάποδα από πριν, με την ίδια ταχύτητα',1,'(20/15) · (15/40) = 20/40: η ταχύτητα δεν αλλάζει, μόνο η φορά.'],['Τίποτα',0,'Η ταχύτητα μένει ίδια, αλλά η φορά αλλάζει.']],'Γράψε το γινόμενο των δύο λόγων και απλοποίησε.')]},
+{id:'geranos',sec:'syn',lv:'G',ic:'🏗️',title:'Ο γερανός και το αντίβαρο',b:'Εργοτάξιο',tool:'lever',set:{w1:15,d1:4,w2:60,d2:3},lock:['w1','d1','w2'],
+ intro:'Ο γερανός είναι μια τεράστια τραμπάλα. Από τη μία κρέμεται το φορτίο, από την άλλη ένα αντίβαρο που μετακινείται. Στο σχήμα δοκιμάζεις ένα μικρό μοντέλο.',items:[
+ S_('Στο μοντέλο, μετακίνησε το αντίβαρο των 60 κιλών ώστε να ισορροπήσει.',s=>s.w1*s.d1===s.w2*s.d2,'15 · 4 = 60 · ;','15 · 4 = 60 · 1. Τετραπλάσιο βάρος, στο ένα τέταρτο της απόστασης.',()=>'Τα δύο γινόμενα δεν είναι ακόμη ίσα.',{d2:1}),
+ N_('Στον αληθινό γερανό, φορτίο 600 κιλών κρέμεται 8 μ. από τον άξονα. Σε πόσα μέτρα μπαίνει αντίβαρο 2.400 κιλών;',2,0,'μ.','Λύσε την εξίσωση 2.400 · x = 600 · 8.','600 · 8 = 4.800 και 4.800 : 2.400 = 2 μ.'),
+ N_('Ο γερανός αντέχει ροπή ως 4.800 (κιλά · μέτρα). Πόσα κιλά το πολύ σηκώνει στα 12 μ.;',400,0,'κιλά','Το γινόμενο βάρος · απόσταση μένει 4.800.','4.800 : 12 = 400 κιλά.'),
+ C_('Σχεδιάζεις το μέγιστο φορτίο σαν συνάρτηση της απόστασης. Τι γραμμή βγαίνει;',[['Ευθεία που κατεβαίνει',0,'Στην ευθεία, κάθε μέτρο θα αφαιρούσε τα ίδια κιλά. Εδώ από τα 2 στα 4 μ. χάνεις 1.200 κιλά, από τα 10 στα 12 μόλις 80.'],['Υπερβολή, y = 4.800/x',1,'Το γινόμενο x · y είναι σταθερό: ποσά αντιστρόφως ανάλογα.'],['Παραβολή',0,'Δεν υπάρχει τετράγωνο εδώ. Σταθερό είναι το γινόμενο x · y.']],'Διπλασίασε την απόσταση. Τι παθαίνει το φορτίο;')]},
+{id:'tachytita',sec:'syn',lv:'G',ic:'💨',title:'Πόσο τρέχει το ρομπότ;',b:'Πίστα αγώνων',tool:'wheel',set:{d:6,r:60},
+ intro:'Στη συσκευασία του κινητήρα γράφει στροφές ανά λεπτό. Εσύ θέλεις εκατοστά ανά δευτερόλεπτο.',items:[
+ N_('Τροχός με διάμετρο 6 εκ. γυρίζει 100 φορές το λεπτό. Πόσα εκατοστά το δευτερόλεπτο τρέχει το ρομπότ;',10*Math.PI,.1,'εκ./δευτ.','Βρες πόσο προχωρά σε ένα λεπτό και διαίρεσε με 60.','π · 6 · 100 : 60 ≈ 31,42 εκ./δευτ.',[[600*Math.PI,'Αυτό είναι ανά λεπτό. Μένει η διαίρεση με το 60.']]),
+ S_('Ρύθμισε τροχό και στροφές ώστε η ταχύτητα να είναι από 49 ως 51 εκ./δευτ.',s=>{const v=Math.PI*s.d*s.r/60;return v>=49&&v<=51},'Χρειάζεσαι διάμετρο · στροφές ≈ 50 · 60 : π ≈ 955.','Πολλά ζευγάρια κάνουν, αρκεί το γινόμενο διάμετρος · στροφές να είναι κοντά στο 955.',s=>`Τώρα είναι ${fmt(Math.PI*s.d*s.r/60,1)} εκ./δευτ.`,{d:6,r:160}),
+ C_('Βάζεις τροχό με διπλάσια διάμετρο και κρατάς τις ίδιες στροφές. Η ταχύτητα;',[['Διπλασιάζεται',1,'Η περιφέρεια π · δ είναι ανάλογη της διαμέτρου.'],['Τετραπλασιάζεται',0,'Τετραπλασιάζεται το εμβαδόν του κύκλου. Εδώ μετρά η περιφέρεια.'],['Μένει ίδια',0,'Οι στροφές μένουν ίδιες, αλλά κάθε στροφή ξετυλίγει περισσότερο δρόμο.']],'Πόσο προχωρά σε μία στροφή ο κάθε τροχός;'),
+ N_('Το ρομπότ στρίβει επί τόπου: ο ένας τροχός μπροστά, ο άλλος πίσω. Οι τροχοί απέχουν 12 εκ. Πόσα εκατοστά κάνει ο καθένας για στροφή 90°;',3*Math.PI,.05,'εκ.','Κάθε τροχός γράφει τόξο κύκλου με διάμετρο 12 εκ.','Ένα τέταρτο κύκλου διαμέτρου 12: π · 12 : 4 ≈ 9,42 εκ.',[[6*Math.PI,'Οι τροχοί απέχουν 12 εκ. μεταξύ τους, άρα η ακτίνα του κύκλου είναι 6.']])]},
+{id:'vrachionas',sec:'syn',lv:'L',ic:'🦾',title:'Πού φτάνει ο βραχίονας;',b:'Κέντρο ανακύκλωσης',tool:'arm',set:{a:90,b:-30,L1:50,L2:40},lock:['L1','L2'],
+ intro:'Ο βραχίονας της ανακύκλωσης έχει δύο μέλη, 50 και 40 εκ. Η γωνία του ώμου θ₁ μετριέται από τον άξονα x και η γωνία του αγκώνα θ₂ από την προέκταση του πρώτου μέλους.',items:[
+ N_('Για θ₁ = 30° και θ₂ = 60°, ποιο είναι το x του άκρου;',50*Math.cos(30*D)+40*Math.cos(90*D),.1,'εκ.','x = 50 · συν(θ₁) + 40 · συν(θ₁ + θ₂).','x = 50 · συν30° + 40 · συν90° ≈ 43,30 + 0 = 43,30 εκ.',[[50*Math.cos(30*D)+20,'Το δεύτερο μέλος σχηματίζει γωνία θ₁ + θ₂ = 90° με τον άξονα x, όχι 60°.']]),
+ N_('Και το y;',65,.1,'εκ.','Το ίδιο με ημίτονα.','y = 50 · ημ30° + 40 · ημ90° = 25 + 40 = 65 εκ.'),
+ {...S_('Ένα μπουκάλι βρίσκεται στο (70, 30). Φέρε το άκρο ως 2 εκ. κοντά του.',s=>{const p=TOOLS.arm.pt(s);return Math.hypot(p[2]-70,p[3]-30)<=2},'Όσο ανοίγει ο αγκώνας, το άκρο πλησιάζει τον ώμο. Βρες πρώτα τη σωστή απόσταση με το θ₂ και μετά γύρνα όλο τον βραχίονα με το θ₁.','Υπάρχουν δύο λύσεις: ο αγκώνας μπορεί να είναι πάνω ή κάτω.',s=>{const p=TOOLS.arm.pt(s);return`Απέχεις ${fmt(Math.hypot(p[2]-70,p[3]-30),1)} εκ. από το μπουκάλι.`},{a:52,b:-65}),tgt:[70,30]},
+ N_('Ο αγκώνας και ο ώμος γυρίζουν ελεύθερα. Πόσα τετραγωνικά εκατοστά είναι το χωρίο που φτάνει το άκρο;',8000*Math.PI,60,'εκ.²','Το χωρίο είναι κυκλικός δακτύλιος. Ποια είναι η μικρότερη και ποια η μεγαλύτερη απόσταση από τον ώμο;','Δακτύλιος με ακτίνες 50 − 40 = 10 και 50 + 40 = 90: π · (90² − 10²) = 8000π ≈ 25.133 εκ.²',[[8100*Math.PI,'Ξέχασες την τρύπα στη μέση: σε απόσταση μικρότερη από 10 εκ. το άκρο δεν φτάνει.']])]},
+{id:'anapoda',sec:'syn',lv:'L',ic:'📐',title:'Από το σημείο στις γωνίες',b:'Εργαστήριο χειρουργικής ρομποτικής',tool:'arm',set:{a:30,b:60,L1:50,L2:40,tx:60,ty:30},lock:['L1','L2'],
+ intro:'Στην πράξη ξέρεις το σημείο και ψάχνεις τις γωνίες. Ο βραχίονας (50 και 40 εκ.) πρέπει να φτάσει στο (60, 30). Ο νόμος των συνημιτόνων κάνει τη δουλειά.',items:[
+ N_('Πόσο απέχει το (60, 30) από τον ώμο;',Math.sqrt(4500),.05,'εκ.','Απόσταση σημείου από την αρχή των αξόνων.','√(60² + 30²) = √4500 ≈ 67,08 εκ.'),
+ N_('Βρες το συν(θ₂) από τη σχέση ρ² = 50² + 40² + 2 · 50 · 40 · συν(θ₂).',.1,.001,'','Βάλε ρ² = 4500 και λύσε.','4500 = 4100 + 4000 · συνθ₂, άρα συνθ₂ = 0,1.',[[-.1,'Το πρόσημο: η θ₂ μετριέται από την προέκταση του πρώτου μέλους, γι’ αυτό έχει + στον τύπο.']]),
+ N_('Πόσες μοίρες είναι η θ₂ (η θετική);',Math.acos(.1)/D,.1,'°','Μπορείς να γράψεις acos(0,1) στο κουτάκι.','θ₂ = τοξσυν(0,1) ≈ 84,26°.'),
+ S_('Έλεγξε με τον βραχίονα: φέρε το άκρο ως 1,5 εκ. από το (60, 30).',s=>{const p=TOOLS.arm.pt(s);return Math.hypot(p[2]-60,p[3]-30)<=1.5},'Βάλε θ₂ = 84° και ψάξε τη θ₁. Είναι μικρή και αρνητική.','Με θ₂ ≈ 84° βγαίνει θ₁ ≈ −10°. Με θ₂ ≈ −84° βγαίνει θ₁ ≈ 63°.',s=>{const p=TOOLS.arm.pt(s);return`Απέχεις ${fmt(Math.hypot(p[2]-60,p[3]-30),1)} εκ.`},{a:-10,b:84}),
+ C_('Πόσα ζευγάρια γωνιών φτάνουν σε ένα σημείο που απέχει 90 εκ. από τον ώμο;',[['Κανένα',0,'Με τον βραχίονα τελείως τεντωμένο, 50 + 40 = 90, φτάνει ακριβώς.'],['Ένα',1,'Ο βραχίονας είναι τεντωμένος, θ₂ = 0°. Οι δύο λύσεις συμπίπτουν, όπως όταν η διακρίνουσα είναι μηδέν.'],['Δύο',0,'Δύο λύσεις υπάρχουν όταν ο αγκώνας λυγίζει. Εδώ είναι τεντωμένος.']],'Τι τιμή παίρνει το συν(θ₂) όταν ρ = 90;')]},
+{id:'dyotachytites',sec:'syn',lv:'L',ic:'↪️',title:'Στροφή με δύο ταχύτητες',b:'Σχολή οδηγών ρομπότ',tool:'turn',set:{l:15,r:15,b:12},
+ intro:'Ένα ρομπότ με δύο τροχούς δεν έχει τιμόνι. Στρίβει επειδή ο ένας τροχός τρέχει πιο γρήγορα. Αν οι τροχοί απέχουν β και έχουν ταχύτητες α (αριστερός) και δ (δεξιός), το μέσο του ρομπότ γράφει κύκλο με ακτίνα R.',items:[
+ N_('Οι δύο τροχοί γράφουν ομόκεντρους κύκλους με ακτίνες R − 6 και R + 6. Με ταχύτητες 10 και 20 εκ./δευτ., πόσο είναι το R;',18,0,'εκ.','Κάνουν τον γύρο στον ίδιο χρόνο, άρα (R + 6)/(R − 6) = 20/10.','R + 6 = 2(R − 6), άρα R = 18 εκ.'),
+ N_('Σε πόσα δευτερόλεπτα κλείνει έναν ολόκληρο κύκλο;',2*Math.PI*18/15,.05,'δευτ.','Το μέσο του ρομπότ τρέχει με τον μέσο όρο των δύο ταχυτήτων.','2π · 18 : 15 ≈ 7,54 δευτ.',[[2*Math.PI*18/20,'Διαίρεσες με την ταχύτητα του εξωτερικού τροχού. Το μέσο τρέχει με 15 εκ./δευτ.']]),
+ S_('Κράτα απόσταση τροχών 12 εκ. και βρες ταχύτητες για στροφή με ακτίνα 30 εκ.',s=>s.b===12&&s.r!==s.l&&Math.abs(Math.abs(6*(s.r+s.l)/(s.r-s.l))-30)<.5,'Πρέπει (δ + α) = 5 · (δ − α).','Π.χ. 16 και 24: 6 · 40 : 8 = 30.',s=>s.b!==12?'Βάλε ξανά την απόσταση των τροχών στα 12 εκ.':s.r===s.l?'Με ίσες ταχύτητες πάει ευθεία.':`Τώρα η ακτίνα είναι ${fmt(Math.abs(6*(s.r+s.l)/(s.r-s.l)),1)} εκ.`,{l:16,r:24}),
+ C_('Τι κάνει το ρομπότ όταν ο ένας τροχός γυρίζει με 15 και ο άλλος με −15;',[['Στρίβει επί τόπου',1,'Το άθροισμα είναι 0, άρα R = 0: το μέσο μένει ακίνητο.'],['Μένει ακίνητο',0,'Οι τροχοί γυρίζουν, αντίθετα ο ένας από τον άλλο. Κάτι κινείται.'],['Πηγαίνει πίσω',0,'Για να πάει πίσω πρέπει και οι δύο τροχοί να γυρίζουν προς τα πίσω.']],'Υπολόγισε το R με α = −15 και δ = 15.')]},
+{id:'cheri',sec:'sim',lv:'D',ic:'✋',title:'Ένα χέρι από χαρτόνι',b:'Εργαστήρι κατασκευών',build:'cheri',
+ intro:'Τα ρομποτικά χέρια λυγίζουν όπως τα δικά μας: κάτι τραβά από μέσα. Φτιάξε ένα με χαρτόνι, καλαμάκια και σπάγκο, και μετά κάνε τους υπολογισμούς του μηχανικού.',items:[
+ C_('Ποιο κομμάτι του χεριού σου παριστάνει ο σπάγκος;',[['Το κόκαλο',0,'Τα κόκαλα είναι το χαρτόνι: κρατούν το σχήμα.'],['Τον τένοντα',1,'Ο τένοντας είναι το «σκοινί» που ενώνει τον μυ με το κόκαλο και τραβά το δάχτυλο.'],['Το δέρμα',0,'Το δέρμα σκεπάζει, δεν τραβά.']],'Ακούμπησε τον καρπό σου και κούνα τα δάχτυλα. Τι νιώθεις να κινείται;'),
+ N_('Το δάχτυλο έχει 3 κλειδώσεις και η καθεμία λυγίζει 30°. Πόσες μοίρες γυρίζει συνολικά η άκρη του δαχτύλου;',90,0,'°','Κάθε κλείδωση συνεχίζει από εκεί που άφησε η προηγούμενη.','3 · 30° = 90°, μία ορθή γωνία.'),
+ N_('Για να λυγίσει 90°, τράβηξες τον σπάγκο 6 εκ. Αν οι μοίρες είναι ανάλογες με τα εκατοστά, πόσο θα τραβήξεις για 60°;',4,0,'εκ.','Πόσες μοίρες λυγίζει με 1 εκ.;','90 : 6 = 15° για κάθε εκατοστό, και 60 : 15 = 4 εκ.'),
+ O_('Τι δεν δούλεψε στην πρώτη σου κατασκευή και τι άλλαξες;','Γράψε τι δοκίμασες, τι έγινε και τι άλλαξες.')]},
+{id:'metrisi',sec:'sim',lv:'G',ic:'📏',title:'Πρόβλεψη και μέτρηση',b:'Μετρολογικό κέντρο',build:'metrisi',
+ intro:'Ζητήσαμε από ένα αληθινό ρομπότ να προχωρήσει 100 εκ., πέντε φορές. Μετρήσαμε με μέτρο: 96, 94, 95, 97 και 93 εκ. Η οθόνη λέει 100, το πάτωμα λέει άλλα.',items:[
+ N_('Ποιος είναι ο μέσος όρος των πέντε μετρήσεων;',mean([96,94,95,97,93]),0,'εκ.','Άθροισμα διά 5.','475 : 5 = 95 εκ.'),
+ C_('Το ρομπότ πέφτει σχεδόν πάντα λίγο κάτω από τα 100. Τι σφάλμα είναι αυτό;',[['Συστηματικό: διορθώνεται με ρύθμιση',1,'Κάτι το σπρώχνει πάντα προς την ίδια μεριά, π.χ. λίγο μικρότερος τροχός. Ένας συντελεστής το διορθώνει.'],['Τυχαίο: δεν διορθώνεται',0,'Το τυχαίο σφάλμα είναι η διασπορά γύρω από το 95. Το ότι ο μέσος όρος είναι 95 και όχι 100 έχει αιτία.']],'Αν έφταιγε μόνο η τύχη, θα έπεφτε πότε πάνω και πότε κάτω από το 100.'),
+ N_('Με ποιον αριθμό πρέπει να πολλαπλασιάζεις κάθε απόσταση που ζητάς, ώστε κατά μέσο όρο να βγαίνει σωστή;',100/95,.002,'','Ζητάς 100 και παίρνεις 95. Θέλεις το αντίστροφο.','100 : 95 ≈ 1,053.',[[.95,'Με 0,95 θα πήγαινε ακόμη λιγότερο.'],[1.05,'Πολύ κοντά, αλλά 95 · 1,05 = 99,75. Βρες τον ακριβή λόγο.']]),
+ N_('Πόσα εκατοστά πρέπει να ζητήσεις για να κάνει στην πραγματικότητα 150;',150*100/95,.2,'εκ.','Χρησιμοποίησε τον συντελεστή που βρήκες.','150 · 100 : 95 ≈ 157,9 εκ.'),
+ O_('Κάνε τις δικές σου πέντε μετρήσεις στον πίνακα πάνω. Τι έδειξαν;','Αν δεν έχεις ρομπότ, χρησιμοποίησε ένα παιχνίδι που κυλά ή τα βήματά σου.')]},
+{id:'microbit',sec:'sim',lv:'L',ic:'📟',title:'Το πρόγραμμα βγαίνει από την οθόνη',b:'Τεχνολογικό πάρκο',build:'microbit',
+ intro:'Κάθε πρόγραμμα που φτιάχνεις στην πόλη γίνεται κώδικας για micro:bit, από την καρτέλα «micro:bit» της αποστολής. Για να πετύχει στο πάτωμα, πρέπει πρώτα να μετρήσεις το δικό σου ρομπότ.',items:[
+ N_('Με τους κινητήρες ανοιχτούς 4 δευτ., το ρομπότ προχώρησε 120 εκ. Ποια τιμή γράφεις στο CM_PER_S;',30,0,'εκ./δευτ.','Απόσταση διά χρόνος.','120 : 4 = 30 εκ./δευτ.'),
+ N_('Για πόσα δευτερόλεπτα θα ανοίξει τους κινητήρες η εντολή forward(75);',2.5,0,'δευτ.','Χρόνος = απόσταση : ταχύτητα.','75 : 30 = 2,5 δευτ.'),
+ N_('Στροφή επί τόπου: σε 5 δευτ. έκανε 2 ολόκληρους γύρους. Πόσο είναι το DEG_PER_S;',144,0,'°/δευτ.','Πόσες μοίρες είναι δύο γύροι;','720° : 5 = 144° το δευτερόλεπτο.'),
+ N_('Ο αισθητήρας υπερήχων μετρά πόσο κάνει ο ήχος να πάει και να γυρίσει: 1160 μικροδευτερόλεπτα. Ο ήχος τρέχει 0,0343 εκ. ανά μικροδευτερόλεπτο. Πόσο απέχει το εμπόδιο;',.0343*1160/2,.1,'εκ.','Στον χρόνο αυτό ο ήχος έκανε τη διαδρομή δύο φορές.','0,0343 · 1160 : 2 ≈ 19,9 εκ.',[[.0343*1160,'Αυτή είναι η διαδρομή πήγαινε-έλα. Το εμπόδιο είναι στο μισό.']])]},
+{id:'aftonomo',sec:'sim',lv:'L',ic:'🚗',title:'Πόσο θέλει για να σταματήσει;',b:'Κέντρο αυτόνομων οχημάτων',tool:'stop',set:{v:30,t:1,a:7},
+ intro:'Ένα παιδί πετάγεται στον δρόμο. Ώσπου να πατήσει φρένο ο οδηγός, το αυτοκίνητο τρέχει με την ίδια ταχύτητα. Μετά φρενάρει. Ένα αυτόνομο όχημα αντιδρά πιο γρήγορα, αλλά η φυσική του φρένου είναι ίδια. Στεγνός δρόμος: επιβράδυνση 7 μ/δ².',items:[
+ N_('Στα 50 χλμ/ώρα, πόσα μέτρα διανύει σε 1 δευτερόλεπτο αντίδρασης;',50/3.6,.05,'μ.','Μετάτρεψε τα χλμ/ώρα σε μ/δευτ.: διαίρεσε με 3,6.','50 : 3,6 ≈ 13,89 μ.'),
+ N_('Πόσα μέτρα κρατά μόνο το φρενάρισμα; (υ² / 2α)',(50/3.6)**2/14,.06,'μ.','Βάλε την ταχύτητα σε μ/δευτ. και α = 7.','13,89² : 14 ≈ 13,78 μ.',[[2500/14,'Η ταχύτητα πρέπει να είναι σε μ/δευτ., όχι σε χλμ/ώρα.']]),
+ C_('Η ταχύτητα διπλασιάζεται, από 50 σε 100. Το φρενάρισμα;',[['Διπλασιάζεται',0,'Διπλασιάζεται η απόσταση αντίδρασης. Στο φρενάρισμα η ταχύτητα είναι στο τετράγωνο.'],['Τετραπλασιάζεται',1,'(2υ)² = 4υ². Γι’ αυτό λίγα χιλιόμετρα παραπάνω κοστίζουν πολλά μέτρα.'],['Αυξάνεται κατά 50 μ.',0,'Κοίτα τον τύπο: η σχέση είναι τετραγωνική.']],'Μέσα στον τύπο υπάρχει υ².'),
+ {...S_('Το εμπόδιο (μαύρη γραμμή) είναι στα 40 μ. Με αντίδραση 1 δευτ. και α = 7, ποια είναι η μεγαλύτερη ακέραιη ταχύτητα που σταματά εγκαίρως;',s=>s.t===1&&s.a===7&&s.v===63,'Λύσε υ + υ²/14 = 40 και μετάτρεψε σε χλμ/ώρα.','υ² + 14υ − 560 = 0 δίνει υ ≈ 17,68 μ/δευτ. ≈ 63,6 χλμ/ώρα. Η μεγαλύτερη ακέραιη τιμή είναι 63.',s=>{if(s.t!==1||s.a!==7)return'Κράτα αντίδραση 1 δευτ. και επιβράδυνση 7.';const[a,b]=TOOLS.stop.c(s);return a+b>40?`Σταματά στα ${fmt(a+b,1)} μ.: δεν προλαβαίνει.`:`Σταματά στα ${fmt(a+b,1)} μ. Υπάρχει και μεγαλύτερη ταχύτητα που προλαβαίνει.`},{v:63}),ox:40},
+ O_('Το αυτόνομο όχημα αντιδρά σε 0,2 δευτ. Φτάνει αυτό για να το πούμε πιο ασφαλές; Τι άλλο θα ήθελες να ξέρεις;','Υπολόγισε τη διαφορά στα 50 χλμ/ώρα και σκέψου τι γίνεται αν ο αισθητήρας δεν δει το παιδί.')]},
+{id:'aisthitires',sec:'sim',lv:'L',ic:'📡',title:'Πόσο να εμπιστευτείς έναν αισθητήρα;',b:'Πύργος ελέγχου',
+ intro:'Ένα ρομπότ παράδοσης βγάζει 10.000 εικόνες τη μέρα. Στις 2 από τις 100 υπάρχει στ’ αλήθεια εμπόδιο. Όταν υπάρχει, ο αισθητήρας χτυπά συναγερμό στο 95% των περιπτώσεων. Όταν δεν υπάρχει, χτυπά κατά λάθος στο 3%.',items:[
+ N_('Πόσοι από τους συναγερμούς της ημέρας είναι σωστοί (υπήρχε εμπόδιο);',190,0,'συναγερμοί','Οι εικόνες με εμπόδιο είναι 200.','95% των 200 = 190.'),
+ N_('Πόσοι είναι λάθος συναγερμοί;',294,0,'συναγερμοί','Οι εικόνες χωρίς εμπόδιο είναι 9.800.','3% των 9.800 = 294.',[[300,'Το 3% υπολογίζεται στις εικόνες χωρίς εμπόδιο, που είναι 9.800 και όχι 10.000.']]),
+ N_('Χτυπά συναγερμός. Πόσο τοις εκατό είναι η πιθανότητα να υπάρχει εμπόδιο;',19000/484,.1,'%','Σωστοί συναγερμοί προς όλους τους συναγερμούς.','190 : (190 + 294) ≈ 39,3%. Οι περισσότεροι συναγερμοί είναι λάθος, επειδή τα εμπόδια είναι σπάνια.',[[95,'Το 95% απαντά στην ανάποδη ερώτηση: αν υπάρχει εμπόδιο, χτυπά;']]),
+ N_('Βάζουμε δεύτερο, ανεξάρτητο αισθητήρα με τα ίδια ποσοστά. Αν χτυπήσουν και οι δύο, πόσο τοις εκατό είναι η πιθανότητα να υπάρχει εμπόδιο;',100*.02*.9025/(.02*.9025+.98*.0009),.1,'%','Με εμπόδιο χτυπούν και οι δύο με πιθανότητα 0,95². Χωρίς εμπόδιο, 0,03².','0,02 · 0,9025 : (0,02 · 0,9025 + 0,98 · 0,0009) ≈ 95,3%.'),
+ C_('Πότε παύει να ισχύει ο τελευταίος υπολογισμός;',[['Όταν τα εμπόδια είναι πολλά',0,'Τότε αλλάζει το 0,02, αλλά ο υπολογισμός γίνεται με τον ίδιο τρόπο.'],['Όταν η ομίχλη ξεγελά και τους δύο μαζί',1,'Τότε τα λάθη τους δεν είναι ανεξάρτητα και δεν επιτρέπεται να πολλαπλασιάσουμε τις πιθανότητες.'],['Όταν οι εικόνες είναι λιγότερες από 10.000',0,'Το πλήθος των εικόνων δεν αλλάζει τις πιθανότητες.']],'Ποια υπόθεση κάναμε όταν γράψαμε 0,03 · 0,03;')]}
+];
+/* ---------- δεύτερος κύκλος: συνεργείο και σήμερα ---------- */
+const A2=[
+{id:'rampa',sec:'syn',lv:'D',ic:'🛹',title:'Η ράμπα του φορτηγού',b:'Μεταφορική',tool:'incline',set:{w:200,h:1,l:2},lock:['w','h'],
+ intro:'Ένα κιβώτιο με βάρος 200 Ν πρέπει να ανέβει 1 μέτρο, στην καρότσα του φορτηγού. Αν το σηκώσεις ίσια πάνω, θέλεις 200 Ν. Με ράμπα θέλεις λιγότερα.',items:[
+ S_('Μπορείς να σπρώξεις το πολύ με 50 Ν. Μάκρυνε τη ράμπα όσο χρειάζεται.',s=>s.w*s.h/s.l<=50+1e-9,'Πόσες φορές χωρά το 50 στο 200;','Με ράμπα 4 μέτρων: 200 · 1 : 4 = 50 Ν.',s=>`Τώρα χρειάζονται ${fmt(s.w*s.h/s.l,1)} Ν. Είναι ακόμη πολλά.`,{l:4}),
+ N_('Άλλο κιβώτιο έχει βάρος 300 Ν. Με πόση δύναμη ανεβαίνει 1 μέτρο σε ράμπα 3 μέτρων;',100,0,'Ν','Η ράμπα είναι 3 φορές πιο μακριά από το ύψος.','300 : 3 = 100 Ν.'),
+ C_('Τι πληρώνεις για την πιο μικρή δύναμη;',[['Τίποτα, η ράμπα είναι δώρο',0,'Κοίτα πόσο δρόμο κάνει το κιβώτιο πάνω στη ράμπα.'],['Σπρώχνεις σε μεγαλύτερη απόσταση',1,'Η δύναμη επί τον δρόμο μένει 200, όσο κι αν μακρύνεις τη ράμπα.'],['Το κιβώτιο γίνεται πιο βαρύ',0,'Το βάρος μένει 200 Ν.']],'Πολλαπλασίασε δύναμη επί μήκος για δύο διαφορετικές ράμπες.')]},
+{id:'podilato',sec:'syn',lv:'D',ic:'🚲',title:'Οι ταχύτητες του ποδηλάτου',b:'Ποδηλατάδικο',tool:'gears',set:{a:16,b:16,r:15},
+ intro:'Στο ποδήλατο η αλυσίδα ενώνει δύο γρανάζια: ένα στο πετάλι και ένα στον πίσω τροχό. Με την αλυσίδα γυρίζουν και τα δύο προς την ίδια μεριά, αλλά οι στροφές μετριούνται όπως στα γρανάζια που ακουμπούν.',items:[
+ N_('Μπροστά 36 δόντια, πίσω 12. Πόσες στροφές κάνει ο πίσω τροχός σε κάθε πεταλιά;',3,0,'στροφές','Πόσες φορές χωρά το 12 στο 36;','36 : 12 = 3 στροφές.'),
+ N_('Ο τροχός προχωρά 2 μέτρα σε κάθε στροφή του. Πόσα μέτρα πας με 10 πεταλιές;',60,0,'μ.','Βρες πρώτα πόσα μέτρα πας με μία πεταλιά.','Μία πεταλιά: 3 · 2 = 6 μ. Δέκα πεταλιές: 60 μ.',[[20,'Τόσο θα πήγαινες αν κάθε πεταλιά έκανε μία στροφή του τροχού. Εδώ κάνει τρεις.']]),
+ C_('Ανηφόρα! Ποιο γρανάζι βάζεις πίσω για να πατάς πιο ελαφρά;',[['Αυτό με τα λίγα δόντια',0,'Με λίγα δόντια πίσω, ο τροχός γυρίζει πολλές φορές και η πεταλιά βαραίνει.'],['Αυτό με τα πολλά δόντια',1,'Ο τροχός κάνει λιγότερες στροφές ανά πεταλιά. Πας πιο αργά, αλλά πατάς πιο ελαφρά.'],['Δεν έχει σημασία',0,'Δοκίμασε στο σχήμα 36 με 12 και 36 με 36. Τι αλλάζει στη δύναμη;']],'Θυμήσου τη ράμπα: λιγότερη δύναμη σημαίνει περισσότερη διαδρομή για τα πόδια σου.')]},
+{id:'syringes',sec:'syn',lv:'D',ic:'💉',title:'Σύριγγες που σπρώχνουν',b:'Υδραγωγείο',tool:'hyd',set:{a:2,b:6,x:0,f:5},lock:['a','b','f'],
+ intro:'Δύο σύριγγες χωρίς βελόνα ενώνονται με σωληνάκι γεμάτο νερό. Σπρώχνεις τη μία, κουνιέται η άλλη. Έτσι δουλεύουν οι μπουλντόζες. Η μικρή έχει εμβαδόν 2 εκ.² και η μεγάλη 6 εκ.².',items:[
+ S_('Σπρώξε τη μικρή ώσπου η μεγάλη να ανέβει ακριβώς 2 εκ.',s=>Math.abs(s.a*s.x/s.b-2)<1e-6,'Το νερό που φεύγει από τη μία μπαίνει στην άλλη. Πόσα κυβικά εκατοστά χρειάζεται η μεγάλη;','6 · 2 = 12 κυβικά εκατοστά, άρα η μικρή κατεβαίνει 12 : 2 = 6 εκ.',s=>`Η μεγάλη ανέβηκε ${fmt(s.a*s.x/s.b)} εκ.`,{x:6}),
+ N_('Αν σπρώξεις τη μικρή 3 εκ., πόσα κυβικά εκατοστά νερό μετακινούνται;',6,0,'εκ.³','Εμβαδόν επί ύψος.','2 · 3 = 6 εκ.³'),
+ N_('Σπρώχνεις τη μικρή με 5 Ν. Η μεγάλη έχει τριπλάσιο εμβαδόν και σπρώχνει με τριπλάσια δύναμη. Με πόση;',15,0,'Ν','Τρεις φορές το 5.','3 · 5 = 15 Ν. Κερδίζεις δύναμη, χάνεις δρόμο.')]},
+{id:'amea',sec:'syn',lv:'G',ic:'♿',title:'Μια ράμπα για όλους',b:'Σχολείο',tool:'incline',set:{w:400,h:.4,l:2},lock:['h'],
+ intro:'Η είσοδος του σχολείου είναι 40 εκ. ψηλότερα από την αυλή. Θέλουμε ράμπα με κλίση 8%, δηλαδή 8 εκ. ύψος για κάθε 100 εκ. οριζόντια. Τα όρια για μια αληθινή ράμπα τα δίνουν οι κανονισμοί της χώρας· εδώ το 8% είναι δεδομένο της άσκησης.',items:[
+ N_('Πόσα μέτρα οριζόντια χρειάζεται η ράμπα;',5,0,'μ.','Λύσε το 0,40 : x = 8 : 100.','0,40 : 0,08 = 5 μ.'),
+ N_('Πόσα μέτρα είναι το κεκλιμένο μέρος της;',Math.sqrt(25.16),.006,'μ.','Πυθαγόρειο με κάθετες 5 και 0,40.','√(5² + 0,4²) = √25,16 ≈ 5,016 μ. Μόλις ενάμισι εκατοστό παραπάνω από την οριζόντια απόσταση.'),
+ N_('Πόσες μοίρες είναι η γωνία της;',Math.atan(.08)/D,.06,'°','Η εφαπτομένη της γωνίας είναι 0,08. Στο κουτάκι γράφεις atan(0,08).','εφθ = 0,08, άρα θ ≈ 4,57°.',[[8,'8% δεν σημαίνει 8 μοίρες. Το ποσοστό είναι η εφαπτομένη.']]),
+ C_('Κλίση 100% σημαίνει γωνία:',[['90°',0,'Στις 90° η οριζόντια απόσταση είναι 0 και η κλίση δεν ορίζεται.'],['45°',1,'100% σημαίνει ίσο ύψος και ίση οριζόντια απόσταση: ισοσκελές ορθογώνιο τρίγωνο.'],['100°',0,'Το ποσοστό συγκρίνει ύψος με οριζόντια απόσταση, δεν μετρά μοίρες.']],'Σχεδίασε 100 εκ. οριζόντια και 100 εκ. ύψος.')]},
+{id:'emvolo',sec:'syn',lv:'G',ic:'🚂',title:'Από τον κύκλο στην ευθεία',b:'Σιδηροδρομικός σταθμός',tool:'crank',set:{r:3,L:12,n:20},
+ intro:'Ο στρόφαλος γυρίζει, το έμβολο πηγαινοέρχεται. Έτσι ένα ρομπότ με απλό κινητήρα σπρώχνει, πριονίζει ή περπατά.',items:[
+ N_('Στρόφαλος με ακτίνα 4 εκ. Πόσα εκατοστά είναι όλη η διαδρομή του εμβόλου από άκρη σε άκρη;',8,0,'εκ.','Κοίτα πού βρίσκεται το έμβολο όταν ο στρόφαλος είναι τέρμα δεξιά και πού όταν είναι τέρμα αριστερά.','Όση η διάμετρος του στροφάλου: 2 · 4 = 8 εκ.',[[4,'Τόση είναι η ακτίνα. Το έμβολο κινείται και προς τις δύο μεριές.']]),
+ S_('Θέλουμε έμβολο με διαδρομή 10 εκ. Ρύθμισε τον στρόφαλο.',s=>s.r===5,'Η διαδρομή είναι διπλάσια από την ακτίνα.','Ακτίνα 5 εκ. Το μήκος του διωστήρα δεν αλλάζει τη διαδρομή.',s=>`Τώρα η διαδρομή είναι ${fmt(2*s.r)} εκ.`,{r:5}),
+ N_('Στρόφαλος 6 εκ., διωστήρας 10 εκ. Όταν ο στρόφαλος είναι κάθετος στην ευθεία του εμβόλου, πόσο απέχει το έμβολο από το κέντρο;',8,0,'εκ.','Σχηματίζεται ορθογώνιο τρίγωνο. Ποια είναι η υποτείνουσα;','√(10² − 6²) = √64 = 8 εκ.',[[Math.sqrt(136),'Ο διωστήρας είναι η υποτείνουσα, άρα αφαιρούμε τετράγωνα.'],[10,'Αυτό είναι το μέσο της διαδρομής. Στις 90° το έμβολο δεν βρίσκεται ακριβώς εκεί.']])]},
+{id:'imantas',sec:'syn',lv:'G',ic:'🔗',title:'Πόσος ιμάντας χρειάζεται;',b:'Αποθήκες',tool:'belt',set:{r:3,d:25,n:20},
+ intro:'Οι ερπύστριες και οι μεταφορικές ταινίες είναι ένας ιμάντας γύρω από δύο ίσους τροχούς. Πριν τον κόψεις, υπολόγισε το μήκος του.',items:[
+ N_('Δύο τροχοί με ακτίνα 5 εκ. έχουν τα κέντρα τους σε απόσταση 30 εκ. Πόσα εκατοστά είναι ο ιμάντας;',60+10*Math.PI,.1,'εκ.','Χώρισέ τον σε δύο ευθύγραμμα κομμάτια και δύο ημικύκλια.','2 · 30 + 2π · 5 ≈ 60 + 31,42 = 91,42 εκ.',[[60+20*Math.PI,'Τα δύο ημικύκλια μαζί κάνουν έναν κύκλο, όχι δύο.'],[60,'Λείπουν τα κομμάτια που αγκαλιάζουν τους τροχούς.']]),
+ S_('Έχουμε έτοιμο ιμάντα 100 εκ. και τροχούς με ακτίνα 5 εκ. Βρες απόσταση κέντρων που τον τεντώνει, με ανοχή μισού εκατοστού.',s=>s.r===5&&Math.abs(2*s.d+10*Math.PI-100)<=.5,'Λύσε το 2x + 10π = 100.','x = (100 − 10π) : 2 ≈ 34,3 εκ. Στον ρυθμιστή, το 34,5.',s=>s.r!==5?'Βάλε πρώτα ακτίνα 5 εκ.':`Τώρα ο ιμάντας βγαίνει ${fmt(2*s.d+10*Math.PI,1)} εκ.`,{r:5,d:34.5}),
+ C_('Μια άσπρη βούλα πάνω στον ιμάντα των 91,42 εκ. κάνει τον γύρο. Πόσες φορές γύρισε ο κάθε τροχός;',[['Μία',0,'Σε μία στροφή ο τροχός τραβά μόνο 31,42 εκ. ιμάντα.'],['Περίπου τρεις',1,'91,42 : 31,42 ≈ 2,9 στροφές.'],['Έξι',0,'Διαίρεσε το μήκος του ιμάντα με την περιφέρεια ενός τροχού.']],'Πόσος ιμάντας περνά σε μία στροφή του τροχού;')]},
+{id:'anatropi',sec:'syn',lv:'L',ic:'🏔️',title:'Πότε αναποδογυρίζει;',b:'Ορειβατικό καταφύγιο',tool:'tip',set:{b:12,h:15,a:0},
+ intro:'Ένα ρομπότ διάσωσης περνά από πλαγιά, με τους τροχούς του στο πλάι. Στέκεται όσο η κατακόρυφος από το κέντρο βάρους του πέφτει ανάμεσα στους τροχούς.',items:[
+ N_('Η μπαταρία ζυγίζει 600 γρ. και είναι στα 2 εκ. ύψος. Το υπόλοιπο ρομπότ ζυγίζει 400 γρ. με κέντρο βάρους στα 12 εκ. Σε τι ύψος είναι το κοινό κέντρο βάρους;',6,0,'εκ.','Σταθμικός μέσος: κάθε ύψος μετρά όσο το βάρος του.','(600 · 2 + 400 · 12) : 1000 = 6 εκ.',[[7,'Αυτός είναι ο απλός μέσος όρος. Η μπαταρία είναι βαρύτερη και τραβά το κέντρο βάρους προς τα κάτω.']]),
+ N_('Απόσταση τροχών 12 εκ., κέντρο βάρους στα 6 εκ. Σε πόσες μοίρες πλάγιας κλίσης ανατρέπεται;',45,.01,'°','Στο όριο: εφθ = (μισή απόσταση τροχών) : (ύψος).','εφθ = 6 : 6 = 1, άρα θ = 45°.',[[Math.atan(2)/D,'Από το κέντρο ως τον τροχό είναι η μισή απόσταση, 6 εκ.']]),
+ S_('Το κέντρο βάρους έμεινε στα 15 εκ. και η πλαγιά έχει κλίση 30°. Βρες τη μικρότερη ακέραιη απόσταση τροχών που κρατά το ρομπότ όρθιο.',s=>s.h===15&&s.a===30&&s.b===18,'Χρειάζεται β : 2 > 15 · εφ30°.','β > 30 · εφ30° ≈ 17,32, άρα 18 εκ.',s=>s.h!==15||s.a!==30?'Βάλε ύψος 15 εκ. και κλίση 30°.':s.b<18?'Ανατρέπεται. Θέλει πιο ανοιχτούς τροχούς.':'Στέκεται, αλλά υπάρχει και μικρότερη απόσταση που αρκεί.',{b:18,h:15,a:30}),
+ C_('Διπλασιάζεις και την απόσταση των τροχών και το ύψος του κέντρου βάρους. Η οριακή γωνία;',[['Διπλασιάζεται',0,'Η εφαπτομένη εξαρτάται από τον λόγο των δύο μηκών.'],['Μένει ίδια',1,'Ο λόγος (β/2) : h δεν αλλάζει. Όμοια σχήματα, ίδιες γωνίες.'],['Μικραίνει',0,'Θα μίκραινε αν μεγάλωνε μόνο το ύψος.']],'Γράψε τον τύπο της εφαπτομένης με 2β και 2h.')]},
+{id:'trivi',sec:'syn',lv:'L',ic:'⛰️',title:'Ανηφόρα με τριβή',b:'Ορυχείο',tool:'incline',set:{w:300,h:1.6,l:5},
+ intro:'Στην ανηφόρα το ρομπότ νικά δύο πράγματα: τη συνιστώσα του βάρους κατά μήκος της πλαγιάς, B · ημθ, και την τριβή, μ · Β · συνθ. Το εργαλείο δείχνει μόνο το πρώτο.',items:[
+ N_('Ρομπότ με βάρος 500 Ν σε κλίση 30°. Πόση είναι η συνιστώσα του βάρους κατά μήκος της πλαγιάς;',250,.01,'Ν','ημ30° = 1/2.','500 · ημ30° = 250 Ν.',[[500*Math.cos(30*D),'Αυτή είναι η κάθετη στην πλαγιά συνιστώσα, με το συνημίτονο.']]),
+ N_('Με συντελεστή τριβής μ = 0,2, πόση δύναμη χρειάζεται για να σύρουμε προς τα πάνω το ίδιο φορτίο με σταθερή ταχύτητα;',500*(.5+.2*Math.cos(30*D)),.6,'Ν','Πρόσθεσε στα 250 την τριβή: 0,2 · 500 · συν30°.','250 + 0,2 · 500 · 0,866 ≈ 336,6 Ν.',[[350,'Στην πλαγιά η τριβή λογαριάζεται με το Β · συνθ, όχι με ολόκληρο το βάρος.']]),
+ N_('Αφήνουμε το φορτίο ελεύθερο. Από ποια γωνία και πάνω αρχίζει να γλιστρά, αν ο συντελεστής είναι 0,2;',Math.atan(.2)/D,.06,'°','Στο όριο Β · ημθ = μ · Β · συνθ.','εφθ = 0,2, άρα θ ≈ 11,31°. Το βάρος απλοποιείται.'),
+ S_('Στο εργαλείο, βρες ράμπα με μήκος 5 μ. που έχει κλίση ανάμεσα σε 11° και 12°.',s=>{const a=Math.asin(Math.min(1,s.h/s.l))/D;return s.l===5&&a>=11&&a<=12},'Ύψος = 5 · ημθ.','5 · ημ11,5° ≈ 1 μ.',s=>s.l!==5?'Κράτα το μήκος στα 5 μ.':`Τώρα η γωνία είναι ${fmt(Math.asin(Math.min(1,s.h/s.l))/D,1)}°.`,{h:1})]},
+{id:'vimatismos',sec:'syn',lv:'L',ic:'🦿',title:'Το ρομπότ που περπατά',b:'Σχολή χορού',tool:'wave',set:{A:20,T:2,f:0},
+ intro:'Οι κινητήρες των ποδιών παίρνουν γωνία που αλλάζει με ημίτονο: γωνία(t) = Α · ημ(360° · t/T + φ). Το πλάτος δίνει μεγάλο ή μικρό βήμα, η περίοδος τον ρυθμό, η φάση τον συγχρονισμό.',items:[
+ S_('Τώρα τα δύο πόδια πάνε μαζί και το ρομπότ πέφτει. Βρες διαφορά φάσης ώστε κάθε στιγμή να έχουν αντίθετες γωνίες.',s=>s.f===180,'Για ποια φ ισχύει ημ(ω + φ) = −ημω για κάθε ω;','ημ(ω + 180°) = −ημω.',s=>s.f===0||s.f===360?'Τα πόδια κινούνται ακόμη μαζί.':'Οι δύο καμπύλες δεν είναι ακόμη συμμετρικές ως προς τον οριζόντιο άξονα.',{f:180}),
+ N_('Με Α = 20° και Τ = 2 δευτ., ποια είναι η γωνία του πρώτου ποδιού τη στιγμή t = 0,25;',20*Math.sin(45*D),.06,'°','360° · 0,25 : 2 = 45°.','20 · ημ45° ≈ 14,14°.'),
+ N_('Κάθε περίοδος είναι δύο βήματα των 12 εκ. Με Τ = 0,8 δευτ., πόσα εκατοστά το δευτερόλεπτο προχωρά;',30,0,'εκ./δευτ.','Πόσα εκατοστά σε μία περίοδο;','24 : 0,8 = 30 εκ./δευτ.',[[15,'Σε μία περίοδο γίνονται δύο βήματα.']]),
+ C_('Πότε κινείται πιο γρήγορα το πόδι;',[['Στα άκρα της κίνησης',0,'Στα άκρα σταματά για μια στιγμή, γιατί αλλάζει φορά. Η εφαπτομένη της καμπύλης είναι οριζόντια.'],['Όταν περνά από τη μέση',1,'Εκεί η καμπύλη έχει τη μεγαλύτερη κλίση. Η παράγωγος του ημιτόνου είναι το συνημίτονο, με μέγιστο στο 0.'],['Παντού το ίδιο',0,'Τότε η γραφική παράσταση θα ήταν τεθλασμένη με ίσες κλίσεις.']],'Κοίτα πού είναι πιο απότομη η καμπύλη.')]},
+{id:'led',sec:'sim',lv:'D',ic:'😀',title:'Το πρόσωπο του ρομπότ',b:'Θέατρο',build:'led',
+ intro:'Το micro:bit έχει οθόνη με 5 σειρές από 5 λαμπάκια. Με αυτά το ρομπότ χαμογελά, δείχνει βελάκια ή γράμματα. Σχεδίασε πάνω στο πλέγμα και μετά απάντησε.',items:[
+ N_('Πόσα λαμπάκια έχει όλη η οθόνη;',25,0,'','Σειρές επί στήλες.','5 · 5 = 25.'),
+ N_('Μια καρδιά ανάβει 16 λαμπάκια. Πόσα μένουν σβηστά;',9,0,'','Αφαίρεσε από το σύνολο.','25 − 16 = 9.'),
+ N_('Ένα σχέδιο ανάβει 10 από τα 25. Τι ποσοστό είναι;',40,0,'%','Κάνε το κλάσμα 10/25 εκατοστά.','10/25 = 40/100 = 40%.',[[10,'10 είναι τα λαμπάκια. Πόσα θα ήταν αν η οθόνη είχε 100;']]),
+ C_('Ένα σχέδιο είναι συμμετρικό ως προς τη μεσαία στήλη. Στις δύο αριστερές στήλες ανάβουν 6 λαμπάκια και στη μεσαία 3. Πόσα ανάβουν συνολικά;',[['9',0,'Λείπουν τα συμμετρικά τους, στις δύο δεξιές στήλες.'],['15',1,'6 αριστερά, 6 δεξιά και 3 στη μέση.'],['18',0,'Η μεσαία στήλη είναι ο άξονας: μετρά μία φορά.']],'Ό,τι ανάβει αριστερά, ανάβει και δεξιά.')]},
+{id:'bataria',sec:'sim',lv:'G',ic:'🔋',title:'Πόσο αντέχει η μπαταρία;',b:'Σταθμός ενέργειας',
+ intro:'Η μπαταρία του ρομπότ γράφει 2.000 mAh: δίνει 2.000 mA για μία ώρα, ή 1.000 για δύο. Οι δύο κινητήρες τραβούν 220 mA ο καθένας και τα ηλεκτρονικά 60 mA.',items:[
+ N_('Πόσα mA τραβά συνολικά το ρομπότ όταν κινείται;',500,0,'mA','Οι κινητήρες είναι δύο.','2 · 220 + 60 = 500 mA.',[[280,'Μέτρησες τον έναν κινητήρα.']]),
+ N_('Πόσες ώρες κινείται με γεμάτη μπαταρία;',4,0,'ώρες','Χωρητικότητα διά ρεύμα.','2.000 : 500 = 4 ώρες.'),
+ N_('Με ταχύτητα 0,3 μ./δευτ., πόσα χιλιόμετρα κάνει σε 4 ώρες;',4.32,.01,'χλμ','4 ώρες είναι 14.400 δευτερόλεπτα.','0,3 · 14.400 = 4.320 μ. = 4,32 χλμ.',[[4320,'Αυτό είναι σε μέτρα.'],[1.2,'Η ταχύτητα είναι ανά δευτερόλεπτο, όχι ανά ώρα.']]),
+ C_('Το ρομπότ περνά τη μισή ώρα ακίνητο, και τότε τραβά μόνο 60 mA. Πόσο αντέχει περίπου;',[['Διπλάσιο, 8 ώρες',0,'Θα ήταν 8 αν σταματημένο δεν τραβούσε τίποτα.'],['Περίπου 7 ώρες',1,'Μέσο ρεύμα (500 + 60) : 2 = 280 mA, και 2.000 : 280 ≈ 7,1 ώρες.'],['Πάλι 4 ώρες',0,'Όταν σταματά, οι κινητήρες δεν τραβούν ρεύμα.']],'Βρες πρώτα το μέσο ρεύμα.'),
+ O_('Πώς θα σχεδίαζες τη μέρα ενός ρομπότ παράδοσης, ώστε να μη μείνει ποτέ στον δρόμο;','Σκέψου πόσες παραδόσεις, πόσο δρόμο και πότε φορτίζει. Βάλε ένα περιθώριο και εξήγησέ το.')]},
+{id:'mathisi',sec:'sim',lv:'L',ic:'🍊',title:'Το ρομπότ μαθαίνει από παραδείγματα',b:'Λαχαναγορά',tool:'thr',set:{k:120},
+ intro:'Στη λαχαναγορά ένα ρομπότ χωρίζει μήλα από πορτοκάλια, και ξέρει μόνο το βάρος τους. Του δώσαμε 20 φρούτα με τη σωστή ετικέτα. Μηχανική μάθηση εδώ σημαίνει: βρες το κατώφλι που κάνει τα λιγότερα λάθη.',items:[
+ N_('Με κατώφλι 120 γρ., πόσα από τα 20 φρούτα ταξινομεί σωστά;',20-8,0,'φρούτα','Τα λάθη έχουν μαύρο περίγραμμα.','Όλα τα πορτοκάλια είναι σωστά, αλλά 8 μήλα ζυγίζουν πάνω από 120 γρ.: 20 − 8 = 12.'),
+ S_('Μετακίνησε το κατώφλι ώσπου τα λάθη να γίνουν όσο λιγότερα γίνεται.',s=>TOOLS.thr.err(s.k)===Math.min(...Array.from({length:101},(_,i)=>TOOLS.thr.err(100+i))),'Δοκίμασε την περιοχή όπου μπλέκονται τα δύο χρώματα.','Το ελάχιστο είναι 4 λάθη. Με μόνο το βάρος δεν γίνεται καλύτερα.',s=>`Τώρα κάνει ${TOOLS.thr.err(s.k)} λάθη. Υπάρχει και καλύτερο κατώφλι.`,{k:146}),
+ N_('Με αυτό το κατώφλι πιάνει 16 στα 20. Αν τα λάθη του μείνουν στο ίδιο ποσοστό, πόσα λάθη περιμένουμε στα 500 φρούτα της ημέρας;',100,0,'λάθη','Λάθη στα 20: τέσσερα.','4/20 = 20%, και 20% των 500 = 100.'),
+ C_('Κάποιος προτείνει έναν περίπλοκο κανόνα που πετυχαίνει και τα 20. Σε καινούρια φρούτα;',[['Θα πετυχαίνει πάντα',0,'Τα 20 φρούτα τα έχει δει. Τα καινούρια όχι.'],['Μπορεί να τα πάει χειρότερα από τον απλό',1,'Ίσως έμαθε απέξω τις ιδιοτροπίες των 20. Αυτό λέγεται υπερπροσαρμογή. Γι’ αυτό δοκιμάζουμε σε φρούτα που δεν είδε.'],['Θα κάνει ακριβώς 4 λάθη',0,'Τα 4 λάθη αφορούν τον απλό κανόνα και τα πρώτα 20 φρούτα.']],'Μαθαίνω απέξω τις λύσεις ή μαθαίνω να λύνω;')]},
+{id:'drone',sec:'sim',lv:'L',ic:'🛸',title:'Το drone στον χώρο',b:'Αεροδρόμιο',
+ intro:'Ένα drone απογειώνεται από το (0, 0, 0) και πρέπει να φτάσει στο σημείο (30, 40, 120). Όλα σε μέτρα· η τρίτη συντεταγμένη είναι το ύψος.',items:[
+ N_('Πόσο απέχει ο στόχος από την απογείωση, σε ευθεία;',130,.01,'μ.','Πυθαγόρειο δύο φορές: πρώτα στο έδαφος, μετά με το ύψος.','√(30² + 40² + 120²) = √16900 = 130 μ.',[[190,'Πρόσθεσες τις συντεταγμένες. Η ευθεία είναι πιο σύντομη.']]),
+ N_('Πόσες μοίρες πάνω από τον ορίζοντα πετά;',Math.atan(120/50)/D,.06,'°','Στο έδαφος η απόσταση είναι 50 μ.','εφθ = 120/50, άρα θ ≈ 67,38°.'),
+ N_('Πετά με 10 μ./δευτ. κατά μήκος της ευθείας. Πόσα μέτρα το δευτερόλεπτο ανεβαίνει;',10*120/130,.01,'μ./δευτ.','Η κατακόρυφη συνιστώσα είναι το ίδιο κλάσμα της ταχύτητας όσο το ύψος της απόστασης.','10 · 120/130 ≈ 9,23 μ./δευτ.'),
+ N_('Το drone βάζει κατεύθυνση βόρεια με 8 μ./δευτ. και ο άνεμος το σπρώχνει ανατολικά με 6. Πόσο τρέχει ως προς το έδαφος;',10,0,'μ./δευτ.','Πρόσθεσε τα δύο κάθετα διανύσματα.','√(8² + 6²) = 10 μ./δευτ.',[[14,'Τα διανύσματα είναι κάθετα, οπότε τα μέτρα τους δεν προστίθενται απλά.']])]},
+{id:'stolos',sec:'sim',lv:'L',ic:'🚚',title:'Πόσα ρομπότ χρειάζεται η πόλη;',b:'Κέντρο εφοδιασμού',tool:'fleet',set:{n:3},
+ intro:'Με λίγα ρομπότ οι πελάτες περιμένουν. Με πολλά, πληρώνουμε μηχανήματα που κάθονται. Το κόστος της ημέρας με ν ρομπότ είναι Κ(ν) = 40ν + 4000/ν ευρώ. Οι αριθμοί είναι παράδειγμα.',items:[
+ N_('Πόσο κοστίζει η ημέρα με 5 ρομπότ;',1000,0,'€','Βάλε ν = 5 στον τύπο.','40 · 5 + 4000 : 5 = 200 + 800 = 1.000 €.'),
+ S_('Βρες πόσα ρομπότ δίνουν το μικρότερο κόστος.',s=>s.n===10,'Σύγκρινε τα δύο μέρη του κόστους. Στο ελάχιστο κάτι παθαίνουν.','Στα 10 ρομπότ τα δύο κόστη είναι ίσα, 400 € το καθένα.',s=>`Με ${s.n} ρομπότ κοστίζει ${fmt(40*s.n+4000/s.n)} €. Υπάρχει και φθηνότερα.`,{n:10}),
+ C_('Γιατί δεν υπάρχει μικρότερο κόστος από 800 €;',[['Επειδή 40ν + 4000/ν ≥ 2√(40 · 4000) = 800',1,'Ανισότητα αριθμητικού και γεωμετρικού μέσου. Ισότητα έχουμε όταν 40ν = 4000/ν, δηλαδή ν = 10.'],['Επειδή 40 · 20 = 800',0,'Με 20 ρομπότ το κόστος είναι 800 + 200 = 1.000 €.'],['Υπάρχει, για πολύ μεγάλο ν',0,'Για μεγάλο ν το 40ν μεγαλώνει χωρίς όριο.']],'Ή μηδένισε την παράγωγο, 40 − 4000/ν², ή χρησιμοποίησε την ανισότητα των μέσων.'),
+ N_('Ο δήμος δίνει προϋπολογισμό 850 € την ημέρα. Ποιο είναι το μεγαλύτερο πλήθος ρομπότ που χωρά;',14,0,'ρομπότ','Λύσε την ανίσωση 40ν + 4000/ν ≤ 850 και κράτα ακέραιο ν.','Βγαίνει 40ν² − 850ν + 4000 ≤ 0, με ρίζες περίπου 7,04 και 14,21. Ο μεγαλύτερος ακέραιος είναι το 14.'),
+ O_('Τι άλλο, εκτός από το κόστος, θα έβαζες στην απόφαση;','Σκέψου ανθρώπους που δουλεύουν, θόρυβο, πεζοδρόμια, ενέργεια. Διάλεξε ένα και εξήγησε πώς θα το μετρούσες.')]}
+];
+{const o=[];for(const s of['syn','sim'])for(const l of 'DGL')o.push(...ACTS.filter(a=>a.sec===s&&a.lv===l),...A2.filter(a=>a.sec===s&&a.lv===l));ACTS.splice(0,ACTS.length,...o)}
+/* ---------- κατάσταση ---------- */
+const LVN={D:'Δημοτικό',G:'Γυμνάσιο',L:'Λύκειο'},SECN={poli:'🏙️ Αποστολές',syn:'🔧 Συνεργείο',sim:'📡 Σήμερα',city:'🗺️ Η πόλη μου'};
+const S={sec:LS.get('sec','poli'),lv:'',act:null,ii:0};
+let DONE=LS.get('done',{}),NOTES=LS.get('notes',{}),TRY=LS.get('try',{}),MINE=LS.get('mine',[]),PROG=LS.get('prog',{});
+const isM=a=>!!a.world;
+/* δική μου αποστολή: από δεδομένα σε αποστολή */
+function hyd(d){if(d.kind==='q')return{id:d.id,mine:1,sec:'syn',lv:d.lv,ic:'✏️',title:d.title,intro:d.intro,tool:d.tool||'',b:d.title,items:d.items.map(i=>i.k==='num'?N_(i.q,numOf(i.a),i.tol||0,i.u||'',i.h||'Ξαναδιάβασε τα δεδομένα.','Σωστή απάντηση: '+i.a+(i.u?' '+i.u:'')):C_(i.q,i.o.map(o=>[o[0],o[1],o[1]?'Σωστά.':'Δεν είναι αυτό.']),i.h||'Ξαναδιάβασε την ερώτηση.'))};
+ const g=[];if(d.z.length)g.push({k:'reach',z:'z'+(d.z.length-1)});if(d.z.length>1)g.push({k:'visit',z:d.z.slice(0,-1).map((_,i)=>'z'+i)});if(d.p.length)g.push({k:'water',all:0});if(d.max)g.push({k:'max',n:d.max});
+ return{id:d.id,mine:1,sec:'poli',lv:d.lv,ic:'✏️',title:d.title,b:d.title,intro:d.intro,noise:d.noise,ver:d.ver,goals:g,pal:Object.keys(BL).filter(k=>k!=='mail'&&(k!=='water'||d.p.length)),hints:d.hint?[d.hint]:[],sol:d.sol||null,
+ world:()=>({start:{x:d.s[0],y:d.s[1],h:d.s[2]||0},pen:!d.z.length&&!d.p.length,obs:d.o.map(o=>B_(o[0]-9,o[1]-9,18,18)),zones:d.z.map((z,i)=>({id:'z'+i,x:z[0],y:z[1],r:5,l:'Στάση '+(i+1),ic:i===d.z.length-1?'🏁':'📍'})),pots:d.p.map(p=>({x:p[0],y:p[1],m:p[2]}))})}}
+const all=()=>[...MISSIONS,...ACTS],mine=()=>MINE.map(hyd),find=id=>id==='free'?FREE:all().find(a=>a.id===id)||mine().find(a=>a.id===id);
+/* εμφάνιση στοιχείων για τον ψηφιακό βοηθό */
+function setAct(a){S.act=a;S.ii=0;if(isM(a)&&!a.items)a.items=[...(a.pred?[{q:a.pred.q}]:[]),{q:'Φτιάξε το πρόγραμμα και πάτησε Εκτέλεση.'},...(a.ref?[{q:a.ref}]:[])]}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+function modal(h){$('#modBody').innerHTML=h;$('#mod').classList.add('on');$$('#modBody [data-x]').forEach(b=>b.onclick=closeM);const f=$('#modBody button,#modBody input');f&&f.focus()}
+function closeM(){$('#mod').classList.remove('on')}
+function complete(a,pts){const old=DONE[a.id]||0;if(a.free)return;if(pts>old){DONE[a.id]=pts;LS.put('done',DONE)}renderList();if(!old&&!a.mine)toast(`Άναψε νέο κτίριο στην πόλη: ${a.b}. Κέρδισες ${pts} ⚙️`)}
+
+/* ---------- πλοήγηση ---------- */
+function renderSeg(){const n=all().filter(a=>DONE[a.id]).length;$('#secSeg').innerHTML=Object.entries(SECN).map(([k,v])=>`<button data-s="${k}" class="${S.sec===k?'on':''}">${v}${k==='city'?` <small>${n}/${all().length}</small>`:''}</button>`).join('');$$('#secSeg button').forEach(b=>b.onclick=()=>goSec(b.dataset.s));const o=$('#secSeg .on');if(o)$('#secSeg').scrollLeft=o.offsetLeft-$('#secSeg').offsetLeft-40}
+function goSec(s,id){S.sec=s;LS.put('sec',s);$('#app').classList.remove('showlist');if(s==='city'){stopRun();S.act=null;renderSeg();renderList();return renderCity()}const L=all().filter(a=>a.sec===s);open_(id||LS.get('last.'+s,'')||L[0].id)}
+function open_(id){let a=find(id);if(!a)a=all().find(x=>x.sec===S.sec);stopRun();setAct(a);S.sec=a.sec;LS.put('last.'+a.sec,a.id);LS.put('sec',a.sec);$('#app').classList.remove('showlist');renderSeg();renderList();isM(a)?renderMission():renderAct();$('#main').scrollTop=0;if(innerWidth<=900)scrollTo(0,0)}
+function renderList(){renderSeg();const s=S.sec==='city'?'poli':S.sec,ok=a=>!S.lv||a.lv===S.lv,row=a=>`<button class="it ${S.act&&S.act.id===a.id?'on':''} ${DONE[a.id]?'done':''}" data-i="${a.id}"><span class="nm">${DONE[a.id]?'✓':a.ic}</span><span><b>${esc(a.title)}</b>${a.lv?`<span class="lv lv-${a.lv}">${LVN[a.lv]}</span> `:''}<small>${DONE[a.id]?DONE[a.id]+' ⚙️':''}${a.mine&&isM(a)&&!a.ver?'θέλει τη λύση σου':''}</small></span></button>`;
+ $('#list').innerHTML=`<h3>${SECN[s]}</h3><div class="lvf">${[['','Όλα'],...Object.entries(LVN)].map(([k,v])=>`<button data-l="${k}" class="${S.lv===k?'on':''}">${v}</button>`).join('')}</div>${all().filter(a=>a.sec===s&&ok(a)).map(row).join('')}${s==='poli'?row(FREE):''}${mine().filter(a=>a.sec===s&&ok(a)).map(row).join('')}<p class="muted" style="font-size:12.5px">${Object.values(DONE).reduce((a,b)=>a+b,0)} γρανάζια · <button id="rst" style="border:0;background:none;text-decoration:underline;padding:0">μηδενισμός προόδου</button></p>`;
+ $$('#list [data-l]').forEach(b=>b.onclick=()=>{S.lv=b.dataset.l;renderList()});$$('#list [data-i]').forEach(b=>b.onclick=()=>open_(b.dataset.i));
+ $('#rst').onclick=()=>{modal('<h2>Μηδενισμός προόδου</h2><p>Θα σβήσουν τα γρανάζια, τα προγράμματα και το ημερολόγιο αυτής της συσκευής. Οι δικές σου δραστηριότητες μένουν.</p><div class="row"><button class="btn stop" id="yes">Σβήσε τα</button><button class="btn" data-x>Άκυρο</button></div>');$('#yes').onclick=()=>{DONE={};NOTES={};TRY={};PROG={};['done','notes','try','prog'].forEach(k=>LS.put(k,{}));closeM();S.act?open_(S.act.id):goSec('city')}}}
+
+/* ---------- απαντήσεις ---------- */
+function checkNum(it,raw){let v;try{v=numOf(raw)}catch(e){return{ok:0,m:e.message,syn:1}}if(Math.abs(v-it.ans)<=(it.tol||0)+1e-9)return{ok:1,m:it.why};const b=(it.bad||[]).find(b=>Math.abs(v-b[0])<=Math.max(.05,Math.abs(b[0])*.004));return{ok:0,m:b?b[1]:Math.abs(v+it.ans)<1e-6&&v?'Το μέγεθος είναι σωστό. Κοίτα το πρόσημο.':Math.abs(v-it.ans)<=Math.abs(it.ans)*.03?'Πολύ κοντά. Κράτα περισσότερα δεκαδικά ως το τέλος.':v>it.ans?'Βγήκε μεγαλύτερο από όσο πρέπει. Ξαναδές τα βήματα ή ζήτα βοήθεια.':'Βγήκε μικρότερο από όσο πρέπει. Ξαναδές τα βήματα ή ζήτα βοήθεια.'}}
+
+/* ---------- σχεδίαση πίστας ---------- */
+function draw(cv,w,s){const cw=cv.clientWidth||600,dp=Math.min(2,window.devicePixelRatio||1),k=cw/W;if(cv.width!==Math.round(cw*dp)){cv.width=Math.round(cw*dp);cv.height=Math.round(cw*H/W*dp)}
+ const c=cv.getContext('2d');c.setTransform(dp,0,0,dp,0,0);const X=x=>x*k,Y=y=>(H-y)*k;c.fillStyle='#f4f1ea';c.fillRect(0,0,cw,H*k);
+ c.strokeStyle='#dcd6c8';c.lineWidth=1;c.beginPath();for(let x=20;x<W;x+=20){c.moveTo(X(x),0);c.lineTo(X(x),H*k)}for(let y=20;y<H;y+=20){c.moveTo(0,Y(y));c.lineTo(cw,Y(y))}c.stroke();
+ c.fillStyle='#8b8371';c.font=`${Math.max(9,4*k)}px Segoe UI,Arial,sans-serif`;c.textAlign='center';for(let x=40;x<W;x+=40)c.fillText(x,X(x),H*k-3);c.textAlign='left';for(let y=40;y<H;y+=40)c.fillText(y,3,Y(y)+3);
+ if(w.grass)w.grass.forEach((g,i)=>{const on=s&&s.cut.has(i);c.fillStyle=on?'#dcecc2':'#7fb24a';c.fillRect(X(g[0]-5),Y(g[1]+5),10*k+.5,10*k+.5);if(!on){c.strokeStyle='#4f7d27';c.lineWidth=1;c.beginPath();for(const d of[-2.5,0,2.5]){c.moveTo(X(g[0]+d),Y(g[1]-3));c.lineTo(X(g[0]+d+.8),Y(g[1]+2.5))}c.stroke()}});
+ if(w.ghost){c.strokeStyle='#cdbfa6';c.lineWidth=4*k;c.lineJoin=c.lineCap='round';w.ghost.forEach(L=>{c.beginPath();L.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.stroke()})}
+ if(w.line){c.strokeStyle='#2b2b2b';c.lineWidth=5*k;c.lineJoin=c.lineCap='round';c.beginPath();w.line.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.stroke()}
+ if(w.lamp){const g=c.createRadialGradient(X(w.lamp.x),Y(w.lamp.y),0,X(w.lamp.x),Y(w.lamp.y),50*k);g.addColorStop(0,'rgba(255,205,70,.55)');g.addColorStop(1,'rgba(255,205,70,0)');c.fillStyle=g;c.fillRect(0,0,cw,H*k)}
+ (w.obs||[]).forEach(o=>{const wk=/έργα/.test(o.n||'');c.fillStyle=wk?'#d9482b':'#8fa6b2';c.beginPath();c.rect(X(o.x),Y(o.y+o.h),o.w*k,o.h*k);c.fill();if(wk){c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(X(o.x),Y(o.y));c.lineTo(X(o.x+o.w),Y(o.y+o.h));c.stroke()}else{c.fillStyle='#b7c8d1';c.fillRect(X(o.x)+2,Y(o.y+o.h)+2,o.w*k-4,Math.max(3,o.h*k-7));if(o.w>20&&o.h>20){c.fillStyle='#7d97a5';for(let x=o.x+7;x<o.x+o.w-6;x+=12)for(let y=o.y+8;y<o.y+o.h-6;y+=12)c.fillRect(X(x),Y(y+5),5*k,5*k)}}});
+ const em=(t,x,y,z)=>{c.font=`${z*k}px "Segoe UI Emoji","Noto Color Emoji",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText(t,X(x),Y(y));c.textBaseline='alphabetic'};
+ (w.zones||[]).forEach(z=>{const on=s&&(s.visited[z.id]||s.mailed[z.id]);c.beginPath();c.arc(X(z.x),Y(z.y),Math.max(z.r,3.5)*k,0,7);c.fillStyle=on?'rgba(31,138,76,.3)':'rgba(224,122,31,.25)';c.fill();c.strokeStyle=on?'#1f8a4c':'#e07a1f';c.lineWidth=2;c.stroke();em(z.ic,z.x+(z.x>W-24?-12:0),z.y+(z.y>H-26?-13:13),12)});
+ (w.pots||[]).forEach((p,i)=>{const wt=s&&s.wat[i];c.beginPath();c.arc(X(p.x),Y(p.y),4*k,0,7);c.strokeStyle='#1f8a4c';c.lineWidth=1.5;c.stroke();em(wt?'🌷':p.m<40?'🥀':'🌿',p.x,p.y+18,13);c.font=`600 ${5.5*k}px Segoe UI,Arial,sans-serif`;c.fillStyle='#22543a';c.textAlign='center';c.fillText('💧'+p.m,X(p.x),Y(p.y-15))});
+ if(w.lamp)em('💡',w.lamp.x,w.lamp.y,11);
+ const r=s||{x:w.start.x,y:w.start.y,h:w.start.h||0,tr:[]};
+ if(r.tr.length>1){for(let i=1;i<r.tr.length;i++){const a=r.tr[i-1],b=r.tr[i];c.beginPath();c.moveTo(X(a[0]),Y(a[1]));c.lineTo(X(b[0]),Y(b[1]));c.strokeStyle=b[2]?'#c02d5b':'rgba(37,99,184,.55)';c.lineWidth=(b[2]?1.7:1.1)*k;c.lineCap='round';c.stroke()}}
+ c.save();c.translate(X(r.x),Y(r.y));c.rotate(-(r.h||0)*D);c.scale(k,k);c.fillStyle='#1c2233';c.fillRect(-4,-8,8,3);c.fillRect(-4,5,8,3);c.fillStyle='#155e75';c.beginPath();c.roundRect?c.roundRect(-6.5,-5.5,13,11,3):c.rect(-6.5,-5.5,13,11);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(3,-2.6,1.7,0,7);c.arc(3,2.6,1.7,0,7);c.fill();c.fillStyle='#1c2233';c.beginPath();c.arc(3.6,-2.6,.8,0,7);c.arc(3.6,2.6,.8,0,7);c.fill();c.fillStyle='#e07a1f';c.fillRect(-5,-1.5,4,3);c.restore();
+ if(s&&s.crash)em('💥',s.x+7*Math.cos(s.h*D),s.y+7*Math.sin(s.h*D),13)}
+
+const plk=n=>n===1?'1 πλακίδιο':n+' πλακίδια';
+/* ---------- αποστολή ---------- */
+let M=null; /* {a,prog,sel,slot,v,sim,gen,raf,...} */
+const saveProg=()=>{PROG[M.a.id]=ser(M.prog);LS.put('prog',PROG)};
+const ser=L=>L.map(n=>[n.t,...n.a,...(n.b?[ser(n.b)]:[]),...(n.c?[ser(n.c)]:[])]);
+const deser=L=>{try{return P(L)}catch(e){return[]}};
+function renderMission(){const a=S.act;M={a,prog:deser(PROG[a.id]||[]),sel:0,slot:'r',v:0,sim:null,gen:null,raf:0,sp:LS.get('sp',1),tab:'b',hist:[],h:0,j:null,noise:!!a.noise};
+ const pr=TRY[a.id]||(TRY[a.id]={n:0,p:0,h:0});
+ $('#task').innerHTML=`<h2>${a.ic} ${esc(a.title)} ${a.lv?`<span class="lv lv-${a.lv}">${LVN[a.lv]}</span>`:''}</h2><p>${esc(a.intro)}</p>${a.mine&&!a.ver?'<div class="fb h">Λύσε εσύ πρώτα την αποστολή. Μόλις πετύχει, θα μπορείς να τη μοιραστείς.</div>':''}`;
+ $('#work').innerHTML=`${a.pred?`<div class="panel" id="pred"></div>`:''}<div class="mis"><div class="c1"><div class="panel oP"><div class="tabs">${[['b','🧩 Πλακίδια'],['p','🐍 Python'],['f','🔀 Διάγραμμα'],['m','📟 micro:bit']].map(t=>`<button data-t="${t[0]}" class="${t[0]==='b'?'on':''}">${t[1]}</button>`).join('')}</div><div id="tab"></div></div>${a.hints&&a.hints.length||a.sol?`<div class="panel oH" id="hp"></div>`:''}</div>
+ <div class="c2"><div class="cv"><div class="row" style="margin-bottom:8px"><button class="btn ok" id="run">▶ Εκτέλεση</button><button class="btn" id="stp">⏭ Βήμα</button><button class="btn" id="res" title="Από την αρχή">↺</button><select class="btn" id="sp" aria-label="Ταχύτητα">${[1,2,4,8].map(x=>`<option value="${x}" ${x===M.sp?'selected':''}>×${x}</option>`).join('')}</select>${a.free||a.mine?`<label class="row" style="font-size:13.5px"><input type="checkbox" id="nz" ${M.noise?'checked':''}> τροχοί που γλιστρούν</label>`:''}</div>${(a.nv||1)>1?`<div class="row vr" style="margin-bottom:8px"><span class="muted">Παραλλαγή:</span>${Array.from({length:a.nv},(_,i)=>`<button data-v="${i}">${i+1}</button>`).join('')}</div>`:''}
+ <canvas id="cv" role="img" aria-label="Η πίστα του ρομπότ"></canvas><div class="rd" id="rd"></div><div id="msg"></div></div>${a.goals.length?`<div class="panel oG" style="margin-top:12px"><h4>🎯 Τι πρέπει να πετύχεις</h4><ul class="gl" id="gl"></ul></div>`:''}${a.free?'':`<div class="panel oR" id="rp"></div>`}</div></div>`;
+ $$('.tabs button').forEach(b=>b.onclick=()=>{M.tab=b.dataset.t;$$('.tabs button').forEach(q=>q.classList.toggle('on',q===b));renderTab()});
+ $('#run').onclick=()=>M.raf?stopRun(1):run();$('#stp').onclick=step;$('#res').onclick=()=>{stopRun();M.sim=M.gen=null;M.j=null;$('#msg').innerHTML='';goals();paint()};$('#sp').onchange=e=>{M.sp=+e.target.value;LS.put('sp',M.sp)};if($('#nz'))$('#nz').onchange=e=>M.noise=e.target.checked;
+ $$('.vr button').forEach(b=>b.onclick=()=>{stopRun();M.v=+b.dataset.v;M.sim=M.gen=null;M.j=null;$('#msg').innerHTML='';goals();paint()});
+ renderTab();if(a.pred)renderPred(pr);hintsP(pr);refl();goals();paint()}
+function renderPred(pr){const a=M.a,p=a.pred;$('#pred').className='panel'+(pr.p>0?' good':'');$('#pred').innerHTML=`<h4>🔮 Πρώτα πρόβλεψε</h4><div>${esc(p.q)}</div>${pr.p>0?`<div class="fb g">${esc(p.why)}</div>`:`<div class="row" style="margin-top:8px"><input class="ans" id="pa" aria-label="Η πρόβλεψή σου" autocomplete="off"><span>${p.u}</span><button class="btn pri" id="pc">Έλεγχος</button></div><div id="pf"></div>`}`;
+ if(pr.p>0)return;const go=()=>{const v=$('#pa').value;if(!v.trim())return;const r=checkNum(p,v);if(r.ok){pr.p=pr.pw?1:2;LS.put('try',TRY);S.ii=Math.max(S.ii,1);renderPred(pr)}else{if(!r.syn)pr.pw=1;$('#pf').innerHTML=`<div class="fb">${esc(r.m)}</div>`}};$('#pc').onclick=go;$('#pa').onkeydown=e=>{if(e.key==='Enter')go()}}
+function hintsP(pr){const a=M.a,e=$('#hp');if(!e)return;const H_=a.hints||[],show=a.sol&&(a.free||pr.h>=H_.length&&(pr.n>=2||DONE[a.id]));e.innerHTML=`<h4>💡 Βοήθεια</h4>${H_.slice(0,pr.h).map((h,i)=>`<div class="fb h">${i+1}. ${esc(h)}</div>`).join('')}<div class="row" style="margin-top:8px">${pr.h<H_.length?`<button class="btn" id="hb">${pr.h?'Κι άλλη βοήθεια':'Δώσε μου μια ιδέα'} (${pr.h}/${H_.length})</button>`:''}${show?`<button class="btn" id="sb">${a.free?'🌸 Φόρτωσε μια ροζέτα':'👁 Δείξε μια λύση'}</button>`:''}</div>${!show&&a.sol&&pr.h>=H_.length?'<p class="muted" style="margin:6px 0 0">Η λύση ανοίγει μετά από δύο δοκιμές.</p>':''}`;
+ if($('#hb'))$('#hb').onclick=()=>{pr.h++;LS.put('try',TRY);hintsP(pr)};if($('#sb'))$('#sb').onclick=()=>{push();if(!a.free)pr.s=1;LS.put('try',TRY);M.prog=P(a.sol);saveProg();$('.tabs button').click();renderTab()}}
+function refl(){const e=$('#rp');if(!e)return;const a=M.a,t=TRY[a.id];e.innerHTML=`<h4>📓 Από δοκιμή σε δοκιμή</h4><p class="muted" style="margin:0 0 6px">Δοκιμές ως τώρα: <b>${t.n}</b></p><div>${esc(a.ref||'Τι άλλαξες ανάμεσα στην πρώτη και στην τελευταία δοκιμή;')}</div><textarea class="ans" id="nt" aria-label="Σημείωση για το ημερολόγιο" placeholder="Γράψε εδώ. Μπαίνει στο ημερολόγιό σου.">${esc((NOTES[a.id]||{}).t||'')}</textarea>`;$('#nt').onchange=x=>note(a,a.ref||'Τι άλλαξες;',x.target.value)}
+function note(a,q,t){if(t.trim())NOTES[a.id]={q,t,n:a.title};else delete NOTES[a.id];LS.put('notes',NOTES)}
+/* επεξεργαστής πλακιδίων */
+const iw=v=>Math.max(3,Math.min(34,String(v).length))*1.02+2+'ch';
+const push=()=>{M.hist.push(JSON.stringify(ser(M.prog)));if(M.hist.length>60)M.hist.shift()};
+function loc(id,L=M.prog,par=null){for(let i=0;i<L.length;i++){const n=L[i];if(n.id===id)return{L,i,n,par};for(const k of['b','c'])if(n[k]){const r=loc(id,n[k],{L,i,n});if(r)return r}}return null}
+const slotL=s=>{if(s==='r')return M.prog;const r=loc(+s.slice(1));return r?r.n[s[0]]:M.prog};
+function changed(){stopRun();saveProg();renderTab()}
+function add(t){push();const n=nb(t);let r=M.sel&&loc(M.sel);if(r&&!M.slotPick)r.L.splice(r.i+1,0,n);else slotL(M.slot).push(n);M.slotPick=0;if(n.b){M.slot='b'+n.id;M.slotPick=1;M.sel=0}else if(M.sel)M.sel=n.id;changed()}
+function renderTab(){const e=$('#tab'),a=M.a;if(M.tab==='p'){e.innerHTML=`<pre>${esc(pyView(M.prog))}</pre><p class="muted" style="margin-bottom:0">Το ίδιο πρόγραμμα, όπως θα το έγραφε κάποιος σε Python. Οι γωνίες στις sind, cosd, atan2d είναι σε μοίρες.</p>`;return}
+ if(M.tab==='f'){e.innerHTML=`<div class="flow">${flow(M.prog)}</div>`;return}
+ if(M.tab==='m'){e.innerHTML=`<div class="row" style="margin-bottom:8px"><button class="btn pri" id="mdl">⬇ Κατέβασε main.py</button></div><pre>${esc(mbCode(a,M.prog))}</pre><p class="muted" style="margin-bottom:0">Ανοίγει στο python.microbit.org. Οι σταθερές στην αρχή θέλουν μέτρηση στο δικό σου ρομπότ: δες το «Πρόγραμμα βγαίνει από την οθόνη» στην ενότητα «Σήμερα».</p>`;$('#mdl').onclick=()=>dl('main.py',mbCode(a,M.prog),'text/x-python');return}
+ const pal=a.pal||Object.keys(BL),T=n=>{const B=BL[n.t],sel=M.sel===n.id,inp=i=>B.o?`<select data-a="${n.id}:${i}">${B.o.map(o=>`<option ${o===n.a[i]?'selected':''}>${o}</option>`).join('')}</select>`:`<input data-a="${n.id}:${i}" value="${esc(n.a[i])}" style="width:${iw(n.a[i])}" class="${argErr(n,i)?'er':''}" title="${esc(argErr(n,i))}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+  return`<div class="bk ${sel?'sel':''}" data-b="${n.id}" style="background:${GC[B.g]}"><div class="hd" data-h="${n.id}">${B.l.map(x=>typeof x==='number'?inp(x):`<span>${x}</span>`).join('')}</div>${sel?`<div class="tl"><button data-o="up" title="Πάνω">▲</button><button data-o="dn" title="Κάτω">▼</button><button data-o="in" title="Μέσα στο προηγούμενο">⇥</button><button data-o="ou" title="Έξω">⇤</button><button data-o="cp" title="Αντίγραφο">⧉</button><button data-o="rm" title="Διαγραφή">✕</button></div>`:''}${n.b?`<div class="in">${L(n.b,'b'+n.id)}</div>`:''}${n.c?`<div class="el">αλλιώς</div><div class="in">${L(n.c,'c'+n.id)}</div>`:''}</div>`},
+ L=(l,s)=>l.map(T).join('')+`<button class="slot ${M.slot===s&&(!M.sel||M.slotPick)?'on':''}" data-s="${s}">＋ εδώ</button>`;
+ e.innerHTML=`<div class="palt">${pal.map(k=>`<button class="pb" data-p="${k}" style="background:${GC[BL[k].g]}">${BL[k].l.map(x=>typeof x==='number'?'▢':x).join(' ')}</button>`).join('')}</div><div class="prog">${M.prog.length?'':'<p class="muted" style="margin:2px 0 6px">Πάτησε ένα πλακίδιο από πάνω για να μπει στο πρόγραμμα. Στα άσπρα κουτάκια γράφεις αριθμούς ή πράξεις.</p>'}${L(M.prog,'r')}</div><div class="row" style="margin-top:8px"><button class="btn ok" id="run2">▶ Εκτέλεση</button><button class="btn" id="un" ${M.hist.length?'':'disabled'}>↶ Αναίρεση</button><button class="btn" id="cl" ${M.prog.length?'':'disabled'}>🗑 Άδειασμα</button><span class="muted">${plk(count(M.prog))}</span></div><div id="ae"></div><details style="margin-top:8px"><summary class="muted">Τι μπορώ να γράψω στα κουτάκια;</summary><p style="margin:6px 0">Πράξεις: 150/(6π), 2^3, sqrt(2) ή √2. Συγκρίσεις: &lt; &gt; ≤ ≥ = ≠, και τα «και», «ή», «όχι». Συναρτήσεις σε μοίρες: sin, cos, tan, asin, acos, atan, atan2(Δy; Δx).<br>Αισθητήρες: απόσταση, γραμμή, υγρασία, φως, x, y, κατεύθυνση, χρόνος, στόχος_x, στόχος_y.<br>Κατεύθυνση 0° είναι δεξιά, 90° πάνω. Οι δικές σου μεταβλητές παίρνουν όποιο όνομα θέλεις.</p></details>`;
+ $('#run2').onclick=()=>{stopRun();M.sim=null;$('.cv').scrollIntoView({block:'start'});run()};$$('[data-p]').forEach(b=>b.onclick=()=>add(b.dataset.p));
+ $$('.slot').forEach(b=>b.onclick=()=>{M.slot=b.dataset.s;M.slotPick=1;M.sel=0;renderTab()});
+ $$('[data-h]').forEach(h=>h.onclick=x=>{if(x.target.closest('input,select'))return;const id=+h.dataset.h;M.sel=M.sel===id?0:id;M.slotPick=0;renderTab()});
+ $$('[data-a]').forEach(i=>{const[id,k]=i.dataset.a.split(':').map(Number);i.onchange=()=>{const r=loc(id);if(!r)return;push();r.n.a[k]=i.value;stopRun();saveProg();const er=argErr(r.n,k);i.classList.toggle('er',!!er);i.title=er;$('#ae').innerHTML=er?`<div class="fb">${esc(er)}</div>`:'';$('#un').disabled=false};i.oninput=()=>{if(i.tagName==='INPUT')i.style.width=iw(i.value)};i.onkeydown=e=>{if(e.key==='Enter')i.blur()}});
+ $$('[data-o]').forEach(b=>b.onclick=()=>{const r=loc(M.sel);if(!r)return;push();const{L,i,n,par}=r,o=b.dataset.o;
+  if(o==='rm'){L.splice(i,1);M.sel=0;M.slot='r'}else if(o==='cp'){const c=clone([n])[0];L.splice(i+1,0,c);M.sel=c.id}else if(o==='up'&&i>0){L.splice(i,1);L.splice(i-1,0,n)}else if(o==='dn'&&i<L.length-1){L.splice(i,1);L.splice(i+1,0,n)}
+  else if(o==='in'){const q=L[i-1];if(q&&q.b){L.splice(i,1);q.b.push(n)}else toast('Από πάνω χρειάζεται ένα πλακίδιο ελέγχου για να μπει μέσα του.')}else if(o==='ou'&&par){L.splice(i,1);par.L.splice(par.i+1,0,n)}changed()});
+ $('#un').onclick=()=>{const h=M.hist.pop();if(h){M.prog=deser(JSON.parse(h));M.sel=0;M.slot='r';changed()}};$('#cl').onclick=()=>{push();M.prog=[];M.sel=0;M.slot='r';changed()}}
+const mbCode=(a,p)=>{const w=a.world(0);return mbView(p,{x:w.target?w.target.x:0,y:w.target?w.target.y:0,sx:w.start.x,sy:w.start.y,sh:w.start.h||0})};
+/* εκτέλεση */
+function goals(){const e=$('#gl');if(!e)return;const w=M.a.world(M.v),j=M.j;e.innerHTML=M.a.goals.map((g,i)=>`<li class="${j?j.G[i].ok?'y':'n':''}">${esc(GOAL[g.k].l(g,w))}${j&&!j.G[i].ok?`<small>${esc(j.G[i].m)}</small>`:''}</li>`).join('');$$('.vr button').forEach((b,i)=>b.classList.toggle('on',i===M.v))}
+function paint(){const cv=$('#cv');if(!cv||!M)return;const w=M.sim?M.sim.w:M.a.world(M.v);draw(cv,w,M.sim);const s=M.sim||new Sim(w,[]);const ex=[];if(w.line)ex.push(`γραμμή <b>${fmt(s.line(),0)}</b>`);if(w.pots&&w.pots.length)ex.push(`υγρασία <b>${s.pot()<0?'—':w.pots[s.pot()].m}</b>`);if(w.lamp)ex.push(`φως <b>${fmt(s.light(),1)}</b>`);if(w.target)ex.push(`στόχος <b>(${w.target.x}, ${w.target.y})</b>`);
+ $('#rd').innerHTML=[`x <b>${fmt(s.x,1)}</b>`,`y <b>${fmt(s.y,1)}</b>`,`κατεύθυνση <b>${fmt(mod(s.h),0)}°</b>`,`απόσταση <b>${fmt(s.dist(),1)}</b>`,...ex,`δρόμος <b>${fmt(s.path,0)} εκ.</b>`,`χρόνος <b>${fmt(s.t,1)} δ.</b>`,...Object.entries(s.vars).slice(0,4).map(([k,v])=>`${esc(k)} = <b>${fmt(v,1)}</b>`)].map(x=>`<span>${x}</span>`).join('')+(s.out.length?`<span>🖥 <b>${esc(s.out.slice(-6).join(' · '))}</b></span>`:'')}
+function mark(id){$$('.bk.run').forEach(b=>b.classList.remove('run'));if(id){const b=$(`[data-b="${id}"]`);b&&b.classList.add('run')}}
+function start(){let bad=0;walk(M.prog,n=>n.a.forEach((_,i)=>{const e=argErr(n,i);if(e&&!bad)bad=`Στο πλακίδιο «${label(n)}»: ${e}`}));if(!M.prog.length)bad='Το πρόγραμμα είναι άδειο. Πρόσθεσε το πρώτο πλακίδιο.';if(bad){$('#msg').innerHTML=`<div class="fb">${esc(bad)}</div>`;return false}
+ M.sim=new Sim(M.a.world(M.v),M.prog,{noise:M.noise,seed:M.a.nv?seedOf(M.a,M.v):M.noise?1+Math.floor(Math.random()*1e6):1});M.gen=M.sim.go();M.j=null;M.fin=false;$('#msg').innerHTML='';goals();return true}
+function run(){if(!M.gen||M.fin)if(!start())return;$('#run').textContent='⏸ Παύση';$('#run').className='btn stop';let last=0,ac=0;const f=n=>{if(!M||!M.gen||!$('#cv'))return;if(last)ac+=Math.min(.1,(n-last)/1000)*M.sp;last=n;let d=false;while(ac>=DT){ac-=DT;if(M.gen.next().done){d=true;break}}mark(M.sim.cur);paint();if(d)return finish();M.raf=requestAnimationFrame(f)};M.raf=requestAnimationFrame(f)}
+function step(){if(M.raf)stopRun(1);if(!M.gen||M.fin)if(!start())return;const c=M.sim.cur,k=M.sim.steps;let g=0;for(;;){if(M.gen.next().done){paint();return finish()}if((M.sim.steps!==k||M.sim.cur!==c)&&g++>0)break;if(k&&M.sim.steps!==k)break;if(g>1)break}
+ const q=M.sim.steps;while(M.sim.steps===q){if(M.gen.next().done){paint();return finish()}}mark(M.sim.cur);paint()}
+function stopRun(pause){if(!M)return;cancelAnimationFrame(M.raf);M.raf=0;const r=$('#run');if(r){r.textContent=pause?'▶ Συνέχεια':'▶ Εκτέλεση';r.className='btn ok'}if(!pause){M.gen=null;mark(0)}}
+function finish(){stopRun(1);$('#run').textContent='▶ Εκτέλεση';mark(0);M.fin=true;M.gen=null;const a=M.a,t=TRY[a.id];M.j=judge(a,M.sim);goals();paint();if(a.free){$('#msg').innerHTML=M.sim.err?`<div class="fb">${esc(M.sim.err)}</div>`:'';return}
+ t.n++;let ok=M.j.ok,extra='';if(ok&&(a.nv||1)>1){const r=testAll(a,M.prog);if(!r.ok){ok=false;const m=r.j.err||r.j.G.find(g=>!g.ok).m;extra=`<div class="fb h">Στην παραλλαγή ${M.v+1} πέτυχε. Στην παραλλαγή ${r.v+1} όμως όχι: ${esc(m)} <button class="btn" id="gv">Δες την παραλλαγή ${r.v+1}</button></div>`;setTimeout(()=>{const b=$('#gv');if(b)b.onclick=()=>$(`.vr [data-v="${r.v}"]`).click()})}}
+ LS.put('try',TRY);if(ok){S.ii=a.items.length;$('#msg').innerHTML=`<div class="fb g"><b>Αποστολή εξετελέσθη${(a.nv||1)>1?` και στις ${a.nv} παραλλαγές`:''}.</b> ${plk(count(M.prog))}, ${fmt(M.sim.path,0)} εκ., ${t.n===1?'με την πρώτη δοκιμή':t.n+' δοκιμές'}.</div>`;
+  if(a.mine){const d=MINE.find(d=>d.id===a.id);if(d&&!d.ver){d.ver=1;d.sol=ser(M.prog);LS.put('mine',MINE);a.ver=1;toast('Η αποστολή σου λύνεται. Μπορείς να τη μοιραστείς από τις «Δικές μου».')}}
+  complete(a,t.s?1:1+(t.p===2||!a.pred?1:0)+(t.h?0:1))}
+ else $('#msg').innerHTML=extra||`<div class="fb">${esc(M.j.err||M.j.G.find(g=>!g.ok).m)}</div>`;hintsP(t);refl()}
+addEventListener('resize',()=>{if(M&&S.act&&isM(S.act))paint()});
+
+/* ---------- δραστηριότητες με στοιχεία ---------- */
+let A_=null;
+const hash=s=>[...s].reduce((h,c)=>Math.imul(h,31)+c.charCodeAt(0)|0,7);
+const shuf=(a,s)=>{const r=rng(hash(s)),o=a.map((x,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
+function renderAct(){const a=S.act;const st=LS.get('it.'+a.id,{});A_={a,st};M=null;$('#task').innerHTML=`<h2>${a.ic} ${esc(a.title)} <span class="lv lv-${a.lv}">${LVN[a.lv]}</span></h2><p>${esc(a.intro)}</p>`;
+ $('#work').innerHTML=`${a.tool?'<div class="panel" id="tool"></div>':''}${a.build?'<div class="panel" id="bld"></div>':''}<div id="its"></div>`;const set={...(a.set||{})};a.items.forEach(i=>{if(i.tgt){set.tx=i.tgt[0];set.ty=i.tgt[1]}if(i.ox)set.ox=i.ox});if(a.tool)A_.s=mountTool($('#tool'),a.tool,{set,lock:a.lock});if(a.build)BUILD[a.build]($('#bld'));a.items.forEach((_,i)=>{const d=document.createElement('div');d.className='panel';d.id='q'+i;$('#its').append(d);item(i)});cur()}
+function cur(){const i=A_.a.items.findIndex((_,i)=>!(A_.st[i]||{}).d);S.ii=i<0?A_.a.items.length:i}
+function item(i){const a=A_.a,it=a.items[i],z=A_.st[i]||(A_.st[i]={}),e=$('#q'+i),sv=()=>{LS.put('it.'+a.id,A_.st);cur()};e.classList.toggle('good',!!z.d);
+ const win=()=>{z.d=1;sv();item(i);if(a.items.every((_,k)=>(A_.st[k]||{}).d)){const w=Object.values(A_.st).some(q=>q.w),h=Object.values(A_.st).some(q=>q.h);complete(a,h?1:w?2:3)}};
+ const hb=`<button class="btn" data-h>💡 Βοήθεια</button>`,ht=z.h&&!z.d?`<div class="fb h">${esc(it.hint)}</div>`:'';let b='';
+ if(it.k==='num')b=z.d?`<div class="fb g">${esc(it.why)}</div>`:`<div class="row" style="margin-top:8px"><input class="ans" data-n aria-label="Απάντηση" autocomplete="off"><span>${esc(it.u)}</span><button class="btn pri" data-c>Έλεγχος</button>${hb}</div>${ht}<div data-f></div>`;
+ if(it.k==='ch')b=shuf(it.o,it.q).map(k=>{const o=it.o[k],w=(z.x||[]).includes(k);return`<button class="opt ${z.d&&o[1]?'good':w?'bad':''}" data-k="${k}" ${z.d||w?'disabled':''}>${esc(o[0])}${z.d&&o[1]||w?`<br><small>${esc(o[2])}</small>`:''}</button>`}).join('')+(z.d?'':`<div class="row">${hb}</div>${ht}`);
+ if(it.k==='sim')b=z.d?`<div class="fb g">${esc(it.why)}</div>`:`<div class="row" style="margin-top:8px"><button class="btn pri" data-c>Έλεγχος του σχήματος</button>${hb}</div>${ht}<div data-f></div>`;
+ if(it.k==='open')b=`<textarea class="ans" data-n aria-label="Η απάντησή σου" placeholder="${esc(it.hint)}">${esc((NOTES[a.id]||{}).t||'')}</textarea><div class="row"><button class="btn pri" data-c>${z.d?'Αποθήκευση ξανά':'Βάλ’ το στο ημερολόγιο'}</button></div><div data-f></div>`;
+ e.innerHTML=`<h4>${z.d?'✓':i+1+'.'} ${it.k==='sim'?'Ρύθμισε':it.k==='open'?'Γράψε':it.k==='ch'?'Διάλεξε':'Υπολόγισε'}</h4><div>${esc(it.q)}</div>${b}`;const q=s=>e.querySelector(s),F=m=>q('[data-f]').innerHTML=`<div class="fb">${esc(m)}</div>`;
+ if(q('[data-h]'))q('[data-h]').onclick=()=>{z.h=1;sv();item(i)};
+ e.querySelectorAll('[data-k]').forEach(o=>o.onclick=()=>{const k=+o.dataset.k;if(it.o[k][1])win();else{z.w=1;(z.x=z.x||[]).push(k);sv();item(i)}});
+ const go=()=>{if(it.k==='sim'){if(it.test(A_.s))win();else{F(it.msg(A_.s))}return}const v=q('[data-n]').value;if(!v.trim())return;if(it.k==='open'){note(a,it.q,v);toast('Γράφτηκε στο ημερολόγιο.');return win()}const r=checkNum(it,v);if(r.ok)win();else{if(!r.syn){z.w=1;sv()}F(r.m)}};
+ if(q('[data-c]'))q('[data-c]').onclick=go;if(it.k==='num'&&q('[data-n]'))q('[data-n]').onkeydown=x=>{if(x.key==='Enter')go()}}
+const BUILD={
+ led(e){const d=LS.get('led',Array(25).fill(0)),P_={'Χαμόγελο':'0000001010000001000101110','Καρδιά':'0101011111111110111000100','Βελάκι':'0010001110101010010000100'};
+  const re=()=>{const n=d.reduce((a,b)=>a+b,0);e.innerHTML=`<h4>😀 Η οθόνη του micro:bit</h4><div style="display:grid;grid-template-columns:repeat(5,minmax(0,46px));gap:7px;justify-content:center;background:#1c2233;padding:14px;border-radius:14px;width:max-content;margin:0 auto;max-width:100%">${d.map((v,i)=>`<button data-l5="${i}" aria-label="Σειρά ${Math.floor(i/5)+1}, στήλη ${i%5+1}" aria-pressed="${!!v}" style="height:46px;border-radius:9px;border:0;background:${v?'#ff4b3a':'#3a4256'}"></button>`).join('')}</div><div class="tout">Αναμμένα: <b>${n}</b> από 25 · <b>${n*4}%</b></div><div class="row" style="justify-content:center">${Object.keys(P_).map(k=>`<button class="btn" data-p5="${k}">${k}</button>`).join('')}<button class="btn" data-p5="">Σβήσιμο</button></div><p class="muted" style="margin:8px 0 0;overflow-wrap:anywhere">Σε Python: display.show(Image("${[0,1,2,3,4].map(r=>d.slice(5*r,5*r+5).map(v=>v?9:0).join('')).join(':')}"))</p>`;
+   e.querySelectorAll('[data-l5]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l5;d[i]=d[i]?0:1;LS.put('led',d);re();e.querySelector(`[data-l5="${i}"]`).focus()});e.querySelectorAll('[data-p5]').forEach(b=>b.onclick=()=>{const q=P_[b.dataset.p5]||'0'.repeat(25);for(let i=0;i<25;i++)d[i]=+q[i];LS.put('led',d);re()})};re()},
+ cheri(e){e.innerHTML=`<h4>✂️ Η κατασκευή</h4><p><b>Υλικά:</b> χαρτόνι, 5 καλαμάκια, 5 κομμάτια σπάγκου των 40 εκ., κολλητική ταινία, ψαλίδι, μολύβι.</p><ol><li>Σχεδίασε το χέρι σου στο χαρτόνι και κόψε το μαζί με ένα κομμάτι από τον πήχη.</li><li>Σε κάθε δάχτυλο σημείωσε τρεις κλειδώσεις (στον αντίχειρα δύο) και δίπλωσε εκεί το χαρτόνι.</li><li>Κόψε το καλαμάκι σε μικρά κομμάτια και κόλλησέ τα ανάμεσα στις κλειδώσεις. Άφησε κενό πάνω σε κάθε δίπλωμα.</li><li>Κόλλησε ένα μεγαλύτερο κομμάτι στην παλάμη, για κάθε δάχτυλο.</li><li>Πέρασε έναν σπάγκο από την άκρη κάθε δαχτύλου ως τον πήχη. Κόλλησε καλά μόνο την πάνω άκρη.</li><li>Τράβα έναν σπάγκο. Μέτρα πόσα εκατοστά τράβηξες και πόσο λύγισε το δάχτυλο.</li></ol><p class="muted" style="margin:0">Για μικρότερες τάξεις, το κόψιμο του χαρτονιού το κάνει καλύτερα ένας μεγάλος.</p>`},
+ metrisi(e){const d=LS.get('meas',{t:100,v:['','','','','']});e.innerHTML=`<h4>📋 Οι δικές σου μετρήσεις</h4><div class="row">Ζήτησα <input class="ans" style="width:80px" id="mt" value="${esc(d.t)}" aria-label="Ζητούμενη απόσταση"> εκ. και μέτρησα: ${d.v.map((v,i)=>`<input class="ans" style="width:74px" data-m="${i}" value="${esc(v)}" aria-label="Μέτρηση ${i+1}">`).join('')}</div><div class="tout" id="mo"></div>`;
+  const up=()=>{d.t=$('#mt').value;$$('[data-m]').forEach((x,i)=>d.v[i]=x.value);LS.put('meas',d);const a=d.v.map(v=>{try{return v.trim()?numOf(v):NaN}catch(_){return NaN}}).filter(isFinite);let t=0;try{t=numOf(d.t)}catch(_){}if(a.length<2||!t){$('#mo').textContent='Γράψε τουλάχιστον δύο μετρήσεις.';return}const m=mean(a),s=Math.sqrt(a.reduce((q,x)=>q+(x-m)**2,0)/a.length);$('#mo').innerHTML=`Μέσος όρος <b>${fmt(m)}</b> εκ. · τυπική απόκλιση <b>${fmt(s)}</b> · συστηματικό σφάλμα <b>${fmt((m-t)/t*100,1)}%</b> · διορθωτικός συντελεστής <b>${fmt(t/m,3)}</b>`};e.querySelectorAll('input').forEach(i=>i.oninput=up);up()},
+ microbit(e){const L=MISSIONS.filter(m=>deser(PROG[m.id]||[]).length);e.innerHTML=`<h4>🔌 Συνδεσμολογία για ρομπότ με δύο τροχούς</h4><div style="overflow-x:auto"><table class="t"><tr><th>Εξάρτημα</th><th>Ακροδέκτες</th></tr><tr><td>Οδηγός κινητήρων (H-bridge), αριστερός τροχός</td><td>P13, P14</td></tr><tr><td>Οδηγός κινητήρων, δεξιός τροχός</td><td>P15, P16</td></tr><tr><td>Αισθητήρας υπερήχων που δουλεύει στα 3 V</td><td>trig P8, echo P12</td></tr><tr><td>Αισθητήρας γραμμής</td><td>P0</td></tr><tr><td>Αισθητήρας υγρασίας</td><td>P1</td></tr></table></div><p>Οι κινητήρες παίρνουν ρεύμα από δική τους μπαταρία μέσω του οδηγού, ποτέ απευθείας από το micro:bit. Οι γειώσεις ενώνονται. Οι ακροδέκτες P8 και P12–P16 θέλουν πλακέτα επέκτασης. Έτοιμα ρομπότ του εμπορίου έχουν συχνά άλλη συνδεσμολογία: δες το φυλλάδιό τους και άλλαξε τους αριθμούς στον κώδικα.</p><h4>⬇ Τα προγράμματά μου</h4>${L.length?`<div class="row">${L.map(m=>`<button class="btn" data-d="${m.id}">${m.ic} ${esc(m.title)}</button>`).join('')}</div>`:'<p class="muted" style="margin:0">Δεν έχεις ακόμη πρόγραμμα. Λύσε μια αποστολή στην πόλη και θα εμφανιστεί εδώ.</p>'}`;
+  e.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const m=find(b.dataset.d);dl(m.id+'.py',mbCode(m,deser(PROG[m.id])),'text/x-python')})}};
+function dl(n,t,ty){const u=URL.createObjectURL(new Blob([t],{type:ty||'application/json'})),a=document.createElement('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+
+/* ---------- η πόλη ---------- */
+function renderCity(){const A=all(),n=A.filter(a=>DONE[a.id]).length,cols=innerWidth<700?3:8,cw=130,rh=170,W_=cols*cw;let g='',road='',oy=0;
+ for(const[lv,nm]of Object.entries(LVN)){const B=A.filter(a=>a.lv===lv),on_=B.filter(a=>DONE[a.id]).length,rows=Math.ceil(B.length/cols);g+=`<rect x="0" y="${oy}" width="${W_}" height="34" fill="#1f3442"/><text x="16" y="${oy+23}" font-size="16" font-weight="700" fill="#ffe48a">Συνοικία: ${nm}</text><text x="${W_-16}" y="${oy+23}" font-size="14" text-anchor="end" fill="#cfe0ea">${on_} από ${B.length}</text>`;
+ B.forEach((a,i)=>{const on=!!DONE[a.id],r=rng(hash(a.id)),c=i%cols,y=oy+34+(Math.floor(i/cols)+1)*rh-38,x=c*cw+18,w=94,h=66+Math.floor(r()*4)*12,col=on?['#e07a1f','#1b7f9c','#c02d5b','#2f8f57','#6d5bd0'][Math.floor(r()*5)]:'#34495a';let win='';for(let u=0;u<4;u++)for(let v=0;v<Math.floor((h-40)/14);v++)win+=`<rect x="${x+12+u*19}" y="${y-h+36+v*14}" width="11" height="8" rx="1.5" fill="${on?'#ffe48a':'#22323f'}"/>`;
+  const l=[''];a.b.split(' ').forEach(q=>{if((l[l.length-1]+' '+q).trim().length>17)l.push(q);else l[l.length-1]=(l[l.length-1]+' '+q).trim()});
+  g+=`<g class="b" data-i="${a.id}" tabindex="0" role="button" aria-label="${esc(a.b)}: ${esc(a.title)}${on?', ολοκληρωμένη':''}"><rect x="${x}" y="${y-h}" width="${w}" height="${h}" rx="5" fill="${col}"/>${win}<text x="${x+w/2}" y="${y-h+25}" font-size="20" text-anchor="middle" opacity="${on?1:.45}">${a.ic}</text>${l.slice(0,3).map((t,k)=>`<text x="${x+w/2}" y="${y+15+k*12}" font-size="11" text-anchor="middle" fill="${on?'#fff':'#9fb2c0'}">${esc(t)}</text>`).join('')}</g>`});
+ for(let r=1;r<=rows;r++)road+=`<rect x="0" y="${oy+34+r*rh-38}" width="${W_}" height="3" fill="#4d6476"/>`;oy+=34+rows*rh+6}const H_=oy;
+ $('#task').innerHTML=`<h2>🗺️ Η πόλη μου</h2><p>${n===0?'Η πόλη κοιμάται. Κάθε αποστολή και κάθε δραστηριότητα που ολοκληρώνεις ανάβει ένα κτίριο.':n===A.length?'Όλη η πόλη είναι φωτισμένη. Τώρα φτιάξε μια δική σου αποστολή για τους συμμαθητές σου.':`Φωτισμένα κτίρια: ${n} από ${A.length}. Πάτησε ένα κτίριο για να πας στη δραστηριότητά του.`}</p>`;
+ $('#work').innerHTML=`<div class="city"><svg viewBox="0 0 ${W_} ${H_}" font-family="Segoe UI,system-ui,Arial,sans-serif"><rect width="${W_}" height="${H_}" fill="#16242f"/>${road}${g}</svg></div>`;$$('.city g.b').forEach(b=>{b.onclick=()=>open_(b.dataset.i);b.onkeydown=e=>{if(e.key==='Enter')b.onclick()}})}
+/* ---------- δικές μου, ημερολόγιο, βοήθεια ---------- */
+function mineM(){modal(`<h2>📁 Οι δικές μου δραστηριότητες</h2><div class="row"><button class="btn pri" id="nm">➕ Νέα αποστολή</button><button class="btn pri" id="nq">➕ Νέες ερωτήσεις</button><button class="btn" id="ex" ${MINE.length?'':'disabled'}>⬇ Εξαγωγή</button><label class="btn">⬆ Εισαγωγή<input type="file" id="im" accept=".json,application/json" hidden></label></div>${MINE.length?`<table class="t" style="margin-top:12px">${MINE.map((d,i)=>`<tr><td><b>${esc(d.title)}</b><br><small class="muted">${LVN[d.lv]} · ${d.kind==='q'?'ερωτήσεις':d.ver?'αποστολή':'αποστολή που περιμένει τη λύση σου'}</small></td><td><div class="row"><button class="btn" data-g="${i}">Άνοιξε</button><button class="btn" data-e="${i}">✏️</button><button class="btn" data-r="${i}" aria-label="Διαγραφή">🗑</button></div></td></tr>`).join('')}</table>`:'<p class="muted">Σχεδίασε μια πίστα με κτίρια, στάσεις και γλάστρες, ή γράψε ερωτήσεις πάνω σε έναν μηχανισμό του συνεργείου.</p>'}<p class="row" style="margin-top:14px"><button class="btn" data-x>Κλείσιμο</button></p>`);
+ $('#nm').onclick=()=>edM();$('#nq').onclick=()=>edQ();$('#ex').onclick=()=>{const L=MINE.filter(d=>d.kind==='q'||d.ver);if(L.length<MINE.length)toast('Οι αποστολές που δεν έχεις λύσει ακόμη δεν εξάγονται.');if(L.length)dl('rompotoupoli-dikes-mou.json',JSON.stringify({efarmogi:'rompotoupoli',ekdosi:1,drastiriotites:L},null,1))};
+ $('#im').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(imp)};
+ $$('[data-g]').forEach(b=>b.onclick=()=>{closeM();open_(MINE[b.dataset.g].id)});$$('[data-e]').forEach(b=>b.onclick=()=>{const d=MINE[b.dataset.e];d.kind==='q'?edQ(d):edM(d)});$$('[data-r]').forEach(b=>b.onclick=()=>{const d=MINE.splice(b.dataset.r,1)[0];LS.put('mine',MINE);if(S.act&&S.act.id===d.id)goSec(S.sec);else renderList();mineM()})}
+function okM(d){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b,pt=p=>Array.isArray(p)&&n(p[0],0,W)&&n(p[1],0,H);if(!d||typeof d.title!=='string'||typeof d.intro!=='string'||!LVN[d.lv])return false;if(d.kind==='q')return(!d.tool||!!TOOLS[d.tool])&&Array.isArray(d.items)&&d.items.length>0&&d.items.every(i=>{if(typeof i.q!=='string')return false;if(i.k==='num'){try{numOf(i.a);return true}catch(e){return false}}return i.k==='ch'&&Array.isArray(i.o)&&i.o.filter(o=>o[1]).length===1});
+ return d.kind==='m'&&pt(d.s)&&['o','z','p'].every(k=>Array.isArray(d[k])&&d[k].every(pt))&&testAll(hyd(d),deser(d.sol||[])).ok}
+function imp(t){let n=0,x=0;try{const j=JSON.parse(t);if(j.efarmogi!=='rompotoupoli')throw 0;for(const d of j.drastiriotites){let ok=false;try{ok=okM(d)}catch(e){}if(!ok){x++;continue}d.id='m'+Date.now().toString(36)+n;if(d.kind==='m')d.ver=1;MINE.push(d);n++}LS.put('mine',MINE)}catch(e){toast('Αυτό το αρχείο δεν είναι από τη Ρομποτούπολη.');return}renderList();mineM();toast(`Νέες δραστηριότητες: ${n}.${x?` Με λάθος, που έμειναν έξω: ${x}.`:''}`)}
+const head=d=>`<label class="fld">Τίτλος<input id="eT" value="${esc(d.title)}" maxlength="70"></label><label class="fld">Εκφώνηση<textarea id="eI" rows="3">${esc(d.intro)}</textarea></label><label class="fld">Βαθμίδα<select id="eL">${Object.entries(LVN).map(([k,v])=>`<option value="${k}" ${d.lv===k?'selected':''}>${v}</option>`).join('')}</select></label>`;
+function edM(old){const d=old?JSON.parse(JSON.stringify(old)):{kind:'m',title:'',intro:'',lv:S.lv||'G',s:[20,20,0],o:[],z:[],p:[],max:0,noise:0,hint:''};let tool='o';
+ modal(`<h2>${old?'Αλλαγή αποστολής':'Νέα αποστολή'}</h2>${head(d)}<p style="margin:8px 0 4px"><b>Η πίστα.</b> Διάλεξε τι βάζεις και πάτησε πάνω στις διασταυρώσεις.</p><div class="row vr" id="eTl">${[['o','🧱 Κτίριο'],['z','📍 Στάση'],['p','🥀 Διψασμένη γλάστρα'],['q','🌿 Ποτισμένη γλάστρα'],['s','🤖 Αφετηρία'],['t','↺ Γύρνα το ρομπότ'],['x','✕ Σβήσε']].map(t=>`<button data-tl="${t[0]}">${t[1]}</button>`).join('')}</div><canvas id="eC" style="width:100%;display:block;margin:8px 0;border:1px solid var(--line);border-radius:8px"></canvas><p class="muted" style="margin:0">Οι στάσεις παίρνουν αριθμό με τη σειρά που τις βάζεις. Στην τελευταία τερματίζει το ρομπότ.</p><div class="row"><label class="fld" style="flex:1">Το πολύ πλακίδια (0: χωρίς όριο)<input id="eM" type="number" min="0" max="60" value="${d.max}"></label><label class="row" style="margin-top:18px"><input type="checkbox" id="eN" ${d.noise?'checked':''}> τροχοί που γλιστρούν</label></div><label class="fld">Βοήθεια (προαιρετικά)<input id="eH" value="${esc(d.hint)}"></label><div id="eE"></div><div class="row"><button class="btn pri" id="eS">Αποθήκευση και λύση</button><button class="btn" data-x>Άκυρο</button></div>`);
+ const cv=$('#eC'),re=()=>{draw(cv,hyd({...d,id:'e'}).world(),null);$$('[data-tl]').forEach(b=>b.classList.toggle('on',b.dataset.tl===tool))};$$('[data-tl]').forEach(b=>b.onclick=()=>{if(b.dataset.tl==='t'){d.s[2]=(d.s[2]+90)%360}else tool=b.dataset.tl;re()});
+ cv.onclick=e=>{const r=cv.getBoundingClientRect(),k=W/r.width,x=Math.max(20,Math.min(W-20,Math.round((e.clientX-r.left)*k/20)*20)),y=Math.max(20,Math.min(H-20,Math.round((r.height-(e.clientY-r.top))*k/20)*20)),at=p=>p[0]===x&&p[1]===y;if(at(d.s)&&tool!=='s'){toast('Εδώ ξεκινά το ρομπότ.');return}for(const q of['o','z','p'])d[q]=d[q].filter(p=>!at(p));if(tool==='s'){d.s=[x,y,d.s[2]]}else if(tool==='p')d.p.push([x,y,20]);else if(tool==='q')d.p.push([x,y,70]);else if(tool!=='x')d[tool].push([x,y]);re()};re();
+ $('#eS').onclick=()=>{d.title=$('#eT').value.trim();d.intro=$('#eI').value.trim();d.lv=$('#eL').value;d.max=Math.max(0,parseInt($('#eM').value)||0);d.noise=$('#eN').checked?1:0;d.hint=$('#eH').value.trim();const er=!d.title?'Λείπει ο τίτλος.':!d.intro?'Λείπει η εκφώνηση.':!d.z.length&&!d.p.length?'Βάλε τουλάχιστον μία στάση ή μία γλάστρα, για να υπάρχει στόχος.':'';if(er){$('#eE').innerHTML=`<div class="fb">${er}</div>`;return}
+  d.ver=0;d.sol=null;if(old)MINE[MINE.findIndex(q=>q.id===d.id)]=d;else{d.id='m'+Date.now().toString(36);MINE.push(d)}delete DONE[d.id];delete TRY[d.id];LS.put('mine',MINE);closeM();open_(d.id)}}
+function edQ(old){const d=old?JSON.parse(JSON.stringify(old)):{kind:'q',title:'',intro:'',lv:S.lv||'G',tool:'',items:[{k:'num',q:'',a:'',u:'',h:'',tol:0}]};
+ modal(`<h2>${old?'Αλλαγή ερωτήσεων':'Νέες ερωτήσεις'}</h2>${head(d)}<label class="fld">Μηχανισμός δίπλα στις ερωτήσεις<select id="eO"><option value="">Κανένας</option>${Object.entries(TOOLS).map(([k,t])=>`<option value="${k}" ${d.tool===k?'selected':''}>${t.n}</option>`).join('')}</select></label><div id="eQ"></div><div class="row"><button class="btn" id="a1">＋ Ερώτηση με αριθμό</button><button class="btn" id="a2">＋ Ερώτηση επιλογής</button></div><div id="eE"></div><div class="row" style="margin-top:12px"><button class="btn pri" id="eS">Αποθήκευση</button><button class="btn" data-x>Άκυρο</button></div>`);
+ const rd=()=>$$('[data-q]').forEach(e=>{const i=d.items[e.dataset.q],g=n=>(e.querySelector(`[data-n=${n}]`)||{value:''}).value;i.q=g('q').trim();i.h=g('h').trim();if(i.k==='num'){i.a=g('a').trim();i.u=g('u').trim();try{i.tol=Math.abs(numOf(g('tol')||'0'))}catch(_){i.tol=0}}else i.o=g('o').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>[s.replace(/^\*\s*/,''),/^\*/.test(s)?1:0])});
+ const re=()=>{$('#eQ').innerHTML=d.items.map((i,n)=>`<div class="panel" data-q="${n}"><div class="row"><b>Ερώτηση ${n+1}</b><span style="flex:1"></span><button class="btn" data-del="${n}" aria-label="Διαγραφή ερώτησης">🗑</button></div><label class="fld">Κείμενο<input data-n="q" value="${esc(i.q)}"></label>${i.k==='num'?`<div class="row"><label class="fld" style="flex:2">Σωστή απάντηση (αριθμός ή πράξη)<input data-n="a" value="${esc(i.a)}"></label><label class="fld" style="flex:1">Μονάδα<input data-n="u" value="${esc(i.u)}"></label><label class="fld" style="flex:1">Ανοχή ±<input data-n="tol" value="${fmt(i.tol||0,4)}"></label></div>`:`<label class="fld">Μία επιλογή σε κάθε γραμμή. Βάλε * μπροστά στη σωστή.<textarea data-n="o" rows="4">${esc((i.o||[]).map(o=>(o[1]?'* ':'')+o[0]).join('\n'))}</textarea></label>`}<label class="fld">Βοήθεια<input data-n="h" value="${esc(i.h)}"></label></div>`).join('');$$('[data-del]').forEach(b=>b.onclick=()=>{rd();d.items.splice(b.dataset.del,1);re()})};re();
+ $('#a1').onclick=()=>{rd();d.items.push({k:'num',q:'',a:'',u:'',h:'',tol:0});re()};$('#a2').onclick=()=>{rd();d.items.push({k:'ch',q:'',o:[],h:''});re()};
+ $('#eS').onclick=()=>{rd();d.title=$('#eT').value.trim();d.intro=$('#eI').value.trim();d.lv=$('#eL').value;d.tool=$('#eO').value;let er=!d.title?'Λείπει ο τίτλος.':!d.intro?'Λείπει η εκφώνηση.':!d.items.length?'Βάλε τουλάχιστον μία ερώτηση.':'';d.items.forEach((i,n)=>{if(er)return;if(!i.q)er=`Η ερώτηση ${n+1} δεν έχει κείμενο.`;else if(i.k==='num'){try{const v=numOf(i.a);if(!checkNum({ans:v,tol:i.tol},i.a).ok)er=`Η απάντηση της ερώτησης ${n+1} δεν περνά τον έλεγχο.`}catch(e){er=`Ερώτηση ${n+1}: ${e.message}`}}else if(i.o.length<2||i.o.filter(o=>o[1]).length!==1)er=`Η ερώτηση ${n+1} θέλει τουλάχιστον δύο επιλογές και ακριβώς μία με *.`});if(er){$('#eE').innerHTML=`<div class="fb">${esc(er)}</div>`;return}
+  if(old)MINE[MINE.findIndex(q=>q.id===d.id)]=d;else{d.id='m'+Date.now().toString(36);MINE.push(d)}LS.put('it.'+d.id,{});LS.put('mine',MINE);closeM();open_(d.id)}}
+function logM(){const E=Object.entries(NOTES),R=Object.entries(TRY).filter(([k,t])=>t.n&&find(k));modal(`<h2>📓 Το ημερολόγιο του μηχανικού</h2>${E.length?E.map(([k,n])=>`<h3 style="margin:14px 0 2px">${esc(n.n)}</h3><p class="muted" style="margin:0">${esc(n.q)}</p><p style="white-space:pre-wrap;margin:4px 0">${esc(n.t)}</p>`).join(''):'<p class="muted">Ό,τι γράφεις στο τέλος κάθε αποστολής μαζεύεται εδώ.</p>'}${R.length?`<h3>Δοκιμές</h3><table class="t"><tr><th>Αποστολή</th><th>Δοκιμές</th><th>Αποτέλεσμα</th></tr>${R.map(([k,t])=>`<tr><td>${esc(find(k).title)}</td><td>${t.n}</td><td>${DONE[k]?'ολοκληρώθηκε':'σε εξέλιξη'}</td></tr>`).join('')}</table>`:''}<p class="row"><button class="btn pri" onclick="print()">🖨 Εκτύπωση</button><button class="btn" data-x>Κλείσιμο</button></p>`)}
+function helpM(){modal(`<h2>🤖 Ρομποτούπολη: πώς δουλεύει</h2><p>Μια πόλη που τη δουλεύουν ρομπότ, και τα ρομπότ τα προγραμματίζεις εσύ.</p><ul><li><b>🏙️ Αποστολές:</b> πρώτα προβλέπεις με Μαθηματικά, μετά φτιάχνεις πρόγραμμα με πλακίδια, το τρέχεις και το διορθώνεις.</li><li><b>🔧 Συνεργείο:</b> μοχλοί, γρανάζια, ράμπες, τροχαλίες, έμβολα και βραχίονες που κινούνται μπροστά σου.</li><li><b>📡 Σήμερα:</b> από την οθόνη στην πραγματικότητα. Κατασκευές, μετρήσεις, micro:bit, μηχανική μάθηση, drones, αυτόνομα οχήματα.</li><li><b>🗺️ Η πόλη μου:</b> κάθε δραστηριότητα που ολοκληρώνεις ανάβει ένα κτίριο στη συνοικία της βαθμίδας σου.</li></ul><p><b>Για να ξεκινήσεις:</b> πάτησε ένα χρωματιστό πλακίδιο για να μπει στο πρόγραμμα, άλλαξε τον αριθμό στο άσπρο κουτάκι και πάτησε ▶ Εκτέλεση. Πατώντας ένα πλακίδιο του προγράμματος, το μετακινείς, το αντιγράφεις ή το σβήνεις.</p><p>Γρανάζια ⚙️: στις αποστολές παίρνεις 1 για τη λύση, 1 για σωστή πρόβλεψη με την πρώτη και 1 αν δεν ζήτησες βοήθεια.</p><p>📄 <a href="odigies.html" target="_blank" rel="noopener">Αναλυτικές οδηγίες</a> · 📘 <a href="odigos.html" target="_blank" rel="noopener">Οδηγός για το σχολείο (με λύσεις)</a></p><button class="btn pri" data-x>Εντάξει</button>`)}
+$('#hList').onclick=()=>{const c=$('#app').classList;if(innerWidth<=900){c.toggle('showlist');scrollTo(0,0)}else{c.toggle('nolist');setTimeout(()=>M&&isM(S.act||{})&&paint(),30)}};
+$('#hHelp').onclick=helpM;$('#hMine').onclick=mineM;$('#hLog').onclick=logM;$('#mod').onclick=e=>{if(e.target===$('#mod')&&!$('#eS'))closeM()};addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+goSec(SECN[S.sec]?S.sec:'poli');if(!LS.get('seen',0)){LS.put('seen',1);helpM()}
+</script>
+<!-- ψηφιακός βοηθός --><script src="../../voithos/voithos.js" data-root="../../" data-app="rompotoupoli" defer></script>
+<!-- κουμπί επιστροφής --><script src="../../epistrofi.js" data-root="../../" defer></script>
+<script data-goatcounter="https://kogavr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
