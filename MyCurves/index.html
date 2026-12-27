@@ -31,6 +31,21 @@ th{background:#e9eef4;color:var(--nav)}
 footer{color:var(--mut);font-size:.85rem;text-align:center;padding:10px 0 40px}
 .apps-home{display:inline-block;color:#fff;opacity:.9;text-decoration:none;font-size:.9rem;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:3px 10px;margin-bottom:8px}
 .apps-home:hover,.apps-home:focus{opacity:1;background:rgba(255,255,255,.15)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.jump a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;color:var(--nav);text-decoration:none;font-size:.92rem}
+.jump a:hover,.jump a:focus-visible{border-color:var(--nav)}
+h2.sec{margin:26px 0 0}
+.enotita{background:#eaf2ec;border:1px solid #cfe0d4;border-radius:16px;padding:6px 22px 4px;margin:10px 0 34px}
+.enotita>h2{color:#2d6a4f}
+.enotita>p{max-width:860px}
+.enotita a{color:#2d6a4f}
+.secbtn{display:inline-block;font-weight:600}
+.grid.apps{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px;margin:16px 0 22px}
+a.card.app{border-top-width:4px}
+.card.app h3{font-size:1.08rem;margin:.1em 0 .2em;color:#2d6a4f}
+.card.app .eq{font-family:Georgia,serif;font-size:.98rem}
+.card.app p{font-size:.93rem}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -38,10 +53,12 @@ footer{color:var(--mut);font-size:.85rem;text-align:center;padding:10px 0 40px}
   <div class="wrap">
     <a class="apps-home" href="../index.html">⌂ Οι Εφαρμογές μου</a>
     <h1>Επώνυμες καμπύλες</h1>
-    <p>Είκοσι τρία σενάρια για το Λύκειο, ένα για κάθε επώνυμη καμπύλη. Το καθένα ξεκινά από ένα πραγματικό πρόβλημα, περνά από χειραπτικά υλικά και ψηφιακά εργαστήρια, και καταλήγει στην εξίσωση της καμπύλης. Περιλαμβάνουν φύλλα εργασίας για εκτύπωση, κώδικα GeoGebra, prompts για ΤΝ και Σωκρατικό οδηγό. Κάθε σελίδα λειτουργεί χωρίς σύνδεση.</p>
+    <p>Είκοσι τρία σενάρια για το Λύκειο, ένα για κάθε επώνυμη καμπύλη, και μια ενότητα με επτά εφαρμογές για τις καμπύλες καταδίωξης και τις σπείρες. Το καθένα ξεκινά από ένα πραγματικό πρόβλημα, περνά από χειραπτικά υλικά και ψηφιακά εργαστήρια, και καταλήγει στην εξίσωση της καμπύλης. Περιλαμβάνουν φύλλα εργασίας για εκτύπωση, κώδικα GeoGebra, prompts για ΤΝ και Σωκρατικό οδηγό. Κάθε σελίδα λειτουργεί χωρίς σύνδεση.</p>
   </div>
 </header>
 <main class="wrap">
+  <nav class="jump" aria-label="Μέρη της συλλογής"><a href="#senaria">23 διδακτικά σενάρια</a><a href="#katadioxi">Ενότητα: καμπύλες καταδίωξης και σπείρες (7 εφαρμογές)</a><a href="#matia">Οι καμπύλες με μια ματιά</a></nav>
+  <h2 id="senaria" class="sec">Τα διδακτικά σενάρια</h2>
   <div class="grid">
     <a class="card" style="--c:#2d6a4f" href="01_konikes_tomes/senario.html">
       <img src="01_konikes_tomes/eikona.jpg" alt="Στιγμιότυπο: ακτίνες που ανακλώνται στην έλλειψη από εστία σε εστία" width="640" height="360">
@@ -275,7 +292,78 @@ footer{color:var(--mut);font-size:.85rem;text-align:center;padding:10px 0 40px}
     </a>
   </div>
 
-  <h2>Οι καμπύλες με μια ματιά</h2>
+  <section id="katadioxi" class="enotita">
+    <h2>Ενότητα: Καμπύλες καταδίωξης και σπείρες</h2>
+    <p>Επτά διαδραστικές εφαρμογές για ένα κοινό ερώτημα: ποια διαδρομή διαγράφει ένα σώμα που ακολουθεί έναν απλό κανόνα κίνησης; Πρώτα βλέπεις την τεθλασμένη, που ο διώκτης διορθώνει κάθε Δt, και μετά την ομαλή καμπύλη στην οποία καταλήγει. Η θεωρία γράφεται χωρίς διαφορικές εξισώσεις, με ορθογώνια τρίγωνα, γεωμετρική πρόοδο και νόμο των ημιτόνων. Ταιριάζουν με τα σενάρια <a href="20_kampyli_katadioxis/senario.html">Καμπύλη καταδίωξης</a>, <a href="19_elkousa/senario.html">Έλκουσα</a> και <a href="18_logarithmiki_speira/senario.html">Λογαριθμική σπείρα</a>.</p>
+    <p><a class="secbtn" href="katadioxi_kai_spires/index.html">Η σελίδα της ενότητας, με τον πίνακα που δείχνει πώς συνδέονται οι επτά εφαρμογές</a></p>
+    <div class="grid apps">
+    <a class="card app" style="--c:#2d6a4f" href="katadioxi_kai_spires/01_skylos_afentiko/efarmogi.html">
+      <img src="katadioxi_kai_spires/01_skylos_afentiko/eikona.jpg" alt="Στιγμιότυπο της εφαρμογής: Ο σκύλος που τρέχει στο αφεντικό του" width="640" height="360">
+      <div class="cb">
+        <h3>Ο σκύλος που τρέχει στο αφεντικό του</h3>
+        <div class="eq">T = βv / (v² − u²)</div>
+        <p>Ο σκύλος στοχεύει κάθε φορά εκεί που βλέπει το αυτοκίνητο. Η τεθλασμένη γίνεται η καμπύλη καταδίωξης, με τύπο για τον χρόνο και το σημείο συνάντησης.</p>
+        <div class="tags"><span>4 καταστάσεις</span><span>7 δραστηριότητες</span><span>Γυμνάσιο–Λύκειο</span></div>
+      </div>
+    </a>
+    <a class="card app" style="--c:#2d6a4f" href="katadioxi_kai_spires/02_amaksoeidis_louri/efarmogi.html">
+      <img src="katadioxi_kai_spires/02_amaksoeidis_louri/eikona.jpg" alt="Στιγμιότυπο της εφαρμογής: Ο σκύλος με το λουρί: η αμαξοειδής" width="640" height="360">
+      <div class="cb">
+        <h3>Ο σκύλος με το λουρί: η αμαξοειδής</h3>
+        <div class="eq">t = (ℓ/u)·ln tan(α/2)</div>
+        <p>Το λουρί έχει σταθερό μήκος και τραβά τον σκύλο, ενώ το αφεντικό προχωρά ευθεία. Η απόσταση μένει ίδια και η καμπύλη είναι η αμαξοειδής.</p>
+        <div class="tags"><span>2 καταστάσεις</span><span>5 δραστηριότητες</span><span>Λύκειο</span></div>
+      </div>
+    </a>
+    <a class="card app" style="--c:#2d6a4f" href="katadioxi_kai_spires/03_stochos_se_kyklo/efarmogi.html">
+      <img src="katadioxi_kai_spires/03_stochos_se_kyklo/eikona.jpg" alt="Στιγμιότυπο της εφαρμογής: Ο στόχος που τρέχει σε κύκλο" width="640" height="360">
+      <div class="cb">
+        <h3>Ο στόχος που τρέχει σε κύκλο</h3>
+        <div class="eq">ρ = R·u/v</div>
+        <p>Ο διώκτης ξεκινά από το κέντρο και κυνηγά στόχο που γυρίζει. Αν είναι πιο αργός, καταλήγει σε κύκλο. Αν είναι ταχύτερος, τον πιάνει.</p>
+        <div class="tags"><span>3 καταστάσεις</span><span>5 δραστηριότητες</span><span>Γυμνάσιο–Λύκειο</span></div>
+      </div>
+    </a>
+    <a class="card app" style="--c:#2d6a4f" href="katadioxi_kai_spires/04_tesseris_spires/efarmogi.html">
+      <img src="katadioxi_kai_spires/04_tesseris_spires/eikona.jpg" alt="Στιγμιότυπο της εφαρμογής: Τέσσερα ζώα στις γωνίες τετραγώνου" width="640" height="360">
+      <div class="cb">
+        <h3>Τέσσερα ζώα στις γωνίες τετραγώνου</h3>
+        <div class="eq">T = R / (v·sin(π/n))</div>
+        <p>Κάθε ζώο κυνηγά το επόμενο. Το τετράγωνο μικραίνει και στρέφεται, και η διαδρομή είναι λογαριθμική σπείρα. Μπορείς να αλλάξεις τον αριθμό των ζώων.</p>
+        <div class="tags"><span>3 καταστάσεις</span><span>5 δραστηριότητες</span><span>Γυμνάσιο–Λύκειο</span></div>
+      </div>
+    </a>
+    <a class="card app" style="--c:#2d6a4f" href="katadioxi_kai_spires/05_katefthynsi_provlepsi/efarmogi.html">
+      <img src="katadioxi_kai_spires/05_katefthynsi_provlepsi/eikona.jpg" alt="Στιγμιότυπο της εφαρμογής: Στοχεύω εκεί που θα είναι" width="640" height="360">
+      <div class="cb">
+        <h3>Στοχεύω εκεί που θα είναι</h3>
+        <div class="eq">T = β / √(u² − v²)</div>
+        <p>Με το ρυθμιστικό λ διαλέγεις αν ο διώκτης στοχεύει εκεί που είναι ο στόχος ή εκεί που θα είναι. Βλέπεις πώς αλλάζουν η διαδρομή και ο χρόνος.</p>
+        <div class="tags"><span>3 καταστάσεις</span><span>5 δραστηριότητες</span><span>Λύκειο</span></div>
+      </div>
+    </a>
+    <a class="card app" style="--c:#2d6a4f" href="katadioxi_kai_spires/06_statheri_gonia/efarmogi.html">
+      <img src="katadioxi_kai_spires/06_statheri_gonia/eikona.jpg" alt="Στιγμιότυπο της εφαρμογής: Σταθερή γωνία: η πεταλούδα και η λάμπα" width="640" height="360">
+      <div class="cb">
+        <h3>Σταθερή γωνία: η πεταλούδα και η λάμπα</h3>
+        <div class="eq">r = D·e<sup>−θ·cot α</sup></div>
+        <p>Η πεταλούδα πετά ευθεία με σταθερή γωνία α ως προς την ευθεία προς τη λάμπα. Όσο μεγαλύτερη η α, τόσες περισσότερες οι στροφές της σπείρας.</p>
+        <div class="tags"><span>2 καταστάσεις</span><span>5 δραστηριότητες</span><span>Λύκειο</span></div>
+      </div>
+    </a>
+    <a class="card app" style="--c:#2d6a4f" href="katadioxi_kai_spires/07_apolloniou_problima/efarmogi.html">
+      <img src="katadioxi_kai_spires/07_apolloniou_problima/eikona.jpg" alt="Στιγμιότυπο της εφαρμογής: Το πρόβλημα καταδίωξης του Απολλώνιου" width="640" height="360">
+      <div class="cb">
+        <h3>Το πρόβλημα καταδίωξης του Απολλώνιου</h3>
+        <div class="eq">ημφ = (v/V)·ημθ</div>
+        <p>Ένα πλοίο πλέει ευθεία και ένα άλλο θέλει να το συναντήσει όσο γίνεται νωρίτερα. Η καλύτερη πορεία είναι ευθεία και το σημείο συνάντησης βρίσκεται πάνω στον κύκλο του Απολλώνιου.</p>
+        <div class="tags"><span>3 καταστάσεις</span><span>7 δραστηριότητες</span><span>Λύκειο</span></div>
+      </div>
+    </a>
+    </div>
+  </section>
+
+  <h2 id="matia">Οι καμπύλες με μια ματιά</h2>
   <table>
     <tr><th style="width:16%">Καμπύλη</th><th style="width:22%">Εξίσωση</th><th>Γεωμετρικός ορισμός</th><th style="width:24%">Πού τη συναντάμε</th></tr>
     <tr><td>Κύκλος</td><td>(x − x₀)² + (y − y₀)² = R²</td><td>Τα σημεία που απέχουν R από ένα σταθερό σημείο, το κέντρο.</td><td>Τροχοί, σιντριβάνια</td></tr>

@@ -32,6 +32,22 @@
 | 22 | **Καμπύλες Bézier** | πώς σχεδιάζει ο υπολογιστής; | [Άνοιγμα](22_bezier/senario.html) |
 | 23 | **Ελλειπτικές καμπύλες** | πώς φτιάχνεται ένα κοινό μυστικό; | [Άνοιγμα](23_elleiptikes/senario.html) |
 
+## Ενότητα: Καμπύλες καταδίωξης και σπείρες
+
+Στον φάκελο `katadioxi_kai_spires/` υπάρχουν επτά διαδραστικές εφαρμογές για διαδρομές που προκύπτουν από έναν απλό κανόνα κίνησης. Η θεωρία τους γράφεται χωρίς διαφορικές εξισώσεις.
+
+| # | Εφαρμογή | Καμπύλη | |
+|---|---|---|---|
+| 1 | Ο σκύλος που τρέχει στο αφεντικό του | Καμπύλη καταδίωξης, ραδιόδρομος | [Άνοιγμα](katadioxi_kai_spires/01_skylos_afentiko/efarmogi.html) |
+| 2 | Ο σκύλος με το λουρί | Αμαξοειδής (έλκουσα) | [Άνοιγμα](katadioxi_kai_spires/02_amaksoeidis_louri/efarmogi.html) |
+| 3 | Ο στόχος που τρέχει σε κύκλο | Κύκλος και σπείρα | [Άνοιγμα](katadioxi_kai_spires/03_stochos_se_kyklo/efarmogi.html) |
+| 4 | Τέσσερα ζώα στις γωνίες τετραγώνου | Λογαριθμική σπείρα | [Άνοιγμα](katadioxi_kai_spires/04_tesseris_spires/efarmogi.html) |
+| 5 | Στοχεύω εκεί που θα είναι | Καταδίωξη με πρόβλεψη | [Άνοιγμα](katadioxi_kai_spires/05_katefthynsi_provlepsi/efarmogi.html) |
+| 6 | Η πεταλούδα και η λάμπα | Λογαριθμική σπείρα | [Άνοιγμα](katadioxi_kai_spires/06_statheri_gonia/efarmogi.html) |
+| 7 | Το πρόβλημα καταδίωξης του Απολλώνιου | Ευθεία αναχαίτιση, κύκλος του Απολλώνιου | [Άνοιγμα](katadioxi_kai_spires/07_apolloniou_problima/efarmogi.html) |
+
+Η παλιά διεύθυνση `myschoolmath/kampyles_katadioxis_kai_spires/` μεταφέρει αυτόματα εδώ.
+
 ## Τι περιέχει κάθε σενάριο
 
 Όλα τα σενάρια έχουν την ίδια δομή:
@@ -64,7 +80,8 @@ MyCurves/
 │   └── eikona.jpg          εικόνα για την κάρτα της αρχικής
 ├── 02_astroeidis/
 │   └── …
-└── 23_elleiptikes/
+├── 23_elleiptikes/
+└── katadioxi_kai_spires/   ενότητα: 7 εφαρμογές καταδίωξης και σπειρών (index.html + 01_…07_/efarmogi.html)
 ```
 
 ## Σημειώσεις
