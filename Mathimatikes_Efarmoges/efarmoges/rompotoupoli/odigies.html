@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ρομποτούπολη: Οδηγίες χρήσης</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2a2a; --muted:#5d6666; --line:#dfe4e4; --accent:#2a8a7a; --accent-soft:#dcefeb; --gold:#e0a93a; --gold-soft:#fbeed3; --bg:#f3f5f5; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans',system-ui,Arial,sans-serif; font-size:17px; line-height:1.6; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); max-width:1240px; margin:0 auto; gap:28px; padding:28px 24px 60px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } nav.toc { position:static !important; } }
+  nav.toc { position:sticky; top:20px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; font-size:15px; }
+  nav.toc b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.1em; color:var(--accent); }
+  nav.toc ol { margin:0; padding-left:20px; } nav.toc li { margin:6px 0; }
+  nav.toc a { color:var(--ink); text-decoration:none; } nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+  nav.toc .print { margin-top:14px; width:100%; padding:8px; border-radius:10px; border:1.5px solid #cfd5d5; background:#fff; cursor:pointer; font:500 14px 'Noto Sans',sans-serif; }
+  main { background:#fff; border:1px solid var(--line); border-radius:18px; padding:36px 44px 48px; }
+  @media (max-width:600px) { main { padding:24px 18px; } }
+  header.title { display:flex; gap:18px; align-items:center; margin-bottom:8px; }
+  h1 { font-family:'Noto Serif',Georgia,serif; font-size:clamp(26px,3.4vw,38px); line-height:1.2; margin:0; }
+  .byline { color:var(--muted); font-size:14.5px; margin:6px 0 22px; }
+  .lead p { font-size:18.5px; }
+  h2 { font-size:25px; margin:44px 0 12px; padding-top:8px; border-top:2px solid var(--accent-soft); display:flex; gap:12px; align-items:baseline; }
+  h2 .n { flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-size:17px; display:inline-flex; align-items:center; justify-content:center; transform:translateY(-2px); }
+  p { margin:10px 0; } ul,ol { padding-left:24px; } li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:15.5px; display:block; overflow-x:auto; }
+  th,td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--accent-soft); color:#1e5c52; }
+  tr:nth-child(even) td { background:#fafbfb; }
+  td:first-child { font-weight:600; }
+  code { background:#f1f4f4; border-radius:5px; padding:0 5px; }
+  .back { display:inline-block; margin-top:30px; font-size:14px; color:var(--accent); }
+  @media print { body { background:#fff; font-size:11.5pt; } .layout { display:block; padding:0; } nav.toc,.back { display:none; } main { border:none; padding:0; } h2 { break-after:avoid; } table { break-inside:avoid; display:table; } }
+  h3 { font-size:19px; margin:26px 0 6px; color:#1e5c52; }
+  .lead2 { background:#dcefea; border:1px solid #b6dcd4; border-radius:12px; padding:10px 14px; margin:12px 0 18px; }
+  h4 { font-size:17px; margin:22px 0 4px; } main ol ul { margin:4px 0; } @media (max-width:900px) { .layout { grid-template-columns:minmax(0,1fr); padding:16px 12px 60px; } h1,h2,h3,h4 { overflow-wrap:anywhere; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Περιεχόμενα">
+    <b>ΠΕΡΙΕΧΟΜΕΝΑ</b>
+    <ol>
+<li><a href="#s1">Οι ενότητες</a></li>
+<li><a href="#s2">Πώς λύνεται μια αποστολή</a></li>
+<li><a href="#s3">Τι γράφεται στα άσπρα κουτάκια</a></li>
+<li><a href="#s4">Οι τέσσερις όψεις του προγράμματος</a></li>
+<li><a href="#s5">Πώς ελέγχονται οι απαντήσεις</a></li>
+<li><a href="#s6">Γρανάζια και βοήθεια</a></li>
+<li><a href="#s7">Το ημερολόγιο του μηχανικού</a></li>
+<li><a href="#s8">Δικές μου δραστηριότητες</a></li>
+<li><a href="#s9">Αποθήκευση</a></li>
+    </ol>
+    <button class="print" onclick="window.print()">🖨 Εκτύπωση / PDF</button>
+  </nav>
+  <main id="top">
+    <header class="title">
+      <span style="font-size:44px" aria-hidden="true">🤖</span>
+      <h1>Ρομποτούπολη: Οδηγίες χρήσης</h1>
+    </header>
+    <p class="lead2">📘 Για ιδέες αξιοποίησης στη διδασκαλία και τις λύσεις, δείτε τον <a href="odigos.html">Οδηγό αξιοποίησης</a> · 🤖 <a href="efarmogi.html">Άνοιγμα της εφαρμογής</a></p>
+    <p class="video-link" style="margin:10px 0 18px;padding:10px 14px;border-radius:10px;background:#fff7e0;border:1px solid #f2d27a">🎬 <a href="video.html"><b>Δείτε το βίντεο παρουσίασης</b></a> (2 λεπτά): πρόβλεψη, πρόγραμμα με πλακίδια, δοκιμή, μηχανισμοί και η πόλη που ανάβει.</p>
+    <p class="lead">Η «Ρομποτούπολη» είναι μια πόλη που τη δουλεύουν ρομπότ. Ο μαθητής προβλέπει με Μαθηματικά τι θα συμβεί, γράφει πρόγραμμα με πλακίδια, βλέπει το ρομπότ να το εκτελεί και διορθώνει ώσπου να πετύχει. Δεν χρειάζεται κανένας εξοπλισμός. Η εφαρμογή είναι ένα μόνο αρχείο html και δουλεύει χωρίς σύνδεση, σε υπολογιστή, διαδραστικό πίνακα, tablet ή κινητό.</p>
+<h2 id="s1"><span class="n">1</span>Οι ενότητες</h2>
+<ul>
+<li><strong>🏙️ Αποστολές.</strong> 24 αποστολές, 8 για κάθε βαθμίδα, και μια ελεύθερη πίστα.</li>
+<li><strong>🔧 Συνεργείο.</strong> 18 δραστηριότητες, 6 για κάθε βαθμίδα, με μηχανισμούς που κινούνται: μοχλός, γρανάζια, τροχαλίες, ράμπα, σύριγγες, τροχός, ιμάντας, έμβολο, ρομποτικός βραχίονας, στροφή με δύο ταχύτητες, ανατροπή, βηματισμός.</li>
+<li><strong>📡 Σήμερα.</strong> 10 δραστηριότητες (2 για Δημοτικό, 2 για Γυμνάσιο, 6 για Λύκειο) που βγάζουν τη ρομποτική από την οθόνη: ένα χέρι από χαρτόνι, η οθόνη του micro:bit, πραγματικές μετρήσεις, μπαταρίες, κώδικας για micro:bit, μηχανική μάθηση, drones, αυτόνομα οχήματα, αξιοπιστία αισθητήρων.</li>
+<li><strong>🗺️ Η πόλη μου.</strong> Τρεις συνοικίες, μία για κάθε βαθμίδα, με 52 κτίρια συνολικά. Κάθε δραστηριότητα που ολοκληρώνεται ανάβει το δικό της. Πατώντας ένα κτίριο πηγαίνεις στη δραστηριότητά του.</li>
+</ul>
+<p>Τα κουμπιά Δημοτικό, Γυμνάσιο, Λύκειο στη λίστα αριστερά δείχνουν μόνο τη βαθμίδα που θέλεις. Στο κινητό η λίστα ανοίγει με το 📚.</p>
+<h2 id="s2"><span class="n">2</span>Πώς λύνεται μια αποστολή</h2>
+<ol>
+<li><strong>Πρόβλεψη.</strong> Μια ερώτηση που απαντιέται με υπολογισμό, πριν κινηθεί το ρομπότ.</li>
+<li><strong>Πρόγραμμα.</strong> Πατάς ένα χρωματιστό πλακίδιο και μπαίνει στο πρόγραμμα. Ό,τι πατήσεις μετά το «επανάλαβε», το «όσο ισχύει» ή το «αν» μπαίνει μέσα του. Για να συνεχίσεις έξω, πάτα το «＋ εδώ» στο σημείο που θέλεις.</li>
+<li><strong>Δοκιμή.</strong> Με το ▶ Εκτέλεση τρέχει ολόκληρο, με το ⏭ Βήμα ένα πλακίδιο τη φορά. Κάτω από την πίστα φαίνονται η θέση, η κατεύθυνση και οι αισθητήρες.</li>
+<li><strong>Διόρθωση.</strong> Η εφαρμογή λέει τι δεν πέτυχε, π.χ. πόσα εκατοστά έξω έπεσε το ρομπότ.</li>
+<li><strong>Σημείωση.</strong> Μια ερώτηση για σκέψη στο τέλος. Η απάντηση μπαίνει στο ημερολόγιο.</li>
+</ol>
+<p>Πατώντας ένα πλακίδιο του προγράμματος εμφανίζονται κουμπιά για μετακίνηση (▲ ▼), είσοδο στο προηγούμενο πλακίδιο ελέγχου (⇥), έξοδο (⇤), αντίγραφο (⧉) και διαγραφή (✕).</p>
+<h2 id="s3"><span class="n">3</span>Τι γράφεται στα άσπρα κουτάκια</h2>
+<table>
+<thead>
+<tr>
+<th>Είδος</th>
+<th>Παραδείγματα</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Αριθμοί και πράξεις</td>
+<td>40 · 2,5 · 150/(6π) · 2^3 · √2</td>
+</tr>
+<tr>
+<td>Συγκρίσεις</td>
+<td>απόσταση &gt; 10 · υγρασία &lt; 40 · x ≥ 100 και y &lt; 60</td>
+</tr>
+<tr>
+<td>Συναρτήσεις, σε μοίρες</td>
+<td>sin(30) · atan(90/120) · atan2(Δy; Δx)</td>
+</tr>
+<tr>
+<td>Αισθητήρες</td>
+<td>απόσταση, γραμμή, υγρασία, φως, x, y, κατεύθυνση, χρόνος, στόχος_x, στόχος_y</td>
+</tr>
+<tr>
+<td>Δικές σου μεταβλητές</td>
+<td>μ, βήμα, σφάλμα</td>
+</tr>
+</tbody>
+</table>
+<p>Η πίστα είναι 240 × 160 εκ. Η κατεύθυνση 0° δείχνει δεξιά και οι 90° πάνω, όπως στον τριγωνομετρικό κύκλο. Η απόσταση μετριέται από το μπροστινό μέρος του ρομπότ ως το πρώτο εμπόδιο. Η υγρασία έχει νόημα μόνο κοντά σε γλάστρα· αλλού δείχνει 100.</p>
+<h2 id="s4"><span class="n">4</span>Οι τέσσερις όψεις του προγράμματος</h2>
+<ul>
+<li><strong>🧩 Πλακίδια:</strong> εδώ γράφεται το πρόγραμμα.</li>
+<li><strong>🐍 Python:</strong> το ίδιο πρόγραμμα σε μορφή κειμένου, για ανάγνωση και σύγκριση.</li>
+<li><strong>🔀 Διάγραμμα:</strong> το διάγραμμα ροής, που χτίζεται από τα πλακίδια.</li>
+<li><strong>📟 micro:bit:</strong> κώδικας MicroPython που κατεβαίνει ως αρχείο. Θέλει ρύθμιση των σταθερών στην αρχή του, με μετρήσεις στο δικό σας ρομπότ. Ο κώδικας έχει δοκιμαστεί σε προσομοίωση, όχι σε πραγματική πλακέτα.</li>
+</ul>
+<h2 id="s5"><span class="n">5</span>Πώς ελέγχονται οι απαντήσεις</h2>
+<table>
+<thead>
+<tr>
+<th>Είδος</th>
+<th>Τι κάνει ο μαθητής</th>
+<th>Πώς ελέγχεται</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Αποστολή</td>
+<td>Φτιάχνει πρόγραμμα</td>
+<td>Κάθε πρόγραμμα που πετυχαίνει τους στόχους γίνεται δεκτό, όχι μόνο η προτεινόμενη λύση</td>
+</tr>
+<tr>
+<td>Αποστολή με παραλλαγές</td>
+<td>Το ίδιο πρόγραμμα δοκιμάζεται σε 3 ή 5 διαφορετικές πίστες</td>
+<td>Πρέπει να πετύχει σε όλες</td>
+</tr>
+<tr>
+<td>Αποστολή με αχνό σχέδιο</td>
+<td>Οδηγεί τον μαρκαδόρο πάνω στο σχέδιο</td>
+<td>Πρέπει να βαφτεί ολόκληρο, χωρίς γραμμές έξω από αυτό. Μικρές αποκλίσεις επιτρέπονται</td>
+</tr>
+<tr>
+<td>Υπολόγισε</td>
+<td>Γράφει αριθμό ή πράξη</td>
+<td>Με ανοχή στη στρογγυλοποίηση</td>
+</tr>
+<tr>
+<td>Διάλεξε</td>
+<td>Επιλέγει απάντηση</td>
+<td>Κάθε λάθος επιλογή εξηγείται</td>
+</tr>
+<tr>
+<td>Ρύθμισε</td>
+<td>Κινεί τους ρυθμιστές ενός μηχανισμού</td>
+<td>Ελέγχεται η θέση του μηχανισμού</td>
+</tr>
+<tr>
+<td>Γράψε</td>
+<td>Ελεύθερο κείμενο</td>
+<td>Δεν ελέγχεται. Η εφαρμογή δεν καταλαβαίνει το νόημα, το διαβάζει ο εκπαιδευτικός</td>
+</tr>
+</tbody>
+</table>
+<p>Σε δύο αποστολές («Ακολούθα τη γραμμή» και «Το απαλό φρενάρισμα») οι τροχοί γλιστρούν λίγο, όπως στην πραγματικότητα. Γι' αυτό ένα πρόγραμμα που δεν κοιτάζει τους αισθητήρες του δύσκολα πετυχαίνει. Η εικονική πίστα δεν έχει τριβές, μπαταρία που πέφτει ή στραβό πάτωμα: στο πραγματικό ρομπότ θα χρειαστούν διορθώσεις.</p>
+<h2 id="s6"><span class="n">6</span>Γρανάζια και βοήθεια</h2>
+<p>Κάθε δραστηριότητα δίνει ως 3 γρανάζια ⚙️. Στις αποστολές: ένα για τη λύση, ένα για σωστή πρόβλεψη με την πρώτη και ένα αν δεν ζητήθηκε βοήθεια. Στις υπόλοιπες: 3 χωρίς λάθος και βοήθεια, 2 με κάποιο λάθος, 1 με βοήθεια. Οι αποστολές έχουν τρεις βοήθειες, από την πιο γενική ως την πιο συγκεκριμένη. Η έτοιμη λύση ανοίγει μόνο αφού διαβαστούν και οι τρεις και γίνουν δύο δοκιμές.</p>
+<h2 id="s7"><span class="n">7</span>Το ημερολόγιο του μηχανικού</h2>
+<p>Με το 📓 ανοίγουν όλα όσα έγραψε ο μαθητής, μαζί με το πόσες δοκιμές έκανε σε κάθε αποστολή. Εκτυπώνεται ή αποθηκεύεται ως PDF.</p>
+<h2 id="s8"><span class="n">8</span>Δικές μου δραστηριότητες</h2>
+<p>Από το «📁 Οι δικές μου»:</p>
+<ul>
+<li><strong>Νέα αποστολή.</strong> Βάζετε πάνω στην πίστα κτίρια, στάσεις, γλάστρες και την αφετηρία. Η αποστολή γίνεται έτοιμη μόλις τη λύσετε εσείς, ώστε να μη δοθεί στους μαθητές κάτι που δεν γίνεται.</li>
+<li><strong>Νέες ερωτήσεις.</strong> Ερωτήσεις με αριθμό ή επιλογή, με έναν από τους μηχανισμούς δίπλα τους αν θέλετε.</li>
+<li><strong>Εξαγωγή και εισαγωγή.</strong> Οι δραστηριότητες μεταφέρονται σε άλλον υπολογιστή με ένα αρχείο .json. Στην εισαγωγή κάθε αποστολή ξαναλύνεται αυτόματα με τη δική σας λύση, και όσες δεν βγαίνουν μένουν έξω.</li>
+</ul>
+<h2 id="s9"><span class="n">9</span>Αποθήκευση</h2>
+<p>Τα προγράμματα, η πρόοδος και το ημερολόγιο μένουν στον φυλλομετρητή της συσκευής. Σε άλλη συσκευή ξεκινάτε από την αρχή. Ο «μηδενισμός προόδου», κάτω από τη λίστα, σβήνει τα πάντα εκτός από τις δικές σας δραστηριότητες.</p>
+<a class="back" href="#top">↑ Αρχή</a>
+  </main>
+</div>
+<!-- κουμπί επιστροφής --><script src="../../epistrofi.js" data-root="../../" defer></script>
+<script data-goatcounter="https://kogavr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
