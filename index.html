@@ -52,6 +52,10 @@
     .go { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--c); }
     .go i { font-style: normal; display: inline-block; transition: transform .3s; }
     .card:hover .go i { transform: translateX(6px); }
+    .card .stretch { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+    .card .stretch:focus-visible { outline: 2px solid var(--c); outline-offset: -2px; }
+    .card .vlink { position: relative; z-index: 2; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 7px 14px; border-radius: 99px; font-weight: 600; font-size: 15px; text-decoration: none; color: #0f1b2d; background: var(--c); }
+    .card .vlink:hover { filter: brightness(1.1); }
 
     /* σχέδια που «ζωγραφίζονται» */
     .draw { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s cubic-bezier(.4,0,.2,1) forwards; }
@@ -442,7 +446,8 @@
           <span class="go">Άνοιξε το εργαστήριο <i>→</i></span>
         </div>
       </a>
-      <a class="card" href="./ergastirio-trigonometrias/" style="--c: #ffa36c">
+      <div class="card" style="--c: #ffa36c">
+        <a class="stretch" href="./ergastirio-trigonometrias/" aria-label="Άνοιξε το Εργαστήριο τριγωνομετρίας"></a>
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 320 200">
             <!-- μοναδιαίος κύκλος με ορθογώνιο τρίγωνο που ξετυλίγεται σε ημιτονοειδή -->
@@ -460,9 +465,10 @@
           <span class="tag">Δημοτικό – Λύκειο · Στο πεδίο · Εργαστήριο</span>
           <h2>Εργαστήριο τριγωνομετρίας</h2>
           <p>48 δραστηριότητες σε επτά φάσεις που ενώνουν Γεωμετρία, Άλγεβρα και Φυσική: από τη σκιά ενός ραβδιού ως τα διακροτήματα, τις παλίρροιες και τον Ερατοσθένη. Μοναδιαίος κύκλος, όργανα πεδίου, λύτης τριγώνων, κύματα με ήχο, δυνάμεις και φως, περιοδικά φαινόμενα με πραγματικά δεδομένα, εννέα αποστολές στο πεδίο, 40 προβλήματα, Σωκρατικός βοηθός και οδηγός με λύσεις.</p>
+          <a class="vlink" href="./ergastirio-trigonometrias/video.html">🎬 Δες το βίντεο παρουσίασης (3΄)</a>
           <span class="go">Άνοιξε το εργαστήριο <i>→</i></span>
         </div>
-      </a>
+      </div>
     </main>
 
     <footer>
