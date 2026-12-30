@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Εργαστήριο σεναρίων</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17494a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Σενάρια">
+<style>
+:root{--ink:#1d2b2a;--mut:#5c6b69;--line:#d3dcd8;--bg:#eef2ef;--card:#fff;--nav:#17494a;--nav2:#0f3536;--ok:#2c7a4b;--bad:#a8352a;--acc:#b8690f;--soft:#e2ece8;
+--sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Palatino Linotype","Times New Roman",serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.5 var(--sans);color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 13px;min-height:38px}
+button:hover{border-color:var(--nav)}
+button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--nav);border-color:var(--nav);color:#fff}
+button.main:hover{background:var(--nav2)}
+button.q{border-color:transparent;background:transparent;color:var(--mut);padding:5px 9px;min-height:34px}
+button.q:hover{background:var(--soft);color:var(--ink)}
+button.del:hover{color:var(--bad)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #e0a54d;outline-offset:1px}
+header{background:var(--nav);color:#fff;padding:10px 20px;display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
+header h1{font:600 21px/1.2 var(--serif);margin:0}
+header .cur{font-size:14px;color:#cfe0dc;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .sp{display:none}header>div:first-child{flex:1 1 210px;min-width:0}header button,header .home{flex:none}
+header{gap:8px 10px}header .home{color:#cfe0dc;font-size:14px;text-decoration:none;padding:8px 6px}header .home:hover{color:#fff;text-decoration:underline}
+#modal.wide{width:min(1180px,96vw)}
+.gal{display:grid;gap:8px}.gh,.gr{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:8px}
+.gh b{font-size:14px;color:var(--mut);padding:0 12px}.gn{padding:10px 4px 0 0;line-height:1.3}
+.gr button{text-align:left;padding:10px 12px;line-height:1.35;display:flex;flex-direction:column;justify-content:flex-start;background:var(--bg);border-color:transparent}
+.gr button:hover{background:#fff;border-color:var(--nav)}.gr i{display:none}.gr small{color:var(--mut);margin-top:4px}
+@media(max-width:760px){.gh{display:none}.gr{grid-template-columns:1fr;margin-bottom:10px}.gr i{display:block;font-style:normal;font-size:13px;color:var(--mut)}}
+header button{background:transparent;color:#fff;border-color:#ffffff55}
+header button:hover{background:#ffffff1c;border-color:#fff}
+.tabs{background:var(--nav2);padding:0 20px;display:flex;gap:4px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.tabs button{border:0;border-radius:0;background:transparent;color:#c5d8d4;padding:10px 15px;border-bottom:3px solid transparent}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:#e0a54d}
+.tabs #st{margin-left:auto;color:#c5d8d4;font-size:14px;padding:8px 0}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:26px;max-width:1240px;margin:0 auto;padding:22px 20px 90px}
+.side{position:sticky;top:66px;align-self:start;max-height:calc(100vh - 80px);overflow:auto}
+.side ol{list-style:none;margin:0;padding:0}
+.side li button{width:100%;text-align:left;border:0;background:transparent;display:flex;gap:10px;padding:9px 11px;line-height:1.35}
+.side li button:hover{background:var(--soft)}
+.side li button[aria-current=true]{background:var(--t);color:var(--c);font-weight:600}.side .n{background:var(--c);color:#fff;border-radius:6px;width:24px;height:24px;min-width:24px;text-align:center;font-size:14px;line-height:24px;flex:none}
+.side .c{margin-left:auto;color:var(--mut);font-size:13px;font-weight:400;white-space:nowrap;padding-top:2px}
+.side .c.full{color:var(--ok)}
+.side .foot{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:grid;gap:6px;font-size:14px;color:var(--mut)}
+h2.sec{font:600 28px/1.25 var(--serif);margin:0 0 14px;text-wrap:balance}
+.fbar{position:sticky;top:46px;z-index:10;background:var(--bg);padding:7px 0;display:flex;flex-wrap:wrap;gap:4px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:18px}
+.fbar button{padding:3px 9px;min-height:34px;min-width:36px}
+.fbar .grp{display:none;flex-basis:100%;flex-wrap:wrap;gap:4px;padding-top:4px}
+.fbar .grp.on{display:flex}
+.fld{margin:0 0 14px;background:var(--t);border-radius:10px;padding:12px 16px 16px}
+.fld>.lab label,.fld>.lab .l{color:var(--c)}.fld .help,.fld .note:not(.bad){color:#4d5b59}.fld .ai{color:#4d5b59}.fld .q:hover{background:#ffffffa0}
+.fld .pv{background:#ffffff90}.fld .time{background:#ffffffb0}.fld .empty{background:#ffffff80}
+.sech{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-bottom:12px}.sech h2.sec{margin:0;flex:1;color:var(--c);min-width:min(100%,320px)}
+.sw{display:inline-flex;gap:5px;flex:none}.sw button{width:26px;min-height:26px;height:26px;padding:0;border-width:2px;border-radius:7px;font-size:14px;line-height:1;font-weight:700}.sw button:hover{transform:translateY(-1px)}
+.fld>.lab{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
+.fld>.lab label,.fld>.lab .l{font-weight:600}
+.fld>.lab .ai{margin-left:auto;font-size:14px;white-space:nowrap}
+.help{color:var(--mut);font-size:14px;margin:0 0 7px;max-width:75ch}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;border:1px solid var(--line);border-radius:7px;background:#fff;padding:8px 11px;min-height:40px}
+input:focus,select:focus,textarea:focus{border-color:var(--nav)}
+textarea{resize:vertical;display:block;overflow:hidden}
+input[type=number]{width:110px}input[type=date]{width:180px}
+.pv{background:var(--soft);border-radius:0 0 7px 7px;padding:8px 13px;margin-top:-3px;font-size:15px;overflow-x:auto}
+.pv>:first-child{margin-top:0}.pv>:last-child{margin-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border-radius:20px;padding:4px 13px;min-height:36px}
+.chips button[aria-pressed=true]{background:var(--nav);color:#fff;border-color:var(--nav)}
+.chips input[type=text]{width:190px;border-radius:20px;min-height:36px;padding:4px 13px}
+.li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px;align-items:start;margin-bottom:5px}
+.li .no{color:var(--mut);padding-top:9px;text-align:right;padding-right:4px}
+.tw{overflow-x:auto}
+table.ed{border-collapse:collapse;width:100%;min-width:560px}
+table.ed th{font-weight:600;text-align:left;font-size:14px;padding:4px 6px}
+table.ed td{padding:2px;vertical-align:top}
+table.ed td.x{width:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card .top{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.card .top input[type=text]{font-weight:600}
+.card .top .q{flex:none}@media(max-width:760px){.card .top{flex-wrap:wrap}}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sm{font-size:14px;color:var(--mut);display:block;margin-bottom:3px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.time{display:flex;height:34px;border-radius:7px;overflow:hidden;background:#d3dfda;margin:6px 0 4px}
+.time span{color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;border-right:2px solid var(--bg)}
+.note{color:var(--mut);font-size:14px}.note.bad{color:var(--bad)}
+.item{border-top:1px solid var(--line);padding:12px 0}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;margin-bottom:5px}
+input[type=checkbox],input[type=radio]{width:19px;height:19px;accent-color:var(--nav);flex:none}
+label.ck{display:flex;gap:8px;align-items:center;min-height:34px}
+.empty{border:1px dashed #a9bab4;border-radius:10px;padding:18px;color:var(--mut);margin-bottom:10px}
+.ai2{max-width:1240px;margin:0 auto;padding:22px 20px 90px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px}
+.ai2 h3,.mbox h3{font:600 19px/1.3 var(--serif);margin:0 0 8px}
+.pick{margin:0 0 16px}.pick button.p{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 11px}
+.pick button.p:hover{background:var(--soft)}
+.pick button.p[aria-pressed=true]{background:#fff;box-shadow:inset 4px 0 var(--acc);font-weight:600}
+.pick p{margin:0 0 2px;color:var(--mut);font-size:14px;padding-left:11px}
+.pva{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;max-width:1240px;margin:0 auto;padding:22px 20px 90px}
+.pva .ops{position:sticky;top:66px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding-right:4px}
+.pva .ops h3{font:600 17px var(--serif);margin:16px 0 4px}
+.paper{overflow-x:auto}
+#doc{background:#fff;width:210mm;max-width:100%;padding:18mm 17mm;box-shadow:0 1px 8px #0002;margin:0 auto}
+#modal{border:0;border-radius:12px;padding:0;width:min(880px,94vw);max-height:90vh;color:inherit;box-shadow:0 12px 50px #0005}
+#modal::backdrop{background:#0a2222a8}
+.mbox{padding:22px 26px 26px}.mbox .mh{display:flex;align-items:start;gap:12px;margin-bottom:10px}
+.mbox .mh h2{font:600 24px var(--serif);margin:0;flex:1}
+.scn{display:flex;gap:6px 10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;flex-wrap:wrap}
+.scn .t{flex:1;min-width:210px}.scn .t b{display:block}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:9px;margin-bottom:14px}
+.tpls .tp{border:1px solid var(--line);border-radius:9px;display:flex;flex-direction:column;overflow:hidden}
+.tpls .tp>button:first-child{border:0;text-align:left;flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:11px 13px}
+.tpls .tp>button:first-child:hover{background:var(--soft)}
+.tpls small{color:var(--mut);display:block;font-size:14px}
+.sf{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:6px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.sf .more{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px;align-items:end;padding-left:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:10px 17px;display:none;gap:14px;align-items:center;z-index:99;max-width:92vw}
+#toast.on{display:flex}#toast button{background:transparent;color:#f3c57c;border:0;font-weight:600;padding:2px 6px}
+@media(max-width:860px){
+ .wrap,.ai2,.pva{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 13px 80px}
+ .side,.pva .ops{position:static;max-height:none}
+ .side ol{display:flex;overflow-x:auto;gap:4px}.side li{flex:none}.side li button{width:auto}
+ .side .c{display:none}.side .foot{display:flex;align-items:center;gap:12px;border:0;margin:0}
+ header,.tabs{padding-left:13px;padding-right:13px}.fbar{position:static}
+ .tabs{position:static}.tabs button{padding:10px 9px}
+ .sf{grid-template-columns:1fr}.mbox{padding:16px}
+ #doc{padding:7mm 5mm}
+}
+</style>
+<style id="doccss">
+.doc{font:11.5pt/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#1a1a1a}
+.doc h1{font:600 23pt/1.2 Georgia,"Palatino Linotype",serif;margin:0 0 4pt;color:#17494a}
+.doc .by{color:#555;margin:0 0 14pt;padding-bottom:9pt;border-bottom:2pt solid #17494a}
+.doc h2{font:600 16pt/1.25 Georgia,"Palatino Linotype",serif;color:var(--c,#17494a);margin:20pt 0 7pt;break-after:avoid}
+.doc h3{font:600 1.05em/1.4 inherit;font-size:1.05em;margin:11pt 0 3pt;break-after:avoid}
+.doc section h3{color:var(--c,inherit)}.doc h3.st{font-size:1.25em}
+.doc h4{font-size:1em;margin:8pt 0 2pt;break-after:avoid}
+.doc p{margin:0 0 5pt}.doc ul,.doc ol{margin:0 0 6pt;padding-left:19pt}
+.doc table{border-collapse:collapse;width:100%;margin:4pt 0 9pt;font-size:.92em}
+.doc th,.doc td{border:.6pt solid #8fa39e;padding:4pt 6pt;text-align:left;vertical-align:top}
+.doc th{background:var(--t,#e2ece8);font-weight:600}.doc tr{break-inside:avoid}.doc thead{display:table-header-group}
+.doc td p:last-child,.doc td ul:last-child{margin-bottom:0}
+.doc table.id th{width:32%}
+.doc .ph{border:.6pt solid #8fa39e;margin:0 0 9pt;break-inside:avoid}
+.doc .ph>.hd{background:var(--t,#e2ece8);padding:4pt 8pt;font-weight:600;display:flex;gap:10pt;break-after:avoid}
+.doc .ph>.hd span{margin-left:auto;font-weight:400;white-space:nowrap}
+.doc .ph>.bd{padding:5pt 8pt}
+.doc .two{display:grid;grid-template-columns:1fr 1fr;gap:12pt}.doc .two>:only-child{grid-column:1/-1}
+.doc .it{margin:0 0 11pt}.doc .it .qh{display:flex;gap:6pt}.doc .it .qh>div{flex:1;min-width:0}.doc .it .pts{white-space:nowrap;color:#555}
+.doc .short{break-inside:avoid}
+.doc .ln{border-bottom:.6pt solid #888;height:22pt;break-inside:avoid}
+.doc .ops{list-style:none;padding-left:4pt;margin:3pt 0}.doc .ops li{margin:2pt 0;display:flex;gap:6pt}
+.doc .qh p{margin:0 0 3pt}
+.doc .ans{border-left:2.5pt solid #b8690f;padding:1pt 0 1pt 8pt;margin:4pt 0;color:#6d3d06}
+.doc .who{display:flex;gap:16pt;margin:4pt 0 13pt}.doc .who span{flex:1;border-bottom:.6pt solid #888;padding-bottom:2pt}
+.doc .draw svg{width:100%;height:auto;display:block}
+.doc .fill td{height:23pt}
+.doc figure{margin:5pt 0;text-align:center;break-inside:avoid}.doc figure img{max-width:100%}.doc figcaption{color:#555;font-size:.9em}
+.doc pre{background:#f3f5f4;padding:7pt;white-space:pre-wrap;font:9.5pt/1.4 Consolas,Menlo,"DejaVu Sans Mono",monospace;margin:4pt 0}
+.doc .pr{white-space:pre-wrap;background:#f3f5f4;padding:7pt 9pt;margin:2pt 0 8pt}
+.doc .nb{break-before:page}.doc .keep{break-after:avoid}.doc .miss{color:#777}
+.doc a{color:#17494a}
+math{font-size:1.08em}
+@page{size:A4;margin:17mm 16mm 18mm;@bottom-center{content:counter(page);font:9pt sans-serif;color:#666}}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff!important}
+ body.app>*:not(#printer){display:none!important}
+ #printer{display:block!important}
+}
+#printer{display:none}
+</style></head>
+<body class="app">
+<header><div><h1>Εργαστήριο σεναρίων</h1><div class="cur" id="cur"></div></div><div class="sp"></div>
+<a class="home" href="https://kogavr.gr/">← Οι Εφαρμογές μου</a><button id="bLib">Τα σενάριά μου</button><button id="bEx">Παραδείγματα</button><button id="bStr">Δομή</button><button id="bSave">Αποθήκευση σε αρχείο</button><button id="bHelp">Οδηγίες</button></header>
+<div class="tabs" role="tablist"><button role="tab" data-v="edit">Σύνταξη</button><button role="tab" data-v="ai">Βοηθός ΤΝ</button><button role="tab" data-v="view">Προεπισκόπηση και PDF</button><span id="st" role="status"></span></div>
+<main id="main"></main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<div id="printer" class="doc"></div>
+<input type="file" id="file" accept=".json,application/json" hidden multiple>
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/[^a-zα-ω0-9]+/g,' ').trim();
+function h(tag,p,...ch){
+  const e=document.createElement(tag);
+  for(const k in p||{}){const v=p[k]; if(v==null||v===false)continue;
+    if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+    else if(k==='class')e.className=v; else if(k==='html')e.innerHTML=v;
+    else if(k==='value'||k==='checked')e[k]=v;
+    else e.setAttribute(k,v===true?'':v);}
+  for(const c of ch.flat(9)) if(c!=null&&c!==false)e.append(c);
+  return e;
+}
+/* ---------- LaTeX -> MathML (ό,τι χρειάζονται τα σχολικά Μαθηματικά) ---------- */
+const SYM={cdot:'·',times:'×',div:'÷',le:'≤',leq:'≤',leqslant:'≤',ge:'≥',geq:'≥',geqslant:'≥',ne:'≠',neq:'≠',approx:'≈',simeq:'≃',sim:'∼',cong:'≅',equiv:'≡',pm:'±',mp:'∓',infty:'∞',in:'∈',notin:'∉',subset:'⊂',subseteq:'⊆',cup:'∪',cap:'∩',emptyset:'∅',varnothing:'∅',angle:'∠',triangle:'△',circ:'°',degree:'°',Rightarrow:'⇒',implies:'⇒',Leftrightarrow:'⇔',iff:'⇔',to:'→',rightarrow:'→',leftarrow:'←',mapsto:'↦',parallel:'∥',perp:'⊥',sum:'∑',prod:'∏',int:'∫',forall:'∀',exists:'∃',ldots:'…',dots:'…',cdots:'⋯',mid:'|',colon:':',land:'∧',lor:'∨',neg:'¬',setminus:'∖',partial:'∂',lbrace:'{',rbrace:'}',langle:'⟨',rangle:'⟩',vert:'|',propto:'∝',therefore:'∴',prime:'′'};
+const GRK={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',varepsilon:'ε',zeta:'ζ',eta:'η',theta:'θ',vartheta:'θ',iota:'ι',kappa:'κ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',upsilon:'υ',phi:'φ',varphi:'φ',chi:'χ',psi:'ψ',omega:'ω',Gamma:'Γ',Delta:'Δ',Theta:'Θ',Lambda:'Λ',Xi:'Ξ',Pi:'Π',Sigma:'Σ',Phi:'Φ',Psi:'Ψ',Omega:'Ω',ell:'ℓ'};
+const FN=['sin','cos','tan','cot','log','ln','exp','lim','max','min','gcd','lcm','det','arcsin','arccos','arctan'];
+const BB={R:'ℝ',N:'ℕ',Z:'ℤ',Q:'ℚ',C:'ℂ'};
+function tex(src,disp){
+  const T=src.match(/\\[a-zA-Z]+|\\[\s\S]|[0-9]+(?:[.,][0-9]+)?|ημ|συν|εφ|σφ|\s+|[\s\S]/gu)||[]; let i=0;
+  const mo=(s,x='')=>`<mo${x}>${esc(s)}</mo>`, ws=()=>{while(T[i]&&/^\s+$/.test(T[i]))i++;};
+  const raw=()=>{ws(); if(T[i]!=='{')return T[i++]||''; i++; let d=1,s=''; while(i<T.length){const t=T[i++]; if(t==='{')d++; if(t==='}'&&!--d)break; s+=t;} return s;};
+  const arg=()=>{ws(); return i<T.length?atom():'<mrow></mrow>';};
+  const over=c=>`<mover accent="true">${arg()}${mo(c)}</mover>`;
+  function row(stop){let o=''; while(i<T.length){ws(); if(i>=T.length||stop.includes(T[i]))break; o+=scr();} return `<mrow>${o}</mrow>`;}
+  function scr(){
+    const lim=/^\\(lim|sum|prod|max|min)$/.test(T[i])&&disp; let b=/^[\^_]$/.test(T[i])?'<mrow></mrow>':atom(),sb,sp;
+    for(;;){ws(); if(T[i]==='^'){i++; ws(); sp=T[i]==='\\circ'?(i++,mo('°')):arg();} else if(T[i]==='_'){i++;sb=arg();} else if(T[i]==="'"){i++;sp=(sp||'')+mo('′');} else break;}
+    const n=lim?['munder','mover','munderover']:['msub','msup','msubsup'];
+    if(sp)sp=`<mrow>${sp}</mrow>`;
+    return sb&&sp?`<${n[2]}>${b}${sb}${sp}</${n[2]}>`:sb?`<${n[0]}>${b}${sb}</${n[0]}>`:sp?`<${n[1]}>${b}${sp}</${n[1]}>`:b;
+  }
+  function atom(){
+    const t=T[i++];
+    if(t==='{'){const r=row(['}']); i++; return r;}
+    if(/^[0-9]/.test(t))return `<mn>${t}</mn>`;
+    if(/^(ημ|συν|εφ|σφ)$/.test(t))return `<mrow><mi>${t}</mi><mspace width=".15em"/></mrow>`;
+    if(t[0]==='\\'&&t.length>1){
+      const c=t.slice(1);
+      if(/^[dt]?frac$/.test(c)){const a=arg(),b=arg(); return `<mfrac>${a}${b}</mfrac>`;}
+      if(c==='sqrt'){ws(); if(T[i]==='['){i++; const n=row([']']); i++; return `<mroot>${arg()}${n}</mroot>`;} return `<msqrt>${arg()}</msqrt>`;}
+      if(['text','mathrm','textbf','mathbf','operatorname'].includes(c))return `<mtext>${esc(raw())}</mtext>`;
+      if(c==='mathbb'){const r=raw(); return `<mi>${BB[r]||esc(r)}</mi>`;}
+      if(c==='overline'||c==='bar')return over('‾');
+      if(c==='vec'||c==='overrightarrow')return over('→');
+      if(c==='hat'||c==='widehat')return over('^');
+      if(c==='left'||c==='right'){const dl=()=>{ws(); let d=T[i++]||''; if(d[0]==='\\')d=SYM[d.slice(1)]||d.slice(1); return d==='.'||!d?'':mo(d,' stretchy="true"');};
+        if(c==='right')return dl()||'<mrow></mrow>'; const l=dl(),r=row(['\\right']); let e=''; if(T[i]==='\\right'){i++; e=dl();} return `<mrow>${l}${r}${e}</mrow>`;}
+      if(c==='begin'){const env=raw(); if(env==='array'){ws(); if(T[i]==='{')raw();}
+        let rows='',cells='';
+        while(i<T.length){cells+=`<mtd style="text-align:left">${row(['&','\\\\','\\end'])}</mtd>`; const s=T[i++];
+          if(s==='&')continue; if(!(s==='\\end'&&cells.endsWith('<mrow></mrow></mtd>')))rows+=`<mtr>${cells}</mtr>`; cells=''; if(s!=='\\\\'){raw();break;}}
+        const br={cases:['{',''],pmatrix:['(',')'],bmatrix:['[',']'],vmatrix:['|','|']}[env]||['',''];
+        return `<mrow>${br[0]&&mo(br[0],' stretchy="true"')}<mtable>${rows}</mtable>${br[1]&&mo(br[1],' stretchy="true"')}</mrow>`;}
+      if(c==='quad'||c==='qquad')return '<mspace width="1em"/>';
+      if(/^[,;: !]$/.test(c))return c==='!'?'<mrow></mrow>':'<mspace width=".22em"/>';
+      if(c==='displaystyle'||c==='limits')return '<mrow></mrow>';
+      if(FN.includes(c))return c==='lim'?'<mi>lim</mi>':`<mrow><mi>${c}</mi><mspace width=".15em"/></mrow>`;
+      if(Object.hasOwn(GRK,c))return `<mi>${GRK[c]}</mi>`;
+      if(Object.hasOwn(SYM,c))return mo(SYM[c]);
+      if(c.length===1)return mo(c);
+      return `<mtext>${esc(t)}</mtext>`;
+    }
+    if(/^[Α-ΩΆ-Ώ]$/u.test(t))return `<mi mathvariant="normal">${t}</mi>`;
+    if(/^\p{L}$/u.test(t))return `<mi>${t}</mi>`;
+    if(t==='-')return mo('−'); if('()[]|'.includes(t))return mo(t,' stretchy="false"');
+    return mo(t);
+  }
+  let out=''; while(i<T.length)out+=row([]);
+  return `<math${disp?' display="block"':''}>${out}</math>`;
+}
+/* ---------- απλή μορφοποίηση κειμένου ---------- */
+function md(src,inl){
+  const K=[], keep=x=>`\u0001${K.push(x)-1}\u0001`;
+  let s=String(src??'').replace(/\r/g,'').replace(/[\u0001\u0002]/g,'');
+  s=s.replace(/^```[^\n]*\n([\s\S]*?)^```[ \t]*$/gm,(_,c)=>'\n\u0002'+keep(`<pre>${esc(c.replace(/\n$/,''))}</pre>`)+'\n')
+   .replace(/`([^`\n]+)`/g,(_,c)=>keep(`<code>${esc(c)}</code>`))
+   .replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g,(_,a,b)=>keep(tex(a||b,true)))
+   .replace(/\$([^$\n]+?)\$|\\\((.+?)\\\)/g,(_,a,b)=>keep(tex(a||b)));
+  const I=t=>esc(t).replace(/&lt;br\s*\/?&gt;/gi,'<br>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*\w])\*(?![\s*])([^*]+?)\*(?!\*)/g,'$1<i>$2</i>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  const L=s.split('\n'); let o='',para=[];
+  const fl=()=>{if(para.length){o+=inl?para.map(I).join('<br>'):`<p>${para.map(I).join('<br>')}</p>`;para=[];}};
+  for(let i=0;i<L.length;i++){const l=L[i]; let m;
+    if(!l.trim()){fl();continue;}
+    if(l[0]==='\u0002'){fl();o+=l.slice(1);continue;}
+    if(m=l.match(/^\s*#{1,6}\s+(.+)/)){fl();o+=`<h4>${I(m[1])}</h4>`;continue;}
+    if(/^\s*\|.*\|\s*$/.test(l)){fl();const R=[];while(i<L.length&&/^\s*\|.*\|\s*$/.test(L[i]))R.push(L[i++]);i--;
+      const c=cells(R[0]), hd=R[1]&&/^[\s|:-]+$/.test(R[1]);
+      o+='<table>'+(hd?`<thead><tr>${c.map(x=>`<th>${I(x)}</th>`).join('')}</tr></thead>`:'')+'<tbody>'+R.slice(hd?2:0).map(r=>`<tr>${cells(r).map(x=>`<td>${I(x)}</td>`).join('')}</tr>`).join('')+'</tbody></table>';continue;}
+    const ol=/^\s*\d+[.)]\s+(.+)/, ul=/^\s*[-•*]\s+(.+)/, re=ul.test(l)?ul:ol.test(l)?ol:null;
+    if(re){fl();const st=re===ol?+l.match(/\d+/)[0]:0;let b='';while(i<L.length&&(m=L[i].match(re)))b+=`<li>${I(m[1])}</li>`,i++;i--;o+=re===ol?`<ol start="${st}">${b}</ol>`:`<ul>${b}</ul>`;continue;}
+    para.push(l);}
+  fl();
+  return o.replace(/\u0001(\d+)\u0001/g,(_,n)=>K[n]);
+}
+const cells=r=>r.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(x=>x.trim().replace(/\\\|/g,'|'));
+/* ---------- τύποι πεδίων: κανονικοποίηση, κείμενο <-> τιμή ---------- */
+const TYPES={text:'Σύντομο κείμενο',long:'Μεγάλο κείμενο',list:'Λίστα',choice:'Μία επιλογή',multi:'Πολλές επιλογές',number:'Αριθμός',date:'Ημερομηνία',table:'Πίνακας',image:'Εικόνα',phases:'Διδακτικές φάσεις',sheets:'Φύλλα εργασίας',prompts:'Prompts για ΤΝ'};
+const PH=[['t','Φάση'],['min','Λεπτά'],['org','Οργάνωση τάξης'],['ek','Τι κάνει ο εκπαιδευτικός'],['ma','Τι κάνουν οι μαθητές'],['er','Ερωτήσεις-κλειδιά'],['me','Μέσα']];
+const KINDS={open:'Ερώτηση με χώρο απάντησης',mc:'Πολλαπλή επιλογή',tf:'Σωστό ή Λάθος',table:'Πίνακας για συμπλήρωση',draw:'Χώρος για σχήμα',text:'Κείμενο ή οδηγία',img:'Εικόνα'};
+const COLS=[['Πετρόλ','#17494a','#e0eeea'],['Μπλε','#24558c','#e2ecf8'],['Ώχρα','#855408','#fbeed3'],['Πράσινο','#33692f','#e3f1df'],['Δαμασκηνί','#7a3b6e','#f6e5f1'],['Κεραμιδί','#9c3f26','#fbe6dd'],['Λουλακί','#4a4a9c','#e9e9fa'],['Τιρκουάζ','#0d6474','#dbf0f4']];
+const okCol=v=>Number.isInteger(v)&&v>=0&&v<COLS.length, colS=i=>`--c:${COLS[i][1]};--t:${COLS[i][2]}`;
+const S=v=>v==null||typeof v==='object'?'':String(v), A=v=>Array.isArray(v)?v:[];
+const okImg=s=>/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s)?s:'';
+const nImg=v=>({src:okImg(S(v&&v.src)),cap:S(v&&v.cap),w:Math.min(100,Math.max(10,+(v&&v.w)||70))});
+function nItem(x){x=x||{};const k=Object.hasOwn(KINDS,x.k)?x.k:'open', r={k,q:S(x.q),ans:S(x.ans),pts:S(x.pts)};
+  if(k==='open')r.lines=Math.min(40,Math.max(0,x.lines==null?3:+x.lines||0));
+  if(k==='mc'||k==='tf')r.opts=A(x.opts).map(o=>({t:S(o&&o.t),ok:!!(o&&o.ok)}));
+  if(k==='table'){const c=A(x.cells).map(z=>A(z).map(S)).filter(z=>z.length);const w=Math.max(1,...c.map(z=>z.length));r.cells=c.length?c.map(z=>z.concat(Array(w-z.length).fill(''))):[['',''],['','']];}
+  if(k==='draw'){r.g=['grid','axes','blank'].includes(x.g)?x.g:'grid';r.cm=Math.min(24,Math.max(2,+x.cm||7));}
+  if(k==='img')Object.assign(r,nImg(x));
+  return r;}
+function nVal(f,v){switch(f.type){
+  case 'list':case 'multi':return A(v).map(S); case 'choice':return A(v).map(S).slice(0,1);
+  case 'table':{const n=f.cols.length;return A(v).map(r=>{r=A(r).map(S).slice(0,n);while(r.length<n)r.push('');return r;});}
+  case 'phases':return A(v).map(p=>Object.fromEntries(PH.map(([k])=>[k,S(p&&p[k])])));
+  case 'sheets':return A(v).map(s=>({t:S(s&&s.t),intro:S(s&&s.intro),items:A(s&&s.items).map(nItem)}));
+  case 'prompts':return A(v).map(p=>({t:S(p&&p.t),p:S(p&&p.p),n:S(p&&p.n)}));
+  case 'image':return nImg(v); default:return S(v);}}
+function isEmpty(f,v){v=nVal(f,v);switch(f.type){
+  case 'list':case 'multi':case 'choice':return !v.some(x=>x.trim());
+  case 'table':return !v.some(r=>r.some(c=>c.trim()));
+  case 'phases':return !v.some(p=>Object.values(p).some(x=>x.trim()));
+  case 'sheets':return !v.some(s=>s.t.trim()||s.intro.trim()||s.items.length);
+  case 'prompts':return !v.some(p=>p.t.trim()||p.p.trim()); case 'image':return !v.src; default:return !v.trim();}}
+const cel=s=>s.replace(/\|/g,'\\|').replace(/\n+/g,'<br>');
+const tbl=(hd,rows)=>`| ${hd.map(cel).join(' | ')} |\n|${hd.map(()=>'---|').join('')}\n`+rows.map(r=>`| ${r.map(cel).join(' | ')} |`).join('\n');
+function toText(f,v){v=nVal(f,v);switch(f.type){
+  case 'list':return v.filter(x=>x.trim()).map(x=>'- '+x).join('\n');
+  case 'multi':case 'choice':return v.join(', ');
+  case 'table':return tbl(f.cols,v);
+  case 'phases':return tbl(PH.map(p=>p[1]),v.map(p=>PH.map(([k])=>p[k])));
+  case 'prompts':return v.map(p=>`${p.t}:\n${p.p}`).join('\n\n');
+  case 'image':return v.cap;
+  case 'sheets':return v.map(s=>`# ${s.t||'Φύλλο εργασίας'}\n${s.intro?s.intro+'\n':''}`+s.items.map((x,i)=>{
+    let o=`${i+1}. ${x.q||x.cap||''}${x.pts?` (${x.pts} μονάδες)`:''}`;
+    if(x.opts)o+='\n'+x.opts.map(z=>`${x.k==='tf'?(z.ok?'[Σ]':'[Λ]'):(z.ok?'[x]':'[ ]')} ${z.t}`).join('\n');
+    if(x.cells)o+='\n'+x.cells.map(r=>'| '+r.map(cel).join(' | ')+' |').join('\n');
+    if(x.k==='draw')o+='\n[χώρος για σχήμα]';
+    if(x.ans)o+='\nΑπάντηση: '+x.ans; return o;}).join('\n')).join('\n\n');
+  default:return v;}}
+const br=s=>s.replace(/<br\s*\/?>/gi,'\n');
+const isRow=l=>/^\s*\|.*\|\s*$/.test(l), isSep=l=>/^[\s|:-]+$/.test(l)&&l.includes('-');
+function mdRows(t){const R=t.split('\n').filter(isRow); if(!R.length)return null;
+  const s=R.findIndex(isSep); return R.slice(s+1).filter(r=>!isSep(r)).map(r=>cells(r).map(br));}
+function fromText(f,t){t=String(t||'').replace(/\r/g,'').trim(); if(!t)return nVal(f);
+  const lines=()=>t.split('\n').map(l=>l.replace(/^\s*(?:[-•*]|\d+[.)])\s+/,'').trim()).filter(Boolean);
+  switch(f.type){
+  case 'list':return lines();
+  case 'multi':return t.split(/[,\n]/).map(x=>x.replace(/^\s*[-•*]\s+/,'').trim()).filter(Boolean);
+  case 'choice':return [t.split('\n')[0].trim()];
+  case 'number':return (t.match(/\d+(?:[.,]\d+)?/)||[''])[0].replace(',','.');
+  case 'date':return (t.match(/\d{4}-\d\d-\d\d/)||[''])[0];
+  case 'text':return t.split('\n')[0].replace(/^#+\s*/,'').replace(/^\*\*(.+)\*\*$/,'$1');
+  case 'table':{const m=mdRows(t);return nVal(f,m||lines().map(l=>l.split('|').map(x=>x.trim())));}
+  case 'phases':{const m=mdRows(t); if(!m)return nVal(f,lines().map(l=>({t:l})));
+    return nVal(f,m.map(r=>{const p=Object.fromEntries(PH.map(([k],i)=>[k,r[i]||'']));p.min=(p.min.match(/\d+/)||[''])[0];p.t=p.t.replace(/\*\*/g,'');return p;}));}
+  case 'prompts':return [{t:'',p:t,n:''}];
+  case 'image':return {src:'',cap:t,w:70};
+  case 'sheets':return parseSheets(t);
+  default:return t;}}
+function parseSheets(t){
+  const out=[];let sh=null,it=null,inA=false;
+  const need=()=>sh||(out.push(sh={t:'Φύλλο εργασίας',intro:'',items:[]}),sh);
+  for(const l of t.split('\n')){let m;
+    if(m=l.match(/^\s*#{1,6}\s+(.+)/)){sh={t:m[1].replace(/\*\*/g,'').trim(),intro:'',items:[]};out.push(sh);it=null;inA=false;continue;}
+    if(m=l.match(/^(?:\*\*)?\d+[.)](?:\*\*)?\s+(.+)/)){need();it={k:'open',q:m[1],lines:3,ans:'',pts:''};inA=false;
+      if(m=it.q.match(/\s*\((\d+)\s*μονάδ(?:ες|α)\)\s*$/)){it.pts=m[1];it.q=it.q.slice(0,m.index);} sh.items.push(it);continue;}
+    if(it&&!inA&&(m=l.match(/^\s*(?:[-*•]\s*)?\[( |x|X|χ|Χ|✓|Σ|Λ)\]\s*(.*)/))){const tf=/[ΣΛ]/.test(m[1]);it.k=tf?'tf':'mc';(it.opts=it.opts||[]).push({t:m[2],ok:tf?m[1]==='Σ':m[1]!==' '});continue;}
+    if(it&&/^\s*\[χώρος για σχήμα\]/i.test(l)){it.k='draw';it.g='grid';it.cm=7;continue;}
+    if(it&&!inA&&isRow(l)){if(!isSep(l)){it.k='table';(it.cells=it.cells||[]).push(cells(l).map(br));}continue;}
+    if(it&&(m=l.match(/^\s*\**Απάντηση\**\s*:\**\s*(.*)/i))){it.ans=m[1];inA=true;continue;}
+    if(!it){if(l.trim()||sh){need();sh.intro+=(sh.intro?'\n':'')+l;}continue;}
+    if(inA)it.ans+='\n'+l; else if(!it.opts&&!it.cells)it.q+='\n'+l;
+  }
+  for(const s of out){s.intro=s.intro.trim();for(const x of s.items){x.q=x.q.trim();x.ans=x.ans.trim();}}
+  return nVal({type:'sheets'},out);
+}
+/* ---------- αποθήκευση: IndexedDB, αλλιώς localStorage ---------- */
+const Store={db:null,mode:'',
+  async open(){try{this.db=await new Promise((r,j)=>{const q=indexedDB.open('ergastiri-senarion',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error);setTimeout(()=>j('t'),4000);});this.mode='idb';}
+    catch(e){try{localStorage.setItem('erg.t','1');localStorage.removeItem('erg.t');this.mode='ls';}catch(e){this.mode='mem';}}},
+  tx(m,fn){return new Promise((r,j)=>{const t=this.db.transaction('kv',m),q=fn(t.objectStore('kv'));t.oncomplete=()=>r(q.result);t.onerror=t.onabort=()=>j(t.error);});},
+  async all(){const o={};if(this.mode==='idb'){const ks=await this.tx('readonly',s=>s.getAllKeys()),vs=await this.tx('readonly',s=>s.getAll());ks.forEach((k,i)=>o[k]=vs[i]);}
+    else if(this.mode==='ls')for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('erg.'))try{o[k.slice(4)]=JSON.parse(localStorage[k]);}catch(e){}}return o;},
+  async set(k,v){v=clone(v);if(this.mode==='idb')await this.tx('readwrite',s=>s.put(v,k));else if(this.mode==='ls')localStorage.setItem('erg.'+k,JSON.stringify(v));},
+  async del(k){if(this.mode==='idb')await this.tx('readwrite',s=>s.delete(k));else if(this.mode==='ls')localStorage.removeItem('erg.'+k);}};
+const F=(id,type,label,help='',x={})=>({id,type,label,help,...x});
+const GRADES=['Α΄ Δημοτικού','Β΄ Δημοτικού','Γ΄ Δημοτικού','Δ΄ Δημοτικού','Ε΄ Δημοτικού','Στ΄ Δημοτικού','Α΄ Γυμνασίου','Β΄ Γυμνασίου','Γ΄ Γυμνασίου','Α΄ Λυκείου','Β΄ Λυκείου','Γ΄ Λυκείου','ΕΠΑΛ'];
+const AREAS=['Αριθμοί','Άλγεβρα','Γεωμετρία','Μετρήσεις','Συναρτήσεις','Τριγωνομετρία','Στατιστική','Πιθανότητες','Ανάλυση','Αλγοριθμική σκέψη'];
+const fT=()=>F('titlos','text','Τίτλος σεναρίου'), fG=()=>F('taxi','multi','Τάξη','',{options:GRADES}),
+ fA=()=>F('syggrafeas','text','Συγγραφέας','Δεν μπαίνει στα prompts.',{priv:true}),
+ fO=()=>F('ores','number','Διάρκεια σε διδακτικές ώρες','Με βάση αυτήν ελέγχεται ο χρόνος των φάσεων (45΄ η ώρα).'),
+ fP=()=>F('faseis','phases','Διδακτικές φάσεις','Χώρισε τη διδασκαλία σε βήματα με χρόνο, ρόλους και ερωτήσεις.'),
+ fS=()=>F('fylla','sheets','Φύλλα εργασίας','Οι απαντήσεις τυπώνονται μόνο στις εκδόσεις για τον εκπαιδευτικό.');
+const TPL=[
+{id:'pliris',name:'Πλήρες σενάριο',about:'Οι οκτώ ενότητες: ταυτότητα, πλαίσιο, μέσα, φάσεις, φύλλα, αξιολόγηση, επεκτάσεις, ΤΝ',sections:[
+ {title:'Ταυτότητα του σεναρίου',fields:[fT(),fA(),F('sxoleio','text','Σχολείο','Δεν μπαίνει στα prompts.',{priv:true}),fG(),F('perioxi','multi','Θεματική περιοχή','',{options:AREAS}),
+  F('enotita','text','Ενότητα του προγράμματος σπουδών'),fO(),F('perilipsi','long','Η ιδέα του σεναρίου','Δυο-τρεις προτάσεις: ποιο πρόβλημα κινεί το μάθημα και πού καταλήγει.'),F('lexeis','text','Λέξεις-κλειδιά')]},
+ {title:'Παιδαγωγικό πλαίσιο',fields:[F('proapaitoumena','list','Προαπαιτούμενες γνώσεις'),
+  F('apot_ennoies','list','Προσδοκώμενα αποτελέσματα: έννοιες και διαδικασίες','Τι θα γνωρίζουν και τι θα μπορούν να εκτελούν. Ξεκίνα με ρήμα που φαίνεται στην πράξη: υπολογίζουν, διατυπώνουν, αναγνωρίζουν.'),
+  F('apot_dexiotites','list','Προσδοκώμενα αποτελέσματα: δεξιότητες','Επίλυση προβλήματος, αναπαράσταση, μοντελοποίηση, χρήση εργαλείων.'),
+  F('apot_ikanotites','list','Προσδοκώμενα αποτελέσματα: ικανότητες','Επιχειρηματολογία, συνεργασία, κριτική στάση, μεταγνώση.'),
+  F('paranoiseis','table','Παρανοήσεις των μαθητών','',{cols:['Παρανόηση','Πώς εμφανίζεται','Πώς την αντιμετωπίζουμε']}),
+  F('prosegisi','multi','Διδακτική προσέγγιση','',{options:['Διερευνητική μάθηση','Επίλυση προβλήματος','Ομαδοσυνεργατική','Καθοδηγούμενη ανακάλυψη','Μαθηματική μοντελοποίηση','Ανεστραμμένη τάξη','Μάθηση με παιχνίδι']}),
+  F('tekmiriosi','long','Θεωρητική τεκμηρίωση','Γιατί διαλέγεις αυτή την πορεία για αυτή την έννοια.')]},
+ {title:'Μέσα και εργαλεία',fields:[F('psifiaka','multi','Ψηφιακά εργαλεία','',{options:['GeoGebra','Desmos','Φωτόδεντρο','H5P','Moodle ή e-class','Λογιστικό φύλλο','Python','Διαδραστικός πίνακας','Εργαλείο ΤΝ']}),
+  F('ylika','multi','Υλικά','',{options:['Φύλλο εργασίας','Χάρακας','Διαβήτης','Μοιρογνωμόνιο','Τετραγωνισμένο χαρτί','Ψαλίδι και χαρτόνι','Υπολογιστής τσέπης','Μετροταινία','Γεωπίνακας','Κύβοι']}),
+  F('poroi','table','Πηγές και σύνδεσμοι','',{cols:['Τίτλος','Σύνδεσμος','Πώς αξιοποιείται']}),F('xoros','long','Χώρος και προετοιμασία','Διάταξη τάξης, εξοπλισμός, τι ελέγχεις την προηγούμενη μέρα.')]},
+ {title:'Διδακτικές φάσεις',fields:[fP()]},
+ {title:'Φύλλα εργασίας',fields:[fS()]},
+ {title:'Αξιολόγηση',fields:[F('morfes','multi','Μορφές αξιολόγησης','',{options:['Διαγνωστική','Διαμορφωτική','Τελική','Αυτοαξιολόγηση','Ετεροαξιολόγηση','Παρατήρηση','Φάκελος μαθητή']}),
+  F('roubrika','table','Ρουμπρίκα','',{cols:['Κριτήριο','Αρχικό','Σε εξέλιξη','Επαρκές','Άριστο']}),F('exodos','long','Δελτίο εξόδου','Μία ή δύο ερωτήσεις για τα τελευταία λεπτά.'),F('auto','list','Αυτοαξιολόγηση μαθητή','Προτάσεις σε πρώτο πρόσωπο: «Μπορώ να…»')]},
+ {title:'Επεκτάσεις του σεναρίου',fields:[F('stirixi','long','Διαφοροποίηση: στήριξη'),F('emvathynsi','long','Διαφοροποίηση: εμβάθυνση'),F('diathematika','long','Διαθεματικές συνδέσεις'),F('spiti','long','Εργασία για το σπίτι ή μικρή έρευνα'),F('psif_epektasi','long','Ψηφιακή επέκταση','Κατασκευή στο GeoGebra, κώδικας Python, λογιστικό φύλλο.')]},
+ {title:'Η ΤΝ ως βοηθός',fields:[F('tn_rolos','long','Ρόλος της ΤΝ','Σε τι βοήθησε στη σχεδίαση και αν τη χρησιμοποιούν οι μαθητές.'),F('tn_prompts','prompts','Prompts του σεναρίου','Τα γράφεις εδώ ή τα στέλνεις από την καρτέλα «Βοηθός ΤΝ».'),F('tn_elegxos','list','Τι έλεγξα στις απαντήσεις της ΤΝ','Λύσεις, αριθμοί, ορολογία, καταλληλότητα για την τάξη.')]}]},
+{id:'syntomo',name:'Σύντομο σχέδιο μαθήματος',about:'Για μία διδακτική ώρα',sections:[
+ {title:'Το μάθημα',fields:[fT(),fA(),fG(),fO(),F('apot_ennoies','list','Στόχοι'),F('ylika','text','Υλικά')]},{title:'Η πορεία',fields:[fP()]},{title:'Κλείσιμο',fields:[F('exodos','long','Δελτίο εξόδου'),F('spiti','long','Εργασία για το σπίτι'),F('anastoxasmos','long','Σημειώσεις μετά το μάθημα')]}]},
+{id:'odigos',name:'Οδηγός, φύλλο, παραρτήματα',about:'Οδηγός εκπαιδευτικού, φύλλο εργασίας, παραρτήματα Α, Β, Γ',sections:[
+ {title:'Οδηγός εκπαιδευτικού',fields:[fT(),fA(),fG(),fO(),F('apot_ennoies','list','Στόχοι'),F('proapaitoumena','list','Προαπαιτούμενα'),F('ylika','text','Υλικά και εργαλεία'),fP(),F('paranoiseis','table','Συνηθισμένα λάθη','',{cols:['Λάθος','Πώς εμφανίζεται','Τι κάνουμε']})]},
+ {title:'Φύλλο εργασίας',fields:[fS()]},{title:'Παράρτημα Α: Διαφοροποίηση',fields:[F('stirixi','long','Στήριξη'),F('emvathynsi','long','Εμβάθυνση')]},
+ {title:'Παράρτημα Β: Διαθεματικές συνδέσεις',fields:[F('diathematika','long','Συνδέσεις'),F('kodikas','long','Κώδικας Python ή λογιστικό φύλλο')]},{title:'Παράρτημα Γ: Κατασκευή στο GeoGebra',fields:[F('geogebra','list','Βήματα')]}]},
+{id:'5e',name:'Διερευνητικό μοντέλο 5Ε',about:'Εμπλοκή, Εξερεύνηση, Εξήγηση, Επέκταση, Εκτίμηση',sections:[
+ {title:'Ταυτότητα',fields:[fT(),fA(),fG(),fO(),F('erotima','long','Το ερώτημα που ερευνούμε'),F('apot_ennoies','list','Προσδοκώμενα αποτελέσματα')]},
+ ...[['Εμπλοκή','Τι κεντρίζει την περιέργεια;'],['Εξερεύνηση','Τι δοκιμάζουν μόνοι τους οι μαθητές;'],['Εξήγηση','Πώς φτάνουμε στη μαθηματική διατύπωση;'],['Επέκταση','Πού αλλού εφαρμόζεται;'],['Εκτίμηση','Πώς φαίνεται τι κατάλαβαν;']].map(([t,q],i)=>({title:t,fields:[F('e'+i+'d','long',t+': δραστηριότητα',q),F('e'+i+'m','number',t+': λεπτά'),F('e'+i+'q','list',t+': ερωτήσεις προς τους μαθητές')]})),
+ {title:'Φύλλα εργασίας',fields:[fS()]}]},
+{id:'project',name:'Σχέδιο εργασίας ή STEAM',about:'Για δουλειά πολλών εβδομάδων σε ομάδες',sections:[
+ {title:'Η πρόκληση',fields:[fT(),fA(),fG(),F('erotima','long','Κατευθυντήριο ερώτημα'),F('proion','long','Τελικό προϊόν'),F('apot_ennoies','list','Μαθηματικά που θα χρειαστούν')]},
+ {title:'Ομάδες και πόροι',fields:[F('roloi','table','Ρόλοι','',{cols:['Ρόλος','Ευθύνη']}),F('ylika','list','Υλικά και εργαλεία'),F('mathimata','multi','Μαθήματα που συνεργάζονται','',{options:['Φυσική','Πληροφορική','Τεχνολογία','Εικαστικά','Βιολογία','Γλώσσα','Ιστορία','Μουσική']})]},
+ {title:'Χρονοδιάγραμμα',fields:[F('xronos','table','Εβδομάδες','',{cols:['Εβδομάδα','Τι γίνεται','Παραδοτέο']})]},
+ {title:'Αξιολόγηση και παρουσίαση',fields:[F('roubrika','table','Ρουμπρίκα','',{cols:['Κριτήριο','Αρχικό','Σε εξέλιξη','Επαρκές','Άριστο']}),F('parousiasi','long','Παρουσίαση στο κοινό')]}]},
+{id:'keni',name:'Κενή δομή',about:'Ξεκινάς με έναν τίτλο και ορίζεις εσύ τα υπόλοιπα',sections:[{title:'Πρώτη ενότητα',fields:[fT()]}]}];
+
+const PHSETS={'Διερεύνηση σε 5 βήματα (90΄)':[['Αφόρμηση',10],['Διερεύνηση',25],['Συζήτηση και διατύπωση',20],['Εφαρμογή',25],['Αναστοχασμός',10]],
+ 'Μοντέλο 5Ε (90΄)':[['Εμπλοκή',10],['Εξερεύνηση',25],['Εξήγηση',20],['Επέκταση',25],['Εκτίμηση',10]],
+ 'Διδακτικές καταστάσεις, Brousseau (90΄)':[['Παράδοση του προβλήματος',10],['Δράση',25],['Διατύπωση',20],['Επικύρωση',20],['Θεσμοθέτηση',15]],
+ 'Μία διδακτική ώρα (45΄)':[['Αφόρμηση',5],['Διερεύνηση σε ομάδες',18],['Συζήτηση στην ολομέλεια',12],['Εφαρμογή και δελτίο εξόδου',10]]};
+
+/* ---------- prompts ---------- */
+const PG=[
+ ['Σχεδιασμός',[
+  {id:'pedio',t:'Συμπλήρωσε ένα πεδίο',b:f=>f?`Γράψε το περιεχόμενο για το πεδίο «${f.label}»${f.help?` (οδηγία του πεδίου: ${f.help})`:''}.`:'(Διάλεξε πρώτα σε ποιο πεδίο θα πάει η απάντηση.)',tg:'*'},
+  {id:'ola',t:'Πρώτο σχέδιο για όσα πεδία είναι κενά',tg:'@all',b:()=>'Γράψε ένα πρώτο σχέδιο για τα πεδία που λείπουν. Τα πεδία πρέπει να δένουν μεταξύ τους: οι φάσεις υπηρετούν τους στόχους και η αξιολόγηση ελέγχει τους ίδιους στόχους.'},
+  {id:'aformisi',t:'Πρόβλημα για την αφόρμηση',tg:'',b:()=>'Πρότεινε 3 διαφορετικά προβλήματα αφόρμησης από την καθημερινή ζωή των μαθητών. Σε καθένα γράψε την κατάσταση σε 2-3 προτάσεις, το ερώτημα, τη μαθηματική ιδέα που κρύβει και τη λύση. Οι αριθμοί να είναι ρεαλιστικοί.'},
+  {id:'stoxoi',t:'Προσδοκώμενα αποτελέσματα',tg:'apot_ennoies',b:()=>'Διατύπωσε 4 έως 6 προσδοκώμενα μαθησιακά αποτελέσματα. Καθένα ξεκινά με ρήμα που μπορεί να παρατηρηθεί και να αξιολογηθεί. Απόφυγε τα «κατανοούν» και «γνωρίζουν».'},
+  {id:'lathi',t:'Παρανοήσεις',tg:'paranoiseis',b:()=>'Κατάγραψε 4 συχνές παρανοήσεις των μαθητών για αυτή την έννοια. Για καθεμία δώσε ένα συγκεκριμένο παράδειγμα λάθους και μια δραστηριότητα ή ερώτηση που φέρνει τον μαθητή σε σύγκρουση με το λάθος του. Αν κάτι δεν τεκμηριώνεται στην έρευνα, πες το.'},
+  {id:'fas',t:'Διδακτικές φάσεις',tg:'faseis',b:()=>'Σχεδίασε την πορεία της διδασκαλίας σε φάσεις. Το άθροισμα των λεπτών να ταιριάζει με τη διάρκεια του σεναρίου. Οι μαθητές να ενεργούν σε κάθε φάση και να γράφεις ακριβώς τι ρωτά ο εκπαιδευτικός.'},
+  {id:'fyllo',t:'Φύλλο εργασίας',tg:'fylla',b:()=>'Φτιάξε ένα φύλλο εργασίας με 5 έως 7 δραστηριότητες κλιμακούμενης δυσκολίας. Ξεκίνα από κάτι που μπορούν όλοι και κλείσε με μία ερώτηση που ζητά αιτιολόγηση. Λύσε κάθε δραστηριότητα και έλεγξε τους αριθμούς πριν απαντήσεις.'},
+  {id:'roub',t:'Ρουμπρίκα αξιολόγησης',tg:'roubrika',b:()=>'Φτιάξε ρουμπρίκα με 4 κριτήρια που αντιστοιχούν στα προσδοκώμενα αποτελέσματα. Σε κάθε επίπεδο περίγραψε τι κάνει ο μαθητής, όχι «καλά» ή «πολύ καλά».'},
+  {id:'diaf',t:'Διαφοροποίηση',tg:'stirixi',b:()=>'Πρότεινε προσαρμογές για μαθητές που δυσκολεύονται: μικρότερα βήματα, άλλη αναπαράσταση, βοηθητικές ερωτήσεις. Ο μαθηματικός στόχος να μείνει ίδιος.'}]],
+ ['Έλεγχος',[
+  {id:'filos',t:'Κριτικός φίλος',tg:'',b:()=>'Διάβασε το σενάριο ως έμπειρος συνάδελφος. Πες μου τα 3 πιο αδύναμα σημεία του, τι μπορεί να πάει στραβά στην τάξη και τι θα άλλαζες στο καθένα. Μην το επαινέσεις και μην το ξαναγράψεις ολόκληρο.'},
+  {id:'lyseis',t:'Έλεγχος λύσεων',tg:'',b:()=>'Λύσε από την αρχή κάθε άσκηση των φύλλων εργασίας, χωρίς να βασιστείς στις απαντήσεις που δίνονται. Μετά σύγκρινε και δείξε μου μόνο όσες διαφέρουν ή έχουν ασαφή εκφώνηση.'},
+  {id:'mathitis',t:'Μαθητής με παρανόηση',tg:'',b:()=>'Παίξε έναν μαθητή αυτής της τάξης που έχει μία από τις παρανοήσεις του σεναρίου. Μην αποκαλύψεις ποια. Θα σου κάνω ερωτήσεις ως εκπαιδευτικός. Απάντησε σύντομα και με συνέπεια στο λάθος σου, μέχρι μια ερώτησή μου να σε κάνει να αμφιβάλλεις. Στο τέλος πες μου ποια ερώτηση βοήθησε.'},
+  {id:'xron',t:'Έλεγχος χρόνου',tg:'',b:()=>'Έλεγξε αν οι φάσεις χωράνε πραγματικά στον χρόνο τους, σε τάξη 25 μαθητών. Δείξε πού θα ξεφύγει ο χρόνος και τι μπορεί να κοπεί χωρίς να χαθεί ο στόχος.'}]],
+ ['Για την τάξη',[
+  {id:'sokr',t:'Σωκρατικός βοηθός για μαθητές',tg:'',b:()=>'Γράψε ένα prompt που θα δώσω στους μαθητές μου. Η ΤΝ θα παίζει τον σωκρατικό βοηθό: μία ερώτηση κάθε φορά, ποτέ έτοιμη λύση, βοήθεια σε τρία επίπεδα, απλή γλώσσα για την ηλικία τους. Να ζητά από τον μαθητή να εξηγήσει τη σκέψη του και να μη ζητά προσωπικά στοιχεία.'},
+  {id:'ggb',t:'Κατασκευή στο GeoGebra',tg:'psif_epektasi',b:()=>'Δώσε βήμα-βήμα κατασκευή στο GeoGebra για την κεντρική ιδέα του σεναρίου, με τις ακριβείς εντολές για τη γραμμή εισαγωγής. Γράψε τι σέρνει ο μαθητής, τι μένει σταθερό και ποια εικασία περιμένουμε.'},
+  {id:'py',t:'Δραστηριότητα με Python',tg:'psif_epektasi',b:()=>'Γράψε σύντομο πρόγραμμα Python (έως 25 γραμμές, χωρίς εξωτερικές βιβλιοθήκες) που βοηθά τους μαθητές να πειραματιστούν με την έννοια. Βάλε τον κώδικα ανάμεσα σε γραμμές με ```. Σχόλια στα ελληνικά και 3 ερωτήσεις για το τι θα αλλάξουν στον κώδικα.'},
+  {id:'epek',t:'Διαθεματικές συνδέσεις',tg:'diathematika',b:()=>'Πρότεινε 3 συνδέσεις με άλλα μαθήματα, όπου τα Μαθηματικά του σεναρίου χρειάζονται πραγματικά. Για καθεμία γράψε μια δραστηριότητα 20 λεπτών.'}]]];
+const FMT={text:'Απάντησε με μία μόνο γραμμή, χωρίς εισαγωγή.',long:'Απάντησε μόνο με το κείμενο, χωρίς εισαγωγή και χωρίς σχόλια στο τέλος.',list:'Απάντησε μόνο με λίστα: κάθε στοιχείο σε δική του γραμμή που ξεκινά με «- ».',number:'Απάντησε μόνο με έναν αριθμό.',date:'Απάντησε μόνο με ημερομηνία στη μορφή ΕΕΕΕ-ΜΜ-ΗΗ.',prompts:'Απάντησε μόνο με το κείμενο του prompt.',image:'Απάντησε μόνο με μια λεζάντα.',
+ phases:'Απάντησε μόνο με πίνακα Markdown, μία γραμμή ανά φάση, με αυτές ακριβώς τις στήλες:\n| '+PH.map(p=>p[1]).join(' | ')+' |\nΣτη στήλη «Λεπτά» μόνο αριθμός. Για αλλαγή γραμμής μέσα σε κελί γράψε <br>.',
+ sheets:`Απάντησε μόνο σε αυτή τη μορφή:
+# Τίτλος του φύλλου
+Μία σύντομη εισαγωγή.
+1. Εκφώνηση ερώτησης ανάπτυξης (5 μονάδες)
+Απάντηση: η πλήρης λύση
+2. Εκφώνηση πολλαπλής επιλογής
+[ ] λάθος επιλογή
+[x] σωστή επιλογή
+Απάντηση: σύντομη αιτιολόγηση
+3. Εκφώνηση Σωστό ή Λάθος
+[Σ] πρόταση που είναι σωστή
+[Λ] πρόταση που είναι λάθος
+4. Εκφώνηση με πίνακα για συμπλήρωση
+| επικεφαλίδα | επικεφαλίδα |
+| δεδομένο | |
+Απάντηση: οι τιμές που λείπουν
+5. Εκφώνηση που ζητά σχήμα
+[χώρος για σχήμα]
+Απάντηση: περιγραφή του σωστού σχήματος`};
+function fmtOf(f){if(!f)return '';
+  if(f.type==='table')return `Απάντησε μόνο με πίνακα Markdown, με αυτές ακριβώς τις στήλες:\n| ${f.cols.join(' | ')} |`;
+  if(f.type==='choice'||f.type==='multi')return `Διάλεξε ${f.type==='choice'?'μία':'όσες ταιριάζουν'} από: ${(f.options||[]).join(', ')}. Απάντησε μόνο με τις επιλογές, χωρισμένες με κόμμα.`;
+  return FMT[f.type];}
+
+/* ---------- παράδειγμα ---------- */
+const EXAMPLE={
+ titlos:'Η σκάλα που γλιστρά: το Πυθαγόρειο θεώρημα στην πράξη',taxi:['Β΄ Γυμνασίου'],perioxi:['Γεωμετρία','Μετρήσεις'],enotita:'Πυθαγόρειο θεώρημα και το αντίστροφό του',ores:'2',
+ perilipsi:'Μια σκάλα 2,5 m ακουμπά σε τοίχο και η βάση της γλιστρά προς τα έξω. Κατεβαίνει η κορυφή όσο απομακρύνεται η βάση; Οι μαθητές μαντεύουν, μετρούν, βλέπουν τη μαντεψιά τους να πέφτει έξω και φτάνουν στη σχέση $α^2=β^2+γ^2$.',
+ lexeis:'ορθογώνιο τρίγωνο, υποτείνουσα, εμβαδόν, τετραγωνική ρίζα',
+ proapaitoumena:['Εμβαδόν τετραγώνου και τριγώνου','Τετραγωνική ρίζα θετικού αριθμού','Αναγνώριση ορθογωνίου τριγώνου και της υποτείνουσάς του'],
+ apot_ennoies:['Διατυπώνουν το Πυθαγόρειο θεώρημα με λόγια και με σύμβολα','Υπολογίζουν την τρίτη πλευρά ορθογωνίου τριγώνου όταν ξέρουν τις δύο','Ελέγχουν με το αντίστροφο αν ένα τρίγωνο είναι ορθογώνιο'],
+ apot_dexiotites:['Σχεδιάζουν το μοντέλο μιας πραγματικής κατάστασης και σημειώνουν τα δεδομένα','Μετακινούν σημεία στο GeoGebra για να ελέγξουν μια εικασία'],
+ apot_ikanotites:['Αιτιολογούν γιατί μια λογική μαντεψιά αποδείχθηκε λανθασμένη','Συγκρίνουν δύο λύσεις και εξηγούν ποια προτιμούν'],
+ paranoiseis:[['$\\sqrt{β^2+γ^2}=β+γ$','Για κάθετες 3 και 4 απαντούν 7','Σχεδιάζουν το τρίγωνο με χάρακα και μετρούν: η υποτείνουσα βγαίνει 5'],['Το θεώρημα ισχύει σε κάθε τρίγωνο','Το εφαρμόζουν σε τρίγωνο 6, 7, 9','Σύγκριση εμβαδών στο GeoGebra καθώς αλλάζει η γωνία'],['Η υποτείνουσα είναι πάντα η πλάγια γραμμή του σχήματος','Μπερδεύονται όταν το τρίγωνο είναι στραμμένο','Δίνουμε το ίδιο τρίγωνο σε τρεις θέσεις']],
+ prosegisi:['Διερευνητική μάθηση','Ομαδοσυνεργατική'],
+ tekmiriosi:'Η μαντεψιά «όσο βγαίνει η βάση, τόσο κατεβαίνει η κορυφή» ακούγεται λογική. Όταν η μέτρηση τη διαψεύδει, η τάξη χρειάζεται το θεώρημα για να εξηγήσει τι έγινε.',
+ psifiaka:['GeoGebra','Διαδραστικός πίνακας'],ylika:['Φύλλο εργασίας','Χάρακας','Τετραγωνισμένο χαρτί','Υπολογιστής τσέπης'],
+ poroi:[['GeoGebra','https://www.geogebra.org','Τρίγωνο με τετράγωνα στις πλευρές του']],
+ xoros:'Ομάδες των τεσσάρων, ένας υπολογιστής ή tablet ανά ομάδα. Ένα ραβδί 1 m ανά ομάδα παίζει τον ρόλο της σκάλας.',
+ faseis:[
+  {t:'Η μαντεψιά',min:'10',org:'Ολομέλεια',ek:'Ακουμπά το ραβδί στον τοίχο και τραβά αργά τη βάση του. Γράφει στον πίνακα τις μαντεψιές χωρίς να τις σχολιάσει.',ma:'Μαντεύουν πόσο θα κατέβει η κορυφή αν η βάση της σκάλας βγει 0,8 m.',er:'Κατεβαίνει όσο βγαίνει; Περισσότερο; Λιγότερο;',me:'Ραβδί, πίνακας'},
+  {t:'Μέτρηση και εικασία',min:'25',org:'Ομάδες',ek:'Περνά από τις ομάδες και ζητά τα εμβαδά των τετραγώνων, όχι μόνο τα μήκη.',ma:'Σχεδιάζουν ορθογώνια τρίγωνα σε τετραγωνισμένο χαρτί, βρίσκουν τα εμβαδά των τετραγώνων στις πλευρές και συμπληρώνουν τον πίνακα.',er:'Τι παρατηρείτε στα τρία εμβαδά; Συμβαίνει πάντα;',me:'Φύλλο εργασίας, GeoGebra'},
+  {t:'Διατύπωση και αιτιολόγηση',min:'20',org:'Ολομέλεια',ek:'Συγκεντρώνει τις διατυπώσεις και δείχνει την αναδιάταξη τεσσάρων ίσων τριγώνων μέσα σε τετράγωνο.',ma:'Διορθώνουν ο ένας τη διατύπωση του άλλου και εξηγούν την απόδειξη με δικά τους λόγια.',er:'Πού χρησιμοποιήσαμε ότι η γωνία είναι ορθή;',me:'Διαδραστικός πίνακας'},
+  {t:'Πίσω στη σκάλα',min:'25',org:'Ζευγάρια',ek:'Επιστρέφει στις μαντεψιές της αρχής.',ma:'Λύνουν το πρόβλημα της σκάλας και τις εφαρμογές του φύλλου.',er:'Γιατί η κορυφή κατέβηκε λιγότερο από όσο βγήκε η βάση;',me:'Φύλλο εργασίας'},
+  {t:'Δελτίο εξόδου',min:'10',org:'Ατομικά',ek:'Μοιράζει το δελτίο και το μαζεύει στην πόρτα.',ma:'Απαντούν σε δύο ερωτήσεις.',er:'',me:'Δελτίο'}],
+ fylla:[{t:'Η σκάλα που γλιστρά',intro:'Μια σκάλα μήκους 2,5 m ακουμπά σε κατακόρυφο τοίχο. Η βάση της απέχει 0,7 m από τον τοίχο.',items:[
+  {k:'draw',q:'Σχεδίασε τη σκάλα, τον τοίχο και το έδαφος. Σημείωσε τα μήκη που ξέρεις.',g:'grid',cm:6,ans:'Ορθογώνιο τρίγωνο με υποτείνουσα 2,5 m και οριζόντια κάθετη 0,7 m.'},
+  {k:'table',q:'Σχεδίασε στο τετραγωνισμένο χαρτί τρία ορθογώνια τρίγωνα με κάθετες β και γ. Μέτρησε την υποτείνουσα α με τον χάρακα και συμπλήρωσε τον πίνακα.',cells:[['β (cm)','γ (cm)','α (cm)','$β^2+γ^2$','$α^2$'],['3','4','','',''],['6','8','','',''],['5','12','','','']],ans:'Υποτείνουσες 5, 10 και 13. Τα δύο τελευταία κελιά κάθε γραμμής είναι ίσα: 25, 100 και 169.'},
+  {k:'open',q:'Σε ποιο ύψος φτάνει η σκάλα;',lines:4,pts:'5',ans:'$\\sqrt{2,5^2-0,7^2}=\\sqrt{6,25-0,49}=\\sqrt{5,76}=2,4$ m'},
+  {k:'open',q:'Η βάση γλιστρά και απέχει τώρα 1,5 m από τον τοίχο. Πόσο κατέβηκε η κορυφή; Σύγκρινε με τη μαντεψιά σου.',lines:5,pts:'7',ans:'Νέο ύψος $\\sqrt{6,25-2,25}=\\sqrt{4}=2$ m. Η βάση βγήκε 0,8 m, η κορυφή κατέβηκε μόνο 0,4 m.'},
+  {k:'mc',q:'Ποιο τρίγωνο είναι ορθογώνιο;',pts:'3',opts:[{t:'Με πλευρές 6, 7, 9',ok:false},{t:'Με πλευρές 5, 12, 13',ok:true},{t:'Με πλευρές 4, 5, 6',ok:false}],ans:'$5^2+12^2=169=13^2$. Στα άλλα δύο: $36+49=85\\ne 81$ και $16+25=41\\ne 36$.'},
+  {k:'tf',q:'Σημείωσε Σωστό ή Λάθος.',pts:'5',opts:[{t:'Η υποτείνουσα είναι η μεγαλύτερη πλευρά ορθογωνίου τριγώνου.',ok:true},{t:'Αν οι κάθετες είναι 3 και 4, η υποτείνουσα είναι 7.',ok:false}],ans:''}]}],
+ morfes:['Διαμορφωτική','Αυτοαξιολόγηση'],
+ roubrika:[['Μοντέλο της κατάστασης','Σχεδιάζει χωρίς μήκη','Σημειώνει μήκη, μπερδεύει την υποτείνουσα','Σωστό σχήμα με όλα τα δεδομένα','Εξηγεί και τι αγνοεί το μοντέλο'],['Υπολογισμός','Προσθέτει τα μήκη','Εφαρμόζει το θεώρημα με λάθη στη ρίζα','Υπολογίζει σωστά','Ελέγχει το αποτέλεσμα με εκτίμηση']],
+ exodos:'1. Μια οθόνη έχει πλάτος 40 cm και ύψος 30 cm. Πόση είναι η διαγώνιος; (Απάντηση: 50 cm)\n2. Γράψε κάτι που πίστευες στην αρχή του μαθήματος και άλλαξε.',
+ auto:['Μπορώ να βρω ποια πλευρά είναι η υποτείνουσα σε όποια θέση κι αν είναι το τρίγωνο','Μπορώ να εξηγήσω γιατί το 3 + 4 δεν δίνει την υποτείνουσα'],
+ stirixi:'Έτοιμο σχήμα με κενά για τα μήκη και τρίγωνα μόνο με ακέραιες πλευρές.',emvathynsi:'Για ποια απόσταση της βάσης το ύψος της κορυφής είναι ίσο με αυτήν; Απάντηση: $x\\sqrt{2}=2,5$, άρα $x\\approx 1,77$ m.',
+ diathematika:'Φυσική: πότε γλιστρά μια σκάλα και τι ρόλο παίζει η τριβή. Τεχνολογία: κανόνες ασφαλείας για φορητές σκάλες.',spiti:'Μέτρησε τις δύο πλευρές και τη διαγώνιο μιας πόρτας και έλεγξε με το αντίστροφο αν η γωνία της είναι ορθή.',
+ psif_epektasi:'Πυθαγόρειες τριάδες με κάθετες ως το 20:\n```\nfor b in range(1, 21):\n    for c in range(b, 21):\n        a = (b*b + c*c) ** 0.5\n        if a == int(a):\n            print(b, c, int(a))\n```',
+ tn_rolos:'Σχεδιάζεται να χρησιμοποιηθεί για ιδέες αφόρμησης και για δεύτερο έλεγχο των λύσεων. Οι μαθητές δεν τη χρησιμοποιούν σε αυτό το σενάριο.',tn_prompts:[],tn_elegxos:['Λύνω ξανά με το χέρι κάθε άσκηση','Ελέγχω ότι οι αποστάσεις της σκάλας είναι ρεαλιστικές']};
+const D={scen:{},tpl:[],pr:[],cur:null}; let view='edit',secI=0,lastTA=null,saveT=0,dirty=false;
+const cur=()=>D.scen[D.cur], fieldsOf=s=>s.struct.sections.flatMap(x=>x.fields), fById=id=>fieldsOf(cur()).find(f=>f.id===id);
+const nameOf=s=>{const f=fieldsOf(s).find(f=>f.id==='titlos')||fieldsOf(s).find(f=>f.type==='text');return (f&&S(s.data[f.id]).trim())||'Σενάριο χωρίς τίτλο';};
+const get=f=>{const d=cur().data;return d[f.id]=nVal(f,d[f.id]);};
+function nStruct(o){o=o||{};const seen=new Set(),id=x=>{x=S(x).replace(/[^\w-]/g,'');if(!x||seen.has(x)||x in {})x='f'+uid();seen.add(x);return x;};
+  const sections=A(o.sections).map(s=>({id:'s'+uid(),title:S(s&&s.title)||'Ενότητα',...(s&&okCol(s.color)?{color:s.color}:{}),fields:A(s&&s.fields).filter(Boolean).map(f=>{const type=Object.hasOwn(TYPES,S(f.type))?f.type:'long';const r={id:id(f.id),type,label:S(f.label)||'Πεδίο',help:S(f.help)};
+    if(f.priv)r.priv=true; if(okCol(f.color))r.color=f.color; if(type==='choice'||type==='multi')r.options=A(f.options).map(S); if(type==='table'){r.cols=A(f.cols).map(S);if(!r.cols.length)r.cols=['Στήλη 1','Στήλη 2'];} return r;})}));
+  return {name:S(o.name)||'Δική μου δομή',sections:sections.length?sections:nStruct(TPL[5]).sections};}
+function nScen(o){const s={id:uid(),updated:+(o&&o.updated)||Date.now(),struct:nStruct(o&&o.struct),data:{}};const d=(o&&o.data)||{};fieldsOf(s).forEach(f=>{if(Object.hasOwn(d,f.id))s.data[f.id]=clone(nVal(f,d[f.id]));});return s;}
+const secCol=(x,i)=>okCol(x.color)?x.color:i%COLS.length, fCol=(f,x,i)=>okCol(f.color)?f.color:secCol(x,i);
+const swatches=(v,set)=>h('span',{class:'sw',role:'group','aria-label':'Χρώμα ενότητας'},COLS.map((c,i)=>h('button',{style:`background:${c[2]};border-color:${c[1]};color:${c[1]}`,title:c[0],'aria-label':c[0],'aria-pressed':String(i===v),onclick:()=>set(i)},i===v?'✓':'')));
+/* αποθήκευση */
+function touch(){dirty=true;cur().updated=Date.now();$('#st').textContent='Γράφεται…';clearTimeout(saveT);saveT=setTimeout(flush,450);side();}
+async function flush(){clearTimeout(saveT);if(!dirty||!cur())return;dirty=false;try{await Store.set('s:'+D.cur,cur());
+    $('#st').textContent=Store.mode==='mem'?'Ο φυλλομετρητής δεν αποθηκεύει. Κράτα αρχείο.':'Αποθηκεύτηκε '+new Date().toLocaleTimeString('el',{hour:'2-digit',minute:'2-digit'});}
+  catch(e){dirty=true;$('#st').textContent='Δεν αποθηκεύτηκε';toast('Δεν χώρεσε στη μνήμη του φυλλομετρητή. Αποθήκευσε το σενάριο σε αρχείο.');}}
+const meta=()=>Store.set('meta',{cur:D.cur,tpl:D.tpl,pr:D.pr}).catch(()=>{});
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>document.hidden&&flush());
+let tt;function toast(m,b,fn){const t=$('#toast');t.replaceChildren(h('span',{},m),b?h('button',{onclick:()=>{t.className='';fn();}},b):'');t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',b?9000:4000);
+  ($('#modal').open?$('#modal'):document.body).append(t);}
+function undoable(msg,fn){const id=D.cur,sn=JSON.stringify(cur());fn();touch();render();toast(msg,'Αναίρεση',()=>{D.scen[id]=JSON.parse(sn);D.cur=id;touch();render();if($('#modal').open&&$('#modal').dataset.k==='str')structure();});}
+function modal(title,...b){const m=$('#modal'),t=$('#toast');if(m.contains(t))document.body.append(t);m.dataset.k='';m.className='';m.replaceChildren(h('div',{class:'mbox'},h('div',{class:'mh'},h('h2',{},title),h('button',{class:'q',onclick:()=>m.close()},'✕ Κλείσιμο')),...b));if(!m.open)m.showModal();if(t.className)m.append(t);m.scrollTop=0;}
+$('#modal').addEventListener('close',()=>{document.body.append($('#toast'));render();});
+function ask(title,label,val,ok,btn='Αποθήκευση'){const i=h('input',{type:'text',value:val,'aria-label':label}),go=()=>{if(i.value.trim()){$('#modal').close();ok(i.value.trim());}};
+  i.onkeydown=e=>{if(e.key==='Enter')go();};modal(title,h('span',{class:'sm'},label),i,h('p',{},h('button',{class:'main',onclick:go},btn)));i.focus();i.select();}
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function down(name,text,type='application/json'){const B=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  if(IOS&&navigator.canShare){const f=new File([B],name,{type:B.type.split(';')[0]});if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')dl(name,B);});return;}}dl(name,B);}
+function dl(name,B){const u=URL.createObjectURL(B);const a=h('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);}
+const fname=s=>s.replace(/[^\p{L}\p{N} _.-]+/gu,'').replace(/\s+/g,' ').trim().slice(0,70)||'Σενάριο';
+/* ---------- στοιχεία φόρμας ---------- */
+const grow=e=>{e.style.height='auto';e.style.height=Math.max(e.scrollHeight+2,+e.dataset.min||0)+'px';};
+const RICH=/\$[^$]+\$|\*\*|^\s*\||\\\(|\\\[|^#|```/m;
+function ta(val,set,o={}){const e=h('textarea',{rows:o.rows||1,placeholder:o.ph||'','aria-label':o.label||o.ph||'Κείμενο',id:o.id}),pv=h('div',{class:'pv doc',hidden:true});e.value=val;
+  if(o.rows>1)e.dataset.min=o.rows*24+16;
+  const up=()=>{const r=RICH.test(e.value);pv.hidden=!r;if(r)pv.innerHTML=md(e.value);};
+  e.addEventListener('input',()=>{set(e.value);grow(e);up();touch();});e.addEventListener('focus',()=>lastTA=e);if(o.key)e.addEventListener('keydown',o.key);if(o.paste)e.addEventListener('paste',o.paste);up();
+  return h('div',{},e,pv);}
+function inp(val,set,o={}){const e=h('input',{type:o.type||'text',placeholder:o.ph,'aria-label':o.label||o.ph,id:o.id,min:o.min,max:o.max,style:o.style});e.value=val;e.addEventListener('input',()=>{set(e.value);touch();if(o.after)o.after();});if(!o.type)e.addEventListener('focus',()=>lastTA=e);return e;}
+const q=(t,fn,l,c='',d=false)=>h('button',{class:'q '+c,title:l,'aria-label':l,onclick:fn,disabled:d},t);
+const mv=(a,i,d,re)=>()=>{const j=i+d;[a[i],a[j]]=[a[j],a[i]];touch();re();};
+const movers=(a,i,re,what)=>[q('↑',mv(a,i,-1,re),`${what}: πιο πάνω`,'',i===0),q('↓',mv(a,i,1,re),`${what}: πιο κάτω`,'',i===a.length-1),q('✕',()=>undoable('Διαγράφηκε.',()=>a.splice(i,1)),`${what}: διαγραφή`,'del')];
+function box(draw){const b=h('div');const re=()=>{b.replaceChildren(...[draw(re)].flat(9).filter(Boolean));$$('textarea',b).forEach(grow);};re();return b;}
+function pickImg(cb){const i=h('input',{type:'file',accept:'image/*'});i.onchange=()=>{const f=i.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=h('canvas');c.width=Math.max(1,im.width*k);c.height=Math.max(1,im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    const p=c.toDataURL('image/png'),j=c.toDataURL('image/jpeg',.86);cb(p.length<j.length*1.4?p:j);};im.onerror=()=>toast('Το αρχείο δεν είναι εικόνα που διαβάζεται.');im.src=u;};i.click();}
+const imgEd=(o,re)=>[o.src?h('img',{src:o.src,alt:o.cap,style:`max-width:min(100%,${o.w*4}px);display:block;margin-bottom:8px`}):'',h('div',{class:'row'},h('button',{onclick:()=>pickImg(s=>{o.src=s;touch();re();})},o.src?'Αλλαγή εικόνας':'Επιλογή εικόνας'),
+  o.src?h('label',{class:'row'},'Πλάτος %',inp(o.w,v=>o.w=Math.min(100,Math.max(10,+v||70)),{type:'number',min:10,max:100})):''),h('div',{style:'margin-top:8px'},inp(o.cap,v=>o.cap=v,{ph:'Λεζάντα'}))];
+const ED={
+ text:(f,v)=>inp(v,x=>cur().data[f.id]=x,{id:'f-'+f.id}),
+ number:(f,v)=>inp(v,x=>cur().data[f.id]=x,{id:'f-'+f.id,type:'number',min:0}),
+ date:(f,v)=>inp(v,x=>cur().data[f.id]=x,{id:'f-'+f.id,type:'date'}),
+ long:(f,v)=>ta(v,x=>cur().data[f.id]=x,{id:'f-'+f.id,rows:3,label:f.label}),
+ list:(f,v)=>box(re=>{const foc=i=>{re();const t=$$('textarea',$(`[data-f="${f.id}"]`))[i];if(t)t.focus();};
+  return [v.map((x,i)=>h('div',{class:'li'},h('span',{class:'no'},i+1),ta(x,z=>v[i]=z,{label:`${f.label} ${i+1}`,
+    key:e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();v.splice(i+1,0,'');foc(i+1);}else if(e.key==='Backspace'&&!e.target.value&&v.length>1){e.preventDefault();v.splice(i,1);touch();foc(Math.max(0,i-1));}},
+    paste:e=>{const t=e.clipboardData.getData('text');if(/\n/.test(t.trim())){e.preventDefault();v.splice(v[i]?i+1:i,v[i]?0:1,...fromText({type:'list'},t));touch();re();}}}),h('div',{style:'white-space:nowrap'},movers(v,i,re,'Στοιχείο')))),
+   h('button',{onclick:()=>{v.push('');foc(v.length-1);}},'+ Προσθήκη')];}),
+ multi:(f,v)=>box(re=>{const all=[...new Set([...(f.options||[]),...v])],one=f.type==='choice';const add=h('input',{type:'text',placeholder:'+ δική μου επιλογή','aria-label':'Δική μου επιλογή'});
+  const put=()=>{const x=add.value.trim();add.value='';if(!x)return;if(one)v.length=0;if(!v.includes(x))v.push(x);touch();re();};add.onchange=put;
+  return h('div',{class:'chips'},all.map(o=>h('button',{'aria-pressed':String(v.includes(o)),onclick:()=>{const i=v.indexOf(o);if(i>=0)v.splice(i,1);else{if(one)v.length=0;v.push(o);}touch();re();}},o)),add);}),
+ table:(f,v)=>box(re=>[v.length?h('div',{class:'tw'},h('table',{class:'ed'},h('thead',{},h('tr',{},f.cols.map(c=>h('th',{},c)),h('th'))),h('tbody',{},v.map((r,i)=>h('tr',{},r.map((c,j)=>h('td',{},ta(c,x=>r[j]=x,{rows:2,label:`${f.cols[j]}, γραμμή ${i+1}`}))),h('td',{class:'x'},movers(v,i,re,'Γραμμή'))))))):'',
+   h('button',{onclick:()=>{v.push(f.cols.map(()=>''));touch();re();}},'+ Γραμμή')]),
+ image:(f,v)=>box(re=>imgEd(v,re)),
+ prompts:(f,v)=>box(re=>[v.map((p,i)=>h('div',{class:'card'},h('div',{class:'top'},inp(p.t,x=>p.t=x,{ph:'Τίτλος, π.χ. Ιδέες αφόρμησης'}),movers(v,i,re,'Prompt')),ta(p.p,x=>p.p=x,{ph:'Κείμενο του prompt',rows:3}),
+   h('div',{style:'margin-top:8px'},inp(p.n,x=>p.n=x,{ph:'Σημείωση: ποιο εργαλείο, τι κράτησα από την απάντηση'})),h('p',{style:'margin:8px 0 0'},h('button',{onclick:()=>copy(p.p)},'Αντιγραφή')))),
+   h('div',{class:'row'},h('button',{onclick:()=>{v.push({t:'',p:'',n:''});touch();re();}},'+ Prompt'),h('button',{onclick:()=>go('ai')},'Άνοιγμα του βοηθού ΤΝ'))]),
+ phases:(f,v)=>box(re=>{const tb=h('div');const COL=['#17494a','#2f6f63','#8a5a14','#4b5f86','#7b4157','#5b6b2e'];
+  const time=()=>{const sum=v.reduce((a,p)=>a+(+p.min||0),0),H=fById('ores'),lim=H&&+cur().data.ores*45;const tot=Math.max(sum,lim||0,1);
+   tb.replaceChildren(h('div',{class:'time','aria-hidden':'true'},v.map((p,i)=>+p.min?h('span',{style:`width:${p.min/tot*100}%;background:${COL[i%6]}`},p.min+'΄'):'')),
+    h('p',{class:'note'+(lim&&sum>lim?' bad':'')},lim?(sum>lim?`Οι φάσεις βγαίνουν ${sum}΄, δηλαδή ${sum-lim}΄ πάνω από τα διαθέσιμα ${lim}΄.`:sum===lim?`Οι φάσεις γεμίζουν ακριβώς τα ${lim}΄.`:`Οι φάσεις βγαίνουν ${sum}΄ και περισσεύουν ${lim-sum}΄ από τα ${lim}΄.`):`Σύνολο: ${sum}΄`));};time();
+  const sel=h('select',{'aria-label':'Έτοιμη σειρά φάσεων',style:'width:auto;max-width:100%',onchange:()=>{if(!sel.value)return;const k=sel.value;undoable('Προστέθηκαν οι φάσεις.',()=>v.push(...PHSETS[k].map(([t,m])=>({t,min:String(m),org:'',ek:'',ma:'',er:'',me:''}))));}},h('option',{value:''},'Έτοιμη σειρά φάσεων…'),Object.keys(PHSETS).map(k=>h('option',{},k)));
+  return [v.length?tb:h('div',{class:'empty'},'Δεν έχεις φάσεις ακόμη. Ξεκίνα από μια έτοιμη σειρά ή πρόσθεσε τη δική σου.'),
+   v.map((p,i)=>h('div',{class:'card'},h('div',{class:'top'},inp(p.t,x=>p.t=x,{ph:'Όνομα φάσης'}),inp(p.min,x=>p.min=x,{type:'number',min:0,ph:'λεπτά',after:time,style:'width:95px;flex:none'}),movers(v,i,re,'Φάση')),
+    h('div',{class:'g2'},PH.slice(2).map(([k,l])=>h('div',{},h('span',{class:'sm'},l),ta(p[k],x=>p[k]=x,{rows:k==='ek'||k==='ma'?3:1,label:l})))))),
+   h('div',{class:'row'},h('button',{onclick:()=>{v.push(Object.fromEntries(PH.map(([k])=>[k,''])));touch();re();}},'+ Φάση'),sel)];}),
+ sheets:(f,v)=>box(re=>[v.length?'':h('div',{class:'empty'},'Πρόσθεσε το πρώτο φύλλο και γέμισέ το με ερωτήσεις, πίνακες, εικόνες ή χώρο για σχήμα.'),
+   v.map((s,i)=>h('div',{class:'card'},h('div',{class:'top'},inp(s.t,x=>s.t=x,{ph:'Τίτλος φύλλου'}),q('⧉',()=>{v.splice(i+1,0,clone(s));touch();re();},'Αντίγραφο φύλλου'),movers(v,i,re,'Φύλλο')),
+     ta(s.intro,x=>s.intro=x,{ph:'Εισαγωγή προς τους μαθητές',rows:2}),h('div',{style:'height:10px'}),s.items.map((x,j)=>itemEd(s.items,x,j,re)),
+     h('div',{class:'row',style:'border-top:1px solid var(--line);padding-top:12px'},Object.entries(KINDS).map(([k,l])=>h('button',{onclick:()=>{s.items.push(nItem({k,opts:k==='mc'?[{},{},{}]:[{},{}]}));touch();re();}},'+ '+l))))),
+   h('button',{onclick:()=>{v.push({t:'Φύλλο εργασίας '+(v.length+1),intro:'',items:[]});touch();re();}},'+ Φύλλο εργασίας')])};
+ED.choice=ED.multi;
+function itemEd(a,x,j,re){const nn=a.slice(0,j+1).filter(z=>z.k!=='text'&&z.k!=='img').length,num=x.k!=='text'&&x.k!=='img';
+ return h('div',{class:'item'},h('div',{class:'row',style:'margin-bottom:6px'},h('b',{},num?nn+'. '+KINDS[x.k]:KINDS[x.k]),h('span',{style:'flex:1'}),num?h('label',{class:'row note'},'Μονάδες',inp(x.pts,v=>x.pts=v,{type:'number',min:0,style:'width:80px'})):'',h('span',{style:'white-space:nowrap'},movers(a,j,re,'Στοιχείο'))),
+  x.k==='img'?imgEd(x,re):ta(x.q,v=>x.q=v,{ph:x.k==='text'?'Κείμενο':'Εκφώνηση',rows:2}),
+  x.k==='open'?h('label',{class:'row note',style:'margin-top:7px'},'Γραμμές για απάντηση',inp(x.lines,v=>x.lines=Math.min(40,Math.max(0,+v||0)),{type:'number',min:0,max:40,style:'width:80px'})):'',
+  x.opts?h('div',{style:'margin-top:8px'},x.opts.map((o,i)=>h('div',{class:'opt'},h('label',{class:'ck note'},h('input',{type:'checkbox',checked:o.ok,onchange:e=>{o.ok=e.target.checked;touch();}}),'σωστό'),ta(o.t,v=>o.t=v,{ph:x.k==='mc'?'Επιλογή':'Πρόταση'}),q('✕',()=>undoable('Διαγράφηκε.',()=>x.opts.splice(i,1)),'Διαγραφή','del'))),h('button',{class:'q',onclick:()=>{x.opts.push({t:'',ok:false});touch();re();}},x.k==='mc'?'+ Επιλογή':'+ Πρόταση')):'',
+  x.cells?h('div',{style:'margin-top:8px'},h('div',{class:'tw'},h('table',{class:'ed',style:'min-width:0'},x.cells.map((r,ri)=>h('tr',{},r.map((c,ci)=>h('td',{},inp(c,v=>r[ci]=v,{label:`Κελί ${ri+1}, ${ci+1}`}))))))),h('div',{class:'row'},[['+ Γραμμή',()=>x.cells.push(x.cells[0].map(()=>''))],['+ Στήλη',()=>x.cells.forEach(r=>r.push(''))],['− Γραμμή',()=>x.cells.length>1&&x.cells.pop()],['− Στήλη',()=>x.cells[0].length>1&&x.cells.forEach(r=>r.pop())]].map(([t,fn])=>h('button',{class:'q',onclick:()=>{t[0]==='−'?undoable('Αφαιρέθηκε.',fn):(fn(),touch(),re());}},t)),h('span',{class:'note'},'Η πρώτη γραμμή είναι η επικεφαλίδα. Τα κενά κελιά τα συμπληρώνει ο μαθητής.'))):'',
+  x.k==='draw'?h('div',{class:'row',style:'margin-top:7px'},h('select',{style:'width:auto','aria-label':'Είδος χώρου',onchange:e=>{x.g=e.target.value;touch();}},[['grid','Τετραγωνισμένο χαρτί'],['axes','Άξονες'],['blank','Λευκό πλαίσιο']].map(([k,l])=>h('option',{value:k,selected:x.g===k},l))),h('label',{class:'row note'},'Ύψος (cm)',inp(x.cm,v=>x.cm=Math.min(24,Math.max(2,+v||7)),{type:'number',min:2,max:24,style:'width:80px'}))):'',
+  num?h('div',{style:'margin-top:8px'},ta(x.ans,v=>x.ans=v,{ph:'Απάντηση (μόνο για τον εκπαιδευτικό)'})):'');}
+/* ---------- γραμμή μορφοποίησης ---------- */
+function put(b,a='',math){let t=lastTA;if(!t||!t.isConnected){toast('Πάτησε πρώτα μέσα σε ένα πεδίο κειμένου.');return;}
+  t.focus();const s=t.selectionStart,e=t.selectionEnd,sel=t.value.slice(s,e);if(math){const inM=(t.value.slice(0,s).match(/\$/g)||[]).length%2;if(!inM){b='$'+b;a+='$';}}
+  const ins=b+sel+a;if(!document.execCommand('insertText',false,ins)){t.setRangeText(ins,s,e,'end');t.dispatchEvent(new Event('input',{bubbles:true}));}
+  const p=s+b.length+(sel?sel.length+a.length:0);t.setSelectionRange(p,p);}
+function fbar(){const g1=h('div',{class:'grp'},'√ ² ³ π ° ∠ △ ⊥ ∥ ≤ ≥ ≠ ≈ ± · × ∈ ∪ ∩ ℝ ∞ ⇒ ⇔ α β γ δ θ λ φ ω Δ'.split(' ').map(c=>h('button',{onclick:()=>put(c)},c))),
+  g2=h('div',{class:'grp'},[['\\frac{','}{}','\\frac{α}{β}','Κλάσμα'],['\\sqrt{','}','\\sqrt{x}','Ρίζα'],['\\sqrt[3]{','}','\\sqrt[3]{x}','Κυβική ρίζα'],['^{','}','x^2','Εκθέτης'],['_{','}','x_1','Δείκτης'],['\\overline{','}','\\overline{x}','Μέση τιμή'],['\\vec{','}','\\vec{α}','Διάνυσμα'],['\\widehat{','}','\\widehat{Α}','Γωνία'],['\\begin{cases} ',' \\\\ \\end{cases}','\\begin{cases}x\\\\y\\end{cases}','Σύστημα'],['\\lim_{x\\to ','}','\\lim_{x\\to 0}','Όριο'],['\\int_{','}^{} \\, dx','\\int_α^β','Ολοκλήρωμα']].map(([b,a,p,l])=>h('button',{title:l,'aria-label':l,html:tex(p),onclick:()=>put(b,a,true)})));
+  const tg=(g,o)=>()=>{o.classList.remove('on');g.classList.toggle('on');};
+  const b=h('div',{class:'fbar'},h('button',{html:'<b>Β</b>',title:'Έντονα','aria-label':'Έντονα',onclick:()=>put('**','**')}),h('button',{html:'<i>Π</i>',title:'Πλάγια','aria-label':'Πλάγια',onclick:()=>put('*','*')}),h('button',{onclick:()=>put('\n- ')},'• Λίστα'),h('button',{onclick:tg(g1,g2)},'Σύμβολα'),h('button',{onclick:tg(g2,g1)},'Τύποι'),h('span',{class:'note'},'Οι τύποι γράφονται ανάμεσα σε $ και φαίνονται κάτω από το πεδίο.'),g1,g2);
+  b.addEventListener('mousedown',e=>e.preventDefault());return b;}
+/* ---------- οθόνες ---------- */
+function side(){const el=$('#side');$('#cur').textContent=nameOf(cur());document.title=nameOf(cur());if(!el)return;const s=cur(),sl=el.scrollLeft;
+  el.replaceChildren(...s.struct.sections.map((x,i)=>{const n=x.fields.length,k=x.fields.filter(f=>!isEmpty(f,s.data[f.id])).length;
+    return h('li',{style:colS(secCol(x,i))},h('button',{'aria-current':String(i===secI),onclick:()=>{secI=i;render();scrollTo(0,0);}},h('span',{class:'n'},i+1),h('span',{},x.title),h('span',{class:'c'+(n&&k===n?' full':''),title:`${k} από ${n} πεδία συμπληρωμένα`},n&&k===n?'✓':`${k}/${n}`)));}));el.scrollLeft=sl;}
+function go(v){view=v;render();scrollTo(0,0);}
+function render(){if(!cur())return;$$('.tabs [data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+  const M=$('#main');lastTA=null;
+  if(view==='edit'){const s=cur();secI=Math.max(0,Math.min(secI,s.struct.sections.length-1));const x=s.struct.sections[secI],y=scrollY;
+    M.replaceChildren(h('div',{class:'wrap'},h('nav',{class:'side','aria-label':'Ενότητες'},h('ol',{id:'side'}),h('div',{class:'foot'},h('span',{},'Δομή: '+s.struct.name),h('div',{},h('button',{onclick:structure},'Αλλαγή δομής')))),
+     h('div',{},h('div',{class:'sech',style:colS(secCol(x,secI))},h('h2',{class:'sec'},`${secI+1}. ${x.title}`),swatches(secCol(x,secI),i=>{x.color=i;touch();render();})),fbar(),x.fields.map(f=>h('div',{class:'fld','data-f':f.id,style:colS(fCol(f,x,secI))},h('div',{class:'lab'},['text','long','number','date'].includes(f.type)?h('label',{for:'f-'+f.id},f.label):h('span',{class:'l'},f.label),f.priv||f.type==='image'||f.type==='prompts'?'':h('button',{class:'q ai',onclick:()=>{AI.p='pedio';AI.t=f.id;AI.d=false;go('ai');}},'Ζήτα ιδέες από ΤΝ')),f.help?h('p',{class:'help'},f.help):'',ED[f.type](f,get(f)))),
+      x.fields.length?'':h('div',{class:'empty'},'Η ενότητα δεν έχει πεδία. Πρόσθεσέ τα από την «Αλλαγή δομής».'),
+      h('div',{class:'row'},secI?h('button',{onclick:()=>{secI--;render();scrollTo(0,0);}},'← '+s.struct.sections[secI-1].title):'',h('span',{style:'flex:1'}),secI<s.struct.sections.length-1?h('button',{class:'main',onclick:()=>{secI++;render();scrollTo(0,0);}},s.struct.sections[secI+1].title+' →'):h('button',{class:'main',onclick:()=>go('view')},'Προεπισκόπηση και PDF →')))));
+    $$('textarea',M).forEach(grow);scrollTo(0,y);}
+  else if(view==='ai')aiView(M); else viewDoc(M);
+  side();}
+/* ---------- βοηθός ΤΝ ---------- */
+const AI={p:'ola',t:'@all',x:'',ctx:null,txt:'',d:false,r:''};
+const allP=()=>[...PG,...(D.pr.length?[['Δικά μου πρότυπα',D.pr.map(p=>({id:p.id,t:p.t,tg:'',own:true,b:()=>fill(p.p)}))]]:[])];
+const curP=()=>allP().flatMap(g=>g[1]).find(p=>p.id===AI.p)||PG[0][1][0];
+const fill=t=>t.replace(/\{([^{}\n]+)\}/g,(m,k)=>{const f=fieldsOf(cur()).find(f=>norm(f.label)===norm(k));return f&&norm(k)&&!isEmpty(f,cur().data[f.id])?toText(f,cur().data[f.id]):m;});
+function context(){const s=cur();return s.struct.sections.filter(x=>AI.ctx[x.id]!==false).map(x=>{const b=x.fields.filter(f=>!f.priv&&f.type!=='prompts'&&f.type!=='image'&&!isEmpty(f,s.data[f.id])).map(f=>{const t=toText(f,s.data[f.id]);return `${f.label}:${t.includes('\n')?'\n':' '}${t}`;});return b.length?`## ${x.title}\n${b.join('\n')}`:'';}).filter(Boolean).join('\n\n');}
+const blanks=()=>fieldsOf(cur()).filter(f=>!f.priv&&!['prompts','image'].includes(f.type)&&isEmpty(f,cur().data[f.id]));
+function build(){const P=curP();if(P.own)return P.b();const f=fById(AI.t),c=context(),g=A(cur().data.taxi);
+  let o=`Είσαι έμπειρος καθηγητής Μαθηματικών σε ελληνικό σχολείο και με βοηθάς να σχεδιάσω ένα διδακτικό σενάριο${g.length?` για ${g.join(', ')}`:''}.\n\n${P.b(f)}`;
+  if(c)o+=`\n\nΌσα έχω γράψει ως τώρα:\n\n${c}`;
+  o+='\n\nΚανόνες:\n- Γράψε στα ελληνικά, με σωστή μαθηματική ορολογία του ελληνικού σχολείου.\n- Μείνε στην ύλη της τάξης. Αν χρειάζεται κάτι παραπάνω, σημείωσέ το.\n- Γράψε τους τύπους με LaTeX ανάμεσα σε $.\n- Αν σου λείπει κάτι ουσιαστικό, ρώτησέ με πριν γράψεις.';
+  if(AI.x.trim())o+='\n- '+AI.x.trim().split('\n').join('\n- ');
+  if(AI.t==='@all'){const B=blanks();o+=B.length?'\n\nΜορφή απάντησης: για κάθε πεδίο γράψε μια γραμμή «### » με το όνομά του ακριβώς όπως το δίνω και από κάτω το περιεχόμενο. Τίποτα άλλο.\n'+B.map(f=>`\n### ${f.label}\n(${fmtOf(f)})`).join('\n'):'\n\n(Όλα τα πεδία έχουν ήδη περιεχόμενο.)';}
+  else if(f)o+='\n\nΜορφή απάντησης:\n'+fmtOf(f);
+  return o;}
+function parseAll(t){const out=[],fs=fieldsOf(cur());let c=null;
+  for(const l of t.replace(/\r/g,'').split('\n')){const m=l.match(/^\s*#{1,6}\s+(.+)/),f=m&&fs.find(f=>norm(f.label)===norm(m[1])&&!out.some(o=>o.f===f));if(f){c={f,b:[]};out.push(c);}else if(c)c.b.push(l);}
+  return out.map(x=>({f:x.f,v:fromText(x.f,x.b.join('\n'))})).filter(x=>!isEmpty(x.f,x.v));}
+async function copy(t){try{await navigator.clipboard.writeText(t);}catch(e){const a=h('textarea',{style:'position:fixed;opacity:0'});a.value=t;($('#modal').open?$('#modal'):document.body).append(a);a.select();document.execCommand('copy');a.remove();}toast('Αντιγράφηκε. Επικόλλησέ το στο εργαλείο ΤΝ που χρησιμοποιείς.');}
+function merge(f,v,rep){const d=cur().data,o=nVal(f,d[f.id]);if(rep||isEmpty(f,o)||['choice','number','date','text'].includes(f.type)){d[f.id]=nVal(f,v);return;}
+  d[f.id]=nVal(f,f.type==='multi'?[...new Set([...o,...v])]:Array.isArray(o)?[...o,...v]:o+'\n\n'+v);}
+function aiView(M){const s=cur();if(!AI.ctx||AI.sid!==s.id){AI.ctx={};AI.sid=s.id;AI.d=false;AI.r='';}
+  if(AI.t&&AI.t!=='@all'&&!fById(AI.t))AI.t='';
+  if(!AI.d)AI.txt=build();
+  const upd=()=>{if(!AI.d){AI.txt=build();T.value=AI.txt;grow(T);}};
+  const T=h('textarea',{'aria-label':'Το prompt',rows:14,style:'max-height:60vh;overflow:auto',oninput:()=>{AI.txt=T.value;AI.d=true;dn.hidden=false;grow(T);}});T.value=AI.txt;
+  const dn=h('p',{class:'note',hidden:!AI.d},'Το άλλαξες με το χέρι, οπότε οι επιλογές δεν το πειράζουν. ',h('button',{class:'q',onclick:()=>{AI.d=false;render();}},'Ξαναγράψιμο από τις επιλογές'));
+  const tsel=h('select',{'aria-label':'Πεδίο προορισμού',onchange:e=>{AI.t=e.target.value;render();}},h('option',{value:'',selected:!AI.t},'Κανένα, θέλω μόνο την απάντηση'),h('option',{value:'@all',selected:AI.t==='@all'},'Όλα τα κενά πεδία μαζί'),s.struct.sections.map(x=>h('optgroup',{label:x.title},x.fields.filter(f=>!f.priv&&f.type!=='image').map(f=>h('option',{value:f.id,selected:f.id===AI.t},f.label)))));
+  const X=h('textarea',{rows:1,'aria-label':'Δικές μου οδηγίες',placeholder:'π.χ. Να υπάρχει παράδειγμα από τη θάλασσα',oninput:()=>{AI.x=X.value;grow(X);upd();}});X.value=AI.x;
+  const res=h('div'),R=h('textarea',{'aria-label':'Απάντηση της ΤΝ',rows:6,style:'max-height:45vh;overflow:auto',placeholder:'Επικόλλησε εδώ την απάντηση που πήρες',oninput:()=>{AI.r=R.value;grow(R);prev();}});R.dataset.min=150;R.value=AI.r;
+  function prev(){const t=R.value.trim(),f=fById(AI.t);if(!t){res.replaceChildren();return;}
+    if(AI.t==='@all'){const L=parseAll(t);res.replaceChildren(h('p',{class:'note'+(L.length?'':' bad')},L.length?'Αναγνωρίστηκαν: '+L.map(x=>x.f.label).join(' · '):'Δεν βρέθηκαν ονόματα πεδίων. Η απάντηση πρέπει να έχει γραμμές «### » με το όνομα κάθε πεδίου.'),L.length?h('button',{class:'main',onclick:()=>{AI.r='';secI=0;view='edit';undoable(L.length===1?'Συμπληρώθηκε ένα πεδίο.':`Συμπληρώθηκαν ${L.length} πεδία.`,()=>L.forEach(x=>merge(x.f,x.v)));}},'Πέρασμα στα πεδία'):'');return;}
+    if(!f){res.replaceChildren(h('p',{class:'note'},'Διάλεξε πιο πάνω σε ποιο πεδίο θα πάει.'));return;}
+    const v=fromText(f,t),bad=isEmpty(f,v),old=!isEmpty(f,s.data[f.id]);const put=r=>()=>{AI.r='';secI=s.struct.sections.findIndex(x=>x.fields.includes(f));view='edit';undoable(`Μπήκε στο πεδίο «${f.label}».`,()=>merge(f,v,r));};
+    if(bad){res.replaceChildren(h('p',{class:'note bad'},'Δεν αναγνωρίστηκε περιεχόμενο σε αυτή τη μορφή.'));return;}
+    res.replaceChildren(h('p',{class:'note'},`Έτσι θα μπει στο πεδίο «${f.label}»:`),h('div',{class:'pv doc',style:'margin:0 0 10px;border-radius:7px',html:fieldHTML(f,v,{ans:true})}),h('div',{class:'row'},h('button',{class:'main',onclick:put(false)},old&&!['choice','number','date','text'].includes(f.type)?'Προσθήκη στο τέλος':'Πέρασμα στο πεδίο'),old?h('button',{onclick:put(true)},'Αντικατάσταση του παλιού'):''));}
+  const pf=fieldsOf(s).find(f=>f.type==='prompts');
+  M.replaceChildren(h('div',{class:'ai2'},h('div',{},allP().map(([g,L])=>h('div',{class:'pick'},h('p',{},g),L.map(p=>h('div',{style:'display:flex'},h('button',{class:'p','aria-pressed':String(AI.p===p.id),onclick:()=>{AI.p=p.id;AI.d=false;if(p.tg!=='*')AI.t=p.tg==='@all'?p.tg:(fById(p.tg)?p.tg:'');else if(!fById(AI.t))AI.t='';render();}},p.t),p.own?q('✕',()=>{const o=D.pr;D.pr=D.pr.filter(z=>z.id!==p.id);meta();render();toast('Διαγράφηκε το πρότυπο.','Αναίρεση',()=>{D.pr=o;meta();render();});},'Διαγραφή προτύπου','del'):''))))),
+   h('div',{},h('h3',{},'1. Ετοίμασε το prompt'),h('p',{class:'help'},'Η εφαρμογή δεν στέλνει τίποτα στο διαδίκτυο. Γράφει το prompt με τα στοιχεία του σεναρίου σου, το αντιγράφεις και το δίνεις εσύ στο εργαλείο ΤΝ που προτιμάς.'),
+    h('div',{class:'g2'},h('div',{},h('span',{class:'sm'},'Η απάντηση θα πάει στο πεδίο'),tsel),h('div',{},h('span',{class:'sm'},'Δικές μου οδηγίες (μία ανά γραμμή)'),X)),
+    h('div',{class:'row',style:'margin:10px 0;gap:2px 16px'},h('span',{class:'note'},'Τι βλέπει η ΤΝ:'),s.struct.sections.map(x=>h('label',{class:'ck note'},h('input',{type:'checkbox',checked:AI.ctx[x.id]!==false,onchange:e=>{AI.ctx[x.id]=e.target.checked;upd();}}),x.title))),
+    T,dn,h('div',{class:'row',style:'margin:10px 0 30px'},h('button',{class:'main',onclick:()=>copy(AI.txt)},'Αντιγραφή'),pf?h('button',{onclick:()=>{const v=nVal(pf,s.data[pf.id]);v.push({t:curP().t,p:AI.txt,n:''});s.data[pf.id]=v;touch();toast(`Μπήκε στο πεδίο «${pf.label}».`);}},'Κράτησέ το στο σενάριο'):'',
+      h('button',{onclick:()=>ask('Νέο πρότυπο prompt','Όνομα','',n=>{const p={id:'u'+uid(),t:n,p:AI.txt};D.pr.push(p);meta();AI.p=p.id;AI.d=false;render();toast('Αποθηκεύτηκε στα πρότυπά σου.');})},'Αποθήκευση ως πρότυπο')),
+    h('h3',{},'2. Φέρε την απάντηση στο σενάριο'),h('p',{class:'help'},'Έλεγξε λύσεις και αριθμούς πριν τα κρατήσεις. Η ΤΝ κάνει λάθη με σιγουριά.'),R,h('div',{style:'height:8px'}),res)));
+  grow(T);grow(R);grow(X);prev();}
+/* ---------- έγγραφο ---------- */
+const PV={mode:'full',ans:true,miss:false,brk:false,pt:'11.5',col:true,off:{}};
+const LET='αβγδεζηθικλμ';
+function drawSVG(g,cm){const W=175,H=cm*10;let o='';if(g!=='blank'){for(let x=0;x<=W;x+=5)o+=`<path d="M${x} 0V${H}"/>`;for(let y=0;y<=H;y+=5)o+=`<path d="M0 ${y}H${W}"/>`;}
+  const cx=Math.floor(W/10)*5,cy=Math.floor(H/10)*5;
+  return `<svg viewBox="-.5 -.5 ${W+1} ${H+1}" role="img" aria-label="Χώρος για σχήμα"><g stroke="#b5c4bf" stroke-width=".2">${o}</g><rect width="${W}" height="${H}" fill="none" stroke="#8fa39e" stroke-width=".3"/>${g==='axes'?`<g stroke="#222" stroke-width=".45" fill="none"><path d="M0 ${cy}H${W-1}M${W-3.5} ${cy-1.5}L${W-1} ${cy}l-2.5 1.5M${cx} ${H}V1M${cx-1.5} 3.5L${cx} 1l1.5 2.5"/></g><g font-size="4.5" font-style="italic" font-family="serif"><text x="${W-5}" y="${cy+6}">x</text><text x="${cx+2.5}" y="5">y</text><text x="${cx-4}" y="${cy+5}">O</text></g>`:''}</svg>`;}
+const fig=x=>x.src?`<figure><img src="${okImg(x.src)}" alt="${esc(x.cap)}" style="width:${+x.w}%">${x.cap?`<figcaption>${md(x.cap,1)}</figcaption>`:''}</figure>`:'';
+function sheetHTML(s,o){let n=0;return `<h3 class="st">${md(s.t||'Φύλλο εργασίας',1)}</h3>`+(o.who?'<div class="who"><span>Όνομα:</span><span>Τμήμα:</span><span>Ημερομηνία:</span></div>':'')+md(s.intro)+s.items.map(x=>{
+  if(x.k==='text')return `<div class="it">${md(x.q)}</div>`; if(x.k==='img')return fig(x);
+  n++;let b='';
+  if(x.k==='mc')b=`<ul class="ops">${x.opts.map((z,i)=>`<li><span>${o.ans&&z.ok?'☑':'☐'}</span><span>${LET[i]||i+1})</span><span>${md(z.t,1)}</span></li>`).join('')}</ul>`;
+  if(x.k==='tf')b=`<table><tbody>${x.opts.map(z=>`<tr><td>${md(z.t,1)}</td><td style="width:62pt;white-space:nowrap;text-align:center">${o.ans?(z.ok?'<b>Σ</b>':'<b>Λ</b>'):'Σ &nbsp;/&nbsp; Λ'}</td></tr>`).join('')}</tbody></table>`;
+  if(x.k==='table')b=`<table class="fill"><thead><tr>${x.cells[0].map(c=>`<th>${md(c,1)}</th>`).join('')}</tr></thead><tbody>${x.cells.slice(1).map(r=>`<tr>${r.map(c=>`<td>${md(c,1)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  if(x.k==='draw')b=o.ans?'':`<div class="draw" data-g="${x.g}" data-cm="${x.cm}">${drawSVG(x.g,x.cm)}</div>`;
+  if(x.k==='open'&&!o.ans)b='<div class="ln"></div>'.repeat(x.lines);
+  return `<div class="it${x.k==='open'&&x.lines>12?'':' short'}"><div class="qh"><b>${n}.</b><div>${md(x.q)}</div>${x.pts?`<span class="pts">${esc(x.pts)} μον.</span>`:''}</div>${b}${o.ans&&x.ans?`<div class="ans"><b>Απάντηση:</b> ${md(x.ans,1)}</div>`:''}</div>`;}).join('');}
+function fieldHTML(f,v,o){v=nVal(f,v);if(isEmpty(f,v))return '';switch(f.type){
+  case 'list':return `<ul>${v.filter(x=>x.trim()).map(x=>`<li>${md(x,1)}</li>`).join('')}</ul>`;
+  case 'multi':case 'choice':return `<p>${esc(v.join(', '))}</p>`;
+  case 'date':return `<p>${esc(v.split('-').reverse().join('/'))}</p>`;
+  case 'table':return `<table><thead><tr>${f.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${v.map(r=>`<tr>${r.map(c=>`<td>${md(c,1)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  case 'image':return fig(v);
+  case 'prompts':return v.map(p=>`<h4>${esc(p.t||'Prompt')}</h4><div class="pr">${esc(p.p)}</div>${p.n?`<p>${esc(p.n)}</p>`:''}`).join('');
+  case 'phases':{const c=(l,t)=>t.trim()?`<div><b>${l}</b>${md(t)}</div>`:'';const sum=v.reduce((a,p)=>a+(+p.min||0),0);
+    return (sum?`<p class="keep">Συνολικός χρόνος: ${sum}΄</p>`:'')+v.map((p,i)=>`<div class="ph"><div class="hd"><div>${i+1}. ${md(p.t,1)}</div><span>${[p.min&&esc(p.min)+'΄',esc(p.org)].filter(Boolean).join(' · ')}</span></div><div class="bd"><div class="two">${c('Εκπαιδευτικός',p.ek)}${c('Μαθητές',p.ma)}</div><div class="two">${c('Ερωτήσεις',p.er)}${c('Μέσα',p.me)}</div></div></div>`).join('');}
+  case 'sheets':return v.map((s,i)=>`<div class="${i?'nb':''}">${sheetHTML(s,o)}</div>`).join('');
+  case 'number':return `<p>${esc(v.replace('.',','))}</p>`;
+  case 'text':return `<p>${md(v,1)}</p>`;
+  default:return md(v);}}
+function docHTML(){const s=cur(),d=s.data;
+  if(PV.mode!=='full'){const L=fieldsOf(s).filter(f=>f.type==='sheets').flatMap(f=>nVal(f,d[f.id]));
+    return L.length?L.map((x,i)=>`<div class="${i?'nb':''}">${sheetHTML(x,{who:PV.mode==='sheets',ans:PV.mode==='answers'})}</div>`).join(''):'<p class="miss">Το σενάριο δεν έχει φύλλα εργασίας.</p>';}
+  const tf=fieldsOf(s).find(f=>f.id==='titlos')||fieldsOf(s).find(f=>f.type==='text'),by=['syggrafeas','sxoleio'].filter(k=>fById(k)).map(k=>S(d[k]).trim()).filter(Boolean);
+  const skip=new Set([tf&&tf.id,'syggrafeas','sxoleio']);let n=0;
+  return `<h1>${md(nameOf(s),1)}</h1><p class="by">${esc(by.join(', '))||'Διδακτικό σενάριο Μαθηματικών'}</p>`+s.struct.sections.map((x,si)=>{if(PV.off[x.id])return '';
+    let rows='',o='';const fl=()=>{if(rows){o+=`<table class="id"><tbody>${rows}</tbody></table>`;rows='';}};
+    for(const f of x.fields){if(skip.has(f.id))continue;const e=isEmpty(f,d[f.id]);if(e&&!PV.miss)continue;const b=e?'<p class="miss">Δεν έχει συμπληρωθεί</p>':fieldHTML(f,d[f.id],{ans:PV.ans,who:!PV.ans});
+      if(['text','number','date','choice','multi'].includes(f.type))rows+=`<tr><th${PV.col&&okCol(f.color)?` style="${colS(f.color)}"`:''}>${esc(f.label)}</th><td>${b}</td></tr>`;
+      else{fl();const own=PV.col&&okCol(f.color);o+=(own?`<div style="${colS(f.color)}">`:'')+(x.fields.length===1&&(f.type==='sheets'||norm(f.label)===norm(x.title))?'':`<h3>${esc(f.label)}</h3>`)+b+(own?'</div>':'');}}
+    fl();if(!o)return '';n++;return `<section${PV.brk&&n>1?' class="nb"':''}${PV.col?` style="${colS(secCol(x,si))}"`:''}><h2>${n}. ${esc(x.title)}</h2>${o}</section>`;}).join('');}
+const fillPrinter=()=>{const p=$('#printer');p.innerHTML=docHTML();p.style.fontSize=PV.pt+'pt';};
+addEventListener('beforeprint',()=>{if(cur())fillPrinter();});
+function viewDoc(M){const s=cur(),doc=h('div',{id:'doc',class:'doc'}),up=()=>{doc.innerHTML=docHTML();doc.style.fontSize=PV.pt+'pt';fs.hidden=PV.mode!=='full';};
+  const ck=(l,g,st)=>h('label',{class:'ck'},h('input',{type:'checkbox',checked:g,onchange:e=>{st(e.target.checked);up();}}),l);
+  const fs=h('div',{},ck('Με τα χρώματα των ενοτήτων',PV.col,v=>PV.col=v),ck('Με τις απαντήσεις των φύλλων',PV.ans,v=>PV.ans=v),ck('Να φαίνονται και τα κενά πεδία',PV.miss,v=>PV.miss=v),ck('Κάθε ενότητα σε νέα σελίδα',PV.brk,v=>PV.brk=v),h('h3',{},'Ενότητες'),s.struct.sections.map(x=>ck(x.title,!PV.off[x.id],v=>PV.off[x.id]=!v)));
+  M.replaceChildren(h('div',{class:'pva'},h('div',{class:'ops'},h('button',{class:'main',style:'width:100%',onclick:printDoc},'Εκτύπωση ή PDF'),h('button',{style:'width:100%;margin-top:8px',onclick:saveDocx},'Αποθήκευση σε Word'),h('p',{class:'note'},'Για PDF διάλεξε ως εκτυπωτή «Αποθήκευση ως PDF».'),
+    h('h3',{},'Τι θα τυπωθεί'),[['full','Ολόκληρο το σενάριο'],['sheets','Φύλλα εργασίας για μαθητές'],['answers','Φύλλα με απαντήσεις']].map(([k,l])=>h('label',{class:'ck'},h('input',{type:'radio',name:'m',checked:PV.mode===k,onchange:()=>{PV.mode=k;up();}}),l)),
+    h('label',{class:'row note',style:'margin:8px 0'},'Μέγεθος γραμμάτων',h('select',{style:'width:auto',onchange:e=>{PV.pt=e.target.value;up();}},[['10.5','Μικρό'],['11.5','Κανονικό'],['13','Μεγάλο']].map(([k,l])=>h('option',{value:k,selected:PV.pt===k},l)))),fs,
+    h('h3',{},'Άλλη μορφή'),h('button',{onclick:()=>down(fname(nameOf(s))+'.html',`<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(nameOf(s))}</title><style>${$('#doccss').textContent}.doc{max-width:180mm;margin:20px auto;padding:0 14px}</style></head><body><div class="doc" style="font-size:${PV.pt}pt">${docHTML()}</div></body></html>`,'text/html')},'Αποθήκευση ως ιστοσελίδα')),
+   h('div',{class:'paper'},doc)));up();}
+async function printDoc(){fillPrinter();const o=document.title;document.title=modeName();await Promise.all($$('#printer img').map(i=>i.decode().catch(()=>{})));print();document.title=o;}
+/* ---------- εξαγωγή σε Word (.docx) χωρίς βιβλιοθήκες ---------- */
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return b=>{let c=~0;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return ~c>>>0;};})();
+function zipStore(files){const E=new TextEncoder(),out=[],cen=[];let off=0;const u=(...p)=>{const b=new Uint8Array(p.reduce((a,x)=>a+x[1],0));let i=0;for(const[v,n]of p)for(let k=0;k<n;k++)b[i++]=(v>>>(8*k))&255;return b;};
+  for(const[name,c]of files){const n=E.encode(name),d=typeof c==='string'?E.encode(c):c,crc=CRC(d),m=[[20,2],[0x800,2],[0,2],[0,2],[0x21,2],[crc,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(u([0x04034b50,4],...m),n,d);cen.push(u([0x02014b50,4],[20,2],...m,[0,2],[0,2],[0,2],[0,4],[off,4]),n);off+=30+n.length+d.length;}
+  const cs=cen.reduce((a,b)=>a+b.length,0);return new Blob([...out,...cen,u([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[cs,4],[off,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});}
+const wx=s=>esc(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g,''));
+/* MathML -> OMML */
+function omml(nodes){const kids=n=>[...n.children],all=n=>omml(kids(n)),one=n=>n?(n.localName==='mrow'?all(n):omml([n])):'';
+  const run=(t,p)=>t?`<m:r>${p?`<m:rPr>${p}</m:rPr>`:''}<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr><m:t xml:space="preserve">${wx(t)}</m:t></m:r>`:'';
+  const P='<m:sty m:val="p"/>',st=n=>n.localName==='mo'&&n.getAttribute('stretchy')==='true',E=x=>`<m:e>${x}</m:e>`;let o='';
+  for(let i=0;i<nodes.length;i++){const n=nodes[i],k=kids(n),t=n.textContent;
+    if(st(n)&&'([{⟨|'.includes(t)){let d=1,j=i+1;for(;j<nodes.length;j++)if(st(nodes[j])){const c=nodes[j].textContent;if(t==='|'?c==='|':')]}⟩'.includes(c)){if(!--d)break;}else if('([{⟨'.includes(c))d++;}
+      o+=`<m:d><m:dPr><m:begChr m:val="${esc(t)}"/><m:endChr m:val="${j<nodes.length?esc(nodes[j].textContent):''}"/></m:dPr>${E(omml(nodes.slice(i+1,j)))}</m:d>`;i=j;continue;}
+    switch(n.localName){
+    case 'mrow':o+=all(n);break; case 'mspace':o+=run(' ');break; case 'mtext':o+=run(t,'<m:nor/>');break;
+    case 'mi':o+=run(t,[...t].length>1||n.getAttribute('mathvariant')==='normal'?P:'');break;
+    case 'mfrac':o+=`<m:f><m:num>${one(k[0])}</m:num><m:den>${one(k[1])}</m:den></m:f>`;break;
+    case 'msqrt':o+=`<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/>${E(all(n))}</m:rad>`;break;
+    case 'mroot':o+=`<m:rad><m:deg>${one(k[1])}</m:deg>${E(one(k[0]))}</m:rad>`;break;
+    case 'msup':o+=`<m:sSup>${E(one(k[0]))}<m:sup>${one(k[1])}</m:sup></m:sSup>`;break;
+    case 'msub':o+=`<m:sSub>${E(one(k[0]))}<m:sub>${one(k[1])}</m:sub></m:sSub>`;break;
+    case 'msubsup':o+=`<m:sSubSup>${E(one(k[0]))}<m:sub>${one(k[1])}</m:sub><m:sup>${one(k[2])}</m:sup></m:sSubSup>`;break;
+    case 'munder':o+=`<m:limLow>${E(one(k[0]))}<m:lim>${one(k[1])}</m:lim></m:limLow>`;break;
+    case 'munderover':o+=`<m:limUpp>${E(`<m:limLow>${E(one(k[0]))}<m:lim>${one(k[1])}</m:lim></m:limLow>`)}<m:lim>${one(k[2])}</m:lim></m:limUpp>`;break;
+    case 'mover':{const c=k[1]?k[1].textContent:'';if(n.getAttribute('accent'))o+=c==='‾'?`<m:bar><m:barPr><m:pos m:val="top"/></m:barPr>${E(one(k[0]))}</m:bar>`:`<m:acc><m:accPr><m:chr m:val="${c==='→'?'\u20d7':'\u0302'}"/></m:accPr>${E(one(k[0]))}</m:acc>`;
+      else o+=`<m:limUpp>${E(one(k[0]))}<m:lim>${one(k[1])}</m:lim></m:limUpp>`;break;}
+    case 'mtable':{const w=Math.max(1,...k.map(r=>r.children.length));o+=`<m:m><m:mPr><m:mcs><m:mc><m:mcPr><m:count m:val="${w}"/><m:mcJc m:val="left"/></m:mcPr></m:mc></m:mcs></m:mPr>${k.map(r=>`<m:mr>${Array.from({length:w},(_,i)=>E(r.children[i]?all(r.children[i]):'')).join('')}</m:mr>`).join('')}</m:m>`;break;}
+    default:o+=run(t);}}
+  return o;}
+async function docxBlob(html,o){
+  const root=document.createElement('div');root.innerHTML=html;const W=10090,hp=Math.round(o.pt*2),rels=[],media=[],nums=[];let pbb=false,pid=0;
+  await Promise.all($$('img',root).map(async im=>{try{await im.decode();}catch(e){}}));
+  const FN2='Calibri',GR='17494A';
+  const rpr=p=>{const x=(p.mono?'<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/>':'')+(p.b?'<w:b/><w:bCs/>':'')+(p.i?'<w:i/><w:iCs/>':'')+(p.c?`<w:color w:val="${p.c}"/>`:'')+(p.sz?`<w:sz w:val="${p.sz}"/><w:szCs w:val="${p.sz}"/>`:'')+(p.u?'<w:u w:val="single"/>':'');return x?`<w:rPr>${x}</w:rPr>`:'';};
+  const R=(t,p={})=>t?`<w:r>${rpr(p)}<w:t xml:space="preserve">${wx(t)}</w:t></w:r>`:'';
+  const BR='<w:r><w:br/></w:r>',lines=(t,p)=>t.split('\n').map(l=>R(l,p)).join(BR);
+  const rel=(type,target,ext)=>{rels.push([type,target,ext]);return 'rId'+(rels.length+3);};
+  function inl(n,p={}){if(n.nodeType===3)return R(n.data.replace(/\s*\n\s*/g,' '),p);if(n.nodeType!==1)return '';const t=n.localName,ks=q=>[...n.childNodes].map(c=>inl(c,q)).join('');
+    if(t==='br')return BR;if(t==='math'){const x=omml([...n.children]);return x?`<m:oMath>${x}</m:oMath>`:'';}
+    if(t==='b'||t==='strong')return ks({...p,b:1});if(t==='i')return ks({...p,i:1});if(t==='code')return ks({...p,mono:1});
+    if(t==='a'){const u=n.getAttribute('href');let ok;try{ok=new URL(u).href;}catch(e){return ks(p);}return `<w:hyperlink r:id="${rel('hyperlink',ok,1)}">${ks({...p,c:'17494A',u:1})}</w:hyperlink>`;}
+    if(t==='img')return pic(n,W); return ks(p);}
+  function P(r,a={}){const x=(a.st?`<w:pStyle w:val="${a.st}"/>`:'')+(a.kn?'<w:keepNext/>':'')+(pbb?'<w:pageBreakBefore/>':'')+(a.num?`<w:numPr><w:ilvl w:val="0"/><w:numId w:val="${a.num}"/></w:numPr>`:'')+(a.bdr?`<w:pBdr>${a.bdr}</w:pBdr>`:'')+(a.shd?`<w:shd w:val="clear" w:color="auto" w:fill="${a.shd}"/>`:'')+(a.tab?`<w:tabs><w:tab w:val="right" w:pos="${a.tab}"/></w:tabs>`:'')+(a.after!=null?`<w:spacing w:before="${a.before||0}" w:after="${a.after}"/>`:'')+(a.ind?`<w:ind w:left="${a.ind}"${a.hang?` w:hanging="${a.hang}"`:''}/>`:'')+(a.jc?`<w:jc w:val="${a.jc}"/>`:'');pbb=false;
+    return `<w:p>${x?`<w:pPr>${x}</w:pPr>`:''}${r}</w:p>`;}
+  const GAP=()=>P('',{after:0}).replace('</w:pPr>','<w:rPr><w:sz w:val="12"/></w:rPr></w:pPr>');
+  function T(rows,ws,a={}){const b=a.none?'':['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="${a.only&&!a.only.includes(s)?'nil':'single'}" w:sz="4" w:space="0" w:color="8FA39E"/>`).join('');
+    return `<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((x,y)=>x+y,0)}" w:type="dxa"/>${b?`<w:tblBorders>${b}</w:tblBorders>`:''}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows.map(r=>`<w:tr><w:trPr><w:cantSplit/>${r.h?`<w:trHeight w:val="${r.h}" w:hRule="atLeast"/>`:''}${r.hd?'<w:tblHeader/>':''}</w:trPr>${r.c.map((c,i)=>{const s=c.span||1,w=ws.slice(i,i+s).reduce((x,y)=>x+y,0);return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${s>1?`<w:gridSpan w:val="${s}"/>`:''}${c.shd?`<w:shd w:val="clear" w:color="auto" w:fill="${c.shd}"/>`:''}</w:tcPr>${c.x||P('',{after:0})}</w:tc>`;}).join('')}</w:tr>`).join('')}</w:tbl>`;}
+  const eq=(n,w)=>Array.from({length:n},(_,i)=>i<n-1?Math.floor(w/n):w-Math.floor(w/n)*(n-1));
+  function pic(im,w){let src=im.src,iw=im.naturalWidth,ih=im.naturalHeight;if(!iw||!ih)return '';
+    if(!/^data:image\/(png|jpeg)/.test(src)){const c=h('canvas');c.width=iw;c.height=ih;c.getContext('2d').drawImage(im,0,0);src=c.toDataURL('image/png');}
+    return picX(src,w*(parseFloat(im.style.width)||100)/100*635,iw,ih,im.alt);}
+  function picX(src,cx,iw,ih,alt){let cy=cx*ih/iw;const mx=20*360000;if(cy>mx){cx*=mx/cy;cy=mx;}cx=Math.round(cx);cy=Math.round(cy);const ext=/^data:image\/png/.test(src)?'png':'jpeg',b=Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)),nm=`image${media.length+1}.${ext}`;media.push(['word/media/'+nm,b]);const id=++pid;
+    return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Εικόνα ${id}" descr="${wx(alt||'')}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="${nm}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rel('image','media/'+nm)}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;}
+  function gridPng(g,cm){const k=8,w=175,H=cm*10,c=h('canvas');c.width=w*k+4;c.height=H*k+4;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.translate(2,2);x.scale(k,k);
+    const L=(p,s,lw)=>{x.strokeStyle=s;x.lineWidth=lw;x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke();};
+    if(g!=='blank'){for(let a=0;a<=w;a+=5)L([[a,0],[a,H]],'#b5c4bf',.2);for(let a=0;a<=H;a+=5)L([[0,a],[w,a]],'#b5c4bf',.2);}x.strokeStyle='#8fa39e';x.lineWidth=.3;x.strokeRect(0,0,w,H);
+    if(g==='axes'){const X=Math.floor(w/10)*5,Y=Math.floor(H/10)*5;L([[0,Y],[w-1,Y]],'#222',.45);L([[w-3.5,Y-1.5],[w-1,Y],[w-3.5,Y+1.5]],'#222',.45);L([[X,H],[X,1]],'#222',.45);L([[X-1.5,3.5],[X,1],[X+1.5,3.5]],'#222',.45);x.fillStyle='#222';x.font='italic 4.5px serif';x.fillText('x',w-5,Y+6);x.fillText('y',X+2.5,5);x.fillText('O',X-4,Y+5);}
+    return [c.toDataURL('image/png'),c.width,c.height];}
+  const vr=(n,k,d)=>{const e=n.closest(`[style*="${k}"]`);return e?e.style.getPropertyValue(k).trim().slice(1).toUpperCase():d;},tint=n=>vr(n,'--t','E2ECE8'),hue=n=>{const c=vr(n,'--c','');return c?{c}:{};};
+  const BL=new Set(['p','h1','h2','h3','h4','ul','ol','table','pre','div','section','figure']);
+  /* a: {w πλάτος, pfx αρχή πρώτης παραγράφου, sfx τέλος πρώτης παραγράφου, pa ιδιότητες παραγράφου, rp ιδιότητες κειμένου} */
+  function blocks(n,a){let out='',buf='';const pa=a.pa||{},rp=a.rp||{};
+    const emit=(r,x={})=>{r=(a.pfx||'')+r+(a.sfx||'');a.pfx=a.sfx='';return P(r,{...pa,...x});};
+    const first=()=>{if(a.pfx||a.sfx)out+=emit('');};
+    const fl=()=>{if(buf){out+=emit(buf);buf='';}};
+    for(const c of n.childNodes){if(c.nodeType===3&&!c.data.trim()){if(buf)buf+=R(' ',rp);continue;}
+      if(c.nodeType!==1||!BL.has(c.localName)){buf+=inl(c,rp);continue;}fl();
+      const t=c.localName,is=x=>c.classList.contains(x);if(is('nb'))pbb=true;
+      if(t==='h1')out+=P(inl(c),{st:'Title'});else if(t==='h2')out+=P(inl(c,hue(c)),{st:'Heading1'});else if(t==='h3')out+=P(inl(c,hue(c)),{st:'Heading2'});else if(t==='h4'){first();out+=P(inl(c),{st:'Heading3'});}
+      else if(t==='p')out+=is('by')?P(inl(c,{c:'555555'}),{bdr:`<w:bottom w:val="single" w:sz="16" w:space="8" w:color="${GR}"/>`,after:280}):emit([...c.childNodes].map(z=>inl(z,rp)).join(''),is('keep')?{kn:1}:{});
+      else if(t==='ul'&&is('ops')){first();for(const l of c.children)out+=P([...l.children].map((z,i)=>(i?R(' ',rp):'')+inl(z,rp)).join(''),{ind:700,hang:340,after:40,kn:!!l.nextElementSibling});}
+      else if(t==='ul'||t==='ol'){first();let id=1;if(t==='ol'){nums.push(+c.getAttribute('start')||1);id=nums.length+1;}for(const l of c.children)out+=P(inl(l,rp),{num:id,after:40,...(pa.bdr?{bdr:pa.bdr}:{})});}
+      else if(t==='pre'){first();out+=P(lines(c.textContent,{mono:1,sz:19}),{shd:'F3F5F4',after:120});}
+      else if(is('pr')){out+=P(lines(c.textContent),{shd:'F3F5F4',after:160});}
+      else if(t==='figure'){first();out+=P(pic(c.querySelector('img'),a.w),{jc:'center',after:60,kn:!!c.querySelector('figcaption')});const f=c.querySelector('figcaption');if(f)out+=P(inl(f,{c:'555555',sz:hp-2}),{jc:'center'});}
+      else if(t==='table'){first();out+=table(c,a.w)+GAP();}
+      else if(is('ph')){const[hd,bd]=c.children,sp=hd.querySelector('span'),ti=hd.firstElementChild,w2=eq(2,a.w),rows=[{c:[{span:2,shd:tint(c),x:P(inl(ti,{b:1})+'<w:r><w:tab/></w:r>'+inl(sp),{tab:a.w-220,after:0,kn:1})}]}];
+        for(const tw of bd.children){const k=[...tw.children];if(!k.length)continue;const cell=(z,w)=>P(inl(z.firstElementChild),{after:20,kn:1})+endP(blocks({childNodes:[...z.childNodes].slice(1)},{w:w-200,pa:{after:40}}));rows.push({c:k.length>1?k.map((z,i)=>({x:cell(z,w2[i])})):[{span:2,x:cell(k[0],a.w)}]});}
+        out+=T(rows,w2,{only:['top','left','bottom','right']})+GAP();}
+      else if(is('who'))out+=T([{c:[...c.children].map(z=>({x:P(inl(z),{after:0})}))}],eq(3,a.w),{only:['bottom']})+GAP();
+      else if(is('ln')){const p=c.previousElementSibling;if(p&&p.classList.contains('ln'))continue;let k=1,z=c;while((z=z.nextElementSibling)&&z.classList.contains('ln'))k++;out+=T(Array.from({length:k},()=>({h:440,c:[{x:P('',{after:0})}]})),[a.w],{only:['bottom','insideH']})+GAP();}
+      else if(is('draw')){const[s,iw,ih]=gridPng(c.dataset.g,+c.dataset.cm);out+=P(picX(s,a.w*635,iw,ih,'Χώρος για σχήμα'),{after:120});}
+      else if(is('ans'))out+=blocks(c,{w:a.w,rp:{c:'6D3D06'},pa:{bdr:'<w:left w:val="single" w:sz="18" w:space="6" w:color="B8690F"/>',ind:160,after:140}});
+      else if(is('qh')){const[nb,q,pt]=c.children;out+=blocks(q,{w:a.w,pfx:R(nb.textContent+' ',{b:1}),sfx:pt?R(` (${pt.textContent})`,{c:'555555'}):'',pa:{kn:1,after:80}});if(!q.childNodes.length)out+=P(R(nb.textContent,{b:1}),{kn:1,after:80});}
+      else out+=blocks(c,{...a,pfx:'',sfx:''});}
+    fl();return out;}
+  const endP=x=>!x||/<\/w:tbl>$/.test(x)?x+P('',{after:0}):x;
+  function table(t,w){const rs=[...t.rows],n=Math.max(1,...rs.map(r=>r.cells.length));let ws=eq(n,w);if(t.classList.contains('id')){ws=[Math.round(w*.32)];ws.push(w-ws[0]);}else if(n===2&&rs[0].cells[1]&&rs[0].cells[1].style.whiteSpace==='nowrap')ws=[w-1300,1300];
+    const f=t.classList.contains('fill')?460:0;
+    return T(rs.map(r=>({hd:!!r.closest('thead'),h:r.closest('thead')?0:f,c:Array.from({length:n},(_,i)=>{const c=r.cells[i];if(!c)return {};const th=c.localName==='th';return {shd:th?tint(c):'',x:endP(blocks(c,{w:ws[i]-200,rp:{b:th?1:0,sz:hp-2},pa:{after:0,...(c.style.textAlign==='center'?{jc:'center'}:{})}}))};})})),ws);}
+  let body=blocks(root,{w:W});if(!body)body=P('');
+  const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"',X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships/',CT='application/vnd.openxmlformats-officedocument.wordprocessingml.';
+  const sty=(id,nm,sz,b,a,f,lv,c)=>`<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${nm}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="${b}" w:after="${a}"/>${lv!=null?`<w:outlineLvl w:val="${lv}"/>`:''}</w:pPr><w:rPr><w:rFonts w:ascii="${f}" w:hAnsi="${f}" w:cs="${f}"/><w:b/><w:bCs/>${c?`<w:color w:val="${c}"/>`:''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr></w:style>`;
+  const abs=(id,f,t,x='')=>`<w:abstractNum w:abstractNumId="${id}"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="${f}"/><w:lvlText w:val="${t}"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="460" w:hanging="300"/></w:pPr>${x}</w:lvl></w:abstractNum>`;
+  return zipStore([
+   ['[Content_Types].xml',X+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="${CT}document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${CT}styles+xml"/><Override PartName="/word/numbering.xml" ContentType="${CT}numbering+xml"/><Override PartName="/word/footer1.xml" ContentType="${CT}footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+   ['_rels/.rels',X+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RT}officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`],
+   ['docProps/core.xml',X+`<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${wx(o.title)}</dc:title><dc:creator>${wx(o.by||'')}</dc:creator></cp:coreProperties>`],
+   ['word/document.xml',X+`<w:document ${NS}><w:body>${body}<w:sectPr><w:footerReference w:type="default" r:id="rId3"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="964" w:right="908" w:bottom="1020" w:left="908" w:header="567" w:footer="510" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+   ['word/_rels/document.xml.rels',X+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RT}styles" Target="styles.xml"/><Relationship Id="rId2" Type="${RT}numbering" Target="numbering.xml"/><Relationship Id="rId3" Type="${RT}footer" Target="footer1.xml"/>${rels.map(([t,g,e],i)=>`<Relationship Id="rId${i+4}" Type="${RT}${t}" Target="${wx(g)}"${e?' TargetMode="External"':''}/>`).join('')}</Relationships>`],
+   ['word/styles.xml',X+`<w:styles ${NS}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${FN2}" w:eastAsia="${FN2}" w:hAnsi="${FN2}" w:cs="${FN2}"/><w:sz w:val="${hp}"/><w:szCs w:val="${hp}"/><w:lang w:val="el-GR" w:eastAsia="en-US" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${sty('Title','Title',46,0,80,'Georgia',null,GR)}${sty('Heading1','heading 1',32,360,120,'Georgia',0,GR)}${sty('Heading2','heading 2',hp+2,200,60,FN2,1)}${sty('Heading3','heading 3',hp,140,40,FN2,2)}</w:styles>`],
+   ['word/numbering.xml',X+`<w:numbering ${NS}>${abs(0,'bullet','•')}${abs(1,'decimal','%1.')}<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>${nums.map((s,i)=>`<w:num w:numId="${i+2}"><w:abstractNumId w:val="1"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="${s}"/></w:lvlOverride></w:num>`).join('')}</w:numbering>`],
+   ['word/footer1.xml',X+`<w:ftr ${NS}><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`],
+   ...media]);}
+const modeName=()=>fname(nameOf(cur())+(PV.mode==='full'?'':PV.mode==='sheets'?' - Φύλλα εργασίας':' - Απαντήσεις'));
+async function saveDocx(){try{down(modeName()+'.docx',await docxBlob(docHTML(),{pt:+PV.pt,title:nameOf(cur()),by:S(cur().data.syggrafeas)}));toast('Το αρχείο Word ετοιμάστηκε.');}catch(e){console.error(e);toast('Το αρχείο Word δεν δημιουργήθηκε. Δοκίμασε χωρίς εικόνες ή ως ιστοσελίδα.');}}
+/* ---------- παραδείγματα: έξι δομές × τέσσερις βαθμίδες ---------- */
+const LEV=['Δημοτικό','Γυμνάσιο','Λύκειο','ΕΠΑΛ'];
+const xP=(...r)=>r.map(([t,min,org,ek,ma,er='',me=''])=>({t,min:String(min),org,ek,ma,er,me}));
+const xO=(q,lines,ans,pts='')=>({k:'open',q,lines,ans,pts:String(pts)}), xM=(q,ok,opts,ans='',pts='')=>({k:'mc',q,ans,pts:String(pts),opts:opts.map((t,i)=>({t,ok:i===ok}))}),
+ xS=(q,opts,ans='')=>({k:'tf',q,ans,opts:opts.map(([t,ok])=>({t,ok:!!ok}))}), xT=(q,cells,ans)=>({k:'table',q,cells,ans}), xD=(q,cm,ans='',g='grid')=>({k:'draw',q,cm,g,ans}), xF=(t,intro,...items)=>({t,intro,items});
+const EX=[
+/* ===== Πλήρες σενάριο ===== */
+{s:'pliris',v:0,d:{titlos:'Τρεις πίτσες για τέσσερις: τα ισοδύναμα κλάσματα',taxi:['Ε΄ Δημοτικού'],perioxi:['Αριθμοί'],enotita:'Ισοδύναμα κλάσματα',ores:'2',
+ perilipsi:'Τέσσερα παιδιά μοιράζονται τρεις πίτσες. Η μία ομάδα κόβει κάθε πίτσα στα 4, η άλλη στα 8. Πήραν όλοι το ίδιο; Από τον καβγά βγαίνει ότι $\\frac{3}{4}=\\frac{6}{8}$.',lexeis:'κλάσμα, μονάδα, ισοδύναμα κλάσματα, δίκαιη μοιρασιά',
+ proapaitoumena:['Το κλάσμα ως μέρος του όλου','Πολλαπλασιασμός και διαίρεση μονοψήφιων'],
+ apot_ennoies:['Αναγνωρίζουν ισοδύναμα κλάσματα σε σχήμα και σε αριθμογραμμή','Κατασκευάζουν ισοδύναμο κλάσμα πολλαπλασιάζοντας ή διαιρώντας και τους δύο όρους με τον ίδιο αριθμό'],
+ apot_dexiotites:['Παριστάνουν μια μοιρασιά με χαρτί, σχέδιο και σύμβολα','Συγκρίνουν δύο κλάσματα με κοινή μονάδα αναφοράς'],apot_ikanotites:['Υπερασπίζονται μια μοιρασιά ως δίκαιη με επιχειρήματα','Ακούν τη λύση άλλης ομάδας και βρίσκουν τι κοινό έχει με τη δική τους'],
+ paranoiseis:[['Μεγαλύτεροι αριθμοί, μεγαλύτερο κλάσμα','Λένε ότι το $\\frac{6}{8}$ είναι περισσότερο από το $\\frac{3}{4}$','Βάζουν το ένα χάρτινο κομμάτι πάνω στο άλλο'],['Προσθέτω τον ίδιο αριθμό πάνω και κάτω','$\\frac{3}{4}=\\frac{4}{5}$','Σχεδιάζουν και τα δύο σε ίσες λωρίδες και συγκρίνουν']],
+ prosegisi:['Επίλυση προβλήματος','Ομαδοσυνεργατική'],tekmiriosi:'Η δίκαιη μοιρασιά είναι κάτι που τα παιδιά κρίνουν μόνα τους. Δεν περιμένουν τον δάσκαλο να τους πει αν είναι σωστή.',
+ psifiaka:['Φωτόδεντρο','Διαδραστικός πίνακας'],ylika:['Φύλλο εργασίας','Ψαλίδι και χαρτόνι'],poroi:[['Φωτόδεντρο','https://photodentro.edu.gr','Αναζήτηση για «ισοδύναμα κλάσματα»']],xoros:'Ομάδες των τεσσάρων. Κάθε ομάδα παίρνει τρεις χάρτινους κύκλους ίδιου μεγέθους.',
+ faseis:xP(['Ο καβγάς της πίτσας',10,'Ολομέλεια','Διηγείται την ιστορία και μοιράζει τους κύκλους.','Λένε ποιος πιστεύουν ότι πήρε περισσότερο.','Πώς θα πείσουμε κάποιον που διαφωνεί;','Χάρτινοι κύκλοι'],['Κόβουμε και μοιράζουμε',30,'Ομάδες','Οι μισές ομάδες κόβουν στα 4, οι άλλες στα 8.','Μοιράζουν, κολλούν τα μερίδια και γράφουν το κλάσμα.','Τι κλάσμα της πίτσας πήρε ο καθένας;','Ψαλίδι, κόλλα'],['Βάζουμε τα μερίδια δίπλα δίπλα',20,'Ολομέλεια','Ζητά από δύο ομάδες να συγκρίνουν τα μερίδιά τους.','Διαπιστώνουν ότι τα κομμάτια καλύπτουν το ίδιο και ψάχνουν τη σχέση των αριθμών.','Τι έγινε το 3 για να γίνει 6; Το 4;','Πίνακας'],['Εξάσκηση',20,'Ζευγάρια','Κυκλοφορεί και ρωτά «πώς το ξέρεις;».','Λύνουν το φύλλο εργασίας.','','Φύλλο εργασίας'],['Δελτίο εξόδου',10,'Ατομικά','Μαζεύει τα δελτία.','Απαντούν και φεύγουν για διάλειμμα.','','Δελτίο']),
+ fylla:[xF('Ποιος έφαγε περισσότερο;','Τρεις πίτσες, τέσσερα παιδιά. Η ομάδα Α έκοψε κάθε πίτσα σε 4 ίσα κομμάτια, η ομάδα Β σε 8.',xD('Σχεδίασε το μερίδιο ενός παιδιού σε κάθε ομάδα.',6,'Ομάδα Α: 3 κομμάτια του $\\frac{1}{4}$. Ομάδα Β: 6 κομμάτια του $\\frac{1}{8}$.'),xO('Τι κλάσμα της πίτσας πήρε κάθε παιδί στην ομάδα Α; Στην ομάδα Β;',2,'$\\frac{3}{4}$ και $\\frac{6}{8}$. Είναι το ίδιο μερίδιο.',4),xT('Συμπλήρωσε ισοδύναμα κλάσματα.',[['Κλάσμα','Οι όροι επί 2','Οι όροι επί 3'],['$\\frac{1}{2}$','',''],['$\\frac{3}{4}$','',''],['$\\frac{2}{5}$','','']],'$\\frac{2}{4},\\frac{3}{6}$ · $\\frac{6}{8},\\frac{9}{12}$ · $\\frac{4}{10},\\frac{6}{15}$'),xM('Ποιο κλάσμα είναι ίσο με το $\\frac{8}{12}$;',1,['$\\frac{4}{8}$','$\\frac{2}{3}$','$\\frac{7}{11}$'],'Διαιρούμε και τους δύο όρους με το 4.',3))],
+ morfes:['Διαμορφωτική','Παρατήρηση'],roubrika:[['Κατασκευή ισοδύναμων','Χρειάζεται υλικό και βοήθεια','Τα βρίσκει με σχέδιο','Τα βρίσκει με πολλαπλασιασμό','Εξηγεί γιατί η αξία δεν αλλάζει']],exodos:'Η Ελένη έφαγε $\\frac{2}{6}$ της τούρτας και ο Νίκος $\\frac{1}{3}$. Ποιος έφαγε περισσότερο; (Απάντηση: το ίδιο)',auto:['Μπορώ να βρω δύο κλάσματα ίσα με το $\\frac{1}{2}$ χωρίς σχέδιο'],
+ stirixi:'Λωρίδες κλασμάτων που μπαίνουν η μία κάτω από την άλλη.',emvathynsi:'Πέντε παιδιά, τρεις πίτσες. Πόσο παίρνει το καθένα; Απάντηση: $\\frac{3}{5}$ της πίτσας.',diathematika:'Μουσική: δύο όγδοα κρατούν όσο ένα τέταρτο, γιατί $\\frac{2}{8}=\\frac{1}{4}$.',spiti:'Βρες στην κουζίνα έναν μεζουρά και δύο ισοδύναμα κλάσματα που να ταιριάζουν στις γραμμές του.',tn_rolos:'Μπορεί να δώσει άλλες ιστορίες μοιρασιάς. Τους αριθμούς τους ελέγχουμε εμείς.',tn_elegxos:['Τα κλάσματα σχεδιάζονται εύκολα με χαρτί','Οι λύσεις βγαίνουν και με υλικό']}},
+{s:'pliris',v:1,d:EXAMPLE},
+{s:'pliris',v:2,d:{titlos:'Το κουτί με τον μεγαλύτερο όγκο',taxi:['Γ΄ Λυκείου'],perioxi:['Ανάλυση','Συναρτήσεις'],enotita:'Ακρότατα συνάρτησης, προβλήματα βελτιστοποίησης',ores:'2',
+ perilipsi:'Από ένα χαρτόνι 30 × 30 cm κόβουμε τέσσερα ίσα τετράγωνα στις γωνίες και διπλώνουμε. Πόσο να κόψουμε ώστε το κουτί να χωρά όσο γίνεται περισσότερο; Η τάξη φτιάχνει κουτιά, τα γεμίζει, και η παράγωγος κλείνει τη συζήτηση.',lexeis:'όγκος, πεδίο ορισμού, παράγωγος, μέγιστο',
+ proapaitoumena:['Παράγωγος πολυωνυμικής συνάρτησης','Μονοτονία και πρόσημο της παραγώγου','Όγκος ορθογωνίου παραλληλεπιπέδου'],
+ apot_ennoies:['Εκφράζουν ένα μέγεθος ως συνάρτηση μίας μεταβλητής','Προσδιορίζουν το πεδίο ορισμού από τους περιορισμούς του προβλήματος','Βρίσκουν το ολικό μέγιστο με τη βοήθεια της παραγώγου'],apot_dexiotites:['Μοντελοποιούν μια κατασκευή','Ελέγχουν το αποτέλεσμα με μέτρηση και με γράφημα'],apot_ikanotites:['Δικαιολογούν γιατί μια ρίζα της παραγώγου απορρίπτεται','Συζητούν τι αφήνει έξω το μοντέλο'],
+ paranoiseis:[['Όπου μηδενίζεται η παράγωγος υπάρχει μέγιστο','Δέχονται και το $x=15$','Ρωτάμε πόσο χωρά το κουτί όταν $x=15$'],['Το πεδίο ορισμού είναι πάντα το $\\mathbb{R}$','Δεν γράφουν $0<x<15$','Τους ζητάμε να κόψουν 16 cm από κάθε γωνία']],
+ prosegisi:['Μαθηματική μοντελοποίηση','Ομαδοσυνεργατική'],tekmiriosi:'Όταν έχεις κρατήσει στα χέρια σου το κουτί, το $0<x<15$ παύει να είναι τυπική υποχρέωση.',
+ psifiaka:['GeoGebra','Λογιστικό φύλλο'],ylika:['Φύλλο εργασίας','Ψαλίδι και χαρτόνι','Χάρακας'],poroi:[['GeoGebra','https://www.geogebra.org','Γράφημα της V και δρομέας για το x']],xoros:'Κάθε ομάδα φτιάχνει κουτί με διαφορετικό x: 2, 4, 5, 6, 8 cm.',
+ faseis:xP(['Στοίχημα',10,'Ολομέλεια','Δείχνει δύο κουτιά από ίδιο χαρτόνι.','Στοιχηματίζουν ποιο x δίνει τον μεγαλύτερο όγκο.','Μετράει πόσο κόβουμε;','Δύο κουτιά'],['Κατασκευή και μέτρηση',20,'Ομάδες','Μοιράζει τις τιμές του x.','Κόβουν, διπλώνουν, υπολογίζουν τον όγκο και συμπληρώνουν κοινό πίνακα.','Γιατί ο όγκος ανεβαίνει και μετά πέφτει;','Χαρτόνι, ψαλίδι'],['Από τον πίνακα στη συνάρτηση',20,'Ομάδες','Ζητά τύπο και πεδίο ορισμού.','Γράφουν $V(x)=x(30-2x)^2$ με $0<x<15$.','Ποια x δεν έχουν νόημα;','GeoGebra'],['Η παράγωγος αποφασίζει',30,'Ζευγάρια','Συντονίζει τη λύση και σταματά στο $x=15$.','Βρίσκουν $V^{\\prime}(x)$, κάνουν πίνακα μεταβολών, απαντούν.','Πώς ξέρουμε ότι δεν υπάρχει καλύτερο;','Φύλλο εργασίας'],['Πίσω στο χαρτόνι',10,'Ολομέλεια','Ρωτά τι αγνοήσαμε.','Συζητούν το πάχος του χαρτονιού και τα αυτιά για την κόλλα.','','']),
+ fylla:[xF('Κόβω, διπλώνω, γεμίζω','Χαρτόνι 30 × 30 cm. Από κάθε γωνία κόβουμε τετράγωνο πλευράς x cm.',xT('Υπολόγισε τον όγκο για κάθε x.',[['x (cm)','2','4','5','6','8'],['V (cm³)','','','','','']],'1352, 1936, 2000, 1944, 1568 cm³'),xO('Γράψε τον όγκο ως συνάρτηση του x και το πεδίο ορισμού της.',4,'$V(x)=x(30-2x)^2$, με $0<x<15$.',5),xO('Βρες την παράγωγο και το x που δίνει τον μέγιστο όγκο.',7,'$V^{\\prime}(x)=(30-2x)^2-4x(30-2x)=(30-2x)(30-6x)$. Στο $(0,15)$ μηδενίζεται μόνο για $x=5$. Είναι θετική πριν και αρνητική μετά, άρα έχουμε ολικό μέγιστο $V(5)=5\\cdot 20^2=2000$ cm³.',10),xO('Η παράγωγος μηδενίζεται και στο 15. Γιατί δεν το δεχόμαστε;',3,'Το 15 δεν ανήκει στο πεδίο ορισμού: δεν μένει βάση και ο όγκος είναι μηδέν.',5))],
+ morfes:['Διαμορφωτική','Ετεροαξιολόγηση'],roubrika:[['Μοντέλο','Σχέση χωρίς μεταβλητή','Σωστός τύπος χωρίς πεδίο ορισμού','Τύπος και πεδίο ορισμού','Συζητά και τα όρια του μοντέλου'],['Τεκμηρίωση μεγίστου','Από τον πίνακα τιμών','Μόνο $V^{\\prime}(x)=0$','Πρόσημο της παραγώγου','Αιτιολογεί ότι είναι ολικό']],exodos:'Αν το χαρτόνι είναι 60 × 60 cm, ποιο x περιμένεις; (Απάντηση: 10 cm, το ένα έκτο της πλευράς)',auto:['Μπορώ να εξηγήσω σε συμμαθητή μου γιατί απορρίπτουμε το 15'],
+ stirixi:'Έτοιμο σχήμα με σημειωμένο το $30-2x$.',emvathynsi:'Χαρτόνι πλευράς α: δείξε ότι ο όγκος γίνεται μέγιστος για $x=\\frac{α}{6}$, με $V=\\frac{2α^3}{27}$.',diathematika:'Τεχνολογία: πόσο χαρτόνι πετάμε για $x=5$; Απάντηση: $4\\cdot 25=100$ cm², δηλαδή το $\\frac{1}{9}$ του φύλλου.',spiti:'Μέτρησε ένα κουτί γάλακτος και βρες αν χρησιμοποιεί το λιγότερο δυνατό χαρτόνι για τον όγκο του.',psif_epektasi:'```\nbest = max(range(1, 150), key=lambda k: (k/10) * (30 - 2*k/10)**2)\nprint(best / 10)\n```',tn_rolos:'Δεύτερη λύση για σύγκριση, αφού γραφτεί πρώτα η δική μας.',tn_elegxos:['Η παράγωγος ελέγχθηκε με το γράφημα της V']}},
+{s:'pliris',v:3,d:{titlos:'Ποιον ηλεκτρολόγο να φωνάξω; Η συνάρτηση y = αx + β',taxi:['ΕΠΑΛ','Α΄ Λυκείου'],perioxi:['Συναρτήσεις','Άλγεβρα'],enotita:'Η συνάρτηση f(x) = αx + β',ores:'2',
+ perilipsi:'Ο ένας τεχνικός χρεώνει 25 € την επίσκεψη και 15 € την ώρα. Ο άλλος 10 € και 20 € την ώρα. Ποιος συμφέρει; Εξαρτάται, και το «εξαρτάται» είναι δύο ευθείες που τέμνονται.',lexeis:'σταθερή χρέωση, κλίση, σημείο τομής, σύγκριση προσφορών',
+ proapaitoumena:['Καρτεσιανό επίπεδο','Επίλυση εξίσωσης πρώτου βαθμού'],apot_ennoies:['Γράφουν τον τύπο $y=αx+β$ από περιγραφή με λόγια','Ερμηνεύουν τα α και β ως χρέωση ανά ώρα και πάγιο','Λύνουν γραφικά και αλγεβρικά το πρόβλημα της ισότητας'],apot_dexiotites:['Διαβάζουν τιμές από γράφημα','Συντάσσουν μια απλή προσφορά'],apot_ikanotites:['Συμβουλεύουν έναν πελάτη με επιχείρημα που στηρίζεται σε αριθμούς'],
+ paranoiseis:[['Όποιος έχει μικρότερο πάγιο είναι φθηνότερος','Διαλέγουν τον δεύτερο για κάθε δουλειά','Υπολογίζουν το κόστος για 5 ώρες'],['Το β είναι η κλίση','Μπερδεύουν τα 25 € με τα 15 €','Ρωτάμε: τι πληρώνω αν ο τεχνικός έρθει και φύγει;']],
+ prosegisi:['Επίλυση προβλήματος'],tekmiriosi:'Οι μαθητές του ΕΠΑΛ θα δίνουν τέτοιες προσφορές στη δουλειά τους. Τους ενδιαφέρει πραγματικά ποια κερδίζει τον πελάτη.',psifiaka:['GeoGebra','Λογιστικό φύλλο'],ylika:['Φύλλο εργασίας','Χάρακας','Τετραγωνισμένο χαρτί'],poroi:[['GeoGebra','https://www.geogebra.org','Οι δύο ευθείες στο ίδιο σύστημα αξόνων']],xoros:'Ζευγάρια. Αν υπάρχει τομέας ηλεκτρολόγων, ζητάμε πραγματικές τιμές από τους ίδιους.',
+ faseis:xP(['Το τηλεφώνημα',10,'Ολομέλεια','Παίζει τον πελάτη που ρωτά ποιος συμφέρει.','Απαντούν αυθόρμητα.','Τι θέλετε να μάθετε πριν απαντήσετε;'],['Πίνακας και ευθείες',30,'Ζευγάρια','Ζητά κόστος για 1 έως 5 ώρες.','Συμπληρώνουν τον πίνακα και σχεδιάζουν τις δύο ευθείες.','Πού συναντιούνται; Τι σημαίνει αυτό το σημείο;','Τετραγωνισμένο χαρτί'],['Ο τύπος',20,'Ολομέλεια','Συνδέει κάθε αριθμό με το νόημά του.','Γράφουν τις δύο συναρτήσεις και λύνουν την εξίσωση.','Τι λέει το 25; Τι λέει το 15;'],['Η δική μου προσφορά',20,'Ομάδες','Ζητά τρίτη προσφορά που να κερδίζει στις 3 ώρες.','Προτείνουν πάγιο και ωριαία χρέωση και το δικαιολογούν.','','GeoGebra'],['Δελτίο εξόδου',10,'Ατομικά','Μαζεύει τα δελτία.','Απαντούν στην ερώτηση.']),
+ fylla:[xF('Δύο προσφορές','Τεχνικός Α: 25 € επίσκεψη και 15 € την ώρα. Τεχνικός Β: 10 € επίσκεψη και 20 € την ώρα.',xT('Συμπλήρωσε το κόστος σε ευρώ.',[['Ώρες','1','2','3','4','5'],['Τεχνικός Α','','','','',''],['Τεχνικός Β','','','','','']],'Α: 40, 55, 70, 85, 100. Β: 30, 50, 70, 90, 110.'),xD('Σχεδίασε τις δύο ευθείες. Οριζόντια οι ώρες, κατακόρυφα τα ευρώ.',8,'Τέμνονται στο σημείο (3, 70).'),xO('Γράψε τον τύπο για κάθε τεχνικό και βρες πότε κοστίζουν το ίδιο.',5,'$y=15x+25$ και $y=20x+10$. Από $15x+25=20x+10$ βγαίνει $x=3$ ώρες, κόστος 70 €.',8),xO('Η δουλειά υπολογίζεται στις 4 ώρες. Τι συμβουλεύεις τον πελάτη;',3,'Τον Α: 85 € αντί για 90 €.',4))],
+ morfes:['Διαμορφωτική'],roubrika:[['Ερμηνεία των α, β','Τα διαβάζει ως αριθμούς','Εξηγεί το ένα από τα δύο','Εξηγεί και τα δύο','Προβλέπει τι αλλάζει στην ευθεία αν αλλάξουν']],exodos:'Τρίτος τεχνικός: $y=18x+12$. Τι σημαίνουν το 18 και το 12; (Απάντηση: 18 € την ώρα, 12 € πάγιο)',auto:['Μπορώ να γράψω τη δική μου προσφορά ως συνάρτηση'],stirixi:'Έτοιμοι άξονες με βαθμονόμηση ανά 10 €.',emvathynsi:'Φτιάξε προσφορά που να είναι φθηνότερη από τον Α σε κάθε δουλειά έως 6 ώρες. Μία απάντηση: $y=14x+20$.',diathematika:'Τομέας Ηλεκτρολογίας: τι άλλο μπαίνει σε μια πραγματική προσφορά (υλικά, μετακίνηση, ΦΠΑ).',spiti:'Βρες δύο προγράμματα κινητής με πάγιο και χρέωση και σύγκρινέ τα.',tn_rolos:'Οι μαθητές ζητούν από την ΤΝ μια προσφορά και ελέγχουν τους υπολογισμούς της.',tn_elegxos:['Οι χρεώσεις είναι υποθετικές και το λέμε στην τάξη']}},
+/* ===== Σύντομο ===== */
+{s:'syntomo',v:0,d:{titlos:'Πόσα αυγά έχει η θήκη; Ο πολλαπλασιασμός ως σειρές',taxi:['Γ΄ Δημοτικού'],ores:'1',apot_ennoies:['Διαβάζουν μια ορθογώνια διάταξη ως γινόμενο','Εξηγούν με στροφή της θήκης γιατί $6\\times 5=5\\times 6$'],ylika:'Θήκη αυγών 6 × 5, κουμπιά ή καπάκια, τετραγωνισμένο χαρτί',
+ faseis:xP(['Με μια ματιά',5,'Ολομέλεια','Δείχνει τη θήκη για 3 δευτερόλεπτα και την κρύβει.','Λένε πόσα αυγά είδαν και πώς τα μέτρησαν.','Ποιος δεν τα μέτρησε ένα ένα;','Θήκη αυγών'],['Χτίζουμε σειρές',18,'Ζευγάρια','Δίνει 24 κουμπιά και ζητά ορθογώνιες διατάξεις.','Βρίσκουν 1 × 24, 2 × 12, 3 × 8, 4 × 6 και τις σχεδιάζουν.','Βρήκατε όλες; Πώς το ξέρετε;','Κουμπιά'],['Γυρίζω τη θήκη',12,'Ολομέλεια','Στρέφει τη θήκη κατά ένα τέταρτο.','Διαπιστώνουν ότι οι σειρές έγιναν στήλες και τα αυγά έμειναν 30.','Άλλαξε κάτι;'],['Μία και έξω',10,'Ατομικά','Μοιράζει την ερώτηση εξόδου.','Απαντούν με σχέδιο.']),
+ exodos:'Μια σοκολάτα έχει 4 σειρές με 7 κομμάτια. Πόσα κομμάτια έχει; Σχεδίασέ την. (Απάντηση: 28)',spiti:'Βρες στο σπίτι κάτι φτιαγμένο σε σειρές και γράψε τον πολλαπλασιασμό του.',anastoxasmos:'Να θυμηθώ: όσοι μετρούν ένα ένα χρειάζονται πρώτα μικρότερη θήκη, 2 × 5.'}},
+{s:'syntomo',v:1,d:{titlos:'Το ασανσέρ με τα υπόγεια: πρόσθεση ακεραίων',taxi:['Α΄ Γυμνασίου'],ores:'1',apot_ennoies:['Προσθέτουν ομόσημους και ετερόσημους ακεραίους','Ερμηνεύουν το άθροισμα ως αρχή, κίνηση και τέλος'],ylika:'Κατακόρυφη αριθμογραμμή από το −5 ως το 8 στον πίνακα, πιόνια',
+ faseis:xP(['Μπαίνω στο −2',5,'Ολομέλεια','Διηγείται: «Πάρκαρα στο −2 και ανεβαίνω 5 ορόφους».','Λένε πού κατεβαίνει.','Πώς το γράφουμε;','Αριθμογραμμή'],['Διαδρομές',18,'Ζευγάρια','Δίνει οκτώ διαδρομές.','Τις κάνουν με πιόνι και τις γράφουν ως πρόσθεση, π.χ. $4+(-7)=-3$.','Πότε καταλήγω σε υπόγειο;','Πιόνια'],['Βρίσκουμε τον κανόνα',12,'Ολομέλεια','Ζητά κανόνα χωρίς ασανσέρ.','Διατυπώνουν: ίδιο πρόσημο προσθέτω, διαφορετικό αφαιρώ και κρατώ το πρόσημο του μεγαλύτερου σε απόλυτη τιμή.','Δουλεύει και για το $-5+5$;'],['Δελτίο εξόδου',10,'Ατομικά','Μαζεύει τα δελτία.','Απαντούν.']),
+ exodos:'Υπολόγισε: $-2+5$, $4+(-7)$, $-3+(-4)$. (Απαντήσεις: 3, −3, −7)',spiti:'Γράψε μια διαδρομή με τρεις στάσεις που ξεκινά και τελειώνει στο 0.',anastoxasmos:''}},
+{s:'syntomo',v:2,d:{titlos:'Πότε θα πέσει η μπάλα; Εξίσωση και τριώνυμο',taxi:['Α΄ Λυκείου'],ores:'1',apot_ennoies:['Λύνουν εξισώσεις δευτέρου βαθμού που προκύπτουν από κίνηση','Συνδέουν τις ρίζες του τριωνύμου με στιγμές της κίνησης'],ylika:'Μπάλα, κινητό για βίντεο, GeoGebra',
+ faseis:xP(['Μία ρίψη',5,'Ολομέλεια','Ρίχνει την μπάλα ψηλά.','Εκτιμούν πόσο έμεινε στον αέρα.','Από πόσα ύψη πέρασε δύο φορές;','Μπάλα'],['Το μοντέλο',15,'Ζευγάρια','Δίνει $h(t)=20t-5t^2$ (μέτρα, δευτερόλεπτα).','Βρίσκουν πότε $h=0$ και πότε $h=15$.','Γιατί δύο απαντήσεις για τα 15 m;','GeoGebra'],['Το πιο ψηλό σημείο',15,'Ολομέλεια','Ζητά το μέγιστο χωρίς παράγωγο.','Παρατηρούν τη συμμετρία: οι στιγμές 1 και 3 ισαπέχουν από το 2.','Μπορεί να φτάσει τα 25 m;'],['Δελτίο εξόδου',10,'Ατομικά','Μαζεύει τα δελτία.','Απαντούν.']),
+ exodos:'Για $h(t)=20t-5t^2$: πότε πέφτει η μπάλα, πότε βρίσκεται στα 15 m, ποιο είναι το μέγιστο ύψος; (Απαντήσεις: 4 s, 1 s και 3 s, 20 m)',spiti:'Δείξε με τη διακρίνουσα ότι δεν φτάνει ποτέ τα 25 m. (Η $5t^2-20t+25=0$ έχει $Δ=-100$.)',anastoxasmos:'Το μοντέλο αγνοεί την αντίσταση του αέρα και παίρνει g = 10 m/s². Να το πω από την αρχή.'}},
+{s:'syntomo',v:3,d:{titlos:'Έκπτωση πάνω στην έκπτωση: ποσοστά και ΦΠΑ',taxi:['ΕΠΑΛ','Α΄ Λυκείου'],ores:'1',apot_ennoies:['Υπολογίζουν διαδοχικές μεταβολές με συντελεστές','Βρίσκουν την καθαρή αξία από τελική τιμή με ΦΠΑ'],ylika:'Αποδείξεις από το σπίτι, αριθμομηχανή',
+ faseis:xP(['Η βιτρίνα',5,'Ολομέλεια','Γράφει: «−20 % και στο ταμείο άλλο −10 %».','Μαντεύουν τη συνολική έκπτωση.','Είναι 30 %;'],['Υπολογίζω',15,'Ζευγάρια','Δίνει προϊόν 100 €.','Βρίσκουν 80 € και μετά 72 €. Η συνολική έκπτωση είναι 28 %.','Αν άλλαζε η σειρά;','Αριθμομηχανή'],['Συντελεστές',15,'Ολομέλεια','Γράφει $100\\cdot 0,8\\cdot 0,9=72$.','Μετατρέπουν μεταβολές σε συντελεστές: ΦΠΑ 24 % σημαίνει επί 1,24.','Πώς γυρίζω από τα 124 € στα 100 €;'],['Αποδείξεις',10,'Ατομικά','Ζητά την καθαρή αξία από μία απόδειξη.','Διαιρούν με το 1,24.','','Αποδείξεις']),
+ exodos:'Ένα εργαλείο κοστίζει 62 € με ΦΠΑ 24 %. Ποια είναι η καθαρή αξία; (Απάντηση: 50 €)',spiti:'Μια τιμή ανεβαίνει 10 % και μετά πέφτει 10 %. Γυρίζει στην αρχική; (Όχι: $1,1\\cdot 0,9=0,99$)',anastoxasmos:''}},
+/* ===== Οδηγός, φύλλο, παραρτήματα ===== */
+{s:'odigos',v:0,d:{titlos:'Το παραλληλόγραμμο που γίνεται ορθογώνιο',taxi:['Στ΄ Δημοτικού'],ores:'1',apot_ennoies:['Υπολογίζουν το εμβαδόν παραλληλογράμμου','Εξηγούν γιατί μετράμε το ύψος και όχι την πλάγια πλευρά'],proapaitoumena:['Εμβαδόν ορθογωνίου','Κάθετες ευθείες'],ylika:'Χαρτόνι, ψαλίδι, χάρακας, τετραγωνισμένο χαρτί',
+ faseis:xP(['Πόσο χαρτί έχει;',5,'Ολομέλεια','Δείχνει ένα χάρτινο παραλληλόγραμμο.','Προτείνουν τρόπους μέτρησης.','Μπορούμε να το κάνουμε σχήμα που ξέρουμε;'],['Μία ψαλιδιά',20,'Ζευγάρια','Επιτρέπει μόνο ένα κόψιμο.','Κόβουν ένα τρίγωνο από τη μια άκρη και το μεταφέρουν στην άλλη.','Χάθηκε χαρτί;','Ψαλίδι'],['Γράφουμε τον τύπο',10,'Ολομέλεια','Ρωτά ποια μήκη του ορθογωνίου υπήρχαν ήδη.','Βρίσκουν βάση επί ύψος.','Πού πήγε η πλάγια πλευρά;'],['Εφαρμογή',10,'Ατομικά','Βοηθά όπου χρειάζεται.','Λύνουν το φύλλο.','','Φύλλο εργασίας']),
+ paranoiseis:[['Πολλαπλασιάζουν τις δύο πλευρές','Με πλευρές 8 και 6 απαντούν 48','Πιέζουμε ένα παραλληλόγραμμο από καλαμάκια: οι πλευρές μένουν, το εμβαδόν μικραίνει']],
+ fylla:[xF('Μία ψαλιδιά αρκεί','Ένα παραλληλόγραμμο έχει βάση 8 cm, πλάγια πλευρά 6 cm και ύψος 5 cm.',xD('Σχεδίασέ το και δείξε πού θα κόψεις για να γίνει ορθογώνιο.',6,'Κόβουμε πάνω στο ύψος και μεταφέρουμε το τρίγωνο στην απέναντι πλευρά.'),xO('Πόσο είναι το εμβαδόν του;',3,'$8\\cdot 5=40$ cm²',5),xO('Ένα άλλο παραλληλόγραμμο έχει εμβαδόν 42 cm² και βάση 7 cm. Πόσο είναι το ύψος του;',3,'$42:7=6$ cm',5),xS('Σωστό ή Λάθος;',[['Δύο παραλληλόγραμμα με ίδια βάση και ίδιο ύψος έχουν ίδιο εμβαδόν.',1],['Δύο παραλληλόγραμμα με ίδιες πλευρές έχουν πάντα ίδιο εμβαδόν.',0]]))],
+ stirixi:'Παραλληλόγραμμα σε τετραγωνισμένο χαρτί, για να μετρούν και κουτάκια.',emvathynsi:'Κόψε το παραλληλόγραμμο στη διαγώνιο. Τι βρήκες για το εμβαδόν του τριγώνου;',diathematika:'Εικαστικά: πλακόστρωτα με παραλληλόγραμμα.',kodikas:'Λογιστικό φύλλο: βάση στο A1, ύψος στο B1, στο C1 ο τύπος `=A1*B1`.',geogebra:['`A=(0,0)`, `B=(8,0)`, `D=(3,5)`','`C=D+(8,0)` και `Polygon(A,B,C,D)`','Μετακίνησε το D παράλληλα στη βάση: το εμβαδόν μένει 40']}},
+{s:'odigos',v:1,d:{titlos:'Το (α + β)² σε ένα τετράγωνο',taxi:['Γ΄ Γυμνασίου'],ores:'2',apot_ennoies:['Αναπτύσσουν το $(α+β)^2$ και το δικαιολογούν με εμβαδά','Χρησιμοποιούν την ταυτότητα σε νοερούς υπολογισμούς'],proapaitoumena:['Επιμεριστική ιδιότητα','Εμβαδόν τετραγώνου και ορθογωνίου'],ylika:'Χρωματιστό χαρτί, ψαλίδι, πλακίδια άλγεβρας αν υπάρχουν',
+ faseis:xP(['Το κόλπο',10,'Ολομέλεια','Υπολογίζει το 103² μέσα σε 3 δευτερόλεπτα.','Ψάχνουν πώς το έκανε.','Τι σχέση έχει το 100;'],['Τέσσερα κομμάτια',30,'Ομάδες','Ζητά τετράγωνο πλευράς α + β από έγχρωμο χαρτί.','Το κόβουν σε $α^2$, $β^2$ και δύο ορθογώνια αβ.','Ποια κομμάτια λείπουν αν γράψω μόνο $α^2+β^2$;','Χαρτί'],['Το γράφουμε',20,'Ολομέλεια','Συνδέει κάθε όρο με ένα κομμάτι.','Αποδεικνύουν και με την επιμεριστική.','Ισχύει και για αρνητικούς;'],['Εφαρμογές',30,'Ζευγάρια','Κυκλοφορεί.','Λύνουν το φύλλο.','','Φύλλο εργασίας']),
+ paranoiseis:[['$(α+β)^2=α^2+β^2$','$(x+3)^2=x^2+9$','Βάζουν x = 1: το πρώτο μέλος δίνει 16, το δεύτερο 10']],
+ fylla:[xF('Τα δύο ορθογώνια που ξεχνάμε','Κόψε ένα τετράγωνο πλευράς α + β σε τέσσερα κομμάτια.',xD('Σχεδίασε τα κομμάτια και γράψε το εμβαδόν καθενός.',7,'$α^2$, $β^2$, αβ και αβ.'),xO('Βρες το ανάπτυγμα του $(x+3)^2$.',3,'$x^2+6x+9$',4),xO('Υπολόγισε χωρίς αριθμομηχανή το $103^2$ και το $98^2$.',5,'$(100+3)^2=10000+600+9=10609$ και $(100-2)^2=10000-400+4=9604$',6),xM('Τι λείπει; $(2x+5)^2=4x^2+\\ldots+25$',2,['$10x$','$7x$','$20x$'],'$2\\cdot 2x\\cdot 5=20x$',3))],
+ stirixi:'Πρώτα με αριθμούς: $(10+2)^2=100+20+20+4=144$.',emvathynsi:'Κόψε έναν κύβο ακμής α + β. Πόσα κομμάτια βγαίνουν; Απάντηση: 8, δηλαδή $α^3+3α^2β+3αβ^2+β^3$.',diathematika:'Ιστορία: η πρόταση ΙΙ.4 στα «Στοιχεία» του Ευκλείδη λέει το ίδιο με σχήμα.',kodikas:'```\nfor n in range(101, 110):\n    b = n - 100\n    print(n, 10000 + 200*b + b*b == n*n)\n```',geogebra:['Δρομείς `a` και `b` από 1 έως 6','`Polygon((0,0),(a,0),(a,a),(0,a))` για το $α^2$','`Polygon((a,a),(a+b,a),(a+b,a+b),(a,a+b))` για το $β^2$','Συμπλήρωσε τα δύο ορθογώνια και άλλαξε τους δρομείς']}},
+{s:'odigos',v:2,d:{titlos:'Η ρόδα του λούνα παρκ και οι τριγωνομετρικές εξισώσεις',taxi:['Β΄ Λυκείου'],ores:'2',apot_ennoies:['Μοντελοποιούν περιοδικό φαινόμενο με συνημίτονο','Λύνουν εξισώσεις της μορφής $συνx=α$ σε διάστημα'],proapaitoumena:['Τριγωνομετρικός κύκλος','Περίοδος και πλάτος'],ylika:'GeoGebra, φύλλο εργασίας',
+ faseis:xP(['Στη θέση 1',10,'Ολομέλεια','Περιγράφει ρόδα ακτίνας 20 m με κέντρο στα 22 m και περίοδο 60 s.','Σχεδιάζουν πρόχειρα το ύψος στον χρόνο.','Είναι γραμμές ή καμπύλη;'],['Από τον κύκλο στο γράφημα',30,'Ομάδες','Ζητά το ύψος κάθε 15 s.','Βρίσκουν 2, 22, 42, 22, 2 και προτείνουν τύπο.','Γιατί συνημίτονο με μείον;','GeoGebra'],['Πόση ώρα έχω θέα;',30,'Ζευγάρια','Θέτει το ερώτημα για ύψος 32 m και πάνω.','Λύνουν την εξίσωση και διαβάζουν το διάστημα.','Πόσες λύσεις έχει κάθε γύρος;'],['Τι άλλο γυρίζει έτσι;',20,'Ολομέλεια','Ζητά άλλα περιοδικά φαινόμενα.','Προτείνουν και αλλάζουν τις παραμέτρους.']),
+ paranoiseis:[['Η εξίσωση έχει μία λύση','Βρίσκουν μόνο t = 20','Διαβάζουν το γράφημα: η ρόδα περνά από κάθε ύψος στην άνοδο και στην κάθοδο']],
+ fylla:[xF('Ένας γύρος, 60 δευτερόλεπτα','Το ύψος του καθίσματος είναι $h(t)=22-20\\,συν\\frac{2πt}{60}$, σε μέτρα και δευτερόλεπτα.',xT('Βρες το ύψος.',[['t (s)','0','15','30','45','60'],['h (m)','','','','','']],'2, 22, 42, 22, 2'),xO('Πότε βρίσκεται το κάθισμα στα 32 m στον πρώτο γύρο;',7,'$συν\\frac{2πt}{60}=-\\frac{1}{2}$, άρα $\\frac{2πt}{60}=\\frac{2π}{3}$ ή $\\frac{4π}{3}$. Οπότε $t=20$ s ή $t=40$ s.',10),xO('Πόση ώρα σε κάθε γύρο είσαι πάνω από τα 32 m;',2,'20 δευτερόλεπτα.',4),xD('Σχεδίασε το γράφημα για δύο γύρους.',7,'Ελάχιστα στα 0, 60, 120 s. Μέγιστα στα 30 και 90 s.','axes'))],
+ stirixi:'Έτοιμος τριγωνομετρικός κύκλος με τις γωνίες 120° και 240°.',emvathynsi:'Η ρόδα γυρίζει δύο φορές πιο αργά. Τι αλλάζει στον τύπο και τι στις απαντήσεις;',diathematika:'Φυσική: ομαλή κυκλική κίνηση. Η προβολή της σε άξονα είναι απλή αρμονική ταλάντωση.',kodikas:'```\nfrom math import cos, pi\nfor t in range(0, 61, 5):\n    print(t, round(22 - 20*cos(2*pi*t/60), 1))\n```',geogebra:['`h(x)=22-20cos(2pi x/60)`','`g(x)=32`','`Intersect(h, g, 0, 30)` και `Intersect(h, g, 30, 60)`']}},
+{s:'odigos',v:3,d:{titlos:'Η ράμπα της εισόδου: κλίση και εφαπτομένη',taxi:['ΕΠΑΛ','Β΄ Λυκείου'],ores:'2',apot_ennoies:['Μετατρέπουν κλίση από ποσοστό σε γωνία','Υπολογίζουν μήκος ράμπας από ύψος και κλίση'],proapaitoumena:['Εφαπτομένη οξείας γωνίας','Ποσοστά'],ylika:'Μετροταινία, αλφάδι ή κινητό, αριθμομηχανή',
+ faseis:xP(['Το σκαλοπάτι',10,'Ολομέλεια','Δείχνει την είσοδο του σχολείου.','Εκτιμούν πόσο μακριά πρέπει να φτάνει μια ράμπα.','Τι σημαίνει κλίση 5 %;'],['Μετράμε',30,'Ομάδες','Μοιράζει ρόλους.','Μετρούν ύψος και διαθέσιμο χώρο σε μια πραγματική είσοδο.','Πόσο λάθος έχει η μέτρησή μας;','Μετροταινία'],['Υπολογίζουμε',30,'Ομάδες','Βοηθά στην εφαπτομένη.','Βρίσκουν οριζόντιο μήκος, γωνία και μήκος κατασκευής.','Χωράει;','Αριθμομηχανή'],['Παρουσίαση στον πελάτη',20,'Ολομέλεια','Παίζει τον διευθυντή.','Προτείνουν λύση με σκαρίφημα.','Αν δεν χωράει, τι κάνουμε;']),
+ paranoiseis:[['Κλίση 5 % σημαίνει γωνία 5°','Βρίσκουν μήκος με εφ5°','Συγκρίνουν: εφ5° ≈ 0,087, δηλαδή κλίση περίπου 9 %']],
+ fylla:[xF('Χωράει η ράμπα;','Θέλουμε ράμπα για ύψος 0,40 m. Στην άσκηση δουλεύουμε με μέγιστη κλίση 5 %.',xO('Πόσο οριζόντιο μήκος χρειάζεται;',4,'$0,40:0,05=8$ m',5),xO('Ποια γωνία σχηματίζει με το έδαφος;',3,'$εφθ=0,05$, άρα $θ\\approx 2,9°$',5),xO('Πόσο είναι το μήκος της ράμπας πάνω στην κατασκευή;',4,'$\\sqrt{8^2+0,40^2}=\\sqrt{64,16}\\approx 8,01$ m',5),xD('Σχεδίασε κάτοψη με δύο σκέλη, αν ο χώρος είναι 5 m.',7,'Για παράδειγμα δύο σκέλη των 4 m με ενδιάμεσο πλατύσκαλο.'))],
+ stirixi:'Πίνακας με έτοιμες τιμές κλίσης και γωνίας.',emvathynsi:'Πόσο αλλάζει το μήκος αν η κλίση γίνει 8 %; Απάντηση: $0,40:0,08=5$ m.',diathematika:'Τομέας Δομικών Έργων: ελέγξτε στις ισχύουσες οδηγίες προσβασιμότητας ποια κλίση επιτρέπεται στην πραγματικότητα.',kodikas:'Λογιστικό φύλλο: ύψος στο A1, κλίση στο B1. Μήκος `=A1/B1`, γωνία `=DEGREES(ATAN(B1))`.',geogebra:['`A=(0,0)`, `B=(8,0)`, `C=(8,0.4)`','`Polygon(A,B,C)`','`Angle(B,A,C)`']}},
+/* ===== 5Ε ===== */
+{s:'5e',v:0,d:{titlos:'Ίδιος φράχτης, άλλος κήπος',taxi:['Δ΄ Δημοτικού'],ores:'1',erotima:'Έχουμε 24 μέτρα φράχτη. Ποιος ορθογώνιος κήπος χωρά τα περισσότερα μαρούλια;',apot_ennoies:['Διακρίνουν την περίμετρο από το εμβαδόν','Βρίσκουν όλα τα ορθογώνια με ακέραιες πλευρές και περίμετρο 24'],
+ e0d:'Ένα σκοινί 24 μονάδων γίνεται ορθογώνιο πάνω στο δάπεδο. Μπαίνουν μέσα όσοι χωράνε. Αλλάζουμε σχήμα και ξαναμπαίνουν.',e0m:'8',e0q:['Το σκοινί άλλαξε;','Γιατί τώρα χωράμε λιγότεροι;'],e1d:'Σε τετραγωνισμένο χαρτί σχεδιάζουν όσα ορθογώνια βρουν με περίμετρο 24 και μετρούν τα τετραγωνάκια.',e1m:'15',e1q:['Πώς θα είσαι σίγουρος ότι τα βρήκες όλα;'],e2d:'Φτιάχνουμε κοινό πίνακα. Μήκος και πλάτος έχουν πάντα άθροισμα 12. Όσο πλησιάζουν, το εμβαδόν μεγαλώνει, ως το τετράγωνο 6 × 6.',e2m:'10',e2q:['Τι μένει ίδιο σε κάθε γραμμή;'],e3d:'Ο ένας τοίχος του σχολείου γίνεται πλευρά του κήπου και δεν χρειάζεται φράχτη εκεί. Αλλάζει η καλύτερη λύση; (Ναι: 6 × 12, με εμβαδόν 72.)',e3m:'7',e3q:['Πόσες πλευρές φράζουμε τώρα;'],e4d:'Κάρτα εξόδου: δύο ορθογώνια με ίδια περίμετρο και διαφορετικό εμβαδόν.',e4m:'5',e4q:['Γίνεται και το αντίστροφο;'],
+ fylla:[xF('24 μέτρα φράχτη','Ο κήπος είναι ορθογώνιο με πλευρές σε ακέραια μέτρα.',xT('Συμπλήρωσε τον πίνακα.',[['Μήκος','11','10','9','8','7','6'],['Πλάτος','','','','','',''],['Εμβαδόν','','','','','','']],'Πλάτος 1, 2, 3, 4, 5, 6. Εμβαδόν 11, 20, 27, 32, 35, 36.'),xO('Ποιος κήπος χωρά τα περισσότερα; Τι σχήμα είναι;',2,'Ο 6 × 6, με 36 τετραγωνικά μέτρα. Είναι τετράγωνο.'),xD('Σχεδίασε τον καλύτερο και τον χειρότερο κήπο.',7,'6 × 6 και 11 × 1.'))]}},
+{s:'5e',v:1,d:{titlos:'Λέει πάντα την αλήθεια ο μέσος όρος;',taxi:['Β΄ Γυμνασίου'],ores:'1',erotima:'«Το μέσο χαρτζιλίκι της παρέας είναι 10 €.» Τότε γιατί σχεδόν κανείς δεν έχει 10 €;',apot_ennoies:['Υπολογίζουν μέση τιμή και διάμεσο','Διαλέγουν ποιο μέτρο ταιριάζει όταν υπάρχει ακραία τιμή'],
+ e0d:'Έξι παιδιά παίρνουν την εβδομάδα 5, 5, 6, 7, 7 και 30 €. Ανακοινώνουμε μόνο τον μέσο όρο και ζητάμε να μαντέψουν τα ποσά.',e0m:'7',e0q:['Τι φαντάστηκες όταν άκουσες 10 €;'],e1d:'Παίρνουν τα δεδομένα, βρίσκουν μέση τιμή και διάμεσο, αφαιρούν το 30 και ξαναϋπολογίζουν.',e1m:'13',e1q:['Ποιο από τα δύο άλλαξε πολύ;'],e2d:'Η μέση τιμή μοιράζει το σύνολο σε ίσα μέρη. Η διάμεσος κοιτά τη μέση της σειράς, γι’ αυτό δεν την τραβά μια ακραία τιμή.',e2m:'10',e2q:['Με ποιο θα έπειθες τους γονείς σου;'],e3d:'Ψάχνουν τίτλους ειδήσεων με «κατά μέσο όρο» και συζητούν τι κρύβουν.',e3m:'10',e3q:['Ποιος κερδίζει αν διαλέξει τον μέσο όρο;'],e4d:'Φτιάχνουν πέντε αριθμούς με μέση τιμή 10 και διάμεσο 4.',e4m:'5',e4q:['Υπάρχει μία μόνο λύση;'],
+ fylla:[xF('Έξι χαρτζιλίκια','5, 5, 6, 7, 7, 30 ευρώ',xO('Βρες τη μέση τιμή και τη διάμεσο.',4,'Μέση τιμή $\\frac{60}{6}=10$ €. Διάμεσος $\\frac{6+7}{2}=6,5$ €.',6),xO('Βγάλε το 30 και υπολόγισέ τες ξανά.',4,'Μέση τιμή $\\frac{30}{5}=6$ €. Διάμεσος 6 €.',6),xO('Γράψε πέντε αριθμούς με μέση τιμή 10 και διάμεσο 4.',3,'Για παράδειγμα 1, 2, 4, 13, 30. Άθροισμα 50.',4))]}},
+{s:'5e',v:2,d:{titlos:'Δύο ζάρια, ένα άθροισμα',taxi:['Α΄ Λυκείου'],ores:'1',erotima:'Ρίχνουμε δύο ζάρια. Σε ποιο άθροισμα θα πόνταρες;',apot_ennoies:['Κατασκευάζουν δειγματικό χώρο με διπλή είσοδο','Υπολογίζουν πιθανότητες με τον κλασικό ορισμό'],
+ e0d:'Αγώνας δρόμου: έντεκα άλογα, από το 2 ως το 12. Κάθε ρίψη προχωρά το άλογο του αθροίσματος. Πρώτα ποντάρουν.',e0m:'8',e0q:['Γιατί κανείς δεν διαλέγει το 1;'],e1d:'Κάθε ζευγάρι κάνει 36 ρίψεις. Μαζεύουμε τα αποτελέσματα όλης της τάξης.',e1m:'12',e1q:['Μοιάζουν τα δικά σας με του διπλανού;'],e2d:'Πίνακας 6 × 6 με 36 ισοπίθανα ζεύγη. Το 7 βγαίνει με 6 τρόπους, το 2 με έναν.',e2m:'12',e2q:['Το (2, 5) και το (5, 2) είναι ένα ή δύο αποτελέσματα;'],e3d:'Αλλάζουμε παιχνίδι: διαφορά αντί για άθροισμα. Ποια διαφορά κερδίζει; (Η 1, με πιθανότητα $\\frac{10}{36}$.)',e3m:'8',e3q:['Αλλάζει ο δειγματικός χώρος;'],e4d:'Βρίσκουν την πιθανότητα το άθροισμα να είναι τουλάχιστον 10.',e4m:'5',e4q:['Πώς το εξηγείς σε κάποιον που πιστεύει στην τύχη;'],
+ fylla:[xF('Οι 36 περιπτώσεις','Δύο διακρίσιμα ζάρια, ένα κόκκινο και ένα άσπρο.',xT('Γράψε με πόσους τρόπους βγαίνει κάθε άθροισμα.',[['Άθροισμα','2','3','4','5','6','7','8','9','10','11','12'],['Τρόποι','','','','','','','','','','','']],'1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1'),xO('Ποια είναι η πιθανότητα να φέρουμε 7;',2,'$\\frac{6}{36}=\\frac{1}{6}$',4),xO('Ποια είναι η πιθανότητα το άθροισμα να είναι τουλάχιστον 10;',3,'$\\frac{3+2+1}{36}=\\frac{1}{6}$',5),xM('Τι είναι πιο πιθανό;',2,['Άθροισμα 2','Άθροισμα 12','Είναι ισοπίθανα'],'Το καθένα βγαίνει με έναν τρόπο.'))]}},
+{s:'5e',v:3,d:{titlos:'Πόσο νερό χωράει το βαρέλι;',taxi:['ΕΠΑΛ'],ores:'1',erotima:'Διπλασιάζω την ακτίνα ή το ύψος; Τι χωράει περισσότερο;',apot_ennoies:['Υπολογίζουν όγκο κυλίνδρου και μετατρέπουν m³ σε λίτρα','Προβλέπουν πώς αλλάζει ο όγκος όταν αλλάζει μία διάσταση'],
+ e0d:'Δύο φύλλα Α4 γίνονται κύλινδροι, το ένα κατά μήκος και το άλλο κατά πλάτος. Ποιος χωρά περισσότερο ρύζι;',e0m:'7',e0q:['Είναι το ίδιο χαρτί. Είναι και ο ίδιος όγκος;'],e1d:'Μετρούν κουτιά και σωλήνες από το εργαστήριο, υπολογίζουν όγκο και ελέγχουν με ογκομετρικό δοχείο.',e1m:'15',e1q:['Πόσο έξω έπεσε ο υπολογισμός;'],e2d:'Στον τύπο $V=πr^2h$ η ακτίνα είναι στο τετράγωνο. Διπλάσιο ύψος δίνει διπλάσιο όγκο, διπλάσια ακτίνα τετραπλάσιο.',e2m:'10',e2q:['Γιατί η ακτίνα «μετράει» περισσότερο;'],e3d:'Διαλέγουν δεξαμενή για σπίτι με δεδομένο χώρο και συντάσσουν μια γραμμή παραγγελίας.',e3m:'8',e3q:['Τι άλλο ρωτάμε πριν την παραγγελία;'],e4d:'Μία ερώτηση πρόβλεψης χωρίς αριθμομηχανή.',e4m:'5',e4q:['Μισή ακτίνα, διπλάσιο ύψος: τι γίνεται ο όγκος;'],
+ fylla:[xF('Βαρέλι στο εργαστήριο','Ένα κυλινδρικό βαρέλι έχει εσωτερική ακτίνα 0,30 m και ύψος 0,90 m.',xO('Βρες τον όγκο σε m³ και σε λίτρα.',4,'$V=π\\cdot 0,30^2\\cdot 0,90\\approx 0,254$ m³, δηλαδή περίπου 254 λίτρα.',6),xT('Συμπλήρωσε: πόσες φορές αλλάζει ο όγκος;',[['Αλλαγή','Όγκος επί'],['διπλάσιο ύψος',''],['διπλάσια ακτίνα',''],['μισή ακτίνα και διπλάσιο ύψος','']],'2, 4, $\\frac{1}{4}\\cdot 2=\\frac{1}{2}$'),xO('Μια βρύση δίνει 12 λίτρα το λεπτό. Σε πόση ώρα γεμίζει το βαρέλι;',3,'$254:12\\approx 21$ λεπτά',4))]}},
+/* ===== Σχέδιο εργασίας ===== */
+{s:'project',v:0,d:{titlos:'Ο κήπος της αυλής μας',taxi:['Ε΄ Δημοτικού','Στ΄ Δημοτικού'],erotima:'Πώς θα κάνουμε έναν πραγματικό λαχανόκηπο στην αυλή με 100 €;',proion:'Σχέδιο με κλίμακα, προϋπολογισμός και, αν το εγκρίνει ο σύλλογος διδασκόντων, ο ίδιος ο κήπος.',apot_ennoies:['Κλίμακα: 1 cm στο χαρτί για 50 cm στην αυλή (1 : 50)','Περίμετρος για τον φράχτη, εμβαδόν για το χώμα','Πρόσθεση δεκαδικών και στρογγυλοποίηση'],
+ roloi:[['Μετρητές','Μήκη στην αυλή, δύο φορές το καθένα'],['Σχεδιαστές','Κάτοψη με κλίμακα'],['Ταμίες','Τιμές και σύνολο'],['Ημερολόγιο','Τι κάναμε και τι άλλαξε']],ylika:['Μετροταινία','Χαρτί του μέτρου','Τιμές από φυτώριο'],mathimata:['Βιολογία','Εικαστικά','Γλώσσα'],
+ xronos:[['1','Μέτρηση της αυλής και επιλογή θέσης','Πρόχειρο σκίτσο με μέτρα'],['2','Σχέδιο με κλίμακα. Κήπος 4 m × 2,5 m γίνεται 8 cm × 5 cm','Κάτοψη'],['3','Προϋπολογισμός: φράχτης 13 m, χώμα για 10 m²','Πίνακας κόστους'],['4','Παρουσίαση και απόφαση','Αφίσα']],
+ roubrika:[['Κλίμακα','Σχέδιο χωρίς κλίμακα','Κλίμακα με λάθη','Σωστή κλίμακα παντού','Εξηγεί γιατί διάλεξε αυτή την κλίμακα'],['Προϋπολογισμός','Τιμές χωρίς σύνολο','Σύνολο με λάθη','Σωστό σύνολο έως 100 €','Προτείνει πού γλιτώνουμε χρήματα']],parousiasi:'Στον διευθυντή και στους γονείς, με την αφίσα και πέντε λεπτά για ερωτήσεις.'}},
+{s:'project',v:1,d:{titlos:'Η βρύση που στάζει',taxi:['Β΄ Γυμνασίου'],erotima:'Πόσο νερό χάνει το σχολείο μας σε έναν χρόνο από βρύσες που στάζουν;',proion:'Μετρήσεις, γράφημα και μια επιστολή με αριθμούς προς τον υπεύθυνο συντήρησης.',apot_ennoies:['Ανάλογα ποσά και η συνάρτηση $y=αx$','Μετατροπές μονάδων: mL, L, m³','Μέση τιμή επαναλαμβανόμενων μετρήσεων'],
+ roloi:[['Μετρητές','Ογκομετρικό δοχείο και χρονόμετρο'],['Αναλυτές','Πίνακας, γράφημα, κλίση'],['Ελεγκτές','Επαναλαμβάνουν κάθε μέτρηση'],['Συντάκτες','Επιστολή']],ylika:['Ογκομετρικό δοχείο','Χρονόμετρο','Λογιστικό φύλλο'],mathimata:['Φυσική','Γλώσσα'],
+ xronos:[['1','Εντοπισμός: ποιες βρύσες στάζουν','Χάρτης του σχολείου'],['2','Μέτρηση κάθε 2 λεπτά για 10 λεπτά','Πίνακας και γράφημα'],['3','Πρόβλεψη. Αν μαζεύονται 25 mL σε 10 λεπτά, σε μία μέρα χάνονται 3,6 L και σε 365 μέρες 1314 L','Υπολογισμοί με μονάδες'],['4','Επιστολή και παρουσίαση','Επιστολή μίας σελίδας']],
+ roubrika:[['Μετρήσεις','Μία μέτρηση','Λίγες, χωρίς επανάληψη','Επαναλαμβάνει και βρίσκει μέση τιμή','Εκτιμά και το σφάλμα'],['Πρόβλεψη','Χωρίς μονάδες','Λάθος σε μια μετατροπή','Σωστή πρόβλεψη','Συζητά αν ο ρυθμός μένει σταθερός']],parousiasi:'Η επιστολή διαβάζεται στην τάξη και στέλνεται. Ελέγχουμε μετά από έναν μήνα αν άλλαξε κάτι.'}},
+{s:'project',v:2,d:{titlos:'Πόσο γρήγορα κρυώνει ο καφές;',taxi:['Β΄ Λυκείου'],erotima:'Σε πόση ώρα γίνεται ο καφές πόσιμος, και πώς το προβλέπουμε από λίγες μετρήσεις;',proion:'Μοντέλο με τύπο, γράφημα με τις μετρήσεις και σύντομη έκθεση για το πόσο έπεσε έξω.',apot_ennoies:['Εκθετική συνάρτηση και φυσικός λογάριθμος','Προσαρμογή παραμέτρου σε δεδομένα','Σύγκριση μοντέλου και μέτρησης'],
+ roloi:[['Πειραματιστές','Θερμόμετρο, μία μέτρηση κάθε 2 λεπτά'],['Μοντελοποιοί','Τύπος και υπολογισμός του k'],['Προγραμματιστές','Λογιστικό φύλλο ή Python'],['Κριτές','Ψάχνουν πού αποτυγχάνει το μοντέλο']],ylika:['Θερμόμετρο','Δύο διαφορετικές κούπες','Ζεστό νερό, με τον εκπαιδευτικό υπεύθυνο για το βράσιμο'],mathimata:['Φυσική','Πληροφορική'],
+ xronos:[['1','Πείραμα και πίνακας μετρήσεων','Γράφημα θερμοκρασίας και χρόνου'],['2','Το μοντέλο $T(t)=20+70e^{-kt}$ για δωμάτιο 20 °C και αρχή 90 °C','Υπολογισμός του k'],['3','Αν στα 10 λεπτά μετρήσαμε 60 °C, τότε $k=\\frac{\\ln 1,75}{10}\\approx 0,056$','Πρόβλεψη για τους 50 °C: περίπου 15 λεπτά'],['4','Σύγκριση με τη δεύτερη κούπα','Έκθεση δύο σελίδων']],
+ roubrika:[['Μοντέλο','Μόνο γράφημα','Τύπος χωρίς έλεγχο','Τύπος που ταιριάζει στα δεδομένα','Εξηγεί τι σημαίνει το k'],['Κριτική','Δεν συγκρίνει','Αναφέρει ότι υπάρχει διαφορά','Μετρά τη διαφορά','Προτείνει γιατί υπάρχει']],parousiasi:'Επίδειξη: η ομάδα προβλέπει μπροστά στο κοινό τη θερμοκρασία μιας κούπας και μετά τη μετρά.'}},
+{s:'project',v:3,d:{titlos:'Κόβω με τη λιγότερη φύρα',taxi:['ΕΠΑΛ'],erotima:'Πώς κόβουμε τα κομμάτια ενός πάγκου από βέργες 3 m ώστε να πετάξουμε όσο γίνεται λιγότερο;',proion:'Σχέδιο κοπής, κοστολόγηση και ένας πάγκος για το εργαστήριο.',apot_ennoies:['Διαίρεση με υπόλοιπο και συνδυασμοί μηκών','Ποσοστό φύρας','Σύγκριση λύσεων με κριτήριο το κόστος'],
+ roloi:[['Σχεδιαστές','Σχέδιο με διαστάσεις'],['Υπεύθυνοι κοπής','Συνδυασμοί κομματιών ανά βέργα'],['Κοστολόγηση','Υλικά και φύρα'],['Ασφάλεια','Κανόνες εργαστηρίου πριν από κάθε κοπή']],ylika:['Βέργες 3 m','Μετροταινία και μολύβι','Εργαλεία κοπής μόνο με επίβλεψη'],mathimata:['Τεχνολογία','Πληροφορική'],
+ xronos:[['1','Λίστα κομματιών: 4 πόδια των 0,85 m και 4 τραβέρσες των 1,20 m','Σχέδιο'],['2','Πρώτη λύση: πόδια και τραβέρσες σε χωριστές βέργες. Χρειάζονται 4 βέργες','Υπολογισμός φύρας: 3,8 m από τα 12 m, περίπου 32 %'],['3','Καλύτερη λύση: δύο βέργες με 2 πόδια και 1 τραβέρσα η καθεμία, μία με 2 τραβέρσες. Φτάνουν 3 βέργες','Φύρα 0,8 m από τα 9 m, περίπου 9 %. Μένουν 10 cm σε κάθε μικτή βέργα για το πάχος της λάμας'],['4','Κοπή και συναρμολόγηση','Ο πάγκος']],
+ roubrika:[['Σχέδιο κοπής','Κόβει χωρίς σχέδιο','Μία λύση','Συγκρίνει δύο λύσεις','Εξηγεί γιατί δεν γίνεται με λιγότερες βέργες'],['Ακρίβεια','Λάθη πάνω από 1 cm','Λάθη έως 1 cm','Λάθη έως 3 mm','Υπολογίζει και το πάχος της λάμας']],parousiasi:'Στο εργαστήριο, δίπλα στον πάγκο, με το σχέδιο κοπής στον τοίχο.'}},
+/* ===== Δική μου δομή ===== */
+{s:'keni',v:0,st:{name:'Μαθηματικός περίπατος',sections:[{title:'Ο περίπατος',fields:[fT(),fG(),F('diarkeia','text','Διάρκεια'),F('simeio','text','Σημείο συνάντησης'),F('stoxos','list','Τι θα παρατηρήσουν')]},{title:'Στάσεις',fields:[F('staseis','table','Στάσεις','',{cols:['Στάση','Τι κοιτάμε','Αποστολή','Λύση']})]},{title:'Οργάνωση',fields:[F('asfaleia','list','Κανόνες ασφάλειας'),F('mazi','list','Τι παίρνουμε μαζί'),F('epistrofi','long','Στην επιστροφή')]}]},
+ d:{titlos:'Σχήματα στη γειτονιά',taxi:['Β΄ Δημοτικού','Γ΄ Δημοτικού'],diarkeia:'60 λεπτά',simeio:'Η πόρτα του σχολείου',stoxos:['Ορθογώνια, κύκλοι, τρίγωνα σε πραγματικά αντικείμενα','Μοτίβα που επαναλαμβάνονται','Μέτρηση με βήματα'],staseis:[['Η καγκελόπορτα','Κάθετες βέργες','Μέτρα τις βέργες σε ένα φύλλο. Πόσες έχουν δύο ίδια φύλλα;','Το διπλάσιο'],['Τα πλακάκια','Τετράγωνα που καλύπτουν χωρίς κενά','Βρες ένα ορθογώνιο με 12 πλακάκια','1 × 12, 2 × 6 ή 3 × 4'],['Τα σήματα','Κύκλος, τρίγωνο, οκτάγωνο','Μέτρα τις πλευρές του STOP','8'],['Το πεζοδρόμιο','Μήκος','Μέτρα το με βήματα, εσύ και η δασκάλα','Διαφορετικοί αριθμοί, γιατί τα βήματα διαφέρουν']],asfaleia:['Περπατάμε σε ζευγάρια','Δεύτερος ενήλικας στο τέλος της σειράς','Μετράμε μόνο πάνω στο πεζοδρόμιο'],mazi:['Σημειωματάριο και μολύβι','Κιμωλία','Φωτογραφική μηχανή του σχολείου'],epistrofi:'Κάθε ζευγάρι ζωγραφίζει ένα αντικείμενο και τονίζει το σχήμα που έκρυβε. Οι ζωγραφιές γίνονται χάρτης στον τοίχο.'}},
+{s:'keni',v:1,st:{name:'Δωμάτιο απόδρασης',sections:[{title:'Η ιστορία',fields:[fT(),fG(),F('istoria','long','Σενάριο του παιχνιδιού'),F('xronos_p','number','Χρόνος σε λεπτά')]},{title:'Γρίφοι',fields:[F('grifoi','table','Γρίφοι','',{cols:['Γρίφος','Λύση','Αριθμός για την κλειδαριά']}),F('voitheies','table','Βοήθειες','',{cols:['Γρίφος','Πρώτη βοήθεια','Δεύτερη βοήθεια']})]},{title:'Η τελική κλειδαριά',fields:[F('kodikos','text','Κωδικός'),F('syzitisi','list','Μετά την απόδραση')]}]},
+ d:{titlos:'Η χαμένη τριάδα του Ευκλείδη',taxi:['Α΄ Γυμνασίου','Β΄ Γυμνασίου'],istoria:'Ο βιβλιοθηκάριος της Αλεξάνδρειας κλείδωσε έναν πάπυρο με τρεις αριθμούς. Κάθε γρίφος που λύνετε δίνει έναν. Ο φύλακας επιστρέφει σε 35 λεπτά.',xronos_p:'35',grifoi:[['Σκέφτηκα έναν αριθμό, τον τριπλασίασα, πρόσθεσα 5 και βρήκα 26','$3x+5=26$, άρα $x=7$','7'],['Ο μεγαλύτερος αριθμός που διαιρεί και το 36 και το 48','ΜΚΔ(36, 48) = 12','12'],['Τρίγωνο με γωνίες 65° και 75°. Πόση είναι η τρίτη;','$180-65-75=40$','40']],voitheies:[['1','Γύρισε την ιστορία ανάποδα','Πόσο ήταν πριν προσθέσω το 5;'],['2','Γράψε όλους τους διαιρέτες του 36','Ποιοι από αυτούς διαιρούν και το 48;'],['3','Τι ξέρεις για το άθροισμα των γωνιών;','Πρόσθεσε πρώτα τις δύο που ξέρεις']],kodikos:'7 – 12 – 40',syzitisi:['Ποιος γρίφος σας κόλλησε και τι σας ξεκόλλησε;','Φτιάξτε έναν γρίφο που να δίνει απάντηση 15']}},
+{s:'keni',v:2,st:{name:'Λέσχη μαθηματικής ανάγνωσης',sections:[{title:'Η συνάντηση',fields:[fT(),fG(),F('keimeno','long','Τι διαβάζουμε'),F('prin','list','Πριν τη συνάντηση')]},{title:'Η συζήτηση',fields:[F('erotiseis','list','Ερωτήσεις'),F('mathimatika','long','Τα Μαθηματικά πίσω από το κείμενο'),F('roloi','table','Ρόλοι','',{cols:['Ρόλος','Τι κάνει']})]},{title:'Μετά',fields:[F('ergo','long','Κάτι δικό μας')]}]},
+ d:{titlos:'Το ξενοδοχείο με τα άπειρα δωμάτια',taxi:['Β΄ Λυκείου','Γ΄ Λυκείου'],keimeno:'Η ιστορία του ξενοδοχείου του Hilbert, σε όποια εκλαϊκευμένη εκδοχή βρει η ομάδα. Όλα τα δωμάτια είναι γεμάτα και χτυπά η πόρτα.',prin:['Σκέψου: πώς θα βολέψεις έναν ακόμη πελάτη;','Γράψε μια πρόταση για το τι σημαίνει «ίδιο πλήθος»'],erotiseis:['Φτάνει λεωφορείο με άπειρους επιβάτες. Χωράνε;','Οι άρτιοι είναι λιγότεροι από τους φυσικούς;','Υπάρχει άπειρο που δεν χωρά στο ξενοδοχείο;'],mathimatika:'Για έναν πελάτη: ο ένοικος του δωματίου $n$ πάει στο $n+1$. Για άπειρο λεωφορείο: ο ένοικος του $n$ πάει στο $2n$ και αδειάζουν όλα τα περιττά. Η αντιστοιχία $n\\to 2n$ δείχνει ότι οι φυσικοί και οι άρτιοι έχουν το ίδιο πλήθος. Οι πραγματικοί δεν χωράνε, όπως έδειξε ο Cantor.',roloi:[['Συντονιστής','Δίνει τον λόγο, δεν απαντά'],['Δικηγόρος του διαβόλου','Αμφισβητεί κάθε «προφανές»'],['Γραμματέας','Κρατά τις απορίες που έμειναν']],ergo:'Γράψτε μια κριτική του ξενοδοχείου στο διαδίκτυο, από ένοικο που άλλαξε δωμάτιο άπειρες φορές.'}},
+{s:'keni',v:3,st:{name:'Καρτέλα εργαστηριακής άσκησης',sections:[{title:'Η άσκηση',fields:[fT(),fG(),F('tomeas','text','Τομέας'),F('skopos','long','Σκοπός')]},{title:'Υπολογισμοί πριν την πράξη',fields:[F('dedomena','table','Δεδομένα και αποτελέσματα','',{cols:['Μέγεθος','Υπολογισμός','Αποτέλεσμα']}),F('elegxos','list','Έλεγχος λογικής')]},{title:'Στο εργαστήριο',fields:[F('vimata','list','Βήματα'),F('asfaleia','list','Μέτρα ασφάλειας'),F('apoklisi','long','Υπολογισμός και πράξη')]}]},
+ d:{titlos:'Κονίαμα 1 : 3, αναλογίες στην πράξη',taxi:['ΕΠΑΛ'],tomeas:'Δομικών Έργων, Δομημένου Περιβάλλοντος και Αρχιτεκτονικού Σχεδιασμού',skopos:'Να υπολογίσουμε τα υλικά για 20 kg ξηρού μίγματος με αναλογία τσιμέντου προς άμμο 1 : 3 κατά βάρος και να δούμε πόσο κοντά πέφτουμε.',dedomena:[['Τσιμέντο','$20\\cdot\\frac{1}{4}$','5 kg'],['Άμμος','$20\\cdot\\frac{3}{4}$','15 kg'],['Νερό, με λόγο νερού προς τσιμέντο 0,5','$5\\cdot 0,5$','2,5 kg, δηλαδή 2,5 λίτρα']],elegxos:['Τσιμέντο και άμμος δίνουν άθροισμα 20 kg','Η άμμος είναι τριπλάσια από το τσιμέντο'],vimata:['Ζυγίζουμε χωριστά το κάθε υλικό','Ανακατεύουμε πρώτα τα στεγνά','Προσθέτουμε το νερό λίγο λίγο και σημειώνουμε πόσο χρειάστηκε'],asfaleia:['Γάντια, γυαλιά και μάσκα σκόνης','Το τσιμέντο ερεθίζει το δέρμα: ξεπλένουμε αμέσως με νερό'],apoklisi:'Γράψε πόσο νερό έβαλες πραγματικά. Αν έβαλες 2,8 L αντί για 2,5 L, η απόκλιση είναι $\\frac{0,3}{2,5}=12\\,\\%$. Η υγρή άμμος το εξηγεί;'}}
+];
+const exStruct=x=>x.st||TPL.find(t=>t.id===x.s);
+function gallery(){modal('Παραδείγματα',h('p',{class:'help'},'Κάθε παράδειγμα ανοίγει ως δικό σου σενάριο. Άλλαξέ το όσο θέλεις, το αρχικό μένει εδώ.'),
+  h('div',{class:'gal'},h('div',{class:'gh'},h('span'),LEV.map(l=>h('b',{},l))),TPL.map(t=>h('div',{class:'gr'},h('div',{class:'gn'},h('b',{},t.id==='keni'?'Δομές δικές μου':t.name)),LEV.map((l,i)=>{const x=EX.find(x=>x.s===t.id&&x.v===i);return h('button',{onclick:()=>newS({struct:exStruct(x),data:x.d})},h('i',{},l),x.d.titlos,x.st?h('small',{},x.st.name):'');})))));$('#modal').classList.add('wide');}
+/* ---------- βιβλιοθήκη ---------- */
+async function newS(o){const c=cur(),blank=c&&fieldsOf(c).every(f=>isEmpty(f,c.data[f.id]))&&TPL.some(t=>t.name===c.struct.name&&JSON.stringify(nStruct(t).sections.map(x=>x.fields))===JSON.stringify(c.struct.sections.map(x=>x.fields)));
+  await openS((await addS(nScen(o))).id);if(blank){delete D.scen[c.id];await Store.del('s:'+c.id);}}
+async function openS(id){await flush();D.cur=id;secI=0;view='edit';PV.off={};AI.d=false;AI.p='ola';AI.t='@all';meta();$('#st').textContent='';if($('#modal').open)$('#modal').close();render();scrollTo(0,0);}
+async function addS(s){D.scen[s.id]=s;await Store.set('s:'+s.id,s).catch(()=>toast('Δεν χώρεσε στη μνήμη του φυλλομετρητή.'));return s;}
+const pack=o=>JSON.stringify({efarmogi:'ergastiri-senarion',ekdosi:1,...o},null,1);
+const tplGrid=on=>h('div',{class:'tpls'},[...D.tpl.map(t=>({...t,own:1})),...TPL].map(t=>h('div',{class:'tp'},h('button',{onclick:()=>on(t)},h('b',{},t.name),h('small',{},t.own?`Δική μου · ενότητες: ${t.sections.length}`:t.about)),
+  t.own?h('div',{class:'row'},q('Εξαγωγή',()=>down('Δομή '+fname(t.name)+'.json',pack({protypo:{name:t.name,sections:t.sections}})),'Εξαγωγή δομής'),q('Διαγραφή',()=>{const o=D.tpl,k=$('#modal').dataset.k,re=()=>k==='str'?structure():library();D.tpl=D.tpl.filter(z=>z.id!==t.id);meta();re();toast('Διαγράφηκε η δομή.','Αναίρεση',()=>{D.tpl=o;meta();re();});},'Διαγραφή δομής','del')):'')));
+function library(){flush();const L=Object.values(D.scen).sort((a,b)=>b.updated-a.updated);
+  modal('Τα σενάριά μου',L.map(s=>h('div',{class:'scn'},h('div',{class:'t'},h('b',{},nameOf(s)),h('span',{class:'note'},`${s.struct.name} · ${new Date(s.updated).toLocaleString('el',{dateStyle:'short',timeStyle:'short'})}${s.id===D.cur?' · ανοιχτό τώρα':''}`)),
+    h('button',{onclick:()=>openS(s.id)},'Άνοιγμα'),q('Αντίγραφο',async()=>{const c=nScen(s);if(fieldsOf(c).some(f=>f.id==='titlos'))c.data.titlos=nameOf(s)+' (αντίγραφο)';c.updated=Date.now();await addS(c);library();},'Αντίγραφο'),q('Αρχείο',()=>saveFile(s),'Αποθήκευση σε αρχείο'),
+    q('Διαγραφή',async()=>{await flush();delete D.scen[s.id];await Store.del('s:'+s.id);if(D.cur===s.id){const n=Object.keys(D.scen)[0];D.cur=n||(await addS(nScen({struct:TPL[0]}))).id;secI=0;meta();}library();toast('Διαγράφηκε το σενάριο.','Αναίρεση',async()=>{await addS(s);library();});},'Διαγραφή','del'))),
+   h('h3',{style:'margin-top:24px'},'Νέο σενάριο'),h('p',{class:'help'},'Διάλεξε δομή. Την αλλάζεις όποτε θέλεις.'),tplGrid(t=>newS({struct:t})),
+   h('div',{class:'row'},h('button',{class:'main',onclick:gallery},'Παραδείγματα'),h('button',{onclick:()=>$('#file').click()},'Άνοιγμα αρχείου'),h('button',{onclick:()=>down('Αντίγραφο ασφαλείας σεναρίων.json',pack({senaria:Object.values(D.scen),protypa:D.tpl,prompts:D.pr}))},'Αντίγραφο ασφαλείας για όλα')));$('#modal').dataset.k='lib';}
+const saveFile=s=>{down(fname(nameOf(s))+'.json',pack({senario:s}));if(!IOS)toast('Το αρχείο πάει στις λήψεις σου.');};
+async function importF(files){let last=null,n=0,t=0,p0=D.pr.length;for(const f of files){let o;try{o=JSON.parse(await f.text());}catch(e){}
+  if(!o||o.efarmogi!=='ergastiri-senarion'){toast(`Το «${f.name}» δεν είναι αρχείο αυτής της εφαρμογής.`);continue;}
+  for(const s of [o.senario,...A(o.senaria)].filter(Boolean)){last=await addS(nScen(s));n++;}
+  for(const p of [o.protypo,...A(o.protypa)].filter(Boolean)){const z=nStruct(p);if(D.tpl.some(x=>x.name===z.name&&x.sections.length===z.sections.length&&JSON.stringify(x.sections.map(s=>s.fields))===JSON.stringify(z.sections.map(s=>s.fields))))continue;D.tpl.push({id:uid(),...z});t++;}
+  for(const p of A(o.prompts))if(p&&S(p.p)&&!D.pr.some(x=>x.p===p.p))D.pr.push({id:'u'+uid(),t:S(p.t)||'Prompt',p:S(p.p)});}
+  await meta();if(last){await openS(last.id);toast(n>1?`Άνοιξαν ${n} σενάρια.`:'Το σενάριο άνοιξε.');}else if(t){library();toast('Η δομή προστέθηκε στις δικές σου.');}}
+/* ---------- δομή ---------- */
+function applyTpl(t){const s=cur(),old=fieldsOf(s),od=s.data,ns=nStruct(t),used=new Set(),nd={};const nf=ns.sections.flatMap(x=>x.fields),done=new Set();
+  const take=(f,o)=>{used.add(o.id);done.add(f.id);if(isEmpty(o,od[o.id]))return;const same=o.type===f.type&&(f.type!=='table'||f.cols.length>=o.cols.length);if(o.type===f.type&&!same){used.delete(o.id);done.delete(f.id);return;}nd[f.id]=same?nVal(f,od[o.id]):fromText(f,toText(o,od[o.id]));};
+  for(const f of nf){const o=old.find(o=>o.id===f.id);if(o)take(f,o);}
+  for(const f of nf)if(!done.has(f.id)){const o=old.find(o=>!used.has(o.id)&&norm(o.label)===norm(f.label));if(o)take(f,o);}
+  const rest=old.filter(o=>!used.has(o.id)&&!isEmpty(o,od[o.id]));
+  if(rest.length){const ids=new Set(nf.map(f=>f.id));ns.sections.push({id:'s'+uid(),title:'Από την προηγούμενη δομή',fields:rest.map(o=>{const id=ids.has(o.id)?'f'+uid():o.id;nd[id]=od[o.id];return {...o,id};})});}
+  s.struct=ns;s.data=nd;secI=0;}
+function structure(){const s=cur(),st=s.struct;const re=()=>{const y=$('#modal').scrollTop;structure();$('#modal').scrollTop=y;};
+  const inpt=(v,set,l,ph)=>{const e=h('input',{type:'text','aria-label':l,placeholder:ph||l,oninput:()=>{set(e.value);touch();}});e.value=v;return e;};
+  const mv2=(a,i,w)=>h('div',{style:'white-space:nowrap'},q('↑',()=>{[a[i-1],a[i]]=[a[i],a[i-1]];touch();re();},w+': πιο πάνω','',!i),q('↓',()=>{[a[i+1],a[i]]=[a[i],a[i+1]];touch();re();},w+': πιο κάτω','',i===a.length-1),q('✕',()=>{undoable(w==='Πεδίο'?'Διαγράφηκε το πεδίο με το περιεχόμενό του.':'Διαγράφηκε η ενότητα με το περιεχόμενό της.',()=>{const g=a.splice(i,1)[0];(g.fields||[g]).forEach(f=>delete s.data[f.id]);if(!st.sections.length)st.sections.push({id:'s'+uid(),title:'Πρώτη ενότητα',fields:[]});});re();},w+': διαγραφή','del'));
+  const fe=(x,f,i)=>h('div',{class:'sf'},inpt(f.label,v=>f.label=v,'Όνομα πεδίου'),h('select',{'aria-label':'Τύπος πεδίου',onchange:e=>{const o=clone(f),n=e.target.value;undoable('Άλλαξε ο τύπος του πεδίου.',()=>{f.type=n;if((n==='choice'||n==='multi')&&!f.options)f.options=[];if(n==='table'&&!f.cols)f.cols=['Στήλη 1','Στήλη 2'];if(!isEmpty(o,s.data[f.id]))s.data[f.id]=fromText(f,toText(o,s.data[f.id]));else delete s.data[f.id];});re();}},Object.entries(TYPES).map(([k,l])=>h('option',{value:k,selected:k===f.type},l))),mv2(x.fields,i,'Πεδίο'),
+    h('div',{class:'more'},inpt(f.help,v=>f.help=v,'Οδηγία πεδίου','Οδηγία (προαιρετικά)'),
+     f.type==='choice'||f.type==='multi'?inpt(f.options.join(', '),v=>f.options=v.split(',').map(z=>z.trim()).filter(Boolean),'Επιλογές','Επιλογές, χωρισμένες με κόμμα'):'',
+     f.type==='table'?(()=>{const e=h('input',{type:'text','aria-label':'Στήλες',placeholder:'Στήλες, χωρισμένες με |',onchange:()=>{const c=e.value.split('|').map(z=>z.trim()).filter(Boolean);undoable('Άλλαξαν οι στήλες.',()=>{f.cols=c.length?c:['Στήλη 1'];s.data[f.id]=nVal(f,s.data[f.id]);});re();}});e.value=f.cols.join(' | ');return e;})():'',
+     h('label',{class:'ck note'},h('input',{type:'checkbox',checked:!!f.priv,onchange:e=>{if(e.target.checked)f.priv=true;else delete f.priv;touch();}}),'Να μη μπαίνει στα prompts'),
+     h('select',{'aria-label':'Χρώμα πεδίου',onchange:e=>{if(e.target.value==='')delete f.color;else f.color=+e.target.value;touch();re();},style:okCol(f.color)?`background:${COLS[f.color][2]};color:${COLS[f.color][1]}`:null},h('option',{value:''},'Χρώμα: όπως η ενότητα'),COLS.map((c,k)=>h('option',{value:k,selected:f.color===k},'Χρώμα: '+c[0]))),
+     st.sections.length>1?h('select',{'aria-label':'Μετακίνηση σε ενότητα',onchange:e=>{const t=st.sections.find(z=>z.id===e.target.value);x.fields.splice(i,1);t.fields.push(f);touch();re();}},st.sections.map(z=>h('option',{value:z.id,selected:z===x},'Στην ενότητα: '+z.title))):''));
+  modal('Δομή του σεναρίου',h('p',{class:'help'},'Άλλαξε ονόματα, σειρά και πεδία. Ό,τι έχεις ήδη γράψει μένει στη θέση του, εκτός αν διαγράψεις το πεδίο.'),
+   h('div',{class:'row',style:'margin-bottom:14px'},h('button',{class:'main',onclick:()=>ask('Αποθήκευση δομής','Όνομα δομής',st.name,n=>{const z=clone(nStruct({...st,name:n}));st.name=n;const i=D.tpl.findIndex(t=>t.name===n);if(i>=0)D.tpl[i]={id:D.tpl[i].id,...z};else D.tpl.push({id:uid(),...z});meta();touch();render();toast('Η δομή αποθηκεύτηκε. Θα τη βρίσκεις στο «Νέο σενάριο».');})},'Αποθήκευση ως δική μου δομή'),h('button',{onclick:()=>$('#swap').scrollIntoView({behavior:'smooth'})},'Αλλαγή με άλλη δομή')),
+   st.sections.map((x,i)=>h('div',{class:'card'},h('div',{class:'top'},inpt(x.title,v=>x.title=v,'Τίτλος ενότητας'),swatches(secCol(x,i),c=>{x.color=c;touch();re();}),mv2(st.sections,i,'Ενότητα')),x.fields.map((f,j)=>fe(x,f,j)),h('button',{style:'margin-top:8px',onclick:()=>{x.fields.push({id:'f'+uid(),type:'long',label:'Νέο πεδίο',help:''});touch();re();}},'+ Πεδίο'))),
+   h('button',{onclick:()=>{st.sections.push({id:'s'+uid(),title:'Νέα ενότητα',fields:[{id:'f'+uid(),type:'long',label:'Νέο πεδίο',help:''}]});touch();re();}},'+ Ενότητα'),
+   h('h3',{id:'swap',style:'margin-top:28px'},'Αλλαγή με άλλη δομή'),h('p',{class:'help'},'Τα κοινά πεδία κρατούν το περιεχόμενό τους. Όσα δεν ταιριάζουν μαζεύονται σε μια ενότητα στο τέλος, για να μη χαθεί τίποτα.'),
+   tplGrid(t=>{undoable('Άλλαξε η δομή.',()=>applyTpl(t));structure();}));
+  $('#modal').dataset.k='str';}
+function help(){modal('Οδηγίες',h('div',{class:'doc',html:md(`Το εργαστήριο είναι ένα αρχείο που ανοίγει στον φυλλομετρητή και δουλεύει χωρίς σύνδεση. Δεν στέλνει πουθενά όσα γράφεις.
+
+### Παραδείγματα
+Από τα «Παραδείγματα» ανοίγεις έτοιμα σενάρια για κάθε δομή, από το Δημοτικό ως το ΕΠΑΛ. Κάθε φορά ανοίγει αντίγραφο, οπότε αλλάζεις ό,τι θέλεις.
+
+### Σύνταξη
+Διάλεξε ενότητα αριστερά και συμπλήρωσε τα πεδία με όποια σειρά θέλεις. Σε κάθε λίστα, το Enter ανοίγει νέο στοιχείο. Αν επικολλήσεις πολλές γραμμές, χωρίζονται μόνες τους.
+
+### Μαθηματικά και μορφοποίηση
+| Γράφεις | Τυπώνεται |
+|---|---|
+| \`$\\frac{3}{4}$\` | $\\frac{3}{4}$ |
+| \`$\\sqrt{x^2+1}$\` | $\\sqrt{x^2+1}$ |
+| \`$\\begin{cases} x+y=5 \\\\ x-y=1 \\end{cases}$\` | $\\begin{cases} x+y=5 \\\\ x-y=1 \\end{cases}$ |
+| \`**έντονα**\` | **έντονα** |
+
+Τα κουμπιά «Σύμβολα» και «Τύποι» γράφουν στο σημείο όπου βρίσκεται ο δρομέας.
+
+### Δομή
+Από τη «Δομή» μετονομάζεις, προσθέτεις, μετακινείς και σβήνεις ενότητες και πεδία. Με το «Αποθήκευση ως δική μου δομή» την ξαναβρίσκεις σε κάθε νέο σενάριο. Από «Τα σενάριά μου» την εξάγεις σε αρχείο, για να τη δώσεις σε συνάδελφο.
+
+### Χρώματα
+Κάθε ενότητα έχει το δικό της χρώμα. Το αλλάζεις με τα τετραγωνάκια δίπλα στον τίτλο της. Από τη «Δομή» δίνεις και σε ένα μόνο πεδίο άλλο χρώμα. Στην εκτύπωση τα χρώματα κρατιούνται ή σβήνουν με ένα κλικ.
+
+### Βοηθός ΤΝ
+Διάλεξε τι χρειάζεσαι και ο βοηθός γράφει το prompt με τα στοιχεία του σεναρίου σου. Το αντιγράφεις στο εργαλείο ΤΝ που χρησιμοποιείς, επικολλάς πίσω την απάντηση και τη βλέπεις πριν μπει στο πεδίο. Τα πεδία «Συγγραφέας» και «Σχολείο» δεν μπαίνουν στα prompts. Μη γράφεις ονόματα μαθητών στα υπόλοιπα.
+
+Σε δικό σου πρότυπο μπορείς να βάλεις όνομα πεδίου σε άγκιστρα, π.χ. {Τίτλος σεναρίου}, και θα συμπληρώνεται μόνο του.
+
+### Εκτύπωση και PDF
+Στην «Προεπισκόπηση και PDF» διαλέγεις αν θα τυπωθεί όλο το σενάριο, μόνο τα φύλλα για τους μαθητές ή τα φύλλα με τις απαντήσεις. Στο παράθυρο εκτύπωσης διάλεξε «Αποθήκευση ως PDF».
+
+### Word
+Με το «Αποθήκευση σε Word» παίρνεις αρχείο .docx με ό,τι βλέπεις στην προεπισκόπηση. Οι τύποι ανοίγουν ως εξισώσεις του Word και διορθώνονται εκεί.
+
+### Υπολογιστής, κινητό και tablet
+Στον υπολογιστή αρκεί διπλό κλικ στο αρχείο. Για κινητό και tablet χρειάζεται μία φορά άνοιγμα από διεύθυνση στο διαδίκτυο και μετά «Εγκατάσταση» ή «Προσθήκη στην οθόνη Αφετηρίας». Από εκεί και πέρα δουλεύει χωρίς σύνδεση. Κάθε συσκευή κρατά τα δικά της σενάρια. Για να τα μεταφέρεις, αποθήκευσέ τα σε αρχείο και άνοιξέ το στην άλλη συσκευή.
+
+### Αποθήκευση
+Κάθε αλλαγή αποθηκεύεται αυτόματα σε αυτόν τον φυλλομετρητή. Αν καθαρίσεις τα δεδομένα του ή αλλάξεις υπολογιστή, τα σενάρια δεν θα είναι εκεί. Γι’ αυτό κράτα και αρχείο με το «Αποθήκευση σε αρχείο». Το ανοίγεις ξανά από «Τα σενάριά μου».
+
+Κ. Γαβρίλης + ΤΝ. Διατίθεται με άδεια [Creative Commons Αναφορά 4.0](https://creativecommons.org/licenses/by/4.0/deed.el).`)}));}
+$('#bLib').onclick=library;$('#bStr').onclick=structure;$('#bEx').onclick=gallery;$('#bSave').onclick=()=>saveFile(cur());$('#bHelp').onclick=help;
+$('#file').onchange=async e=>{const f=[...e.target.files];e.target.value='';await importF(f);};
+$$('.tabs [data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyS'){e.preventDefault();saveFile(cur());}});
+if(/^http/.test(location.protocol)&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+(async()=>{await Store.open();const all=await Store.all().catch(()=>({}));for(const k in all)if(k.startsWith('s:'))D.scen[all[k].id]=all[k];const m=all.meta||{};D.tpl=A(m.tpl);D.pr=A(m.pr);D.cur=m.cur;
+  const first=!Object.keys(D.scen).length;if(first){const s=await addS(nScen({struct:TPL[0]}));D.cur=s.id;meta();}else if(!D.scen[D.cur])D.cur=Object.keys(D.scen)[0];render();
+  if(Store.mode==='mem')toast('Ο φυλλομετρητής δεν επιτρέπει αποθήκευση. Κράτα το σενάριο σε αρχείο.');if(location.hash==='#paradeigmata')gallery();else if(first)library();})();
+</script>
+<script>if('serviceWorker' in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js');</script>
+<script>if(location.hostname==='kogavr.gr'){var g=document.createElement('script');g.async=true;g.dataset.goatcounter='https://kogavr.goatcounter.com/count';g.src='https://gc.zgo.at/count.js';document.body.append(g);}</script></body></html>
